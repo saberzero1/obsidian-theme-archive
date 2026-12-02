@@ -58,7 +58,8 @@ TRACKED_FILES = ["manifest.json", *CSS_FILES]
 
 # Ranking when the same version is found in several places.
 # vault: copies found in users' committed Obsidian vaults (import_vaults.py).
-SOURCE_RANK = {"vault": 1, "quartz-themes": 2, "commit": 3, "release": 4}
+# jsdelivr: files cached by cdn.jsdelivr.net from a repository that is now gone.
+SOURCE_RANK = {"vault": 1, "quartz-themes": 2, "jsdelivr": 3, "commit": 4, "release": 5}
 
 USER_AGENT = "obsidian-theme-archive"
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "true", "GIT_NO_LAZY_FETCH": "1"}

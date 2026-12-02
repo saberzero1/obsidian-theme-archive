@@ -62,6 +62,7 @@ themes would get the same slug, the later one gets the owner appended
 | `1.2.3` | The `version` from `manifest.json`. |
 | `legacy-YYYYMMDD` | Before the theme had a `manifest.json`, Obsidian installed whatever was on the default branch. These are the last state of each day. |
 | `quartz-<hash>` | An unversioned snapshot imported from quartz-themes that matches nothing else in the archive. |
+| `jsdelivr-<hash>` | An unversioned file jsDelivr cached from a deleted repository's default branch. |
 | `vault-<hash>` | An unversioned pre-0.16 theme file found in a vault, kept only for themes whose repositories are gone. |
 
 When a version appears in more than one place, sources rank like this:
@@ -108,12 +109,16 @@ python3 scripts/archive.py fetch --full   # re-scan every repo
 ### Recovering lost themes
 
 `scripts/recover.py` targets themes whose repositories are all gone. It tries
-two sources:
+three sources:
 
 - **Software Heritage**, which archives public GitHub repositories. With
   `SWH_TOKEN` set (a free account's API token), it walks the repository's full
   history through the API. Without a token it falls back to Software
   Heritage's vault download, and failing that, to the latest archived state.
+- **jsDelivr.** cdn.jsdelivr.net keeps serving files it once cached from a
+  GitHub repository, for the default branch and for tags like `@1.0.1`,
+  after the repository is deleted. Tagged files are the repository's own
+  content, so they rank just below the repository itself.
 - **Surviving forks.** When a repository is deleted, GitHub turns its forks
   into ordinary repositories, so candidates are found by name and checked by
   content. Only commits authored or committed by the original owner are used,

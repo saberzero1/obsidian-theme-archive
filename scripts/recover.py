@@ -9,7 +9,12 @@ unreachable (see state/repos.json). For each lost repository:
    through the vault and walked exactly like a live repository. The whole
    history is the original's, so every commit is trusted.
 
-2. GitHub forks: when a repository is deleted, its forks survive but lose the
+2. jsDelivr: cdn.jsdelivr.net keeps serving files it once cached from a
+   GitHub repository (default branch and tags like `@1.0.1`) after the
+   repository is deleted. Tagged files are the repository's own content, so
+   they rank just below the repository itself.
+
+3. GitHub forks: when a repository is deleted, its forks survive but lose the
    fork link, so candidates are found by searching for the same repository
    name and verified by content (a manifest naming the theme, or legacy
    obsidian.css). A fork, or a fork of a fork, also contains other people's
@@ -391,6 +396,64 @@ def recover_swh(tid, theme, r, archive, record) -> int:
 
 
 # --------------------------------------------------------------------------
+# jsDelivr
+
+
+JSDELIVR = "https://cdn.jsdelivr.net/gh"
+
+
+def jsd_get(repo: str, ref: str, path: str) -> bytes | None:
+    at = f"@{ref}" if ref else ""
+    status, body, _ = http(f"{JSDELIVR}/{repo}{at}/{urllib.parse.quote(path)}", timeout=120, retries=3)
+    return body if status == 200 else None
+
+
+def recover_jsdelivr(tid, theme, r, archive, record) -> int:
+    """cdn.jsdelivr.net keeps serving files it cached from GitHub after a repo
+    is deleted, both for the default branch and for tags (`@1.0.1`)."""
+    repo = r["repo"]
+    latest_manifest = jsd_get(repo, "", "manifest.json")
+    latest_version = A.manifest_version(latest_manifest)
+    refs = {"", "1.0.0", "1.0.1", "1.0.2", "1.1.0", "0.1.0", "v1.0.0"}
+    if latest_version:
+        refs.add(latest_version)
+        parts = latest_version.split(".")
+        if len(parts) == 3 and all(p.isdigit() for p in parts):
+            a, b, c = map(int, parts)
+            refs |= {f"{a}.{b}.{x}" for x in range(c + 2)} | {f"{a}.{x}.0" for x in range(b + 1)}
+    n, tried = 0, []
+    for ref in sorted(refs):
+        files = {}
+        for f in A.TRACKED_FILES:
+            data = jsd_get(repo, ref, f)
+            if data is not None:
+                files[f] = data
+        if not any(f in files for f in A.CSS_FILES):
+            continue
+        tried.append(ref or "latest")
+        manifest = A.parse_json_bytes(files["manifest.json"]) if "manifest.json" in files else None
+        if isinstance(manifest, dict) and manifest.get("name") and norm(manifest["name"]) not in theme_names(theme):
+            continue  # not this theme
+        version = A.manifest_version(files.get("manifest.json"))
+        if not version:
+            css = files.get("theme.css") or files.get("obsidian.css")
+            version = f"jsdelivr-{A.sha256(css)[:12]}"
+        source = {"type": "jsdelivr", "repo": repo, "ref": ref or "default branch",
+                  "url": f"{JSDELIVR}/{repo}{'@' + ref if ref else ''}/"}
+        n += int(archive.store(tid, version, source, files))
+    shot = False
+    path = r.get("screenshot")
+    if path and not (A.THEMES_DIR / tid / "screenshot.json").exists():
+        data = jsd_get(repo, "", path)
+        if data and len(data) <= A.SCREENSHOT_MAX_BYTES:
+            shot = A.store_screenshot(archive, tid, repo, path, data, {"recovered_from": "jsdelivr"})
+    record["jsdelivr"] = {"status": "ok" if tried else "nothing cached", "refs": tried, "versions": n}
+    if n or shot:
+        A.log(f"  {tid}: +{n} versions from jsDelivr" + (", screenshot" if shot else ""))
+    return n
+
+
+# --------------------------------------------------------------------------
 # GitHub forks
 
 
@@ -471,6 +534,7 @@ def main():
     p.add_argument("--retry", action="store_true", help="retry repos already attempted")
     p.add_argument("--no-swh", action="store_true")
     p.add_argument("--no-forks", action="store_true")
+    p.add_argument("--no-jsdelivr", action="store_true")
     p.add_argument("--max-forks", type=int, default=10, help="forks to try per lost repo")
     args = p.parse_args()
 
@@ -491,6 +555,12 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     A.log(f"  {tid}: Software Heritage error: {e}")
                     record["swh"] = {"status": f"error: {e}"[:200]}
+            if not args.no_jsdelivr and (args.retry or "jsdelivr" not in record):
+                try:
+                    recover_jsdelivr(tid, theme, r, archive, record)
+                except Exception as e:  # noqa: BLE001
+                    A.log(f"  {tid}: jsDelivr error: {e}")
+                    record["jsdelivr"] = {"status": f"error: {e}"[:200]}
             if not args.no_forks and (args.retry or "forks" not in record):
                 results = []
                 for cand in search_candidates(r["repo"])[: args.max_forks]:

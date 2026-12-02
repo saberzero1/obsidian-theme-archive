@@ -60,5 +60,6 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/hyperion"><img src="../themes/hyperion/screenshot.png" alt="Hyperion" width="100%" loading="lazy"></a><br><a href="../themes/hyperion"><b>Hyperion</b></a></td>
+<td width="33%" valign="top"><a href="../themes/hyperspace"><img src="../themes/hyperspace/screenshot.png" alt="Hyperspace" width="100%" loading="lazy"></a><br><a href="../themes/hyperspace"><b>Hyperspace</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>
