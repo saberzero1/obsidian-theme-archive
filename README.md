@@ -72,6 +72,7 @@ this one file describes everything; individual files are then fetched from
           "css": "theme.css",        // or obsidian.css (pre-0.16)
           "manifest": true,          // whether manifest.json was archived
           "min_app_version": "1.0.0",
+          "remote_hosts": ["…"],     // hosts the stylesheet loads files from (fonts, images), outside comments; only present when it does
           "source": "release",       // release | commit | quartz-themes | jsdelivr | vault
           "date": "…"
         }

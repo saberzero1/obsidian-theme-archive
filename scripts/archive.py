@@ -42,6 +42,9 @@ REGISTRY_FILE = ROOT / "registry.json"
 STATE_FILE = ROOT / "state" / "repos.json"
 INDEX_FILE = ROOT / "THEMES.md"
 API_INDEX_FILE = ROOT / "index.json"
+# sha256 of a stylesheet -> remote hosts it loads from (only non-empty lists).
+# Lets CI fill index.json without checking out the CSS.
+REMOTE_HOSTS_FILE = ROOT / "state" / "remote_hosts.json"
 GALLERY_DIR = ROOT / "gallery"
 EXCLUDE_FILE = ROOT / "excluded.txt"
 
@@ -1165,8 +1168,35 @@ def theme_status(t: dict) -> str:
     return "removed" if t.get("removed") else "delisted"
 
 
-def version_entry(vdir: Path) -> dict | None:
-    """One version's row in index.json, from its archive.json and manifest.json."""
+REMOTE_REF = re.compile(
+    rb"""(?:url\(\s*['"]?|@import\s+(?:url\()?\s*['"]?)\s*((?:https?:)?//[a-z0-9.-]+)""",
+    re.IGNORECASE,
+)
+
+
+CSS_COMMENT = re.compile(rb"/\*.*?\*/", re.DOTALL)
+
+
+def remote_hosts(css: bytes) -> list[str]:
+    """Hosts a stylesheet loads files from via url(...) or @import.
+
+    Comments are skipped: they often hold example or credit URLs (and Style
+    Settings blocks) that are never loaded.
+    """
+    hosts = set()
+    for m in REMOTE_REF.finditer(CSS_COMMENT.sub(b"", css)):
+        host = m.group(1).split(b"//", 1)[1].decode("ascii").lower().strip(".")
+        if host:
+            hosts.add(host)
+    return sorted(hosts)
+
+
+def version_entry(vdir: Path, hosts_cache: dict | None = None) -> dict | None:
+    """One version's row in index.json, from its archive.json and manifest.json.
+
+    remote_hosts is computed from the CSS when it's on disk and cached by
+    sha256 in hosts_cache; otherwise (CI's sparse checkout) the cache is used.
+    """
     meta = read_json(vdir / "archive.json", None)
     if not meta:
         return None
@@ -1182,6 +1212,20 @@ def version_entry(vdir: Path) -> dict | None:
             manifest = None
         if isinstance(manifest, dict) and isinstance(manifest.get("minAppVersion"), str):
             entry["min_app_version"] = manifest["minAppVersion"]
+    if hosts_cache is not None:
+        sha = files[css]
+        path = vdir / css
+        if path.exists():
+            hosts = remote_hosts(path.read_bytes())
+            if hosts:
+                hosts_cache[sha] = hosts
+            else:
+                hosts_cache.pop(sha, None)
+        else:
+            hosts = hosts_cache.get(sha)
+        if hosts:
+            entry["remote_hosts"] = hosts
+        hosts_cache.setdefault("__used__", set()).add(sha)
     source = meta.get("source", {})
     if source.get("type"):
         entry["source"] = source["type"]
@@ -1199,6 +1243,7 @@ def write_api_index(registry: dict, state: dict) -> None:
     Bump "schema" on breaking changes.
     """
     excluded = load_excluded()
+    hosts_cache = read_json(REMOTE_HOSTS_FILE, {})
     themes = {}
     for tid, t in registry["themes"].items():
         if is_excluded(tid, t, excluded):
@@ -1208,7 +1253,7 @@ def write_api_index(registry: dict, state: dict) -> None:
             continue
         versions = []
         for vdir in sorted((p for p in d.iterdir() if p.is_dir()), key=lambda p: version_key(p.name)):
-            entry = version_entry(vdir)
+            entry = version_entry(vdir, hosts_cache)
             if entry:
                 versions.append(entry)
         if not versions:
@@ -1231,6 +1276,11 @@ def write_api_index(registry: dict, state: dict) -> None:
             "versions": versions,
         }
         themes[tid] = {k: v for k, v in theme.items() if v is not None}
+    used = hosts_cache.pop("__used__", set())
+    hosts_cache = {k: hosts_cache[k] for k in sorted(hosts_cache) if k in used}
+    text = json.dumps(hosts_cache, indent=0, sort_keys=True) + "\n"
+    if not REMOTE_HOSTS_FILE.exists() or REMOTE_HOSTS_FILE.read_text() != text:
+        REMOTE_HOSTS_FILE.write_text(text)
     data = {
         "schema": 1,
         "generated_from_date": registry.get("generated_from_date"),
