@@ -144,7 +144,7 @@
 <td width="33%" valign="top"><a href="../themes/static-aurora"><img src="../themes/static-aurora/screenshot.png" alt="Static Aurora" width="100%" loading="lazy"></a><br><a href="../themes/static-aurora"><b>Static Aurora</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/steam"><img src="../themes/steam/screenshot.png" alt="steam" width="100%" loading="lazy"></a><br><a href="../themes/steam"><b>steam</b></a></td>
+<td width="33%" valign="top"><a href="../themes/steam"><img src="../themes/steam/screenshot.png" alt="steam" width="100%" loading="lazy"></a><br><a href="../themes/steam"><b>steam</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/steampunk-foundry"><img src="../themes/steampunk-foundry/screenshot.png" alt="Steampunk Foundry" width="100%" loading="lazy"></a><br><a href="../themes/steampunk-foundry"><b>Steampunk Foundry</b></a></td>
 <td width="33%" valign="top"><a href="../themes/still"><img src="../themes/still/screenshot.png" alt="Still" width="100%" loading="lazy"></a><br><a href="../themes/still"><b>Still</b></a></td>
 </tr>
