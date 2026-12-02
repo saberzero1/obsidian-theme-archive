@@ -15,35 +15,36 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ignorance"><img src="../themes/ignorance/screenshot.png" alt="Ignorance" width="100%" loading="lazy"></a><br><a href="../themes/ignorance"><b>Ignorance</b></a></td>
+<td width="33%" valign="top"><a href="../themes/illusion"><img src="../themes/illusion/screenshot.png" alt="Illusion" width="100%" loading="lazy"></a><br><a href="../themes/illusion"><b>Illusion</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/imperium"><img src="../themes/imperium/screenshot.png" alt="Imperium" width="100%" loading="lazy"></a><br><a href="../themes/imperium"><b>Imperium</b></a></td>
-<td width="33%" valign="top"><a href="../themes/improved-potato"><img src="../themes/improved-potato/screenshot.png" alt="Improved Potato" width="100%" loading="lazy"></a><br><a href="../themes/improved-potato"><b>Improved Potato</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/improved-potato"><img src="../themes/improved-potato/screenshot.png" alt="Improved Potato" width="100%" loading="lazy"></a><br><a href="../themes/improved-potato"><b>Improved Potato</b></a></td>
 <td width="33%" valign="top"><a href="../themes/incident-review"><img src="../themes/incident-review/screenshot.jpg" alt="Incident Review" width="100%" loading="lazy"></a><br><a href="../themes/incident-review"><b>Incident Review</b></a></td>
 <td width="33%" valign="top"><a href="../themes/infosecwarrior-ui"><img src="../themes/infosecwarrior-ui/screenshot.png" alt="Infosecwarrior UI" width="100%" loading="lazy"></a><br><a href="../themes/infosecwarrior-ui"><b>Infosecwarrior UI</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ink"><img src="../themes/ink/screenshot.png" alt="Ink" width="100%" loading="lazy"></a><br><a href="../themes/ink"><b>Ink</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ink"><img src="../themes/ink/screenshot.png" alt="Ink" width="100%" loading="lazy"></a><br><a href="../themes/ink"><b>Ink</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/ink-journal"><img src="../themes/ink-journal/screenshot.png" alt="Ink Journal" width="100%" loading="lazy"></a><br><a href="../themes/ink-journal"><b>Ink Journal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ink-paper"><img src="../themes/ink-paper/screenshot.png" alt="Ink Paper" width="100%" loading="lazy"></a><br><a href="../themes/ink-paper"><b>Ink Paper</b></a></td>
-<td width="33%" valign="top"><a href="../themes/inkblade"><img src="../themes/inkblade/screenshot.png" alt="Inkblade" width="100%" loading="lazy"></a><br><a href="../themes/inkblade"><b>Inkblade</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/inkblade"><img src="../themes/inkblade/screenshot.png" alt="Inkblade" width="100%" loading="lazy"></a><br><a href="../themes/inkblade"><b>Inkblade</b></a></td>
 <td width="33%" valign="top"><a href="../themes/inkstone"><img src="../themes/inkstone/screenshot.png" alt="Inkstone" width="100%" loading="lazy"></a><br><a href="../themes/inkstone"><b>Inkstone</b></a></td>
 <td width="33%" valign="top"><a href="../themes/inlay"><img src="../themes/inlay/screenshot.png" alt="Inlay" width="100%" loading="lazy"></a><br><a href="../themes/inlay"><b>Inlay</b></a></td>
-<td width="33%" valign="top"><a href="../themes/inscriptum"><img src="../themes/inscriptum/screenshot.png" alt="Inscriptum" width="100%" loading="lazy"></a><br><a href="../themes/inscriptum"><b>Inscriptum</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/inscriptum"><img src="../themes/inscriptum/screenshot.png" alt="Inscriptum" width="100%" loading="lazy"></a><br><a href="../themes/inscriptum"><b>Inscriptum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ion"><img src="../themes/ion/screenshot.png" alt="ion" width="100%" loading="lazy"></a><br><a href="../themes/ion"><b>ion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/iridium"><img src="../themes/iridium/screenshot.png" alt="Iridium" width="100%" loading="lazy"></a><br><a href="../themes/iridium"><b>Iridium</b></a></td>
-<td width="33%" valign="top"><a href="../themes/isinglass"><img src="../themes/isinglass/screenshot.png" alt="Isinglass" width="100%" loading="lazy"></a><br><a href="../themes/isinglass"><b>Isinglass</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/isinglass"><img src="../themes/isinglass/screenshot.png" alt="Isinglass" width="100%" loading="lazy"></a><br><a href="../themes/isinglass"><b>Isinglass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/islands"><img src="../themes/islands/screenshot.png" alt="Islands" width="100%" loading="lazy"></a><br><a href="../themes/islands"><b>Islands</b></a></td>
 <td width="33%" valign="top"><a href="../themes/istari"><img src="../themes/istari/screenshot.png" alt="Istari" width="100%" loading="lazy"></a><br><a href="../themes/istari"><b>Istari</b></a></td>
-<td width="33%" valign="top"><a href="../themes/its-theme"><img src="../themes/its-theme/screenshot.png" alt="ITS Theme" width="100%" loading="lazy"></a><br><a href="../themes/its-theme"><b>ITS Theme</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/its-theme"><img src="../themes/its-theme/screenshot.png" alt="ITS Theme" width="100%" loading="lazy"></a><br><a href="../themes/its-theme"><b>ITS Theme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ivory-garden"><img src="../themes/ivory-garden/screenshot.png" alt="Ivory Garden" width="100%" loading="lazy"></a><br><a href="../themes/ivory-garden"><b>Ivory Garden</b></a></td>
 </tr>
 </table>

@@ -701,7 +701,9 @@ def image_ext(path: str, data: bytes) -> str | None:
     return None
 
 
-def store_screenshot(archive: "Archive", tid: str, repo: str, path: str, data: bytes) -> bool:
+def store_screenshot(
+    archive: "Archive", tid: str, repo: str, path: str, data: bytes, extra: dict | None = None
+) -> bool:
     """Keep only the latest screenshot per theme: themes/<id>/screenshot.<ext>."""
     ext = image_ext(path, data)
     if not ext:
@@ -731,6 +733,7 @@ def store_screenshot(archive: "Archive", tid: str, repo: str, path: str, data: b
                 "url": f"https://github.com/{repo}/blob/HEAD/{path}",
                 "sha256": digest,
                 "archived_at": now_iso(),
+                **(extra or {}),
             },
         )
         return True
@@ -763,19 +766,38 @@ def manifest_version(data: bytes | None) -> str | None:
     return None
 
 
-def archive_repo_git(repo_dir: Path, tid: str, repo: str, branches: list[str], archive: Archive) -> int:
-    """Archive one snapshot per manifest version (plus legacy obsidian.css states)."""
-    revs = ["HEAD"]
-    for b in branches:
-        if git("rev-parse", "--verify", "-q", f"refs/heads/{b}", cwd=repo_dir, check=False).strip():
-            revs.append(f"refs/heads/{b}")
+def archive_repo_git(
+    repo_dir: Path,
+    tid: str,
+    repo: str,
+    branches: list[str],
+    archive: Archive,
+    revs: list[str] | None = None,
+    source_extra: dict | None = None,
+    allow=None,
+) -> int:
+    """Archive one snapshot per manifest version (plus legacy obsidian.css states).
+
+    `revs` overrides the revisions to walk (default: HEAD plus `branches`),
+    `allow(commit, ts, people)` filters commits, where `people` is
+    (author name, author email, committer name, committer email); it is used
+    when recovering from forks. `source_extra` is merged into each version's
+    source.
+    """
+    if revs is None:
+        revs = ["HEAD"]
+        for b in branches:
+            if git("rev-parse", "--verify", "-q", f"refs/heads/{b}", cwd=repo_dir, check=False).strip():
+                revs.append(f"refs/heads/{b}")
     log_out = git(
-        "log", "--format=%H %ct", "--no-renames", *revs, "--", *TRACKED_FILES, cwd=repo_dir, check=False
-    ).decode()
+        "log", "--format=%H%x00%ct%x00%an%x00%ae%x00%cn%x00%ce", "--no-renames", *revs, "--", *TRACKED_FILES,
+        cwd=repo_dir, check=False,
+    ).decode("utf-8", "replace")
     commits = []
     for line in log_out.splitlines():
-        h, ts = line.split()
-        commits.append((h, int(ts)))
+        h, ts, *people = line.split("\0")
+        if allow is None or allow(h, int(ts), tuple(people)):
+            commits.append((h, int(ts)))
     if not commits:
         return 0
 
@@ -821,7 +843,7 @@ def archive_repo_git(repo_dir: Path, tid: str, repo: str, branches: list[str], a
                 data = reader.read(oid)
                 if data is not None:
                     files[f] = data
-        source = {"type": "commit", "repo": repo, "commit": h, "date": iso(ts)}
+        source = {"type": "commit", "repo": repo, "commit": h, "date": iso(ts), **(source_extra or {})}
         if archive.store(tid, version, source, files):
             count += 1
     reader.close()

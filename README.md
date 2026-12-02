@@ -103,6 +103,31 @@ python3 scripts/archive.py fetch --only minimal kepano/flexoki-obsidian
 python3 scripts/archive.py fetch --full   # re-scan every repo
 ```
 
+### Recovering lost themes
+
+`scripts/recover.py` targets themes whose repositories are all gone. It tries
+two sources:
+
+- **Software Heritage**, which archives public GitHub repositories. With
+  `SWH_TOKEN` set (a free account's API token), it walks the repository's full
+  history through the API. Without a token it falls back to Software
+  Heritage's vault download, and failing that, to the latest archived state.
+- **Surviving forks.** When a repository is deleted, GitHub turns its forks
+  into ordinary repositories, so candidates are found by name and checked by
+  content. Only commits authored or committed by the original owner are used,
+  never the fork owner's own changes.
+
+Recovered versions follow the same one-snapshot-per-version rules. Their
+`archive.json` source records `recovered_from` (`software-heritage` or
+`github-fork`, with the fork's name). Attempts are logged in
+`state/recovery.json`; re-runs skip repositories that were already tried
+unless you pass `--retry`.
+
+```sh
+export GITHUB_TOKEN=$(gh auth token) SWH_TOKEN="$(cat ~/.config/swh/token)"
+python3 scripts/recover.py
+```
+
 `scripts/import_quartz_themes.py [path]` is a one-off import of the raw theme
 snapshots in the quartz-themes repository's history and theme cache.
 
