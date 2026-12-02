@@ -1,0 +1,391 @@
+/* Static Aurora — an Obsidian theme by AshOtis, after the "Aurora" look of Static FM.
+ * Warm dark glass over slowly drifting glows (dark), and Daylight: flat warm beige (light). Classic 2000 is an opt-in light style.
+ * Optional settings via the Style Settings plugin. With Static FM 2.1+ playing, the glows take on your noise colours. */
+
+/* @settings
+name: Static Aurora
+id: static-aurora
+settings:
+  -
+    id: sa-still
+    title: Still background
+    description: Stop the glows drifting.
+    type: class-toggle
+    default: false
+    addCommand: true
+  -
+    id: sa-no-grain
+    title: Turn off film grain
+    description: A faint grain over the glows hides banding (visible steps in the colour fades). Turn it off for perfectly clean colour.
+    type: class-toggle
+    default: false
+  -
+    id: sa-glow
+    title: Glow strength
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 1.6
+    step: 0.1
+  -
+    id: sa-accent
+    title: Accent colour
+    type: class-select
+    allowEmpty: false
+    default: sa-accent-amber
+    options:
+      - label: Amber
+        value: sa-accent-amber
+      - label: Rose
+        value: sa-accent-rose
+      - label: Sea
+        value: sa-accent-sea
+  -
+    id: sa-classic
+    title: Light mode - Classic 2000
+    description: Swap light mode for the Windows 2000 look (silver bevels, Tahoma, navy title bars).
+    type: class-toggle
+    default: false
+*/
+
+/* ---------- glow colours ----------
+ * Registered so they fade smoothly. Static FM (2.1+) and Aurora MP3 (1.1+) set --sa-c1..3 on <body>
+ * while it plays, so the glows take on the colours of your noise; otherwise these defaults apply. */
+@property --sa-c1 { syntax: '<color>'; inherits: true; initial-value: rgb(236, 72, 153); }
+@property --sa-c2 { syntax: '<color>'; inherits: true; initial-value: rgb(249, 115, 22); }
+@property --sa-c3 { syntax: '<color>'; inherits: true; initial-value: rgb(180, 83, 9); }
+@property --sa-c4 { syntax: '<color>'; inherits: true; initial-value: rgb(99, 60, 140); }
+body {
+  --sa-glow: 1;
+  transition: --sa-c1 3s ease, --sa-c2 3s ease, --sa-c3 3s ease;
+}
+
+.theme-dark {
+  --sa-base: #120e0b;
+  --accent-h: 34; --accent-s: 100%; --accent-l: 68%;   /* #ffb95c */
+  --background-primary: rgba(22, 17, 13, 0.70);
+  --background-primary-alt: rgba(30, 23, 18, 0.72);
+  --background-secondary: rgba(16, 12, 10, 0.62);
+  --background-secondary-alt: rgba(26, 20, 16, 0.70);
+  --background-modifier-border: rgba(241, 229, 216, 0.10);
+  --background-modifier-border-hover: rgba(241, 229, 216, 0.18);
+  --background-modifier-border-focus: rgba(255, 185, 92, 0.45);
+  --background-modifier-hover: rgba(241, 229, 216, 0.06);
+  --background-modifier-active-hover: rgba(255, 185, 92, 0.14);
+  --background-modifier-form-field: rgba(255, 255, 255, 0.05);
+  --background-modifier-cover: rgba(10, 7, 5, 0.6);
+  --text-normal: #f1e5d8;
+  --text-muted: #cdbba8;
+  --text-faint: #9c8a78;
+  --text-on-accent: #3d2400;
+  --text-selection: rgba(255, 185, 92, 0.24);
+  --text-highlight-bg: rgba(255, 185, 92, 0.28);
+  --interactive-normal: rgba(255, 255, 255, 0.07);
+  --interactive-hover: rgba(255, 255, 255, 0.11);
+  --divider-color: rgba(241, 229, 216, 0.08);
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-container-background: transparent;
+  --ribbon-background: rgba(14, 10, 8, 0.55);
+  --ribbon-background-collapsed: rgba(14, 10, 8, 0.55);
+  --code-background: rgba(0, 0, 0, 0.28);
+  --code-normal: #f1e5d8;
+  --blockquote-border-color: rgba(255, 185, 92, 0.55);
+  --table-header-background: rgba(255, 255, 255, 0.04);
+  --h1-color: #ffd7a8; --h2-color: #ffc98a; --h3-color: #f6b97a; --h4-color: #eaa98a; --h5-color: #e39aa8; --h6-color: #cdbba8;
+  --tag-background: rgba(236, 72, 153, 0.14); --tag-color: #f5a3c7; --tag-border-color: rgba(236, 72, 153, 0.22);
+  --scrollbar-thumb-bg: rgba(241, 229, 216, 0.14);
+  --scrollbar-active-thumb-bg: rgba(241, 229, 216, 0.24);
+  --sa-glow-alpha: 0.55;
+}
+
+/* accent choices (Style Settings) */
+.theme-dark.sa-accent-rose { --accent-h: 330; --accent-s: 85%; --accent-l: 72%; --text-on-accent: #3d0a22; }
+.theme-dark.sa-accent-sea  { --accent-h: 172; --accent-s: 60%; --accent-l: 58%; --text-on-accent: #04241f; }
+
+/* ---------- the aurora ---------- */
+body.theme-dark, body.theme-light { background-color: var(--sa-base); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: calc(var(--sa-glow-alpha) * var(--sa-glow));
+  background:
+    radial-gradient(38% 34% at 22% 28%, color-mix(in srgb, var(--sa-c1) 90%, transparent), transparent 70%),
+    radial-gradient(42% 38% at 78% 36%, color-mix(in srgb, var(--sa-c2) 85%, transparent), transparent 70%),
+    radial-gradient(40% 36% at 46% 82%, color-mix(in srgb, var(--sa-c3) 90%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 86% 86%, color-mix(in srgb, var(--sa-c4) 80%, transparent), transparent 70%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+body::before { animation: sa-drift 80s ease-in-out infinite alternate; }
+body.sa-still::before { animation: none; }
+@keyframes sa-drift {
+  0%   { transform: translate3d(-5%, -3%, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(3%, 4%, 0) rotate(6deg) scale(1.06); }
+  100% { transform: translate3d(6%, -2%, 0) rotate(-4deg) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+/* a whisper of film grain over the glows: breaks up the visible steps (banding) in the soft gradients */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body.sa-no-grain::after { display: none; }
+.app-container { position: relative; z-index: 1; }
+
+/* ---------- glass details ---------- */
+/* the right sidebar's tab bar (plugin icons) matches the dark top of the player panels below it */
+.theme-dark .mod-right-split .workspace-tab-header-container {
+  background-color: color-mix(in srgb, var(--sa-c1) 5%, #101216);
+}
+
+.workspace-split.mod-root .view-content,
+.workspace-leaf-content[data-type="markdown"] .view-content { background: transparent; }
+.workspace-tab-header.is-active { border-radius: 10px 10px 0 0; }
+.modal, .menu, .suggestion-container, .prompt {
+  background-color: color-mix(in srgb, var(--sa-base) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+}
+.menu-item.selected:not(.is-disabled):not(.is-label), .suggestion-item.is-selected { border-radius: 8px; }
+
+/* headings: a little warmth, no heavy weights */
+.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-header-1 { letter-spacing: -0.01em; }
+
+/* checkboxes and buttons use the accent */
+.mod-cta, button.mod-cta { border-radius: 10px; }
+input[type="checkbox"]:checked { background-color: var(--interactive-accent); border-color: var(--interactive-accent); }
+
+/* callouts sit on glass too */
+.callout { background-color: rgba(var(--callout-color), 0.08); border: 1px solid rgba(var(--callout-color), 0.18); border-radius: 12px; }
+
+/* ---------- light: Daylight ----------
+ * Flat warm beige: solid panels, no glow, no glass. */
+.theme-light {
+  --sa-base: #e3dfd4;
+  --accent-h: 26; --accent-s: 90%; --accent-l: 33%;   /* amber */
+  --background-primary: #e3dfd4;
+  --background-primary-alt: #dad6ca;
+  --background-secondary: #e3dfd4;
+  --background-secondary-alt: #dad6ca;
+  --background-modifier-border: rgba(60, 55, 40, 0.12);
+  --background-modifier-border-hover: rgba(60, 55, 40, 0.20);
+  --background-modifier-border-focus: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.45);
+  --background-modifier-hover: rgba(60, 55, 40, 0.05);
+  --background-modifier-active-hover: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+  --background-modifier-form-field: #f3f1ea;
+  --background-modifier-cover: rgba(227, 223, 212, 0.70);
+  --text-normal: #3b352c;
+  --text-muted: #6b6055;
+  --text-faint: #776c5f;
+  --text-on-accent: #ffffff;
+  --text-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.22);
+  --text-highlight-bg: rgba(251, 191, 36, 0.40);
+  --interactive-normal: #ebe8df;
+  --interactive-hover: #f4f2ec;
+  --divider-color: rgba(60, 55, 40, 0.09);
+  --titlebar-background: #d7d3c8;
+  --titlebar-background-focused: #d7d3c8;
+  --tab-container-background: #d7d3c8;
+  --ribbon-background: #d7d3c8;
+  --ribbon-background-collapsed: #d7d3c8;
+  --code-background: rgba(60, 55, 40, 0.06);
+  --code-normal: #3b352c;
+  --blockquote-border-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.6);
+  --table-header-background: rgba(60, 55, 40, 0.04);
+  --h1-color: #3b352c; --h2-color: #463e33; --h3-color: #9a4507; --h4-color: #4a3f34; --h5-color: #6b6055; --h6-color: #857a6d;
+  --tag-background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.10); --tag-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); --tag-border-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.22);
+  --scrollbar-thumb-bg: rgba(60, 55, 40, 0.18);
+  --scrollbar-active-thumb-bg: rgba(60, 55, 40, 0.30);
+  --sa-glow-alpha: 0;
+}
+.theme-light.sa-accent-rose { --accent-h: 333; --accent-s: 78%; --accent-l: 40%; --h3-color: #a3154f; }
+.theme-light.sa-accent-sea  { --accent-h: 175; --accent-s: 77%; --accent-l: 22%; --h3-color: #0b5f58; }
+
+/* right sidebar tab bar: frosted, so the glow runs edge to edge */
+.theme-light .workspace-tab-header-container,
+.theme-light .mod-right-split .workspace-tab-header-container {
+  background-color: #d7d3c8;
+}
+/* callouts: an accent edge on light glass */
+.theme-light .callout { background-color: rgba(250, 249, 244, 0.60); border-left: 3px solid rgba(var(--callout-color), 0.85); }
+.theme-light .mod-cta, .theme-light button.mod-cta { color: var(--text-on-accent); }
+
+/* the vault switcher at the bottom of the left sidebar matches the frame */
+.theme-light .workspace-sidedock-vault-profile { background-color: #d7d3c8; }
+
+/* flat: no glows, no grain, solid dialogs */
+body.theme-light::before, body.theme-light::after { display: none; }
+.theme-light .modal, .theme-light .menu, .theme-light .suggestion-container, .theme-light .prompt {
+  background-color: #efede5;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- optional: Windows 2000 classic (light mode, Style Settings toggle) ----------
+ * Silver 3D panels, Tahoma, navy title bars. No drifting glows; when a player is colouring
+ * the theme, the title-bar gradient takes its colours instead. */
+body.theme-light.sa-classic {
+  --sa-base: #3a6ea5;
+  --w2k-face: #d4d0c8;
+  --w2k-hi: #ffffff;
+  --w2k-light: #e8e6e1;
+  --w2k-shadow: #808080;
+  --w2k-dark: #404040;
+  --w2k-title-a: #0a246a;
+  --w2k-title-b: #a6caf0;
+  --w2k-raised: inset -1px -1px var(--w2k-dark), inset 1px 1px var(--w2k-hi), inset -2px -2px var(--w2k-shadow), inset 2px 2px var(--w2k-light);
+  --w2k-sunken: inset 1px 1px var(--w2k-shadow), inset -1px -1px var(--w2k-hi), inset 2px 2px var(--w2k-dark), inset -2px -2px var(--w2k-light);
+  --font-interface-theme: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+  --accent-h: 224; --accent-s: 83%; --accent-l: 23%;   /* #0a246a */
+  --background-primary: #ffffff;
+  --background-primary-alt: #f4f3ef;
+  --background-secondary: var(--w2k-face);
+  --background-secondary-alt: #c9c5bc;
+  --background-modifier-border: var(--w2k-shadow);
+  --background-modifier-border-hover: var(--w2k-dark);
+  --background-modifier-border-focus: #0a246a;
+  --background-modifier-hover: rgba(10, 36, 106, 0.08);
+  --background-modifier-active-hover: rgba(10, 36, 106, 0.14);
+  --background-modifier-form-field: #ffffff;
+  --text-normal: #000000;
+  --text-muted: #404040;
+  --text-faint: #808080;
+  --text-on-accent: #ffffff;
+  --text-selection: rgba(10, 36, 106, 0.25);
+  --text-highlight-bg: #ffff80;
+  --interactive-normal: var(--w2k-face);
+  --interactive-hover: #dedbd3;
+  --divider-color: var(--w2k-shadow);
+  --titlebar-background: var(--w2k-face);
+  --titlebar-background-focused: var(--w2k-face);
+  --tab-container-background: var(--w2k-face);
+  --ribbon-background: var(--w2k-face);
+  --ribbon-background-collapsed: var(--w2k-face);
+  --code-background: #f4f3ef;
+  --blockquote-border-color: #0a246a;
+  --h1-color: #0a246a; --h2-color: #0a246a; --h3-color: #000000; --h4-color: #000000; --h5-color: #404040; --h6-color: #404040;
+  --tag-background: #ece9d8; --tag-color: #0a246a; --tag-border-color: var(--w2k-shadow);
+  --radius-s: 0; --radius-m: 0; --radius-l: 0; --radius-xl: 0;
+  --sa-glow-alpha: 0;
+}
+body.theme-light.sa-classic.sa-accent-rose { --accent-h: 330; --accent-s: 70%; --accent-l: 32%; --w2k-title-a: #800040; --w2k-title-b: #e8a0c8; }
+body.theme-light.sa-classic.sa-accent-sea  { --accent-h: 180; --accent-s: 100%; --accent-l: 25%; --w2k-title-a: #008080; --w2k-title-b: #a0e0e0; }
+/* a player is colouring the theme: the title bars follow it */
+body.theme-light.sa-classic[data-sa-owner] { --w2k-title-a: color-mix(in srgb, var(--sa-c1) 70%, #000); --w2k-title-b: color-mix(in srgb, var(--sa-c2) 55%, #fff); }
+
+body.theme-light.sa-classic::before { display: none; }
+body.theme-light.sa-classic .workspace-split.mod-root .view-content,
+body.theme-light.sa-classic .workspace-leaf-content[data-type="markdown"] .view-content { background: var(--background-primary); }
+body.theme-light.sa-classic .workspace-tab-header.is-active {
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--w2k-title-a), var(--w2k-title-b));
+  color: #ffffff;
+  font-weight: bold;
+}
+body.theme-light.sa-classic .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body.theme-light.sa-classic .workspace-tab-header.is-active .workspace-tab-header-inner-icon { color: #ffffff; }
+body.theme-light.sa-classic .workspace-tab-header.is-active::before,
+body.theme-light.sa-classic .workspace-tab-header.is-active::after { display: none; }
+body.theme-light.sa-classic .view-header { background: var(--w2k-face); box-shadow: var(--w2k-raised); }
+body.theme-light.sa-classic .workspace-leaf.mod-active .view-header { background: linear-gradient(90deg, var(--w2k-title-a), var(--w2k-title-b)); }
+body.theme-light.sa-classic .workspace-leaf.mod-active .view-header-title,
+body.theme-light.sa-classic .workspace-leaf.mod-active .view-header-breadcrumb,
+body.theme-light.sa-classic .workspace-leaf.mod-active .view-header .clickable-icon { color: #ffffff; }
+body.theme-light.sa-classic button:not(.clickable-icon),
+body.theme-light.sa-classic .mod-cta,
+body.theme-light.sa-classic button.mod-cta {
+  background: var(--w2k-face);
+  color: #000000;
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--w2k-raised);
+}
+body.theme-light.sa-classic button:not(.clickable-icon):active { box-shadow: var(--w2k-sunken); }
+body.theme-light.sa-classic input[type="text"], body.theme-light.sa-classic input[type="search"], body.theme-light.sa-classic input[type="number"],
+body.theme-light.sa-classic textarea, body.theme-light.sa-classic select, body.theme-light.sa-classic .dropdown {
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--w2k-sunken);
+  background-color: #ffffff;
+}
+body.theme-light.sa-classic .modal, body.theme-light.sa-classic .menu, body.theme-light.sa-classic .suggestion-container, body.theme-light.sa-classic .prompt {
+  background-color: var(--w2k-face);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--w2k-raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+body.theme-light.sa-classic .menu-item.selected:not(.is-disabled):not(.is-label),
+body.theme-light.sa-classic .suggestion-item.is-selected { border-radius: 0; background-color: #0a246a; color: #ffffff; }
+body.theme-light.sa-classic .callout { border-radius: 0; background-color: #ffffe1; border: 1px solid #000000; }
+body.theme-light.sa-classic ::-webkit-scrollbar { width: 16px; height: 16px; background: #e8e6e1; }
+body.theme-light.sa-classic ::-webkit-scrollbar-thumb { background: var(--w2k-face); border-radius: 0; box-shadow: var(--w2k-raised); }
+body.theme-light.sa-classic .mod-right-split .workspace-tab-header-container { background-color: var(--w2k-face); }
+
+/* Aurora Clock's "glow behind notes" is built for dark mode; on light, keep the notes flat. */
+body.theme-light.ac-notes .workspace-leaf-content[data-type="markdown"]::before,
+body.theme-light.ac-notes .workspace-leaf-content[data-type="markdown"]::after { display: none; }
+
+/* Board plugins (Repo Board, Daily Board, Writers Board, vDocs) paint their own dark background for dark mode.
+ * On light, drop it and use the same flat beige as the sidebars. */
+body.theme-light .rb-bg-host::before, body.theme-light .rb-bg-host::after,
+body.theme-light .db-bg-host::before, body.theme-light .db-bg-host::after,
+body.theme-light .wb-bg-host::before, body.theme-light .wb-bg-host::after,
+body.theme-light .vdo-bg-host::before, body.theme-light .vdo-bg-host::after { display: none; }
+body.theme-light .rb-bg-host, body.theme-light .db-bg-host,
+body.theme-light .wb-bg-host, body.theme-light .vdo-bg-host { background-color: var(--background-secondary); }
+
+/* Board accents: in light mode the boards use the theme accent (amber, rose or sea), not the colours of whatever is playing */
+body.theme-light .db-bg-aurora, body.theme-light .rb-bg-aurora, body.theme-light .wb-bg-aurora, body.theme-light .vdo-bg-aurora {
+  --sa-ac: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --sa-ac-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 14%));
+  --sa-ac-text: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 8%));
+  --db-a1: var(--sa-ac); --db-a2: var(--sa-ac-2); --db-a3: var(--sa-ac); --db-a4: var(--sa-ac-2);
+  --rb-a1: var(--sa-ac); --rb-a2: var(--sa-ac-2); --rb-a3: var(--sa-ac); --rb-a4: var(--sa-ac-2);
+  --wb-a1: var(--sa-ac); --wb-a2: var(--sa-ac-2); --wb-a3: var(--sa-ac); --wb-a4: var(--sa-ac-2);
+  --vdo-a1: var(--sa-ac); --vdo-a2: var(--sa-ac-2); --vdo-a3: var(--sa-ac); --vdo-a4: var(--sa-ac-2);
+}
+/* accent text that the boards lighten with white (made for dark) becomes a darker accent on beige */
+body.theme-light .db-bg-aurora .db-day.is-today .db-dn, body.theme-light .db-bg-aurora .db-entry.is-today a.db-etitle,
+body.theme-light .db-bg-aurora .db-prompt, body.theme-light .db-prompt,
+body.theme-light .rb-bg-aurora .rb-sync .rb-busy { color: var(--sa-ac-text, var(--text-accent)); }
+
+/* Board cards: a beige midway between the page and the frame */
+body.theme-light .rb-bg-host .rb-card, body.theme-light .rb-bg-host .rb-stat, body.theme-light .rb-bg-host .rb-panel,
+body.theme-light .wb-bg-host .wb-card, body.theme-light .wb-bg-host .wb-stat,
+body.theme-light .db-bg-host .db-day:not(.is-empty):not(.is-future), body.theme-light .db-bg-host .db-stat,
+body.theme-light .db-bg-host .db-entry, body.theme-light .db-bg-host .db-tday {
+  background: #d7d3c8;
+  border: 1px solid rgba(60, 55, 40, 0.12);
+  box-shadow: none;
+}
+
+/* Writers Board: the writing area is a light beige, a step lighter than the page, so it reads as paper on the card */
+body.theme-light .wb textarea.wb-box, body.theme-light .wb .wb-done { background: #ebe8de; color: var(--text-normal); border: 1px solid rgba(60, 55, 40, 0.12); }
+body.theme-light .wb .wb-done-t { color: var(--text-normal); }
+
+/* Writers Board: its gold and green are pastels made for dark; deepen them so they read on beige */
+body.theme-light .wb, body.theme-light .modal.wb-ach-modal { --wb-gold: #7d5200; --wb-ok: #17643e; }
+
+/* Tabs: let the tab strip use the full width. (A leftover snippet caps it at 200px, so tabs shrink to "Re...", "Da..." far too early.) */
+body .workspace-tab-header-container-inner { max-width: none !important; }
+
+/* Left and right sidebar panels: the same mid beige as the board cards */
+body.theme-light:not(.sa-classic) .workspace-split.mod-left-split,
+body.theme-light:not(.sa-classic) .workspace-split.mod-right-split { --background-secondary: #d7d3c8; background-color: #d7d3c8; }
+
+/* Frame edges: the lines between panels use the same tone as the top and left frame borders */
+body.theme-light:not(.sa-classic) .workspace-leaf-resize-handle { --divider-color: #bdb9ad; }

@@ -1,0 +1,630 @@
+/* ==========================================================================
+   VOID INK — um tema para Obsidian
+   Escuro como o vazio, com um brilho violeta no horizonte de eventos.
+   https://github.com/Phones/void-ink-theme  ·  Licença GPL-3.0
+
+   • Ícones de pasta (fechada / aberta) e pastas especiais
+   • Ícone + cor por tipo de arquivo na árvore
+   • Etiqueta com a extensão do arquivo (inclusive "md" nas notas)
+   • Variante escura e clara
+   • Opções via plugin Style Settings (opcional)
+
+   Ícones desenhados no estilo Lucide (licença ISC).
+   ========================================================================== */
+
+/* @settings
+name: Void Ink
+id: void-ink
+settings:
+  -
+    id: voidink-tree
+    title: Árvore de arquivos
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: voidink-hide-badges
+    title: Esconder etiquetas de extensão
+    description: Remove as etiquetas (md, pdf, png...) ao lado dos nomes
+    type: class-toggle
+    default: false
+  -
+    id: voidink-hide-md-badge
+    title: Esconder etiqueta "md" das notas
+    description: Mostra etiqueta só para arquivos que não são notas
+    type: class-toggle
+    default: false
+  -
+    id: voidink-mono-icons
+    title: Ícones monocromáticos
+    description: Todos os ícones e etiquetas na mesma cor neutra
+    type: class-toggle
+    default: false
+  -
+    id: voidink-hide-icons
+    title: Esconder ícones
+    type: class-toggle
+    default: false
+  -
+    id: voidink-icon-size
+    title: Tamanho dos ícones
+    type: variable-number-slider
+    default: 15
+    min: 12
+    max: 20
+    step: 1
+    format: px
+  -
+    id: voidink-ambience
+    title: Atmosfera
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: voidink-violet
+    title: Modo violeta
+    description: Fundo com toque violeta e notas e títulos em violeta (o visual original). Desligado, o tema fica neutro e o violeta aparece só nos destaques
+    type: class-toggle
+    default: false
+  -
+    id: voidink-no-glow
+    title: Desligar brilhos
+    description: Remove o glow de títulos, item ativo e o "buraco negro" da aba vazia
+    type: class-toggle
+    default: false
+*/
+
+/* --------------------------------------------------------------------------
+   1. Ícones (máscaras SVG — a cor vem de background-color)
+   -------------------------------------------------------------------------- */
+body {
+  --voidink-icon-size: 15px;
+
+  --voidink-i-folder: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/></svg>");
+  --voidink-i-folder-open: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/></svg>");
+
+  --voidink-i-file: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/></svg>");
+  --voidink-i-note: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>");
+  --voidink-i-draw: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z'/><path d='m15 5 4 4'/></svg>");
+  --voidink-i-canvas: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='7' height='9' x='3' y='3' rx='1'/><rect width='7' height='5' x='14' y='3' rx='1'/><rect width='7' height='9' x='14' y='12' rx='1'/><rect width='7' height='5' x='3' y='16' rx='1'/></svg>");
+  --voidink-i-base: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5v14a9 3 0 0 0 18 0V5'/><path d='M3 12a9 3 0 0 0 18 0'/></svg>");
+  --voidink-i-pdf: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>");
+  --voidink-i-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/></svg>");
+  --voidink-i-audio: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>");
+  --voidink-i-video: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4'/></svg>");
+  --voidink-i-code: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m16 18 6-6-6-6'/><path d='m8 6-6 6 6 6'/></svg>");
+  --voidink-i-data: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1'/><path d='M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1'/></svg>");
+  --voidink-i-table: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='3' rx='2'/><path d='M12 3v18M3 9h18M3 15h18'/></svg>");
+  --voidink-i-doc: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M8 13h8M8 17h5'/></svg>");
+  --voidink-i-archive: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='5' x='2' y='3' rx='1'/><path d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4'/></svg>");
+
+  /* pastas especiais */
+  --voidink-i-templates: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='7' x='3' y='3' rx='1'/><rect width='9' height='7' x='3' y='14' rx='1'/><rect width='5' height='7' x='16' y='14' rx='1'/></svg>");
+  --voidink-i-attach: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48'/></svg>");
+  --voidink-i-daily: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>");
+  --voidink-i-inbox: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='22 12 16 12 14 15 10 15 8 12 2 12'/><path d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/></svg>");
+  --voidink-i-star: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1'/><circle cx='12' cy='12' r='2.5'/></svg>");
+}
+
+/* --------------------------------------------------------------------------
+   2. Paleta — escuro (o vazio)
+   Padrão neutro: fundo quase preto e notas em cinza; só o ícone das pastas é lilás.
+   O violeta aparece só nos destaques (links, tags, item ativo, citações).
+   -------------------------------------------------------------------------- */
+.theme-dark {
+  --accent-h: 262;
+  --accent-s: 83%;
+  --accent-l: 68%;
+
+  --voidink-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.45);
+  --voidink-glow-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+  --voidink-h1-glow: 0 0 18px var(--voidink-glow-soft);
+  --voidink-h2-glow: none;
+
+  --background-primary: #0d0d10;
+  --background-primary-alt: #121216;
+  --background-secondary: #09090b;
+  --background-secondary-alt: #060608;
+  --background-modifier-border: #1f1e25;
+  --background-modifier-border-hover: #2c2b34;
+  --background-modifier-border-focus: hsl(var(--accent-h), 60%, 45%);
+  --background-modifier-hover: hsla(var(--accent-h), 20%, 80%, 0.06);
+  --background-modifier-active-hover: hsla(var(--accent-h), 40%, 75%, 0.12);
+  --background-modifier-form-field: #101013;
+
+  --text-normal: #dddbe3;
+  --text-muted: #8f8c99;
+  --text-faint: #5a5862;
+  --text-selection: hsla(var(--accent-h), 80%, 65%, 0.28);
+
+  --titlebar-background: var(--background-secondary-alt);
+  --titlebar-background-focused: var(--background-secondary-alt);
+  --ribbon-background: var(--background-secondary-alt);
+  --tab-container-background: var(--background-secondary);
+  --code-background: #131317;
+  --blockquote-border-color: hsl(var(--accent-h), 55%, 50%);
+  --hr-color: #25242c;
+
+  --h1-color: #f3f2f6;
+  --h2-color: #e6e3ee;
+  --h3-color: #d6d0e6;
+  --h4-color: #c7bfdc;
+  --h5-color: #b8aed2;
+  --h6-color: #a99dc7;
+
+  /* ícone das pastas em lilás (o nome fica na cor do texto); tipos em cores frias, que combinam com o violeta */
+  --voidink-c-folder: #6b6290;
+  --voidink-c-folder-open: #a78bfa;
+  --voidink-c-file: #7a7784;
+  --voidink-c-note: #8f8c99;
+  --voidink-c-draw: #e879f9;
+  --voidink-c-canvas: #60a5fa;
+  --voidink-c-base: #22d3ee;
+  --voidink-c-pdf: #f0abfc;
+  --voidink-c-image: #5eead4;
+  --voidink-c-audio: #c084fc;
+  --voidink-c-video: #818cf8;
+  --voidink-c-code: #67e8f9;
+  --voidink-c-data: #7dd3fc;
+  --voidink-c-table: #6ee7b7;
+  --voidink-c-doc: #93c5fd;
+  --voidink-c-archive: #94a3b8;
+  --voidink-c-special: #c4b5fd;
+}
+
+/* Modo violeta (opção): fundo com toque violeta, notas e títulos violeta */
+.theme-dark.voidink-violet {
+  --voidink-h1-glow: 0 0 22px var(--voidink-glow);
+  --voidink-h2-glow: 0 0 16px var(--voidink-glow-soft);
+
+  --background-primary: #0c0b12;
+  --background-primary-alt: #110f19;
+  --background-secondary: #08070d;
+  --background-secondary-alt: #050409;
+  --background-modifier-border: #1e1b2a;
+  --background-modifier-border-hover: #2c2840;
+  --background-modifier-hover: hsla(var(--accent-h), 80%, 70%, 0.07);
+  --background-modifier-active-hover: hsla(var(--accent-h), 80%, 70%, 0.14);
+  --background-modifier-form-field: #0f0d17;
+
+  --text-normal: #dcd8ea;
+  --text-muted: #918ba8;
+  --text-faint: #5b566f;
+
+  --code-background: #110f1a;
+  --hr-color: #26223a;
+
+  --h1-color: #f1edff;
+  --h2-color: #d9cdff;
+  --h3-color: #c4b3fb;
+  --h4-color: #b19df5;
+  --h5-color: #9f8ae6;
+  --h6-color: #8d79d4;
+
+  --voidink-c-file: #8a85a0;
+  --voidink-c-note: #a78bfa;
+}
+
+/* --------------------------------------------------------------------------
+   3. Paleta — claro (o vazio ao meio-dia)
+   -------------------------------------------------------------------------- */
+.theme-light {
+  --accent-h: 262;
+  --accent-s: 70%;
+  --accent-l: 52%;
+
+  --voidink-glow: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.25);
+  --voidink-glow-soft: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.10);
+  /* no claro os títulos não brilham (vale também para o modo violeta) */
+  --voidink-h1-glow: none;
+  --voidink-h2-glow: none;
+
+  --background-primary: #fbfbfc;
+  --background-primary-alt: #f4f4f6;
+  --background-secondary: #f1f1f4;
+  --background-secondary-alt: #e9e9ee;
+  --background-modifier-border: #dfdee5;
+  --background-modifier-border-hover: #cdcbd6;
+  --background-modifier-border-focus: hsl(var(--accent-h), 60%, 60%);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-hover: hsla(var(--accent-h), 15%, 40%, 0.06);
+  --background-modifier-active-hover: hsla(var(--accent-h), 30%, 45%, 0.11);
+
+  --text-normal: #1d1c22;
+  --text-muted: #605d6b;
+  --text-faint: #9a98a3;
+  --text-selection: hsla(var(--accent-h), 70%, 60%, 0.22);
+
+  --titlebar-background: var(--background-secondary-alt);
+  --titlebar-background-focused: var(--background-secondary-alt);
+  --ribbon-background: var(--background-secondary-alt);
+  --tab-container-background: var(--background-secondary);
+  --code-background: #f1f0f4;
+  --blockquote-border-color: hsl(var(--accent-h), 60%, 60%);
+  --hr-color: #dedce6;
+
+  --h1-color: #17161c;
+  --h2-color: #24222c;
+  --h3-color: #36324a;
+  --h4-color: #463e64;
+  --h5-color: #554978;
+  --h6-color: #64578a;
+
+  --voidink-c-folder: #8a80ad;
+  --voidink-c-folder-open: #6d4fd8;
+  --voidink-c-file: #7a7784;
+  --voidink-c-note: #6b6878;
+  --voidink-c-draw: #c026d3;
+  --voidink-c-canvas: #2563eb;
+  --voidink-c-base: #0891b2;
+  --voidink-c-pdf: #a21caf;
+  --voidink-c-image: #0d9488;
+  --voidink-c-audio: #9333ea;
+  --voidink-c-video: #4f46e5;
+  --voidink-c-code: #0e7490;
+  --voidink-c-data: #0369a1;
+  --voidink-c-table: #059669;
+  --voidink-c-doc: #3b82f6;
+  --voidink-c-archive: #64748b;
+  --voidink-c-special: #7c3aed;
+}
+
+/* Modo violeta (opção) no claro */
+.theme-light.voidink-violet {
+  --background-primary: #fbfaff;
+  --background-primary-alt: #f3f1fa;
+  --background-secondary: #f1eff8;
+  --background-secondary-alt: #e9e6f3;
+  --background-modifier-border: #dedaea;
+  --background-modifier-border-hover: #cbc5de;
+  --background-modifier-hover: hsla(var(--accent-h), 60%, 50%, 0.07);
+  --background-modifier-active-hover: hsla(var(--accent-h), 60%, 50%, 0.13);
+
+  --text-normal: #1f1b2e;
+  --text-muted: #625c78;
+  --text-faint: #9a95ad;
+
+  --code-background: #f0edf8;
+  --hr-color: #dcd6ec;
+
+  --h1-color: #1a1430;
+  --h2-color: #2e2156;
+  --h3-color: #44308a;
+  --h4-color: #5a3fb0;
+  --h5-color: #6a4fc0;
+  --h6-color: #7a62c8;
+
+  --voidink-c-file: #7a7590;
+  --voidink-c-note: #6d4fd8;
+}
+
+/* --------------------------------------------------------------------------
+   4. Árvore de arquivos — base dos ícones
+   -------------------------------------------------------------------------- */
+.nav-folder-title-content::before,
+.nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--voidink-icon-size);
+  height: var(--voidink-icon-size);
+  margin-inline-end: 7px;
+  vertical-align: -0.22em;
+  background-color: var(--voidink-icon-color, currentColor);
+  -webkit-mask: var(--voidink-icon) center / contain no-repeat;
+          mask: var(--voidink-icon) center / contain no-repeat;
+  transition: background-color 120ms ease;
+}
+
+/* ao renomear, some o ícone para não atrapalhar a edição */
+.is-being-renamed::before { display: none !important; }
+
+/* linha centralizada verticalmente (ícone, nome e etiqueta) */
+.nav-folder-title,
+.nav-file-title {
+  align-items: center;
+}
+
+/* nome do arquivo ocupa o espaço e a etiqueta vai para a direita */
+.nav-file-title-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Pastas ---------- */
+.nav-folder-title {
+  --voidink-icon: var(--voidink-i-folder);
+  --voidink-icon-color: var(--voidink-c-folder);
+}
+.nav-folder:not(.is-collapsed) > .nav-folder-title {
+  --voidink-icon: var(--voidink-i-folder-open);
+  --voidink-icon-color: var(--voidink-c-folder-open);
+}
+
+/* Pastas especiais (pelo nome, em qualquer nível) */
+.nav-files-container .nav-folder-title:is(
+  [data-path="Templates" i], [data-path$="/Templates" i],
+  [data-path="Modelos" i],   [data-path$="/Modelos" i]) {
+  --voidink-icon: var(--voidink-i-templates);
+  --voidink-icon-color: var(--voidink-c-special);
+}
+.nav-files-container .nav-folder-title:is(
+  [data-path="Attachments" i], [data-path$="/Attachments" i],
+  [data-path="Assets" i],      [data-path$="/Assets" i],
+  [data-path="Anexos" i],      [data-path$="/Anexos" i]) {
+  --voidink-icon: var(--voidink-i-attach);
+  --voidink-icon-color: var(--voidink-c-image);
+}
+.nav-files-container .nav-folder-title:is(
+  [data-path="Daily" i],   [data-path$="/Daily" i],
+  [data-path="Journal" i], [data-path$="/Journal" i],
+  [data-path="Diário" i],  [data-path$="/Diário" i],
+  [data-path="Diario" i],  [data-path$="/Diario" i]) {
+  --voidink-icon: var(--voidink-i-daily);
+  --voidink-icon-color: var(--voidink-c-video);
+}
+.nav-files-container .nav-folder-title:is(
+  [data-path="Inbox" i],  [data-path$="/Inbox" i],
+  [data-path="Entrada" i],[data-path$="/Entrada" i]) {
+  --voidink-icon: var(--voidink-i-inbox);
+  --voidink-icon-color: var(--voidink-c-canvas);
+}
+.nav-files-container .nav-folder-title:is(
+  [data-path="Archive" i], [data-path$="/Archive" i],
+  [data-path="Arquivo" i], [data-path$="/Arquivo" i]) {
+  --voidink-icon: var(--voidink-i-archive);
+  --voidink-icon-color: var(--voidink-c-archive);
+}
+.nav-files-container .nav-folder-title:is(
+  [data-path="Void" i],     [data-path$="/Void" i],
+  [data-path="Void Ink" i], [data-path$="/Void Ink" i]) {
+  --voidink-icon: var(--voidink-i-star);
+  --voidink-icon-color: var(--voidink-c-draw);
+}
+
+/* ---------- Arquivos por tipo ---------- */
+.nav-file-title {
+  --voidink-icon: var(--voidink-i-file);
+  --voidink-icon-color: var(--voidink-c-file);
+  --voidink-md-badge: "md";
+  /* cor do destaque do item ativo (o modo violeta troca pela cor do tipo) */
+  --voidink-active-color: var(--interactive-accent);
+}
+
+.nav-file-title[data-path$=".md" i] {
+  --voidink-icon: var(--voidink-i-note);
+  --voidink-icon-color: var(--voidink-c-note);
+}
+.nav-file-title:is([data-path$=".excalidraw.md" i], [data-path$=".excalidraw" i]) {
+  --voidink-icon: var(--voidink-i-draw);
+  --voidink-icon-color: var(--voidink-c-draw);
+  --voidink-md-badge: "draw";
+}
+.nav-file-title[data-path$=".canvas" i] {
+  --voidink-icon: var(--voidink-i-canvas);
+  --voidink-icon-color: var(--voidink-c-canvas);
+}
+.nav-file-title[data-path$=".base" i] {
+  --voidink-icon: var(--voidink-i-base);
+  --voidink-icon-color: var(--voidink-c-base);
+}
+.nav-file-title[data-path$=".pdf" i] {
+  --voidink-icon: var(--voidink-i-pdf);
+  --voidink-icon-color: var(--voidink-c-pdf);
+}
+.nav-file-title:is(
+  [data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i],
+  [data-path$=".gif" i], [data-path$=".webp" i], [data-path$=".svg" i],
+  [data-path$=".bmp" i], [data-path$=".avif" i], [data-path$=".heic" i],
+  [data-path$=".ico" i]) {
+  --voidink-icon: var(--voidink-i-image);
+  --voidink-icon-color: var(--voidink-c-image);
+}
+.nav-file-title:is(
+  [data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i],
+  [data-path$=".ogg" i], [data-path$=".flac" i], [data-path$=".3gp" i],
+  [data-path$=".aac" i]) {
+  --voidink-icon: var(--voidink-i-audio);
+  --voidink-icon-color: var(--voidink-c-audio);
+}
+.nav-file-title:is(
+  [data-path$=".mp4" i], [data-path$=".mov" i], [data-path$=".mkv" i],
+  [data-path$=".webm" i], [data-path$=".ogv" i], [data-path$=".avi" i]) {
+  --voidink-icon: var(--voidink-i-video);
+  --voidink-icon-color: var(--voidink-c-video);
+}
+.nav-file-title:is(
+  [data-path$=".js" i], [data-path$=".ts" i], [data-path$=".jsx" i],
+  [data-path$=".tsx" i], [data-path$=".py" i], [data-path$=".css" i],
+  [data-path$=".html" i], [data-path$=".sh" i], [data-path$=".lua" i],
+  [data-path$=".rs" i], [data-path$=".go" i], [data-path$=".java" i],
+  [data-path$=".c" i], [data-path$=".cpp" i], [data-path$=".rb" i],
+  [data-path$=".php" i], [data-path$=".sql" i]) {
+  --voidink-icon: var(--voidink-i-code);
+  --voidink-icon-color: var(--voidink-c-code);
+}
+.nav-file-title:is(
+  [data-path$=".json" i], [data-path$=".yaml" i], [data-path$=".yml" i],
+  [data-path$=".toml" i], [data-path$=".xml" i]) {
+  --voidink-icon: var(--voidink-i-data);
+  --voidink-icon-color: var(--voidink-c-data);
+}
+.nav-file-title:is(
+  [data-path$=".csv" i], [data-path$=".tsv" i], [data-path$=".xlsx" i],
+  [data-path$=".xls" i], [data-path$=".ods" i]) {
+  --voidink-icon: var(--voidink-i-table);
+  --voidink-icon-color: var(--voidink-c-table);
+}
+.nav-file-title:is(
+  [data-path$=".docx" i], [data-path$=".doc" i], [data-path$=".odt" i],
+  [data-path$=".rtf" i], [data-path$=".txt" i], [data-path$=".pptx" i],
+  [data-path$=".epub" i]) {
+  --voidink-icon: var(--voidink-i-doc);
+  --voidink-icon-color: var(--voidink-c-doc);
+}
+.nav-file-title:is(
+  [data-path$=".zip" i], [data-path$=".rar" i], [data-path$=".7z" i],
+  [data-path$=".tar" i], [data-path$=".gz" i]) {
+  --voidink-icon: var(--voidink-i-archive);
+  --voidink-icon-color: var(--voidink-c-archive);
+}
+
+/* ---------- Etiquetas de extensão ---------- */
+/* .nav-file-tag é a etiqueta nativa (aparece em arquivos não-md);
+   ::after cria a etiqueta "md" para as notas. */
+.nav-file-title .nav-file-tag,
+.nav-file-title[data-path$=".md" i]::after {
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--voidink-icon-color);
+  background-color: color-mix(in srgb, var(--voidink-icon-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--voidink-icon-color) 28%, transparent);
+  opacity: 0.85;
+}
+.nav-file-title[data-path$=".md" i]::after {
+  content: var(--voidink-md-badge);
+}
+.nav-file-title:hover .nav-file-tag,
+.nav-file-title:hover::after { opacity: 1; }
+
+/* ---------- Item ativo / hover ---------- */
+.nav-folder-title,
+.nav-file-title {
+  border-radius: 6px;
+}
+/* No modo violeta o destaque usa a cor do tipo do arquivo. Precisa ficar
+   no .nav-file-title para enxergar o --voidink-icon-color de cada tipo. */
+body.voidink-violet .nav-file-title {
+  --voidink-active-color: var(--voidink-icon-color);
+}
+
+/* gradiente como background-image: o fundo nativo do Obsidian (hover)
+   continua por baixo sem apagar o destaque */
+.nav-file-title.is-active {
+  color: var(--text-normal);
+  background-color: transparent;
+  background-image: linear-gradient(90deg,
+      color-mix(in srgb, var(--voidink-active-color) 20%, transparent),
+      color-mix(in srgb, var(--voidink-active-color) 3%, transparent));
+  box-shadow: inset 2px 0 0 var(--voidink-active-color);
+}
+.nav-file-title.is-active .nav-file-title-content::before {
+  filter: drop-shadow(0 0 4px var(--voidink-active-color));
+}
+
+/* linhas-guia mais sutis */
+.nav-folder-children {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--text-faint) 35%, transparent);
+}
+
+/* ---------- Opções (Style Settings) ---------- */
+body.voidink-hide-badges .nav-file-tag,
+body.voidink-hide-badges .nav-file-title::after,
+body.voidink-hide-md-badge .nav-file-title::after {
+  display: none;
+}
+body.voidink-hide-icons .nav-folder-title-content::before,
+body.voidink-hide-icons .nav-file-title-content::before {
+  display: none;
+}
+body.voidink-mono-icons .nav-files-container .nav-file-title,
+body.voidink-mono-icons .nav-files-container .nav-folder-title {
+  --voidink-icon-color: var(--text-muted);
+}
+/* com ícones cinza, o item ativo do modo violeta volta para a cor de destaque */
+body.voidink-violet.voidink-mono-icons .nav-file-title {
+  --voidink-active-color: var(--interactive-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Atmosfera do vazio
+   -------------------------------------------------------------------------- */
+
+/* Títulos com um leve brilho (o título da nota conta como H1) */
+.theme-dark .inline-title,
+.theme-dark .markdown-rendered h1,
+.theme-dark .HyperMD-header-1 {
+  text-shadow: var(--voidink-h1-glow);
+  letter-spacing: -0.01em;
+}
+.theme-dark .markdown-rendered h2,
+.theme-dark .HyperMD-header-2 {
+  text-shadow: var(--voidink-h2-glow);
+}
+
+/* Linha horizontal que some nas pontas */
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--interactive-accent), transparent);
+  opacity: 0.6;
+}
+
+/* Citações */
+.markdown-rendered blockquote {
+  background: linear-gradient(90deg, var(--voidink-glow-soft), transparent 70%);
+  border-radius: 0 8px 8px 0;
+  padding-block: 0.4em;
+}
+
+/* Tags */
+.tag {
+  border: 1px solid color-mix(in srgb, var(--interactive-accent) 35%, transparent);
+}
+
+/* Aba ativa com uma linha de horizonte */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 -1px 0 var(--interactive-accent);
+}
+
+/* Aba vazia: um pequeno buraco negro */
+.empty-state-container::before {
+  content: "";
+  display: block;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 0 54%, transparent 56%);
+  box-shadow:
+    0 0 0 1px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.6),
+    0 0 36px 6px var(--voidink-glow),
+    inset 0 0 22px var(--voidink-glow);
+  animation: voidink-pulse 7s ease-in-out infinite;
+}
+.theme-light .empty-state-container::before {
+  background: radial-gradient(circle, #1a1430 0 54%, transparent 56%);
+}
+@keyframes voidink-pulse {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%      { transform: scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty-state-container::before { animation: none; }
+}
+
+/* Barra de rolagem fina */
+body:not(.native-scrollbars) ::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--text-faint) 40%, transparent);
+  border-radius: 8px;
+}
+
+/* Desligar brilhos */
+body.voidink-no-glow .inline-title,
+body.voidink-no-glow .markdown-rendered h1,
+body.voidink-no-glow .markdown-rendered h2,
+body.voidink-no-glow .HyperMD-header-1,
+body.voidink-no-glow .HyperMD-header-2 { text-shadow: none; }
+body.voidink-no-glow .nav-file-title.is-active .nav-file-title-content::before { filter: none; }
+body.voidink-no-glow .empty-state-container::before { display: none; }

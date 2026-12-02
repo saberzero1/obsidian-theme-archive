@@ -1,0 +1,633 @@
+/*
+ * Arbor Wiki
+ * A Korean-wiki-style theme for Obsidian.
+ * Visual direction inspired by Namu Wiki. Not affiliated with or endorsed by Namu Wiki.
+ * License: MIT
+ */
+
+/* @settings
+name: Arbor Wiki
+id: arbor-wiki
+settings:
+  -
+    id: aw-section-numbers
+    title: Section numbers
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: aw-no-heading-numbers
+    title: Hide section numbers
+    description: Turn off the automatic "1.", "1.1." numbering in front of headings.
+    type: class-toggle
+    default: false
+  -
+    id: aw-numbers-from-h2
+    title: Start numbering at H2
+    description: For notes that use H1 as the page title. H2 becomes the first numbered level and takes the largest section size.
+    type: class-toggle
+    default: false
+  -
+    id: aw-numbers-live-preview
+    title: Show numbers in Live Preview (experimental)
+    description: Live Preview only renders lines near the screen, so numbers can be wrong in long notes.
+    type: class-toggle
+    default: false
+  -
+    id: aw-layout
+    title: Layout
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: aw-no-brand-bar
+    title: Plain tab bar
+    description: Remove the brand-colored tab bar above the editor.
+    type: class-toggle
+    default: false
+  -
+    id: aw-no-heading-rule
+    title: Hide heading underlines
+    type: class-toggle
+    default: false
+  -
+    id: aw-hide-fold-arrows
+    title: Show fold arrows only on hover
+    description: By default the heading fold arrows stay visible, as on wiki pages.
+    type: class-toggle
+    default: false
+  -
+    id: aw-no-sidebar-cards
+    title: Plain Bases panels in the right sidebar
+    description: Turn off the wiki-style box for Bases list views docked in the right sidebar.
+    type: class-toggle
+    default: false
+  -
+    id: aw-graph-palette
+    title: Graph colors
+    type: class-select
+    allowEmpty: false
+    default: aw-graph-quiet
+    options:
+      -
+        label: Quiet (grey notes, accent on the open note)
+        value: aw-graph-quiet
+      -
+        label: Wiki links (notes in the link color)
+        value: aw-graph-links
+      -
+        label: Obsidian default
+        value: aw-graph-default
+  -
+    id: aw-colors
+    title: Colors
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: aw-brand
+    title: Brand color
+    description: Tab bar color.
+    type: variable-themed-color
+    format: hex
+    default-light: '#00a495'
+    default-dark: '#2e3033'
+  -
+    id: aw-link
+    title: Link color
+    type: variable-themed-color
+    format: hex
+    default-light: '#0275d8'
+    default-dark: '#ec9f19'
+  -
+    id: aw-link-missing
+    title: Unresolved link color
+    type: variable-themed-color
+    format: hex
+    default-light: '#ff0000'
+    default-dark: '#ff6b6b'
+  -
+    id: aw-link-external
+    title: External link color
+    type: variable-themed-color
+    format: hex
+    default-light: '#008000'
+    default-dark: '#009900'
+*/
+
+/* ---------- 1. Tokens ---------- */
+
+body {
+  --font-text-theme: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Open Sans", "Segoe UI", sans-serif;
+  --font-interface-theme: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", sans-serif;
+
+  --file-line-width: 880px;
+  /* Measured on the wiki: 22.5px line pitch on 15px text, one blank line between paragraphs */
+  --line-height-normal: 1.5;
+  --p-spacing: 1.5em;
+  /* Obsidian derives heading spacing from --p-spacing (x2.5); keep it at the default */
+  --heading-spacing: 2.5rem;
+
+  /* Heading scale: H1 plays the role of a wiki "== section ==" */
+  --inline-title-size: 2.4em;
+  --inline-title-weight: 700;
+  --h1-size: 1.8em;
+  --h2-size: 1.5em;
+  --h3-size: 1.3em;
+  --h4-size: 1.15em;
+  --h5-size: 1.05em;
+  --h6-size: 1em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+
+  /* Links: plain, underline on hover */
+  --link-color: var(--aw-link);
+  --link-color-hover: var(--aw-link);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-color: var(--aw-link-missing);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-filter: none;
+  --link-unresolved-decoration-style: none;
+  --link-external-color: var(--aw-link-external);
+  --link-external-color-hover: var(--aw-link-external);
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+
+  /* Blockquote */
+  --blockquote-border-thickness: 5px;
+  --blockquote-border-color: var(--aw-quote-bar);
+  --blockquote-background-color: var(--aw-quote-bg);
+  --blockquote-font-style: normal;
+
+  /* Tables */
+  --table-border-width: 1px;
+  --table-border-color: var(--aw-border);
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-header-weight: 700;
+
+  /* Properties box, styled like a category box */
+  --metadata-border-width: 1px;
+  --metadata-border-color: var(--aw-category-border);
+  --metadata-border-radius: 0;
+  --metadata-padding: 0.4em 0.8em;
+
+  /* Tags as plain wiki-style links */
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-color: var(--aw-link);
+  --tag-color-hover: var(--aw-link);
+  --tag-decoration-hover: underline;
+  --tag-padding-x: 0.15em;
+  --tag-padding-y: 0;
+  --tag-radius: 0;
+  --tag-border-width: 0;
+
+  --callout-radius: 0;
+  --code-radius: 0;
+
+  /* Wiki bullets use the body text color, not a faint grey */
+  --list-marker-color: var(--text-normal);
+}
+
+.theme-light {
+  --aw-brand: #00a495;
+  --aw-link: #0275d8;
+  --aw-link-missing: #ff0000;
+  --aw-link-external: #008000;
+  --aw-border: #cccccc;
+  --aw-quote-bar: #71bc6d;
+  --aw-quote-bg: #eeeeee;
+  --aw-on-brand: #ffffff;
+  --aw-category-border: var(--aw-border);
+  --aw-fold-arrow: #999999;
+
+  --accent-h: 173;
+  --accent-s: 100%;
+  --accent-l: 32%;
+
+  --background-primary: #ffffff;
+  --background-secondary: #f5f5f5;
+  --text-normal: #373a3c;
+  --text-muted: #6c757d;
+  --hr-color: var(--aw-border);
+}
+
+.theme-dark {
+  /* Sampled from a Namu Wiki dark-mode screenshot (2026-11) */
+  --aw-brand: #2e3033;          /* top bar */
+  --aw-link: #ec9f19;           /* links and section numbers */
+  --aw-link-missing: #ff6b6b;   /* not in the sample; estimate */
+  --aw-link-external: #009900;  /* external links */
+  --aw-border: #383b40;         /* rules and table lines */
+  --aw-category-border: #5c5c5c;
+  --aw-panel-border: #444444;
+  --aw-box-header: #2d2f34;     /* table header cells, boxed headers */
+  --aw-quote-bar: #5fa85b;      /* not in the sample; estimate */
+  --aw-quote-bg: #2d2f34;
+  --aw-fold-arrow: #666666;     /* fold chevron next to headings */
+  --aw-on-brand: #ffffff;
+
+  --accent-h: 37;
+  --accent-s: 85%;
+  --accent-l: 51%;
+
+  --background-primary: #1c1d1f;
+  --background-primary-alt: #2d2f34;
+  --background-secondary: #000000;
+  --background-secondary-alt: #1c1d1f;
+  --background-modifier-border: var(--aw-panel-border);
+  --divider-color: var(--aw-panel-border);
+  /* Companion plugin: sidebar cards, section rail, floating buttons */
+  --aw-card-bg: #1c1d1f;
+  --aw-card-border: #444444;
+  --aw-card-icon: #7e7e7f;
+  --aw-card-progress: #474849;
+  --aw-rail-dot-major: #c2c2c2;
+  --aw-rail-dot-minor: #888888;
+  --aw-rail-label-bg: #000000;
+  --aw-rail-label-hover: #262626;
+  --aw-rail-border: #444444;
+  --aw-float-bg: #000000;
+  --aw-float-border: #333333;
+  --aw-float-divider: #191919;
+  --aw-float-icon: #a8a8a8;
+  --aw-float-hover: #262626;
+  --aw-toc-bg: #000000;
+  --aw-toc-border: #444444;
+  --aw-toc-scroll-track: #171717;
+  --aw-toc-scroll-thumb: #959595;
+
+  --text-normal: #e0e0e0;
+  --text-muted: #afafb0;
+  --text-faint: #8f8f90;
+  --hr-color: var(--aw-border);
+  --metadata-border-color: var(--aw-category-border);
+  --table-header-background: var(--aw-box-header);
+  --table-header-background-hover: var(--aw-box-header);
+}
+
+/* H2-start mode: shift the scale so H2 looks like a top-level wiki section */
+body.aw-numbers-from-h2 {
+  --h1-size: 2.1em;
+  --h2-size: 1.8em;
+  --h3-size: 1.5em;
+  --h4-size: 1.3em;
+  --h5-size: 1.15em;
+  --h6-size: 1.05em;
+}
+
+/* ---------- Graph view ----------
+ * Quiet (default): notes read like body text, the open note and hovered links
+ * take the link color, as on a wiki page where orange marks what you can follow.
+ * Wiki links: every existing note in the link color.
+ * Unresolved nodes are drawn by Obsidian at reduced opacity, so they get a lighter base.
+ */
+body.theme-dark:not(.aw-graph-default) {
+  --graph-node: #c2c2c2;
+  --graph-node-unresolved: #888888;
+  --graph-node-focused: var(--aw-link);
+  --graph-node-tag: var(--aw-link-external);
+  --graph-node-attachment: #6e6e6e;
+  --graph-line: #383b40;
+  --graph-text: #e0e0e0;
+  --aw-graph-line-highlight: var(--aw-link);
+  --aw-graph-node-highlight: var(--aw-link);
+  --aw-graph-bg: #1c1d1f;
+}
+body.theme-dark.aw-graph-links {
+  --graph-node: var(--aw-link);
+  --graph-node-unresolved: #b5b5b6;
+  --graph-node-focused: #ffffff;
+  --aw-graph-node-highlight: #ffffff;
+}
+body.theme-light:not(.aw-graph-default) {
+  --graph-node: #6c757d;
+  --graph-node-unresolved: #adb5bd;
+  --graph-node-focused: var(--aw-link);
+  --graph-node-tag: var(--aw-link-external);
+  --graph-node-attachment: #b0b0b0;
+  --graph-line: #d6d6d6;
+  --graph-text: #373a3c;
+  --aw-graph-line-highlight: var(--aw-link);
+  --aw-graph-node-highlight: var(--aw-link);
+  --aw-graph-bg: #ffffff;
+}
+body.theme-light.aw-graph-links {
+  --graph-node: var(--aw-link);
+  --graph-node-unresolved: #adb5bd;
+  --graph-node-focused: var(--aw-brand);
+  --aw-graph-node-highlight: var(--aw-brand);
+}
+/* Hover colors have no variable; the graph reads them from these classes */
+body:not(.aw-graph-default) .graph-view.color-line-highlight {
+  color: var(--aw-graph-line-highlight);
+}
+body:not(.aw-graph-default) .graph-view.color-fill-highlight {
+  color: var(--aw-graph-node-highlight);
+}
+
+/* Graph on a panel, like the article box on the wiki */
+body:not(.aw-graph-default) .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content {
+  background-color: var(--aw-graph-bg, var(--background-primary));
+}
+body:not(.aw-graph-default) .mod-right-split .workspace-leaf-content[data-type="localgraph"] .view-content {
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--aw-card-border, var(--background-modifier-border));
+}
+
+/* Graph settings panel as a wiki card */
+.graph-controls {
+  background-color: var(--background-primary);
+  border: 1px solid var(--aw-card-border, var(--background-modifier-border));
+  border-radius: 5px;
+}
+
+/* ---------- 2. Brand-colored tab bar ---------- */
+
+body:not(.aw-no-brand-bar) .workspace-split.mod-root .workspace-tab-header-container {
+  background-color: var(--aw-brand);
+  --tab-text-color: rgba(255, 255, 255, 0.82);
+  --tab-text-color-focused: rgba(255, 255, 255, 0.82);
+  --tab-text-color-focused-highlighted: var(--aw-on-brand);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --tab-divider-color: rgba(255, 255, 255, 0.3);
+  --icon-color: rgba(255, 255, 255, 0.82);
+  --icon-color-hover: var(--aw-on-brand);
+  --icon-color-focused: var(--aw-on-brand);
+  --background-modifier-hover: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- 3. Title and headings ---------- */
+
+.inline-title {
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4em;
+}
+
+/* Reading view: wiki-style underline below every heading */
+body:not(.aw-no-heading-rule) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  border-bottom: 1px solid var(--aw-border);
+  padding-bottom: 0.2em;
+  margin-top: 1.2em;
+}
+
+/* Live Preview: same underline on heading lines */
+body:not(.aw-no-heading-rule) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header {
+  border-bottom: 1px solid var(--aw-border);
+  padding-bottom: 0.15em;
+}
+
+/* Fold arrows stay visible, in a quiet grey */
+body:not(.aw-hide-fold-arrows) .markdown-rendered .heading-collapse-indicator,
+body:not(.aw-hide-fold-arrows) .markdown-source-view.mod-cm6 .HyperMD-header .cm-fold-indicator .collapse-indicator {
+  opacity: 1;
+  --collapse-icon-color: var(--aw-fold-arrow);
+  color: var(--aw-fold-arrow);
+}
+
+/* Reading view: the fold arrow sits inside the heading, before the number, as on the wiki */
+body:not(.aw-hide-fold-arrows) .markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(> .heading-collapse-indicator) {
+  position: relative;
+  padding-left: 28px;
+}
+body:not(.aw-hide-fold-arrows) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) > .heading-collapse-indicator {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  bottom: 0.2em;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 4. Section numbers ----------
+ * counter-set (not counter-reset) is used on headings so that the
+ * reset reaches headings inside sibling section wrappers.
+ */
+
+body:not(.aw-no-heading-numbers) .markdown-preview-sizer,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  counter-reset: aw-h1 aw-h2 aw-h3 aw-h4 aw-h5 aw-h6;
+}
+
+body:not(.aw-no-heading-numbers) .markdown-rendered h1,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-1 {
+  counter-increment: aw-h1;
+  counter-set: aw-h2 0 aw-h3 0 aw-h4 0 aw-h5 0 aw-h6 0;
+}
+body:not(.aw-no-heading-numbers) .markdown-rendered h2,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-2 {
+  counter-increment: aw-h2;
+  counter-set: aw-h3 0 aw-h4 0 aw-h5 0 aw-h6 0;
+}
+body:not(.aw-no-heading-numbers) .markdown-rendered h3,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-3 {
+  counter-increment: aw-h3;
+  counter-set: aw-h4 0 aw-h5 0 aw-h6 0;
+}
+body:not(.aw-no-heading-numbers) .markdown-rendered h4,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-4 {
+  counter-increment: aw-h4;
+  counter-set: aw-h5 0 aw-h6 0;
+}
+body:not(.aw-no-heading-numbers) .markdown-rendered h5,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-5 {
+  counter-increment: aw-h5;
+  counter-set: aw-h6 0;
+}
+body:not(.aw-no-heading-numbers) .markdown-rendered h6,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-6 {
+  counter-increment: aw-h6;
+}
+
+/* Shared look of the number */
+body:not(.aw-no-heading-numbers) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header::before {
+  color: var(--aw-link);
+  margin-right: 0.3em;
+  font-weight: inherit;
+}
+
+/* Default: numbering starts at H1 */
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h1::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-1::before {
+  content: counter(aw-h1) ".";
+}
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h2::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-2::before {
+  content: counter(aw-h1) "." counter(aw-h2) ".";
+}
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h3::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-3::before {
+  content: counter(aw-h1) "." counter(aw-h2) "." counter(aw-h3) ".";
+}
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h4::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-4::before {
+  content: counter(aw-h1) "." counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) ".";
+}
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h5::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-5::before {
+  content: counter(aw-h1) "." counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) "." counter(aw-h5) ".";
+}
+body:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .markdown-rendered h6::before,
+body.aw-numbers-live-preview:not(.aw-no-heading-numbers):not(.aw-numbers-from-h2) .is-live-preview .HyperMD-header-6::before {
+  content: counter(aw-h1) "." counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) "." counter(aw-h5) "." counter(aw-h6) ".";
+}
+
+/* Option: numbering starts at H2; H1 is left unnumbered and does not reset */
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h1,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-1 {
+  counter-increment: none;
+  counter-set: none;
+}
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h2::before,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-2::before {
+  content: counter(aw-h2) ".";
+}
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h3::before,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-3::before {
+  content: counter(aw-h2) "." counter(aw-h3) ".";
+}
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h4::before,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-4::before {
+  content: counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) ".";
+}
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h5::before,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-5::before {
+  content: counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) "." counter(aw-h5) ".";
+}
+body.aw-numbers-from-h2:not(.aw-no-heading-numbers) .markdown-rendered h6::before,
+body.aw-numbers-from-h2.aw-numbers-live-preview:not(.aw-no-heading-numbers) .is-live-preview .HyperMD-header-6::before {
+  content: counter(aw-h2) "." counter(aw-h3) "." counter(aw-h4) "." counter(aw-h5) "." counter(aw-h6) ".";
+}
+
+/* ---------- 5. Blockquote: dashed box with a green bar ---------- */
+
+.markdown-rendered blockquote {
+  border: 2px dashed var(--aw-border);
+  border-left: var(--blockquote-border-thickness) solid var(--aw-quote-bar);
+  background-color: var(--aw-quote-bg);
+  padding: 0.8em 1em;
+  margin-inline: 0;
+}
+
+/* ---------- 6. Tables: full grid ---------- */
+
+.markdown-rendered table {
+  border-collapse: collapse;
+}
+.markdown-rendered :is(th, td) {
+  border: 1px solid var(--aw-border);
+  padding: 5px 10px;
+}
+
+/* ---------- 7. Footnotes ---------- */
+
+.markdown-rendered sup.footnote-ref a,
+.markdown-rendered .footnote-link {
+  color: var(--aw-link);
+  text-decoration: none;
+}
+.markdown-rendered sup {
+  /* Footnote marks should not push lines apart */
+  line-height: 0;
+}
+.markdown-rendered section.footnotes {
+  border-top: 1px solid var(--aw-border);
+  font-size: 0.9em;
+}
+
+/* ---------- 8. Small details ---------- */
+
+.markdown-rendered hr {
+  border-top-width: 1px;
+}
+.markdown-rendered .internal-link.is-unresolved {
+  text-decoration: none;
+}
+
+/* ---------- 9. Sidebar boxes for Bases panels ----------
+ * A Bases view docked in the right sidebar becomes a wiki-style box:
+ * the view name is the box title and each row reads "name ... value".
+ * Designed for list views (see examples/). Scoped to the right sidebar,
+ * so Bases opened in the main area keep their normal look.
+ */
+
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] {
+  margin: var(--size-4-2);
+  height: calc(100% - 2 * var(--size-4-2));
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Box title: the view name; other toolbar buttons appear on hover */
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] .bases-header {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] .bases-toolbar-views-menu {
+  --bases-toolbar-label-display: inline;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] .bases-toolbar-views-menu .text-button-icon {
+  display: none;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] .bases-toolbar-views-menu .text-button-label {
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  font-weight: 700;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"] .bases-toolbar-item:not(.bases-toolbar-views-menu) {
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .workspace-leaf-content[data-type="bases"]:is(:hover, :focus-within) .bases-toolbar-item {
+  opacity: 1;
+}
+
+/* Rows: name on the left, value (time, count) on the right */
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] {
+  --bases-view-padding: var(--size-4-1) 0 var(--size-4-2);
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] .bases-list-item {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline-start: 0;
+  padding-inline: var(--size-4-3);
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] .bases-list-item:hover {
+  background-color: var(--background-modifier-hover);
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] :is(.list-bullet, .bases-list-separator) {
+  display: none;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] .bases-list-item-properties {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-2);
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] .bases-list-property:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body:not(.aw-no-sidebar-cards) .mod-right-split .bases-view[data-view-type="list"] .bases-list-property:not(:first-child) {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}

@@ -1,0 +1,459 @@
+/* Vega – a light touch on top of Obsidian's default theme.
+   It keeps the default look and only refines a few things: a toned app frame,
+   bold folders, an accented note title and tags, heading rules and clearer tables.
+
+   Options are available through the Style Settings plugin. All toggles are
+   phrased as "Disable …", so without the plugin every feature is on. */
+
+/* @settings
+
+name: Vega
+id: vega
+settings:
+    -
+        id: vega-fonts
+        title: Fonts
+        type: heading
+        level: 2
+    -
+        id: font-text-theme
+        title: Text font
+        description: Comma-separated list of fonts; the first one installed is used
+        type: variable-text
+        default: Inter, Verdana
+    -
+        id: font-interface-theme
+        title: Interface font
+        description: Comma-separated list of fonts; the first one installed is used
+        type: variable-text
+        default: Inter, Verdana
+    -
+        id: vega-frame
+        title: App frame
+        type: heading
+        level: 2
+    -
+        id: vega-no-frame
+        title: Disable toned frame
+        description: Keep sidebars, tab bar and ribbon in their default colors
+        type: class-toggle
+    -
+        id: vega-frame-light
+        title: Frame darkening – light mode
+        description: How much darker than the note the frame is, in percent
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: vega-frame-dark
+        title: Frame lightening – dark mode
+        description: How much lighter than the note the frame is, in percent
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 30
+        step: 1
+        format: '%'
+    -
+        id: vega-explorer
+        title: File explorer
+        type: heading
+        level: 2
+    -
+        id: vega-no-bold-folders
+        title: Disable bold folders
+        type: class-toggle
+    -
+        id: vega-no-active-file
+        title: Disable highlighted active note
+        type: class-toggle
+    -
+        id: vega-file-icons
+        title: File icons
+        description: Show an icon in front of every file in the file explorer (Lucide icons). Off by default.
+        type: class-toggle
+    -
+        id: vega-file-icons-muted
+        title: Muted file icons
+        description: Gray file icons instead of the accent color
+        type: class-toggle
+    -
+        id: vega-dimmed
+        title: Dimmed folders
+        description: Gray out selected folders and everything inside them – at any level of the tree, regardless of letter case (Attachments = attachments). Off by default.
+        type: heading
+        level: 3
+    -
+        id: vega-dim-archive
+        title: Dim "Archive"
+        type: class-toggle
+    -
+        id: vega-dim-attachments
+        title: Dim "Attachments"
+        type: class-toggle
+    -
+        id: vega-dim-backup
+        title: Dim "Backup"
+        type: class-toggle
+    -
+        id: vega-dim-copilot
+        title: Dim "Copilot"
+        type: class-toggle
+    -
+        id: vega-dim-templates
+        title: Dim "Templates"
+        type: class-toggle
+    -
+        id: vega-dim-temporary
+        title: Dim "Temporary"
+        type: class-toggle
+    -
+        id: vega-dim-views
+        title: Dim "Views"
+        type: class-toggle
+    -
+        id: vega-dim-opacity
+        title: Dimmed folder opacity
+        type: variable-number-slider
+        default: 0.45
+        min: 0.1
+        max: 0.9
+        step: 0.05
+    -
+        id: vega-note
+        title: Note
+        type: heading
+        level: 2
+    -
+        id: vega-no-accent-title
+        title: Disable accent-colored note title
+        type: class-toggle
+    -
+        id: vega-no-tags
+        title: Disable stronger tag background
+        type: class-toggle
+    -
+        id: vega-no-heading-rules
+        title: Disable rules under H1 and H2
+        type: class-toggle
+    -
+        id: vega-no-highlights
+        title: Disable colored highlights
+        description: Highlights with a light tinted background and bold dark text in the same color, like Apple Notes
+        type: class-toggle
+    -
+        id: vega-hl-light
+        title: Highlight text darkening – light mode
+        description: How much darker than the highlight color the text is, in percent
+        type: variable-number-slider
+        default: 20
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: vega-hl-dark
+        title: Highlight text lightening – dark mode
+        description: How much lighter than the highlight color the text is, in percent
+        type: variable-number-slider
+        default: 40
+        min: 0
+        max: 60
+        step: 1
+        format: '%'
+    -
+        id: vega-no-tables
+        title: Disable table styling
+        description: Borders, bold gray header row and bold totals (Markdown tables and Bases)
+        type: class-toggle
+
+*/
+
+/* =========================================================
+   Fonts
+   ========================================================= */
+
+/* Inter, falling back to Verdana; Obsidian appends its default font after these.
+   A font chosen in Settings → Appearance takes precedence over the theme. */
+body {
+  --font-text-theme: "Inter", "Verdana";
+  --font-interface-theme: "Inter", "Verdana";
+}
+
+/* =========================================================
+   App frame
+   ========================================================= */
+
+/* light mode darkens the frame (mixes in black), dark mode lightens it (mixes in white) */
+.theme-light {
+  --vega-frame-amount: var(--vega-frame-light, 10%);
+  --vega-mix: #000;
+}
+
+.theme-dark {
+  --vega-frame-amount: var(--vega-frame-dark, 10%);
+  --vega-mix: #fff;
+}
+
+body:not(.vega-no-frame) {
+  --vega-frame-bg: color-mix(in oklch, var(--background-primary), var(--vega-mix) var(--vega-frame-amount));
+  --vega-frame-bg-alt: color-mix(in oklch, var(--background-primary), var(--vega-mix) calc(var(--vega-frame-amount) + 4%));
+  --vega-frame-line: color-mix(in oklch, var(--background-primary), var(--vega-mix) calc(var(--vega-frame-amount) + 10%));
+
+  /* sidebars (file explorer, outline, …) */
+  --background-secondary: var(--vega-frame-bg);
+  --background-secondary-alt: var(--vega-frame-bg-alt);
+
+  /* tab bar */
+  --tab-container-background: var(--vega-frame-bg);
+
+  /* ribbon */
+  --ribbon-background: var(--vega-frame-bg);
+  --ribbon-background-collapsed: var(--vega-frame-bg);
+
+  /* title bar (only with Settings → Appearance → Window frame style → Obsidian frame) */
+  --titlebar-background: var(--vega-frame-bg);
+  --titlebar-background-focused: var(--vega-frame-bg);
+
+  /* dividers – stronger than the frame background */
+  --divider-color: var(--vega-frame-line);
+  --tab-outline-color: var(--vega-frame-line);
+  --titlebar-border-color: var(--vega-frame-line);
+}
+
+/* =========================================================
+   File explorer
+   ========================================================= */
+
+/* folders bold, notes regular */
+body:not(.vega-no-bold-folders) .nav-folder-title,
+body:not(.vega-no-bold-folders) .nav-folder-title-content {
+  font-weight: var(--font-bold);
+  color: var(--text-normal);
+}
+
+body:not(.vega-no-bold-folders) .nav-file-title,
+body:not(.vega-no-bold-folders) .nav-file-title-content {
+  font-weight: var(--font-normal);
+}
+
+/* active note in the accent color */
+body:not(.vega-no-active-file) .nav-file-title.tree-item-self.is-active {
+  background-color: color-mix(in oklch, var(--interactive-accent) 18%, transparent);
+  color: var(--text-accent);
+  font-weight: var(--font-semibold);
+}
+
+/* file icons – off by default; icons from Lucide (lucide.dev, ISC license) */
+body.vega-file-icons {
+  --vega-icon-file-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+  --vega-icon-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M3 9h18'/%3E%3Cpath d='M3 15h18'/%3E%3C/svg%3E");
+  --vega-icon-layout-dashboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='9' x='3' y='3' rx='1'/%3E%3Crect width='7' height='5' x='14' y='3' rx='1'/%3E%3Crect width='7' height='9' x='14' y='12' rx='1'/%3E%3Crect width='7' height='5' x='3' y='16' rx='1'/%3E%3C/svg%3E");
+  --vega-icon-file-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Cpath d='m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22'/%3E%3C/svg%3E");
+  --vega-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3C/svg%3E");
+  --vega-file-icon-color: var(--text-accent);
+}
+
+body.vega-file-icons.vega-file-icons-muted {
+  --vega-file-icon-color: var(--text-muted);
+}
+
+body.vega-file-icons .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.15em;
+  background-color: var(--vega-file-icon-color);
+  mask-image: var(--vega-file-icon, var(--vega-icon-file));
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+body.vega-file-icons .nav-file-title[data-path$=".md"] {
+  --vega-file-icon: var(--vega-icon-file-text);
+}
+
+body.vega-file-icons .nav-file-title[data-path$=".base"] {
+  --vega-file-icon: var(--vega-icon-table);
+}
+
+body.vega-file-icons .nav-file-title[data-path$=".canvas"] {
+  --vega-file-icon: var(--vega-icon-layout-dashboard);
+}
+
+body.vega-file-icons .nav-file-title:is([data-path$=".png"], [data-path$=".jpg"], [data-path$=".jpeg"], [data-path$=".gif"], [data-path$=".svg"], [data-path$=".webp"]) {
+  --vega-file-icon: var(--vega-icon-file-image);
+}
+
+/* dimmed folders – off by default, each folder name has its own toggle in Style Settings;
+   matches the folder at any level of the tree, case-insensitively (attachments = Attachments) */
+body.vega-dim-archive .nav-folder-title:is([data-path="Archive" i], [data-path$="/Archive" i]),
+body.vega-dim-archive .nav-folder-title:is([data-path="Archive" i], [data-path$="/Archive" i]) + .nav-folder-children,
+body.vega-dim-attachments .nav-folder-title:is([data-path="Attachments" i], [data-path$="/Attachments" i]),
+body.vega-dim-attachments .nav-folder-title:is([data-path="Attachments" i], [data-path$="/Attachments" i]) + .nav-folder-children,
+body.vega-dim-backup .nav-folder-title:is([data-path="Backup" i], [data-path$="/Backup" i]),
+body.vega-dim-backup .nav-folder-title:is([data-path="Backup" i], [data-path$="/Backup" i]) + .nav-folder-children,
+body.vega-dim-copilot .nav-folder-title:is([data-path="Copilot" i], [data-path$="/Copilot" i]),
+body.vega-dim-copilot .nav-folder-title:is([data-path="Copilot" i], [data-path$="/Copilot" i]) + .nav-folder-children,
+body.vega-dim-templates .nav-folder-title:is([data-path="Templates" i], [data-path$="/Templates" i]),
+body.vega-dim-templates .nav-folder-title:is([data-path="Templates" i], [data-path$="/Templates" i]) + .nav-folder-children,
+body.vega-dim-temporary .nav-folder-title:is([data-path="Temporary" i], [data-path$="/Temporary" i]),
+body.vega-dim-temporary .nav-folder-title:is([data-path="Temporary" i], [data-path$="/Temporary" i]) + .nav-folder-children,
+body.vega-dim-views .nav-folder-title:is([data-path="Views" i], [data-path$="/Views" i]),
+body.vega-dim-views .nav-folder-title:is([data-path="Views" i], [data-path$="/Views" i]) + .nav-folder-children {
+  opacity: var(--vega-dim-opacity, 0.45);
+}
+
+/* =========================================================
+   Note
+   ========================================================= */
+
+/* note title (inline title) in the accent color and slightly larger */
+body:not(.vega-no-accent-title) {
+  --inline-title-color: var(--text-accent);
+  --inline-title-size: calc(var(--h1-size) * 1.15);
+}
+
+/* tags with a stronger accent background, also without hover */
+body:not(.vega-no-tags) {
+  --tag-background: color-mix(in oklch, var(--interactive-accent) 25%, transparent);
+  --tag-background-hover: color-mix(in oklch, var(--interactive-accent) 35%, transparent);
+}
+
+/* rule under H1 and H2 – Reading view and Live Preview (lines with HyperMD-header-N classes) */
+body:not(.vega-no-heading-rules) .markdown-rendered h1,
+body:not(.vega-no-heading-rules) .markdown-rendered h2,
+body:not(.vega-no-heading-rules) .markdown-source-view.mod-cm6 .cm-line[class~="HyperMD-header-1"],
+body:not(.vega-no-heading-rules) .markdown-source-view.mod-cm6 .cm-line[class~="HyperMD-header-2"] {
+  border-bottom: 1px solid var(--text-faint);
+  padding-bottom: 0.2em;
+}
+
+/* =========================================================
+   Highlights (==text==) – Apple Notes style
+   ========================================================= */
+
+/* light tinted background, bold text in a darker shade of the same color;
+   default highlight is yellow, colored highlights use their own color */
+.theme-light {
+  --vega-hl-bg-amount: 22%;
+  --vega-hl-text-mix: #000;
+  --vega-hl-text-amount: var(--vega-hl-light, 20%);
+}
+
+.theme-dark {
+  --vega-hl-bg-amount: 30%;
+  --vega-hl-text-mix: #fff;
+  --vega-hl-text-amount: var(--vega-hl-dark, 40%);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark,
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight {
+  --vega-hl-base: var(--color-yellow);
+
+  background-color: color-mix(in oklch, var(--vega-hl-base) var(--vega-hl-bg-amount), transparent);
+  color: color-mix(in oklch, var(--vega-hl-base), var(--vega-hl-text-mix) var(--vega-hl-text-amount));
+  font-weight: var(--font-bold);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark {
+  border-radius: var(--radius-s);
+  padding: 0 0.15em;
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="red"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-red {
+  --vega-hl-base: var(--color-red);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="orange"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-orange {
+  --vega-hl-base: var(--color-orange);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="yellow"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-yellow {
+  --vega-hl-base: var(--color-yellow);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="green"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-green {
+  --vega-hl-base: var(--color-green);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="blue"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-blue {
+  --vega-hl-base: var(--color-blue);
+}
+
+body:not(.vega-no-highlights) .markdown-rendered mark[data-highlight="purple"],
+body:not(.vega-no-highlights) .cm-s-obsidian span.cm-highlight-purple {
+  --vega-hl-base: var(--color-purple);
+}
+
+/* =========================================================
+   Tables (Markdown and Bases)
+   ========================================================= */
+
+body:not(.vega-no-tables) {
+  --vega-table-header: color-mix(in oklch, var(--background-primary), var(--vega-mix) 11%);
+  --vega-table-header-hover: color-mix(in oklch, var(--background-primary), var(--vega-mix) 15%);
+
+  /* Markdown tables */
+  --table-border-color: var(--text-faint);
+  --table-header-border-color: var(--text-faint);
+  --table-header-weight: var(--font-bold);
+  --table-header-color: var(--text-normal);
+  --table-header-background: var(--vega-table-header);
+  --table-header-background-hover: var(--vega-table-header-hover);
+
+  /* Bases tables have their own variables */
+  --bases-table-border-color: var(--text-faint);
+  --bases-table-header-background: var(--vega-table-header);
+  --bases-table-header-background-hover: var(--vega-table-header-hover);
+}
+
+/* Bases – bold column names (the background is set on the whole row so it does not cover the cell borders) */
+body:not(.vega-no-tables) .bases-table-header-name,
+body:not(.vega-no-tables) .bases-table-header-label {
+  font-weight: var(--font-bold);
+  color: var(--text-normal);
+}
+
+/* variables set directly on embedded bases – Obsidian's defaults are defined deeper in the tree */
+body:not(.vega-no-tables) .bases-embed,
+body:not(.vega-no-tables) .block-language-base,
+body:not(.vega-no-tables) .bases-view {
+  --bases-embed-border-color: var(--text-faint);
+  --bases-table-border-color: var(--text-faint);
+  --bases-table-header-background: var(--vega-table-header);
+  --bases-table-header-background-hover: var(--vega-table-header-hover);
+}
+
+/* gray header across the full row width */
+body:not(.vega-no-tables) .bases-table-container .bases-thead {
+  background-color: var(--vega-table-header);
+}
+
+/* vertical borders in the totals row too */
+body:not(.vega-no-tables) .bases-view .bases-table-footer .bases-td {
+  box-shadow: calc(var(--bases-table-column-border-width) * -1) 0 0 var(--table-border-color);
+}
+
+/* bold totals, regular summary function label */
+body:not(.vega-no-tables) .bases-view .bases-table-footer .summary-content {
+  font-weight: var(--font-bold);
+  color: var(--text-normal);
+}
+
+body:not(.vega-no-tables) .bases-view .bases-table-footer .summary-function-name {
+  font-weight: var(--font-normal);
+  color: var(--text-muted);
+}

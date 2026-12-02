@@ -1,0 +1,964 @@
+/* Starship Console inspired by LCARS for Obsidian. Generated from src/ by scripts/build.ts. Do not edit directly. */
+
+/* @settings
+name: Starship Console inspired by LCARS
+id: helm-console
+settings:
+  -
+    id: hc-mixed-case
+    title: Mixed-case interface labels
+    description: Keep tab, header and button labels in their original case instead of capitals.
+    type: class-toggle
+    default: false
+  -
+    id: hc-plain-ribbon
+    title: Plain ribbon
+    description: Draw the left ribbon as one bar instead of the swept, segmented column.
+    type: class-toggle
+    default: false
+  -
+    id: hc-plain-headings
+    title: Plain headings
+    description: Remove the rounded end caps from first- and second-level headings.
+    type: class-toggle
+    default: false
+*/
+
+/* Sizes shared by both modes, set on body as Obsidian's theme guidelines ask for general
+   variables. Palettes live in 02 and 03. Fonts are left entirely to Obsidian: the theme
+   sets no font family anywhere. */
+body {
+  --hc-elbow: 28px;
+  --hc-bar: 6px;
+  --hc-gap: 3px;
+  --hc-cap: 0.55em;
+  --hc-cap-width: 10px;
+  --hc-heading-gap: 0.75em;
+  --hc-pill: 999px;
+  --hc-radius-s: 6px;
+  --hc-radius-m: 12px;
+  --hc-panel-radius: 18px;
+  --hc-ribbon-width: 46px;
+  --hc-label-tracking: 0.07em;
+}
+
+/* Dark mode: bright bars on a black screen. Bars carry black text; inks are text drawn
+   on the screen itself. Every pair is contrast-checked by tests/contrast.test.mjs. */
+.theme-dark {
+  --hc-screen: #000000;
+  --hc-frame: #000000;
+  --hc-panel: #0c0a0e;
+  --hc-surface: #17141a;
+  --hc-surface-hover: #241f29;
+  --hc-code-bg: #17141a;
+  --hc-text: #f4e8da;
+  --hc-text-muted: #bcab9a;
+  --hc-text-faint: #948472;
+  --hc-on-bar: #000000;
+
+  --hc-bar-orange: #ff9a52;
+  --hc-bar-gold: #ffc65c;
+  --hc-bar-peach: #ffb08a;
+  --hc-bar-lavender: #c99ad8;
+  --hc-bar-violet: #a493ff;
+  --hc-bar-blue: #86aeff;
+  --hc-bar-red: #ff7468;
+  --hc-bar-dim: #3a2f44;
+
+  --hc-ink-orange: #ff9a52;
+  --hc-ink-gold: #ffc65c;
+  --hc-ink-lavender: #c99ad8;
+  --hc-ink-violet: #a493ff;
+  --hc-ink-blue: #86aeff;
+  --hc-ink-red: #ff7468;
+  --hc-ink-green: #8fd6a0;
+
+  --interactive-accent-hsl: 25, 100%, 66%;
+
+  --hc-selection: rgba(255, 154, 82, 0.32);
+  --hc-highlight: rgba(255, 198, 92, 0.3);
+
+  --color-red-rgb: 255, 116, 104;
+  --color-orange-rgb: 255, 154, 82;
+  --color-yellow-rgb: 255, 198, 92;
+  --color-green-rgb: 143, 214, 160;
+  --color-cyan-rgb: 134, 174, 255;
+  --color-blue-rgb: 134, 174, 255;
+  --color-purple-rgb: 201, 154, 216;
+  --color-pink-rgb: 255, 176, 138;
+}
+
+/* Light mode: clean and cool, with no black. A near-white page sits in a light grey
+   frame (tab rows, ribbon gaps, dividers, sidebar headers), with slightly darker
+   sidebars, so the parts of the window stay distinct without dark chrome. The bars are
+   more saturated than in dark mode so they hold their own on white; they still carry
+   black labels. Inks are deep enough for 4.5:1 or better on every light ground. */
+.theme-light {
+  --hc-screen: #fbfbfd;
+  --hc-frame: #e2e2ea;
+  --hc-panel: #ededf2;
+  --hc-surface: #ffffff;
+  --hc-surface-hover: #dcdce5;
+  --hc-code-bg: #eaeaf0;
+  --hc-text: #15151b;
+  --hc-text-muted: #4a4a58;
+  --hc-text-faint: #5e5e6c;
+  --hc-on-bar: #000000;
+
+  --hc-bar-orange: #f58434;
+  --hc-bar-gold: #f5b630;
+  --hc-bar-peach: #f79a72;
+  --hc-bar-lavender: #b884d6;
+  --hc-bar-violet: #988af7;
+  --hc-bar-blue: #73a0f7;
+  --hc-bar-red: #f2705f;
+  --hc-bar-dim: #cfcfdc;
+
+  --hc-ink-orange: #a5460b;
+  --hc-ink-gold: #7d5600;
+  --hc-ink-lavender: #7a3f93;
+  --hc-ink-violet: #5440c8;
+  --hc-ink-blue: #2c56b6;
+  --hc-ink-red: #b3261e;
+  --hc-ink-green: #2f6f3e;
+
+  --interactive-accent-hsl: 25, 91%, 58%;
+
+  --hc-selection: rgba(242, 137, 60, 0.3);
+  --hc-highlight: rgba(240, 179, 63, 0.4);
+
+  --color-red-rgb: 179, 38, 30;
+  --color-orange-rgb: 165, 70, 11;
+  --color-yellow-rgb: 125, 86, 0;
+  --color-green-rgb: 47, 111, 62;
+  --color-cyan-rgb: 44, 86, 182;
+  --color-blue-rgb: 44, 86, 182;
+  --color-purple-rgb: 122, 63, 147;
+  --color-pink-rgb: 165, 70, 11;
+}
+
+/* The palette mapped onto Obsidian's own variables, split the way Obsidian's theme
+   guidelines ask: colours under .theme-light and .theme-dark, general variables under
+   body. Both selectors match the body element, so a var() here resolves against the
+   palette declared there, and both are as light as Obsidian's own, so a user's CSS
+   snippet with the same selector still overrides the theme. */
+
+/* ---- Colours ---- */
+.theme-light,
+.theme-dark {
+  --color-red: rgb(var(--color-red-rgb));
+  --color-orange: rgb(var(--color-orange-rgb));
+  --color-yellow: rgb(var(--color-yellow-rgb));
+  --color-green: rgb(var(--color-green-rgb));
+  --color-cyan: rgb(var(--color-cyan-rgb));
+  --color-blue: rgb(var(--color-blue-rgb));
+  --color-purple: rgb(var(--color-purple-rgb));
+  --color-pink: rgb(var(--color-pink-rgb));
+  --color-accent: var(--hc-bar-orange);
+  --color-accent-1: var(--hc-bar-gold);
+  --color-accent-2: var(--hc-bar-peach);
+
+  --background-primary: var(--hc-screen);
+  --background-primary-alt: var(--hc-panel);
+  --background-secondary: var(--hc-panel);
+  --background-secondary-alt: var(--hc-screen);
+  --background-modifier-border: var(--hc-bar-dim);
+  --background-modifier-border-hover: var(--hc-bar-lavender);
+  --background-modifier-border-focus: var(--hc-bar-gold);
+  --background-modifier-hover: var(--hc-surface-hover);
+  --background-modifier-active-hover: var(--hc-surface-hover);
+  --background-modifier-form-field: var(--hc-surface);
+  --background-modifier-error: var(--hc-bar-red);
+  --background-modifier-success: var(--hc-ink-green);
+  --background-modifier-message: var(--hc-panel);
+
+  --text-normal: var(--hc-text);
+  --text-muted: var(--hc-text-muted);
+  --text-faint: var(--hc-text-faint);
+  --text-on-accent: var(--hc-on-bar);
+  --text-on-accent-inverted: var(--hc-on-bar);
+  --text-accent: var(--hc-ink-orange);
+  --text-accent-hover: var(--hc-ink-gold);
+  --text-error: var(--hc-ink-red);
+  --text-success: var(--hc-ink-green);
+  --text-warning: var(--hc-ink-gold);
+  --text-selection: var(--hc-selection);
+  --text-highlight-bg: var(--hc-highlight);
+  --text-highlight-bg-active: var(--hc-selection);
+  --caret-color: var(--hc-ink-orange);
+
+  --interactive-normal: var(--hc-surface);
+  --interactive-hover: var(--hc-surface-hover);
+  --interactive-accent: var(--hc-bar-orange);
+  --interactive-accent-hover: var(--hc-bar-gold);
+
+  --icon-color: var(--hc-text-muted);
+  --icon-color-hover: var(--hc-text);
+  --icon-color-active: var(--hc-ink-orange);
+  --icon-color-focused: var(--hc-text);
+
+  --checkbox-color: var(--hc-bar-orange);
+  --checkbox-color-hover: var(--hc-bar-gold);
+  --checkbox-marker-color: var(--hc-on-bar);
+  --checkbox-border-color: var(--hc-bar-lavender);
+
+  --link-color: var(--hc-ink-blue);
+  --link-color-hover: var(--hc-ink-orange);
+  --link-external-color: var(--hc-ink-blue);
+  --link-external-color-hover: var(--hc-ink-orange);
+  --link-unresolved-color: var(--hc-ink-lavender);
+  --list-marker-color: var(--hc-ink-orange);
+  --list-marker-color-collapsed: var(--hc-ink-gold);
+  --hr-color: var(--hc-bar-lavender);
+  --blockquote-border-color: var(--hc-bar-lavender);
+
+  --code-background: var(--hc-code-bg);
+  --code-normal: var(--hc-text);
+  --code-comment: var(--hc-text-faint);
+  --code-function: var(--hc-ink-gold);
+  --code-keyword: var(--hc-ink-lavender);
+  --code-string: var(--hc-ink-green);
+  --code-value: var(--hc-ink-orange);
+  --code-property: var(--hc-ink-blue);
+  --code-tag: var(--hc-ink-red);
+  --code-operator: var(--hc-ink-violet);
+  --code-punctuation: var(--hc-text-muted);
+  --code-important: var(--hc-ink-orange);
+
+  --tag-background: transparent;
+  --tag-background-hover: var(--hc-surface-hover);
+  --tag-border-color: var(--hc-bar-violet);
+  --tag-color: var(--hc-ink-violet);
+  --tag-color-hover: var(--hc-text);
+  --table-header-background: var(--hc-bar-lavender);
+  --table-header-color: var(--hc-on-bar);
+  --table-border-color: var(--hc-bar-dim);
+  --table-row-alt-background: var(--hc-panel);
+
+  --h1-color: var(--hc-ink-orange);
+  --h2-color: var(--hc-ink-lavender);
+  --h3-color: var(--hc-ink-gold);
+  --h4-color: var(--hc-ink-blue);
+  --h5-color: var(--hc-ink-violet);
+  --h6-color: var(--hc-text-muted);
+  --inline-title-color: var(--hc-ink-orange);
+
+  --titlebar-background: var(--hc-frame);
+  --titlebar-background-focused: var(--hc-frame);
+  --tab-container-background: var(--hc-frame);
+  --tab-text-color: var(--hc-text-muted);
+  --tab-text-color-focused: var(--hc-text);
+  --tab-text-color-focused-active: var(--hc-on-bar);
+  --tab-text-color-focused-active-current: var(--hc-on-bar);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+  --ribbon-background: var(--hc-frame);
+  --ribbon-background-collapsed: var(--hc-frame);
+  --divider-color: var(--hc-frame);
+  --divider-color-hover: var(--hc-bar-gold);
+  --status-bar-background: var(--hc-bar-orange);
+  --status-bar-text-color: var(--hc-on-bar);
+  --nav-item-color-active: var(--hc-text);
+  --nav-item-background-active: var(--hc-bar-dim);
+  --nav-item-color-selected: var(--hc-text);
+  --nav-item-background-selected: var(--hc-surface-hover);
+  --nav-indentation-guide-color: var(--hc-bar-dim);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--hc-bar-dim);
+  --scrollbar-active-thumb-bg: var(--hc-bar-lavender);
+  --modal-background: var(--hc-screen);
+  --modal-border-color: var(--hc-bar-lavender);
+  --prompt-border-color: var(--hc-bar-orange);
+  --menu-background: var(--hc-screen);
+  --menu-border-color: var(--hc-bar-lavender);
+
+  --graph-line: var(--hc-bar-dim);
+  --graph-node: var(--hc-ink-lavender);
+  --graph-node-unresolved: var(--hc-text-faint);
+  --graph-node-focused: var(--hc-ink-orange);
+  --graph-node-tag: var(--hc-ink-gold);
+  --graph-node-attachment: var(--hc-ink-blue);
+  --graph-text: var(--hc-text);
+  --canvas-background: var(--hc-screen);
+  --canvas-dot-pattern: var(--hc-bar-dim);
+}
+
+/* ---- General variables: sizes, radii, weights ---- */
+body {
+  --radius-s: var(--hc-radius-s);
+  --radius-m: var(--hc-radius-m);
+  --radius-l: var(--hc-panel-radius);
+  --radius-xl: calc(var(--hc-panel-radius) + var(--hc-radius-s));
+  --button-radius: var(--hc-pill);
+  --input-radius: var(--hc-radius-m);
+  --checkbox-radius: var(--hc-radius-s);
+  --code-radius: var(--hc-radius-m);
+  --tag-radius: var(--hc-pill);
+  --tag-border-width: 1px;
+  --link-unresolved-opacity: 1;
+  --hr-thickness: var(--hc-bar);
+  --blockquote-border-thickness: var(--hc-bar);
+  /* Callouts: a solid cap on the left, rounded outside. Obsidian tints the background
+     and colours the border from each callout's own --callout-color. */
+  --callout-border-width: 0 0 0 var(--hc-cap-width);
+  --callout-border-opacity: 1;
+  --callout-radius: var(--hc-panel-radius) var(--hc-radius-s) var(--hc-radius-s) var(--hc-panel-radius);
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --ribbon-width: var(--hc-ribbon-width);
+  --divider-width: 4px;
+  --status-bar-border-width: 0;
+  --status-bar-radius: var(--hc-pill) 0 0 0;
+  --modal-border-width: 2px;
+  --modal-radius: var(--hc-panel-radius);
+  --prompt-border-width: 2px;
+  --menu-radius: var(--hc-radius-m);
+}
+
+/* Window chrome: the swept ribbon column, the bar it turns into, pill tabs and the capped
+   status bar.
+
+   Style Settings switches are body classes, and every check for one is wrapped in
+   :where() so it adds no specificity: each rule weighs only what its target needs to
+   win against Obsidian's own rule for that element (Obsidian's theme guidelines ask for
+   low-specificity selectors). */
+
+/* Interface labels in capitals with open tracking, unless the reader opts out. */
+:where(body:not(.hc-mixed-case)) :is(
+  .workspace-tab-header-inner-title,
+  .view-header-title,
+  .status-bar,
+  .nav-folder-title,
+  .modal-title,
+  .vertical-tab-header-group-title,
+  .setting-item-heading .setting-item-name,
+  button:not(.clickable-icon)
+) {
+  text-transform: uppercase;
+  letter-spacing: var(--hc-label-tracking);
+}
+
+/* ---- Ribbon: a column of coloured segments, rounded where it turns into the bar ---- */
+:where(body:not(.hc-plain-ribbon)) .workspace-ribbon.mod-left {
+  background: var(--hc-bar-lavender);
+  border: none;
+  border-radius: var(--hc-elbow) 0 0 var(--hc-elbow);
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Obsidian clears a header-height strip above the ribbon for the window controls and
+   fills it with ::before. The column instead starts level with the bar under the tab
+   row, so the two meet as one swept shape. */
+:where(body:not(.hc-plain-ribbon)) .workspace-ribbon.mod-left::before {
+  display: none;
+}
+
+:where(body.is-hidden-frameless:not(.hc-plain-ribbon)) .workspace-ribbon.mod-left {
+  margin-top: calc(var(--header-height) - var(--hc-bar));
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) :is(.side-dock-actions, .side-dock-settings) {
+  gap: 0;
+  width: 100%;
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) .side-dock-actions {
+  margin-top: var(--hc-elbow);
+}
+
+/* One segment per action. Colours repeat orange, peach, blue, gold; settings are violet.
+   Under the pointer, Obsidian's own .clickable-icon:hover rule paints the segment with
+   --background-modifier-hover, which is set to red here, so every segment turns red. */
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) .side-dock-ribbon-action {
+  --icon-color: var(--hc-on-bar);
+  --icon-color-hover: var(--hc-on-bar);
+  --background-modifier-hover: var(--hc-bar-red);
+  --hc-segment: var(--hc-bar-orange);
+  width: 100%;
+  height: 38px;
+  border-radius: 0;
+  border-top: var(--hc-gap) solid var(--hc-frame);
+  background: var(--hc-segment);
+  color: var(--hc-on-bar);
+  justify-content: center;
+  padding-inline: 0;
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left .side-dock-actions) .side-dock-ribbon-action:nth-child(4n + 2) {
+  --hc-segment: var(--hc-bar-peach);
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left .side-dock-actions) .side-dock-ribbon-action:nth-child(4n + 3) {
+  --hc-segment: var(--hc-bar-blue);
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left .side-dock-actions) .side-dock-ribbon-action:nth-child(4n + 4) {
+  --hc-segment: var(--hc-bar-gold);
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left .side-dock-settings) .side-dock-ribbon-action {
+  --hc-segment: var(--hc-bar-violet);
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) .side-dock-actions .side-dock-ribbon-action:last-child {
+  border-bottom: var(--hc-gap) solid var(--hc-frame);
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) .side-dock-settings .side-dock-ribbon-action:last-child {
+  height: 56px;
+  align-items: flex-start;
+  padding-top: 11px;
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-ribbon.mod-left) .sidebar-toggle-button {
+  --icon-color: var(--hc-on-bar);
+  --icon-color-hover: var(--hc-on-bar);
+}
+
+:where(body.hc-plain-ribbon) .workspace-ribbon.mod-left {
+  background: var(--hc-panel);
+  border-right: var(--hc-bar) solid var(--hc-bar-lavender);
+}
+
+/* The bar the ribbon turns into, along the foot of the tab row. Inset, so it never
+   shifts the tabs. */
+:where(body:not(.hc-plain-ribbon)) .workspace-tab-header-container {
+  box-shadow: inset 0 calc(var(--hc-bar) * -1) 0 var(--hc-bar-lavender);
+}
+
+/* Controls in the tab row are transparent, so the bar runs unbroken to both edges. */
+:where(body:not(.hc-plain-ribbon) .workspace-tab-header-container) :is(
+  .workspace-tab-header-container-inner,
+  .workspace-tab-header-new-tab,
+  .workspace-tab-header-tab-list,
+  .workspace-tab-header-spacer
+) {
+  background-color: transparent;
+}
+
+/* On macOS the sidebar toggles are pinned over the tab row with a solid background, so
+   tabs cannot show through them. They carry their own length of the bar instead. */
+:where(body:not(.hc-plain-ribbon) .workspace-tab-header-container) .sidebar-toggle-button {
+  height: var(--header-height);
+  box-shadow: inset 0 calc(var(--hc-bar) * -1) 0 var(--hc-bar-lavender);
+}
+
+/* The inner, concave curve of the elbow, in whichever tab group sits beside the
+   ribbon: the left sidebar when it is open, the top-left editor group when not. */
+:where(body:not(.hc-plain-ribbon) .workspace-tabs.mod-top-left-space) > .workspace-tab-container {
+  position: relative;
+}
+
+:where(body:not(.hc-plain-ribbon) .workspace-tabs.mod-top-left-space) > .workspace-tab-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--hc-bar-lavender) 16px);
+}
+
+/* ---- Tabs: pills. The curved "tab" flares Obsidian draws are removed. ---- */
+.workspace-tab-header-container {
+  border-bottom: none;
+  padding-bottom: var(--hc-bar);
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none;
+}
+
+/* Matches Obsidian's own selector for main-area tabs, which sets their padding and
+   would outrank a lighter one. */
+.workspace .mod-root .workspace-tab-header {
+  --tab-text-color: var(--hc-text);
+  --tab-text-color-focused: var(--hc-text);
+  --hc-tab-fill: var(--hc-bar-dim);
+  border-radius: var(--hc-pill);
+  margin: 2px 2px 4px;
+  padding: 0 4px;
+  background: var(--hc-tab-fill);
+}
+
+.mod-root .workspace-tab-header-inner {
+  padding: 0 10px;
+}
+
+/* Hover, then active, then active-in-the-focused-pane: equal weight, so order decides. */
+.mod-root .workspace-tab-header:hover {
+  --hc-tab-fill: var(--hc-bar-violet);
+  --tab-text-color: var(--hc-on-bar);
+  --tab-text-color-focused: var(--hc-on-bar);
+  --icon-color: var(--hc-on-bar);
+}
+
+.mod-root .workspace-tab-header.is-active {
+  --hc-tab-fill: var(--hc-bar-peach);
+  --tab-text-color-focused: var(--hc-on-bar);
+  --icon-color: var(--hc-on-bar);
+  --icon-color-hover: var(--hc-on-bar);
+  color: var(--hc-on-bar);
+}
+
+:where(.mod-root) .mod-active .workspace-tab-header.is-active {
+  --hc-tab-fill: var(--hc-bar-orange);
+}
+
+:where(.mod-root .workspace-tab-header.is-active) .workspace-tab-header-inner-title {
+  color: var(--hc-on-bar);
+  font-weight: 600;
+}
+
+/* Sidebar tab rows sit on the frame; the active icon gets a lavender pill. */
+.workspace-sidedock-vault-profile,
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container {
+  background-color: var(--hc-frame);
+}
+
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header.is-active {
+  --icon-color: var(--hc-on-bar);
+  --icon-color-hover: var(--hc-on-bar);
+  background: var(--hc-bar-lavender);
+  border-radius: var(--hc-pill);
+}
+
+/* ---- View headers ---- */
+.view-header {
+  border-bottom: none;
+}
+
+.view-header-title {
+  color: var(--hc-ink-gold);
+}
+
+.view-header-breadcrumb {
+  color: var(--hc-text-muted);
+}
+
+/* ---- File explorer ---- */
+.nav-folder-title {
+  color: var(--hc-ink-gold);
+}
+
+.tree-item-self {
+  border-radius: var(--hc-pill);
+}
+
+/* The open file is a dim bar (from --nav-item-background-active) with an orange end
+   cap, not a bright fill. File-colour plugins set name colours inline, which a theme
+   cannot override cleanly, so a bright fill would hide them. */
+.tree-item-self.is-active {
+  font-weight: 600;
+  box-shadow: inset var(--hc-bar) 0 0 var(--hc-bar-orange);
+}
+
+.tree-item-self.is-selected:not(.is-active) {
+  box-shadow: inset var(--hc-bar) 0 0 var(--hc-bar-gold);
+}
+
+.tree-item-icon.collapse-icon {
+  color: var(--hc-ink-orange);
+}
+
+/* ---- Status bar: a capped orange bar in the lower right (colours, radius and border
+   come from the --status-bar-* variables) ---- */
+.status-bar {
+  font-weight: 600;
+  padding-left: 18px;
+}
+
+.status-bar-item {
+  --icon-color: var(--hc-on-bar);
+  color: var(--hc-on-bar);
+}
+
+.status-bar-item.mod-clickable:hover {
+  background: var(--hc-bar-gold);
+  border-radius: var(--hc-pill);
+}
+
+/* Note content in both editing and reading views. Content text keeps its own case: only
+   interface labels are capitalised. Quotes, code backgrounds and callouts are drawn by
+   Obsidian from the variables in 04; this module adds only what no variable covers. */
+
+.inline-title {
+  letter-spacing: 0.02em;
+}
+
+/* First- and second-level headings carry a rounded end cap, like a labelled bar. The
+   cap is an inline block in front of the text, not a left border: a border runs the
+   full height of the line box, and Obsidian pads headings unevenly (more above than
+   below), so a border cap sat off-centre from the text. Inline, it is sized to the
+   text and centred on the capitals whatever the padding. Its corner radius equals its
+   width, so the inner edge stays straight. Print hides it through
+   --hc-heading-cap-display. */
+:where(body:not(.hc-plain-headings)) :is(.markdown-rendered :is(h1, h2), .HyperMD-header-1, .HyperMD-header-2)::before {
+  content: "";
+  display: var(--hc-heading-cap-display, inline-block);
+  width: var(--hc-heading-cap);
+  height: 1.05em;
+  vertical-align: -0.18em;
+  margin-inline-end: var(--hc-heading-gap);
+  border-radius: var(--hc-heading-cap) 0 0 var(--hc-heading-cap);
+  background-color: var(--hc-heading-cap-color);
+}
+
+:is(.markdown-rendered h1, .HyperMD-header-1) {
+  --hc-heading-cap: var(--hc-cap);
+  --hc-heading-cap-color: var(--hc-bar-orange);
+}
+
+:is(.markdown-rendered h2, .HyperMD-header-2) {
+  --hc-heading-cap: calc(var(--hc-cap) * 0.8);
+  --hc-heading-cap-color: var(--hc-bar-lavender);
+}
+
+:where(body:not(.hc-plain-headings)) .markdown-rendered h1 {
+  border-bottom: 2px solid var(--hc-bar-dim);
+}
+
+/* Horizontal rule: a segmented bar with rounded ends. */
+:is(.markdown-rendered, .markdown-source-view) hr {
+  border: none;
+  height: var(--hc-bar);
+  border-radius: var(--hc-pill);
+  background: linear-gradient(
+    90deg,
+    var(--hc-bar-orange) 0 18%,
+    transparent 18% 19%,
+    var(--hc-bar-lavender) 19% 72%,
+    transparent 72% 73%,
+    var(--hc-bar-blue) 73% 100%
+  );
+}
+
+.callout-title {
+  letter-spacing: 0.04em;
+}
+
+:where(body:not(.hc-mixed-case)) .callout-title-inner {
+  text-transform: uppercase;
+}
+
+/* Code blocks: a blue cap on the left, rounded outside. */
+.markdown-rendered pre {
+  border-left: var(--hc-bar) solid var(--hc-bar-blue);
+  border-radius: var(--hc-radius-m) var(--hc-radius-s) var(--hc-radius-s) var(--hc-radius-m);
+}
+
+/* Tables: a coloured header row with a rounded outer corner. Separate borders are what
+   let the corner cells round. */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.markdown-rendered th {
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  border-color: var(--hc-screen);
+}
+
+.markdown-rendered thead th:first-child {
+  border-top-left-radius: var(--hc-radius-m);
+}
+
+.markdown-rendered thead th:last-child {
+  border-top-right-radius: var(--hc-radius-s);
+}
+
+/* Tags are outlined pills (from the --tag-* variables). */
+.tag {
+  letter-spacing: 0.03em;
+}
+
+/* Properties: keys set apart like panel labels. */
+.metadata-property-key {
+  color: var(--hc-ink-gold);
+}
+
+.metadata-container {
+  border-left: var(--hc-bar) solid var(--hc-bar-dim);
+  border-radius: var(--hc-radius-m) 0 0 var(--hc-radius-m);
+  padding-left: 10px;
+}
+
+/* Buttons, fields, toggles and sliders. */
+
+/* Each button variant only chooses a fill; one rule below paints it. */
+button {
+  --hc-button-fill: var(--hc-bar-lavender);
+  --hc-button-label: var(--hc-on-bar);
+}
+
+button.mod-cta {
+  --hc-button-fill: var(--hc-bar-orange);
+}
+
+button.mod-warning {
+  --hc-button-fill: var(--hc-bar-red);
+}
+
+button:hover {
+  --hc-button-fill: var(--hc-bar-gold);
+}
+
+button:disabled {
+  --hc-button-fill: var(--hc-bar-dim);
+  --hc-button-label: var(--hc-text-muted);
+}
+
+/* Buttons are filled bars, except inside dense inline UI where a bright pill would crowd
+   the content: properties, notices, note content, the editor, the file tree, the status
+   bar and the view header. The exclusion is wrapped in :where() so it adds no
+   specificity, and a plugin's own state styles still win.
+
+   The colours are set through Obsidian's own variables, scoped to the button, because
+   plugins restyle their buttons with those variables (for example
+   `color: var(--text-normal)` on an active button). Scoped, those still resolve to a
+   black label on a bright bar instead of cream text on lavender. */
+button:not(.clickable-icon):not(:where(.metadata-container, .notice, .markdown-rendered, .cm-editor, .tree-item-self, .status-bar, .view-header) *) {
+  --text-color: var(--hc-button-label);
+  --text-normal: var(--hc-button-label);
+  --text-muted: var(--hc-button-label);
+  --text-faint: var(--hc-button-label);
+  --text-accent: var(--hc-button-label);
+  --icon-color: var(--hc-button-label);
+  --icon-color-hover: var(--hc-button-label);
+  --interactive-normal: var(--hc-button-fill);
+  --interactive-hover: var(--hc-button-fill);
+  --interactive-accent: var(--hc-button-fill);
+  --interactive-accent-hover: var(--hc-button-fill);
+  font-weight: 600;
+  border-radius: var(--hc-pill);
+  border: none;
+  box-shadow: none;
+  background-color: var(--hc-button-fill);
+  color: var(--hc-button-label);
+  padding-inline: 1.1em;
+}
+
+/* Text fields, dropdowns and property editors keep Obsidian's own shapes and spacing,
+   coloured through --background-modifier-form-field and --input-radius. Restyling the
+   elements directly also hit the inline fields in the Properties panel, which squeezed
+   property names into truncated pills. */
+:is(input, textarea, select, .dropdown):focus-visible {
+  border-color: var(--hc-bar-gold);
+  box-shadow: 0 0 0 2px var(--hc-bar-gold);
+}
+
+/* Toggles: dim with a visible knob when off, orange with a black knob when on. */
+.checkbox-container {
+  background: var(--hc-bar-dim);
+  border-radius: var(--hc-pill);
+}
+
+.checkbox-container::after {
+  background-color: var(--hc-text-muted);
+}
+
+.checkbox-container.is-enabled {
+  background: var(--hc-bar-orange);
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--hc-on-bar);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  border-radius: var(--hc-pill);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--hc-bar-orange);
+  border: none;
+  border-radius: var(--hc-pill);
+}
+
+/* Keyboard focus is always visible, in gold. */
+:focus-visible {
+  outline: 2px solid var(--hc-bar-gold);
+  outline-offset: 2px;
+}
+
+/* Dialogs, the command palette, menus, notices, tooltips and settings. Where Obsidian
+   draws a state from a variable (a menu row's highlight, the chosen settings section),
+   the theme sets the variable on that element rather than outranking Obsidian's rule. */
+
+.modal,
+.prompt {
+  border-top-width: calc(var(--hc-bar) * 2);
+}
+
+.modal-title {
+  color: var(--hc-ink-orange);
+}
+
+.modal-close-button {
+  border-radius: var(--hc-pill);
+}
+
+/* ---- Command palette and quick switcher: the chosen row is a full bar ---- */
+.prompt-input-container {
+  border-bottom: var(--hc-gap) solid var(--hc-bar-dim);
+}
+
+.suggestion-item {
+  border-radius: var(--hc-pill);
+}
+
+.suggestion-item.is-selected {
+  --text-normal: var(--hc-on-bar);
+  --text-muted: var(--hc-on-bar);
+  --text-faint: var(--hc-on-bar);
+  --icon-color: var(--hc-on-bar);
+  background: var(--hc-bar-orange);
+  color: var(--hc-on-bar);
+}
+
+.suggestion-highlight {
+  color: var(--hc-ink-orange);
+}
+
+.suggestion-item.is-selected .suggestion-highlight {
+  color: var(--hc-on-bar);
+  text-decoration: underline;
+}
+
+:where(body:not(.hc-mixed-case)) .prompt-instructions {
+  text-transform: uppercase;
+  letter-spacing: var(--hc-label-tracking);
+}
+
+/* ---- Menus: rounded panels; the highlighted row becomes a bar ---- */
+.menu {
+  border-width: 2px;
+}
+
+.menu-item {
+  border-radius: var(--hc-pill);
+}
+
+/* Obsidian paints a highlighted row with --background-modifier-hover, and a highlighted
+   warning item (Delete) in --text-error; both are set here for that row only. */
+.menu-item.selected {
+  --background-modifier-hover: var(--hc-bar-lavender);
+  --icon-color: var(--hc-on-bar);
+  color: var(--hc-on-bar);
+}
+
+.menu-item.is-warning.selected {
+  --background-modifier-hover: var(--hc-bar-red);
+  --text-error: var(--hc-on-bar);
+}
+
+.menu-item.selected :is(.menu-item-title, .menu-item-icon) {
+  color: var(--hc-on-bar);
+}
+
+.menu-separator {
+  border-color: var(--hc-bar-dim);
+}
+
+/* ---- Notices: panels with a gold cap, not gold fills ----
+   Obsidian hard-codes notice text near white and draws notice links and buttons in the
+   accent colour, and errors and plugin messages bring colours of their own. On a panel
+   every one stays readable. */
+.notice {
+  color: var(--hc-text);
+  border: 2px solid var(--hc-bar-gold);
+  border-left-width: var(--hc-cap-width);
+  border-radius: var(--hc-panel-radius) var(--hc-radius-s) var(--hc-radius-s) var(--hc-panel-radius);
+}
+
+/* ---- Tooltips: peach pills ---- */
+.tooltip {
+  background: var(--hc-bar-peach);
+  color: var(--hc-on-bar);
+  border-radius: var(--hc-pill);
+  font-weight: 600;
+}
+
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--hc-bar-peach);
+}
+
+/* ---- Settings: the chosen section is a bar ---- */
+.vertical-tab-header {
+  background: var(--hc-panel);
+}
+
+.vertical-tab-header-group-title {
+  color: var(--hc-ink-gold);
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--hc-pill);
+}
+
+/* Obsidian paints the chosen section with --background-modifier-hover. */
+:is(.vertical-tab-nav-item, .horizontal-tab-nav-item).is-active {
+  --background-modifier-hover: var(--hc-bar-orange);
+  --text-normal: var(--hc-on-bar);
+  --icon-color: var(--hc-on-bar);
+  color: var(--hc-on-bar);
+}
+
+.setting-item-heading .setting-item-name {
+  color: var(--hc-ink-orange);
+}
+
+.setting-item {
+  border-top-color: var(--hc-bar-dim);
+}
+
+/* Reduced motion, increased contrast and print. No !important: each preference is met
+   through the variables Obsidian's own rules read, so a user's snippet can still
+   override it. */
+
+/* Obsidian times its transitions and animations with the --anim-duration-* variables. */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --anim-duration-superfast: 0s;
+    --anim-duration-fast: 0s;
+    --anim-duration-moderate: 0s;
+    --anim-duration-slow: 0s;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .theme-light,
+  .theme-dark {
+    --text-muted: var(--hc-text);
+    --text-faint: var(--hc-text-muted);
+    --background-modifier-border: var(--hc-text-muted);
+  }
+}
+
+@media print {
+  .theme-light,
+  .theme-dark {
+    --background-primary: #ffffff;
+    --text-normal: #000000;
+    --text-muted: #333333;
+    --h1-color: #000000;
+    --h2-color: #000000;
+    --h3-color: #000000;
+    --h4-color: #000000;
+    --h5-color: #000000;
+    --h6-color: #000000;
+    --link-color: #000000;
+    --code-background: #f2f2f2;
+  }
+
+  body {
+    --hc-heading-cap-display: none;
+  }
+}

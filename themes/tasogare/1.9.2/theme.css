@@ -1,0 +1,2134 @@
+/*
+MIT License
+
+Copyright (c) 2026 Antoine Berjoan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Labeled Nav — https://github.com/kepano/obsidian-minimal
+
+MIT License
+
+Copyright (c) Steph Ango (@kepano)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+/* Tasogare — une source CSS, trois couches.
+   Les palettes et l'échelle typographique sont des données stables.
+   Les rôles alimentent Obsidian ; les composants ne changent pas ses données. */
+
+/* @settings
+
+name: Tasogare
+id: tasogare
+settings:
+  -
+    id: tasogare-palette
+    title: Palette
+    description: Les couleurs du thème, en clair comme en sombre.
+    type: class-select
+    allowEmpty: false
+    default: tasogare-japon
+    options:
+      -
+        label: Crépuscule japonais
+        value: tasogare-japon
+      -
+        label: Larch
+        value: tasogare-larch
+      -
+        label: Graphite
+        value: tasogare-graphite
+      -
+        label: Crépuscule alpin
+        value: tasogare-crepuscule
+      -
+        label: Grès rosé
+        value: tasogare-gres
+      -
+        label: Thé vert
+        value: tasogare-the
+      -
+        label: Lac profond
+        value: tasogare-lac
+      -
+        label: Porte bleue
+        value: tasogare-porte
+      -
+        label: Galet noir
+        value: tasogare-galet
+  -
+    id: tasogare-interface
+    title: Interface
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: tasogare-barre-etat
+    title: Afficher toute la barre d’état
+    description: Par défaut, seuls les rétroliens apparaissent au survol. La barre suit la carte active.
+    type: class-toggle
+    default: false
+  -
+    id: tasogare-actions-fichiers
+    title: Afficher les commandes du navigateur de fichiers
+    description: Nouveau fichier, nouveau dossier et tri restent aussi accessibles par les commandes natives.
+    type: class-toggle
+    default: false
+  -
+    id: tasogare-icones-proprietes
+    title: Afficher les icônes des propriétés
+    type: class-toggle
+    default: false
+
+*/
+
+/* ==========================================================
+   Couche 1 : primitives
+   ========================================================== */
+
+/* ---------- Espace et forme (Espace et forme 1.1) ---------- */
+body {
+  /* Échelle d'espace de l'interface, en pixels : des pas de 2 jusqu'à 16, puis plus larges. */
+  --tasogare-espace-2: 2px;
+  --tasogare-espace-4: 4px;
+  --tasogare-espace-6: 6px;
+  --tasogare-espace-8: 8px;
+  --tasogare-espace-10: 10px;
+  --tasogare-espace-14: 14px;
+
+  /* Rôles d'espace */
+  --tasogare-inset: var(--tasogare-espace-10); /* l'inset unique du cadre */
+  --tasogare-gouttiere-sidebar: var(--tasogare-espace-14);
+  --tasogare-gouttiere-sidebar-debut: calc(var(--tasogare-gouttiere-sidebar) + var(--tasogare-espace-6));
+  --tasogare-ecart-icone: var(
+    --tasogare-espace-10
+  ); /* entre l'icône et le nom dans la sidebar */
+  --tasogare-ecart-icone-propriete: var(
+    --tasogare-espace-8
+  ); /* entre l'icône et le nom d'une propriété */
+  --tasogare-ecart-proprietes: var(--tasogare-espace-2);
+  --tasogare-pas-onglet: var(--tasogare-espace-4) var(--tasogare-espace-10);
+  --tasogare-pas-ligne-nav: var(
+    --tasogare-espace-8
+  ); /* marge verticale d'une ligne de la sidebar */
+  --tasogare-pas-proprietes: var(--tasogare-espace-4) 0
+    var(--tasogare-espace-sous-proprietes);
+  --tasogare-pas-propriete: var(--tasogare-espace-4);
+  --tasogare-pas-selecteur-coffre: var(--tasogare-espace-6);
+  --tasogare-flou-verre: var(--tasogare-espace-8);
+  --tasogare-teinte-verre: 86%;
+
+  /* Rythme du texte, en em ou rem : il suit la taille du texte. */
+  --tasogare-espace-paragraphe: 0.9rem;
+  --tasogare-espace-avant-titre: 3rem;
+  --tasogare-espace-sous-titre-note: 0.75em;
+  --tasogare-espace-sous-h2: 1rem;
+  --tasogare-espace-sous-h3: 0.75rem;
+  --tasogare-espace-sous-proprietes: 0.75rem;
+  --tasogare-retrait-citation: 1.5rem;
+  --tasogare-pas-tag: 0.45em;
+  --tasogare-pas-surlignage: 0.07em 0.2em;
+  --tasogare-decalage-soulignement: 0.2em;
+
+  /* Rayons : du plus petit objet à la plus grande surface. */
+  --tasogare-rayon-marque: 4px; /* tags, surlignage, pastilles */
+  --tasogare-rayon-champ: 6px; /* champs et icônes cliquables */
+  --tasogare-rayon-bloc: 10px; /* onglets, lignes de la sidebar, callouts, images, menus, cartes de Bases */
+  --tasogare-rayon-fenetre: 14px; /* fenêtres et invites */
+  --tasogare-rayon-carte: 16px; /* carte de note, propriétés, réglages */
+
+  /* Filets et élévation */
+  --tasogare-filet: 1px;
+  --tasogare-ombre-forme: 0 1px 2px; /* niveau 1 : une carte posée (kanban) */
+
+  /* Icônes */
+  --tasogare-taille-icone: 16px;
+  --tasogare-colonne-icone-nav: calc(var(--tasogare-taille-icone) + var(--tasogare-ecart-icone));
+  --tasogare-taille-bouton-icone: calc(
+    var(--tasogare-taille-icone) + 2 * var(--tasogare-espace-8)
+  );
+  --tasogare-ecart-commandes: var(--tasogare-espace-4);
+  --tasogare-trait-icone: 1.75px;
+
+  /* Dimensions */
+  --tasogare-largeur-lecture: 640px;
+  --tasogare-hauteur-onglet: 30px;
+  --tasogare-hauteur-barre: calc(
+    var(--tasogare-hauteur-onglet) + 2 * var(--tasogare-inset)
+  );
+  --tasogare-hauteur-ligne-tableau: 36px;
+  --tasogare-largeur-libelle: 9.5em;
+  --tasogare-defilement-largeur: 11px;
+  --tasogare-defilement-bord: 3px;
+
+  /* Opacités d'état */
+}
+
+/* ---------- Mouvement (Mouvement 1.1, d'après Emil Kowalski, licence MIT) ---------- */
+body {
+  --tasogare-duree-rapide: 150ms; /* survol, changement de couleur, infobulle */
+  --tasogare-courbe-sortie: cubic-bezier(
+    0.23,
+    1,
+    0.32,
+    1
+  ); /* entrée et sortie */
+}
+
+/* ---------- Échelle typographique (Typographie 1.1) ----------
+   Les tailles sont des rapports au texte courant (15 px dans la spécification).
+   Dans Obsidian, 1rem vaut le réglage Apparence → Taille de police :
+   à 15, chaque rôle tombe sur la valeur exacte de la spécification.
+   Le contenu des notes lit ces rapports en em ; l'interface, en rem. */
+body {
+  /* Obsidian embarque Inter (avec ses axes de graisse et de taille optique) sous le nom "Inter".
+     "Inter Variable" est le nom d'une installation locale : il reste en secours. */
+  --tasogare-police:
+    "Inter", "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --tasogare-police-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --tasogare-type-title: calc(28 / 15);
+  --tasogare-type-title-phone: calc(26 / 15);
+  --tasogare-type-section: calc(19 / 15);
+  --tasogare-type-subheading: calc(16 / 15);
+  --tasogare-type-heading: 1;
+  --tasogare-type-body: 1;
+  --tasogare-type-label: calc(14 / 15);
+  --tasogare-type-small: calc(13 / 15);
+  --tasogare-type-caption: calc(13 / 15);
+  --tasogare-type-code: calc(13 / 15);
+  --tasogare-type-overline: calc(12 / 15);
+  --tasogare-type-tag: calc(12 / 15);
+  --tasogare-type-micro: calc(11.52 / 15);
+
+  /* Interlignes en rapport : la taille du rôle divise l'interligne de la spécification. */
+  --tasogare-type-title-leading: calc(34 / 28);
+  --tasogare-type-title-phone-leading: calc(34 / 26);
+  --tasogare-type-section-leading: calc(24 / 19);
+  --tasogare-type-subheading-leading: calc(24 / 16);
+  --tasogare-type-heading-leading: calc(20 / 15);
+  --tasogare-type-body-leading: 1.75;
+  --tasogare-type-label-leading: calc(20 / 14);
+  --tasogare-type-overline-leading: calc(18 / 12);
+
+  --tasogare-type-body-weight: 400;
+  --tasogare-type-title-weight: 500;
+  --tasogare-type-section-weight: 500;
+  --tasogare-type-subheading-weight: 500;
+  --tasogare-type-heading-weight: 500;
+  --tasogare-type-label-weight: 500;
+  --tasogare-type-overline-weight: 500;
+  --tasogare-type-emphasis-weight: 600;
+
+  --tasogare-type-title-tracking: -0.02em;
+  --tasogare-type-heading-tracking: 0em;
+  --tasogare-type-section-tracking: -0.01em;
+  --tasogare-type-subheading-tracking: -0.01em;
+  --tasogare-type-label-tracking: -0.01em;
+  --tasogare-type-caption-tracking: 0.01em;
+  --tasogare-type-overline-tracking: 0.05em;
+}
+
+/* ---------- Couleurs sources des palettes ----------
+   Chaque couleur d'une palette s'écrit une seule fois ici, nommée ; les emplacements ci-dessous
+   la lisent par son nom et n'écrivent aucune valeur. Les nuances dérivées s'appellent
+   <palette>-<emplacement>-<mode>. Changer une couleur source change la palette partout. */
+body {
+  --tasogare-blanc: #ffffff;
+  --tasogare-gris-clair: #f2f2f2;
+  --tasogare-encre-claire: #1c1c1c;
+  --tasogare-argent-clair: #8e8e8e;
+
+  /* Graphite */
+  --tasogare-graphite: #1c1c1e; /* Graphite */
+  --tasogare-ardoise: #2c2c2e; /* Ardoise */
+  --tasogare-ardoise-profonde: #242426; /* Ardoise profonde */
+  --tasogare-pierre: #636363; /* Pierre */
+  --tasogare-argent: #8e8e93; /* Argent */
+  --tasogare-brouillard: #aeaeb2; /* Brouillard */
+  --tasogare-trait: #d1d1d1; /* Trait */
+  --tasogare-cendre: #e5e5e5; /* Cendre */
+  --tasogare-brume: #f2f2f7; /* Brume */
+  --tasogare-neige-pale: #f5f5f7; /* Neige pâle */
+  --tasogare-noir: #000000; /* Noir */
+  --tasogare-bleu-profond: #0050a8; /* Bleu profond */
+  --tasogare-bleu-lien: #0066cc; /* Bleu lien */
+  --tasogare-bleu-action: #0071e3; /* Bleu action */
+  --tasogare-bleu-presse: #0062c4; /* Bleu pressé */
+  --tasogare-bleu-ciel: #4da3ff; /* Bleu ciel */
+  --tasogare-bleu-glace: #7bbcff; /* Bleu glace */
+  --tasogare-soleil: #ffd60a; /* Soleil */
+  --tasogare-rouge-feu: #d70015; /* Rouge feu */
+  --tasogare-orange-braise: #c93400; /* Orange braise */
+  --tasogare-ocre: #946c00; /* Ocre */
+  --tasogare-vert-pre: #248a3d; /* Vert pré */
+  --tasogare-cyan-lagune: #0a7ea4; /* Cyan lagune */
+  --tasogare-violet-iris: #8944ab; /* Violet iris */
+  --tasogare-rose-pivoine: #d30f45; /* Rose pivoine */
+  --tasogare-corail: #ff6961; /* Corail */
+  --tasogare-mandarine: #ff9f0a; /* Mandarine */
+  --tasogare-menthe: #32d74b; /* Menthe */
+  --tasogare-azur: #64d2ff; /* Azur */
+  --tasogare-orchidee: #bf5af2; /* Orchidée */
+  --tasogare-framboise: #ff6482; /* Framboise */
+  /* Crépuscule alpin */
+  --tasogare-cabine-rouge: #9e2b25; /* Cabine rouge */
+  --tasogare-ciel-lavande: #6e6ba8; /* Ciel lavande */
+  --tasogare-alpenglow: #e8a3b4; /* Alpenglow */
+  --tasogare-neige-ombre: #b9b3d6; /* Neige d'ombre */
+  --tasogare-lueur: #f4c66a; /* Lueur */
+  --tasogare-cable-acier: #4a4e5c; /* Câble acier */
+  --tasogare-sapin-nuit: #1f2a3a; /* Sapin nuit */
+  --tasogare-neige-lavande: #edecf5; /* Neige lavande */
+  --tasogare-crepuscule-filet-tableau-clair: #dcd9eb; /* filet-tableau, clair */
+  --tasogare-crepuscule-encre-moyenne-clair: #666976; /* encre-moyenne, clair */
+  --tasogare-crepuscule-encre-pale-clair: #8b8e99; /* encre-pale, clair */
+  --tasogare-crepuscule-accent-survol-clair: #7e211d; /* accent-survol, clair */
+  --tasogare-crepuscule-orange-clair: #c46e28; /* orange, clair */
+  --tasogare-crepuscule-jaune-clair: #b0801e; /* jaune, clair */
+  --tasogare-crepuscule-vert-clair: #4f7a5a; /* vert, clair */
+  --tasogare-crepuscule-cyan-clair: #3d7a80; /* cyan, clair */
+  --tasogare-crepuscule-bleu-clair: #4a6096; /* bleu, clair */
+  --tasogare-crepuscule-rose-clair: #be627c; /* rose, clair */
+  --tasogare-sapin-soir: #293546; /* Sapin soir */
+  --tasogare-crepuscule-creux-sombre: #232e3e; /* creux, sombre */
+  --tasogare-neige-nuit: #e6e4ef; /* Neige nuit */
+  --tasogare-crepuscule-encre-pale-sombre: #9d99b8; /* encre-pale, sombre */
+  --tasogare-crepuscule-accent-survol-sombre: #f2c0cd; /* accent-survol, sombre */
+  --tasogare-crepuscule-action-survol-sombre: #5e5b96; /* action-survol, sombre */
+  --tasogare-crepuscule-rouge-sombre: #e06e64; /* rouge, sombre */
+  --tasogare-crepuscule-orange-sombre: #eca064; /* orange, sombre */
+  --tasogare-crepuscule-vert-sombre: #a8cfa0; /* vert, sombre */
+  --tasogare-crepuscule-cyan-sombre: #8cc8c8; /* cyan, sombre */
+  --tasogare-crepuscule-bleu-sombre: #8ca0dc; /* bleu, sombre */
+  /* Grès rosé */
+  --tasogare-gres-rose: #b98a72; /* Grès rosé */
+  --tasogare-chaux: #e6e2da; /* Chaux */
+  --tasogare-travertin: #d3c7b2; /* Travertin */
+  --tasogare-olivier-sec: #8c7e5e; /* Olivier sec */
+  --tasogare-ombre-douce: #b4aea2; /* Ombre douce */
+  --tasogare-argile-cuite: #7a5443; /* Argile cuite */
+  --tasogare-encre-taupe: #3f3832; /* Encre taupe */
+  --tasogare-gres-carte-clair: #faf8f4; /* carte, clair */
+  --tasogare-gres-filet-tableau-clair: #d9d4ca; /* filet-tableau, clair */
+  --tasogare-gres-encre-moyenne-clair: #675e56; /* encre-moyenne, clair */
+  --tasogare-gres-encre-pale-clair: #958b81; /* encre-pale, clair */
+  --tasogare-gres-accent-survol-clair: #5f3f31; /* accent-survol, clair */
+  --tasogare-gres-rouge-clair: #a2483a; /* rouge, clair */
+  --tasogare-gres-orange-clair: #a8622e; /* orange, clair */
+  --tasogare-gres-jaune-clair: #8f7533; /* jaune, clair */
+  --tasogare-gres-cyan-clair: #4a7a76; /* cyan, clair */
+  --tasogare-gres-bleu-clair: #4f6a8a; /* bleu, clair */
+  --tasogare-gres-violet-clair: #7a6290; /* violet, clair */
+  --tasogare-gres-rose-clair: #a85d6c; /* rose, clair */
+  --tasogare-gres-cadre-sombre: #2f2925; /* cadre, sombre */
+  --tasogare-gres-creux-sombre: #383029; /* creux, sombre */
+  --tasogare-gres-ombre-sombre: #1c1815; /* ombre, sombre */
+  --tasogare-gres-encre-pale-sombre: #9a9085; /* encre-pale, sombre */
+  --tasogare-gres-accent-sombre: #d3a790; /* accent, sombre */
+  --tasogare-gres-accent-survol-sombre: #e2c0ae; /* accent-survol, sombre */
+  --tasogare-gres-action-survol-sombre: #cfa28b; /* action-survol, sombre */
+  --tasogare-gres-sur-action-sombre: #2a2420; /* sur-action, sombre */
+  --tasogare-gres-rouge-sombre: #e0907e; /* rouge, sombre */
+  --tasogare-gres-orange-sombre: #e3a774; /* orange, sombre */
+  --tasogare-gres-jaune-sombre: #d9c08a; /* jaune, sombre */
+  --tasogare-gres-vert-sombre: #b7ad86; /* vert, sombre */
+  --tasogare-gres-cyan-sombre: #8fc0b8; /* cyan, sombre */
+  --tasogare-gres-bleu-sombre: #9ab2d0; /* bleu, sombre */
+  --tasogare-gres-violet-sombre: #c0aad6; /* violet, sombre */
+  --tasogare-gres-rose-sombre: #e0a3b2; /* rose, sombre */
+  /* Thé vert */
+  --tasogare-matcha-vif: #8db33a; /* Matcha vif */
+  --tasogare-noyer-use: #5b3a24; /* Noyer usé */
+  --tasogare-ceramique-noire: #2a2622; /* Céramique noire */
+  --tasogare-mousse: #6e7a2c; /* Mousse */
+  --tasogare-jour-pale: #e9e6dc; /* Jour pâle */
+  --tasogare-laiton: #c2a25a; /* Laiton */
+  --tasogare-lin-ardoise: #4a4f55; /* Lin ardoise */
+  --tasogare-the-carte-clair: #fbfaf6; /* carte, clair */
+  --tasogare-the-filet-tableau-clair: #dcd8cb; /* filet-tableau, clair */
+  --tasogare-laiton-eclairci: #d2c4a0; /* Laiton éclairci */
+  --tasogare-the-encre-moyenne-clair: #69665f; /* encre-moyenne, clair */
+  --tasogare-the-encre-pale-clair: #8f8b82; /* encre-pale, clair */
+  --tasogare-the-accent-clair: #636e27; /* accent, clair */
+  --tasogare-the-accent-survol-clair: #4c551d; /* accent-survol, clair */
+  --tasogare-the-rouge-clair: #a5402f; /* rouge, clair */
+  --tasogare-the-orange-clair: #a85f26; /* orange, clair */
+  --tasogare-the-jaune-clair: #8f7330; /* jaune, clair */
+  --tasogare-the-vert-clair: #5f6c22; /* vert, clair */
+  --tasogare-the-cyan-clair: #3c766c; /* cyan, clair */
+  --tasogare-the-bleu-clair: #46658a; /* bleu, clair */
+  --tasogare-the-violet-clair: #6c5a8c; /* violet, clair */
+  --tasogare-the-rose-clair: #a2506a; /* rose, clair */
+  --tasogare-the-carte-sombre: #35302b; /* carte, sombre */
+  --tasogare-the-creux-sombre: #2f2b27; /* creux, sombre */
+  --tasogare-the-ombre-sombre: #1a1714; /* ombre, sombre */
+  --tasogare-the-encre-moyenne-sombre: #bdb7aa; /* encre-moyenne, sombre */
+  --tasogare-the-encre-pale-sombre: #a29c90; /* encre-pale, sombre */
+  --tasogare-the-accent-survol-sombre: #a9c962; /* accent-survol, sombre */
+  --tasogare-the-rouge-sombre: #e07a62; /* rouge, sombre */
+  --tasogare-the-orange-sombre: #e0a060; /* orange, sombre */
+  --tasogare-the-cyan-sombre: #7fc0b2; /* cyan, sombre */
+  --tasogare-the-bleu-sombre: #8fadd0; /* bleu, sombre */
+  --tasogare-the-violet-sombre: #b3a3d6; /* violet, sombre */
+  --tasogare-the-rose-sombre: #e09ab0; /* rose, sombre */
+  /* Lac profond */
+  --tasogare-bouee-rouge: #d2452b; /* Bouée rouge */
+  --tasogare-lac-profond: #1f5a5c; /* Lac profond */
+  --tasogare-turquoise-lac: #3e8a86; /* Turquoise lac */
+  --tasogare-brume-montagne: #7e9590; /* Brume montagne */
+  --tasogare-chanvre: #c8ae7e; /* Chanvre */
+  --tasogare-ecume: #eeeae2; /* Écume */
+  --tasogare-ponton-gris: #6f685e; /* Ponton gris */
+  --tasogare-lac-carte-clair: #fbfaf7; /* carte, clair */
+  --tasogare-lac-filet-tableau-clair: #e0dbd0; /* filet-tableau, clair */
+  --tasogare-brume-montagne-eclaircie: #bfcbc7; /* Brume montagne éclaircie */
+  --tasogare-lac-encre-clair: #2d3a3b; /* encre, clair */
+  --tasogare-ponton-gris-assombri: #655f55; /* Ponton gris assombri */
+  --tasogare-lac-accent-clair: #2f7672; /* accent, clair */
+  --tasogare-lac-accent-survol-clair: #245c59; /* accent-survol, clair */
+  --tasogare-lac-action-survol-clair: #174547; /* action-survol, clair */
+  --tasogare-lac-rouge-clair: #b83a22; /* rouge, clair */
+  --tasogare-lac-orange-clair: #b0601f; /* orange, clair */
+  --tasogare-lac-jaune-clair: #8c7238; /* jaune, clair */
+  --tasogare-lac-vert-clair: #4c7a52; /* vert, clair */
+  --tasogare-lac-bleu-clair: #2f5f8a; /* bleu, clair */
+  --tasogare-lac-violet-clair: #675d8e; /* violet, clair */
+  --tasogare-lac-rose-clair: #a84d6c; /* rose, clair */
+  --tasogare-lac-cadre-sombre: #132a2b; /* cadre, sombre */
+  --tasogare-lac-carte-sombre: #1a3536; /* carte, sombre */
+  --tasogare-lac-creux-sombre: #163031; /* creux, sombre */
+  --tasogare-lac-ombre-sombre: #0b1a1b; /* ombre, sombre */
+  --tasogare-lac-encre-moyenne-sombre: #a6b8b3; /* encre-moyenne, sombre */
+  --tasogare-lac-encre-pale-sombre: #8fa5a0; /* encre-pale, sombre */
+  --tasogare-lac-accent-sombre: #7cc4bd; /* accent, sombre */
+  --tasogare-lac-accent-survol-sombre: #a3d8d2; /* accent-survol, sombre */
+  --tasogare-lac-action-survol-sombre: #286662; /* action-survol, sombre */
+  --tasogare-lac-rouge-sombre: #ef7a60; /* rouge, sombre */
+  --tasogare-lac-orange-sombre: #e8a05e; /* orange, sombre */
+  --tasogare-lac-vert-sombre: #9cc79a; /* vert, sombre */
+  --tasogare-lac-bleu-sombre: #8db4dc; /* bleu, sombre */
+  --tasogare-lac-violet-sombre: #b4aadb; /* violet, sombre */
+  --tasogare-lac-rose-sombre: #e99ab4; /* rose, sombre */
+  /* Porte bleue */
+  --tasogare-bleu-cobalt: #2347a8; /* Bleu cobalt */
+  --tasogare-mur-safran: #e6be3a; /* Mur safran */
+  --tasogare-bougainvillier: #c2287a; /* Bougainvillier */
+  --tasogare-terracotta: #c0663e; /* Terracotta */
+  --tasogare-cactus: #5e8b4a; /* Cactus */
+  --tasogare-zellige: #f0e3be; /* Zellige */
+  --tasogare-nuit-bleue: #13213f; /* Nuit bleue */
+  --tasogare-porte-cadre-clair: #f6eed6; /* cadre, clair */
+  --tasogare-porte-carte-clair: #fffcf3; /* carte, clair */
+  --tasogare-porte-filet-tableau-clair: #e9dfc3; /* filet-tableau, clair */
+  --tasogare-porte-encre-moyenne-clair: #565e75; /* encre-moyenne, clair */
+  --tasogare-porte-encre-pale-clair: #8a8f9f; /* encre-pale, clair */
+  --tasogare-porte-accent-survol-clair: #1a3683; /* accent-survol, clair */
+  --tasogare-porte-rouge-clair: #b0302a; /* rouge, clair */
+  --tasogare-porte-jaune-clair: #957514; /* jaune, clair */
+  --tasogare-porte-cyan-clair: #2a7f86; /* cyan, clair */
+  --tasogare-porte-violet-clair: #6a4aa8; /* violet, clair */
+  --tasogare-porte-carte-sombre: #1b2b50; /* carte, sombre */
+  --tasogare-porte-creux-sombre: #172647; /* creux, sombre */
+  --tasogare-porte-ombre-sombre: #080f1f; /* ombre, sombre */
+  --tasogare-porte-encre-moyenne-sombre: #c3c0b4; /* encre-moyenne, sombre */
+  --tasogare-porte-encre-pale-sombre: #9aa0b5; /* encre-pale, sombre */
+  --tasogare-porte-accent-sombre: #8ca6ec; /* accent, sombre */
+  --tasogare-porte-accent-survol-sombre: #b0c3f2; /* accent-survol, sombre */
+  --tasogare-porte-action-survol-sombre: #efd06e; /* action-survol, sombre */
+  --tasogare-porte-rouge-sombre: #ec7a6e; /* rouge, sombre */
+  --tasogare-porte-orange-sombre: #e39a6e; /* orange, sombre */
+  --tasogare-porte-vert-sombre: #9cc488; /* vert, sombre */
+  --tasogare-porte-cyan-sombre: #7cc8cc; /* cyan, sombre */
+  --tasogare-porte-violet-sombre: #b7a0ec; /* violet, sombre */
+  --tasogare-porte-rose-sombre: #ec86b8; /* rose, sombre */
+  /* Galet noir */
+  --tasogare-galet-noir: #2b2a27; /* Galet noir */
+  --tasogare-platre: #c9c4ba; /* Plâtre */
+  --tasogare-lin-avoine: #b3a68f; /* Lin avoine */
+  --tasogare-porcelaine: #eeebe5; /* Porcelaine */
+  --tasogare-pierre-grise: #8e8a80; /* Pierre grise */
+  --tasogare-fumee: #5f5b53; /* Fumée */
+  --tasogare-mousse-seche: #7d7a5e; /* Mousse sèche */
+  --tasogare-galet-carte-clair: #fbfaf8; /* carte, clair */
+  --tasogare-galet-filet-tableau-clair: #e0dcd4; /* filet-tableau, clair */
+  --tasogare-galet-accent-clair: #5f5c43; /* accent, clair */
+  --tasogare-galet-accent-survol-clair: #45432f; /* accent-survol, clair */
+  --tasogare-galet-rouge-clair: #9c4a3e; /* rouge, clair */
+  --tasogare-galet-orange-clair: #9a6233; /* orange, clair */
+  --tasogare-galet-jaune-clair: #86733a; /* jaune, clair */
+  --tasogare-galet-cyan-clair: #4f7470; /* cyan, clair */
+  --tasogare-galet-bleu-clair: #50667f; /* bleu, clair */
+  --tasogare-galet-violet-clair: #6d6082; /* violet, clair */
+  --tasogare-galet-rose-clair: #96596a; /* rose, clair */
+  --tasogare-galet-cadre-sombre: #1f1e1c; /* cadre, sombre */
+  --tasogare-galet-creux-sombre: #252422; /* creux, sombre */
+  --tasogare-galet-ombre-sombre: #121110; /* ombre, sombre */
+  --tasogare-galet-encre-pale-sombre: #9b978d; /* encre-pale, sombre */
+  --tasogare-galet-accent-survol-sombre: #c9bfa9; /* accent-survol, sombre */
+  --tasogare-galet-rouge-sombre: #d79a8a; /* rouge, sombre */
+  --tasogare-galet-orange-sombre: #d8ad80; /* orange, sombre */
+  --tasogare-galet-jaune-sombre: #d6c48f; /* jaune, sombre */
+  --tasogare-galet-vert-sombre: #aeb08a; /* vert, sombre */
+  --tasogare-galet-cyan-sombre: #9cc0b8; /* cyan, sombre */
+  --tasogare-galet-bleu-sombre: #a5b6cb; /* bleu, sombre */
+  --tasogare-galet-violet-sombre: #bdb0cf; /* violet, sombre */
+  --tasogare-galet-rose-sombre: #d6a7b3; /* rose, sombre */
+  /* Crépuscule japonais · lac Ashi */
+  --tasogare-japon-nuit: #111c27;
+  --tasogare-japon-lac: #1d2d3b;
+  --tasogare-japon-profondeur: #152330;
+  --tasogare-japon-washi: #f7f2e9;
+  --tasogare-japon-brume-sombre: #c1ccd2;
+  --tasogare-japon-gris-lac: #8497a6;
+  --tasogare-japon-torii: #983f31;
+  --tasogare-japon-torii-ombre: #7d3025;
+  --tasogare-japon-cuivre: #e49478;
+  --tasogare-japon-cuivre-clair: #f5ad93;
+  --tasogare-japon-lueur: #edbe86;
+  --tasogare-japon-bleu-clair: #496c83;
+  /* Larch · calcaire, épicéa, or de mélèze */
+  --tasogare-larch-nuit: #14181b;
+  --tasogare-larch-epicea: #2a3236;
+  --tasogare-larch-neige: #f7f4ee;
+  --tasogare-larch-or: #e39b12;
+  --tasogare-larch-or-clair: #f1b24b;
+  --tasogare-larch-or-bruni: #80540a;
+  --tasogare-larch-or-ombre: #654007;
+  --tasogare-larch-encre-moyenne-sombre: #b7bebb;
+  --tasogare-larch-encre-pale-sombre: #929a98;
+}
+
+/* ---------- Parts de transparence, communes à toutes les palettes ----------
+   Une palette ne redéfinit une part que si sa couleur le demande. */
+.theme-light {
+  --tasogare-part-cadre-clair: 92%;
+  --tasogare-part-encre-secondaire-sur-cadre: 40%;
+  --tasogare-part-survol: 5%;
+  --tasogare-part-filet: 8%;
+  --tasogare-part-filet-survol: 16%;
+  --tasogare-part-ombre: 8%;
+  --tasogare-part-surlignage: 42%;
+  --tasogare-part-selection: 55%;
+  --tasogare-part-recherche: 18%;
+  --tasogare-part-defilement: 25%;
+  --tasogare-part-defilement-actif: 45%;
+}
+
+.theme-dark {
+  --tasogare-part-survol: 7%;
+  --tasogare-part-filet: 6%;
+  --tasogare-part-filet-survol: 12%;
+  --tasogare-part-filet-tableau: 12%;
+  --tasogare-part-filet-fort: 14%;
+  --tasogare-part-ombre: 50%;
+  --tasogare-part-surlignage: 30%;
+  --tasogare-part-selection: 45%;
+  --tasogare-part-recherche: 10%;
+  --tasogare-part-defilement: 28%;
+  --tasogare-part-defilement-actif: 55%;
+}
+
+/* ---------- Palette Graphite et rôles communs ----------
+   Des gris neutres, un seul bleu pour l'accent. Aucune couleur écrite ici : chaque emplacement lit une couleur source.
+   Changer une couleur source change la palette. Les autres palettes héritent des emplacements de Graphite. */
+.theme-light {
+  --tasogare-accent-h: 210;
+  --tasogare-accent-s: 100%;
+  --tasogare-accent-l: 40%;
+
+  --tasogare-cadre: var(--tasogare-gris-clair);
+  --tasogare-carte: var(--tasogare-blanc);
+  --tasogare-creux: var(
+    --tasogare-cadre
+  ); /* blocs de code, en-têtes de tableau */
+  --tasogare-filet-tableau: var(--tasogare-cendre);
+  --tasogare-filet-fort: var(--tasogare-trait);
+  --tasogare-voile: var(--tasogare-encre-claire);
+  --tasogare-ombre: var(--tasogare-encre-claire);
+
+  --tasogare-encre: var(--tasogare-encre-claire);
+  --tasogare-encre-moyenne: var(--tasogare-pierre); /* 5,4:1 sur le cadre */
+  --tasogare-encre-pale: var(--tasogare-argent-clair); /* décor, jamais un libellé */
+
+  --tasogare-accent: var(--tasogare-bleu-lien);
+  --tasogare-accent-survol: var(--tasogare-bleu-profond);
+  --tasogare-action: var(--tasogare-bleu-action);
+  --tasogare-action-survol: var(--tasogare-bleu-presse);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-bleu-action);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-soleil);
+  --tasogare-selection: var(--tasogare-bleu-ciel);
+  --tasogare-recherche: var(--tasogare-soleil);
+  --tasogare-defilement: var(--tasogare-argent-clair);
+  --tasogare-defilement-actif: var(--tasogare-bleu-action);
+
+  --tasogare-rouge: var(--tasogare-rouge-feu);
+  --tasogare-orange: var(--tasogare-orange-braise);
+  --tasogare-jaune: var(--tasogare-ocre);
+  --tasogare-vert: var(--tasogare-vert-pre);
+  --tasogare-cyan: var(--tasogare-cyan-lagune);
+  --tasogare-bleu: var(--tasogare-bleu-lien);
+  --tasogare-violet: var(--tasogare-violet-iris);
+  --tasogare-rose: var(--tasogare-rose-pivoine);
+}
+
+.theme-dark {
+  --tasogare-accent-h: 211;
+  --tasogare-accent-s: 100%;
+  --tasogare-accent-l: 65%;
+
+  --tasogare-cadre: var(--tasogare-graphite);
+  --tasogare-carte: var(--tasogare-ardoise);
+  --tasogare-creux: var(--tasogare-ardoise-profonde);
+  --tasogare-filet-tableau: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet-tableau),
+    transparent
+  );
+  --tasogare-filet-fort: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet-fort),
+    transparent
+  );
+  --tasogare-voile: var(--tasogare-brume);
+  --tasogare-ombre: var(--tasogare-noir);
+
+  --tasogare-encre: var(--tasogare-neige-pale);
+  --tasogare-encre-moyenne: var(--tasogare-brouillard);
+  --tasogare-encre-pale: var(--tasogare-argent); /* 4,3:1 sur la carte */
+
+  --tasogare-accent: var(--tasogare-bleu-ciel);
+  --tasogare-accent-survol: var(--tasogare-bleu-glace);
+  --tasogare-action: var(--tasogare-bleu-action);
+  --tasogare-action-survol: var(--tasogare-bleu-presse);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-bleu-ciel);
+  --tasogare-coche-marque: var(--tasogare-graphite);
+
+  --tasogare-surlignage: var(--tasogare-soleil);
+  --tasogare-selection: var(--tasogare-bleu-action);
+  --tasogare-recherche: var(--tasogare-soleil);
+  --tasogare-defilement: var(--tasogare-argent);
+  --tasogare-defilement-actif: var(--tasogare-bleu-ciel);
+
+  --tasogare-rouge: var(--tasogare-corail);
+  --tasogare-orange: var(--tasogare-mandarine);
+  --tasogare-jaune: var(--tasogare-soleil);
+  --tasogare-vert: var(--tasogare-menthe);
+  --tasogare-cyan: var(--tasogare-azur);
+  --tasogare-bleu: var(--tasogare-bleu-ciel);
+  --tasogare-violet: var(--tasogare-orchidee);
+  --tasogare-rose: var(--tasogare-framboise);
+}
+
+/* ---------- Palette Crépuscule alpin ---------- */
+.theme-light.tasogare-crepuscule {
+  --tasogare-accent-h: 3;
+  --tasogare-accent-s: 62%;
+  --tasogare-accent-l: 38%;
+
+  --tasogare-cadre: var(--tasogare-neige-lavande);
+  --tasogare-carte: var(--tasogare-blanc); /* Neige */
+  --tasogare-creux: var(
+    --tasogare-cadre
+  ); /* blocs de code, en-têtes de tableau */
+  --tasogare-filet-tableau: var(--tasogare-crepuscule-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-neige-ombre);
+  --tasogare-voile: var(--tasogare-sapin-nuit);
+  --tasogare-ombre: var(--tasogare-sapin-nuit);
+
+  --tasogare-encre: var(--tasogare-cable-acier);
+  --tasogare-encre-moyenne: var(
+    --tasogare-crepuscule-encre-moyenne-clair
+  ); /* 4,7:1 sur le cadre */
+  --tasogare-encre-pale: var(
+    --tasogare-crepuscule-encre-pale-clair
+  ); /* décor, jamais un libellé */
+
+  --tasogare-accent: var(--tasogare-cabine-rouge);
+  --tasogare-accent-survol: var(--tasogare-crepuscule-accent-survol-clair);
+  --tasogare-action: var(--tasogare-cabine-rouge);
+  --tasogare-action-survol: var(--tasogare-accent-survol);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-ciel-lavande);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-lueur);
+  --tasogare-selection: var(--tasogare-neige-ombre);
+  --tasogare-recherche: var(--tasogare-alpenglow);
+  --tasogare-defilement: var(--tasogare-cable-acier);
+  --tasogare-defilement-actif: var(--tasogare-cabine-rouge);
+
+  --tasogare-rouge: var(--tasogare-cabine-rouge);
+  --tasogare-orange: var(--tasogare-crepuscule-orange-clair);
+  --tasogare-jaune: var(--tasogare-crepuscule-jaune-clair);
+  --tasogare-vert: var(--tasogare-crepuscule-vert-clair);
+  --tasogare-cyan: var(--tasogare-crepuscule-cyan-clair);
+  --tasogare-bleu: var(--tasogare-crepuscule-bleu-clair);
+  --tasogare-violet: var(--tasogare-ciel-lavande);
+  --tasogare-rose: var(--tasogare-crepuscule-rose-clair);
+}
+
+.theme-dark.tasogare-crepuscule {
+  --tasogare-accent-h: 345;
+  --tasogare-accent-s: 60%;
+  --tasogare-accent-l: 77%;
+
+  --tasogare-cadre: var(--tasogare-sapin-nuit);
+  --tasogare-carte: var(--tasogare-sapin-soir);
+  --tasogare-creux: var(--tasogare-crepuscule-creux-sombre);
+  --tasogare-filet-tableau: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet-tableau),
+    transparent
+  );
+  --tasogare-filet-fort: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet-fort),
+    transparent
+  );
+  --tasogare-voile: var(--tasogare-neige-nuit);
+  --tasogare-ombre: var(--tasogare-sapin-nuit);
+
+  --tasogare-encre: var(--tasogare-voile); /* Neige nuit */
+  --tasogare-encre-moyenne: var(--tasogare-neige-ombre);
+  --tasogare-encre-pale: var(
+    --tasogare-crepuscule-encre-pale-sombre
+  ); /* 4,5:1 sur la carte */
+
+  --tasogare-accent: var(--tasogare-alpenglow);
+  --tasogare-accent-survol: var(--tasogare-crepuscule-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-ciel-lavande);
+  --tasogare-action-survol: var(--tasogare-crepuscule-action-survol-sombre);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-alpenglow);
+  --tasogare-coche-marque: var(--tasogare-sapin-nuit);
+
+  --tasogare-surlignage: var(--tasogare-lueur);
+  --tasogare-selection: var(--tasogare-ciel-lavande);
+  --tasogare-recherche: var(--tasogare-alpenglow);
+  --tasogare-defilement: var(--tasogare-neige-ombre);
+  --tasogare-defilement-actif: var(--tasogare-alpenglow);
+
+  --tasogare-rouge: var(--tasogare-crepuscule-rouge-sombre);
+  --tasogare-orange: var(--tasogare-crepuscule-orange-sombre);
+  --tasogare-jaune: var(--tasogare-lueur);
+  --tasogare-vert: var(--tasogare-crepuscule-vert-sombre);
+  --tasogare-cyan: var(--tasogare-crepuscule-cyan-sombre);
+  --tasogare-bleu: var(--tasogare-crepuscule-bleu-sombre);
+  --tasogare-violet: var(--tasogare-neige-ombre);
+  --tasogare-rose: var(--tasogare-alpenglow);
+}
+
+/* ---------- Palette Grès rosé ---------- */
+.theme-light.tasogare-gres {
+  --tasogare-accent-h: 19;
+  --tasogare-accent-s: 29%;
+  --tasogare-accent-l: 37%;
+
+  --tasogare-cadre: var(--tasogare-chaux);
+  --tasogare-carte: var(--tasogare-gres-carte-clair);
+  --tasogare-creux: var(--tasogare-chaux);
+  --tasogare-filet-tableau: var(--tasogare-gres-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-travertin);
+  --tasogare-voile: var(--tasogare-encre-taupe);
+  --tasogare-ombre: var(--tasogare-encre-taupe);
+
+  --tasogare-encre: var(--tasogare-encre-taupe);
+  --tasogare-encre-moyenne: var(--tasogare-gres-encre-moyenne-clair);
+  --tasogare-encre-pale: var(--tasogare-gres-encre-pale-clair);
+
+  --tasogare-accent: var(--tasogare-argile-cuite);
+  --tasogare-accent-survol: var(--tasogare-gres-accent-survol-clair);
+  --tasogare-action: var(--tasogare-argile-cuite);
+  --tasogare-action-survol: var(--tasogare-accent-survol);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-olivier-sec);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-gres-rose);
+  --tasogare-selection: var(--tasogare-gres-rose);
+  --tasogare-recherche: var(--tasogare-olivier-sec);
+  --tasogare-defilement: var(--tasogare-encre-taupe);
+  --tasogare-defilement-actif: var(--tasogare-argile-cuite);
+
+  --tasogare-rouge: var(--tasogare-gres-rouge-clair);
+  --tasogare-orange: var(--tasogare-gres-orange-clair);
+  --tasogare-jaune: var(--tasogare-gres-jaune-clair);
+  --tasogare-vert: var(--tasogare-olivier-sec);
+  --tasogare-cyan: var(--tasogare-gres-cyan-clair);
+  --tasogare-bleu: var(--tasogare-gres-bleu-clair);
+  --tasogare-violet: var(--tasogare-gres-violet-clair);
+  --tasogare-rose: var(--tasogare-gres-rose-clair);
+
+  --tasogare-part-surlignage: 35%;
+  --tasogare-part-selection: 25%;
+  --tasogare-part-recherche: 20%;
+}
+
+.theme-dark.tasogare-gres {
+  --tasogare-accent-h: 21;
+  --tasogare-accent-s: 43%;
+  --tasogare-accent-l: 70%;
+
+  --tasogare-cadre: var(--tasogare-gres-cadre-sombre);
+  --tasogare-carte: var(--tasogare-encre-taupe);
+  --tasogare-creux: var(--tasogare-gres-creux-sombre);
+  --tasogare-voile: var(--tasogare-chaux);
+  --tasogare-ombre: var(--tasogare-gres-ombre-sombre);
+
+  --tasogare-encre: var(--tasogare-chaux);
+  --tasogare-encre-moyenne: var(--tasogare-ombre-douce);
+  --tasogare-encre-pale: var(--tasogare-gres-encre-pale-sombre);
+
+  --tasogare-accent: var(--tasogare-gres-accent-sombre);
+  --tasogare-accent-survol: var(--tasogare-gres-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-gres-rose);
+  --tasogare-action-survol: var(--tasogare-gres-action-survol-sombre);
+  --tasogare-sur-action: var(--tasogare-gres-sur-action-sombre);
+  --tasogare-coche: var(--tasogare-gres-rose);
+  --tasogare-coche-marque: var(--tasogare-sur-action);
+
+  --tasogare-surlignage: var(--tasogare-gres-rose);
+  --tasogare-selection: var(--tasogare-olivier-sec);
+  --tasogare-recherche: var(--tasogare-gres-rose);
+  --tasogare-defilement: var(--tasogare-ombre-douce);
+  --tasogare-defilement-actif: var(--tasogare-gres-rose);
+
+  --tasogare-rouge: var(--tasogare-gres-rouge-sombre);
+  --tasogare-orange: var(--tasogare-gres-orange-sombre);
+  --tasogare-jaune: var(--tasogare-gres-jaune-sombre);
+  --tasogare-vert: var(--tasogare-gres-vert-sombre);
+  --tasogare-cyan: var(--tasogare-gres-cyan-sombre);
+  --tasogare-bleu: var(--tasogare-gres-bleu-sombre);
+  --tasogare-violet: var(--tasogare-gres-violet-sombre);
+  --tasogare-rose: var(--tasogare-gres-rose-sombre);
+
+  --tasogare-part-selection: 45%;
+  --tasogare-part-recherche: 15%;
+}
+
+/* ---------- Palette Thé vert ---------- */
+.theme-light.tasogare-the {
+  --tasogare-accent-h: 69;
+  --tasogare-accent-s: 48%;
+  --tasogare-accent-l: 29%;
+
+  --tasogare-cadre: var(--tasogare-jour-pale);
+  --tasogare-carte: var(--tasogare-the-carte-clair);
+  --tasogare-creux: var(--tasogare-jour-pale);
+  --tasogare-filet-tableau: var(--tasogare-the-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-laiton-eclairci);
+  --tasogare-voile: var(--tasogare-ceramique-noire);
+  --tasogare-ombre: var(--tasogare-ceramique-noire);
+
+  --tasogare-encre: var(--tasogare-lin-ardoise);
+  --tasogare-encre-moyenne: var(--tasogare-the-encre-moyenne-clair);
+  --tasogare-encre-pale: var(--tasogare-the-encre-pale-clair);
+
+  --tasogare-accent: var(
+    --tasogare-the-accent-clair
+  ); /* Mousse, assombrie pour le texte */
+  --tasogare-accent-survol: var(--tasogare-the-accent-survol-clair);
+  --tasogare-action: var(--tasogare-mousse);
+  --tasogare-action-survol: var(--tasogare-accent-survol);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-noyer-use);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-laiton);
+  --tasogare-selection: var(--tasogare-matcha-vif);
+  --tasogare-recherche: var(--tasogare-laiton);
+  --tasogare-defilement: var(--tasogare-lin-ardoise);
+  --tasogare-defilement-actif: var(--tasogare-mousse);
+
+  --tasogare-rouge: var(--tasogare-the-rouge-clair);
+  --tasogare-orange: var(--tasogare-the-orange-clair);
+  --tasogare-jaune: var(--tasogare-the-jaune-clair);
+  --tasogare-vert: var(--tasogare-the-vert-clair);
+  --tasogare-cyan: var(--tasogare-the-cyan-clair);
+  --tasogare-bleu: var(--tasogare-the-bleu-clair);
+  --tasogare-violet: var(--tasogare-the-violet-clair);
+  --tasogare-rose: var(--tasogare-the-rose-clair);
+
+  --tasogare-part-surlignage: 40%;
+  --tasogare-part-selection: 30%;
+  --tasogare-part-recherche: 25%;
+}
+
+.theme-dark.tasogare-the {
+  --tasogare-accent-h: 79;
+  --tasogare-accent-s: 51%;
+  --tasogare-accent-l: 46%;
+
+  --tasogare-cadre: var(--tasogare-ceramique-noire);
+  --tasogare-carte: var(--tasogare-the-carte-sombre);
+  --tasogare-creux: var(--tasogare-the-creux-sombre);
+  --tasogare-voile: var(--tasogare-jour-pale);
+  --tasogare-ombre: var(--tasogare-the-ombre-sombre);
+
+  --tasogare-encre: var(--tasogare-jour-pale);
+  --tasogare-encre-moyenne: var(--tasogare-the-encre-moyenne-sombre);
+  --tasogare-encre-pale: var(--tasogare-the-encre-pale-sombre);
+
+  --tasogare-accent: var(--tasogare-matcha-vif);
+  --tasogare-accent-survol: var(--tasogare-the-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-matcha-vif);
+  --tasogare-action-survol: var(--tasogare-accent-survol);
+  --tasogare-sur-action: var(--tasogare-ceramique-noire);
+  --tasogare-coche: var(--tasogare-matcha-vif);
+  --tasogare-coche-marque: var(--tasogare-ceramique-noire);
+
+  --tasogare-surlignage: var(--tasogare-laiton);
+  --tasogare-selection: var(--tasogare-matcha-vif);
+  --tasogare-recherche: var(--tasogare-laiton);
+  --tasogare-defilement: var(--tasogare-encre-moyenne);
+  --tasogare-defilement-actif: var(--tasogare-matcha-vif);
+
+  --tasogare-rouge: var(--tasogare-the-rouge-sombre);
+  --tasogare-orange: var(--tasogare-the-orange-sombre);
+  --tasogare-jaune: var(--tasogare-laiton);
+  --tasogare-vert: var(--tasogare-matcha-vif);
+  --tasogare-cyan: var(--tasogare-the-cyan-sombre);
+  --tasogare-bleu: var(--tasogare-the-bleu-sombre);
+  --tasogare-violet: var(--tasogare-the-violet-sombre);
+  --tasogare-rose: var(--tasogare-the-rose-sombre);
+
+  --tasogare-part-selection: 25%;
+  --tasogare-part-recherche: 15%;
+}
+
+/* ---------- Palette Lac profond ---------- */
+.theme-light.tasogare-lac {
+  --tasogare-accent-h: 177;
+  --tasogare-accent-s: 43%;
+  --tasogare-accent-l: 32%;
+
+  --tasogare-cadre: var(--tasogare-ecume);
+  --tasogare-carte: var(--tasogare-lac-carte-clair);
+  --tasogare-creux: var(--tasogare-ecume);
+  --tasogare-filet-tableau: var(--tasogare-lac-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-brume-montagne-eclaircie);
+  --tasogare-voile: var(--tasogare-lac-profond);
+  --tasogare-ombre: var(--tasogare-lac-profond);
+
+  --tasogare-encre: var(--tasogare-lac-encre-clair);
+  --tasogare-encre-moyenne: var(--tasogare-ponton-gris-assombri);
+  --tasogare-encre-pale: var(--tasogare-brume-montagne);
+
+  --tasogare-accent: var(
+    --tasogare-lac-accent-clair
+  ); /* Turquoise lac, assombrie pour le texte */
+  --tasogare-accent-survol: var(--tasogare-lac-accent-survol-clair);
+  --tasogare-action: var(--tasogare-lac-profond);
+  --tasogare-action-survol: var(--tasogare-lac-action-survol-clair);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-turquoise-lac);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-chanvre);
+  --tasogare-selection: var(--tasogare-turquoise-lac);
+  --tasogare-recherche: var(--tasogare-bouee-rouge);
+  --tasogare-defilement: var(--tasogare-ponton-gris);
+  --tasogare-defilement-actif: var(--tasogare-bouee-rouge);
+
+  --tasogare-rouge: var(--tasogare-lac-rouge-clair);
+  --tasogare-orange: var(--tasogare-lac-orange-clair);
+  --tasogare-jaune: var(--tasogare-lac-jaune-clair);
+  --tasogare-vert: var(--tasogare-lac-vert-clair);
+  --tasogare-cyan: var(--tasogare-accent);
+  --tasogare-bleu: var(--tasogare-lac-bleu-clair);
+  --tasogare-violet: var(--tasogare-lac-violet-clair);
+  --tasogare-rose: var(--tasogare-lac-rose-clair);
+
+  --tasogare-part-surlignage: 45%;
+  --tasogare-part-selection: 22%;
+  --tasogare-part-recherche: 15%;
+}
+
+.theme-dark.tasogare-lac {
+  --tasogare-accent-h: 174;
+  --tasogare-accent-s: 38%;
+  --tasogare-accent-l: 63%;
+
+  --tasogare-cadre: var(--tasogare-lac-cadre-sombre); /* Lac profond, de nuit */
+  --tasogare-carte: var(--tasogare-lac-carte-sombre);
+  --tasogare-creux: var(--tasogare-lac-creux-sombre);
+  --tasogare-voile: var(--tasogare-ecume);
+  --tasogare-ombre: var(--tasogare-lac-ombre-sombre);
+
+  --tasogare-encre: var(--tasogare-ecume);
+  --tasogare-encre-moyenne: var(--tasogare-lac-encre-moyenne-sombre);
+  --tasogare-encre-pale: var(--tasogare-lac-encre-pale-sombre);
+
+  --tasogare-accent: var(
+    --tasogare-lac-accent-sombre
+  ); /* Turquoise lac, éclaircie pour le texte */
+  --tasogare-accent-survol: var(--tasogare-lac-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-lac-accent-clair);
+  --tasogare-action-survol: var(--tasogare-lac-action-survol-sombre);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-turquoise-lac);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-chanvre);
+  --tasogare-selection: var(--tasogare-turquoise-lac);
+  --tasogare-recherche: var(--tasogare-bouee-rouge);
+  --tasogare-defilement: var(--tasogare-encre-moyenne);
+  --tasogare-defilement-actif: var(--tasogare-accent);
+
+  --tasogare-rouge: var(--tasogare-lac-rouge-sombre);
+  --tasogare-orange: var(--tasogare-lac-orange-sombre);
+  --tasogare-jaune: var(--tasogare-chanvre);
+  --tasogare-vert: var(--tasogare-lac-vert-sombre);
+  --tasogare-cyan: var(--tasogare-accent);
+  --tasogare-bleu: var(--tasogare-lac-bleu-sombre);
+  --tasogare-violet: var(--tasogare-lac-violet-sombre);
+  --tasogare-rose: var(--tasogare-lac-rose-sombre);
+
+  --tasogare-part-recherche: 15%;
+}
+
+/* ---------- Palette Porte bleue ---------- */
+.theme-light.tasogare-porte {
+  --tasogare-accent-h: 224;
+  --tasogare-accent-s: 66%;
+  --tasogare-accent-l: 40%;
+
+  --tasogare-cadre: var(--tasogare-porte-cadre-clair);
+  --tasogare-carte: var(--tasogare-porte-carte-clair);
+  --tasogare-creux: var(--tasogare-cadre);
+  --tasogare-filet-tableau: var(--tasogare-porte-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-zellige);
+  --tasogare-voile: var(--tasogare-nuit-bleue);
+  --tasogare-ombre: var(--tasogare-nuit-bleue);
+
+  --tasogare-encre: var(--tasogare-nuit-bleue);
+  --tasogare-encre-moyenne: var(--tasogare-porte-encre-moyenne-clair);
+  --tasogare-encre-pale: var(--tasogare-porte-encre-pale-clair);
+
+  --tasogare-accent: var(--tasogare-bleu-cobalt);
+  --tasogare-accent-survol: var(--tasogare-porte-accent-survol-clair);
+  --tasogare-action: var(--tasogare-bleu-cobalt);
+  --tasogare-action-survol: var(--tasogare-accent-survol);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-bougainvillier);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-mur-safran);
+  --tasogare-selection: var(--tasogare-bleu-cobalt);
+  --tasogare-recherche: var(--tasogare-bougainvillier);
+  --tasogare-defilement: var(--tasogare-nuit-bleue);
+  --tasogare-defilement-actif: var(--tasogare-bleu-cobalt);
+
+  --tasogare-rouge: var(--tasogare-porte-rouge-clair);
+  --tasogare-orange: var(--tasogare-terracotta);
+  --tasogare-jaune: var(--tasogare-porte-jaune-clair);
+  --tasogare-vert: var(--tasogare-cactus);
+  --tasogare-cyan: var(--tasogare-porte-cyan-clair);
+  --tasogare-bleu: var(--tasogare-bleu-cobalt);
+  --tasogare-violet: var(--tasogare-porte-violet-clair);
+  --tasogare-rose: var(--tasogare-bougainvillier);
+
+  --tasogare-part-surlignage: 45%;
+  --tasogare-part-selection: 18%;
+  --tasogare-part-recherche: 15%;
+}
+
+.theme-dark.tasogare-porte {
+  --tasogare-accent-h: 224;
+  --tasogare-accent-s: 72%;
+  --tasogare-accent-l: 74%;
+
+  --tasogare-cadre: var(--tasogare-nuit-bleue);
+  --tasogare-carte: var(--tasogare-porte-carte-sombre);
+  --tasogare-creux: var(--tasogare-porte-creux-sombre);
+  --tasogare-voile: var(--tasogare-zellige);
+  --tasogare-ombre: var(--tasogare-porte-ombre-sombre);
+
+  --tasogare-encre: var(--tasogare-zellige);
+  --tasogare-encre-moyenne: var(--tasogare-porte-encre-moyenne-sombre);
+  --tasogare-encre-pale: var(--tasogare-porte-encre-pale-sombre);
+
+  --tasogare-accent: var(
+    --tasogare-porte-accent-sombre
+  ); /* Bleu cobalt, éclairci pour le texte */
+  --tasogare-accent-survol: var(--tasogare-porte-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-mur-safran);
+  --tasogare-action-survol: var(--tasogare-porte-action-survol-sombre);
+  --tasogare-sur-action: var(--tasogare-nuit-bleue);
+  --tasogare-coche: var(--tasogare-mur-safran);
+  --tasogare-coche-marque: var(--tasogare-nuit-bleue);
+
+  --tasogare-surlignage: var(--tasogare-mur-safran);
+  --tasogare-selection: var(--tasogare-bleu-cobalt);
+  --tasogare-recherche: var(--tasogare-bougainvillier);
+  --tasogare-defilement: var(--tasogare-encre-moyenne);
+  --tasogare-defilement-actif: var(--tasogare-mur-safran);
+
+  --tasogare-rouge: var(--tasogare-porte-rouge-sombre);
+  --tasogare-orange: var(--tasogare-porte-orange-sombre);
+  --tasogare-jaune: var(--tasogare-mur-safran);
+  --tasogare-vert: var(--tasogare-porte-vert-sombre);
+  --tasogare-cyan: var(--tasogare-porte-cyan-sombre);
+  --tasogare-bleu: var(--tasogare-accent);
+  --tasogare-violet: var(--tasogare-porte-violet-sombre);
+  --tasogare-rose: var(--tasogare-porte-rose-sombre);
+
+  --tasogare-part-selection: 50%;
+  --tasogare-part-recherche: 18%;
+}
+
+/* ---------- Palette Galet noir ---------- */
+.theme-light.tasogare-galet {
+  --tasogare-accent-h: 54;
+  --tasogare-accent-s: 17%;
+  --tasogare-accent-l: 32%;
+
+  --tasogare-cadre: var(--tasogare-porcelaine);
+  --tasogare-carte: var(--tasogare-galet-carte-clair);
+  --tasogare-creux: var(--tasogare-porcelaine);
+  --tasogare-filet-tableau: var(--tasogare-galet-filet-tableau-clair);
+  --tasogare-filet-fort: var(--tasogare-platre);
+  --tasogare-voile: var(--tasogare-galet-noir);
+  --tasogare-ombre: var(--tasogare-galet-noir);
+
+  --tasogare-encre: var(--tasogare-galet-noir);
+  --tasogare-encre-moyenne: var(--tasogare-fumee);
+  --tasogare-encre-pale: var(--tasogare-pierre-grise);
+
+  --tasogare-accent: var(--tasogare-galet-accent-clair);
+  --tasogare-accent-survol: var(--tasogare-galet-accent-survol-clair);
+  --tasogare-action: var(--tasogare-galet-noir);
+  --tasogare-action-survol: var(--tasogare-fumee);
+  --tasogare-sur-action: var(--tasogare-blanc);
+  --tasogare-coche: var(--tasogare-galet-noir);
+  --tasogare-coche-marque: var(--tasogare-blanc);
+
+  --tasogare-surlignage: var(--tasogare-lin-avoine);
+  --tasogare-selection: var(--tasogare-pierre-grise);
+  --tasogare-recherche: var(--tasogare-mousse-seche);
+  --tasogare-defilement: var(--tasogare-fumee);
+  --tasogare-defilement-actif: var(--tasogare-galet-noir);
+
+  --tasogare-rouge: var(--tasogare-galet-rouge-clair);
+  --tasogare-orange: var(--tasogare-galet-orange-clair);
+  --tasogare-jaune: var(--tasogare-galet-jaune-clair);
+  --tasogare-vert: var(--tasogare-mousse-seche);
+  --tasogare-cyan: var(--tasogare-galet-cyan-clair);
+  --tasogare-bleu: var(--tasogare-galet-bleu-clair);
+  --tasogare-violet: var(--tasogare-galet-violet-clair);
+  --tasogare-rose: var(--tasogare-galet-rose-clair);
+
+  --tasogare-part-surlignage: 45%;
+  --tasogare-part-selection: 30%;
+  --tasogare-part-recherche: 20%;
+}
+
+.theme-dark.tasogare-galet {
+  --tasogare-accent-h: 38;
+  --tasogare-accent-s: 19%;
+  --tasogare-accent-l: 63%;
+
+  --tasogare-cadre: var(--tasogare-galet-cadre-sombre);
+  --tasogare-carte: var(--tasogare-galet-noir);
+  --tasogare-creux: var(--tasogare-galet-creux-sombre);
+  --tasogare-voile: var(--tasogare-porcelaine);
+  --tasogare-ombre: var(--tasogare-galet-ombre-sombre);
+
+  --tasogare-encre: var(--tasogare-porcelaine);
+  --tasogare-encre-moyenne: var(--tasogare-platre);
+  --tasogare-encre-pale: var(--tasogare-galet-encre-pale-sombre);
+
+  --tasogare-accent: var(--tasogare-lin-avoine);
+  --tasogare-accent-survol: var(--tasogare-galet-accent-survol-sombre);
+  --tasogare-action: var(--tasogare-platre);
+  --tasogare-action-survol: var(--tasogare-porcelaine);
+  --tasogare-sur-action: var(--tasogare-galet-noir);
+  --tasogare-coche: var(--tasogare-lin-avoine);
+  --tasogare-coche-marque: var(--tasogare-galet-noir);
+
+  --tasogare-surlignage: var(--tasogare-lin-avoine);
+  --tasogare-selection: var(--tasogare-pierre-grise);
+  --tasogare-recherche: var(--tasogare-lin-avoine);
+  --tasogare-defilement: var(--tasogare-platre);
+  --tasogare-defilement-actif: var(--tasogare-lin-avoine);
+
+  --tasogare-rouge: var(--tasogare-galet-rouge-sombre);
+  --tasogare-orange: var(--tasogare-galet-orange-sombre);
+  --tasogare-jaune: var(--tasogare-galet-jaune-sombre);
+  --tasogare-vert: var(--tasogare-galet-vert-sombre);
+  --tasogare-cyan: var(--tasogare-galet-cyan-sombre);
+  --tasogare-bleu: var(--tasogare-galet-bleu-sombre);
+  --tasogare-violet: var(--tasogare-galet-violet-sombre);
+  --tasogare-rose: var(--tasogare-galet-rose-sombre);
+
+  --tasogare-part-selection: 45%;
+  --tasogare-part-recherche: 15%;
+}
+
+/* ---------- Palette Crépuscule japonais (par défaut) ----------
+   Sans classe de palette, ces rôles s'appliquent aussi sans Style Settings.
+   Le vérificateur compare les exclusions aux options du réglage. */
+.theme-light.tasogare-japon,
+.theme-light:not(
+  .tasogare-graphite, .tasogare-larch, .tasogare-crepuscule, .tasogare-gres,
+  .tasogare-the, .tasogare-lac, .tasogare-porte, .tasogare-galet
+) {
+  --tasogare-accent-h: 8;
+  --tasogare-accent-s: 51%;
+  --tasogare-accent-l: 39%;
+
+  --tasogare-accent: var(--tasogare-japon-torii);
+  --tasogare-accent-survol: var(--tasogare-japon-torii-ombre);
+  --tasogare-action: var(--tasogare-japon-torii);
+  --tasogare-action-survol: var(--tasogare-japon-torii-ombre);
+  --tasogare-coche: var(--tasogare-japon-torii);
+  --tasogare-surlignage: var(--tasogare-japon-lueur);
+  --tasogare-selection: var(--tasogare-japon-gris-lac);
+  --tasogare-recherche: var(--tasogare-japon-lueur);
+  --tasogare-defilement-actif: var(--tasogare-japon-torii);
+  --tasogare-rouge: var(--tasogare-japon-torii);
+  --tasogare-bleu: var(--tasogare-japon-bleu-clair);
+}
+
+.theme-dark.tasogare-japon,
+.theme-dark:not(
+  .tasogare-graphite, .tasogare-larch, .tasogare-crepuscule, .tasogare-gres,
+  .tasogare-the, .tasogare-lac, .tasogare-porte, .tasogare-galet
+) {
+  --tasogare-accent-h: 16;
+  --tasogare-accent-s: 67%;
+  --tasogare-accent-l: 68%;
+
+  --tasogare-cadre: var(--tasogare-japon-nuit);
+  --tasogare-carte: var(--tasogare-japon-lac);
+  --tasogare-creux: var(--tasogare-japon-profondeur);
+  --tasogare-voile: var(--tasogare-japon-brume-sombre);
+  --tasogare-ombre: var(--tasogare-japon-nuit);
+  --tasogare-encre: var(--tasogare-japon-washi);
+  --tasogare-encre-moyenne: var(--tasogare-japon-brume-sombre);
+  --tasogare-encre-pale: var(--tasogare-japon-gris-lac);
+  --tasogare-accent: var(--tasogare-japon-cuivre);
+  --tasogare-accent-survol: var(--tasogare-japon-cuivre-clair);
+  --tasogare-action: var(--tasogare-japon-cuivre);
+  --tasogare-action-survol: var(--tasogare-japon-cuivre-clair);
+  --tasogare-sur-action: var(--tasogare-japon-nuit);
+  --tasogare-coche: var(--tasogare-japon-cuivre);
+  --tasogare-coche-marque: var(--tasogare-japon-nuit);
+  --tasogare-surlignage: var(--tasogare-japon-lueur);
+  --tasogare-selection: var(--tasogare-japon-gris-lac);
+  --tasogare-recherche: var(--tasogare-japon-lueur);
+  --tasogare-defilement: var(--tasogare-japon-gris-lac);
+  --tasogare-defilement-actif: var(--tasogare-japon-cuivre);
+  --tasogare-bleu: var(--tasogare-japon-gris-lac);
+}
+
+/* ---------- Palette Larch ---------- */
+.theme-light.tasogare-larch {
+  --tasogare-accent-h: 38;
+  --tasogare-accent-s: 86%;
+  --tasogare-accent-l: 27%;
+
+  --tasogare-accent: var(--tasogare-larch-or-bruni);
+  --tasogare-accent-survol: var(--tasogare-larch-or-ombre);
+  --tasogare-action: var(--tasogare-larch-or-bruni);
+  --tasogare-action-survol: var(--tasogare-larch-or-ombre);
+  --tasogare-coche: var(--tasogare-larch-or-bruni);
+  --tasogare-surlignage: var(--tasogare-larch-or-clair);
+  --tasogare-selection: var(--tasogare-larch-or-clair);
+  --tasogare-recherche: var(--tasogare-larch-or);
+  --tasogare-defilement-actif: var(--tasogare-larch-or-bruni);
+  --tasogare-jaune: var(--tasogare-larch-or-bruni);
+}
+
+.theme-dark.tasogare-larch {
+  --tasogare-accent-h: 39;
+  --tasogare-accent-s: 85%;
+  --tasogare-accent-l: 48%;
+
+  --tasogare-cadre: var(--tasogare-larch-nuit);
+  --tasogare-carte: var(--tasogare-larch-epicea);
+  --tasogare-creux: var(--tasogare-larch-nuit);
+  --tasogare-voile: var(--tasogare-larch-neige);
+  --tasogare-ombre: var(--tasogare-larch-nuit);
+  --tasogare-encre: var(--tasogare-larch-neige);
+  --tasogare-encre-moyenne: var(--tasogare-larch-encre-moyenne-sombre);
+  --tasogare-encre-pale: var(--tasogare-larch-encre-pale-sombre);
+  --tasogare-accent: var(--tasogare-larch-or);
+  --tasogare-accent-survol: var(--tasogare-larch-or-clair);
+  --tasogare-action: var(--tasogare-larch-or);
+  --tasogare-action-survol: var(--tasogare-larch-or-clair);
+  --tasogare-sur-action: var(--tasogare-larch-nuit);
+  --tasogare-coche: var(--tasogare-larch-or);
+  --tasogare-coche-marque: var(--tasogare-larch-nuit);
+  --tasogare-surlignage: var(--tasogare-larch-or-clair);
+  --tasogare-selection: var(--tasogare-larch-or-clair);
+  --tasogare-recherche: var(--tasogare-larch-or);
+  --tasogare-defilement: var(--tasogare-larch-encre-pale-sombre);
+  --tasogare-defilement-actif: var(--tasogare-larch-or);
+  --tasogare-jaune: var(--tasogare-larch-or);
+}
+
+/* ==========================================================
+   Couche 2 : rôles (les variables d'Obsidian)
+   ========================================================== */
+
+/* ---------- Typographie ---------- */
+body {
+  --font-interface-theme: var(--tasogare-police);
+  --font-text-theme: var(--tasogare-police);
+  --font-monospace-theme: var(--tasogare-police-code);
+
+  /* Interface, en rem : suit le réglage de taille de police. */
+  --font-ui-smaller: calc(var(--tasogare-type-tag) * 1rem);
+  --font-ui-small: calc(var(--tasogare-type-small) * 1rem);
+  --font-ui-medium: calc(var(--tasogare-type-body) * 1rem);
+  --font-ui-large: calc(var(--tasogare-type-section) * 1rem);
+  --tab-font-size: calc(var(--tasogare-type-label) * 1rem);
+  --tab-font-weight: var(--tasogare-type-label-weight);
+  --nav-item-weight-active: var(--tasogare-type-label-weight);
+  --status-bar-font-size: calc(var(--tasogare-type-micro) * 1rem);
+  --tooltip-font-size: calc(var(--tasogare-type-caption) * 1rem);
+  --vault-profile-font-size: calc(var(--tasogare-type-label) * 1rem);
+  --vault-profile-font-weight: var(--tasogare-type-label-weight);
+  --setting-group-heading-weight: var(--tasogare-type-heading-weight);
+  --bases-table-font-size: calc(var(--tasogare-type-small) * 1rem);
+
+  /* Mouvement : les rares variables d'animation d'Obsidian lisent l'échelle du thème. */
+  --anim-duration-fast: var(--tasogare-duree-rapide);
+  --anim-motion-swing: var(--tasogare-courbe-sortie);
+
+  /* Contenu des notes, en em : suit le texte qui l'entoure. */
+  --line-height-normal: var(--tasogare-type-body-leading);
+  --bold-modifier: calc(
+    var(--tasogare-type-emphasis-weight) - var(--tasogare-type-body-weight)
+  );
+  --inline-title-size: calc(var(--tasogare-type-title) * 1em);
+  --inline-title-weight: var(--tasogare-type-title-weight);
+  --inline-title-line-height: var(--tasogare-type-title-leading);
+  --inline-title-color: var(--text-accent);
+  --inline-title-margin-bottom: var(--tasogare-espace-sous-titre-note);
+  --h1-letter-spacing: var(--tasogare-type-title-tracking);
+  --h2-letter-spacing: var(--tasogare-type-section-tracking);
+  --h3-letter-spacing: var(--tasogare-type-subheading-tracking);
+  --h4-letter-spacing: var(--tasogare-type-heading-tracking);
+  --h5-letter-spacing: var(--tasogare-type-label-tracking);
+  --h6-letter-spacing: var(--tasogare-type-overline-tracking);
+  --h1-size: calc(var(--tasogare-type-title) * 1em);
+  --h1-weight: var(--tasogare-type-title-weight);
+  --h1-line-height: var(--tasogare-type-title-leading);
+  --h2-size: calc(var(--tasogare-type-section) * 1em);
+  --h2-weight: var(--tasogare-type-section-weight);
+  --h2-line-height: var(--tasogare-type-section-leading);
+  --h3-size: calc(var(--tasogare-type-subheading) * 1em);
+  --h3-weight: var(--tasogare-type-subheading-weight);
+  --h3-line-height: var(--tasogare-type-subheading-leading);
+  --h4-size: calc(var(--tasogare-type-heading) * 1em);
+  --h4-weight: var(--tasogare-type-heading-weight);
+  --h4-line-height: var(--tasogare-type-heading-leading);
+  --h5-size: calc(var(--tasogare-type-label) * 1em);
+  --h5-weight: var(--tasogare-type-label-weight);
+  --h5-line-height: var(--tasogare-type-label-leading);
+  --h6-size: calc(var(--tasogare-type-overline) * 1em);
+  --h6-weight: var(--tasogare-type-overline-weight);
+  --h6-line-height: var(--tasogare-type-overline-leading);
+  --code-size: calc(var(--tasogare-type-code) * 1em);
+  --tag-size: calc(var(--tasogare-type-tag) * 1em);
+  --table-text-size: calc(var(--tasogare-type-small) * 1em);
+  --metadata-label-font-size: calc(var(--tasogare-type-small) * 1em);
+  --metadata-input-font-size: calc(var(--tasogare-type-small) * 1em);
+}
+
+/* Téléphone : le titre passe à 26 px, comme sous 40rem dans la spécification. */
+.is-phone {
+  --inline-title-size: calc(var(--tasogare-type-title-phone) * 1em);
+  --inline-title-line-height: var(--tasogare-type-title-phone-leading);
+  --h1-size: calc(var(--tasogare-type-title-phone) * 1em);
+  --h1-line-height: var(--tasogare-type-title-phone-leading);
+}
+
+/* Espaces et surfaces des composants natifs. */
+body {
+  --file-line-width: var(--tasogare-largeur-lecture);
+  --p-spacing: var(--tasogare-espace-paragraphe);
+  --heading-spacing: var(--tasogare-espace-avant-titre);
+  --blockquote-color: var(--text-muted);
+  --scrollbar-width: var(--tasogare-defilement-largeur);
+  --scrollbar-height: var(--tasogare-defilement-largeur);
+  --scrollbar-radius: var(--tasogare-defilement-largeur);
+  --scrollbar-border-width: var(--tasogare-defilement-bord);
+  --divider-width: 0;
+  --tab-outline-width: 0;
+  --tab-radius: var(--tasogare-rayon-bloc);
+  --tab-radius-active: var(--tasogare-rayon-bloc);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --nav-item-size: calc(var(--tasogare-type-small) * 1rem);
+  --nav-item-radius: var(--tasogare-rayon-bloc);
+  --nav-item-background-active: var(--background-primary);
+  --nav-item-padding: var(--tasogare-pas-ligne-nav) var(--tasogare-espace-8);
+  --nav-item-parent-padding: var(--nav-item-padding);
+  --nav-indentation-guide-color: var(--background-modifier-border-hover);
+  --nav-indentation-guide-width: var(--tasogare-filet);
+  --modal-border-color: var(--background-modifier-border);
+  --menu-radius: var(--tasogare-rayon-bloc);
+  --menu-border-color: var(--background-modifier-border);
+  --prompt-border-color: var(--background-modifier-border);
+  --tooltip-radius: var(--tasogare-rayon-champ);
+  --image-radius: var(--tasogare-rayon-bloc);
+  --callout-radius: var(--tasogare-rayon-bloc);
+  --tag-background: transparent;
+  --tag-color: var(--text-muted);
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-width: var(--tasogare-filet);
+  --tag-radius: var(--tasogare-rayon-marque);
+  --tag-padding-x: var(--tasogare-pas-tag);
+  --tag-padding-y: 0;
+  --metadata-background: transparent;
+  --metadata-padding: var(--tasogare-pas-proprietes);
+  --metadata-property-padding: 0 var(--tasogare-pas-propriete);
+  --metadata-property-radius: var(--tasogare-rayon-champ);
+  --metadata-gap: var(--tasogare-ecart-proprietes);
+  --metadata-property-background-hover: var(--background-modifier-hover);
+  --metadata-label-background-active: transparent;
+  --metadata-input-background-active: transparent;
+  --table-background: var(--background-primary);
+  --table-border-width: var(--tasogare-filet);
+  --table-header-border-width: var(--tasogare-filet);
+  --table-row-last-border-width: 0;
+  --table-header-color: var(--text-normal);
+  --table-header-weight: var(--tasogare-type-emphasis-weight);
+  --table-cell-padding: var(--tasogare-espace-8) var(--tasogare-espace-14);
+  --bases-table-row-height: var(--tasogare-hauteur-ligne-tableau);
+  --bases-table-column-border-width: var(--tasogare-filet);
+  --bases-table-border-color: var(--tasogare-filet-tableau);
+  --bases-table-header-background: var(--table-header-background);
+  --bases-table-header-color: var(--text-normal);
+  --bases-table-header-weight: var(--tasogare-type-emphasis-weight);
+  --bases-table-group-background: var(--background-primary);
+  --bases-table-row-background-hover: var(--background-modifier-hover);
+  --bases-group-heading-property-color: var(--text-muted);
+  --bases-group-heading-value-weight: var(--tasogare-type-emphasis-weight);
+  --bases-cards-background: var(--background-secondary);
+  --bases-cards-cover-background: var(--background-secondary);
+  --bases-cards-radius: var(--tasogare-rayon-bloc);
+  --bases-cards-shadow: none;
+  --bases-cards-shadow-hover: 0 0 0 var(--tasogare-filet)
+    var(--background-modifier-border-hover);
+  --bases-kanban-column-background: var(--background-secondary);
+  --bases-kanban-column-radius: var(--tasogare-rayon-bloc);
+  --bases-kanban-card-radius: var(--tasogare-rayon-bloc);
+  --bases-kanban-card-shadow: var(--tasogare-ombre-posee);
+  --bases-kanban-card-shadow-hover:
+    0 0 0 var(--tasogare-filet) var(--background-modifier-border-hover),
+    var(--tasogare-ombre-posee);
+  --status-bar-background: var(--background-primary);
+  --status-bar-border-width: 0;
+  --status-bar-radius: var(--tasogare-rayon-bloc) 0 var(--tasogare-rayon-carte)
+    0;
+  --graph-line: var(--text-faint);
+  --graph-node-tag: var(--text-accent);
+  --graph-node-attachment: var(--text-faint);
+  --graph-text: var(--text-muted);
+}
+
+/* Rôles des surfaces et des contrôles de bureau. */
+body:not(.is-mobile) {
+  --input-radius: var(--tasogare-rayon-champ);
+  --clickable-icon-radius: var(--tasogare-rayon-champ);
+  --modal-radius: var(--tasogare-rayon-fenetre);
+  --tab-container-background: var(--background-secondary);
+  --sidebar-tab-container-background: var(--tab-container-background);
+  --titlebar-background: var(--tab-container-background);
+  --titlebar-background-focused: var(--tab-container-background);
+  --ribbon-background: var(--tab-container-background);
+  --ribbon-background-collapsed: var(--tab-container-background);
+}
+body.theme-light:not(.is-mobile) {
+  --tab-container-background: color-mix(
+    in srgb,
+    var(--background-secondary) var(--tasogare-part-cadre-clair),
+    var(--text-normal)
+  );
+}
+body.theme-light:not(.is-mobile) .mod-left-split {
+  --nav-item-color: color-mix(
+    in srgb,
+    var(--text-muted) var(--tasogare-part-encre-secondaire-sur-cadre),
+    var(--text-normal)
+  );
+  --tab-text-color: var(--nav-item-color);
+  --tab-text-color-focused: var(--nav-item-color);
+}
+
+/* ---------- Couleurs : chaque rôle lit un emplacement de la palette active ---------- */
+.theme-light,
+.theme-dark {
+  --accent-h: var(--tasogare-accent-h);
+  --accent-s: var(--tasogare-accent-s);
+  --accent-l: var(--tasogare-accent-l);
+
+  /* Le rendu lit l'accent de la palette ; --accent-h/s/l servent au sélecteur de couleur d'Obsidian. */
+  --color-accent: var(--tasogare-accent);
+  --color-accent-1: var(--tasogare-accent-survol);
+  --color-accent-2: var(--tasogare-accent-survol);
+
+  --interactive-accent: var(--tasogare-action);
+  --interactive-accent-hover: var(--tasogare-action-survol);
+  --text-on-accent: var(--tasogare-sur-action);
+  --text-on-accent-inverted: var(--tasogare-sur-action);
+
+  --background-primary: var(--tasogare-carte);
+  --background-primary-alt: var(--tasogare-carte);
+  --background-secondary: var(--tasogare-cadre);
+  --background-secondary-alt: var(--tasogare-cadre);
+  --background-modifier-hover: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-survol),
+    transparent
+  );
+  --background-modifier-border: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet),
+    transparent
+  );
+  --background-modifier-border-hover: color-mix(
+    in oklch,
+    var(--tasogare-voile) var(--tasogare-part-filet-survol),
+    transparent
+  );
+  --divider-color-hover: var(--background-modifier-border);
+  --tasogare-ombre-posee: var(--tasogare-ombre-forme)
+    color-mix(
+      in oklch,
+      var(--tasogare-ombre) var(--tasogare-part-ombre),
+      transparent
+    );
+
+  --text-normal: var(--tasogare-encre);
+  --text-muted: var(--tasogare-encre-moyenne);
+  --text-faint: var(--tasogare-encre-pale);
+  --text-accent: var(--tasogare-accent);
+  --text-accent-hover: var(--tasogare-accent-survol);
+  --link-unresolved-color: var(--text-faint);
+
+  --text-highlight-bg: color-mix(
+    in oklch,
+    var(--tasogare-surlignage) var(--tasogare-part-surlignage),
+    transparent
+  );
+  --text-selection: color-mix(
+    in oklch,
+    var(--tasogare-selection) var(--tasogare-part-selection),
+    transparent
+  );
+  --search-result-background: color-mix(
+    in oklch,
+    var(--tasogare-recherche) var(--tasogare-part-recherche),
+    transparent
+  );
+
+  --hr-color: var(--tasogare-filet-fort);
+  --blockquote-border-color: var(--tasogare-filet-fort);
+  --code-background: var(--tasogare-creux);
+  --table-border-color: var(--tasogare-filet-tableau);
+  --table-header-background: var(--tasogare-creux);
+  --checkbox-color: var(--tasogare-coche);
+  --checkbox-marker-color: var(--tasogare-coche-marque);
+
+  --color-red: var(--tasogare-rouge);
+  --color-orange: var(--tasogare-orange);
+  --color-yellow: var(--tasogare-jaune);
+  --color-green: var(--tasogare-vert);
+  --color-cyan: var(--tasogare-cyan);
+  --color-blue: var(--tasogare-bleu);
+  --color-purple: var(--tasogare-violet);
+  --color-pink: var(--tasogare-rose);
+  --callout-quote: var(--text-faint);
+
+  --code-keyword: var(--color-red);
+  --code-function: var(--color-purple);
+  --code-value: var(--color-yellow);
+  --code-property: var(--color-blue);
+  --code-tag: var(--color-pink);
+  --code-operator: var(--text-normal);
+
+  --scrollbar-thumb-bg: color-mix(
+    in oklch,
+    var(--tasogare-defilement) var(--tasogare-part-defilement),
+    transparent
+  );
+  --scrollbar-active-thumb-bg: color-mix(
+    in oklch,
+    var(--tasogare-defilement-actif) var(--tasogare-part-defilement-actif),
+    transparent
+  );
+}
+
+/* ==========================================================
+   Couche 3 : composants
+   Les sélecteurs :where limitent la portée sans surcharger la spécificité.
+   Les contrôles, widgets et menus restent ceux d'Obsidian.
+   ========================================================== */
+
+/* Texte. */
+body {
+  font-feature-settings: "cv11";
+}
+.inline-title {
+  letter-spacing: var(--tasogare-type-title-tracking);
+}
+.markdown-reading-view .markdown-rendered h2 {
+  margin-bottom: var(--tasogare-espace-sous-h2);
+}
+.markdown-reading-view .markdown-rendered h3 {
+  margin-bottom: var(--tasogare-espace-sous-h3);
+}
+.markdown-rendered blockquote {
+  padding-inline-start: var(--tasogare-retrait-citation);
+}
+.markdown-rendered mark {
+  padding: var(--tasogare-pas-surlignage);
+}
+.tooltip {
+  letter-spacing: var(--tasogare-type-caption-tracking);
+}
+.workspace-drawer-vault-name {
+  letter-spacing: var(--tasogare-type-label-tracking);
+}
+:where(.callout[data-callout="note"]) .callout-icon {
+  display: none;
+}
+.callout {
+  border: var(--tasogare-filet) solid var(--background-modifier-border);
+}
+.markdown-embed {
+  border-radius: var(--tasogare-rayon-bloc);
+}
+
+/* La classe de note standard wide choisit une page large, sans translation. */
+.wide {
+  --file-line-width: 100%;
+}
+
+@media (hover: hover) {
+  body.styled-scrollbars ::-webkit-scrollbar-thumb {
+    background-color: transparent;
+  }
+  body.styled-scrollbars :hover::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb-bg);
+  }
+}
+
+/* Métadonnées : les widgets et leur édition ne changent pas. */
+:where(.metadata-container:not(.is-collapsed)) .metadata-properties-heading {
+  display: none;
+}
+:where(.metadata-container) .metadata-property-key-input {
+  font-weight: var(--tasogare-type-body-weight);
+  text-transform: capitalize;
+  color: var(--text-muted);
+}
+body:not(.tasogare-icones-proprietes)
+  :where(.metadata-container)
+  .metadata-property-icon {
+  display: none;
+}
+:where(.metadata-container) .metadata-property-icon {
+  --icon-size: var(--tasogare-taille-icone);
+  --icon-stroke: var(--tasogare-trait-icone);
+  margin-inline-end: var(--tasogare-ecart-icone-propriete);
+}
+body:not(.is-mobile) .metadata-container {
+  --metadata-label-width: min(var(--tasogare-largeur-libelle), 40%);
+}
+body:not(.is-mobile) :where(.metadata-container) .metadata-input-longtext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:where(.metadata-property-value, .bases-table-container) .external-link {
+  color: var(--text-muted);
+  background-image: none;
+  padding-inline-end: 0;
+}
+:where(.metadata-property-value) .external-link {
+  text-decoration: underline;
+  text-underline-offset: var(--tasogare-decalage-soulignement);
+}
+:where(.metadata-property-value, .bases-table-container) .multi-select-pill {
+  --pill-background: var(--background-modifier-hover);
+  --pill-background-hover: var(--background-modifier-active-hover);
+  --pill-border-width: 0;
+  --pill-color: var(--text-normal);
+  --pill-radius: var(--tasogare-rayon-marque);
+  --pill-padding-x: var(--tasogare-pas-tag);
+}
+
+/* Tableaux : un contour par tableau, sans masquer l'édition ni le défilement. */
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *)) {
+  --tasogare-rayon-cellule-tableau: calc(
+    var(--tasogare-rayon-bloc) - var(--table-border-width)
+  );
+  border-collapse: separate;
+  border-spacing: 0;
+  border: var(--table-border-width) solid var(--background-modifier-border);
+  border-radius: var(--tasogare-rayon-bloc);
+  background: var(--table-background);
+  box-shadow: var(--tasogare-ombre-posee);
+  font-variant-numeric: tabular-nums;
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  :is(th, td) {
+  border-inline-width: 0;
+  border-top-width: 0;
+  border-bottom: var(--table-border-width) solid var(--table-border-color);
+  vertical-align: top;
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  :is(th, td):not(:last-child) {
+  border-inline-end: var(--table-border-width) solid var(--table-border-color);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  th {
+  border-bottom-width: var(--table-header-border-width);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  thead
+  tr:first-child
+  th:first-child {
+  border-top-left-radius: var(--tasogare-rayon-cellule-tableau);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  thead
+  tr:first-child
+  th:last-child {
+  border-top-right-radius: var(--tasogare-rayon-cellule-tableau);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  tbody
+  tr:last-child
+  td {
+  border-bottom-width: var(--table-row-last-border-width);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  tbody
+  tr:last-child
+  td:first-child {
+  border-bottom-left-radius: var(--tasogare-rayon-cellule-tableau);
+}
+:where(.markdown-rendered, .cm-table-widget)
+  table:not(:where(.bases-table-container *))
+  tbody
+  tr:last-child
+  td:last-child {
+  border-bottom-right-radius: var(--tasogare-rayon-cellule-tableau);
+}
+.bases-table-container {
+  --link-color: var(--text-normal);
+  --link-decoration: none;
+  border: var(--tasogare-filet) solid var(--bases-table-border-color);
+  border-radius: var(--tasogare-rayon-bloc);
+  background: var(--background-primary);
+  box-shadow: var(--tasogare-ombre-posee);
+}
+/* Une Base ouverte seule garde sa barre native ; sa vue laisse respirer le tableau. */
+.workspace-leaf-content[data-type="bases"] {
+  --bases-header-padding-start: var(--tasogare-espace-14);
+  --bases-header-padding-end: var(--tasogare-espace-14);
+}
+:where(.workspace-leaf-content[data-type="bases"])
+  .bases-view[data-view-type="table"] {
+  --bases-view-padding: var(--tasogare-espace-14);
+}
+.bases-cards-property.mod-title,
+.bases-kanban-card-property.mod-title {
+  --link-weight: var(--tasogare-type-heading-weight);
+  font-weight: var(--tasogare-type-heading-weight);
+}
+.bases-list-container {
+  --link-decoration: none;
+  --link-color: var(--text-normal);
+}
+.bases-kanban-column {
+  border: none;
+}
+:where(.bases-cards-cover, .bases-kanban-card-cover) {
+  box-shadow: inset 0 calc(var(--tasogare-filet) * -1) 0
+    var(--background-modifier-border-hover);
+}
+
+/* Le cadre et les cartes ne changent que la présentation du bureau. */
+body:not(.is-mobile) .workspace,
+body:not(.is-mobile) .workspace-split.mod-root {
+  background-color: var(--tab-container-background);
+}
+body:not(.is-mobile) :where(.workspace:not(.is-left-sidedock-open)) > .mod-root {
+  padding-inline-start: var(--tasogare-inset);
+}
+body:not(.is-mobile)
+  :where(
+    .workspace-split,
+    .workspace-tabs,
+    .workspace-tab-header-container,
+    .workspace-sidedock-vault-profile,
+    .view-header
+  ) {
+  border: 0;
+}
+body:not(.is-mobile)
+  :where(.mod-left-split, .mod-right-split)
+  :is(
+    .workspace-tabs,
+    .workspace-tab-container,
+    .workspace-leaf,
+    .workspace-leaf-content,
+    .view-content,
+    .nav-header
+  ) {
+  background: transparent;
+}
+body:not(.is-mobile)
+  :where(.mod-root, .mod-right-split)
+  .workspace-tab-container {
+  padding: 0 var(--tasogare-inset) var(--tasogare-inset) 0;
+  background: var(--tab-container-background);
+}
+body:not(.is-mobile) :where(.mod-root, .mod-right-split) .workspace-leaf {
+  border-radius: var(--tasogare-rayon-carte);
+}
+body:not(.is-mobile)
+  :where(.mod-root, .mod-right-split)
+  :is(.workspace-leaf-content, .view-header, .view-content) {
+  background: var(--background-primary);
+}
+
+/* La barre d’onglets et ses commandes partagent l’échelle d’espace du thème. */
+body:not(.is-mobile)
+  :where(.mod-root, .mod-right-split)
+  .workspace-tab-header-container {
+  --header-height: var(--tasogare-hauteur-barre);
+  --tab-height: var(--tasogare-hauteur-onglet);
+  height: var(--header-height);
+  padding-block: var(--tasogare-inset);
+  align-items: center;
+  background: var(--tab-container-background);
+}
+body:not(.is-mobile)
+  :where(.mod-root, .mod-right-split)
+  .workspace-tab-header-container-inner {
+  margin-block: 0;
+  padding-block: 0;
+}
+body:not(.is-mobile)
+  :where(.mod-root .workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header {
+  height: var(--tasogare-hauteur-onglet);
+  padding: var(--tasogare-pas-onglet);
+  border-radius: var(--tasogare-rayon-bloc);
+  background: transparent;
+}
+body:not(.is-mobile)
+  :where(.mod-root .workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header-inner {
+  height: 100%;
+}
+body:not(.is-mobile)
+  :where(.mod-root .workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header.is-active {
+  background: var(--background-primary);
+}
+body:not(.is-mobile)
+  :where(.mod-root .workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header:hover {
+  background: var(--background-modifier-hover);
+}
+body:not(.is-mobile)
+  :where(.workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header::before,
+body:not(.is-mobile)
+  :where(.workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header::after,
+body:not(.is-mobile)
+  :where(.workspace-tabs:not(.mod-stacked))
+  .workspace-tab-header-inner::after {
+  display: none;
+}
+body:not(.is-mobile)
+  :where(.mod-root)
+  :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  align-self: center;
+  padding-block: 0;
+  margin-inline-end: var(--tasogare-ecart-commandes);
+}
+body:not(.is-mobile)
+  :where(.workspace-tab-header-container)
+  .sidebar-toggle-button {
+  align-items: center;
+  padding-block: 0;
+}
+body:not(.is-mobile) .workspace-ribbon.mod-primary > .sidebar-toggle-button.mod-left {
+  align-items: center;
+  block-size: var(--tasogare-hauteur-barre);
+}
+body:not(.is-mobile)
+  :where(.workspace-tab-header-container, .workspace-sidedock-vault-profile)
+  :is(
+    .workspace-tab-header-new-tab,
+    .workspace-tab-header-tab-list,
+    .sidebar-toggle-button,
+    .workspace-drawer-vault-actions
+  )
+  > .clickable-icon,
+body:not(.is-mobile)
+  :where(.mod-right-split) .workspace-tab-header-container .workspace-tab-header {
+  flex: none;
+  inline-size: var(--tasogare-taille-bouton-icone);
+  block-size: var(--tasogare-taille-bouton-icone);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--clickable-icon-radius);
+}
+body:not(.is-mobile) .mod-right-split
+  .workspace-tab-header-container .workspace-tab-header-container-inner {
+  align-items: center;
+  gap: var(--tasogare-ecart-commandes);
+  margin-block: 0;
+  padding-block: 0;
+}
+body:not(.is-mobile) :where(.mod-right-split)
+  .workspace-tab-header-container .workspace-tab-header-inner {
+  justify-content: center;
+  padding: 0;
+  border-radius: inherit;
+}
+
+/* Navigation avec libellés : structure adaptée de Labeled Nav (Kepano, MIT). */
+body:not(.is-mobile)
+  .mod-left-split .workspace-tabs.mod-top
+  .workspace-tab-header-container {
+  position: relative;
+  flex-direction: column;
+  height: auto;
+  padding: 0;
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header-spacer {
+  display: none;
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .sidebar-toggle-button {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  height: var(--tasogare-hauteur-barre);
+  align-items: center;
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header-container-inner {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  margin-block: var(--tasogare-hauteur-barre) 0;
+  padding-block: var(--tasogare-espace-4);
+  padding-inline: var(--tasogare-gouttiere-sidebar-debut) var(--tasogare-gouttiere-sidebar);
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header-inner {
+  gap: var(--tasogare-ecart-icone);
+  padding: var(--tasogare-espace-6) var(--tasogare-espace-8);
+  border-radius: var(--tasogare-rayon-bloc);
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header-inner-title {
+  display: block;
+  font-size: var(--nav-item-size);
+  font-weight: var(--nav-item-weight);
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-title {
+  font-weight: var(--nav-item-weight-active);
+}
+body:not(.is-mobile)
+  .workspace-split.mod-left-split
+  :where(.workspace-tabs.mod-top)
+  .workspace-tab-header:hover
+  .workspace-tab-header-inner {
+  background: var(--nav-item-background-hover);
+}
+/* Le profil natif précède les onglets dans le flux de la sidebar. */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  --vault-profile-font-size: var(--font-ui-large);
+  --vault-profile-font-weight: var(--font-semibold);
+  order: 0;
+  padding-block: var(--header-height) var(--tasogare-inset);
+  padding-inline: var(--tasogare-gouttiere-sidebar-debut) var(--tasogare-gouttiere-sidebar);
+  background-color: var(--tab-container-background);
+}
+body:not(.is-mobile)
+  .workspace-split.mod-primary-split
+  .workspace-sidedock-vault-profile
+  .workspace-drawer-vault-switcher {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  gap: var(--tasogare-ecart-commandes);
+  padding: var(--tasogare-pas-selecteur-coffre);
+  border-radius: var(--tasogare-rayon-bloc);
+  background: var(--background-modifier-hover);
+}
+body:not(.is-mobile) :where(.workspace-sidedock-vault-profile)
+  .workspace-drawer-vault-switcher-icon {
+  order: 1;
+  flex: none;
+}
+body:not(.is-mobile) :where(.workspace-sidedock-vault-profile)
+  .workspace-drawer-vault-actions {
+  gap: var(--tasogare-ecart-commandes);
+}
+body:not(.is-mobile) :where(.nav-file-title, .nav-folder-title).is-active {
+  box-shadow: var(--tasogare-ombre-posee);
+}
+body:not(.is-mobile) :where(.mod-left-split [data-type="file-explorer"])
+  .nav-files-container {
+  padding-inline: var(--tasogare-gouttiere-sidebar-debut) var(--tasogare-gouttiere-sidebar);
+}
+body:not(.is-mobile) :where(.mod-left-split [data-type="file-explorer"])
+  .nav-file-title-content {
+  margin-inline-start: var(--tasogare-colonne-icone-nav);
+}
+body:not(.is-mobile) :where(.mod-left-split [data-type="file-explorer"])
+  .nav-folder-title > .collapse-icon {
+  position: static;
+  inline-size: var(--tasogare-taille-icone);
+  margin-inline: 0 var(--tasogare-ecart-icone);
+}
+
+/* Options d'affichage : aucun plugin nécessaire aux valeurs par défaut. */
+body:not(.is-mobile):not(.tasogare-actions-fichiers)
+  :where(.workspace-leaf-content[data-type="file-explorer"])
+  .nav-header {
+  display: none;
+}
+body:not(.is-mobile):not(.tasogare-barre-etat) .status-bar {
+  --status-bar-background: transparent;
+}
+body:not(.is-mobile):not(.tasogare-barre-etat)
+  .status-bar > .status-bar-item:not(.plugin-backlink) {
+  display: none;
+}
+body:not(.is-mobile) .status-bar > .plugin-backlink {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border: var(--tasogare-filet) solid var(--background-modifier-border);
+  border-radius: var(--tasogare-rayon-bloc);
+  box-shadow: var(--tasogare-ombre-posee);
+}
+@supports (backdrop-filter: blur(0)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    body:not(.is-mobile) .status-bar > .plugin-backlink {
+      background: color-mix(in srgb, var(--background-secondary) var(--tasogare-teinte-verre), transparent);
+      backdrop-filter: blur(var(--tasogare-flou-verre));
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile):not(.tasogare-barre-etat)
+    .status-bar:not(:hover):not(:focus-within) > .plugin-backlink {
+    opacity: 0;
+  }
+}
+@supports (anchor-name: --tasogare-note) {
+  body:not(.is-mobile) .mod-left-split:not(.is-sidedock-collapsed)
+    .workspace-sidedock-vault-profile {
+    anchor-name: --tasogare-profil-coffre;
+  }
+  body:not(.is-mobile) .mod-left-split:not(.is-sidedock-collapsed)
+    :where(.workspace-tabs.mod-top) .sidebar-toggle-button {
+    position: fixed;
+    position-anchor: --tasogare-profil-coffre;
+    inset-block-start: anchor(top);
+    inset-inline-start: auto;
+    inset-inline-end: calc(anchor(end) + var(--tasogare-gouttiere-sidebar));
+  }
+  body:not(.is-mobile) .mod-left-split:not(.is-sidedock-collapsed)
+    :where(.workspace-tabs.mod-top) .workspace-tab-header-container-inner {
+    margin-block-start: 0;
+  }
+  body:not(.is-mobile) :where(.mod-root) .workspace-leaf.mod-active {
+    anchor-name: --tasogare-note;
+  }
+  body:not(.is-mobile):has(.mod-root .workspace-leaf.mod-active) .status-bar {
+    position-anchor: --tasogare-note;
+    bottom: anchor(bottom);
+    inset-inline-end: anchor(end);
+    max-inline-size: anchor-size(width);
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --anim-duration-fast: 0ms;
+  }
+}
+
+:where(body:not(.is-mobile) .mod-right-split [data-type="outline"])
+  .nav-buttons-container {
+  justify-content: end;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(body:not(.is-mobile) .mod-right-split)
+    [data-type="outline"]:not(:hover):not(:focus-within)
+    .nav-buttons-container {
+    opacity: 0;
+  }
+}
