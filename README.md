@@ -1,0 +1,87 @@
+# Obsidian Theme Archive
+
+An archive of every released version of every Obsidian community theme. Themes
+disappear when repositories are deleted, renamed or rewritten, or when they are
+removed from the community list after Obsidian's requirements change. This
+repository keeps a copy.
+
+See [THEMES.md](THEMES.md) for the full list.
+
+## Layout
+
+```
+themes/<theme-id>/<version>/
+  theme.css        # and/or obsidian.css (pre-0.16 themes), as published
+  manifest.json    # when the theme had one at that version
+  archive.json     # provenance: source repo, commit or release, sha256 of each file
+registry.json      # every theme ever listed in obsidian-releases, with its names and repos
+state/repos.json   # per-repository bookkeeping for incremental runs
+```
+
+Files are stored byte-for-byte; `.gitattributes` disables line-ending
+conversion so the hashes in `archive.json` stay valid.
+
+### Theme ids
+
+A theme id is the slug of the theme's name (`Blue Topaz` → `blue-topaz`). An id
+never changes once assigned, even when the theme is renamed. Registry entries
+that share a repository or a name across the list's history are treated as one
+theme, which covers renamed themes and GitHub account renames. If two different
+themes would get the same slug, the later one gets the owner appended
+(`<slug>-<owner>`).
+
+### Versions
+
+| Version directory | Meaning |
+| --- | --- |
+| `1.2.3` | The `version` from `manifest.json`. |
+| `legacy-YYYYMMDD` | Before the theme had a `manifest.json`, Obsidian installed whatever was on the default branch. These are the last state of each day. |
+| `quartz-<hash>` | An unversioned snapshot imported from quartz-themes that matches nothing else in the archive. |
+
+When a version appears in more than one place, sources rank like this:
+
+1. **GitHub release assets** (`theme.css`, `manifest.json` attached to the
+   release). Modern Obsidian installs these.
+2. **Git history**: the last commit on the default branch whose
+   `manifest.json` carried that version.
+3. **quartz-themes imports**, used only to fill gaps.
+
+Nothing is deleted from the archive when a theme or its repository disappears.
+
+## How it works
+
+`scripts/archive.py` uses only the Python standard library and git.
+
+- `registry`: clones [obsidian-releases](https://github.com/obsidianmd/obsidian-releases)
+  and reads every revision of `community-themes.json`,
+  `community-css-themes.json` and `community-css-themes-removed.json` to list
+  every theme that was ever available.
+- `fetch`: for each theme repository, runs `git ls-remote` and skips the repo
+  if its refs are unchanged since the last run. Otherwise it makes a blobless
+  clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
+  downloads release assets through the GitHub API.
+- `index`: regenerates `THEMES.md`.
+- `all`: runs all three.
+
+```sh
+export GITHUB_TOKEN=$(gh auth token)   # recommended: raises the API limit
+python3 scripts/archive.py all
+python3 scripts/archive.py fetch --only minimal kepano/flexoki-obsidian
+python3 scripts/archive.py fetch --full   # re-scan every repo
+```
+
+`scripts/import_quartz_themes.py [path]` is a one-off import of the raw theme
+snapshots in the quartz-themes repository's history and theme cache.
+
+### Automation
+
+`.github/workflows/archive.yml` runs daily (and on demand, optionally with
+`full`). It checks out only metadata and `archive.json` files (a sparse,
+blobless checkout), so it stays fast however large the archive grows. It then
+commits whatever is new.
+
+The default `GITHUB_TOKEN` allows 1,000 API requests per hour. That is plenty
+for daily runs, which only touch repositories that changed. For full re-scans,
+add a fine-grained personal access token with public read access as the
+`ARCHIVE_TOKEN` secret. Repositories skipped because of the rate limit are
+retried on the next run.

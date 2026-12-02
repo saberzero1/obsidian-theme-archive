@@ -1,0 +1,929 @@
+#!/usr/bin/env python3
+"""Archive every released version of every Obsidian community theme.
+
+Subcommands
+-----------
+registry   Rebuild registry.json from the full git history of
+           obsidianmd/obsidian-releases (every theme ever listed).
+fetch      Archive theme versions from each theme's GitHub repository
+           (git history + release assets) into themes/<id>/<version>/.
+index      Regenerate THEMES.md from registry.json and themes/.
+all        registry + fetch + index.
+
+Only the Python standard library and the git CLI are required. Set
+GITHUB_TOKEN (or GH_TOKEN) to raise the GitHub API rate limit used for
+release lookups.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+THEMES_DIR = ROOT / "themes"
+REGISTRY_FILE = ROOT / "registry.json"
+STATE_FILE = ROOT / "state" / "repos.json"
+INDEX_FILE = ROOT / "THEMES.md"
+
+RELEASES_REPO = "https://github.com/obsidianmd/obsidian-releases.git"
+LIST_FILES = ["community-themes.json", "community-css-themes.json"]
+REMOVED_FILE = "community-css-themes-removed.json"
+
+CSS_FILES = ["theme.css", "obsidian.css"]
+TRACKED_FILES = ["manifest.json", *CSS_FILES]
+
+# Ranking when the same version is found in several places.
+SOURCE_RANK = {"quartz-themes": 1, "commit": 2, "release": 3}
+
+USER_AGENT = "obsidian-theme-archive"
+GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "true", "GIT_NO_LAZY_FETCH": "1"}
+
+_print_lock = threading.Lock()
+
+
+def log(*args):
+    with _print_lock:
+        print(*args, file=sys.stderr, flush=True)
+
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+
+
+def git(*args, cwd=None, input=None, check=True, timeout=900) -> bytes:
+    res = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        input=input,
+        capture_output=True,
+        env=GIT_ENV,
+        timeout=timeout,
+    )
+    if check and res.returncode != 0:
+        raise RuntimeError(
+            f"git {' '.join(args[:3])} failed: {res.stderr.decode(errors='replace').strip()}"
+        )
+    return res.stdout
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=False) + "\n"
+    if path.exists() and path.read_text() == text:
+        return
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
+def slugify(name: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return s or "theme"
+
+
+def safe_version(v: str) -> str | None:
+    v = str(v).strip()
+    if not v:
+        return None
+    v = re.sub(r"[^A-Za-z0-9._+-]", "_", v)
+    if v in (".", ".."):
+        return None
+    return v
+
+
+def norm_repo(repo: str) -> str:
+    repo = repo.strip().strip("/")
+    repo = re.sub(r"^https?://github\.com/", "", repo)
+    repo = re.sub(r"\.git$", "", repo)
+    return repo
+
+
+def iso(ts: int) -> str:
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def parse_json_bytes(data: bytes):
+    try:
+        return json.loads(data.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+
+class BlobReader:
+    """Reads objects from a repository through one `git cat-file --batch`."""
+
+    def __init__(self, repo_dir):
+        self.proc = subprocess.Popen(
+            ["git", "cat-file", "--batch"],
+            cwd=repo_dir,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            env=GIT_ENV,
+        )
+
+    def read(self, spec: str) -> bytes | None:
+        self.proc.stdin.write(spec.encode() + b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().decode().rstrip("\n")
+        if header.endswith(" missing") or header.endswith(" ambiguous"):
+            return None
+        _oid, _type, size = header.split(" ")
+        data = self.proc.stdout.read(int(size))
+        self.proc.stdout.read(1)
+        return data
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
+
+
+def root_blobs(repo_dir, revs: list[str], names: list[str]) -> list[dict[str, str | None]]:
+    """For each revision, map root-level file names to blob ids.
+
+    Parses the root tree objects directly (trees are present in a blobless
+    clone), so no blob is ever fetched just to learn its id.
+    """
+    if not revs:
+        return []
+    wanted = {n.encode(): n for n in names}
+    reader = BlobReader(repo_dir)
+    out = []
+    try:
+        for rev in revs:
+            data = reader.read(f"{rev}^{{tree}}")
+            found: dict[str, str | None] = dict.fromkeys(names)
+            i = 0
+            while data and i < len(data):
+                sp = data.index(b" ", i)
+                nul = data.index(b"\0", sp)
+                mode, name = data[i:sp], data[sp + 1 : nul]
+                oid = data[nul + 1 : nul + 21].hex()
+                i = nul + 21
+                if name in wanted and not mode.startswith(b"4") and mode != b"160000":
+                    found[wanted[name]] = oid
+            out.append(found)
+    finally:
+        reader.close()
+    return out
+
+
+def prefetch_blobs(repo_dir, oids) -> None:
+    """Fetch many blobs in a single round trip into a blobless clone."""
+    oids = sorted(set(o for o in oids if o))
+    if not oids:
+        return
+    # Only ask for what is actually missing.
+    out = git(
+        "cat-file",
+        "--batch-check=%(objectname)",
+        "--buffer",
+        cwd=repo_dir,
+        input=("\n".join(oids) + "\n").encode(),
+        check=False,
+    )
+    missing = [ln.split(" ")[0] for ln in out.decode().splitlines() if ln.endswith(" missing")]
+    for i in range(0, len(missing), 2000):
+        chunk = missing[i : i + 2000]
+        git(
+            "-c",
+            "fetch.negotiationAlgorithm=noop",
+            "fetch",
+            "-q",
+            "--no-tags",
+            "--no-write-fetch-head",
+            "--recurse-submodules=no",
+            "--filter=blob:none",
+            "--stdin",
+            "origin",
+            cwd=repo_dir,
+            input=("\n".join(chunk) + "\n").encode(),
+        )
+
+
+# --------------------------------------------------------------------------
+# registry
+# --------------------------------------------------------------------------
+
+
+class UnionFind:
+    def __init__(self):
+        self.parent: dict[str, str] = {}
+
+    def find(self, x):
+        self.parent.setdefault(x, x)
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.parent[rb] = ra
+
+
+def clone_releases(workdir: Path, existing: Path | None) -> Path:
+    if existing:
+        git("fetch", "-q", "origin", cwd=existing)
+        return existing
+    dest = workdir / "obsidian-releases"
+    git("clone", "-q", "--bare", "--filter=blob:none", RELEASES_REPO, str(dest))
+    return dest
+
+
+def cmd_registry(args) -> None:
+    with tempfile.TemporaryDirectory(prefix="ota-registry-") as tmp:
+        repo = clone_releases(Path(tmp), Path(args.releases_repo) if args.releases_repo else None)
+        build_registry(repo)
+
+
+def build_registry(repo: Path) -> None:
+    files = [*LIST_FILES, REMOVED_FILE]
+    commits = []
+    for line in git(
+        "log", "--reverse", "--format=%H %ct", "HEAD", "--", *files, cwd=repo
+    ).decode().splitlines():
+        h, ts = line.split()
+        commits.append((h, int(ts)))
+    log(f"registry: {len(commits)} commits touch the theme lists")
+
+    trees = root_blobs(repo, [h for h, _ in commits], files)
+    oids = [t[f] for t in trees for f in files]
+    prefetch_blobs(repo, oids)
+
+    reader = BlobReader(repo)
+    cache: dict[str, object] = {}
+
+    def load(oid):
+        if oid not in cache:
+            data = reader.read(oid)
+            cache[oid] = parse_json_bytes(data) if data is not None else None
+        return cache[oid]
+
+    uf = UnionFind()
+    entries: dict[str, dict] = {}  # repo key -> aggregated entry info
+    names_seen: dict[str, str] = {}  # name key -> display name
+    removed: dict[str, dict] = {}  # name key -> removal info
+    last_commit_ts = 0
+    head_repos: set[str] = set()
+
+    for idx, (h, ts) in enumerate(commits):
+        last_commit_ts = ts
+        listed_now: set[str] = set()
+        for f in files:
+            oid = oids[idx * len(files) + files.index(f)]
+            if not oid:
+                continue
+            data = load(oid)
+            if not isinstance(data, list):
+                continue
+            for e in data:
+                if not isinstance(e, dict) or not e.get("name"):
+                    continue
+                name = str(e["name"]).strip()
+                nkey = "n:" + name.lower()
+                if f == REMOVED_FILE:
+                    removed[nkey] = {
+                        "reason": e.get("reason"),
+                        "issue": e.get("issue"),
+                        "date": iso(ts),
+                    }
+                    uf.find(nkey)
+                    names_seen.setdefault(nkey, name)
+                    continue
+                if not e.get("repo"):
+                    continue
+                repo_name = norm_repo(str(e["repo"]))
+                if "/" not in repo_name and e.get("author"):
+                    # The 2020 list format kept the owner in `author`.
+                    repo_name = f"{str(e['author']).strip().lstrip('@')}/{repo_name}"
+                rkey = "r:" + repo_name.lower()
+                uf.union(rkey, nkey)
+                names_seen[nkey] = name
+                info = entries.setdefault(
+                    rkey,
+                    {
+                        "repo": repo_name,
+                        "names": [],
+                        "authors": [],
+                        "branches": [],
+                        "first_listed": iso(ts),
+                        "last_listed": iso(ts),
+                        "modes": [],
+                    },
+                )
+                info["repo"] = repo_name  # keep latest spelling
+                info["last_listed"] = iso(ts)
+                if name not in info["names"]:
+                    info["names"].append(name)
+                author = e.get("author")
+                if author and author not in info["authors"]:
+                    info["authors"].append(author)
+                branch = e.get("branch")
+                if branch and branch not in info["branches"]:
+                    info["branches"].append(branch)
+                if isinstance(e.get("modes"), list):
+                    info["modes"] = e["modes"]
+                listed_now.add(rkey)
+        if listed_now:
+            head_repos = listed_now
+    reader.close()
+
+    # Group repos/names into themes.
+    groups: dict[str, dict] = {}
+    for rkey, info in entries.items():
+        root = uf.find(rkey)
+        g = groups.setdefault(root, {"repos": [], "names": []})
+        g["repos"].append(info)
+    for nkey in names_seen:
+        root = uf.find(nkey)
+        if root in groups or nkey in removed:
+            groups.setdefault(root, {"repos": [], "names": []})["names"].append(nkey)
+
+    old = read_json(REGISTRY_FILE, {"themes": {}}).get("themes", {})
+    old_by_key: dict[str, str] = {}
+    for tid, t in old.items():
+        for r in t.get("repos", []):
+            old_by_key["r:" + r["repo"].lower()] = tid
+        for n in t.get("names", []):
+            old_by_key.setdefault("n:" + n.lower(), tid)
+
+    themes: dict[str, dict] = {}
+    pending = []
+    for root, g in groups.items():
+        repos = sorted(g["repos"], key=lambda r: r["first_listed"])
+        names: list[str] = []
+        for r in repos:
+            for n in r["names"]:
+                if n not in names:
+                    names.append(n)
+        for nkey in g["names"]:
+            if names_seen[nkey] not in names:
+                names.append(names_seen[nkey])
+        if not repos:
+            # Only known from the removed list; nothing to fetch, but keep
+            # a record if the removal issue points at a repo.
+            continue
+        latest = max(repos, key=lambda r: r["last_listed"])
+        rem = None
+        for n in names:
+            if "n:" + n.lower() in removed:
+                rem = removed["n:" + n.lower()]
+        theme = {
+            "name": latest["names"][-1],
+            "names": names,
+            "repos": repos,
+            "listed": any("r:" + r["repo"].lower() in head_repos for r in repos),
+            "first_listed": repos[0]["first_listed"],
+            "last_listed": latest["last_listed"],
+        }
+        if rem and not theme["listed"]:
+            theme["removed"] = rem
+        tid = None
+        for r in repos:
+            tid = old_by_key.get("r:" + r["repo"].lower())
+            if tid:
+                break
+        if not tid:
+            for n in names:
+                tid = old_by_key.get("n:" + n.lower())
+                if tid:
+                    break
+        if tid and tid not in themes:
+            themes[tid] = theme
+        else:
+            pending.append(theme)
+
+    # Assign ids to new themes: slug of the newest name, disambiguated by owner.
+    for theme in sorted(pending, key=lambda t: t["first_listed"]):
+        base = slugify(theme["name"])
+        tid = base
+        if tid in themes:
+            owner = theme["repos"][-1]["repo"].split("/")[0].lower()
+            tid = f"{base}-{slugify(owner)}"
+            n = 2
+            while tid in themes:
+                tid = f"{base}-{slugify(owner)}-{n}"
+                n += 1
+        themes[tid] = theme
+
+    # Removed-list entries without any listed repo.
+    orphan_removed = {
+        names_seen[k]: v
+        for k, v in removed.items()
+        if not any(names_seen[k] in t["names"] for t in themes.values())
+    }
+
+    registry = {
+        "source": "https://github.com/obsidianmd/obsidian-releases",
+        "generated_from_commit": commits[-1][0] if commits else None,
+        "generated_from_date": iso(last_commit_ts) if commits else None,
+        "themes": dict(sorted(themes.items())),
+        "removed_without_repo": dict(sorted(orphan_removed.items())),
+    }
+    write_json(REGISTRY_FILE, registry)
+    listed = sum(1 for t in themes.values() if t["listed"])
+    log(f"registry: {len(themes)} themes ({listed} currently listed)")
+
+
+# --------------------------------------------------------------------------
+# fetching
+# --------------------------------------------------------------------------
+
+
+class GitHub:
+    def __init__(self):
+        self.token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        self.lock = threading.Lock()
+        self.exhausted_until = 0.0
+
+    def _request(self, url, accept="application/vnd.github+json", api=True):
+        headers = {"User-Agent": USER_AGENT, "Accept": accept}
+        if api and self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        req = urllib.request.Request(url, headers=headers)
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    return resp.status, resp.headers, resp.read()
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429) and api:
+                    reset = e.headers.get("x-ratelimit-reset")
+                    remaining = e.headers.get("x-ratelimit-remaining")
+                    if remaining == "0" and reset:
+                        with self.lock:
+                            self.exhausted_until = float(reset)
+                        raise RateLimited(float(reset)) from e
+                    retry = int(e.headers.get("retry-after") or 30)
+                    time.sleep(min(retry, 120))
+                    continue
+                if e.code >= 500:
+                    time.sleep(2**attempt)
+                    continue
+                return e.code, e.headers, b""
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                time.sleep(2**attempt)
+        raise RuntimeError(f"request failed repeatedly: {url}")
+
+    def releases(self, repo: str) -> list[dict] | None:
+        if time.time() < self.exhausted_until:
+            raise RateLimited(self.exhausted_until)
+        out = []
+        url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
+        while url:
+            status, headers, body = self._request(url)
+            if status == 404:
+                return None
+            if status != 200:
+                raise RuntimeError(f"releases {repo}: HTTP {status}")
+            out.extend(json.loads(body))
+            url = None
+            for part in (headers.get("link") or "").split(","):
+                m = re.search(r'<([^>]+)>;\s*rel="next"', part)
+                if m:
+                    url = m.group(1)
+        return out
+
+    def download(self, url: str) -> bytes | None:
+        status, _h, body = self._request(url, accept="application/octet-stream", api=False)
+        return body if status == 200 else None
+
+
+class RateLimited(Exception):
+    def __init__(self, reset):
+        super().__init__(f"GitHub API rate limit exhausted until {iso(int(reset))}")
+        self.reset = reset
+
+
+class Archive:
+    """Writes versions to themes/<id>/<version>/, respecting source ranking."""
+
+    def __init__(self, dry_run=False):
+        self.dry_run = dry_run
+        self.lock = threading.Lock()
+        self.added: list[str] = []
+        self.updated: list[str] = []
+        self.removed: list[str] = []
+
+    def existing(self, tid: str, version: str) -> dict | None:
+        return read_json(THEMES_DIR / tid / version / "archive.json", None)
+
+    def known_hashes(self, tid: str) -> set[str]:
+        hashes = set()
+        d = THEMES_DIR / tid
+        if not d.exists():
+            return hashes
+        for meta in d.glob("*/archive.json"):
+            m = read_json(meta, {})
+            hashes.update(m.get("files", {}).values())
+        return hashes
+
+    def should_write(self, current: dict | None, source: dict, files: dict[str, bytes]) -> bool:
+        if current is None:
+            return True
+        cur_src = current.get("source", {})
+        cur_rank = SOURCE_RANK.get(cur_src.get("type"), 0)
+        new_rank = SOURCE_RANK[source["type"]]
+        new_hashes = {k: sha256(v) for k, v in files.items()}
+        if current.get("files") == new_hashes:
+            return False
+        if new_rank > cur_rank:
+            return True
+        if new_rank < cur_rank:
+            return False
+        # Same kind of source: a later commit carrying the same version is
+        # the more complete state of that version. Releases are immutable
+        # snapshots; keep the first one seen.
+        if source["type"] == "commit":
+            return source.get("date", "") > cur_src.get("date", "")
+        return False
+
+    def store(self, tid: str, version: str, source: dict, files: dict[str, bytes]) -> bool:
+        if not any(f in files for f in CSS_FILES):
+            return False
+        version_dir = THEMES_DIR / tid / version
+        with self.lock:
+            current = self.existing(tid, version)
+            if not self.should_write(current, source, files):
+                return False
+            label = f"{tid}/{version}"
+            (self.updated if current else self.added).append(label)
+            if self.dry_run:
+                return True
+            for f in (current or {}).get("files", {}):
+                if f not in files:
+                    # Tracked so CI (sparse checkout) can `git rm` it.
+                    self.removed.append(f"themes/{tid}/{version}/{f}")
+            if version_dir.exists():
+                for f in TRACKED_FILES:
+                    (version_dir / f).unlink(missing_ok=True)
+            version_dir.mkdir(parents=True, exist_ok=True)
+            for name, data in files.items():
+                (version_dir / name).write_bytes(data)
+            meta = {
+                "theme": tid,
+                "version": version,
+                "source": source,
+                "files": {k: sha256(v) for k, v in sorted(files.items())},
+                "archived_at": (current or {}).get("archived_at") or now_iso(),
+            }
+            if current:
+                meta["updated_at"] = now_iso()
+            write_json(version_dir / "archive.json", meta)
+            return True
+
+
+def manifest_version(data: bytes | None) -> str | None:
+    if data is None:
+        return None
+    m = parse_json_bytes(data)
+    if isinstance(m, dict) and m.get("version") is not None:
+        return safe_version(str(m["version"]))
+    return None
+
+
+def archive_repo_git(repo_dir: Path, tid: str, repo: str, branches: list[str], archive: Archive) -> int:
+    """Archive one snapshot per manifest version (plus legacy obsidian.css states)."""
+    revs = ["HEAD"]
+    for b in branches:
+        if git("rev-parse", "--verify", "-q", f"refs/heads/{b}", cwd=repo_dir, check=False).strip():
+            revs.append(f"refs/heads/{b}")
+    log_out = git(
+        "log", "--format=%H %ct", "--no-renames", *revs, "--", *TRACKED_FILES, cwd=repo_dir, check=False
+    ).decode()
+    commits = []
+    for line in log_out.splitlines():
+        h, ts = line.split()
+        commits.append((h, int(ts)))
+    if not commits:
+        return 0
+
+    trees = root_blobs(repo_dir, [h for h, _ in commits], TRACKED_FILES)
+    per_commit = {h: t for (h, _), t in zip(commits, trees)}
+
+    # Pass 1: manifests -> versions.
+    prefetch_blobs(repo_dir, [o["manifest.json"] for o in per_commit.values()])
+    reader = BlobReader(repo_dir)
+    manifest_cache: dict[str, str | None] = {}
+    chosen: dict[str, tuple[str, int]] = {}  # version -> (commit, ts) newest
+    # Before manifest.json existed, Obsidian installed whatever was on the
+    # default branch. Keep the last state of each day for those periods.
+    legacy: dict[str, tuple[str, int]] = {}  # "legacy-YYYYMMDD" -> (commit, ts) newest
+    for h, ts in commits:
+        o = per_commit[h]
+        if not (o["theme.css"] or o["obsidian.css"]):
+            continue
+        moid = o["manifest.json"]
+        if moid:
+            if moid not in manifest_cache:
+                manifest_cache[moid] = manifest_version(reader.read(moid))
+            v = manifest_cache[moid]
+            if v and (v not in chosen or ts > chosen[v][1]):
+                chosen[v] = (h, ts)
+        else:
+            day = f"legacy-{datetime.fromtimestamp(ts, timezone.utc):%Y%m%d}"
+            if day not in legacy or ts > legacy[day][1]:
+                legacy[day] = (h, ts)
+
+    # Pass 2: fetch the CSS for the chosen commits.
+    selected = list(chosen.items()) + list(legacy.items())
+    prefetch_blobs(
+        repo_dir,
+        [per_commit[h][f] for _, (h, _) in selected for f in TRACKED_FILES],
+    )
+    count = 0
+    for version, (h, ts) in selected:
+        files = {}
+        for f in TRACKED_FILES:
+            oid = per_commit[h][f]
+            if oid:
+                data = reader.read(oid)
+                if data is not None:
+                    files[f] = data
+        source = {"type": "commit", "repo": repo, "commit": h, "date": iso(ts)}
+        if archive.store(tid, version, source, files):
+            count += 1
+    reader.close()
+    return count
+
+
+def archive_repo_releases(repo_dir: Path, tid: str, repo: str, gh: GitHub, archive: Archive) -> int:
+    releases = gh.releases(repo)
+    if not releases:
+        return 0
+    reader = BlobReader(repo_dir)
+    count = 0
+    for rel in releases:
+        if rel.get("draft"):
+            continue
+        assets = {a["name"]: a for a in rel.get("assets", []) if a.get("name") in TRACKED_FILES}
+        if not any(f in assets for f in CSS_FILES):
+            continue
+        files = {}
+        for name, asset in assets.items():
+            data = gh.download(asset["browser_download_url"])
+            if data is not None:
+                files[name] = data
+        tag = rel.get("tag_name") or ""
+        if "manifest.json" not in files and tag:
+            # Obsidian falls back to the manifest in the repository.
+            oid = root_blobs(repo_dir, [f"refs/tags/{tag}"], ["manifest.json"])[0]["manifest.json"]
+            if oid:
+                prefetch_blobs(repo_dir, [oid])
+                data = reader.read(oid)
+                if data is not None:
+                    files["manifest.json"] = data
+        version = manifest_version(files.get("manifest.json")) or safe_version(tag)
+        if not version:
+            continue
+        source = {
+            "type": "release",
+            "repo": repo,
+            "tag": tag,
+            "release": rel.get("html_url"),
+            "date": rel.get("published_at") or rel.get("created_at"),
+        }
+        if archive.store(tid, version, source, files):
+            count += 1
+    reader.close()
+    return count
+
+
+def ls_remote_hash(url: str) -> str | None:
+    res = subprocess.run(
+        ["git", "ls-remote", url], capture_output=True, env=GIT_ENV, timeout=120
+    )
+    if res.returncode != 0:
+        return None
+    return sha256(b"\n".join(sorted(res.stdout.splitlines())))
+
+
+def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archive, full: bool) -> dict:
+    results = {}
+    seen_refs: dict[str, str] = {}
+    # Newest repo first so redirects resolve to the current name.
+    for r in sorted(theme["repos"], key=lambda r: r["last_listed"], reverse=True):
+        repo = r["repo"]
+        key = repo.lower()
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+            continue  # malformed registry entry (e.g. a display name as owner)
+        st = dict(state.get(key, {}))
+        url = f"https://github.com/{repo}.git"
+        try:
+            refs = ls_remote_hash(url)
+        except subprocess.TimeoutExpired:
+            refs = None
+        st["checked_at"] = now_iso()
+        if refs is None:
+            st["status"] = "unavailable"
+            st.setdefault("unavailable_since", now_iso())
+            results[key] = st
+            log(f"  {tid}: {repo} unavailable")
+            continue
+        st.pop("unavailable_since", None)
+        if refs in seen_refs:
+            # Same repository under an old name (GitHub redirect).
+            st.update(status="ok", refs=refs, alias_of=seen_refs[refs])
+            results[key] = st
+            continue
+        seen_refs[refs] = repo
+        st.pop("alias_of", None)
+        if not full and st.get("refs") == refs and st.get("status") == "ok":
+            results[key] = st
+            continue
+        with tempfile.TemporaryDirectory(prefix="ota-") as tmp:
+            repo_dir = Path(tmp) / "repo.git"
+            try:
+                git("clone", "-q", "--bare", "--filter=blob:none", url, str(repo_dir), timeout=1800)
+                n_git = archive_repo_git(repo_dir, tid, repo, r.get("branches", []), archive)
+                n_rel = archive_repo_releases(repo_dir, tid, repo, gh, archive)
+            except RateLimited as e:
+                log(f"  {tid}: {repo} deferred ({e})")
+                st["status"] = "pending"
+                results[key] = st
+                continue
+            except Exception as e:  # noqa: BLE001 - keep going with other repos
+                log(f"  {tid}: {repo} failed: {e}")
+                st["status"] = "error"
+                st["error"] = str(e)[:500]
+                results[key] = st
+                continue
+        st.pop("error", None)
+        st["status"] = "ok"
+        st["refs"] = refs
+        st["archived_at"] = now_iso()
+        results[key] = st
+        if n_git or n_rel:
+            log(f"  {tid}: {repo} +{n_git} from git, +{n_rel} from releases")
+    return results
+
+
+def cmd_fetch(args) -> None:
+    registry = read_json(REGISTRY_FILE, None)
+    if not registry:
+        sys.exit("registry.json missing; run `archive.py registry` first")
+    state = read_json(STATE_FILE, {})
+    themes = registry["themes"]
+    selected = list(themes.items())
+    if args.only:
+        wanted = set(args.only)
+        selected = [(t, v) for t, v in selected if t in wanted or any(r["repo"] in wanted for r in v["repos"])]
+    if args.limit:
+        selected = selected[: args.limit]
+
+    gh = GitHub()
+    archive = Archive(dry_run=args.dry_run)
+    state_lock = threading.Lock()
+    done = 0
+    started = time.time()
+
+    def work(item):
+        tid, theme = item
+        return process_theme(tid, theme, state, gh, archive, args.full)
+
+    with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        futures = {pool.submit(work, item): item[0] for item in selected}
+        for fut in cf.as_completed(futures):
+            res = fut.result()
+            with state_lock:
+                state.update(res)
+                done += 1
+                if done % 25 == 0 or done == len(selected):
+                    log(f"[{done}/{len(selected)}] {time.time() - started:.0f}s elapsed")
+                    if not args.dry_run:
+                        write_json(STATE_FILE, dict(sorted(state.items())))
+            if args.max_minutes and time.time() - started > args.max_minutes * 60:
+                log("time budget reached; cancelling remaining work")
+                for f in futures:
+                    f.cancel()
+                break
+
+    if not args.dry_run:
+        write_json(STATE_FILE, dict(sorted(state.items())))
+    summary = {
+        "added": sorted(archive.added),
+        "updated": sorted(archive.updated),
+        "removed_files": sorted(archive.removed),
+    }
+    log(f"fetch: {len(archive.added)} versions added, {len(archive.updated)} updated")
+    if args.summary:
+        Path(args.summary).write_text(json.dumps(summary, indent=2) + "\n")
+
+
+# --------------------------------------------------------------------------
+# index
+# --------------------------------------------------------------------------
+
+
+def version_key(v: str):
+    parts = re.split(r"[.\-+_]", v)
+    return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts]
+
+
+def cmd_index(_args=None) -> None:
+    registry = read_json(REGISTRY_FILE, {"themes": {}})
+    state = read_json(STATE_FILE, {})
+    rows = []
+    total_versions = 0
+    for tid, t in registry["themes"].items():
+        d = THEMES_DIR / tid
+        versions = sorted((p.name for p in d.iterdir() if p.is_dir()), key=version_key) if d.exists() else []
+        total_versions += len(versions)
+        repo = t["repos"][-1]["repo"]
+        if t["listed"]:
+            status = "listed"
+        elif t.get("removed"):
+            status = "removed"
+        else:
+            status = "delisted"
+        if state.get(repo.lower(), {}).get("status") == "unavailable":
+            status += ", repo gone"
+        latest = versions[-1] if versions else "—"
+        name = t["name"].replace("|", "\\|")
+        rows.append(f"| [{name}](themes/{tid}) | [{repo}](https://github.com/{repo}) | {len(versions)} | {latest} | {status} |")
+    lines = [
+        "# Archived themes",
+        "",
+        f"{len(rows)} themes, {total_versions} archived versions. Generated by `scripts/archive.py index`.",
+        "",
+        "| Theme | Repository | Versions | Latest | Status |",
+        "| --- | --- | ---: | --- | --- |",
+        *rows,
+        "",
+    ]
+    INDEX_FILE.write_text("\n".join(lines))
+    log(f"index: wrote {INDEX_FILE.name}")
+
+
+# --------------------------------------------------------------------------
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def add_registry_args(sp):
+        sp.add_argument("--releases-repo", help="existing clone of obsidian-releases to reuse")
+
+    def add_fetch_args(sp):
+        sp.add_argument("--jobs", type=int, default=8)
+        sp.add_argument("--full", action="store_true", help="re-scan repos even if their refs did not change")
+        sp.add_argument("--only", nargs="+", help="theme ids or owner/repo to process")
+        sp.add_argument("--limit", type=int)
+        sp.add_argument("--dry-run", action="store_true")
+        sp.add_argument("--max-minutes", type=float, help="stop scheduling new work after this many minutes")
+        sp.add_argument("--summary", help="write a JSON summary of changes to this file")
+
+    add_registry_args(sub.add_parser("registry", help="rebuild registry.json"))
+    add_fetch_args(sub.add_parser("fetch", help="archive versions from theme repositories"))
+    sub.add_parser("index", help="regenerate THEMES.md")
+    sp = sub.add_parser("all", help="registry + fetch + index")
+    add_registry_args(sp)
+    add_fetch_args(sp)
+
+    args = p.parse_args()
+    if args.cmd == "registry":
+        cmd_registry(args)
+    elif args.cmd == "fetch":
+        cmd_fetch(args)
+    elif args.cmd == "index":
+        cmd_index(args)
+    elif args.cmd == "all":
+        cmd_registry(args)
+        cmd_fetch(args)
+        cmd_index(args)
+
+
+if __name__ == "__main__":
+    main()
