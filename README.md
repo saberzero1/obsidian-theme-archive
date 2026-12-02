@@ -23,10 +23,15 @@ conversion so the hashes in `archive.json` stay valid.
 
 ### Theme ids
 
-A theme id is the slug of the theme's name (`Blue Topaz` → `blue-topaz`). An id
-never changes once assigned, even when the theme is renamed. Registry entries
-that share a repository or a name across the list's history are treated as one
-theme, which covers renamed themes and GitHub account renames. If two different
+A theme id is the slug of the theme's name, with accents folded and
+punctuation dropped (`Rosé Pine` → `rose-pine`). An id never changes once
+assigned, even when the theme is renamed.
+
+Registry entries with the same repository are one theme. Entries with
+different repositories but the same name are also treated as one theme (a
+transfer or a GitHub account rename), but only if the two repositories were
+never listed at the same time. Two concurrently listed repositories are
+distinct themes, even if one later takes over the other's old name. If two
 themes would get the same slug, the later one gets the owner appended
 (`<slug>-<owner>`).
 
