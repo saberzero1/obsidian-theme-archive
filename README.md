@@ -34,12 +34,53 @@ themes/<theme-id>/<version>/
 themes/<theme-id>/screenshot.<ext>   # latest preview image (not versioned)
 themes/<theme-id>/screenshot.json    # where it came from
 gallery/           # screenshot grids, one page per letter (generated)
+index.json         # machine-readable list of every theme and version (generated)
 registry.json      # every theme ever listed in obsidian-releases, with its names and repos
 state/repos.json   # per-repository bookkeeping for incremental runs
 ```
 
 Files are stored byte-for-byte; `.gitattributes` disables line-ending
 conversion so the hashes in `archive.json` stay valid.
+
+### index.json
+
+`index.json` is for tools that browse or install from the archive, such as
+the [Wayback Themes](https://github.com/saberzero1/wayback-themes) Obsidian
+plugin. The repository is far too large to list through the GitHub API, so
+this one file describes everything; individual files are then fetched from
+`themes/<id>/<version>/` by name.
+
+```jsonc
+{
+  "schema": 1,                       // bumped on breaking changes
+  "generated_from_date": "…",        // registry date
+  "themes": {
+    "<theme-id>": {
+      "name": "…", "author": "…",
+      "repo": "owner/name",          // latest repository
+      "repos": ["…"],                // every repository, oldest first
+      "status": "listed",            // listed | delisted | removed
+      "repo_gone": false,
+      "modes": ["dark", "light"],
+      "screenshot": "screenshot.png",  // in themes/<id>/, if any
+      "first_listed": "…", "last_listed": "…",
+      "versions": [                  // oldest first, same order as THEMES.md
+        {
+          "version": "1.2.3",
+          "css": "theme.css",        // or obsidian.css (pre-0.16)
+          "manifest": true,          // whether manifest.json was archived
+          "min_app_version": "1.0.0",
+          "source": "release",       // release | commit | quartz-themes | jsdelivr | vault
+          "date": "…"
+        }
+      ]
+    }
+  }
+}
+```
+
+Optional fields are omitted when unknown. Each version's `archive.json` has
+the sha256 of its files, for verifying downloads.
 
 ### Theme ids
 
@@ -96,7 +137,7 @@ different file. Images over 25 MB are skipped.
   if its refs are unchanged since the last run. Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
   downloads release assets through the GitHub API.
-- `index`: regenerates `THEMES.md` and `gallery/`.
+- `index`: regenerates `THEMES.md`, `index.json` and `gallery/`.
 - `all`: runs all three.
 
 ```sh

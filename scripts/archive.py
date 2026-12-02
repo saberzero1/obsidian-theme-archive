@@ -7,7 +7,8 @@ registry   Rebuild registry.json from the full git history of
            obsidianmd/obsidian-releases (every theme ever listed).
 fetch      Archive theme versions from each theme's GitHub repository
            (git history + release assets) into themes/<id>/<version>/.
-index      Regenerate THEMES.md from registry.json and themes/.
+index      Regenerate THEMES.md, index.json and gallery/ from registry.json
+           and themes/.
 all        registry + fetch + index.
 
 Only the Python standard library and the git CLI are required. Set
@@ -40,6 +41,7 @@ THEMES_DIR = ROOT / "themes"
 REGISTRY_FILE = ROOT / "registry.json"
 STATE_FILE = ROOT / "state" / "repos.json"
 INDEX_FILE = ROOT / "THEMES.md"
+API_INDEX_FILE = ROOT / "index.json"
 GALLERY_DIR = ROOT / "gallery"
 EXCLUDE_FILE = ROOT / "excluded.txt"
 
@@ -1153,7 +1155,89 @@ def cmd_index(_args=None) -> None:
     ]
     INDEX_FILE.write_text("\n".join(lines))
     write_gallery(registry)
-    log(f"index: wrote {INDEX_FILE.name} and {GALLERY_DIR.name}/")
+    write_api_index(registry, state)
+    log(f"index: wrote {INDEX_FILE.name}, {API_INDEX_FILE.name} and {GALLERY_DIR.name}/")
+
+
+def theme_status(t: dict) -> str:
+    if t["listed"]:
+        return "listed"
+    return "removed" if t.get("removed") else "delisted"
+
+
+def version_entry(vdir: Path) -> dict | None:
+    """One version's row in index.json, from its archive.json and manifest.json."""
+    meta = read_json(vdir / "archive.json", None)
+    if not meta:
+        return None
+    files = meta.get("files", {})
+    css = next((f for f in CSS_FILES if f in files), None)
+    if not css:
+        return None
+    entry: dict = {"version": vdir.name, "css": css, "manifest": "manifest.json" in files}
+    if entry["manifest"]:
+        try:
+            manifest = json.loads((vdir / "manifest.json").read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            manifest = None
+        if isinstance(manifest, dict) and isinstance(manifest.get("minAppVersion"), str):
+            entry["min_app_version"] = manifest["minAppVersion"]
+    source = meta.get("source", {})
+    if source.get("type"):
+        entry["source"] = source["type"]
+    if source.get("date"):
+        entry["date"] = source["date"]
+    return entry
+
+
+def write_api_index(registry: dict, state: dict) -> None:
+    """index.json: a compact, machine-readable list of every theme and version.
+
+    Consumers (such as the Wayback Themes Obsidian plugin) can't list a
+    repository this large through the GitHub API, so this file is the single
+    entry point. Files are fetched from themes/<id>/<version>/ by name.
+    Bump "schema" on breaking changes.
+    """
+    excluded = load_excluded()
+    themes = {}
+    for tid, t in registry["themes"].items():
+        if is_excluded(tid, t, excluded):
+            continue
+        d = THEMES_DIR / tid
+        if not d.exists():
+            continue
+        versions = []
+        for vdir in sorted((p for p in d.iterdir() if p.is_dir()), key=lambda p: version_key(p.name)):
+            entry = version_entry(vdir)
+            if entry:
+                versions.append(entry)
+        if not versions:
+            continue
+        latest_repo = t["repos"][-1]
+        repo = latest_repo["repo"]
+        authors = latest_repo.get("authors") or []
+        theme = {
+            "name": t["name"],
+            "author": authors[-1] if authors else repo.split("/")[0],
+            "repo": repo,
+            "repos": [r["repo"] for r in t["repos"]],
+            "status": theme_status(t),
+            "repo_gone": state.get(repo.lower(), {}).get("status") == "unavailable",
+            "modes": latest_repo.get("modes") or [],
+            "screenshot": theme_screenshot(tid),
+            "first_listed": t.get("first_listed"),
+            "last_listed": t.get("last_listed"),
+            "versions": versions,
+        }
+        themes[tid] = {k: v for k, v in theme.items() if v is not None}
+    data = {
+        "schema": 1,
+        "generated_from_date": registry.get("generated_from_date"),
+        "themes": themes,
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if not API_INDEX_FILE.exists() or API_INDEX_FILE.read_text() != text:
+        API_INDEX_FILE.write_text(text)
 
 
 def write_gallery(registry: dict, per_row: int = 3) -> None:
@@ -1233,7 +1317,7 @@ def main():
 
     add_registry_args(sub.add_parser("registry", help="rebuild registry.json"))
     add_fetch_args(sub.add_parser("fetch", help="archive versions from theme repositories"))
-    sub.add_parser("index", help="regenerate THEMES.md")
+    sub.add_parser("index", help="regenerate THEMES.md, index.json and gallery/")
     sp = sub.add_parser("all", help="registry + fetch + index")
     add_registry_args(sp)
     add_fetch_args(sp)

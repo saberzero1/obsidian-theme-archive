@@ -23,8 +23,8 @@ jobs:
     timeout-minutes: 345
     steps:
       # The archive is large. Check out only what the script needs to decide
-      # what is new: metadata, each version's archive.json and each
-      # screenshot.json; no CSS or images.
+      # what is new: metadata, each version's archive.json and manifest.json
+      # (for index.json) and each screenshot.json; no CSS or images.
       - uses: actions/checkout@v4
         with:
           filter: blob:none
@@ -40,6 +40,7 @@ jobs:
             /state/
             /gallery/
             /themes/*/*/archive.json
+            /themes/*/*/manifest.json
             /themes/*/screenshot.json
 
       - name: Rebuild registry from obsidian-releases history
@@ -67,7 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["removed_files"]))' \
             "$RUNNER_TEMP/summary.json" | xargs -r git rm -q --cached --sparse --ignore-unmatch --
-          git add --sparse -A themes registry.json state THEMES.md gallery
+          git add --sparse -A themes registry.json state THEMES.md index.json gallery
           if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
