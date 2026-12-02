@@ -23,7 +23,8 @@ jobs:
     timeout-minutes: 345
     steps:
       # The archive is large. Check out only what the script needs to decide
-      # what is new: metadata and each version's archive.json, no CSS.
+      # what is new: metadata, each version's archive.json and each
+      # screenshot.json; no CSS or images.
       - uses: actions/checkout@v4
         with:
           filter: blob:none
@@ -36,7 +37,9 @@ jobs:
             /.github/
             /scripts/
             /state/
+            /gallery/
             /themes/*/*/archive.json
+            /themes/*/screenshot.json
 
       - name: Rebuild registry from obsidian-releases history
         run: python3 scripts/archive.py registry
@@ -63,7 +66,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["removed_files"]))' \
             "$RUNNER_TEMP/summary.json" | xargs -r git rm -q --cached --sparse --ignore-unmatch --
-          git add --sparse -A themes registry.json state THEMES.md
+          git add --sparse -A themes registry.json state THEMES.md gallery
           if git diff --cached --quiet; then
             echo "Nothing new."
             exit 0
@@ -72,9 +75,14 @@ jobs:
           import json, sys
           s = json.load(open(sys.argv[1]))
           added, updated = s["added"], s["updated"]
-          lines = [f"archive: {len(added)} new, {len(updated)} updated versions", ""]
+          shots = s["screenshots_added"] + s["screenshots_updated"]
+          title = f"archive: {len(added)} new, {len(updated)} updated versions"
+          if shots:
+              title += f", {len(shots)} screenshots"
+          lines = [title, ""]
           lines += [f"+ {v}" for v in added[:200]]
           lines += [f"~ {v}" for v in updated[:100]]
+          lines += [f"* {t}/screenshot" for t in shots[:100]]
           print("\n".join(lines))
           EOF
           )

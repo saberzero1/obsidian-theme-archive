@@ -5,7 +5,9 @@ disappear when repositories are deleted, renamed or rewritten, or when they are
 removed from the community list after Obsidian's requirements change. This
 repository keeps a copy.
 
-See [THEMES.md](THEMES.md) for the full list.
+See [THEMES.md](THEMES.md) for the full list, or browse the
+[gallery](gallery/README.md) if you remember what a theme looked like but not
+its name.
 
 ## Layout
 
@@ -14,6 +16,9 @@ themes/<theme-id>/<version>/
   theme.css        # and/or obsidian.css (pre-0.16 themes), as published
   manifest.json    # when the theme had one at that version
   archive.json     # provenance: source repo, commit or release, sha256 of each file
+themes/<theme-id>/screenshot.<ext>   # latest preview image (not versioned)
+themes/<theme-id>/screenshot.json    # where it came from
+gallery/           # screenshot grids, one page per letter (generated)
 registry.json      # every theme ever listed in obsidian-releases, with its names and repos
 state/repos.json   # per-repository bookkeeping for incremental runs
 ```
@@ -53,6 +58,14 @@ When a version appears in more than one place, sources rank like this:
 
 Nothing is deleted from the archive when a theme or its repository disappears.
 
+### Screenshots
+
+Each theme's preview image is the `screenshot` file its registry entry names,
+taken from the repository's default branch. That's the same image Obsidian's
+theme browser shows. Only the latest one is kept, replaced when it changes.
+It's re-downloaded only when the repository changes or the registry points to a
+different file. Images over 25 MB are skipped.
+
 ## How it works
 
 `scripts/archive.py` uses only the Python standard library and git.
@@ -65,7 +78,7 @@ Nothing is deleted from the archive when a theme or its repository disappears.
   if its refs are unchanged since the last run. Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
   downloads release assets through the GitHub API.
-- `index`: regenerates `THEMES.md`.
+- `index`: regenerates `THEMES.md` and `gallery/`.
 - `all`: runs all three.
 
 ```sh

@@ -40,6 +40,10 @@ THEMES_DIR = ROOT / "themes"
 REGISTRY_FILE = ROOT / "registry.json"
 STATE_FILE = ROOT / "state" / "repos.json"
 INDEX_FILE = ROOT / "THEMES.md"
+GALLERY_DIR = ROOT / "gallery"
+
+IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
+SCREENSHOT_MAX_BYTES = 25 * 1024**2
 
 RELEASES_REPO = "https://github.com/obsidianmd/obsidian-releases.git"
 LIST_FILES = ["community-themes.json", "community-css-themes.json"]
@@ -369,6 +373,9 @@ def build_registry(repo: Path) -> None:
                     info["branches"].append(branch)
                 if isinstance(e.get("modes"), list):
                     info["modes"] = e["modes"]
+                shot = str(e.get("screenshot") or "").strip().lstrip("/")
+                if shot:
+                    info["screenshot"] = shot
                 listed_now.add(rkey)
         if listed_now:
             head_repos = listed_now
@@ -568,6 +575,8 @@ class Archive:
         self.added: list[str] = []
         self.updated: list[str] = []
         self.removed: list[str] = []
+        self.screenshots_added: list[str] = []
+        self.screenshots_updated: list[str] = []
 
     def existing(self, tid: str, version: str) -> dict | None:
         return read_json(THEMES_DIR / tid / version / "archive.json", None)
@@ -635,6 +644,77 @@ class Archive:
                 meta["updated_at"] = now_iso()
             write_json(version_dir / "archive.json", meta)
             return True
+
+
+def image_ext(path: str, data: bytes) -> str | None:
+    ext = os.path.splitext(path)[1].lower()
+    if ext in IMAGE_TYPES:
+        return ".jpg" if ext == ".jpeg" else ext
+    sniff = [
+        (b"\x89PNG", ".png"),
+        (b"\xff\xd8\xff", ".jpg"),
+        (b"GIF8", ".gif"),
+        (b"RIFF", ".webp"),
+    ]
+    for magic, e in sniff:
+        if data.startswith(magic):
+            return e
+    if b"<svg" in data[:2048]:
+        return ".svg"
+    return None
+
+
+def store_screenshot(archive: "Archive", tid: str, repo: str, path: str, data: bytes) -> bool:
+    """Keep only the latest screenshot per theme: themes/<id>/screenshot.<ext>."""
+    ext = image_ext(path, data)
+    if not ext:
+        return False
+    theme_dir = THEMES_DIR / tid
+    meta_file = theme_dir / "screenshot.json"
+    with archive.lock:
+        current = read_json(meta_file, None)
+        digest = sha256(data)
+        if current and current.get("sha256") == digest:
+            return False
+        (archive.screenshots_updated if current else archive.screenshots_added).append(tid)
+        if archive.dry_run:
+            return True
+        if current and current.get("file") != f"screenshot{ext}":
+            old = theme_dir / current["file"]
+            old.unlink(missing_ok=True)
+            archive.removed.append(f"themes/{tid}/{current['file']}")
+        theme_dir.mkdir(parents=True, exist_ok=True)
+        (theme_dir / f"screenshot{ext}").write_bytes(data)
+        write_json(
+            meta_file,
+            {
+                "file": f"screenshot{ext}",
+                "repo": repo,
+                "path": path,
+                "url": f"https://github.com/{repo}/blob/HEAD/{path}",
+                "sha256": digest,
+                "archived_at": now_iso(),
+            },
+        )
+        return True
+
+
+def archive_screenshot(tid: str, repo: str, path: str, st: dict, gh: "GitHub", archive: "Archive") -> None:
+    """Download the screenshot Obsidian's theme browser shows (default branch)."""
+    from urllib.parse import quote
+
+    url = f"https://raw.githubusercontent.com/{repo}/HEAD/{quote(path)}"
+    data = gh.download(url)
+    if data is None:
+        st["screenshot"] = {"path": path, "missing": True}
+        return
+    if len(data) > SCREENSHOT_MAX_BYTES:
+        st["screenshot"] = {"path": path, "too_large": len(data)}
+        log(f"  {tid}: screenshot {path} is {len(data) >> 20} MB, skipped")
+        return
+    if store_screenshot(archive, tid, repo, path, data):
+        log(f"  {tid}: screenshot updated from {repo}")
+    st["screenshot"] = {"path": path, "sha256": sha256(data)}
 
 
 def manifest_version(data: bytes | None) -> str | None:
@@ -765,6 +845,7 @@ def ls_remote_hash(url: str) -> str | None:
 def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archive, full: bool) -> dict:
     results = {}
     seen_refs: dict[str, str] = {}
+    refreshed: set[str] = set()
     # Newest repo first so redirects resolve to the current name.
     # (currently listed repos have no last_listed and sort first)
     for r in sorted(theme["repos"], key=lambda r: r.get("last_listed", "9999"), reverse=True):
@@ -817,8 +898,23 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
         st["refs"] = refs
         st["archived_at"] = now_iso()
         results[key] = st
+        refreshed.add(key)
         if n_git or n_rel:
             log(f"  {tid}: {repo} +{n_git} from git, +{n_rel} from releases")
+
+    # Latest screenshot, from the newest reachable repo that names one.
+    for r in sorted(theme["repos"], key=lambda r: r.get("last_listed", "9999"), reverse=True):
+        key = r["repo"].lower()
+        st = results.get(key)
+        if not st or st.get("status") != "ok" or st.get("alias_of") or not r.get("screenshot"):
+            continue
+        known = st.get("screenshot", {})
+        if full or key in refreshed or known.get("path") != r["screenshot"]:
+            try:
+                archive_screenshot(tid, r["repo"], r["screenshot"], st, gh, archive)
+            except Exception as e:  # noqa: BLE001
+                log(f"  {tid}: screenshot failed: {e}")
+        break
     return results
 
 
@@ -868,8 +964,13 @@ def cmd_fetch(args) -> None:
         "added": sorted(archive.added),
         "updated": sorted(archive.updated),
         "removed_files": sorted(archive.removed),
+        "screenshots_added": sorted(archive.screenshots_added),
+        "screenshots_updated": sorted(archive.screenshots_updated),
     }
-    log(f"fetch: {len(archive.added)} versions added, {len(archive.updated)} updated")
+    log(
+        f"fetch: {len(archive.added)} versions added, {len(archive.updated)} updated; "
+        f"{len(archive.screenshots_added)} screenshots added, {len(archive.screenshots_updated)} updated"
+    )
     if args.summary:
         Path(args.summary).write_text(json.dumps(summary, indent=2) + "\n")
 
@@ -880,8 +981,15 @@ def cmd_fetch(args) -> None:
 
 
 def version_key(v: str):
-    parts = re.split(r"[.\-+_]", v)
-    return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts]
+    # legacy-*/quartz-* snapshots predate manifest versions; sort them first.
+    group = 0 if re.match(r"(legacy|quartz)-", v) else 1
+    parts = re.split(r"[.\-+_]", re.sub(r"^[vV](?=\d)", "", v))
+    return [group] + [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts]
+
+
+def theme_screenshot(tid: str) -> str | None:
+    meta = read_json(THEMES_DIR / tid / "screenshot.json", None)
+    return meta["file"] if meta else None
 
 
 def cmd_index(_args=None) -> None:
@@ -904,19 +1012,78 @@ def cmd_index(_args=None) -> None:
             status += ", repo gone"
         latest = versions[-1] if versions else "—"
         name = t["name"].replace("|", "\\|")
-        rows.append(f"| [{name}](themes/{tid}) | [{repo}](https://github.com/{repo}) | {len(versions)} | {latest} | {status} |")
+        shot = theme_screenshot(tid)
+        preview = f"[view](themes/{tid}/{shot})" if shot else ""
+        rows.append(
+            f"| [{name}](themes/{tid}) | [{repo}](https://github.com/{repo}) | {len(versions)} | {latest} | {status} | {preview} |"
+        )
     lines = [
         "# Archived themes",
         "",
-        f"{len(rows)} themes, {total_versions} archived versions. Generated by `scripts/archive.py index`.",
+        f"{len(rows)} themes, {total_versions} archived versions. "
+        "Browse by look in the [gallery](gallery/README.md). Generated by `scripts/archive.py index`.",
         "",
-        "| Theme | Repository | Versions | Latest | Status |",
-        "| --- | --- | ---: | --- | --- |",
+        "| Theme | Repository | Versions | Latest | Status | Screenshot |",
+        "| --- | --- | ---: | --- | --- | --- |",
         *rows,
         "",
     ]
     INDEX_FILE.write_text("\n".join(lines))
-    log(f"index: wrote {INDEX_FILE.name}")
+    write_gallery(registry)
+    log(f"index: wrote {INDEX_FILE.name} and {GALLERY_DIR.name}/")
+
+
+def write_gallery(registry: dict, per_row: int = 3) -> None:
+    """gallery/<letter>.md: screenshot grids, one page per first letter."""
+    pages: dict[str, list[tuple[str, dict, str]]] = {}
+    for tid, t in registry["themes"].items():
+        shot = theme_screenshot(tid)
+        if not shot:
+            continue
+        first = t["name"].strip()[:1].upper()
+        key = first if first.isalpha() and first.isascii() else "0-9"
+        pages.setdefault(key, []).append((tid, t, shot))
+
+    GALLERY_DIR.mkdir(exist_ok=True)
+    keys = sorted(pages, key=lambda k: (k != "0-9", k))
+    nav = " · ".join(f"[{k}]({k}.md)" for k in keys)
+    wanted = {f"{k}.md" for k in keys} | {"README.md"}
+    for old in GALLERY_DIR.glob("*.md"):
+        if old.name not in wanted:
+            old.unlink()
+
+    total = sum(len(v) for v in pages.values())
+    readme = [
+        "# Theme gallery",
+        "",
+        f"The latest screenshot of {total} themes, as shown in Obsidian's theme browser. "
+        "Pick a letter, or see [THEMES.md](../THEMES.md) for the full list.",
+        "",
+        nav,
+        "",
+    ]
+    (GALLERY_DIR / "README.md").write_text("\n".join(readme))
+
+    for k in keys:
+        items = sorted(pages[k], key=lambda x: x[1]["name"].lower())
+        lines = [f"# Themes: {k}", "", f"[All letters](README.md) · {nav}", "", "<table>"]
+        for i in range(0, len(items), per_row):
+            lines.append("<tr>")
+            for tid, t, shot in items[i : i + per_row]:
+                name = html_escape(t["name"])
+                status = "" if t["listed"] else " <sub>(no longer listed)</sub>"
+                lines.append(
+                    f'<td width="33%" valign="top"><a href="../themes/{tid}">'
+                    f'<img src="../themes/{tid}/{shot}" alt="{name}" width="100%" loading="lazy"></a>'
+                    f'<br><a href="../themes/{tid}"><b>{name}</b></a>{status}</td>'
+                )
+            lines.append("</tr>")
+        lines += ["</table>", ""]
+        (GALLERY_DIR / f"{k}.md").write_text("\n".join(lines))
+
+
+def html_escape(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 # --------------------------------------------------------------------------
