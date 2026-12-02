@@ -1,0 +1,83 @@
+name: Archive themes
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Re-scan every repository, even if its refs did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      # The archive is large. Check out only what the script needs to decide
+      # what is new: metadata and each version's archive.json, no CSS.
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.json
+            /*.md
+            /LICENSE
+            /.gitattributes
+            /.github/
+            /scripts/
+            /state/
+            /themes/*/*/archive.json
+
+      - name: Rebuild registry from obsidian-releases history
+        run: python3 scripts/archive.py registry
+
+      - name: Archive new versions
+        env:
+          # A personal access token (secret ARCHIVE_TOKEN) raises the API
+          # limit from 1,000 to 5,000 requests per hour. Repos skipped because
+          # of the limit are retried on the next run.
+          GITHUB_TOKEN: ${{ secrets.ARCHIVE_TOKEN || github.token }}
+        run: >
+          python3 scripts/archive.py fetch
+          --jobs 8
+          --max-minutes 300
+          --summary "$RUNNER_TEMP/summary.json"
+          ${{ inputs.full && '--full' || '' }}
+
+      - name: Regenerate index
+        run: python3 scripts/archive.py index
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["removed_files"]))' \
+            "$RUNNER_TEMP/summary.json" | xargs -r git rm -q --cached --sparse --ignore-unmatch --
+          git add --sparse -A themes registry.json state THEMES.md
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          msg=$(python3 - "$RUNNER_TEMP/summary.json" <<'EOF'
+          import json, sys
+          s = json.load(open(sys.argv[1]))
+          added, updated = s["added"], s["updated"]
+          lines = [f"archive: {len(added)} new, {len(updated)} updated versions", ""]
+          lines += [f"+ {v}" for v in added[:200]]
+          lines += [f"~ {v}" for v in updated[:100]]
+          print("\n".join(lines))
+          EOF
+          )
+          git commit -q -m "$msg"
+          git pull -q --rebase
+          git push -q
