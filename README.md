@@ -56,7 +56,9 @@ this one file describes everything; individual files are then fetched from
   "generated_from_date": "…",        // registry date
   "themes": {
     "<theme-id>": {
-      "name": "…", "author": "…",
+      "name": "…",
+      "names": ["…"],                // every name the theme was listed under, oldest first; only present when it was renamed
+      "author": "…",
       "repo": "owner/name",          // latest repository
       "repos": ["…"],                // every repository, oldest first
       "status": "listed",            // listed | delisted | removed

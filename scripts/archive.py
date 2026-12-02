@@ -1218,6 +1218,7 @@ def write_api_index(registry: dict, state: dict) -> None:
         authors = latest_repo.get("authors") or []
         theme = {
             "name": t["name"],
+            "names": t["names"] if len(t["names"]) > 1 else None,
             "author": authors[-1] if authors else repo.split("/")[0],
             "repo": repo,
             "repos": [r["repo"] for r in t["repos"]],
