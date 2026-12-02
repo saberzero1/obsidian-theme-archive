@@ -29,6 +29,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -100,7 +101,10 @@ def write_json(path: Path, data) -> None:
 
 
 def slugify(name: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    # "Rosé Pine" -> "rose-pine", "Olivier’s Theme" -> "oliviers-theme"
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"['’`]", "", s)
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s or "theme"
 
 
@@ -297,6 +301,8 @@ def build_registry(repo: Path) -> None:
     removed: dict[str, dict] = {}  # name key -> removal info
     last_commit_ts = 0
     head_repos: set[str] = set()
+    listed_at: dict[str, set[int]] = {}  # repo key -> list revisions it appears in
+    name_repos: dict[str, list[str]] = {}  # name key -> repo keys, first seen first
 
     for idx, (h, ts) in enumerate(commits):
         last_commit_ts = ts
@@ -319,7 +325,6 @@ def build_registry(repo: Path) -> None:
                         "issue": e.get("issue"),
                         "date": iso(ts),
                     }
-                    uf.find(nkey)
                     names_seen.setdefault(nkey, name)
                     continue
                 if not e.get("repo"):
@@ -329,7 +334,12 @@ def build_registry(repo: Path) -> None:
                     # The 2020 list format kept the owner in `author`.
                     repo_name = f"{str(e['author']).strip().lstrip('@')}/{repo_name}"
                 rkey = "r:" + repo_name.lower()
-                uf.union(rkey, nkey)
+                uf.find(rkey)
+                # Co-listing only counts within one file: the old and new list
+                # files overlapped in 2020-2022 with differently spelled repos.
+                listed_at.setdefault(rkey, set()).add((idx, f))
+                if rkey not in name_repos.setdefault(nkey, []):
+                    name_repos[nkey].append(rkey)
                 names_seen[nkey] = name
                 info = entries.setdefault(
                     rkey,
@@ -360,16 +370,28 @@ def build_registry(repo: Path) -> None:
             head_repos = listed_now
     reader.close()
 
-    # Group repos/names into themes.
+    # Repos that share a name are the same theme (a rename, transfer or
+    # account rename) only if they were never listed at the same time.
+    # Two concurrently listed repos are distinct themes, even when one later
+    # took over the other's old name.
+    group_listed = {rkey: set(v) for rkey, v in listed_at.items()}
+    for nkey, rkeys in name_repos.items():
+        for a, b in zip(rkeys, rkeys[1:]):
+            ra, rb = uf.find(a), uf.find(b)
+            if ra == rb or group_listed[ra] & group_listed[rb]:
+                continue
+            uf.union(ra, rb)
+            group_listed[ra] |= group_listed.pop(rb)
+
+    # Group repos into themes; attach each name to the repo that held it last.
     groups: dict[str, dict] = {}
     for rkey, info in entries.items():
         root = uf.find(rkey)
         g = groups.setdefault(root, {"repos": [], "names": []})
         g["repos"].append(info)
-    for nkey in names_seen:
-        root = uf.find(nkey)
-        if root in groups or nkey in removed:
-            groups.setdefault(root, {"repos": [], "names": []})["names"].append(nkey)
+    for nkey, rkeys in name_repos.items():
+        holder = max(rkeys, key=lambda k: max(i for i, _ in listed_at[k]))
+        groups[uf.find(holder)]["names"].append(nkey)
 
     old = read_json(REGISTRY_FILE, {"themes": {}}).get("themes", {})
     old_by_key: dict[str, str] = {}

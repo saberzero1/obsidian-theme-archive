@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -31,14 +32,74 @@ PREFIXES = ["obsidian", "__OBSIDIAN", "runner/vault/.obsidian/themes"]
 CACHE_DIR = "fidelity/out/theme-cache"
 
 
-def build_lookup(registry):
-    by_name, by_repo = {}, {}
-    for tid, t in registry["themes"].items():
-        for n in t["names"]:
-            by_name.setdefault(n.lower(), tid)
-        for r in t["repos"]:
-            by_repo[r["repo"].lower()] = tid
-    return by_name, by_repo
+def norm(s: str) -> str:
+    """Loose name key: folds accents, drops emoji, punctuation and spaces."""
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+class Matcher:
+    """Maps quartz-themes directory names / manifests to theme ids.
+
+    quartz-themes renamed some themes on disk: emoji and accents dropped
+    ("🔔 Chime" -> "Chime"), apostrophes removed, repo names used
+    ("obsidian_vibrant"), and numeric suffixes added to tell apart themes
+    whose stripped names collide ("Rose Pine 2"). Candidates are found by
+    increasingly loose name keys; the manifest author breaks ties.
+    """
+
+    def __init__(self, registry):
+        self.themes = registry["themes"]
+        self.by_exact, self.by_norm, self.by_repo, self.by_repo_base = {}, {}, {}, {}
+        for tid, t in self.themes.items():
+            for n in t["names"]:
+                self.by_exact.setdefault(n.lower(), set()).add(tid)
+                self.by_norm.setdefault(norm(n), set()).add(tid)
+            for r in t["repos"]:
+                self.by_repo[r["repo"].lower()] = tid
+                self.by_repo_base.setdefault(norm(r["repo"].split("/")[-1]), set()).add(tid)
+
+    def people(self, tid) -> set[str]:
+        out = set()
+        for r in self.themes[tid]["repos"]:
+            out.add(norm(r["repo"].split("/")[0]))
+            out.update(norm(a) for a in r.get("authors", []))
+        return out
+
+    def match(self, dirname, repo_name, manifest) -> str | None:
+        if repo_name and repo_name.lower() in self.by_repo:
+            return self.by_repo[repo_name.lower()]
+        names = [n for n in (dirname, (manifest or {}).get("name")) if isinstance(n, str) and n]
+        author_keys = set()
+        if isinstance(manifest, dict):
+            if isinstance(manifest.get("author"), str):
+                author_keys.add(norm(manifest["author"]))
+            url = manifest.get("authorUrl")
+            if isinstance(url, str):
+                m = re.search(r"github\.com/([A-Za-z0-9-]+)", url)
+                if m:
+                    author_keys.add(norm(m.group(1)))
+        author_keys.discard("")
+        levels = []
+        for n in names:
+            stripped = re.sub(r"^[^A-Za-z0-9]+", "", n)  # "- Chime"
+            levels.append(self.by_exact.get(n.lower(), set()))
+            levels.append(self.by_norm.get(norm(stripped), set()))
+            levels.append(self.by_norm.get(norm(re.sub(r"\s+\d+$", "", stripped)), set()))
+            levels.append(self.by_repo_base.get(norm(stripped), set()))
+        candidates = set().union(*levels) if levels else set()
+        if author_keys and candidates:
+            by_author = {t for t in candidates if self.people(t) & author_keys}
+            if len(by_author) == 1:
+                return by_author.pop()
+        for level in levels:
+            if len(level) == 1:
+                return next(iter(level))
+        # Last resort: a theme whose current name is exactly this name.
+        current = {t for t in candidates if self.themes[t]["name"].lower() in {n.lower() for n in names}}
+        if len(current) == 1:
+            return current.pop()
+        return None
 
 
 def git_candidates(repo: Path):
@@ -124,7 +185,7 @@ def main():
     registry = A.read_json(A.REGISTRY_FILE, None)
     if not registry:
         sys.exit("registry.json missing; run `archive.py registry` first")
-    by_name, by_repo = build_lookup(registry)
+    matcher = Matcher(registry)
     archive = A.Archive(dry_run=args.dry_run)
 
     stats = defaultdict(int)
@@ -138,13 +199,9 @@ def main():
     for dirname, repo_name, files, source in candidates():
         stats["candidates"] += 1
         manifest = A.parse_json_bytes(files["manifest.json"]) if "manifest.json" in files else None
-        tid = None
-        if repo_name:
-            tid = by_repo.get(repo_name.lower())
-        if not tid and dirname:
-            tid = by_name.get(dirname.lower())
-        if not tid and isinstance(manifest, dict) and manifest.get("name"):
-            tid = by_name.get(str(manifest["name"]).lower())
+        if (dirname or "").lower() in ("default", "obsidian"):
+            continue  # Obsidian's built-in theme, not a community theme
+        tid = matcher.match(dirname, repo_name, manifest if isinstance(manifest, dict) else None)
         if not tid:
             unmatched.add(repo_name or dirname)
             stats["unmatched"] += 1
