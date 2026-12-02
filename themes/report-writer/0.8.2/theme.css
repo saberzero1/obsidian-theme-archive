@@ -1,0 +1,1021 @@
+/*
+  Dot Matrix
+  An old-display-themed Obsidian theme with three selectable screens
+  (Style Settings → Display): LCD, E-Ink, and Color E-Ink, each with
+  its own light ("reflective"/"paper") and dark ("backlit"/"night")
+  look, layered under a shared "Cartridge" hue picker.
+
+  A single ink color on a single flat screen tint that never turns off,
+  rounded "device" panels with hairline borders and soft shadows, a
+  dot-matrix pixel display font for headings/chrome, and hard-contrast
+  inverted-fill selection bars, the way a reflective monochrome LCD
+  (Game Boy Pocket / Pokédex / graphing calculator / digital clock)
+  reads. E-Ink and Color E-Ink extend that into flatter, paper-toned
+  looks closer to an e-reader — Color E-Ink adds four muted accent
+  hues (tan, pink, gold, blue) over the base duotone, the way a
+  Game Boy Color game palette-swaps sprites against one background.
+*/
+
+/* Bundled fonts (no network access needed — works offline and on
+   mobile). All SIL OFL 1.1 except Special Elite (Apache 2.0). License
+   texts are in fonts/. Six dot-matrix "Pixel font" choices draw modal
+   titles, buttons, menus, status bar, and note headings; three
+   "Typewriter font" choices draw sidebar file/folder names, tab
+   titles, and search results — pick between them in Style Settings. */
+@font-face {
+  font-family: 'LCD Silkscreen';
+  src: url('fonts/silkscreen-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Press Start 2P';
+  src: url('fonts/pressstart2p-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD VT323';
+  src: url('fonts/vt323-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Pixelify Sans';
+  src: url('fonts/pixelifysans-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD DotGothic16';
+  src: url('fonts/dotgothic16-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Jersey 10';
+  src: url('fonts/jersey10-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Special Elite';
+  src: url('fonts/special-elite-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Courier Prime';
+  src: url('fonts/courier-prime-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LCD Cutive Mono';
+  src: url('fonts/cutive-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   Style Settings (https://github.com/mgmeyers/obsidian-style-settings)
+   Optional — the theme looks correct with sensible defaults even if
+   Style Settings isn't installed. Installing it unlocks the palette
+   swap, corner rounding slider, and the scanline / heading toggles.
+   ============================================================ */
+/* @settings
+
+name: Dot Matrix
+id: lcd-companion
+settings:
+    -
+        id: lcd-display
+        title: Display
+        description: The kind of screen — vivid duotone LCD, neutral e-ink paper, or a muted multi-color e-ink.
+        type: class-select
+        allowEmpty: false
+        default: lcd-display-lcd
+        options:
+            -
+                label: LCD (default)
+                value: lcd-display-lcd
+            -
+                label: E-Ink
+                value: lcd-display-eink
+            -
+                label: Color E-Ink
+                value: lcd-display-color-eink
+    -
+        id: lcd-cartridge
+        title: Cartridge
+        description: Swap the screen's hue family, like swapping in a different display cartridge. Drives LCD and E-Ink fully; Color E-Ink uses it only for the primary heading/success hue, alongside its own fixed accent colors.
+        type: class-select
+        allowEmpty: false
+        default: lcd-sage
+        options:
+            -
+                label: Sage (default)
+                value: lcd-sage
+            -
+                label: Dusty Blue
+                value: lcd-blue
+            -
+                label: Amber
+                value: lcd-amber
+            -
+                label: Paper
+                value: lcd-paper
+            -
+                label: Custom…
+                value: lcd-custom
+    -
+        id: lcd-custom-screen
+        title: Custom screen color
+        description: Used when Cartridge is set to Custom.
+        type: variable-color
+        format: hex
+        default: '#c7c9a0'
+    -
+        id: lcd-custom-ink
+        title: Custom ink color
+        description: Used when Cartridge is set to Custom.
+        type: variable-color
+        format: hex
+        default: '#46422f'
+    -
+        id: lcd-pixel-font
+        title: Pixel font
+        description: The dot-matrix face for modal titles, buttons, menus, status bar, and note headings.
+        type: class-select
+        allowEmpty: false
+        default: lcd-pixel-silkscreen
+        options:
+            -
+                label: Silkscreen (default)
+                value: lcd-pixel-silkscreen
+            -
+                label: Press Start 2P
+                value: lcd-pixel-pressstart2p
+            -
+                label: VT323
+                value: lcd-pixel-vt323
+            -
+                label: Pixelify Sans
+                value: lcd-pixel-pixelifysans
+            -
+                label: DotGothic16
+                value: lcd-pixel-dotgothic16
+            -
+                label: Jersey 10
+                value: lcd-pixel-jersey10
+    -
+        id: lcd-typewriter-font
+        title: Typewriter font
+        description: The face for sidebar file/folder names, tab titles, and search results.
+        type: class-select
+        allowEmpty: false
+        default: lcd-tw-special-elite
+        options:
+            -
+                label: Special Elite (default)
+                value: lcd-tw-special-elite
+            -
+                label: Courier Prime
+                value: lcd-tw-courier-prime
+            -
+                label: Cutive Mono
+                value: lcd-tw-cutive-mono
+    -
+        id: lcd-corner-radius
+        title: Device corner rounding
+        description: How rounded the panels, modals, and cards are on LCD. E-Ink and Color E-Ink use their own flatter, less-rounded "paper" corners regardless of this.
+        type: variable-number-slider
+        default: 18
+        min: 0
+        max: 32
+        step: 2
+        format: px
+    -
+        id: lcd-no-scanlines
+        title: Disable scanline texture
+        description: Scanlines are on by default on LCD (never shown on E-Ink/Color E-Ink). Enable this to turn them off.
+        type: class-toggle
+        default: false
+    -
+        id: lcd-plain-headings
+        title: Plain headings
+        description: Turn off the tracked small-caps heading style and use normal weight/case instead.
+        type: class-toggle
+        default: false
+
+*/
+
+/* ============================================================
+   Cartridges — screen tint + ink color pairs.
+   :root holds the fallback (Sage) so the theme looks right even
+   without Style Settings installed; the body classes below are
+   applied by Style Settings' "Cartridge" dropdown.
+   ============================================================ */
+:root {
+  --lcd-screen: #c7c9a0;
+  --lcd-ink: #46422f;
+  --lcd-corner-radius: 18px;
+}
+
+body.lcd-sage   { --lcd-screen: #c7c9a0; --lcd-ink: #46422f; }
+body.lcd-blue   { --lcd-screen: #8fa4ac; --lcd-ink: #2c333a; }
+body.lcd-amber  { --lcd-screen: #d8b463; --lcd-ink: #3a2510; }
+body.lcd-paper  { --lcd-screen: #eae6da; --lcd-ink: #262220; }
+body.lcd-custom { --lcd-screen: var(--lcd-custom-screen, #c7c9a0); --lcd-ink: var(--lcd-custom-ink, #46422f); }
+
+/* Pixel font choice. --lcd-pixel-scale compensates for the different
+   natural x-heights of each face — several consuming rules multiply a
+   base size by this instead of a bare px value, so every choice reads
+   at a comparable size rather than some running tiny and others huge. */
+body.lcd-pixel-silkscreen   { --font-lcd-pixel: 'LCD Silkscreen', var(--font-interface-theme); }
+body.lcd-pixel-pressstart2p { --font-lcd-pixel: 'LCD Press Start 2P', var(--font-interface-theme); --lcd-pixel-scale: 0.85; }
+body.lcd-pixel-vt323        { --font-lcd-pixel: 'LCD VT323', var(--font-interface-theme); --lcd-pixel-scale: 1.3; }
+body.lcd-pixel-pixelifysans { --font-lcd-pixel: 'LCD Pixelify Sans', var(--font-interface-theme); }
+body.lcd-pixel-dotgothic16  { --font-lcd-pixel: 'LCD DotGothic16', var(--font-interface-theme); }
+body.lcd-pixel-jersey10     { --font-lcd-pixel: 'LCD Jersey 10', var(--font-interface-theme); --lcd-pixel-scale: 1.15; }
+
+/* Typewriter font choice */
+body.lcd-tw-special-elite { --font-lcd-typewriter: 'LCD Special Elite', var(--font-text-theme); }
+body.lcd-tw-courier-prime { --font-lcd-typewriter: 'LCD Courier Prime', var(--font-text-theme); }
+body.lcd-tw-cutive-mono   { --font-lcd-typewriter: 'LCD Cutive Mono', var(--font-text-theme); }
+
+/* ============================================================
+   Light = "reflective" — screen-tint background, ink-colored text.
+   The look in the reference screenshots.
+
+   Dark = "backlit" — a deliberate dark palette derived from the same
+   cartridge, not a raw color swap: the ink color deepens toward black
+   for the background, and the screen color lightens toward white for
+   the text, like the display's own backlight glowing at night. Each
+   cartridge gets its own night look this way — Amber, for instance,
+   lands close to a classic amber CRT terminal.
+   ============================================================ */
+.theme-light {
+  --lcd-bg: var(--lcd-screen);
+  --lcd-fg: var(--lcd-ink);
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-ink) 58%, var(--lcd-screen));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-ink) 32%, var(--lcd-screen));
+  --lcd-border: color-mix(in srgb, var(--lcd-ink) 65%, var(--lcd-screen));
+  --lcd-panel: color-mix(in srgb, var(--lcd-screen) 92%, white);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-screen) 82%, white);
+  --lcd-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dark {
+  --lcd-bg: color-mix(in srgb, var(--lcd-ink) 60%, black);
+  --lcd-fg: color-mix(in srgb, var(--lcd-screen) 82%, white);
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-fg) 62%, var(--lcd-bg));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-fg) 38%, var(--lcd-bg));
+  --lcd-border: color-mix(in srgb, var(--lcd-fg) 42%, var(--lcd-bg));
+  --lcd-panel: color-mix(in srgb, var(--lcd-bg) 85%, white);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-bg) 72%, white);
+  --lcd-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================
+   E-Ink display — a neutral paper surface, only lightly tinted by
+   the Cartridge hue (22–25%), instead of LCD's fully-saturated
+   duotone. No backlight glow: flat, matte, hairline-bordered.
+   ============================================================ */
+body.lcd-display-eink.theme-light {
+  --lcd-bg: color-mix(in srgb, var(--lcd-screen) 22%, #efece4);
+  --lcd-fg: color-mix(in srgb, var(--lcd-ink) 72%, #1b1917);
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-fg) 60%, var(--lcd-bg));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-fg) 34%, var(--lcd-bg));
+  --lcd-border: color-mix(in srgb, var(--lcd-fg) 40%, var(--lcd-bg));
+  --lcd-panel: color-mix(in srgb, var(--lcd-bg) 96%, black);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-bg) 90%, black);
+  --lcd-shadow: none;
+}
+body.lcd-display-eink.theme-dark {
+  --lcd-bg: color-mix(in srgb, var(--lcd-ink) 25%, #201f1c);
+  --lcd-fg: color-mix(in srgb, var(--lcd-screen) 58%, #e7e3d6);
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-fg) 58%, var(--lcd-bg));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-fg) 32%, var(--lcd-bg));
+  --lcd-border: color-mix(in srgb, var(--lcd-fg) 34%, var(--lcd-bg));
+  --lcd-panel: color-mix(in srgb, var(--lcd-bg) 90%, white);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-bg) 78%, white);
+  --lcd-shadow: none;
+}
+body.lcd-display-eink {
+  --lcd-corner-radius: 6px;
+}
+
+/* ============================================================
+   Color E-Ink display — four fixed accent hues (tan/pink/gold/
+   blue) layered over a neutral paper surface, the way a Game Boy
+   Color game palette-swaps a few sprite colors against one
+   background rather than rendering full RGB. The 5th role
+   (headings/success) reuses the current Cartridge's own ink/screen
+   tone instead of a fixed hex, so the Cartridge picker still does
+   something in this mode too. Each accent hue is tuned in
+   lightness/saturation for legible text on paper, not a pale
+   icon-fill tint.
+   ============================================================ */
+body.lcd-display-color-eink.theme-light {
+  --lcd-bg: #ece6d6;
+  --lcd-fg: #2b2620;
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-fg) 60%, var(--lcd-bg));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-fg) 34%, var(--lcd-bg));
+  --lcd-border: color-mix(in srgb, var(--lcd-fg) 32%, var(--lcd-bg));
+  --lcd-panel: color-mix(in srgb, var(--lcd-bg) 96%, black);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-bg) 90%, black);
+  --lcd-shadow: none;
+
+  --ce-blue: #4b78a0;
+  --ce-gold: #b49c36;
+  --ce-pink: #ac3e72;
+  --ce-tan:  #9d7f4d;
+  --ce-primary: var(--lcd-ink);
+}
+body.lcd-display-color-eink.theme-dark {
+  --lcd-bg: #23211b;
+  --lcd-fg: #e3ddc9;
+  --lcd-fg-muted: color-mix(in srgb, var(--lcd-fg) 58%, var(--lcd-bg));
+  --lcd-fg-faint: color-mix(in srgb, var(--lcd-fg) 32%, var(--lcd-bg));
+  --lcd-border: color-mix(in srgb, var(--lcd-fg) 34%, var(--lcd-bg));
+  --lcd-panel: color-mix(in srgb, var(--lcd-bg) 90%, white);
+  --lcd-panel-2: color-mix(in srgb, var(--lcd-bg) 78%, white);
+  --lcd-shadow: none;
+
+  --ce-blue: #9fb9d0;
+  --ce-gold: #dcce93;
+  --ce-pink: #d897b6;
+  --ce-tan:  #cebda1;
+  --ce-primary: var(--lcd-screen);
+}
+body.lcd-display-color-eink {
+  --lcd-corner-radius: 6px;
+}
+
+/* Both e-ink modes: clean serif headings instead of the pixel
+   display font, and no scanline texture (it's an LCD-only quirk) */
+body.lcd-display-eink :is(h1, h2, h3, h4, h5, h6, .modal-title),
+body.lcd-display-color-eink :is(h1, h2, h3, h4, h5, h6, .modal-title) {
+  font-family: var(--font-text-theme) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 700 !important;
+}
+body.lcd-display-eink .workspace::before,
+body.lcd-display-color-eink .workspace::before {
+  display: none;
+}
+
+/* Color E-Ink: distinct hues per role, plus the Cartridge's own
+   tone for the "primary" role (h1, success) */
+body.lcd-display-color-eink .markdown-preview-view h1,
+body.lcd-display-color-eink .HyperMD-header-1 { color: var(--ce-primary); }
+body.lcd-display-color-eink .markdown-preview-view h2,
+body.lcd-display-color-eink .HyperMD-header-2 { color: var(--ce-blue); }
+body.lcd-display-color-eink .markdown-preview-view :is(h3, h4, h5, h6),
+body.lcd-display-color-eink :is(.HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) { color: var(--ce-gold); }
+
+body.lcd-display-color-eink a.internal-link,
+body.lcd-display-color-eink a.external-link,
+body.lcd-display-color-eink .cm-link,
+body.lcd-display-color-eink .cm-hmd-internal-link {
+  color: var(--ce-blue);
+  text-decoration-color: color-mix(in srgb, var(--ce-blue) 45%, transparent);
+}
+
+body.lcd-display-color-eink .nav-file-tag,
+body.lcd-display-color-eink .tag,
+body.lcd-display-color-eink .cm-hashtag {
+  color: var(--ce-pink);
+}
+
+body.lcd-display-color-eink code,
+body.lcd-display-color-eink .cm-inline-code,
+body.lcd-display-color-eink pre {
+  color: var(--ce-tan);
+}
+
+body.lcd-display-color-eink blockquote {
+  border-left-color: var(--ce-blue);
+}
+
+/* Callouts by type, using the sampled accessory hues as "stickers" */
+body.lcd-display-color-eink .callout[data-callout="note"],
+body.lcd-display-color-eink .callout[data-callout="info"],
+body.lcd-display-color-eink .callout[data-callout="abstract"],
+body.lcd-display-color-eink .callout[data-callout="summary"] { --callout-color: var(--ce-blue); }
+body.lcd-display-color-eink .callout[data-callout="tip"],
+body.lcd-display-color-eink .callout[data-callout="success"],
+body.lcd-display-color-eink .callout[data-callout="check"],
+body.lcd-display-color-eink .callout[data-callout="done"] { --callout-color: var(--ce-primary); }
+body.lcd-display-color-eink .callout[data-callout="warning"],
+body.lcd-display-color-eink .callout[data-callout="caution"],
+body.lcd-display-color-eink .callout[data-callout="attention"] { --callout-color: var(--ce-gold); }
+body.lcd-display-color-eink .callout[data-callout="danger"],
+body.lcd-display-color-eink .callout[data-callout="error"],
+body.lcd-display-color-eink .callout[data-callout="bug"],
+body.lcd-display-color-eink .callout[data-callout="failure"] { --callout-color: var(--ce-pink); }
+body.lcd-display-color-eink .callout[data-callout="question"],
+body.lcd-display-color-eink .callout[data-callout="help"],
+body.lcd-display-color-eink .callout[data-callout="faq"],
+body.lcd-display-color-eink .callout[data-callout="quote"] { --callout-color: var(--ce-tan); }
+
+/* ============================================================
+   Map onto Obsidian's own variables so plugins that respect
+   theme variables inherit the palette automatically.
+   ============================================================ */
+body {
+  --background-primary: var(--lcd-bg);
+  --background-primary-alt: var(--lcd-panel);
+  --background-secondary: var(--lcd-panel);
+  --background-secondary-alt: var(--lcd-panel-2);
+
+  --background-modifier-border: var(--lcd-border);
+  --background-modifier-border-hover: var(--lcd-fg);
+  --background-modifier-border-focus: var(--lcd-fg);
+  --background-modifier-hover: color-mix(in srgb, var(--lcd-fg) 9%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--lcd-fg) 16%, transparent);
+  --background-modifier-form-field: var(--lcd-panel);
+  --background-modifier-box-shadow: var(--lcd-shadow);
+
+  --text-normal: var(--lcd-fg);
+  --text-muted: var(--lcd-fg-muted);
+  --text-faint: var(--lcd-fg-faint);
+  --text-accent: var(--lcd-fg);
+  --text-accent-hover: var(--lcd-fg);
+  --text-on-accent: var(--lcd-bg);
+  --text-error: #a83a3a;
+  --text-selection: color-mix(in srgb, var(--lcd-fg) 28%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--lcd-fg) 25%, transparent);
+
+  --interactive-normal: var(--lcd-panel);
+  --interactive-hover: color-mix(in srgb, var(--lcd-fg) 8%, var(--lcd-panel));
+  --interactive-accent: var(--lcd-fg);
+  --interactive-accent-hsl: var(--lcd-fg);
+  --interactive-accent-hover: var(--lcd-fg);
+
+  --divider-color: var(--lcd-border);
+
+  --radius-s: max(2px, calc(var(--lcd-corner-radius) * 0.35));
+  --radius-m: max(4px, calc(var(--lcd-corner-radius) * 0.6));
+  --radius-l: var(--lcd-corner-radius);
+  --radius-xl: calc(var(--lcd-corner-radius) * 1.3);
+
+  --font-text-theme: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", ui-serif, serif;
+  --font-interface-theme: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", ui-serif, serif;
+  --font-monospace-theme: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-lcd-pixel: 'LCD Silkscreen', var(--font-interface-theme);
+  --font-lcd-typewriter: 'LCD Special Elite', var(--font-text-theme);
+  --lcd-pixel-scale: 1;
+
+  --tab-text-color-focused-active: var(--lcd-fg);
+  --tab-text-color-focused-active-current: var(--lcd-bg);
+  --tab-background-active: var(--lcd-fg);
+
+  --checkbox-radius: 2px;
+  --checkbox-border-width: 1.5px;
+
+  --scrollbar-thumb-bg: var(--lcd-fg-faint);
+  --scrollbar-active-thumb-bg: var(--lcd-fg);
+
+  /* Colors the native window-control overlay (sidebar-collapse corner,
+     minimize/maximize/close on Windows) — without these Obsidian falls
+     back to a hardcoded dark color that only becomes visible once the
+     window is focused and the overlay actually paints. */
+  --titlebar-background: var(--lcd-panel);
+  --titlebar-background-focused: var(--lcd-panel);
+  --titlebar-text-color: var(--lcd-fg);
+  --titlebar-text-color-focused: var(--lcd-fg);
+}
+
+/* ============================================================
+   Base surfaces
+   ============================================================ */
+.app-container,
+.workspace,
+.workspace-split,
+.mod-root {
+  background-color: var(--lcd-bg);
+}
+.workspace {
+  position: relative;
+}
+
+.titlebar {
+  background-color: var(--lcd-bg);
+  border-bottom: 1px solid var(--lcd-border);
+}
+
+.status-bar {
+  background-color: var(--lcd-panel);
+  border-top: 1px solid var(--lcd-border);
+  color: var(--lcd-fg-muted);
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: calc(11px * var(--lcd-pixel-scale, 1));
+}
+
+/* CRT scanline texture — on by default on LCD; opt out with the Style
+   Settings "Disable scanline texture" toggle. Never shown on E-Ink/
+   Color E-Ink (see the exclusion rule further down, next to the
+   E-Ink display block). */
+.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--lcd-ink) 6%, transparent) 0px,
+    color-mix(in srgb, var(--lcd-ink) 6%, transparent) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+body.lcd-no-scanlines .workspace::before {
+  display: none;
+}
+
+/* ============================================================
+   Ribbon + sidebars — read as one flat device panel
+   ============================================================ */
+.side-dock-ribbon,
+.workspace-ribbon {
+  background-color: var(--lcd-panel);
+  border-color: var(--lcd-border);
+}
+
+.side-dock-ribbon .clickable-icon,
+.workspace-tab-header .clickable-icon {
+  color: var(--lcd-fg-muted);
+}
+.side-dock-ribbon .clickable-icon:hover,
+.side-dock-ribbon .clickable-icon.is-active {
+  color: var(--lcd-fg);
+  background-color: color-mix(in srgb, var(--lcd-fg) 10%, transparent);
+}
+
+.mod-left-split .workspace-tabs,
+.mod-right-split .workspace-tabs,
+.mod-left-split .workspace-leaf-content,
+.mod-right-split .workspace-leaf-content {
+  background-color: var(--lcd-panel);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  font-family: var(--font-lcd-typewriter) !important;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: var(--radius-s);
+}
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  background-color: var(--background-modifier-hover);
+}
+.nav-file-title.is-active,
+.nav-file-title.has-focus {
+  background-color: var(--lcd-fg);
+  color: var(--lcd-bg);
+}
+.nav-file-title.is-active .nav-file-tag {
+  color: var(--lcd-bg);
+  opacity: 0.75;
+}
+
+.nav-files-container {
+  border-top: 1px solid var(--lcd-border);
+}
+
+/* ============================================================
+   Tabs — small bordered chips
+   ============================================================ */
+.workspace-tab-header-container {
+  background-color: var(--lcd-panel-2);
+  border-bottom: 1px solid var(--lcd-border);
+}
+
+.workspace-tab-header {
+  border: 1px solid transparent;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--lcd-bg);
+  border-color: var(--lcd-border);
+  border-bottom-color: var(--lcd-bg);
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--font-lcd-typewriter) !important;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   Headings — dot-matrix pixel display font, uppercase + tracked,
+   the "SELECT PROJECT" / "GOALS" / "WEDNESDAY · BATTERY" look.
+   Opt out with the Style Settings "Plain headings" toggle.
+   ============================================================ */
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view :is(.HyperMD-header),
+.modal-title,
+.prompt-instructions,
+.setting-item-heading .setting-item-name {
+  font-family: var(--font-interface-theme);
+}
+
+body:not(.lcd-plain-headings) .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+body:not(.lcd-plain-headings) .markdown-source-view :is(.HyperMD-header),
+body:not(.lcd-plain-headings) .modal-title {
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+}
+
+.markdown-preview-view h1,
+.markdown-preview-view h2 {
+  border-bottom: 1px solid var(--lcd-border);
+  padding-bottom: 0.2em;
+}
+
+/* ============================================================
+   Editor typography + marks
+   ============================================================ */
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  font-family: var(--font-text-theme);
+}
+
+.cm-s-obsidian .cm-cursor,
+.CodeMirror-cursor {
+  border-left-color: var(--lcd-fg) !important;
+}
+
+::selection {
+  background: var(--text-selection);
+}
+
+a.internal-link,
+a.external-link,
+.cm-link,
+.cm-hmd-internal-link {
+  color: var(--lcd-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--lcd-fg-faint);
+  text-underline-offset: 2px;
+}
+
+blockquote {
+  border-left: 3px solid var(--lcd-fg-faint);
+  color: var(--lcd-fg-muted);
+}
+
+hr {
+  border-top: 1px solid var(--lcd-border);
+}
+
+code,
+.cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  background-color: var(--lcd-panel-2);
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-s);
+}
+
+pre {
+  background-color: var(--lcd-panel-2);
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-m);
+}
+
+table {
+  border: 1px solid var(--lcd-border);
+}
+th, td {
+  border: 1px solid var(--lcd-border);
+}
+thead {
+  background-color: var(--lcd-panel-2);
+}
+
+/* Callouts — bordered card, ink accent bar */
+.callout {
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-m);
+  background-color: var(--lcd-panel);
+  --callout-color: var(--lcd-fg);
+}
+.callout-title {
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+}
+
+/* Square outline task checkboxes */
+input[type="checkbox"],
+.task-list-item-checkbox {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--lcd-fg);
+  border-radius: 2px;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked,
+.task-list-item-checkbox:checked {
+  background-color: var(--lcd-fg);
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--lcd-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ============================================================
+   Modals — the rounded device-card with a small square close
+   button, matching the game's "SELECT PROJECT" / "GOALS" dialogs
+   ============================================================ */
+.modal-container {
+  background-color: color-mix(in srgb, var(--lcd-ink) 45%, transparent);
+}
+
+.modal {
+  background-color: var(--lcd-bg);
+  border: 1.5px solid var(--lcd-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--lcd-shadow);
+  font-family: var(--font-interface-theme);
+}
+
+.modal-close-button {
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-s);
+  background-color: var(--lcd-panel);
+  color: var(--lcd-fg);
+}
+
+.modal-title {
+  text-align: center;
+  border-bottom: 1px solid var(--lcd-border);
+  padding-bottom: 0.5em;
+}
+
+/* Settings modal nav + tabs */
+.vertical-tab-header-group-title,
+.vertical-tab-nav-item {
+  font-family: var(--font-lcd-pixel);
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-s);
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+}
+.vertical-tab-nav-item.is-active {
+  background-color: var(--lcd-fg);
+  color: var(--lcd-bg);
+}
+
+/* ============================================================
+   Command palette / quick switcher / any suggestion list —
+   the solid-fill inverted "cursor bar" selection state
+   ============================================================ */
+.suggestion-container,
+.menu {
+  background-color: var(--lcd-bg);
+  border: 1.5px solid var(--lcd-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--lcd-shadow);
+  font-family: var(--font-lcd-pixel);
+  letter-spacing: 0.01em;
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+}
+
+.suggestion-item,
+.menu-item {
+  border-radius: var(--radius-s);
+}
+
+.suggestion-item.is-selected,
+.suggestion-item:hover,
+.menu-item.is-active,
+.menu-item:hover,
+.menu-item-active {
+  background-color: var(--lcd-fg) !important;
+  color: var(--lcd-bg) !important;
+}
+.suggestion-item.is-selected .suggestion-note,
+.menu-item.is-active .menu-item-icon {
+  color: var(--lcd-bg) !important;
+  opacity: 0.8;
+}
+
+.suggestion-item > div::selection {
+  background: var(--lcd-bg);
+}
+
+/* ============================================================
+   Buttons — thin border, small radius, ink text on screen bg;
+   inverted (solid ink fill) for the primary/cta button
+   ============================================================ */
+button:not(.clickable-icon),
+.setting-item .checkbox-container {
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-s);
+  background-color: var(--lcd-panel);
+  color: var(--lcd-fg);
+  box-shadow: none;
+}
+button:not(.clickable-icon):hover {
+  border-color: var(--lcd-fg);
+  background-color: var(--lcd-panel-2);
+}
+button.mod-cta {
+  background-color: var(--lcd-fg);
+  color: var(--lcd-bg);
+  border-color: var(--lcd-fg);
+}
+button.mod-cta:hover {
+  background-color: var(--lcd-fg);
+  opacity: 0.9;
+}
+button.mod-warning {
+  background-color: transparent;
+  color: var(--text-error);
+  border-color: var(--text-error);
+}
+
+/* Form controls — dropdowns/selects and text inputs render with the
+   browser's native dark-scheme chrome unless explicitly overridden,
+   which is what was making them unreadable */
+select,
+.dropdown,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+.search-input-container input,
+textarea {
+  background-color: var(--lcd-panel);
+  color: var(--lcd-fg);
+  border: 1px solid var(--lcd-border);
+  border-radius: var(--radius-s);
+  caret-color: var(--lcd-fg);
+}
+select:hover,
+.dropdown:hover,
+input[type="text"]:hover,
+input[type="search"]:hover {
+  border-color: var(--lcd-fg);
+}
+select:focus,
+.dropdown:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  border-color: var(--lcd-fg);
+  box-shadow: 0 0 0 1px var(--lcd-fg);
+}
+select,
+.dropdown {
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: calc(1em * var(--lcd-pixel-scale, 1));
+}
+::placeholder {
+  color: var(--lcd-fg-faint);
+  opacity: 1;
+}
+
+.clickable-icon {
+  border-radius: var(--radius-s);
+}
+.clickable-icon:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Small square icon buttons — hamburger / close, per the reference */
+.view-header-icon,
+.workspace-tab-header-status-icon,
+.side-dock-ribbon-action {
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+}
+.view-header-icon:hover,
+.side-dock-ribbon-action:hover {
+  border-color: var(--lcd-border);
+}
+
+/* ============================================================
+   Scrollbars — plain solid bar, minimal track (Chromium/Electron)
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--lcd-fg-faint);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--lcd-fg);
+  background-clip: content-box;
+}
+
+/* ============================================================
+   Search results
+   ============================================================ */
+.search-result-file-title {
+  font-family: var(--font-lcd-typewriter) !important;
+  letter-spacing: 0.01em;
+}
+.search-result-file-matched-text {
+  background-color: color-mix(in srgb, var(--lcd-fg) 25%, transparent);
+  color: var(--lcd-fg);
+}
+
+/* ============================================================
+   Graph view — nodes/edges/labels in the ink color on the screen
+   ============================================================ */
+.graph-view.color-fill { color: var(--lcd-fg); }
+.graph-view.color-line { color: var(--lcd-border); }
+.graph-view.color-text { color: var(--lcd-fg); }
+.graph-view.color-fill-highlight,
+.graph-view.color-arrow,
+.graph-view.color-circle { color: var(--lcd-fg); }
+
+/* ============================================================
+   Mobile — Obsidian Mobile shares the desktop component classes
+   (sidebar, tabs, modals, menus above all already apply), plus a
+   few mobile-only chrome pieces not present on desktop.
+   ============================================================ */
+.is-mobile .mobile-toolbar,
+.is-phone .mobile-toolbar {
+  background-color: var(--lcd-panel);
+  border-top: 1px solid var(--lcd-border);
+}
+.is-mobile .mobile-toolbar-option,
+.is-phone .mobile-toolbar-option {
+  color: var(--lcd-fg-muted);
+}
+.is-mobile .workspace-drawer,
+.is-phone .workspace-drawer {
+  background-color: var(--lcd-panel);
+  border-color: var(--lcd-border);
+}
+.is-mobile .workspace-drawer-header,
+.is-phone .workspace-drawer-header {
+  border-bottom: 1px solid var(--lcd-border);
+  font-family: var(--font-lcd-typewriter) !important;
+}
+.is-mobile .workspace-drawer-header-icon,
+.is-phone .workspace-drawer-header-icon {
+  font-family: var(--font-lcd-pixel);
+  text-transform: uppercase;
+}
+.is-mobile .view-header-title,
+.is-phone .view-header-title {
+  font-family: var(--font-lcd-typewriter) !important;
+}
+/* Slightly larger tap targets on phones, same visual language */
+.is-phone .clickable-icon {
+  padding: 6px;
+}

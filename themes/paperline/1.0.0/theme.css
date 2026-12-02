@@ -1,0 +1,524 @@
+/*
+ * Paperline 1.0.0
+ * A quiet, Notion-inspired theme for Obsidian on desktop and mobile.
+ * All resources are local. No plugin is required.
+ * Native font overrides and the Appearance font-size preference remain active.
+ * Core CSS variables and mobile selectors checked against Obsidian 1.13.7.
+ */
+
+/* @settings
+name: Paperline
+id: paperline
+settings:
+  - id: paperline-reading
+    title: 阅读与排版
+    type: heading
+    level: 1
+    collapsed: false
+  - id: paperline-line-width
+    title: 正文宽度
+    description: 单位为像素；需在 Obsidian 编辑器设置中开启“缩减栏宽”。窄窗口和手机仍以可用宽度为限。
+    type: variable-number-slider
+    default: 800
+    min: 640
+    max: 1000
+    step: 20
+    format: px
+  - id: paperline-line-height
+    title: 正文行距
+    description: 正文字号的倍数。
+    type: variable-number-slider
+    default: 1.65
+    min: 1.4
+    max: 2
+    step: 0.05
+  - id: paperline-custom-font-size
+    title: 使用独立正文字号
+    description: 默认关闭，跟随 Obsidian“外观”中的字号。开启后，下面的字号只用于笔记正文。
+    type: class-toggle
+    default: false
+  - id: paperline-font-size
+    title: 独立正文字号
+    description: 开启“使用独立正文字号”后生效；单位为像素。
+    type: variable-number-slider
+    default: 16
+    min: 14
+    max: 24
+    step: 1
+    format: px
+  - id: paperline-colors
+    title: 强调色
+    type: heading
+    level: 1
+    collapsed: false
+  - id: paperline-accent
+    title: 明暗模式强调色
+    description: 用于链接、选中状态和主要操作。浅色模式宜选较深颜色，深色模式宜选较亮颜色。
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#2E6FA3'
+    default-dark: '#79B8E8'
+*/
+
+/* 1. Shared metrics. Only Paperline-owned tokens use the paperline prefix;
+ * assignments to existing Obsidian variables are the theme's public bridge. */
+body {
+  --paperline-line-width: 800px;
+  --paperline-line-height: 1.65;
+  --paperline-font-size: 16px;
+  --paperline-touch-target: 44px;
+  --paperline-title-size: 40px;
+  --paperline-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+
+  --font-interface-theme: var(--paperline-font-sans);
+  --font-text-theme: var(--paperline-font-sans);
+  --font-monospace-theme: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-weight: 400;
+  --bold-modifier: 200;
+  --line-height-normal: var(--paperline-line-height);
+  --line-height-tight: 1.35;
+  --p-spacing: 0.8rem;
+  --heading-spacing: 1.6em;
+  --file-line-width: var(--paperline-line-width);
+  --file-margins-x: 48px;
+  --file-margins-y: 40px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-xl: 12px;
+  --input-radius: 5px;
+  --button-radius: 5px;
+  --checkbox-radius: 3px;
+  --clickable-icon-radius: 4px;
+  --image-radius: 6px;
+
+  --inline-title-size: var(--paperline-title-size);
+  --inline-title-line-height: 1.2;
+  --inline-title-weight: 700;
+  --inline-title-margin-bottom: 0.7em;
+  --h1-size: 1.875em;
+  --h2-size: 1.5em;
+  --h3-size: 1.25em;
+  --h4-size: 1.125em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 650;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.35;
+  --h3-line-height: 1.4;
+  --h4-line-height: 1.4;
+  --h1-letter-spacing: -0.025em;
+  --h2-letter-spacing: -0.02em;
+  --h3-letter-spacing: -0.015em;
+
+  --nav-item-padding: 5px 10px 5px 22px;
+  --nav-item-radius: 4px;
+  --nav-item-margin-bottom: 1px;
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-width: 1px;
+  --tab-radius: 5px;
+  --tab-radius-active: 5px 5px 0 0;
+  --tab-curve: 5px;
+  --tab-font-weight: 500;
+  --file-header-justify: flex-start;
+  --file-header-font-weight: 400;
+  --status-bar-radius: 4px 0 0 0;
+  --status-bar-border-width: 1px 0 0 1px;
+
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-opacity: 0.8;
+  --list-spacing: 0.2em;
+  --hr-thickness: 1px;
+  --blockquote-border-thickness: 3px;
+  --blockquote-font-style: normal;
+  --callout-radius: 5px;
+  --callout-padding: 16px 18px;
+  --callout-title-weight: 600;
+  --callout-border-width: 0;
+  --callout-blend-mode: normal;
+  --code-radius: 5px;
+  --code-size: 0.875em;
+  --code-border-width: 1px;
+  --code-white-space: pre;
+  --table-border-width: 1px;
+  --table-header-weight: 600;
+  --table-line-height: 1.5;
+  --table-cell-vertical-alignment: top;
+  --tag-radius: 3px;
+  --tag-padding-x: 0.4em;
+  --tag-padding-y: 0.12em;
+  --tag-size: 0.875em;
+  --tag-border-width: 0;
+
+  --metadata-border-width: 0;
+  --metadata-padding: 4px 0 20px;
+  --metadata-gap: 2px;
+  --metadata-label-width: 9em;
+  --metadata-label-font-size: 0.875em;
+  --metadata-input-font-size: 0.875em;
+  --metadata-property-padding: 2px 0;
+  --metadata-property-radius: 4px;
+  --metadata-property-radius-hover: 4px;
+  --metadata-property-radius-focus: 4px;
+  --metadata-divider-width: 0;
+
+  --bases-table-row-height: 36px;
+  --bases-table-header-weight: 500;
+  --bases-table-container-border-radius: 5px;
+  --bases-cards-radius: 6px;
+  --bases-embed-border-radius: 5px;
+  --canvas-controls-radius: 6px;
+  --graph-node-focused: var(--interactive-accent);
+}
+
+/* 2. Color palettes. The settings defaults match these literal values. */
+body.theme-light {
+  --paperline-accent: #2E6FA3;
+  --paperline-accent-hover: #235781;
+  --paperline-inline-code: #B54740;
+  --paperline-hover: rgba(55, 53, 47, 0.055);
+  --paperline-active: rgba(55, 53, 47, 0.09);
+  --paperline-shadow: 0 8px 32px rgba(15, 15, 15, 0.1), 0 1px 4px rgba(15, 15, 15, 0.07);
+
+  --color-base-00: #FFFFFF;
+  --color-base-05: #FDFDFC;
+  --color-base-10: #F7F7F5;
+  --color-base-20: #F7F7F5;
+  --color-base-25: #EFEFED;
+  --color-base-30: #E9E9E7;
+  --color-base-35: #DADAD7;
+  --color-base-40: #C7C7C2;
+  --color-base-50: #9B9A97;
+  --color-base-60: #706F6C;
+  --color-base-70: #66645F;
+  --color-base-100: #37352F;
+  --background-primary: #FFFFFF;
+  --background-primary-alt: #F7F7F5;
+  --background-secondary: #F7F7F5;
+  --background-secondary-alt: #EFEFED;
+  --text-normal: #37352F;
+  --text-muted: #706F6C;
+  --text-faint: #9B9A97;
+  --text-on-accent: #FFFFFF;
+  --text-highlight-bg: #FBEDBC;
+  --background-modifier-cover: rgba(15, 15, 15, 0.18);
+  --background-modifier-box-shadow: rgba(15, 15, 15, 0.1);
+  --color-red: #B54740;
+  --color-orange: #B4652B;
+  --color-yellow: #977523;
+  --color-green: #448361;
+  --color-cyan: #377E80;
+  --color-blue: #2E6FA3;
+  --color-purple: #8964A9;
+  --color-pink: #AD527C;
+}
+
+body.theme-dark {
+  --paperline-accent: #79B8E8;
+  --paperline-accent-hover: #A4D0F0;
+  --paperline-inline-code: #ED8B83;
+  --paperline-hover: rgba(255, 255, 255, 0.055);
+  --paperline-active: rgba(255, 255, 255, 0.09);
+  --paperline-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+
+  --color-base-00: #191919;
+  --color-base-05: #1D1D1D;
+  --color-base-10: #202020;
+  --color-base-20: #202020;
+  --color-base-25: #262626;
+  --color-base-30: #303030;
+  --color-base-35: #3B3B3B;
+  --color-base-40: #505050;
+  --color-base-50: #747474;
+  --color-base-60: #9B9B9B;
+  --color-base-70: #ADADAD;
+  --color-base-100: #D4D4D4;
+  --background-primary: #191919;
+  --background-primary-alt: #202020;
+  --background-secondary: #202020;
+  --background-secondary-alt: #262626;
+  --text-normal: #D4D4D4;
+  --text-muted: #A2A2A0;
+  --text-faint: #797976;
+  --text-on-accent: #191919;
+  --text-highlight-bg: #594D2C;
+  --background-modifier-cover: rgba(0, 0, 0, 0.5);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.3);
+  --color-red: #ED8B83;
+  --color-orange: #DDA16C;
+  --color-yellow: #D4BD75;
+  --color-green: #87B99A;
+  --color-cyan: #7DB9BD;
+  --color-blue: #79B8E8;
+  --color-purple: #B7A0D4;
+  --color-pink: #D693B2;
+}
+
+/* Shared semantic mappings stay on body, so Style Settings changes resolve
+ * at the same element as the original Paperline token definitions. */
+body.theme-light,
+body.theme-dark {
+  --color-accent: var(--paperline-accent);
+  --color-accent-1: var(--paperline-accent);
+  --color-accent-2: var(--paperline-accent-hover);
+  --text-accent: var(--paperline-accent);
+  --text-accent-hover: var(--paperline-accent-hover);
+  --interactive-accent: var(--paperline-accent);
+  --interactive-accent-hover: var(--paperline-accent-hover);
+  --link-color: var(--paperline-accent);
+  --link-color-hover: var(--paperline-accent-hover);
+  --link-external-color: var(--paperline-accent);
+  --link-external-color-hover: var(--paperline-accent-hover);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-border-focus: var(--paperline-accent);
+  --background-modifier-hover: var(--paperline-hover);
+  --background-modifier-active-hover: var(--paperline-active);
+  --background-modifier-form-field: var(--background-primary);
+  --interactive-normal: var(--background-primary);
+  --interactive-hover: var(--background-secondary-alt);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-background-active: var(--paperline-active);
+  --nav-item-background-hover: var(--paperline-hover);
+  --tab-container-background: var(--background-secondary);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-outline-color: var(--background-modifier-border);
+  --tab-divider-color: var(--background-modifier-border);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-primary);
+  --file-header-border: 1px solid var(--background-modifier-border);
+  --file-header-background: var(--background-primary);
+  --file-header-background-focused: var(--background-primary);
+  --status-bar-background: var(--background-secondary);
+  --modal-background: var(--background-primary);
+  --modal-sidebar-background: var(--background-secondary);
+  --prompt-background: var(--background-primary);
+  --suggestion-background: var(--background-primary);
+  --settings-background: var(--background-primary);
+  --code-background: var(--background-secondary);
+  --code-border-color: var(--background-modifier-border);
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --blockquote-border-color: var(--text-normal);
+  --blockquote-background-color: transparent;
+  --table-header-background: var(--background-secondary);
+  --table-header-background-hover: var(--background-secondary-alt);
+  --table-border-color: var(--background-modifier-border);
+  --table-row-background-hover: var(--paperline-hover);
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-normal);
+  --tag-background: var(--background-secondary-alt);
+  --tag-background-hover: var(--paperline-active);
+  --metadata-background: transparent;
+  --metadata-property-background-hover: var(--paperline-hover);
+  --metadata-property-background-active: var(--paperline-hover);
+  --bases-table-header-background: var(--background-secondary);
+  --bases-table-header-color: var(--text-muted);
+  --bases-table-summary-background: var(--background-secondary);
+  --bases-cards-background: var(--background-primary);
+  --canvas-background: var(--background-secondary);
+  --canvas-dot-pattern: var(--color-base-35);
+  --canvas-card-label-color: var(--text-muted);
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  body.theme-light {
+    --paperline-accent-hover: color-mix(in srgb, var(--paperline-accent) 82%, black);
+  }
+  body.theme-dark {
+    --paperline-accent-hover: color-mix(in srgb, var(--paperline-accent) 80%, white);
+  }
+  body.theme-light,
+  body.theme-dark {
+    --text-selection: color-mix(in srgb, var(--paperline-accent) 20%, transparent);
+    --table-selection: color-mix(in srgb, var(--paperline-accent) 14%, transparent);
+    --nav-item-background-selected: color-mix(in srgb, var(--paperline-accent) 12%, transparent);
+  }
+}
+
+/* 3. Content detail. Do not change CodeMirror line margins, positioning,
+ * containment, display, or its selection/cursor layer geometry. */
+.inline-title {
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.markdown-rendered :is(a.internal-link, a.external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link) {
+  text-underline-offset: 0.18em;
+}
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: var(--paperline-inline-code);
+}
+
+/* Reading-mode wrappers contain long tables; the live editor already gives
+ * .cm-table-widget its own scroller and drag-handle padding. */
+.markdown-preview-view .el-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-rendered pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.markdown-rendered :is(th, td) {
+  padding: 9px 12px;
+}
+
+.markdown-rendered :is(img, video) {
+  max-width: 100%;
+  border-radius: var(--image-radius);
+}
+
+.callout[data-callout="quote"] {
+  background-color: var(--background-secondary);
+}
+
+/* The opt-in class is the only place this theme replaces the user's text
+ * size. Recompute derived tokens here: inherited tokens have already resolved
+ * against body's font size. Native body inline settings remain untouched. */
+body.paperline-custom-font-size :is(.markdown-source-view, .markdown-preview-view) {
+  --font-text-size: var(--paperline-font-size);
+  --table-text-size: var(--font-text-size);
+  --table-header-size: var(--table-text-size);
+  --checkbox-size: var(--font-text-size);
+  --metadata-input-height: calc(var(--font-text-size) * 1.75);
+}
+
+body.is-mobile.paperline-custom-font-size :is(.markdown-source-view, .markdown-preview-view) {
+  --checkbox-size: calc(var(--font-text-size) * 1.15);
+  --metadata-input-height: max(var(--paperline-touch-target), calc(var(--font-text-size) * 1.75));
+}
+
+/* 4. Native controls: understated surfaces, visible keyboard focus. */
+body:not(.is-mobile) :is(.modal, .prompt, .menu, .suggestion-container) {
+  box-shadow: var(--paperline-shadow);
+}
+
+.search-result-file-title {
+  font-weight: 600;
+}
+
+.search-result-file-matched-text {
+  border-radius: 2px;
+}
+
+:is(.clickable-icon, .nav-file-title, .nav-folder-title, .workspace-tab-header):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+/* 5. Mobile. Preserve native navigation placement, keyboard offsets,
+ * safe-area insets and scrolling. Only appearance and touch targets change. */
+body.is-mobile {
+  --file-margins-x: 24px;
+  --file-margins-y: 24px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+  --nav-item-padding: 9px 12px 9px 24px;
+  --nav-item-size: var(--font-ui-medium);
+  --nav-item-color: var(--text-normal);
+  --nav-item-radius: 5px;
+  --input-radius: 8px;
+  --button-radius: 8px;
+  --clickable-icon-radius: 6px;
+  --mobile-sidebar-background: var(--background-secondary);
+  --metadata-input-height: max(var(--paperline-touch-target), 2em);
+  --bases-table-row-height: var(--paperline-touch-target);
+}
+
+body.is-phone {
+  --inline-title-size: 32px;
+  --file-margins-x: 20px;
+  --file-margins-y: 24px;
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+  --metadata-label-width: 7em;
+  --callout-padding: 14px;
+}
+
+body.is-mobile :is(.nav-file-title, .nav-folder-title, .mobile-navbar-action, .mobile-toolbar-option) {
+  min-height: var(--paperline-touch-target);
+}
+
+body.is-mobile :is(.mobile-toolbar-option, .mobile-navbar-action, .view-action, .sidebar-toggle-button .clickable-icon) {
+  min-width: var(--paperline-touch-target);
+  min-height: var(--paperline-touch-target);
+}
+
+/* Inline-size containment is confined to the native Markdown pane, whose
+ * size is controlled by the workspace. Canvas/Bases containers stay native. */
+@supports (container-type: inline-size) {
+  .workspace-leaf-content[data-type="markdown"] {
+    container-type: inline-size;
+    container-name: paperline-note;
+  }
+
+  @container paperline-note (max-width: 600px) {
+    :is(.markdown-source-view, .markdown-preview-view) {
+      --inline-title-size: 32px;
+      --file-margins-x: 20px;
+      --file-margins-y: 24px;
+      --file-margins: var(--file-margins-y) var(--file-margins-x);
+      --metadata-label-width: 7em;
+      --callout-padding: 14px;
+    }
+  }
+
+  @container paperline-note (max-width: 380px) {
+    :is(.markdown-source-view, .markdown-preview-view) {
+      --file-margins-x: 16px;
+      --file-margins: var(--file-margins-y) var(--file-margins-x);
+    }
+  }
+}
+
+/* Viewport fallback also covers older mobile WebViews. */
+@media (max-width: 600px) {
+  body {
+    --inline-title-size: 32px;
+    --file-margins-x: 20px;
+    --file-margins-y: 24px;
+    --file-margins: var(--file-margins-y) var(--file-margins-x);
+    --metadata-label-width: 7em;
+  }
+}
+
+@media (max-width: 380px) {
+  body,
+  body.is-mobile {
+    --file-margins-x: 16px;
+    --file-margins: var(--file-margins-y) var(--file-margins-x);
+  }
+}
+
+@media print {
+  .markdown-preview-view .el-table,
+  .markdown-rendered pre {
+    overflow: visible;
+  }
+  .markdown-rendered pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

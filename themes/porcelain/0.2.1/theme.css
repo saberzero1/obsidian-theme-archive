@@ -1,0 +1,3877 @@
+/* =====================================================================
+ * Porcelain — an Obsidian theme
+ * Copyright (C) 2026 Shayher Chen
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * ===================================================================== */
+
+/* =====================================================================
+ * Porcelain — an Obsidian theme
+ *
+ * Written from scratch on Obsidian's own CSS variables. No third-party
+ * theme code is included.
+ *
+ * Design rules this file follows:
+ *   1. Surfaces are translucent and share one tint. Panes never become
+ *      opaque cards.
+ *   2. Nothing is embossed. Depth comes from a single 1px outline, never
+ *      from stacked inset highlights and shadows.
+ *   3. Separators fade to transparent at both ends, so containers with
+ *      different padding never produce ragged line ends.
+ *   4. Colored blocks carry an off-axis bloom, not a linear gradient.
+ *   5. State changes alter color only — never padding, border width, or
+ *      position — so nothing shifts under the cursor.
+ *
+ * Sections
+ *   01  Design tokens
+ *   02  Surfaces and window chrome
+ *   03  Separators
+ *   04  Tabs
+ *   05  Sidebars, file tree, ribbon
+ *   06  Controls
+ *   07  Menus, modals, settings, prompts
+ *   08  Editor typography
+ *   09  Code, tables, callouts, quotes
+ *   10  Tags, links, embeds
+ *   11  Scrollbars, tooltips, misc
+ *   12  Notebook Navigator
+ * ===================================================================== */
+
+/* =====================================================================
+ * 01  Design tokens
+ * ===================================================================== */
+
+.theme-light {
+  color-scheme: light;
+
+  /* Brand */
+  --accent-h: 209;
+  --accent-s: 88%;
+  --accent-l: 54%;
+
+  --pc-blue: hsl(209, 88%, 54%);
+  --pc-blue-hi: hsl(209, 88%, 62%);
+  --pc-blue-lo: hsl(209, 88%, 46%);
+  --pc-orange: #ff5d24;
+  --pc-yellow: hsl(45, 95%, 55%);
+  --pc-yellow-text: hsl(0, 0%, 10%);
+  --pc-green: hsl(152, 55%, 42%);
+  --pc-blue-light: hsl(209, 88%, 70%);
+  --pc-pink-light: hsl(340, 82%, 78%);
+  --pc-on-color: hsl(0, 0%, 100%);
+
+  /* Glass. --pc-tint is an unwrapped rgb triplet so alpha can vary. */
+  --pc-tint: 255, 255, 255;
+  --pc-veil: 0.62;
+  --pc-veil-strong: 0.78;
+  --pc-sidebar-tint: 255, 255, 255;
+  --pc-sidebar-veil: 0.2;
+  --pc-line: rgba(0, 0, 0, 0.1);
+  --pc-line-strong: rgba(0, 0, 0, 0.16);
+
+  /* Ink */
+  --pc-ink: hsl(213, 22%, 20%);
+  --pc-ink-muted: hsl(213, 14%, 42%);
+  --pc-ink-faint: hsl(213, 12%, 62%);
+
+  /* Solid fallbacks, for surfaces that must not let the desktop through */
+  --pc-solid: hsl(0, 0%, 100%);
+  --pc-solid-alt: hsl(210, 30%, 98%);
+}
+
+.theme-dark {
+  color-scheme: dark;
+
+  --accent-h: 209;
+  --accent-s: 88%;
+  --accent-l: 58%;
+
+  --pc-blue: hsl(209, 88%, 56%);
+  --pc-blue-hi: hsl(209, 88%, 64%);
+  --pc-blue-lo: hsl(209, 88%, 48%);
+  --pc-orange: #ff5d24;
+  --pc-yellow: hsl(45, 90%, 52%);
+  --pc-yellow-text: hsl(0, 0%, 10%);
+  --pc-green: hsl(152, 50%, 46%);
+  --pc-blue-light: hsl(209, 80%, 68%);
+  --pc-pink-light: hsl(340, 70%, 72%);
+  --pc-on-color: hsl(0, 0%, 100%);
+
+  --pc-tint: 22, 25, 31;
+  --pc-veil: 0.86;
+  --pc-veil-strong: 0.94;
+  --pc-sidebar-tint: 255, 255, 255;
+  --pc-sidebar-veil: 0.04;
+  --pc-line: rgba(255, 255, 255, 0.12);
+  --pc-line-strong: rgba(255, 255, 255, 0.2);
+
+  --pc-ink: hsl(210, 18%, 88%);
+  --pc-ink-muted: hsl(210, 12%, 64%);
+  --pc-ink-faint: hsl(210, 10%, 46%);
+
+  --pc-solid: hsl(220, 14%, 12%);
+  --pc-solid-alt: hsl(220, 14%, 15%);
+}
+
+body {
+  /* Bloom: three off-axis radial gradients over a solid base. Focal
+   * points differ per layer so no linear direction reads through. */
+  --pc-bloom-light: 34%;
+  --pc-bloom-light-soft: 16%;
+  --pc-bloom-dark: 10%;
+
+  /* The single outline that replaces every 3D treatment */
+  --pc-outline: inset 0 0 0 1px var(--pc-line);
+  --pc-outline-strong: inset 0 0 0 1px var(--pc-line-strong);
+
+  /* Separator gradient stops */
+  --pc-fade-in: 20%;
+  --pc-fade-out: 80%;
+
+  --pc-radius: 8px;
+  --pc-radius-lg: 12px;
+
+  /* ---- Obsidian core variable mapping ---- */
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: var(--pc-blue-hi);
+  --color-accent-2: var(--pc-blue-lo);
+  --interactive-accent: var(--pc-blue);
+  --interactive-accent-hover: var(--pc-blue-hi);
+  --text-on-accent: var(--pc-on-color);
+
+  --background-primary: transparent;
+  --background-primary-alt: transparent;
+  --background-secondary: transparent;
+  --background-secondary-alt: transparent;
+  --background-modifier-border: var(--pc-line);
+  --background-modifier-border-hover: var(--pc-line-strong);
+  --background-modifier-border-focus: var(--color-accent);
+  --background-modifier-hover: rgba(var(--pc-tint), 0.35);
+  --background-modifier-active-hover: rgba(var(--pc-tint), 0.45);
+  --background-modifier-form-field: rgba(var(--pc-tint), 0.45);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.08);
+
+  --text-normal: var(--pc-ink);
+  --text-muted: var(--pc-ink-muted);
+  --text-faint: var(--pc-ink-faint);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--pc-blue-hi);
+  --text-selection: hsla(209, 88%, 54%, 0.2);
+  --text-highlight-bg: hsla(48, 100%, 60%, 0.4);
+
+  --divider-color: var(--pc-line);
+  --divider-color-hover: var(--color-accent);
+  --divider-width: 0px;
+  --divider-width-hover: 3px;
+
+  --radius-s: 4px;
+  --radius-m: var(--pc-radius);
+  --radius-l: var(--pc-radius-lg);
+
+  --icon-color: var(--pc-ink-muted);
+  --icon-color-hover: var(--pc-ink);
+  --icon-color-active: var(--color-accent);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+
+  --scrollbar-thumb-bg: rgba(128, 140, 155, 0.28);
+  --scrollbar-active-thumb-bg: rgba(128, 140, 155, 0.5);
+  --scrollbar-bg: transparent;
+
+  --shadow-s: none;
+  --shadow-l: 0 8px 32px rgba(0, 0, 0, 0.14);
+
+  /* Motion: only opacity/color transitions survive */
+  --anim-duration-none: 0s;
+  --anim-duration-fast: 0s;
+  --anim-duration-moderate: 0s;
+}
+
+/* =====================================================================
+ * 02  Surfaces and window chrome
+ *
+ * The glass lives on one fixed, empty layer. Putting backdrop-filter on
+ * a container that holds the UI makes every child repaint invalidate the
+ * whole filtered layer — hovering a file list then costs a full-window
+ * blur recompute. An empty fixed layer has a static backdrop, so the
+ * result caches and interface repaints happen above it.
+ * ===================================================================== */
+
+.app-container {
+  background: transparent;
+  isolation: isolate;
+}
+
+.app-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: paint;
+  background: rgba(var(--pc-tint), var(--pc-veil));
+}
+
+/* Every structural container stays transparent so the veil shows through */
+.horizontal-main-container,
+.workspace,
+.workspace-split,
+.workspace-tabs,
+.workspace-tab-container,
+.workspace-leaf,
+.workspace-leaf-content,
+.view-content,
+.view-header,
+.markdown-source-view,
+.markdown-preview-view,
+.markdown-reading-view,
+.cm-editor,
+.cm-scroller,
+.titlebar,
+.status-bar,
+.workspace-tab-header-container,
+.nav-files-container {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* Sidebars sit one step off the content plane */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-ribbon {
+  background: rgba(var(--pc-sidebar-tint), var(--pc-sidebar-veil));
+  margin: 0;
+}
+
+body {
+  color: var(--text-normal);
+}
+
+/* Popout windows have no app content behind them; give them a floor so
+ * teardown never exposes the bare (black) Electron window. */
+body.is-popout-window {
+  background-color: var(--pc-solid);
+}
+
+body.is-popout-window .app-container::before {
+  display: none;
+}
+
+/* =====================================================================
+ * 03  Separators
+ *
+ * Drawn as gradients rather than borders. A border spans its element
+ * exactly; sibling containers with different padding then produce lines
+ * that start and stop at different x, which reads as misalignment. A
+ * gradient that fades out at both ends has no visible endpoint to
+ * misalign.
+ * ===================================================================== */
+
+body {
+  --pc-rule-h: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pc-line) var(--pc-fade-in),
+    var(--pc-line) var(--pc-fade-out),
+    transparent 100%
+  );
+  --pc-rule-v: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--pc-line) var(--pc-fade-in),
+    var(--pc-line) var(--pc-fade-out),
+    transparent 100%
+  );
+}
+
+/* Horizontal rule at the bottom edge of an element */
+.workspace-tab-header-container,
+.nav-header,
+.mod-root .workspace-tab-header-container {
+  border: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Horizontal rule at the top edge */
+.workspace-leaf-content[data-type='markdown'] > .view-content,
+.status-bar {
+  border: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+/* Vertical rule on the trailing edge */
+.workspace-ribbon.mod-left {
+  border: none;
+  background-image: var(--pc-rule-v);
+  background-size: 1px 100%;
+  background-position: top right;
+  background-repeat: no-repeat;
+}
+
+/* The editor pane is framed on three sides */
+.mod-root .workspace-leaf-content {
+  border: none;
+  background-image: var(--pc-rule-v), var(--pc-rule-v), var(--pc-rule-h);
+  background-size: 1px 100%, 1px 100%, 100% 1px;
+  background-position: top left, top right, bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Resize handles carry no line of their own; they only light up on hover */
+.workspace-leaf-resize-handle {
+  border-radius: 0;
+}
+
+/* =====================================================================
+ * 04  Tabs
+ * ===================================================================== */
+
+body {
+  --tab-radius: var(--pc-radius);
+  --tab-radius-active: var(--pc-radius);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--pc-ink-muted);
+  --tab-text-color-active: var(--pc-ink);
+  --tab-text-color-focused-active-current: var(--pc-on-color);
+  --tab-outline-width: 0px;
+  --tab-outline-color: transparent;
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+}
+
+.workspace-tab-header {
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius);
+  box-shadow: none;
+  transition: none;
+}
+
+.workspace-tab-header:hover {
+  background: rgba(var(--pc-tint), 0.4);
+}
+
+.workspace .mod-root .workspace-tab-header.is-active,
+.workspace-tabs.mod-stacked .workspace-tab-header.is-active,
+.mod-left-split .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header.is-active {
+  background-color: var(--pc-blue);
+  background-image:
+    radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-blue)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-blue)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-blue)) 0%,
+      transparent 100%
+    );
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+.workspace-tab-header.is-active .workspace-tab-header-status-icon {
+  color: var(--pc-on-color);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--pc-on-color);
+}
+
+.view-header {
+  border: none;
+}
+
+.view-header-title,
+.view-header-breadcrumb {
+  color: var(--pc-ink-muted);
+}
+
+.view-header-title {
+  color: var(--pc-ink);
+}
+
+/* =====================================================================
+ * 05  Sidebars, file tree, ribbon
+ *
+ * Row geometry is identical in every state — same padding, same 1px
+ * border, no transform. Only color changes. Adding a border or swapping
+ * padding on :hover/.is-active is what makes tree rows jump under the
+ * cursor.
+ * ===================================================================== */
+
+body {
+  --nav-item-padding: 5px 8px;
+  --nav-item-color: var(--pc-ink-muted);
+  --nav-item-color-hover: var(--pc-on-color);
+  --nav-item-color-active: var(--pc-on-color);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-weight-active: var(--font-medium);
+  --nav-indentation-guide-width: 0px;
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: transparent;
+  --indentation-guide-width: 0px;
+
+}
+
+.tree-item-self,
+.nav-file-title,
+.nav-folder-title {
+  padding: var(--nav-item-padding);
+  border: 1px solid transparent;
+  border-radius: var(--pc-radius);
+  transform: none;
+  transition: none;
+  box-shadow: none;
+}
+
+.tree-item-self:active,
+.nav-file-title:active,
+.nav-folder-title:active {
+  transform: none;
+}
+
+/* Indentation guides off */
+.nav-folder-children,
+.tree-item-children {
+  border-inline-start: none;
+}
+
+.tree-item-children::before {
+  display: none;
+}
+
+/* Hover — orange (files, nav folders, and other tree items).
+ * Per-level directory color rules below override --pc-fill with !important
+ * so gradients render yellow/green/orange for the intended folder tiers. */
+.tree-item-self.is-clickable:hover:not(.nav-folder-title):not(.nav-file-title),
+.nav-file-title:hover,
+.nav-folder-title:hover,
+.backlink-pane > .tree-item-self:hover,
+.outgoing-link-pane > .tree-item-self:hover,
+.search-result-file-title:hover,
+.tag-pane-tag:hover {
+  --pc-fill: var(--pc-orange);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  border-color: transparent;
+  color: var(--pc-on-color);
+}
+
+/* Selection — blue */
+.tree-item-self.is-active,
+.tree-item-self.is-selected,
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  --pc-fill: var(--pc-blue);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  border-color: transparent;
+  color: var(--pc-on-color);
+}
+
+/* Fallback gradient render for any folder title in the files container.
+ * Per-level rules below override --pc-fill with !important so the correct
+ * tint renders even when plugins (e.g. Vault Dashboard X) alter the tree
+ * DOM or re-render the sidebar during state changes. */
+.nav-files-container .nav-folder-title:hover,
+.nav-files-container .nav-folder-title.is-active,
+.nav-files-container .nav-folder-title.is-selected,
+.nav-files-container .nav-folder-title:focus-visible {
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  border-color: transparent;
+}
+
+/* ==========================================================================
+ * Directory tier colors by .nav-folder-children depth (structure-based).
+ *
+ *   General rules (vault root hidden in the UI):
+ *     L1 yellow  → NOT inside any .nav-folder-children (top folder level)
+ *     L2 green   → inside exactly 1x .nav-folder-children
+ *     L3+ orange → inside 2x+ .nav-folder-children
+ *
+ *   Mod-root corrections (vault root visible — shifts depth by 1):
+ *     .mod-root > title          → orange   (override general-L1 yellow)
+ *     .mod-root children L1      → yellow   (override general-L2 green)
+ *     .mod-root grandchildren L2 → green    (override general-L3+ orange)
+ *     deeper under mod-root      → orange   (already correct, kept for safety)
+ *
+ * These selectors use descendant / negation patterns rather than > direct-
+ * child chains, so Vault Dashboard X (or any plugin adding wrapper divs
+ * around tree nodes) cannot break color assignment — regardless of how many
+ * intermediate <div>s the plugin injects.
+ * ========================================================================== */
+/* ------- General: L1 yellow ------- */
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active),
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible {
+  --pc-fill: var(--pc-yellow) !important;
+  color: var(--pc-yellow-text) !important;
+}
+
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .tree-item-inner,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .tree-item-icon,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .tree-item-inner,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .tree-item-icon,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .tree-item-inner,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .tree-item-icon,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .nav-file-tag {
+  color: var(--pc-yellow-text) !important;
+}
+
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-active .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *).is-selected .nav-file-tag,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-title:not(.nav-folder-children *):focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-yellow) 30%, white) !important;
+}
+
+/* ------- General: L2 green ------- */
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active),
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible {
+  --pc-fill: var(--pc-green) !important;
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .nav-file-tag {
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-active .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title).is-selected .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-title:not(.nav-folder-children .nav-folder-children .nav-folder-title):focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-green) 30%, white) !important;
+}
+
+/* ------- General: L3+ orange ------- */
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active),
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible {
+  --pc-fill: var(--pc-orange) !important;
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .tree-item-inner,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .tree-item-icon,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .nav-file-tag {
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder-children .nav-folder-children .nav-folder-title:focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-orange) 30%, white) !important;
+}
+
+/* ------- Mod-root: vault root visible corrections ------- */
+/* Vault root title itself — orange (override general L1 yellow) */
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active),
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible {
+  --pc-fill: var(--pc-orange) !important;
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .nav-file-tag {
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-title:focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-orange) 30%, white) !important;
+}
+
+/* Direct children of mod-root → real L1 yellow (override general L2 green) */
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active),
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible {
+  --pc-fill: var(--pc-yellow) !important;
+  color: var(--pc-yellow-text) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .nav-file-tag {
+  color: var(--pc-yellow-text) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-yellow) 30%, white) !important;
+}
+
+/* Grandchildren of mod-root → real L2 green (override general L3+ orange) */
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active),
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible {
+  --pc-fill: var(--pc-green) !important;
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .nav-file-tag {
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-title:focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-green) 30%, white) !important;
+}
+
+/* Great-grandchildren+ of mod-root → real L3+ orange */
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active),
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible {
+  --pc-fill: var(--pc-orange) !important;
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .tree-item-inner,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .tree-item-icon,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .nav-file-tag {
+  color: var(--pc-on-color) !important;
+}
+
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:hover:not(.is-active) .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-active .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title.is-selected .nav-file-tag,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .tree-item-flair,
+.nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder-title:focus-visible .nav-file-tag {
+  background: color-mix(in srgb, var(--pc-orange) 30%, white) !important;
+}
+
+
+.tree-item-self.is-clickable:hover .tree-item-inner,
+.tree-item-self.is-clickable:hover .tree-item-icon,
+.tree-item-self.is-clickable:hover .tree-item-flair,
+.tree-item-self.is-clickable:hover .nav-file-tag,
+.tree-item-self.is-active .tree-item-inner,
+.tree-item-self.is-active .tree-item-icon,
+.tree-item-self.is-active .tree-item-flair,
+.tree-item-self.is-active .nav-file-tag,
+.tree-item-self.is-selected .tree-item-inner,
+.backlink-pane > .tree-item-self:hover .tree-item-inner,
+.outgoing-link-pane > .tree-item-self:hover .tree-item-inner {
+  color: var(--pc-on-color);
+}
+
+.tree-item-self.is-clickable:hover .tree-item-flair,
+.tree-item-self.is-active .tree-item-flair,
+.tree-item-self.is-clickable:hover .nav-file-tag,
+.tree-item-self.is-active .nav-file-tag {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.nav-file-tag {
+  color: var(--pc-ink-faint);
+  background: transparent;
+  border: none;
+  font-size: var(--font-smallest);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Ribbon */
+.workspace-ribbon .side-dock-ribbon-action,
+.workspace-ribbon .clickable-icon {
+  color: var(--pc-ink-faint);
+  border-radius: var(--pc-radius);
+}
+
+.workspace-ribbon .clickable-icon:hover {
+  color: var(--pc-ink);
+  background: rgba(var(--pc-tint), 0.5);
+}
+
+.workspace-ribbon .clickable-icon.is-active {
+  color: var(--color-accent);
+}
+
+/* Vault switcher: no frame, one short rule above it */
+.workspace-sidedock-vault-profile {
+  position: relative;
+  overflow: visible;
+  border: none;
+  border-radius: var(--pc-radius);
+  background: rgba(var(--pc-tint), 0.3);
+  margin: 0 8px 8px;
+  padding: 6px 8px;
+}
+
+.workspace-sidedock-vault-profile::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pc-line) var(--pc-fade-in),
+    var(--pc-line) var(--pc-fade-out),
+    transparent 100%
+  );
+}
+
+.workspace-drawer-vault-switcher,
+.workspace-drawer-vault-actions {
+  background: transparent;
+}
+
+/* Status bar */
+.status-bar-item {
+  color: var(--pc-ink-faint);
+}
+
+/* =====================================================================
+ * 06  Controls
+ *
+ * Uncolored controls get one flat outline. Colored controls get the
+ * bloom and no border at all — an outline on a saturated fill reads as
+ * a seam, and a transparent border on a border-box control shrinks the
+ * content box, which pushes absolutely positioned parts (a toggle knob)
+ * off center.
+ * ===================================================================== */
+
+body {
+  --input-height: 30px;
+  --input-radius: var(--pc-radius);
+  --button-radius: var(--pc-radius);
+  --toggle-radius: 14px;
+  --toggle-thumb-radius: 50%;
+  --checkbox-radius: 4px;
+  --checkbox-size: 16px;
+  --slider-track-height: 4px;
+  --slider-thumb-height: 16px;
+  --slider-thumb-width: 16px;
+  --slider-thumb-radius: 50%;
+  --slider-thumb-border-width: 0px;
+}
+
+button,
+.dropdown,
+input[type='text'],
+input[type='search'],
+input[type='number'],
+input[type='password'],
+input[type='email'],
+textarea,
+.setting-item-control input,
+.search-input-container input {
+  background: rgba(var(--pc-tint), 0.45);
+  color: var(--text-normal);
+  border: none;
+  border-radius: var(--pc-radius);
+  box-shadow: var(--pc-outline);
+  transition: none;
+}
+
+button:hover,
+.dropdown:hover,
+input[type='text']:hover,
+input[type='search']:hover,
+textarea:hover {
+  background: rgba(var(--pc-tint), 0.6);
+  box-shadow: var(--pc-outline);
+}
+
+input[type='text']:focus,
+input[type='search']:focus,
+input[type='number']:focus,
+input[type='password']:focus,
+textarea:focus,
+.dropdown:focus {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  outline: none;
+}
+
+button:active,
+.dropdown:active {
+  transform: none;
+  box-shadow: var(--pc-outline-strong);
+}
+
+/* Accent buttons */
+button.mod-cta,
+.mod-cta,
+input[type='submit'],
+.metadata-add-button {
+  --pc-fill: var(--pc-blue);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  color: var(--pc-on-color);
+  border: none;
+  box-shadow: none;
+}
+
+button.mod-cta:hover,
+.mod-cta:hover {
+  --pc-fill: var(--pc-blue-hi);
+}
+
+button.mod-warning,
+.mod-warning {
+  background: var(--pc-orange);
+  color: var(--pc-on-color);
+  border: none;
+  box-shadow: none;
+}
+
+/* Toggle */
+.checkbox-container {
+  background: rgba(var(--pc-tint), 0.5);
+  border: none;
+  box-shadow: var(--pc-outline);
+  transition: none;
+}
+
+.checkbox-container:hover {
+  box-shadow: var(--pc-outline-strong);
+}
+
+.checkbox-container.is-enabled {
+  --pc-fill: var(--pc-blue);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  border: none;
+  box-shadow: none;
+}
+
+.checkbox-container::after {
+  background: var(--pc-solid);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Checkbox */
+input[type='checkbox'] {
+  border-radius: var(--checkbox-radius);
+  box-shadow: var(--pc-outline);
+  background: rgba(var(--pc-tint), 0.5);
+  border: none;
+}
+
+input[type='checkbox']:checked {
+  background: var(--pc-blue);
+  box-shadow: none;
+}
+
+/* Slider */
+input[type='range'] {
+  background: transparent;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  background: rgba(var(--pc-tint), 0.5);
+  box-shadow: var(--pc-outline);
+  border-radius: 999px;
+  height: var(--slider-track-height);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  background: var(--pc-solid);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+/* Clickable icons */
+.clickable-icon {
+  color: var(--icon-color);
+  border-radius: var(--pc-radius);
+  transition: none;
+}
+
+.clickable-icon:hover {
+  color: var(--icon-color-hover);
+  background: rgba(var(--pc-tint), 0.5);
+}
+
+.clickable-icon.is-active {
+  color: var(--icon-color-active);
+}
+
+/* =====================================================================
+ * 07  Menus, modals, settings, prompts
+ *
+ * These are the only surfaces that blur. They are small, and they do not
+ * contain high-frequency repaint targets, so the filter result stays
+ * cached in practice.
+ * ===================================================================== */
+
+body {
+  --pc-popup-bg: rgba(255, 255, 255, 0.72);
+  --pc-popup-blur: 24px;
+}
+
+.theme-dark {
+  --pc-popup-bg: rgba(30, 34, 40, 0.72);
+}
+
+.menu,
+.modal,
+.prompt,
+.suggestion-container,
+.suggestion-popover,
+.popover.hover-popover {
+  background-color: var(--pc-popup-bg);
+  -webkit-backdrop-filter: blur(var(--pc-popup-blur)) saturate(180%);
+  backdrop-filter: blur(var(--pc-popup-blur)) saturate(180%);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--shadow-l);
+  animation: none;
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.menu-item {
+  border-radius: var(--pc-radius);
+}
+
+.menu-item:hover,
+.menu-item.selected {
+  background: var(--pc-blue);
+  color: var(--pc-on-color);
+}
+
+.menu-item:hover .menu-item-icon,
+.menu-item.selected .menu-item-icon {
+  color: var(--pc-on-color);
+}
+
+.suggestion-item.is-selected {
+  background: var(--pc-blue);
+  color: var(--pc-on-color);
+  border-radius: var(--pc-radius);
+}
+
+/* Settings */
+.modal.mod-settings .vertical-tab-header,
+.modal.mod-settings .vertical-tab-content-container,
+.modal.mod-settings .vertical-tab-content,
+.modal.mod-settings .modal-content {
+  background-color: transparent;
+}
+
+.modal.mod-settings .vertical-tab-header {
+  border-right: none;
+  background-image: var(--pc-rule-v);
+  background-size: 1px 100%;
+  background-position: top right;
+  background-repeat: no-repeat;
+}
+
+.setting-item {
+  border-top: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+.setting-item-heading,
+.setting-item-heading + .setting-item,
+.vertical-tab-content > .setting-item:first-child {
+  background-image: none;
+  border-top: none;
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--pc-radius);
+  color: var(--pc-ink-muted);
+}
+
+.vertical-tab-nav-item:hover {
+  --pc-fill: var(--pc-green);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  color: var(--pc-on-color);
+}
+
+.vertical-tab-nav-item:hover .vertical-tab-nav-item-icon,
+.vertical-tab-nav-item:hover .svg-icon,
+.vertical-tab-nav-item:hover svg {
+  color: var(--pc-on-color);
+  stroke: var(--pc-on-color);
+}
+
+.vertical-tab-nav-item.is-active {
+  --pc-fill: var(--pc-blue);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  color: var(--pc-on-color);
+}
+
+.vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon,
+.vertical-tab-nav-item.is-active .svg-icon,
+.vertical-tab-nav-item.is-active svg {
+  color: var(--pc-on-color);
+  stroke: var(--pc-on-color);
+}
+
+.setting-item-name {
+  color: var(--pc-ink);
+}
+
+.setting-item-description {
+  color: var(--pc-ink-muted);
+}
+
+/* =====================================================================
+ * 08  Editor typography
+ * ===================================================================== */
+
+body {
+  --font-text-size: 16px;
+  --line-height-normal: 1.7;
+  --line-height-tight: 1.35;
+  --file-line-width: 46rem;
+  --file-margins: 32px 48px;
+
+  --h1-size: 1.9em;
+  --h2-size: 1.55em;
+  --h3-size: 1.3em;
+  --h4-size: 1.12em;
+  --h5-size: 1em;
+  --h6-size: 0.94em;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 650;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-color: var(--pc-ink);
+  --h2-color: var(--pc-ink);
+  --h3-color: var(--pc-ink);
+  --h4-color: var(--pc-ink);
+  --h5-color: var(--pc-ink-muted);
+  --h6-color: var(--pc-ink-muted);
+
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.35;
+
+  --p-spacing: 1em;
+  --heading-spacing: 1.6em;
+
+  --bold-weight: 650;
+  --bold-color: var(--pc-ink);
+  --italic-color: inherit;
+  --link-color: var(--color-accent);
+  --link-color-hover: var(--pc-blue-hi);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-color: var(--pc-ink-faint);
+  --link-unresolved-opacity: 1;
+  --link-external-color: var(--color-accent);
+}
+
+.inline-title {
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: var(--h1-line-height);
+  color: var(--pc-ink);
+  margin-bottom: 0.5em;
+}
+
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-rendered h1,
+.markdown-rendered h2 {
+  letter-spacing: -0.005em;
+}
+
+/* A heading rule that matches the theme's separator language */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  padding-bottom: 0.24em;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+}
+
+hr,
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  margin: 2em 0;
+}
+
+/* Properties / frontmatter panel */
+.metadata-container {
+  background: rgba(var(--pc-tint), 0.35);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  padding: 12px 14px;
+}
+
+.metadata-property-key,
+.metadata-property-key-input {
+  color: var(--pc-ink-muted);
+}
+
+/* =====================================================================
+ * 09  Code, tables, callouts, quotes
+ * ===================================================================== */
+
+body {
+  --code-background: rgba(var(--pc-tint), 0.5);
+  --code-normal: var(--pc-ink);
+  --code-radius: var(--pc-radius);
+  --code-size: 0.88em;
+  --code-white-space: pre-wrap;
+
+  --code-comment: var(--pc-ink-faint);
+  --code-function: hsl(280, 55%, 52%);
+  --code-important: hsl(14, 82%, 52%);
+  --code-keyword: hsl(209, 78%, 46%);
+  --code-operator: hsl(213, 20%, 40%);
+  --code-property: hsl(190, 60%, 38%);
+  --code-punctuation: var(--pc-ink-muted);
+  --code-string: hsl(140, 45%, 38%);
+  --code-tag: hsl(209, 78%, 46%);
+  --code-value: hsl(24, 72%, 48%);
+
+  --table-border-color: var(--pc-line);
+  --table-border-width: 1px;
+  --table-header-background: rgba(var(--pc-tint), 0.4);
+  --table-row-alt-background: rgba(var(--pc-tint), 0.22);
+  --table-row-background-hover: rgba(var(--pc-tint), 0.5);
+  --table-radius: var(--pc-radius);
+
+  --blockquote-border-color: var(--color-accent);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--pc-ink-muted);
+  --blockquote-background-color: transparent;
+
+  --callout-radius: var(--pc-radius-lg);
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0;
+  --callout-padding: 12px 16px;
+  --callout-blend-mode: normal;
+  --callout-title-size: 1em;
+}
+
+.theme-dark {
+  --code-function: hsl(280, 60%, 74%);
+  --code-important: hsl(14, 85%, 66%);
+  --code-keyword: hsl(209, 80%, 68%);
+  --code-operator: hsl(213, 16%, 68%);
+  --code-property: hsl(190, 60%, 62%);
+  --code-string: hsl(140, 45%, 62%);
+  --code-tag: hsl(209, 80%, 68%);
+  --code-value: hsl(24, 75%, 66%);
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.cm-s-obsidian .HyperMD-codeblock {
+  background: var(--code-background);
+  border-radius: var(--code-radius);
+  box-shadow: var(--pc-outline);
+}
+
+.markdown-rendered code,
+.cm-inline-code {
+  background: var(--code-background);
+  border-radius: var(--radius-s);
+  padding: 0.12em 0.35em;
+}
+
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--table-radius);
+  overflow: hidden;
+  box-shadow: var(--pc-outline);
+}
+
+.markdown-rendered th {
+  background: var(--table-header-background);
+  color: var(--pc-ink);
+  font-weight: 600;
+}
+
+.callout {
+  box-shadow: var(--pc-outline);
+  background: color-mix(
+    in srgb,
+    rgb(var(--callout-color)) 10%,
+    rgba(var(--pc-tint), 0.4)
+  );
+}
+
+.callout-title {
+  color: rgb(var(--callout-color));
+  font-weight: 600;
+}
+
+blockquote,
+.markdown-rendered blockquote {
+  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  padding-left: 1em;
+  font-style: normal;
+}
+
+/* Lists and tasks */
+body {
+  --list-indent: 1.6em;
+  --list-spacing: 0.1em;
+  --checkbox-color: var(--color-accent);
+  --checkbox-color-hover: var(--pc-blue-hi);
+  --checkbox-border-color: var(--pc-line-strong);
+  --checkbox-marker-color: var(--pc-on-color);
+  --checklist-done-color: var(--pc-ink-faint);
+  --checklist-done-decoration: line-through;
+}
+
+.markdown-rendered ul > li::marker,
+.markdown-rendered ol > li::marker {
+  color: var(--pc-ink-faint);
+}
+
+/* =====================================================================
+ * 10  Tags, links, embeds
+ * ===================================================================== */
+
+body {
+  --tag-background: rgba(var(--pc-tint), 0.5);
+  --tag-background-hover: var(--pc-blue);
+  --tag-color: var(--color-accent);
+  --tag-color-hover: var(--pc-on-color);
+  --tag-radius: 999px;
+  --tag-border-width: 0px;
+  --tag-padding-x: 0.7em;
+  --tag-padding-y: 0.18em;
+  --tag-weight: 500;
+
+  --embed-block-shadow-hover: none;
+  --embed-padding: 0 0 0 1em;
+  --embed-border-left: 2px solid var(--pc-line-strong);
+}
+
+.tag,
+a.tag {
+  border: none;
+  box-shadow: var(--pc-outline);
+  transition: none;
+}
+
+.tag:hover,
+a.tag:hover {
+  background: var(--tag-background-hover);
+  color: var(--tag-color-hover);
+  box-shadow: none;
+}
+
+.markdown-embed,
+.markdown-embed-content {
+  background: transparent;
+}
+
+.internal-embed .markdown-embed {
+  border-left: var(--embed-border-left);
+  border-radius: 0;
+}
+
+/* =====================================================================
+ * 11  Scrollbars, tooltips, graph, canvas, mobile
+ * ===================================================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-active-thumb-bg);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Tooltip: blue glass, white text, no arrow.
+ * The arrow is deliberately absent — a translucent bubble and a
+ * translucent arrow sit over different backdrops, so they composite to
+ * visibly different colors and the joint always shows. */
+body {
+  --pc-tooltip-bg: hsla(209, 88%, 58%, 0.55);
+  --pc-tooltip-blur: 20px;
+}
+
+.tooltip {
+  background: var(--pc-tooltip-bg);
+  color: var(--pc-on-color);
+  border: none;
+  border-radius: 10px;
+  padding: 5px 11px;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(var(--pc-tooltip-blur)) saturate(180%);
+  backdrop-filter: blur(var(--pc-tooltip-blur)) saturate(180%);
+}
+
+.tooltip .tooltip-arrow {
+  display: none;
+}
+
+/* Graph */
+body {
+  --graph-line: var(--pc-line-strong);
+  --graph-node: var(--pc-ink-muted);
+  --graph-node-focused: var(--color-accent);
+  --graph-node-tag: var(--pc-orange);
+  --graph-node-attachment: hsl(190, 55%, 50%);
+  --graph-node-unresolved: var(--pc-ink-faint);
+}
+
+/* Canvas */
+body {
+  --canvas-background: transparent;
+  --canvas-card-label-color: var(--pc-ink-muted);
+  --canvas-dot-pattern: var(--pc-line);
+}
+
+.canvas-node-container {
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--pc-outline);
+}
+
+.canvas-card-menu {
+  background: var(--pc-popup-bg);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  box-shadow: none;
+}
+
+/* Canvas controls: one white pill; groups and buttons stay unpainted. */
+.canvas-controls {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.canvas-controls .canvas-control-group,
+.canvas-controls .canvas-control-item,
+.canvas-controls .canvas-control-item:hover,
+.canvas-controls .canvas-control-item:active,
+.canvas-controls .canvas-control-item.is-active {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile: no window translucency, so surfaces need a floor. */
+body.is-mobile {
+  --pc-veil: 1;
+  --pc-sidebar-veil: 1;
+}
+
+body.is-mobile .app-container::before {
+  background: var(--pc-solid);
+}
+
+body.is-mobile .workspace-split.mod-left-split,
+body.is-mobile .workspace-split.mod-right-split,
+body.is-mobile .workspace-drawer {
+  background: var(--pc-solid-alt);
+}
+
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-toolbar {
+  background: var(--pc-solid);
+  border: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+/* Search results */
+.search-result-file-title {
+  border-radius: var(--pc-radius);
+  color: var(--pc-ink);
+}
+
+.search-result-file-match {
+  border-radius: var(--pc-radius);
+}
+
+.search-result-file-match:hover {
+  background: rgba(var(--pc-tint), 0.5);
+}
+
+.search-result-file-matched-text {
+  background: var(--text-highlight-bg);
+  border-radius: 3px;
+}
+
+/* Notices */
+.notice {
+  background: var(--pc-popup-bg);
+  -webkit-backdrop-filter: blur(var(--pc-popup-blur)) saturate(180%);
+  backdrop-filter: blur(var(--pc-popup-blur)) saturate(180%);
+  color: var(--text-normal);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--shadow-l);
+}
+
+/* =====================================================================
+ * 12  Notebook Navigator
+ *
+ * The plugin exposes --nn-theme-* hooks and paints selection/hover on
+ * ::before / ::after overlays rather than on the row itself, so both the
+ * hooks and the overlay colors are set here.
+ * ===================================================================== */
+
+body {
+  --nn-theme-navitem-border-radius: var(--pc-radius);
+  --nn-theme-file-border-radius: var(--pc-radius);
+  --nn-theme-navitem-border-width: 0px;
+  --nn-theme-file-border-width: 0px;
+
+  --nn-theme-navitem-hover-bg: var(--pc-orange);
+  --nn-theme-navitem-hover-border-color: transparent;
+
+  --nn-theme-navitem-selected-bg: var(--pc-orange);
+  --nn-theme-navitem-selected-inactive-bg: var(--nn-theme-navitem-selected-bg);
+  --nn-theme-navitem-selected-name-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-inactive-name-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-icon-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-inactive-icon-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-chevron-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-inactive-chevron-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-count-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-inactive-count-color: var(--pc-on-color);
+  --nn-theme-navitem-selected-count-bg: color-mix(in srgb, var(--pc-orange) 30%, white);
+  --nn-theme-navitem-selected-inactive-count-bg: color-mix(in srgb, var(--pc-orange) 30%, white);
+  --nn-theme-navitem-selected-border-color: transparent;
+  --nn-theme-navitem-selected-inactive-border-color: transparent;
+
+  --nn-theme-file-selected-bg: var(--pc-blue);
+  --nn-theme-file-selected-inactive-bg: var(--pc-blue);
+  --nn-theme-file-selected-name-color: var(--pc-on-color);
+  --nn-theme-file-selected-inactive-name-color: var(--pc-on-color);
+  --nn-theme-file-selected-preview-color: rgba(255, 255, 255, 0.85);
+  --nn-theme-file-selected-inactive-preview-color: rgba(255, 255, 255, 0.85);
+  --nn-theme-file-selected-date-color: rgba(255, 255, 255, 0.8);
+  --nn-theme-file-selected-inactive-date-color: rgba(255, 255, 255, 0.8);
+  --nn-theme-file-selected-parent-color: rgba(255, 255, 255, 0.8);
+  --nn-theme-file-selected-word-count-color: rgba(255, 255, 255, 0.8);
+  --nn-theme-file-selected-border-color: transparent;
+  --nn-theme-file-selected-inactive-border-color: transparent;
+  --nn-theme-file-selected-tag-bg: rgba(255, 255, 255, 0.22);
+  --nn-theme-file-selected-tag-color: var(--pc-on-color);
+  --nn-theme-file-selected-tag-border-color: transparent;
+  --nn-theme-file-selected-property-bg: rgba(255, 255, 255, 0.22);
+  --nn-theme-file-selected-property-color: var(--pc-on-color);
+  --nn-theme-file-selected-property-border-color: transparent;
+}
+
+.nn-desktop .nn-navitem.nn-selected::after {
+  --pc-fill: var(--nn-theme-navitem-selected-bg);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  box-shadow: none;
+}
+
+/* Selected colors mirror hover colors per level */
+.nn-desktop .nn-navitem.nn-folder[data-level="3"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="4"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="5"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="6"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="7"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="8"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="9"].nn-selected::after,
+.nn-desktop .nn-navitem.nn-folder[data-level="10"].nn-selected::after {
+  --pc-fill: var(--pc-orange);
+}
+
+.nn-desktop .nn-navitem[data-level="0"].nn-selected::after {
+  --pc-fill: var(--pc-pink-light);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected::after {
+  --pc-fill: var(--pc-yellow);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected::after {
+  --pc-fill: var(--pc-green);
+}
+
+/* Keep selected row colors unchanged when the pane or window loses focus.
+ * NN swaps selected-* tokens for selected-inactive-* on inactive panes,
+ * which can darken the row or the count pill. Force the same gradient
+ * and forbid opacity/filter dimming in both states. */
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-selected::after {
+  --pc-fill: var(--nn-theme-navitem-selected-bg);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="3"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="3"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="4"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="4"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="5"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="5"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="6"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="6"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="7"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="7"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="8"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="8"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="9"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="9"].nn-selected::after,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="10"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="10"].nn-selected::after {
+  --pc-fill: var(--pc-orange);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem[data-level="0"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem[data-level="0"].nn-selected::after {
+  --pc-fill: var(--pc-pink-light);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected::after {
+  --pc-fill: var(--pc-yellow);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected::after,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected::after {
+  --pc-fill: var(--pc-green);
+}
+
+/* Count pills must keep their tinted fill when the pane/window loses focus. */
+body:not(.is-focused) .nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-pink-light) 30%, white);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-yellow) 30%, white);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-green) 30%, white);
+}
+
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="3"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="3"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="4"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="4"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="5"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="5"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="6"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="6"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="7"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="7"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="8"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="8"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="9"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="9"].nn-selected .nn-navitem-count,
+body:not(.is-focused) .nn-desktop .nn-navitem.nn-folder[data-level="10"].nn-selected .nn-navitem-count,
+.workspace-leaf:not(.mod-active) .nn-desktop .nn-navitem.nn-folder[data-level="10"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-orange) 30%, white);
+}
+
+.nn-file.nn-selected .nn-file-content::before {
+  background-color: var(--pc-blue);
+  box-shadow: none;
+}
+
+.nn-desktop .nn-navitem:not([data-search-match]):hover::after {
+  --pc-fill: var(--pc-orange);
+  background-color: var(--pc-fill);
+  background-image: radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+}
+
+/* Top-level items (vault root, recent files, tags, properties) — light pink + black text */
+.nn-desktop .nn-navitem[data-level="0"]:not([data-search-match]):hover::after {
+  --pc-fill: var(--pc-pink-light);
+}
+
+.nn-desktop .nn-navitem[data-level="0"]:hover .nn-navitem-name,
+.nn-desktop .nn-navitem[data-level="0"]:hover .nn-navitem-icon,
+.nn-desktop .nn-navitem[data-level="0"]:hover .nn-navitem-chevron,
+.nn-desktop .nn-navitem[data-level="0"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-name,
+.nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-icon,
+.nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-chevron,
+.nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-count {
+  color: var(--pc-yellow-text);
+}
+
+.nn-desktop .nn-navitem[data-level="0"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem[data-level="0"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-pink-light) 30%, white);
+}
+
+/* Level 1 folders — yellow gradient + black text */
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:not([data-search-match]):hover::after {
+  --pc-fill: var(--pc-yellow);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:hover .nn-navitem-name,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:hover .nn-navitem-icon,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:hover .nn-navitem-chevron,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-name,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-icon,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-chevron,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-count {
+  color: var(--pc-yellow-text);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="1"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem.nn-folder[data-level="1"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-yellow) 30%, white);
+}
+
+/* Level 2 folders — green gradient + white text */
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:not([data-search-match]):hover::after {
+  --pc-fill: var(--pc-green);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:hover .nn-navitem-name,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:hover .nn-navitem-icon,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:hover .nn-navitem-chevron,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-name,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-icon,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-chevron,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-count {
+  color: var(--pc-on-color);
+}
+
+.nn-desktop .nn-navitem.nn-folder[data-level="2"]:hover .nn-navitem-count,
+.nn-desktop .nn-navitem.nn-folder[data-level="2"].nn-selected .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-green) 30%, white);
+}
+
+/* Generic hover text color (white) for levels without black text */
+.nn-desktop .nn-navitem:hover .nn-navitem-name,
+.nn-desktop .nn-navitem:hover .nn-navitem-icon,
+.nn-desktop .nn-navitem:hover .nn-navitem-chevron,
+.nn-desktop .nn-navitem:hover .nn-navitem-count {
+  color: var(--pc-on-color);
+}
+
+/* Generic hover count pill (orange) for levels without own pill */
+.nn-desktop .nn-navitem:hover .nn-navitem-count {
+  background: color-mix(in srgb, var(--pc-orange) 30%, white);
+}
+
+/* Row hover is painted on the content box, not an overlay: an overlay
+ * would need the text lifted above it, and giving the row's children
+ * position:relative re-parents the absolutely positioned quick-action
+ * buttons, which knocks them out of place. */
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-content {
+  background-color: var(--pc-orange);
+  border-radius: var(--nn-theme-file-border-radius);
+}
+
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-name,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-preview,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-date,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-parent-folder,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-name-suffix,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-extension-text,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-extension-icon {
+  color: var(--pc-on-color);
+}
+
+.nn-file.nn-selected .nn-file-extension-text,
+.nn-file.nn-selected .nn-file-extension-icon {
+  color: var(--pc-on-color);
+}
+
+.nn-navitem-content,
+.nn-file {
+  background: transparent;
+}
+
+/* Vault Dashboard X updates a large paint surface beside the translucent
+ * sidebars. Chromium may then reuse damaged transparent tiles, leaving old
+ * hover rows (and even DevTools) visible. While the view is mounted, give the
+ * renderer one opaque root surface that deterministically clears old frames. */
+body:has(.workspace-leaf-content[data-type='vault-dashboard-x-view']) .app-container {
+  background: var(--pc-solid) !important;
+}
+
+body:has(.workspace-leaf-content[data-type='vault-dashboard-x-view']) .app-container::before {
+  display: none;
+}
+
+/* Quick actions read white only on the colored rows */
+.nn-desktop .nn-file:hover .nn-quick-actions-panel,
+.nn-file.nn-selected .nn-quick-actions-panel {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.nn-desktop .nn-file:hover .nn-quick-action-item,
+.nn-file.nn-selected .nn-quick-action-item {
+  color: var(--pc-on-color);
+}
+
+.nn-desktop .nn-file:hover .nn-quick-action-separator,
+.nn-file.nn-selected .nn-quick-action-separator {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* NN pins 34px minimum width on header buttons; six of them overflow a
+ * narrow pane and overlap. Let them compress instead. */
+.nn-pane-header .nn-header-actions button.nn-icon-button {
+  min-width: 24px;
+  padding: 0 3px;
+  flex: 0 0 auto;
+}
+
+.nn-pane-header .nn-header-actions {
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.nn-pane-header {
+  border: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+}
+
+.nn-split-container > .nn-list-pane {
+  border: none;
+}
+
+/* =====================================================================
+ * 13  Callouts, revisited
+ *
+ * Type is carried by the header bar only: blue by default, orange for
+ * the warning family, green for the tip family. The body is a light
+ * wash so the page still reads through it, outlined in the header's own
+ * color.
+ *
+ * The outline is an inset shadow, not a border: the container clips to
+ * its radius, so a border would inset the body relative to the header
+ * and double up at the seam.
+ * ===================================================================== */
+
+body {
+  --pc-callout-head: var(--pc-blue);
+  --pc-callout-body: rgba(255, 255, 255, 0.55);
+  --pc-callout-head-text: var(--pc-on-color);
+  --pc-callout-green: hsl(152, 55%, 42%);
+
+  --callout-radius: var(--pc-radius-lg);
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0;
+  --callout-blend-mode: normal;
+  --callout-title-padding: 10px 14px;
+  --callout-content-padding: 10px 14px;
+}
+
+.theme-dark {
+  --pc-callout-body: rgba(255, 255, 255, 0.035);
+  --pc-callout-green: hsl(152, 50%, 46%);
+}
+
+.callout[data-callout='warning'],
+.callout[data-callout='caution'],
+.callout[data-callout='attention'],
+.callout[data-callout='danger'],
+.callout[data-callout='error'],
+.callout[data-callout='fail'],
+.callout[data-callout='missing'],
+.callout[data-callout='bug'],
+.callout[data-callout='important'] {
+  --pc-callout-head: var(--pc-orange);
+}
+
+.callout[data-callout='info'],
+.callout[data-callout='tip'],
+.callout[data-callout='hint'],
+.callout[data-callout='success'],
+.callout[data-callout='check'],
+.callout[data-callout='done'] {
+  --pc-callout-head: var(--pc-callout-green);
+}
+
+.callout {
+  background: transparent;
+  border: none;
+  border-radius: var(--callout-radius);
+  box-shadow: var(--pc-outline);
+  overflow: hidden;
+  padding: 0;
+}
+
+.callout .callout-title {
+  --pc-fill: var(--pc-callout-head);
+  background-color: var(--pc-fill);
+  background-image:
+    radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+  color: var(--pc-callout-head-text);
+  border: none;
+  box-shadow: none;
+  padding: var(--callout-title-padding);
+}
+
+.callout .callout-title-inner,
+.callout .callout-icon,
+.callout .callout-icon svg,
+.callout .callout-fold,
+.callout .callout-fold svg {
+  color: var(--pc-callout-head-text);
+}
+
+.callout .callout-content {
+  background-color: var(--pc-callout-body);
+  box-shadow: inset 0 0 0 1px var(--pc-callout-head);
+  border: none;
+  padding: var(--callout-content-padding);
+}
+
+/* =====================================================================
+ * 14  Vault switcher
+ *
+ * A full-bleed bottom bar, not a line. As a line it could not do its
+ * second job: the file list scrolls right up to it, and Notebook
+ * Navigator's pane divider runs down through the switcher's side
+ * margins, so rows showed through and the two rules crossed. The bar is
+ * near-opaque and spans the full sidebar width, so it masks both; the
+ * fading rule rides on its top edge.
+ * ===================================================================== */
+
+.workspace-sidedock-vault-profile {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0 8px;
+  padding: 8px;
+  overflow: visible;
+}
+
+.workspace-sidedock-vault-profile::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -8px;
+  height: auto;
+  width: auto;
+  pointer-events: none;
+  background-color: rgba(var(--pc-tint), 0.94);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pc-line) 18%,
+    var(--pc-line) 82%,
+    transparent 100%
+  );
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .workspace-sidedock-vault-profile::before {
+  background-color: rgba(var(--pc-tint), 0.96);
+}
+
+.nn-split-container,
+.nn-split-container > .nn-nav-pane,
+.nn-split-container > .nn-list-pane {
+  z-index: 0;
+}
+
+/* =====================================================================
+ * 15  Notebook Navigator: pills and quick actions
+ *
+ * Both are opaque on purpose. A translucent panel lets a long title
+ * bleed through and collide with the icons; a translucent pill on a
+ * saturated row loses its edge. The fills are pre-composited with
+ * color-mix so they read like the translucent version but actually
+ * cover what is behind them.
+ * ===================================================================== */
+
+.nn-desktop .nn-file:hover .nn-quick-actions-panel,
+.nn-file.nn-selected .nn-quick-actions-panel {
+  background: color-mix(in srgb, hsl(0, 0%, 100%) 18%, var(--pc-blue));
+  border-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-quick-actions-panel {
+  background: color-mix(in srgb, hsl(0, 0%, 100%) 18%, var(--pc-orange));
+}
+
+.theme-dark .nn-desktop .nn-file:hover .nn-quick-actions-panel,
+.theme-dark .nn-file.nn-selected .nn-quick-actions-panel {
+  background: color-mix(in srgb, hsl(0, 0%, 0%) 12%, var(--pc-blue));
+}
+
+.theme-dark .nn-desktop .nn-file:not(.nn-selected):hover .nn-quick-actions-panel {
+  background: color-mix(in srgb, hsl(0, 0%, 0%) 12%, var(--pc-orange));
+}
+
+.nn-desktop .nn-file:hover .nn-quick-action-item,
+.nn-file.nn-selected .nn-quick-action-item {
+  color: var(--pc-on-color);
+}
+
+.nn-desktop .nn-file:hover .nn-quick-action-separator,
+.nn-file.nn-selected .nn-quick-action-separator {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Tag pills: one fill per row state, never a border. NN resolves pill
+ * borders through --nn-file-pill-border-color-resolved, so clearing
+ * border alone leaves a ring. */
+.nn-file .nn-file-tag,
+.nn-file .nn-file-tag.nn-file-property {
+  background-color: var(--pc-blue);
+  color: var(--pc-on-color);
+  border: none;
+  box-shadow: none;
+  --nn-file-pill-border-color-resolved: transparent;
+}
+
+.nn-file .nn-file-tag *,
+.nn-file .nn-file-tag.nn-file-property * {
+  color: var(--pc-on-color);
+}
+
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-tag,
+.nn-desktop .nn-file:not(.nn-selected):hover .nn-file-tag.nn-file-property {
+  background-color: color-mix(in srgb, hsl(0, 0%, 100%) 30%, var(--pc-orange));
+}
+
+.nn-file.nn-selected .nn-file-tag,
+.nn-file.nn-selected .nn-file-tag.nn-file-property {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+body {
+  --nn-theme-file-selected-tag-border-color: transparent;
+  --nn-theme-file-selected-property-border-color: transparent;
+}
+
+/* =====================================================================
+ * 16  Type: CJK stacks, lists, quotes, footnotes, marks
+ *
+ * The stacks are deliberately generic — a published theme should not
+ * name fonts the reader does not have. Latin faces come first so they
+ * win for shared glyphs (digits, punctuation, Latin letters); the CJK
+ * face only fills what the Latin face lacks. The reverse order makes
+ * Latin text render in the CJK face's Latin glyphs, which sit on a
+ * different baseline and are usually a weight heavier.
+ * ===================================================================== */
+
+body {
+  --font-text-theme:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC',
+    'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+
+  --font-interface-theme:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Source Han Sans SC',
+    'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+
+  --font-monospace-theme:
+    'JetBrains Mono', 'SF Mono', Menlo, Consolas,
+    'Sarasa Mono SC', 'Noto Sans Mono CJK SC', monospace;
+
+  /* Only features that are safe across CJK faces. Stylistic sets are
+   * left alone: they are remapped per font, and enabling one blindly
+   * shrinks capitals in some CJK variable fonts. */
+  --font-features: 'liga', 'calt', 'kern';
+}
+
+body,
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-feature-settings: var(--font-features);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls do not inherit font-feature-settings — the UA stylesheet
+ * resets their font shorthand, which drops inherited OpenType features. */
+select,
+input,
+textarea,
+button,
+.dropdown {
+  font-feature-settings: var(--font-features);
+}
+
+/* Mixed CJK/Latin runs read better with a hair of tracking on Latin and
+ * none on CJK. `font-variant-east-asian: proportional-width` keeps Latin
+ * punctuation from being padded to a full-width cell. */
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  font-variant-east-asian: proportional-width;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: normal;
+}
+
+/* Headings in CJK need less line-height than the 1.7 body value and a
+ * touch of negative tracking so the glyphs do not look loose. */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.inline-title,
+.HyperMD-header {
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* ---------- Lists ---------- */
+
+body {
+  --list-indent: 1.8em;
+  --list-indent-editing: 1.8em;
+  --list-spacing: 0.15em;
+  --list-marker-color: var(--pc-ink-faint);
+  --list-marker-color-hover: var(--pc-ink-muted);
+  --list-bullet-size: 0.32em;
+  --list-bullet-radius: 50%;
+}
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: var(--list-indent);
+}
+
+.markdown-rendered li + li {
+  margin-top: var(--list-spacing);
+}
+
+/* Nested lists tighten up: at depth the spacing reads as a gap, not
+ * as separation. */
+.markdown-rendered li > ul,
+.markdown-rendered li > ol {
+  margin-top: var(--list-spacing);
+  margin-bottom: 0;
+}
+
+/* A paragraph inside a list item should not inherit paragraph spacing */
+.markdown-rendered li > p {
+  margin: 0;
+}
+
+.markdown-rendered li > p + p {
+  margin-top: var(--p-spacing);
+}
+
+.markdown-rendered ul > li::marker {
+  color: var(--list-marker-color);
+}
+
+.markdown-rendered ol > li::marker {
+  color: var(--list-marker-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Task lists */
+.markdown-rendered .task-list-item {
+  padding-inline-start: 0;
+}
+
+.markdown-rendered .task-list-item-checkbox {
+  margin-inline-end: 0.5em;
+  vertical-align: middle;
+}
+
+.markdown-rendered .task-list-item.is-checked {
+  color: var(--checklist-done-color);
+}
+
+/* ---------- Quotes ---------- */
+
+blockquote,
+.markdown-rendered blockquote {
+  margin: var(--p-spacing) 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  background: transparent;
+  color: var(--blockquote-color);
+  font-style: normal;
+}
+
+.markdown-rendered blockquote p:first-child {
+  margin-top: 0;
+}
+
+.markdown-rendered blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Marks and footnotes ---------- */
+
+.markdown-rendered mark,
+.cm-highlight {
+  background: var(--text-highlight-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.markdown-rendered sup.footnote-ref,
+.markdown-rendered .footnote-ref a {
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  color: var(--link-color);
+  text-decoration: none;
+  padding: 0 0.15em;
+}
+
+.markdown-rendered .footnotes {
+  font-size: 0.9em;
+  color: var(--pc-ink-muted);
+  border-top: none;
+  margin-top: 2.4em;
+  padding-top: 1.2em;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+.markdown-rendered .footnote-backref {
+  color: var(--pc-ink-faint);
+  text-decoration: none;
+}
+
+/* ---------- Misc inline ---------- */
+
+.markdown-rendered abbr {
+  text-decoration: underline dotted var(--pc-ink-faint);
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered del,
+.markdown-rendered s {
+  color: var(--pc-ink-faint);
+}
+
+.markdown-rendered sub,
+.markdown-rendered sup {
+  line-height: 0;
+}
+
+/* Links: the underline appears on hover and is offset so CJK glyphs,
+ * which sit lower than Latin, are not crossed by it. */
+.markdown-rendered a,
+.cm-link,
+.cm-hmd-internal-link {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+/* NN keeps a row selected when the pane loses focus, but switches every
+ * selected-* token to its selected-inactive-* twin. Those were unset, so
+ * the pill fell back to a transparent/dark fill the moment focus moved to
+ * the editor. NN's own pill rules carry five classes of specificity, so the
+ * fix has to go through the tokens, not a plain background rule. */
+body {
+  --nn-theme-file-selected-inactive-tag-bg: rgba(255, 255, 255, 0.24);
+  --nn-theme-file-selected-inactive-tag-color: var(--pc-on-color);
+  --nn-theme-file-selected-inactive-tag-border-color: transparent;
+  --nn-theme-file-selected-inactive-property-bg: rgba(255, 255, 255, 0.24);
+  --nn-theme-file-selected-inactive-property-color: var(--pc-on-color);
+  --nn-theme-file-selected-inactive-property-border-color: transparent;
+
+  --nn-theme-navitem-selected-inactive-count-bg: color-mix(in srgb, var(--pc-orange) 30%, white);
+  --nn-theme-navitem-selected-inactive-count-color: var(--pc-on-color);
+}
+
+/* The body's inset outline is a square rectangle, but the container
+ * clips to a radius — at the bottom corners the green line ran straight
+ * on while the clip curved away, so the frame looked broken. Round the
+ * body's bottom corners to match, and drop the container's own grey
+ * outline: the header and body now cover the whole box, and two frames
+ * in different colors diverge at exactly those corners. */
+.callout {
+  box-shadow: none;
+}
+
+.callout .callout-content {
+  border-bottom-left-radius: var(--callout-radius);
+  border-bottom-right-radius: var(--callout-radius);
+}
+
+/* =====================================================================
+ * Live-preview code blocks
+ *
+ * In source mode `.HyperMD-codeblock` is a *per-line* class, so the
+ * radius, outline, and padding meant for the block were being drawn
+ * around every single line. The block has to be assembled from its
+ * lines: side borders on all of them, top/bottom borders and the
+ * corner radii only on the first and last.
+ * ===================================================================== */
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background: var(--code-background);
+  border-radius: 0;
+  box-shadow: none;
+  border-left: 1px solid var(--pc-line);
+  border-right: 1px solid var(--pc-line);
+  border-top: none;
+  border-bottom: none;
+  padding-left: 0.8em;
+  padding-right: 0.8em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top: 1px solid var(--pc-line);
+  border-top-left-radius: var(--code-radius);
+  border-top-right-radius: var(--code-radius);
+  padding-top: 0.35em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--pc-line);
+  border-bottom-left-radius: var(--code-radius);
+  border-bottom-right-radius: var(--code-radius);
+  padding-bottom: 0.35em;
+}
+
+/* Inline code only — never the code element inside a fenced block, which
+ * would double the background and add padding mid-line. */
+.markdown-rendered code:not(pre code),
+.cm-inline-code:not(.cm-formatting) {
+  background: var(--code-background);
+  border-radius: var(--radius-s);
+  padding: 0.12em 0.35em;
+}
+
+.markdown-rendered pre > code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Reading view keeps a single box around the whole block */
+.markdown-rendered pre {
+  padding: 0.8em 1em;
+  border-radius: var(--code-radius);
+  box-shadow: var(--pc-outline);
+  background: var(--code-background);
+}
+
+/* =====================================================================
+ * Tables
+ *
+ * Blue header band, horizontal rules only. Vertical grid lines and an
+ * outer frame make a dense CJK table read as a spreadsheet; dropping
+ * them lets the columns breathe and puts the emphasis on the header.
+ * ===================================================================== */
+
+body {
+  --table-width: 100%;
+  --table-header-background: var(--pc-blue);
+  --table-header-background-hover: var(--pc-blue);
+  --table-header-border-color: transparent;
+  --table-header-color: var(--pc-on-color);
+  --table-header-weight: 600;
+  --table-line-height: 1.6;
+  --table-text-size: 0.95em;
+  --table-column-max-width: none;
+  --table-border-width: 0px;
+  --table-border-color: transparent;
+  --table-row-background-hover: rgba(var(--pc-tint), 0.5);
+  --table-row-alt-background: transparent;
+  --table-cell-padding: 0.5em 0.8em;
+  --table-selection: hsla(209, 88%, 54%, 0.14);
+}
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 table {
+  width: var(--table-width);
+  border-collapse: collapse;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  font-size: var(--table-text-size);
+  line-height: var(--table-line-height);
+}
+
+.markdown-rendered thead,
+.markdown-source-view.mod-cm6 thead {
+  --pc-fill: var(--pc-blue);
+  background-color: var(--pc-fill);
+  background-image:
+    radial-gradient(
+      130% 200% at 92% 45%,
+      color-mix(in srgb, white var(--pc-bloom-light), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      70% 150% at 58% 8%,
+      color-mix(in srgb, white var(--pc-bloom-light-soft), var(--pc-fill)) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      110% 190% at 12% 78%,
+      color-mix(in srgb, black var(--pc-bloom-dark), var(--pc-fill)) 0%,
+      transparent 100%
+    );
+}
+
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 th {
+  background: transparent;
+  color: var(--table-header-color);
+  font-weight: var(--table-header-weight);
+  text-align: center;
+  border: none;
+  padding: var(--table-cell-padding);
+}
+
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 td {
+  border: none;
+  border-bottom: 1px solid var(--pc-line);
+  padding: var(--table-cell-padding);
+  vertical-align: top;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: 1px solid var(--pc-line);
+}
+
+.markdown-rendered tbody tr:hover td {
+  background: var(--table-row-background-hover);
+}
+
+/* Numbers line up column-wise */
+.markdown-rendered td,
+.markdown-rendered th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 表头居中；正文列保持各自的对齐（Markdown 的 :--- / :---: 语法仍生效）。
+ * Obsidian 会把列对齐写成 th/td 的行内 style，行内优先级高于样式表，
+ * 所以显式声明了对齐的列不受这条影响——只有未声明的列会居中。 */
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 th {
+  text-align: center;
+}
+
+/* 强制所有表头居中，压过 Obsidian 为列对齐语法写下的行内 style */
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 th,
+.markdown-rendered thead th,
+.markdown-source-view.mod-cm6 thead th {
+  text-align: center !important;
+}
+
+/* =====================================================================
+ * Links in red
+ *
+ * Covers rendered links, live-preview link tokens, and the unresolved
+ * state. Internal links are the common case in a vault, so they get the
+ * full-strength red; unresolved ones stay red but lighter, otherwise a
+ * missing note reads the same as an existing one.
+ * ===================================================================== */
+
+body {
+  --pc-red: hsl(0, 72%, 50%);
+  --pc-red-hi: hsl(0, 76%, 58%);
+  --pc-red-faint: hsl(0, 45%, 68%);
+
+  --link-color: var(--pc-red);
+  --link-color-hover: var(--pc-red-hi);
+  --link-external-color: var(--pc-red);
+  --link-external-color-hover: var(--pc-red-hi);
+  --link-unresolved-color: var(--pc-red-faint);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-color: var(--pc-red-faint);
+}
+
+.theme-dark {
+  --pc-red: hsl(0, 78%, 66%);
+  --pc-red-hi: hsl(0, 82%, 74%);
+  --pc-red-faint: hsl(0, 40%, 54%);
+}
+
+.markdown-rendered a,
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.internal-link,
+.external-link,
+.cm-link,
+.cm-url,
+.cm-hmd-internal-link,
+.cm-hmd-internal-link .cm-underline,
+.cm-formatting-link,
+.cm-link-alias,
+.cm-s-obsidian .cm-hmd-internal-link {
+  color: var(--pc-red);
+}
+
+.markdown-rendered a:hover,
+.internal-link:hover,
+.external-link:hover,
+.cm-hmd-internal-link:hover {
+  color: var(--pc-red-hi);
+}
+
+.markdown-rendered a.internal-link.is-unresolved,
+.internal-link.is-unresolved {
+  color: var(--pc-red-faint);
+}
+
+/* =====================================================================
+ * Highlights as pink pills
+ *
+ * `==text==` only. CSS cannot match a text pattern such as quoted
+ * content — it selects elements, and quotation marks produce no element.
+ * A regex-highlighting plugin can wrap matches; the pill styling below
+ * is reused for those via .pc-pill.
+ * ===================================================================== */
+
+body {
+  --pc-pink: hsl(336, 80%, 92%);
+  --pc-pink-ink: hsl(336, 62%, 38%);
+}
+
+.theme-dark {
+  --pc-pink: hsla(336, 60%, 62%, 0.22);
+  --pc-pink-ink: hsl(336, 70%, 78%);
+}
+
+.markdown-rendered mark,
+.cm-highlight,
+.pc-pill {
+  background: var(--pc-pink);
+  color: var(--pc-pink-ink);
+  border-radius: var(--pc-radius);
+  padding: 0.08em 0.4em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* =====================================================================
+ * Inline code in pink
+ *
+ * `code` spans, not fenced blocks — those keep the neutral code surface.
+ * Highlights go back to the yellow wash: two different meanings sharing
+ * one color would make `path.docx` and ==emphasis== indistinguishable.
+ * ===================================================================== */
+
+.markdown-rendered code:not(pre code),
+.cm-inline-code:not(.cm-formatting) {
+  background: var(--pc-pink);
+  color: var(--pc-pink-ink);
+  border-radius: var(--pc-radius);
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The backticks themselves, visible when the cursor is on the line */
+.cm-inline-code.cm-formatting {
+  background: var(--pc-pink);
+  color: var(--pc-pink-ink);
+  opacity: 0.5;
+}
+
+.markdown-rendered mark,
+.cm-highlight {
+  background: var(--text-highlight-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0.2em;
+}
+
+/* 粉底加深：92% 亮度在半透明白底上几乎看不出来，压到 86% 并提高饱和度 */
+body {
+  --pc-pink: hsl(336, 92%, 86%);
+  --pc-pink-ink: hsl(336, 68%, 32%);
+}
+
+.theme-dark {
+  --pc-pink: hsla(336, 70%, 60%, 0.32);
+  --pc-pink-ink: hsl(336, 78%, 82%);
+}
+
+/* 行内代码上粉：表格里生效、正文没生效，说明两条渲染路径命中的选择器
+ * 不同——表格走的是渲染后的 <code>，正文在实时预览里是 CodeMirror 的
+ * token span。这里把两条路径都写死，并覆盖标题、列表、引用、callout
+ * 等所有容器内的行内代码。 */
+
+.markdown-rendered code:not(pre code),
+.markdown-preview-view code:not(pre code),
+.markdown-source-view.mod-cm6 .cm-inline-code,
+.cm-s-obsidian .cm-inline-code,
+span.cm-inline-code {
+  background: var(--pc-pink) !important;
+  color: var(--pc-pink-ink) !important;
+  border-radius: var(--pc-radius);
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 反引号本身淡化，但底色要连成一片，否则一段代码会被切成三块 */
+.markdown-source-view.mod-cm6 .cm-inline-code.cm-formatting,
+.cm-s-obsidian .cm-inline-code.cm-formatting {
+  background: var(--pc-pink) !important;
+  color: var(--pc-pink-ink) !important;
+  opacity: 0.55;
+  padding-left: 0.2em;
+  padding-right: 0.2em;
+}
+
+/* 围栏代码块内部不参与 */
+.markdown-rendered pre code,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-inline-code {
+  background: transparent !important;
+  color: var(--code-normal) !important;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* 标签栏底部留白：标签紧贴分隔线，活动标签的圆角和线粘在一起。
+ * 用 padding-bottom 而不是给标签加 margin —— 分隔线是画在容器
+ * background-position: bottom 上的，加内边距会把线推到留白之下，
+ * 线的位置不变，只是标签往上抬。 */
+.workspace-tab-header-container,
+.mod-root .workspace-tab-header-container {
+  padding-bottom: 6px;
+}
+
+/* 图标按钮不要边框
+ * 通用 button 规则给了半透明底 + 1px 描边，那是给「有文字的按钮」设计的。
+ * 页头的前进/后退、阅读模式、更多操作都是 button 元素，于是也被套上了框。
+ * .clickable-icon 那条只声明了颜色和圆角，没声明 background/box-shadow，
+ * 这两项就继续由 button 规则决定——补上即可。 */
+.clickable-icon,
+button.clickable-icon,
+.view-header .clickable-icon,
+.view-actions .clickable-icon,
+.workspace-tab-header .clickable-icon,
+.nav-buttons-container .clickable-icon,
+.side-dock-ribbon-action,
+.workspace-tab-header-inner-close-button,
+.workspace-tab-header-new-tab,
+.sidebar-toggle-button {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.clickable-icon:hover,
+button.clickable-icon:hover,
+.view-header .clickable-icon:hover,
+.view-actions .clickable-icon:hover {
+  background: rgba(var(--pc-tint), 0.5);
+  box-shadow: none;
+  border: none;
+}
+
+/* 路径栏与正文之间不画线：正文区顶边那条渐隐线紧贴在页头下方，
+ * 和标签栏底部那条只隔一个页头的高度，两条平行线太密。 */
+.workspace-leaf-content[data-type='markdown'] > .view-content {
+  background-image: none;
+}
+
+/* 底栏右侧溢出：之前靠 inset: -8px 抵消切换器自身的左右外边距来做满宽，
+ * 但那假设了外边距两侧都恰好 8px、且父容器边界就是侧边栏边界。实测右侧
+ * 多出一截，盖到了编辑区。
+ * 改成外边距归零、用内边距把内容推进来，底栏水平方向就贴着父容器边界，
+ * 不再依赖任何抵消计算。 */
+.workspace-sidedock-vault-profile {
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.workspace-sidedock-vault-profile::before {
+  inset: -8px 0;
+}
+
+/* Callout 标题默认加粗 */
+.callout .callout-title,
+.callout .callout-title-inner,
+.markdown-rendered .callout .callout-title-inner {
+  font-weight: 700;
+}
+
+/* 属性名去框：属性名是 input 元素，被通用 input 规则套上了半透明底 +
+ * 1px 描边。它在阅读状态下更像标签而不是输入框，聚焦时才需要边界。 */
+.metadata-property-key,
+.metadata-property-key input,
+.metadata-property-key-input,
+.metadata-property-key .metadata-property-key-input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+}
+
+.metadata-property-key-input:hover {
+  background: rgba(var(--pc-tint), 0.4);
+  box-shadow: none;
+}
+
+.metadata-property-key-input:focus {
+  background: rgba(var(--pc-tint), 0.5);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* 属性名悬停也不要底和框 */
+.metadata-property-key-input:hover,
+.metadata-property-key:hover .metadata-property-key-input {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+/* 标签式属性值：红底白字圆角，无描边 */
+.metadata-property[data-property-key='tags'] .multi-select-pill,
+.metadata-property[data-property-key='tags'] .multi-select-pill-content,
+.metadata-property[data-property-key='tags'] .multi-select-pill.multi-select-pill-content {
+  background: var(--pc-red);
+  color: var(--pc-on-color);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--pc-radius);
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill .multi-select-pill-content,
+.metadata-property[data-property-key='tags'] .multi-select-pill a,
+.metadata-property[data-property-key='tags'] .multi-select-pill span {
+  color: var(--pc-on-color);
+}
+
+/* 删除按钮跟着转白，红底上默认的深色叉看不清 */
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button,
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button svg {
+  color: var(--pc-on-color);
+  opacity: 0.75;
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 文字被削：上一条把红底和圆角同时给了外层 pill 和内层 content。
+ * 内层带 overflow: hidden，圆角一加，四角就把字形切掉，中文字面比
+ * 西文高，切得更明显。底色只由外层负责，内层恢复透明、不裁剪。 */
+.metadata-property[data-property-key='tags'] .multi-select-pill {
+  padding: 0.1em 0.5em;
+  line-height: 1.5;
+  overflow: visible;
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill-content,
+.metadata-property[data-property-key='tags'] .multi-select-pill .multi-select-pill-content {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: inherit;
+}
+
+/* =====================================================================
+ * 别名属性：柠檬黄底黑字
+ *
+ * 和标签用同一套 pill 结构，只是换色。底色只画在外层，内层保持透明、
+ * overflow: visible —— 内层带 overflow: hidden，一旦给它圆角就会裁掉
+ * 自己的字形。
+ * ===================================================================== */
+
+body {
+  --pc-lemon: hsl(52, 96%, 62%);
+  --pc-lemon-ink: hsl(0, 0%, 12%);
+}
+
+.theme-dark {
+  --pc-lemon: hsl(52, 88%, 58%);
+  --pc-lemon-ink: hsl(0, 0%, 10%);
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill {
+  background: var(--pc-lemon);
+  color: var(--pc-lemon-ink);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--pc-radius);
+  padding: 0.1em 0.5em;
+  line-height: 1.5;
+  overflow: visible;
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill-content,
+.metadata-property[data-property-key='aliases'] .multi-select-pill .multi-select-pill-content,
+.metadata-property[data-property-key='aliases'] .multi-select-pill a,
+.metadata-property[data-property-key='aliases'] .multi-select-pill span {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: inherit;
+  color: var(--pc-lemon-ink);
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill-remove-button,
+.metadata-property[data-property-key='aliases'] .multi-select-pill-remove-button svg {
+  color: var(--pc-lemon-ink);
+  opacity: 0.6;
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill-remove-button:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* 字重看起来偏细：独立版设了 -webkit-font-smoothing: antialiased。
+ * 在 macOS 上这会关掉次像素渲染（subpixel-antialiased），改用灰度
+ * 抗锯齿，笔画大约细掉半个像素——中文笔画密，差异更明显。
+ * Primary 没有设这一项，走系统默认，所以看着更厚实。改回 auto。 */
+body,
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* 强调色按钮悬停：保持蓝底白字。
+ * .metadata-add-button 不带 .mod-cta 类，悬停时只命中通用 button:hover，
+ * 于是换成了半透明白底、文字也回落到默认深色。 */
+body button.mod-cta:hover,
+body .mod-cta:hover,
+body input[type='submit']:hover,
+body .metadata-add-button:hover,
+body .metadata-properties-heading .metadata-add-button:hover {
+  --pc-fill: var(--pc-blue-lo);
+  background-color: var(--pc-fill);
+  color: var(--pc-on-color);
+  box-shadow: none;
+  border: none;
+}
+
+body button.mod-cta:hover *,
+body .mod-cta:hover *,
+body .metadata-add-button:hover * {
+  color: var(--pc-on-color);
+}
+
+/* =====================================================================
+ * 列表型属性的通用 pill
+ *
+ * tags / aliases / cssclasses 以及任何自定义列表属性用的都是同一个
+ * .multi-select-pill 控件。先给所有 pill 一个中性底，tags 和 aliases
+ * 的专属配色写在后面覆盖它——这样新增自定义属性时不会又变成裸文字。
+ * ===================================================================== */
+
+.metadata-property .multi-select-pill {
+  background: rgba(var(--pc-tint), 0.55);
+  color: var(--pc-ink);
+  border: none;
+  box-shadow: var(--pc-outline);
+  border-radius: var(--pc-radius);
+  padding: 0.1em 0.5em;
+  line-height: 1.5;
+  overflow: visible;
+}
+
+.metadata-property .multi-select-pill-content {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: inherit;
+}
+
+.metadata-property .multi-select-pill-remove-button {
+  opacity: 0.55;
+}
+
+.metadata-property .multi-select-pill-remove-button:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* 专属配色重新声明一次，确保排在通用 pill 之后 */
+.metadata-property[data-property-key='tags'] .multi-select-pill {
+  background: var(--pc-red);
+  color: var(--pc-on-color);
+  box-shadow: none;
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill-content,
+.metadata-property[data-property-key='tags'] .multi-select-pill a,
+.metadata-property[data-property-key='tags'] .multi-select-pill span,
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button,
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button svg {
+  color: var(--pc-on-color);
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill-remove-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill {
+  background: var(--pc-lemon);
+  color: var(--pc-lemon-ink);
+  box-shadow: none;
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill-content,
+.metadata-property[data-property-key='aliases'] .multi-select-pill a,
+.metadata-property[data-property-key='aliases'] .multi-select-pill span,
+.metadata-property[data-property-key='aliases'] .multi-select-pill-remove-button,
+.metadata-property[data-property-key='aliases'] .multi-select-pill-remove-button svg {
+  color: var(--pc-lemon-ink);
+}
+
+/* 通用 pill 换浅草绿、去描边（tags 红、aliases 黄的专属配色不受影响） */
+body {
+  --pc-grass: hsl(96, 62%, 78%);
+  --pc-grass-ink: hsl(96, 55%, 22%);
+}
+
+.theme-dark {
+  --pc-grass: hsla(96, 45%, 55%, 0.3);
+  --pc-grass-ink: hsl(96, 55%, 78%);
+}
+
+.metadata-property .multi-select-pill {
+  background: var(--pc-grass);
+  color: var(--pc-grass-ink);
+  box-shadow: none;
+  border: none;
+}
+
+.metadata-property .multi-select-pill-content,
+.metadata-property .multi-select-pill span {
+  color: inherit;
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill {
+  background: var(--pc-red);
+  color: var(--pc-on-color);
+}
+
+.metadata-property[data-property-key='aliases'] .multi-select-pill {
+  background: var(--pc-lemon);
+  color: var(--pc-lemon-ink);
+}
+
+/* 属性值输入框去框：数字、文本、日期的值都是 input，被通用 input 规则
+ * 套上了半透明底 + 1px 描边。属性面板里它们应该读作值本身，聚焦时
+ * 才需要边界。 */
+.metadata-property-value input,
+.metadata-property-value .metadata-input,
+.metadata-property-value .metadata-input-longtext,
+.metadata-property-value input[type='text'],
+.metadata-property-value input[type='number'],
+.metadata-property-value input[type='date'],
+.metadata-property-value input[type='datetime-local'],
+.metadata-input-number,
+.metadata-input-text {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.metadata-property-value input:hover,
+.metadata-input-number:hover,
+.metadata-input-text:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.metadata-property-value input:focus,
+.metadata-input-number:focus,
+.metadata-input-text:focus {
+  background: rgba(var(--pc-tint), 0.5);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* 一级、二级标题上色：h2 用表头那个蓝，h1 再深一档 */
+body {
+  --pc-blue-deep: hsl(212, 88%, 34%);
+  --h1-color: var(--pc-blue-deep);
+  --h2-color: var(--pc-blue);
+}
+
+.theme-dark {
+  --pc-blue-deep: hsl(209, 82%, 74%);
+}
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.markdown-source-view.mod-cm6 .cm-header-1,
+.inline-title {
+  color: var(--pc-blue-deep);
+}
+
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2,
+.markdown-source-view.mod-cm6 .cm-header-2 {
+  color: var(--pc-blue);
+}
+
+/* Tooltip 看着不透明的原因不是 alpha 没生效，而是 20px 模糊把背后的
+ * 文字彻底抹成一片均匀色——半透明确实在起作用，但没有任何可辨认的
+ * 结构透出来，视觉上就等于实色。把模糊降到 5px，让背后的层次留下来。 */
+body {
+  --pc-tooltip-bg: hsla(209, 88%, 58%, 0.48);
+  --pc-tooltip-blur: 5px;
+}
+
+/* 再降一档：0.48 的蓝盖在侧边栏那种低对比背景上，透出来的东西本身
+ * 就没什么内容，所以仍读作实色。图 2 之所以明显，是因为它压在正文
+ * 高对比文字上。把 alpha 降到 0.35、模糊降到 2px，任何背景下都能看出
+ * 是透的。 */
+body {
+  --pc-tooltip-bg: hsla(209, 88%, 58%, 0.35);
+  --pc-tooltip-blur: 2px;
+}
+
+/* Tooltip 卡顿与残影
+ *
+ * 残影是上一个 tooltip 的淡出动画还没走完、新的已经出现；卡顿来自
+ * backdrop-filter —— 每个 tooltip 都要新建一个滤镜合成层，在按钮之间
+ * 快速划过时等于连续创建销毁。
+ *
+ * 模糊已经降到 2px，几乎不产生视觉效果，却仍然付全额开销。直接去掉：
+ * 半透明靠 alpha 本身就成立，不需要滤镜。动画一并关掉。
+ */
+.tooltip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 界面闪动：玻璃层用了 contain: paint。它在这里没有必要——那一层是
+ * position: fixed、没有子节点，本来就不会影响外部布局；而 contain
+ * 会让它成为独立的绘制单元，某些 Chromium 版本在其上方有滤镜层出现
+ * 或消失时会整层重绘，表现为闪一下。去掉。 */
+.app-container::before {
+  contain: none;
+}
+
+/* Tooltip 蓝加深：底色亮度 58% → 46%，alpha 提到 0.5。
+ * 之前压在浅色侧边栏上，白字和背景的对比不够。 */
+body {
+  --pc-tooltip-bg: hsla(209, 88%, 46%, 0.5);
+}
+
+/* 活动标签图标在窗口失焦后变黑
+ *
+ * 底色仍是蓝的，说明 .is-active 还在；变黑的是图标本身。Obsidian 对
+ * 未聚焦状态另有一套颜色规则，特异性高于我这条，于是图标回落到默认
+ * 深色，压在蓝底上就成了黑。
+ * 显式覆盖两种状态：只要背景是强调色，前景就必须是 on-color。 */
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:not(.is-focused) .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:not(.is-focused) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:not(.is-focused) .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:not(.is-focused) .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--pc-on-color) !important;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon svg,
+body:not(.is-focused) .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+  color: var(--pc-on-color) !important;
+  stroke: currentColor;
+}
+
+/* 设置界面半透明
+ *
+ * 命令面板（cmd+P）已经是半透毛玻璃，设置面板面积更大、停留更久，
+ * 所以背景比命令面板再稍微实一点，同时保留轻微模糊以融入整体。 */
+body {
+  --pc-settings-bg: rgba(255, 255, 255, 0.92);
+  --pc-settings-blur: 16px;
+}
+
+.theme-dark {
+  --pc-settings-bg: rgba(30, 34, 40, 0.94);
+}
+
+.modal.mod-settings,
+.modal-container .modal.mod-settings {
+  background-color: var(--pc-settings-bg);
+  -webkit-backdrop-filter: blur(var(--pc-settings-blur)) saturate(160%);
+  backdrop-filter: blur(var(--pc-settings-blur)) saturate(160%);
+}
+
+.modal.mod-settings .vertical-tab-header,
+.modal.mod-settings .vertical-tab-content-container,
+.modal.mod-settings .vertical-tab-content,
+.modal.mod-settings .horizontal-tab-content-container,
+.modal.mod-settings .modal-content {
+  background-color: transparent;
+}
+
+/* =====================================================================
+ * Command palette and quick switcher
+ *
+ * Heavier glass than the menus: this panel covers the note, so the
+ * backdrop needs to wash out rather than compete with the list. The
+ * selected row is a soft accent tint with normal text — a solid accent
+ * fill here fights the panel and makes the list read as a form.
+ * ===================================================================== */
+
+body {
+  --pc-prompt-bg: rgba(255, 255, 255, 0.86);
+  --pc-prompt-blur: 40px;
+  --pc-prompt-selected: hsla(209, 88%, 54%, 0.14);
+}
+
+.theme-dark {
+  --pc-prompt-bg: rgba(28, 32, 38, 0.88);
+  --pc-prompt-selected: hsla(209, 88%, 60%, 0.22);
+}
+
+.prompt,
+.suggestion-container,
+.suggestion-popover {
+  background-color: var(--pc-prompt-bg);
+  -webkit-backdrop-filter: blur(var(--pc-prompt-blur)) saturate(160%);
+  backdrop-filter: blur(var(--pc-prompt-blur)) saturate(160%);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: var(--shadow-l);
+}
+
+/* Search field: no box of its own, just a rule under it */
+.prompt-input-container,
+.prompt-input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.prompt-input:focus,
+.prompt-input:hover {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.prompt-input-container {
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+}
+
+.prompt-input::placeholder {
+  color: var(--pc-ink-faint);
+}
+
+/* Rows */
+.suggestion-item,
+.prompt .suggestion-item {
+  border-radius: var(--pc-radius);
+  padding: 0.45em 0.7em;
+  color: var(--text-normal);
+}
+
+.suggestion-item.is-selected,
+.prompt .suggestion-item.is-selected {
+  background: var(--pc-prompt-selected);
+  color: var(--text-normal);
+}
+
+.suggestion-item.is-selected .suggestion-title,
+.suggestion-item.is-selected .suggestion-content {
+  color: var(--text-normal);
+}
+
+.suggestion-note,
+.suggestion-aux,
+.suggestion-flair {
+  color: var(--pc-ink-faint);
+}
+
+/* Footer hints */
+.prompt-instructions {
+  color: var(--pc-ink-faint);
+  border-top: none;
+  background-image: var(--pc-rule-h);
+  background-size: 100% 1px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+.prompt-instruction-command,
+.suggestion-hotkey,
+kbd {
+  background: rgba(var(--pc-tint), 0.6);
+  color: var(--pc-ink-muted);
+  border: none;
+  box-shadow: var(--pc-outline);
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.4em;
+  font-family: var(--font-interface-theme);
+  font-size: 0.85em;
+}
+
+.modal.mod-canvas-help .setting-hotkey {
+  background: color-mix(in srgb, var(--pc-blue-light) 60%, transparent);
+  color: var(--pc-on-color);
+}
+
+/* =====================================================================
+ * Command palette, second pass
+ *
+ * Two things were still off against the reference:
+ *   - the blue focus ring around the search field. It is drawn on
+ *     .prompt-input-container.is-focused, not on the input, so clearing
+ *     the input's own border left it untouched.
+ *   - the hovered row. The reference lifts it into a white pill with a
+ *     hairline and a soft shadow, distinct from the selected row's flat
+ *     blue band, so keyboard position and pointer position stay legible
+ *     at the same time.
+ * ===================================================================== */
+
+.prompt-input-container,
+.prompt-input-container.is-focused,
+.prompt .prompt-input-container,
+.prompt .prompt-input-container.is-focused {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: transparent;
+}
+
+.prompt-input,
+.prompt-input:focus,
+.prompt-input:focus-visible,
+.prompt-input:hover {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+}
+
+.prompt .suggestion-item:hover,
+.suggestion-container .suggestion-item:hover {
+  background: var(--pc-prompt-selected);
+  box-shadow: none;
+  color: var(--text-normal);
+}
+
+/* Keyboard selection uses the same flat blue band as hover */
+.prompt .suggestion-item.is-selected,
+.prompt .suggestion-item.is-selected:hover,
+.suggestion-container .suggestion-item.is-selected,
+.suggestion-container .suggestion-item.is-selected:hover {
+  background: var(--pc-prompt-selected);
+  box-shadow: none;
+  color: var(--text-normal);
+}
+
+/* Close button */
+.prompt .search-input-clear-button,
+.prompt .modal-close-button {
+  color: var(--pc-ink-faint);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.prompt .search-input-clear-button:hover,
+.prompt .modal-close-button:hover {
+  color: var(--pc-ink);
+  background: rgba(var(--pc-tint), 0.5);
+}
+
+/* =====================================================================
+ * Blur the app behind any modal
+ *
+ * The dim layer (.modal-bg) covers the whole window while a modal or the
+ * command palette is open, so the blur belongs there rather than on each
+ * panel. One full-screen filter, created once when the modal opens and
+ * static while it is up — unlike a per-hover tooltip filter, this one
+ * does not re-composite on pointer movement.
+ *
+ * With the backdrop already blurred, the panel itself needs less of its
+ * own: its blur drops so the two do not compound into mud.
+ * ===================================================================== */
+
+body {
+  --pc-modal-backdrop-blur: 14px;
+  --pc-prompt-blur: 12px;
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: blur(var(--pc-modal-backdrop-blur)) saturate(120%);
+  backdrop-filter: blur(var(--pc-modal-backdrop-blur)) saturate(120%);
+}
+
+.theme-dark .modal-bg {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+/* 发光感的来源有两条，都去掉：
+ *
+ * 1. saturate()。它是 vibrancy 配方的一半，会把模糊后的色块推得更艳，
+ *    亮区尤其明显 —— 读起来就是在发光。
+ * 2. 模糊本身会把亮像素向外抹开，面板边缘于是浮起一圈光晕。遮罩压暗
+ *    一档、面板不透明度提高，透进来的亮部就少了。 */
+
+body {
+  --pc-prompt-bg: rgba(255, 255, 255, 0.92);
+}
+
+.theme-dark {
+  --pc-prompt-bg: rgba(28, 32, 38, 0.94);
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(var(--pc-modal-backdrop-blur));
+  backdrop-filter: blur(var(--pc-modal-backdrop-blur));
+}
+
+.theme-dark .modal-bg {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.prompt,
+.suggestion-container,
+.suggestion-popover {
+  -webkit-backdrop-filter: blur(var(--pc-prompt-blur));
+  backdrop-filter: blur(var(--pc-prompt-blur));
+}
+
+.menu,
+.popover.hover-popover {
+  -webkit-backdrop-filter: blur(var(--pc-popup-blur));
+  backdrop-filter: blur(var(--pc-popup-blur));
+}
+
+/* 面板本身不再做半透明和模糊。
+ *
+ * 光晕出在面板自己的 backdrop-filter 上：它采样的是已经被模糊过一遍的
+ * 背景，亮像素被二次抹开，从面板边缘往内渗，看着就是整块在发光。
+ * 背景该糊的已经由 .modal-bg 糊完了，面板改成实色，光就没有来路。
+ * 大范围柔和投影也换成贴边的一档，那种 32px 的散射同样读作辉光。 */
+
+.prompt,
+.suggestion-container,
+.suggestion-popover {
+  background-color: var(--pc-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.theme-dark .prompt,
+.theme-dark .suggestion-container,
+.theme-dark .suggestion-popover {
+  background-color: var(--pc-solid-alt);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* =====================================================================
+ * Command palette, third pass — matching the reference's feel
+ *
+ * Reading the reference again: the background *is* blurred, but it is
+ * not dimmed. Everything stays bright and airy, and the panel is a
+ * translucent veil — the document behind it is visible as soft ghosting,
+ * not covered up.
+ *
+ * That reframes the glow: it was the contrast between an opaque white
+ * panel and a darkened surround. A bright panel ringed by a dark field
+ * always reads as luminous. Removing the dark dim removes the effect,
+ * and the panel can go back to being translucent.
+ *
+ * The panel carries no filter of its own — the blur already happened on
+ * .modal-bg, and stacking a second one is what smeared light in from the
+ * edges before. It just lets the already-blurred backdrop through.
+ * ===================================================================== */
+
+body {
+  --pc-modal-backdrop-blur: 16px;
+  --pc-modal-veil: rgba(255, 255, 255, 0.18);
+  --pc-prompt-bg: rgba(255, 255, 255, 0.78);
+}
+
+.theme-dark {
+  --pc-modal-veil: rgba(0, 0, 0, 0.24);
+  --pc-prompt-bg: rgba(28, 32, 38, 0.82);
+}
+
+.modal-bg {
+  background: var(--pc-modal-veil);
+  -webkit-backdrop-filter: blur(var(--pc-modal-backdrop-blur));
+  backdrop-filter: blur(var(--pc-modal-backdrop-blur));
+}
+
+.prompt,
+.suggestion-container,
+.suggestion-popover {
+  background-color: var(--pc-prompt-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.theme-dark .prompt,
+.theme-dark .suggestion-container,
+.theme-dark .suggestion-popover {
+  background-color: var(--pc-prompt-bg);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 设置界面半透明：比命令面板稍实，减少干扰又保留玻璃质感 */
+.modal.mod-settings,
+.modal-container .modal.mod-settings {
+  background-color: var(--pc-settings-bg);
+}
+
+/* =====================================================================
+ * 背景模糊：从「光晕」调回「毛玻璃」
+ *
+ * 现在这个观感是 bloom，不是高斯模糊，原因有三条，一起作用：
+ *
+ * 1. 半径太大。16px 把文字彻底抹平，只剩下大块亮斑向外扩散。真正的
+ *    毛玻璃仍然保留结构——能看出「那里有一行字」，只是读不出内容。
+ * 2. 白纱盖在模糊结果之上。它抬高整体亮度、压缩暗部，亮区因此吃掉暗
+ *    区，正是发光的成因。
+ * 3. 饱和度没有压。界面里那些高饱和的蓝色块（选中行、标签页）被糊开
+ *    后，色相不变、面积暴涨，就成了彩色光晕。
+ *
+ * 对应处理：半径减半、白纱几乎去掉、饱和度压到 70%。
+ * ===================================================================== */
+
+body {
+  --pc-modal-backdrop-blur: 8px;
+  --pc-modal-veil: rgba(255, 255, 255, 0.05);
+}
+
+.theme-dark {
+  --pc-modal-veil: rgba(0, 0, 0, 0.2);
+}
+
+.modal-bg {
+  background: var(--pc-modal-veil);
+  -webkit-backdrop-filter: blur(var(--pc-modal-backdrop-blur)) saturate(70%);
+  backdrop-filter: blur(var(--pc-modal-backdrop-blur)) saturate(70%);
+}
+
+/* =====================================================================
+ * 弹出层玻璃：照搬 fork 的实测配置
+ *
+ * 之前几轮我把重模糊放在背景、面板做实色，方向反了，结果是 bloom。
+ * 正确的分工是：
+ *   背景        只糊 3px + 一层 16% 暗遮罩，保留结构、压一档亮度
+ *   面板本身    24px 模糊 + 180% 饱和，72% 白 —— 内容在面板下糊成残影
+ *
+ * 关键在于重模糊只发生一次，且发生在面板这一层。背景糊得轻，所以不会
+ * 出现亮斑向外扩散；面板糊得重，所以透出来的是柔和残影而不是可读文字。
+ * ===================================================================== */
+
+body {
+  --pc-popup-glass-bg: rgba(255, 255, 255, 0.72);
+  --pc-popup-glass-blur: 24px;
+  --pc-modal-container-blur: 3px;
+}
+
+.theme-dark {
+  --pc-popup-glass-bg: rgba(30, 34, 40, 0.72);
+}
+
+.modal-container {
+  -webkit-backdrop-filter: blur(var(--pc-modal-container-blur));
+  backdrop-filter: blur(var(--pc-modal-container-blur));
+}
+
+.modal-bg {
+  background: rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.prompt,
+.suggestion-container,
+.suggestion-popover,
+.popover.hover-popover,
+.menu,
+.modal {
+  background-color: var(--pc-popup-glass-bg);
+  -webkit-backdrop-filter: blur(var(--pc-popup-glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--pc-popup-glass-blur)) saturate(180%);
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* 设置面板半透明 */
+.modal.mod-settings,
+.modal-container .modal.mod-settings {
+  background-color: var(--pc-settings-bg);
+  -webkit-backdrop-filter: blur(var(--pc-settings-blur)) saturate(160%);
+  backdrop-filter: blur(var(--pc-settings-blur)) saturate(160%);
+}
+
+/* =====================================================================
+ * 高亮改青瓷色
+ *
+ * 青瓷釉是偏青的灰蓝（大致 hsl(178, 30%, 68%) 一带），不是纯蓝。
+ * 底色取它的浅淡版本，文字用同色系压深的深青，保证在浅底上的对比。
+ * ===================================================================== */
+
+body {
+  --pc-celadon: hsl(178, 46%, 84%);
+  --pc-celadon-ink: hsl(186, 62%, 24%);
+  --text-highlight-bg: var(--pc-celadon);
+}
+
+.theme-dark {
+  --pc-celadon: hsla(178, 40%, 52%, 0.28);
+  --pc-celadon-ink: hsl(178, 52%, 78%);
+}
+
+.markdown-rendered mark,
+.cm-highlight,
+.markdown-source-view.mod-cm6 .cm-highlight,
+.cm-s-obsidian .cm-highlight {
+  background: var(--pc-celadon);
+  color: var(--pc-celadon-ink);
+  border-radius: var(--radius-s);
+  padding: 0.05em 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 高亮标记本身（==），光标停在该行时可见 */
+.cm-formatting-highlight {
+  background: var(--pc-celadon);
+  color: var(--pc-celadon-ink);
+  opacity: 0.55;
+}
+
+/* 青瓷再往蓝偏：色相 178 → 192，饱和度提一档 */
+body {
+  --pc-celadon: hsl(192, 58%, 82%);
+  --pc-celadon-ink: hsl(198, 68%, 24%);
+}
+
+.theme-dark {
+  --pc-celadon: hsla(192, 52%, 52%, 0.3);
+  --pc-celadon-ink: hsl(192, 58%, 80%);
+}
+
+/* 高亮改白字：底色必须跟着压深，白字压在 82% 亮度的浅青上读不了。
+ * 亮度降到 46%，对白字的对比度约 4.6:1，过 WCAG AA 正文标准。 */
+body {
+  --pc-celadon: hsl(192, 62%, 46%);
+  --pc-celadon-ink: hsl(0, 0%, 100%);
+}
+
+.theme-dark {
+  --pc-celadon: hsl(192, 58%, 42%);
+  --pc-celadon-ink: hsl(0, 0%, 100%);
+}
+
+/* 高亮用比表头蓝浅一档的同族蓝：表头是 hsl(209, 88%, 54%)，
+ * 这里取 209 / 78% / 64% —— 同色相，饱和略降、亮度提 10，
+ * 既是一眼可辨的「更浅的那个蓝」，白字对比度仍有约 3.4:1，
+ * 用在短句高亮上够读。 */
+body {
+  --pc-celadon: hsl(209, 78%, 64%);
+  --pc-celadon-ink: hsl(0, 0%, 100%);
+}
+
+.theme-dark {
+  --pc-celadon: hsl(209, 70%, 56%);
+  --pc-celadon-ink: hsl(0, 0%, 100%);
+}
+
+/* 高亮文字换回深色：底色是浅蓝，深字对比度反而更高（约 7:1） */
+body {
+  --pc-celadon-ink: var(--pc-ink);
+}
+
+.theme-dark {
+  --pc-celadon-ink: hsl(0, 0%, 100%);
+}
+
+/* 高亮再浅一档：亮度 64% → 74%，饱和略降，深字对比度更宽裕 */
+body {
+  --pc-celadon: hsl(209, 72%, 74%);
+}
+
+.theme-dark {
+  --pc-celadon: hsl(209, 62%, 50%);
+}

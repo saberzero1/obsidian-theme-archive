@@ -1,0 +1,3281 @@
+/*
+  Opendian 2.0 for Obsidian
+
+  Visual contract: "Tern". Silver-grey plumage is the monochrome UI, the
+  black cap is the solid ink block (block cursor, pixel markers), the red
+  beak is the single accent, spent only on "you are here" and danger.
+  Pixel grammar on a 4px grid, 1px hairlines, mono uppercase micro-labels,
+  three small radii, flat tinted states, no shadows, no gradients.
+*/
+
+/* @settings
+
+name: Opendian
+id: opendian
+settings:
+    -
+        id: opendian-color-heading
+        title: Color
+        title.zh: 颜色
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: oc-beak
+        title: Beak (accent) color
+        title.zh: 喙色（强调色）
+        description: The single accent. Marks the active file, tab, heading, prompt and danger.
+        description.zh: 唯一强调色，只标记当前文件、标签页、标题、命令提示与危险操作。
+        type: variable-themed-color
+        format: hex
+        default-light: '#C24A32'
+        default-dark: '#E2654B'
+    -
+        id: opendian-mono
+        title: Pure monochrome
+        title.zh: 纯单色
+        description: Replace the beak with ink everywhere. Overrides the beak color above.
+        description.zh: 所有强调位改用墨色，彻底去掉彩色；优先于上面的喙色。
+        type: class-toggle
+    -
+        id: opendian-writing-heading
+        title: Writing
+        title.zh: 写作
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: opendian-thin-caret
+        title: Thin caret
+        title.zh: 细光标
+        description: Use the native thin line caret in the editor instead of the ink block.
+        description.zh: 编辑器里改用原生细竖线光标，不用墨色方块。
+        type: class-toggle
+    -
+        id: opendian-plain-inline-code
+        title: Plain inline code
+        title.zh: 朴素行内代码
+        description: Remove the tinted background and border from inline code.
+        description.zh: 去掉行内代码的底色和边框。
+        type: class-toggle
+*/
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+
+.theme-dark {
+  --oc-bg: #0E0F10;
+  --oc-surface: #151618;
+  --oc-elevated: #1B1C1F;
+  --oc-hairline: rgba(255, 255, 255, 0.07);
+  --oc-border: #2A2C30;
+  --oc-border-strong: #3A3D42;
+  --oc-text: #E8E9EA;
+  --oc-text-2: #B4B7BB;
+  --oc-muted: #8A8E94;
+  --oc-faint: #5C6066;
+  --oc-ink: #EDEDEA;
+  --oc-ink-contrast: #0E0F10;
+  --oc-tint-1: rgba(255, 255, 255, 0.04);
+  --oc-tint-2: rgba(255, 255, 255, 0.07);
+  --oc-tint-3: rgba(255, 255, 255, 0.10);
+  --oc-tint-4: rgba(255, 255, 255, 0.14);
+  --oc-beak: #E2654B;
+  --oc-tip: #6FA58A;
+  --oc-warning: #C9A04A;
+  --oc-scrim: rgba(8, 9, 10, 0.6);
+
+  /* Syntax: near-monochrome; strings carry the only hue. */
+  --oc-syn-keyword: var(--oc-text);
+  --oc-syn-string: color-mix(in srgb, var(--oc-beak) 85%, var(--oc-text-2));
+  --oc-syn-number: #C9B98A;
+  --oc-syn-function: #D6D8DA;
+  --oc-syn-type: #A9B4BF;
+  --oc-syn-comment: var(--oc-faint);
+  --oc-syn-punct: var(--oc-muted);
+
+  --oc-dropdown-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8E94' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.theme-light {
+  --oc-bg: #F6F7F7;
+  --oc-surface: #EDEFF0;
+  --oc-elevated: #FBFBFA;
+  --oc-hairline: rgba(14, 15, 16, 0.08);
+  --oc-border: #D8DBDE;
+  --oc-border-strong: #C2C6CA;
+  --oc-text: #17181A;
+  --oc-text-2: #3A3D41;
+  --oc-muted: #6B7076;
+  --oc-faint: #9DA2A8;
+  --oc-ink: #141517;
+  --oc-ink-contrast: #F6F7F7;
+  --oc-tint-1: rgba(14, 15, 16, 0.04);
+  --oc-tint-2: rgba(14, 15, 16, 0.06);
+  --oc-tint-3: rgba(14, 15, 16, 0.09);
+  --oc-tint-4: rgba(14, 15, 16, 0.13);
+  --oc-beak: #C24A32;
+  --oc-tip: #3E7A5E;
+  --oc-warning: #8C6A1E;
+  --oc-scrim: rgba(23, 24, 26, 0.32);
+
+  --oc-syn-keyword: var(--oc-text);
+  --oc-syn-string: color-mix(in srgb, var(--oc-beak) 85%, var(--oc-text-2));
+  --oc-syn-number: #7A6420;
+  --oc-syn-function: #2A2D31;
+  --oc-syn-type: #4A5866;
+  --oc-syn-comment: var(--oc-faint);
+  --oc-syn-punct: var(--oc-muted);
+
+  --oc-dropdown-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7076' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Pure monochrome: one more class than .theme-*, so it wins regardless of order. */
+.theme-dark.opendian-mono,
+.theme-light.opendian-mono {
+  /* !important: Style Settings writes --oc-beak on body.theme-*.css-settings-manager
+     (same or higher specificity), which would otherwise beat this toggle. */
+  --oc-beak: var(--oc-ink) !important;
+}
+
+/* Shared tokens and the official-variable mapping. Kept on .theme-* (not
+   body) so they keep class specificity against .mod-macos overrides. */
+.theme-dark,
+.theme-light {
+  /* Derived */
+  --oc-beak-tint: color-mix(in srgb, var(--oc-beak) 22%, transparent);
+
+  /* Radius: three steps only. */
+  --oc-r-1: 2px;   /* inline code, tags, checkbox, keycaps, toggle */
+  --oc-r-2: 4px;   /* controls, tabs, tree rows, code blocks, callouts, tables */
+  --oc-r-3: 6px;   /* overlays: menus, prompt, modal, tooltip, notice */
+
+  /* Spacing: 4px grid. 2px is the legal inline half-step; 1px is hairline only. */
+  --oc-space-1: 4px;
+  --oc-space-2: 8px;
+  --oc-space-3: 12px;
+  --oc-space-4: 16px;
+  --oc-space-5: 24px;
+  --oc-space-6: 32px;
+  --oc-block-gap: 1.5em;
+
+  /* Pixel grammar */
+  --oc-px: 4px;        /* marker square: active tab, outline, hr */
+  --oc-px-lg: 6px;     /* callout type glyph, sync dot */
+  --oc-rail: 2px;      /* active tree row / result bar, blockquote rail */
+  --oc-caret-w: 7px;   /* block cursor */
+  --oc-footer-h: 48px; /* vault footer; the ribbon hairline aligns to it */
+  /* Pixel glyph: flight (a tern in flight), 8x8 on a 2px cell. Two alpha
+     masks so the beak pixels can take --oc-beak while the wings follow the
+     surrounding text colour. Used for the settings buttons (§4). */
+  --oc-glyph-flight-ink: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  /* Pixel glyph family (8x8 grid, 2px cells at 16px). Alpha masks; the
+     consumer supplies the colour. */
+  --oc-glyph-size: 16px;
+  --oc-glyph-note: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-list: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-question: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-quote: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-tip: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-success: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-warning: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-danger: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-plus: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-minus: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-glyph-flight-beak: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+
+  /* Motion: transform/opacity only. Color changes snap. */
+  --oc-motion: 120ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type */
+  --font-default: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Source Han Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-monospace: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', 'Maple Mono CN', 'Sarasa Mono SC', monospace;
+  --font-heading: var(--font-default);
+  --oc-label-size: 11px;
+  --oc-label-tracking: 0.08em;
+
+  /* Official backgrounds */
+  --background-primary: var(--oc-bg);
+  --background-primary-alt: var(--oc-surface);
+  --background-secondary: var(--oc-surface);
+  --background-secondary-alt: var(--oc-elevated);
+  --background-modifier-hover: var(--oc-tint-2);
+  --background-modifier-active-hover: var(--oc-tint-3);
+  --background-modifier-border: var(--oc-border);
+  --background-modifier-border-hover: var(--oc-border-strong);
+  --background-modifier-border-focus: var(--oc-ink);
+  --background-modifier-form-field: var(--oc-surface);
+  --background-modifier-form-field-highlighted: var(--oc-elevated);
+  --background-modifier-cover: var(--oc-scrim);
+  --background-modifier-error: color-mix(in srgb, var(--oc-beak) 14%, transparent);
+  --background-modifier-error-hover: color-mix(in srgb, var(--oc-beak) 20%, transparent);
+  --background-modifier-success: color-mix(in srgb, var(--oc-tip) 14%, transparent);
+  --background-modifier-message: var(--oc-elevated);
+
+  /* Official text */
+  --text-normal: var(--oc-text);
+  --text-muted: var(--oc-muted);
+  --text-faint: var(--oc-faint);
+  --text-accent: var(--oc-text);
+  --text-accent-hover: var(--oc-text);
+  --text-error: var(--oc-beak);
+  --text-success: var(--oc-tip);
+  --text-warning: var(--oc-warning);
+  --text-on-accent: var(--oc-ink-contrast);
+  /* Selection: reading mode and fields use true inverse video (see §3); the
+     editor paints background only, so it gets an ink tint with text intact. */
+  --text-selection: color-mix(in srgb, var(--oc-ink) 38%, transparent);
+  --caret-color: var(--oc-ink); /* native caret; block shape set in §3 */
+  --text-highlight-bg: color-mix(in srgb, var(--oc-warning) 28%, transparent);
+
+  /* Interactive: ink is the "accent" for controls; beak stays scarce. */
+  --interactive-normal: var(--oc-surface);
+  --interactive-hover: var(--oc-elevated);
+  --interactive-accent: var(--oc-ink);
+  --interactive-accent-hover: var(--oc-text-2);
+  --color-accent: var(--oc-ink);
+
+  /* Links: text-colored, hairline underline */
+  --link-color: var(--oc-text);
+  --link-color-hover: var(--oc-text);
+  --link-external-color: var(--oc-text);
+  --link-external-color-hover: var(--oc-text);
+  --link-unresolved-color: var(--oc-muted);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+
+  /* Tags */
+  --tag-background: var(--oc-tint-2);
+  --tag-background-hover: var(--oc-tint-3);
+  --tag-color: var(--oc-text-2);
+  --tag-color-hover: var(--oc-text);
+  --tag-radius: var(--oc-r-1);
+
+  /* Radius mapping */
+  --radius-s: var(--oc-r-1);
+  --radius-m: var(--oc-r-2);
+  --radius-l: var(--oc-r-3);
+  --radius-xl: var(--oc-r-3);
+  --control-radius: var(--oc-r-2);
+  --control-radius-sm: var(--oc-r-1);
+  --checkbox-radius: var(--oc-r-1);
+
+  /* Chrome surfaces: titlebar, tab bar and sidebars share one surface. */
+  --titlebar-background: var(--oc-surface);
+  --titlebar-background-focused: var(--oc-surface);
+  --tab-container-background: var(--oc-surface);
+  --divider-color: var(--oc-hairline);
+
+  /* Checkbox */
+  --checkbox-color: var(--oc-ink);
+  --checkbox-color-hover: var(--oc-text-2);
+  --checkbox-border-color: var(--oc-border-strong);
+  --checkbox-border-color-hover: var(--oc-muted);
+  --checkbox-marker-color: var(--oc-ink-contrast);
+  --checklist-done-color: var(--oc-muted);
+  --checklist-done-decoration: line-through;
+
+  /* Blockquote / hr */
+  --blockquote-border-color: var(--oc-border-strong);
+  --blockquote-border-thickness: var(--oc-rail);
+  --blockquote-color: var(--oc-text-2);
+  --hr-color: var(--oc-hairline);
+  --hr-thickness: 1px;
+
+  /* Toggle: square track, square thumb (geometry is variable-driven). */
+  --toggle-radius: var(--oc-r-1);
+  --toggle-thumb-radius: 1px;
+  --toggle-border-width: 3px;
+  --toggle-width: 32px;
+  --toggle-thumb-width: 12px;
+  --toggle-thumb-height: 12px;
+  --toggle-s-border-width: 3px;
+  --toggle-s-width: 32px;
+  --toggle-s-thumb-width: 12px;
+  --toggle-s-thumb-height: 12px;
+  --toggle-thumb-color: var(--oc-muted);
+  --toggle-thumb-color-on: var(--oc-ink-contrast);
+
+  /* No shadows anywhere. */
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+}
+
+/* ============================================================
+   1. BASE
+   ============================================================ */
+body {
+  background-color: var(--background-primary);
+  color: var(--oc-text);
+  font-family: var(--font-default);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-ligatures: none;
+}
+
+/* Prose rhythm: a blank line's worth of air between blocks. */
+.markdown-rendered p {
+  margin-block: 0 0.9em;
+}
+.markdown-rendered li {
+  line-height: 1.7;
+}
+
+/* Lists and quotes take the full block gap; their native margins are
+   smaller (lists ride --p-spacing). Nested lists keep native 0 via app.css. */
+.markdown-rendered ul,
+.markdown-rendered ol,
+.markdown-rendered blockquote {
+  margin-block-start: var(--oc-block-gap);
+  margin-block-end: var(--oc-block-gap);
+}
+
+/* Raw HTML blocks (<div>…) land with browser-default margin: 0, so they sit
+   flush against neighbours while Live Preview wraps them in airy embed
+   lines. Reading mode wraps every top-level block in a classless section div
+   stamped `el-<tag>` after its first child, so raw blocks are never siblings
+   of their p/h2 neighbours and adjacency selectors can't reach them. The
+   `.el-*` stamp can: `.el-div > div` matches only the outermost raw div
+   (callouts, embeds and metadata carry classes and are excluded). Inline
+   style margins still win. */
+.markdown-rendered .el-div > div:not([class]):not(.mod-ui) {
+  margin-block-start: var(--oc-block-gap);
+  margin-block-end: var(--oc-block-gap);
+}
+
+/* Native gives a heading extra air (--heading-spacing) after any block kind,
+   but its hook list omits .el-div, so a heading after a raw HTML block fell
+   back to the tighter plain heading margin. Mirror the native rule. */
+.markdown-rendered div.el-div + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}
+
+.workspace {
+  background-color: var(--background-primary);
+}
+
+.workspace-split.mod-root .view-content {
+  background-color: var(--background-primary);
+}
+
+.view-header {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.view-header-title {
+  color: var(--oc-muted);
+  font-weight: 500;
+}
+
+/* Frontmatter properties read as the opening lines of the note, not as a
+   boxed widget. Obsidian's frame comes from the block's padding/translate
+   offset and per-row hover/focus shadow rings; kill both. */
+.metadata-container {
+  --metadata-property-box-shadow-hover: none;
+  --metadata-property-box-shadow-focus: none;
+  --metadata-property-background-hover: transparent;
+  --metadata-property-background-active: transparent;
+  --metadata-label-background-hover: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-padding: 0;
+  transform: none;
+  background-color: transparent;
+  border: none;
+}
+.metadata-property,
+.metadata-property-key {
+  box-shadow: none !important;
+}
+
+/* The generic text-input chrome from §SETTINGS hits frontmatter inputs too,
+   turning each property into a visible box. Exempt the container. */
+.metadata-container input.metadata-property-key-input,
+.metadata-container .metadata-input-text,
+.metadata-container .metadata-input-number,
+.metadata-container textarea {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--metadata-input-padding);
+}
+
+/* Keys are mono micro-labels; values stay prose. */
+.metadata-container .metadata-property-key,
+.metadata-container .metadata-property-key-input {
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-weight: 500;
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+  color: var(--oc-muted);
+}
+.metadata-container .metadata-property-value,
+.metadata-container .metadata-input-text,
+.metadata-container .metadata-input-number {
+  color: var(--oc-text-2);
+}
+
+/* Hairline between rows only — no trailing rule after the last property. */
+.metadata-container .metadata-property + .metadata-property {
+  border-top: 1px solid var(--oc-hairline);
+}
+
+/* ============================================================
+   2. TYPOGRAPHY
+   ============================================================ */
+.HyperMD-header,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--oc-text);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  border-bottom: none;
+}
+
+/* Sizes live on the line-level .HyperMD-header-N classes only. The
+   span-level .cm-header-N must never repeat font-size: Obsidian nests the
+   span inside the line, so a size on both layers multiplies. */
+.HyperMD-header-1,
+.markdown-rendered h1 {
+  font-size: 1.875em !important;
+  font-weight: 650;
+  margin-top: 1.4em;
+  margin-bottom: 0.6em;
+}
+.HyperMD-header-2,
+.markdown-rendered h2 {
+  font-size: 1.3125em !important;
+  margin-top: 1.3em;
+  margin-bottom: 0.5em;
+}
+.HyperMD-header-3,
+.markdown-rendered h3 {
+  font-size: 1.125em !important;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+}
+.HyperMD-header-4,
+.markdown-rendered h4 {
+  font-size: 1em !important;
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+}
+
+/* H5/H6 are structural labels, not display type. */
+.HyperMD-header-5,
+.markdown-rendered h5 {
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size) !important;
+  font-weight: 600;
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+  color: var(--oc-text-2);
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+}
+.HyperMD-header-6,
+.markdown-rendered h6 {
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size) !important;
+  font-weight: 600;
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+  color: var(--oc-muted);
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
+}
+
+strong,
+b {
+  font-weight: 650;
+  color: var(--oc-text);
+}
+
+/* Links: text-colored with a hairline rule; hover darkens the rule only. */
+a {
+  color: var(--oc-text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--oc-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--oc-text);
+  text-decoration-color: var(--oc-text);
+}
+
+a.is-unresolved,
+.internal-link.is-unresolved {
+  color: var(--oc-muted);
+  text-decoration-style: dotted;
+}
+
+.external-link {
+  background-image: none !important;
+  padding-inline-end: 0 !important;
+}
+
+/* Inline code: a hairline chip, not a filled block. */
+.markdown-rendered code:not(pre code) {
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--oc-text);
+  background-color: var(--oc-tint-2);
+  border: 1px solid var(--oc-hairline);
+  border-radius: var(--oc-r-1);
+  padding: 1px 5px;
+}
+
+/* Blockquote: one 2px rail, prose stays prose (no italics). */
+.markdown-rendered blockquote {
+  border-left: var(--oc-rail) solid var(--blockquote-border-color);
+  padding: 0 0 0 var(--oc-space-4);
+  margin-inline-start: 0;
+  color: var(--oc-text-2);
+  font-style: normal;
+  background-image: none;
+}
+.markdown-rendered blockquote p {
+  color: inherit;
+  text-indent: 0;
+}
+
+/* The cap: the signature ink block sits on top of the rail, so every quote
+   starts with it. Reading mode uses blockquote itself, Live Preview marks
+   the first quote line of a block. */
+.markdown-rendered blockquote {
+  position: relative;
+}
+.markdown-rendered blockquote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(-1 * var(--oc-rail));
+  width: 6px;
+  height: 6px;
+  background-color: var(--oc-ink);
+  pointer-events: none;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote) + .HyperMD-quote::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--oc-ink);
+  pointer-events: none;
+}
+
+/* Rule: a single hairline with a 4px ink marker at its center. */
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  margin: 2em 0;
+  overflow: visible; /* UA hr clips; the centre marker must show */
+  position: relative;
+  background-color: var(--oc-hairline);
+}
+.markdown-rendered hr::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--oc-px);
+  height: var(--oc-px);
+  transform: translate(-50%, -50%);
+  background-color: var(--oc-ink);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: inherit;
+  border-radius: var(--oc-r-1);
+  padding: 0 2px;
+}
+
+/* Embeds/transclusions: a hairline rail, never a card. */
+.markdown-embed,
+.internal-embed {
+  border: none;
+  border-left: 1px solid var(--oc-border);
+  background-color: transparent;
+  box-shadow: none;
+}
+.markdown-embed {
+  padding-left: var(--oc-space-3);
+}
+
+/* ============================================================
+   3. SOURCE MODE PARITY
+   ============================================================ */
+.markdown-source-view .cm-editor {
+  background-color: var(--background-primary);
+}
+
+/* Edit/read parity: no fixed px size. The editor follows the user's
+   Appearance font size (--font-text-size) and the 1.7 reading rhythm, so
+   switching modes never re-scales the page. */
+.markdown-source-view .cm-content,
+.markdown-source-view .cm-line {
+  font-family: var(--font-default);
+  font-size: var(--font-text-size);
+  line-height: 1.7;
+  color: var(--oc-text);
+}
+
+/* Headings in the editor inherit their sizes from the line-level
+   .HyperMD-header-N rules in §TYPOGRAPHY; the span layer carries only
+   family/weight/color. */
+.markdown-source-view .cm-header {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--oc-text);
+}
+.markdown-source-view .cm-header-1 {
+  font-weight: 650;
+}
+.markdown-source-view .cm-header-5,
+.markdown-source-view .cm-header-6 {
+  font-family: var(--font-monospace);
+  font-weight: 600;
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+}
+.markdown-source-view .cm-header-5 {
+  color: var(--oc-text-2);
+}
+.markdown-source-view .cm-header-6 {
+  color: var(--oc-muted);
+}
+
+/* Markdown formatting markers recede. */
+.markdown-source-view .cm-formatting,
+.markdown-source-view .cm-formatting-list,
+.markdown-source-view .cm-formatting-task,
+.markdown-source-view .cm-formatting-quote,
+.markdown-source-view .cm-formatting-code,
+.markdown-source-view .cm-formatting-link {
+  color: var(--oc-faint);
+}
+
+/* One rail in Live Preview: Obsidian draws .HyperMD-quote:before per line;
+   suppress the .cm-blockquote-border pseudo so it cannot double up. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  position: relative;
+  text-indent: 0;
+}
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote:before {
+  border-inline-start: var(--oc-rail) solid var(--blockquote-border-color) !important;
+  width: 1px;
+  background: none;
+  box-shadow: none;
+  top: -1px;
+  bottom: -1px;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-blockquote-border:before {
+  content: none !important;
+  display: none !important;
+  border-inline-start: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Links in source mode */
+.markdown-source-view .cm-link,
+.markdown-source-view .cm-hmd-internal-link,
+.markdown-source-view .cm-hmd-external-link,
+.markdown-source-view .cm-link .cm-underline,
+.markdown-source-view .cm-hmd-internal-link .cm-underline,
+.markdown-source-view .cm-hmd-external-link .cm-underline {
+  color: var(--oc-text);
+  text-decoration-color: var(--oc-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.markdown-source-view .cm-hmd-internal-link.is-unresolved,
+.markdown-source-view .cm-hmd-internal-link.is-unresolved .cm-underline {
+  color: var(--oc-muted);
+  text-decoration-style: dotted;
+}
+.markdown-source-view .cm-url {
+  color: var(--oc-muted);
+}
+.markdown-source-view .cm-hmd-external-link,
+.markdown-source-view .cm-hmd-external-link .cm-underline {
+  background-image: none !important;
+  padding-inline-end: 0 !important;
+}
+
+/* Inline code in source mode. Selector specificity matches Obsidian's
+   .cm-s-obsidian span.cm-inline-code so the chip survives app.css. */
+.markdown-source-view .cm-inline-code,
+.cm-s-obsidian span.cm-inline-code {
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--oc-text);
+  background-color: var(--oc-tint-2);
+  border: 1px solid var(--oc-hairline);
+  border-radius: var(--oc-r-1);
+  padding: 1px 5px;
+}
+
+body.opendian-plain-inline-code .markdown-rendered code:not(pre code),
+body.opendian-plain-inline-code .markdown-source-view .cm-inline-code,
+body.opendian-plain-inline-code .cm-s-obsidian span.cm-inline-code {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Selection: inverse video wherever the browser paints it (reading mode,
+   inputs). CodeMirror hides native selection and draws a background-only
+   layer behind the text, so the editor uses the ink tint instead. */
+::selection {
+  background-color: var(--oc-ink);
+  color: var(--oc-ink-contrast);
+}
+
+/* Caret: the ink block (the cap). Obsidian's editor uses the browser's native
+   caret (CodeMirror draws no .cm-cursor), so the shape comes from caret-shape,
+   which the bundled Chromium supports; colour comes from --caret-color. The
+   block covers the character under it, as in a terminal. */
+.cm-content {
+  caret-shape: block;
+}
+
+body.opendian-thin-caret .cm-content {
+  caret-shape: auto;
+}
+
+.markdown-source-view .cm-selectionBackground,
+.markdown-source-view .cm-selected {
+  background-color: var(--text-selection) !important;
+}
+
+/* No active-line fill */
+.markdown-source-view .cm-activeLine,
+.markdown-source-view .cm-activeLineGutter {
+  background-color: transparent;
+}
+
+/* Gutter */
+.markdown-source-view .cm-gutters {
+  background-color: var(--background-primary);
+  border-right: 1px solid var(--oc-hairline);
+  color: var(--oc-faint);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+}
+
+/* Horizontal rule: same hairline + ink marker as reading mode. */
+.markdown-source-view .cm-hr {
+  color: var(--oc-faint);
+}
+.markdown-source-view.mod-cm6 .hr {
+  align-items: center;
+}
+.markdown-source-view.mod-cm6 hr {
+  border: none;
+  height: 1px;
+  margin: 0;
+  position: relative;
+  background-color: var(--oc-hairline);
+}
+.markdown-source-view.mod-cm6 hr::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--oc-px);
+  height: var(--oc-px);
+  transform: translate(-50%, -50%);
+  background-color: var(--oc-ink);
+}
+
+/* Comments / HTML */
+.markdown-source-view .cm-comment {
+  color: var(--oc-muted);
+}
+
+/* Blockquote text; the rail itself is drawn above. */
+.markdown-source-view .cm-quote {
+  color: var(--oc-text-2);
+  border-left: none;
+}
+
+/* ============================================================
+   4. SIDEBARS & WORDMARK
+   ============================================================ */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--background-secondary);
+}
+
+.workspace-split.mod-left-split {
+  border-right: none !important;
+  box-shadow: none !important;
+}
+.workspace-split.mod-right-split {
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* One optical hairline per sidebar edge, independent of the resize handle's
+   border, so the edge never doubles up. */
+.workspace-split.mod-left-split::after,
+.workspace-split.mod-right-split::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--oc-hairline);
+  pointer-events: none;
+  z-index: 3;
+}
+.workspace-split.mod-left-split::after {
+  inset-inline-end: 0;
+}
+.workspace-split.mod-right-split::before {
+  inset-inline-start: 0;
+}
+
+@keyframes oc-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Wordmark: vault name in mono, followed by the ink block cursor (the cap). */
+.nav-folder.mod-root > .nav-folder-title {
+  margin: var(--oc-space-3) var(--oc-space-2) var(--oc-space-4);
+  padding: var(--oc-space-1) var(--oc-space-2);
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+}
+.nav-folder.mod-root > .nav-folder-title .nav-folder-title-content {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--oc-text);
+  text-transform: none;
+}
+.nav-folder.mod-root > .nav-folder-title .nav-folder-title-content::after {
+  content: "";
+  display: inline-block;
+  width: var(--oc-caret-w);
+  height: 1.1em;
+  margin-left: var(--oc-space-1);
+  vertical-align: text-bottom;
+  background-color: var(--oc-ink);
+  animation: oc-caret-blink 1.1s steps(1) infinite;
+}
+
+/* Bottom-left vault switcher */
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile {
+  border-top: 1px solid var(--oc-hairline) !important;
+  box-sizing: border-box;
+  height: var(--oc-footer-h);
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding-block: 0;
+  padding-inline: var(--oc-space-4);
+}
+
+/* Continue the footer hairline across the ribbon so it runs edge to edge.
+   Native .workspace-ribbon.mod-primary:before already uses the absolute
+   top corner, so :after is free; the ribbon is static, so bottom is
+   measured from the shared container, same as the footer. */
+.workspace-ribbon.mod-primary::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(var(--oc-footer-h) - 1px);
+  width: var(--ribbon-width);
+  height: 1px;
+  background-color: var(--oc-hairline);
+  pointer-events: none;
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  border-radius: var(--oc-r-2);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--oc-space-2);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon {
+  display: none !important;
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-weight: 500;
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+  color: var(--oc-muted);
+  line-height: 24px;
+  overflow: hidden;
+  padding-bottom: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i],
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i],
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Same height as the switcher's hover chip so both read as one row. */
+  height: 32px;
+  min-height: 32px;
+  border-radius: var(--oc-r-2);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]:hover,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]:hover,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings):hover {
+  background-color: var(--oc-tint-3);
+}
+body:not(.is-mobile) .workspace-split.mod-left-split
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name {
+  color: var(--oc-text);
+}
+
+/* Ribbon. Native --ribbon-padding is intentional: the sidebar toggle is
+   absolutely pinned and ignores it, so changing it breaks their alignment. */
+.workspace-ribbon {
+  background-color: var(--background-secondary);
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.workspace-leaf-resize-handle,
+.workspace-leaf-resize-handle:hover {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  border-inline-start-width: 0 !important;
+  border-inline-end-width: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Hairline between editor panes; relies on the native 1px border so the grab
+   area stays larger than the line. */
+.workspace-split.mod-root .workspace-leaf-resize-handle {
+  background-color: transparent !important;
+  border-color: var(--oc-hairline) !important;
+}
+.workspace-split.mod-root .workspace-leaf-resize-handle:hover {
+  border-color: var(--oc-border-strong) !important;
+}
+
+/* Sidebar tab-header icons keep their native geometry (all tab-bar geometry
+   is scoped to .mod-root); the ribbon gets color only. */
+.workspace-ribbon .clickable-icon {
+  color: var(--oc-muted);
+  border-radius: var(--oc-r-2);
+}
+.workspace-ribbon .clickable-icon:hover {
+  color: var(--oc-text);
+  background-color: var(--oc-tint-2);
+}
+.workspace-ribbon .clickable-icon.is-active {
+  color: var(--oc-text);
+  background-color: var(--oc-tint-3);
+}
+
+.clickable-icon {
+  border-radius: var(--oc-r-2);
+}
+.clickable-icon:hover {
+  background-color: var(--oc-tint-2);
+}
+.clickable-icon.is-active {
+  background-color: var(--oc-tint-3);
+  color: var(--oc-text);
+}
+
+/* Sidebar toggle buttons: frameless at rest, hairline ring on hover, tint
+   on press. The real target is the inner .clickable-icon. */
+.workspace-tabs.mod-top-left-space .clickable-icon,
+.workspace-tabs.mod-top-right-space .clickable-icon,
+.sidebar-toggle-button .clickable-icon,
+.sidebar-toggle-button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none;
+  border-radius: var(--oc-r-2);
+}
+.workspace-tabs.mod-top-left-space .clickable-icon:hover,
+.workspace-tabs.mod-top-right-space .clickable-icon:hover,
+.sidebar-toggle-button .clickable-icon:hover,
+.sidebar-toggle-button:hover {
+  background-color: var(--oc-tint-2) !important;
+}
+.workspace-tabs.mod-top-left-space .clickable-icon:active,
+.workspace-tabs.mod-top-right-space .clickable-icon:active,
+.sidebar-toggle-button .clickable-icon:active,
+.sidebar-toggle-button:active {
+  background-color: var(--oc-tint-3) !important;
+  box-shadow: none !important;
+}
+/* Native .sidebar-toggle-button padding is left alone (keeps the arrow
+   aligned with the icon column). */
+
+/* Ghost toggle: on (un)collapse Obsidian leaves a shrinking clone of the
+   button in the old header; only the clone carries an inline overflow
+   style. visibility keeps its width animation so the header still collapses. */
+.sidebar-toggle-button.mod-left[style*="overflow"],
+.sidebar-toggle-button.mod-right[style*="overflow"] {
+  visibility: hidden !important;
+}
+
+/* The fixed right toggle needs its opaque surface while the sidebar slides
+   under it on frameless macOS. */
+.mod-macos.is-hidden-frameless:not(.is-popout-window) .sidebar-toggle-button.mod-right {
+  background-color: var(--tab-container-background) !important;
+}
+
+/* Hide the help button in the ribbon / left dock (Lucide renamed
+   help-circle, hence the substring match), without a dead gap. */
+.workspace-ribbon .clickable-icon:has(svg[class*="help" i]),
+.workspace-split.mod-left-split .clickable-icon:has(svg[class*="help" i]),
+.workspace-split.mod-left-split .side-dock-ribbon-action:has(svg[class*="help" i]) {
+  display: none !important;
+}
+.workspace-ribbon svg[class*="help" i],
+.workspace-split.mod-left-split svg[class*="help" i] {
+  display: none !important;
+}
+
+/* Settings buttons wear the flight glyph instead of Lucide's gear. The svg
+   is hidden; ::before draws the wings, ::after the beak pixels on top. */
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i],
+.workspace-ribbon .clickable-icon[aria-label*="设置" i],
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i],
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i],
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings) {
+  position: relative;
+}
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i] svg,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i] svg,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i] svg,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i] svg,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings) svg {
+  display: none !important;
+}
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i]::before,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings)::before,
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i]::after,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings)::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  -webkit-mask-size: 16px 16px;
+  mask-size: 16px 16px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 1px;
+  mask-position: 0 1px;
+}
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i]::before,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings)::before {
+  background-color: var(--oc-muted);
+  -webkit-mask-image: var(--oc-glyph-flight-ink);
+  mask-image: var(--oc-glyph-flight-ink);
+}
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i]::after,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]::after,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings)::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  margin: -8px 0 0 -8px;
+  background-color: var(--oc-beak);
+  -webkit-mask-image: var(--oc-glyph-flight-beak);
+  mask-image: var(--oc-glyph-flight-beak);
+}
+.workspace-ribbon .clickable-icon[aria-label*="Settings" i]:hover::before,
+.workspace-ribbon .clickable-icon[aria-label*="设置" i]:hover::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="Settings" i]:hover::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile [aria-label*="设置" i]:hover::before,
+body:not(.is-mobile) .workspace-sidedock-vault-profile .clickable-icon:has(svg.lucide-settings):hover::before {
+  background-color: var(--oc-text);
+}
+
+/* ============================================================
+   5. FILE TREE
+   ============================================================ */
+/* Nav rows are .tree-item-self underneath; Obsidian paints hover/active on
+   them via --nav-item-background-*. Native active is neutralized so the
+   active state is a single custom layer (fill + beak rail). */
+.nav-file-title,
+.nav-folder-title {
+  --nav-item-radius: var(--oc-r-2);
+  --nav-item-background-hover: var(--oc-tint-2);
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: var(--oc-tint-2);
+  position: relative;
+  min-height: 26px;
+  margin: 1px 0;
+  font-size: 13px;
+  color: var(--oc-text-2);
+}
+
+.nav-file-title:hover:not(.is-active),
+.nav-folder-title:hover {
+  background-color: var(--oc-tint-2);
+  color: var(--oc-text);
+}
+
+.nav-folder-title {
+  color: var(--oc-text-2);
+  font-weight: 500;
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  border: none;
+  font-weight: 500;
+  color: var(--oc-text);
+  background-color: var(--oc-tint-3);
+}
+
+/* Keyboard focus in the tree: a 1px inset hairline instead of Obsidian's
+   2px outer ring, which reads as a heavy box around the active file. */
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus,
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus:focus-within,
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item.has-focus > .tag-pane-tag {
+  box-shadow: inset 0 0 0 1px var(--oc-border-strong);
+}
+
+/* Beak rail on the active row. */
+.nav-file-title.is-active::before,
+.workspace-split.mod-left-split .tree-item-self.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--oc-rail);
+  height: 14px;
+  background-color: var(--oc-beak);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tree-item-self.is-being-renamed {
+  -webkit-user-drag: none;
+}
+
+.nav-folder-collapse-indicator,
+.tree-item-icon.collapse-icon {
+  color: var(--oc-faint);
+}
+.nav-folder-title:hover .nav-folder-collapse-indicator,
+.tree-item-self:hover .tree-item-icon.collapse-icon {
+  color: var(--oc-muted);
+}
+
+.nav-file-tag {
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  letter-spacing: var(--oc-label-tracking);
+  color: var(--oc-faint);
+  background-color: transparent;
+}
+
+/* ============================================================
+   6. RIGHT SIDEBAR & OUTLINE
+   ============================================================ */
+.workspace-split.mod-right-split .view-content {
+  background-color: var(--background-secondary);
+  padding: var(--oc-space-2) 0;
+}
+
+/* Sidebar panes render a titleless .view-header that the file explorer
+   doesn't; hiding it in both side splits makes every pane start at the same y. */
+.workspace-split.mod-left-split .view-header,
+.workspace-split.mod-right-split .view-header {
+  display: none !important;
+}
+
+/* Auto-collapsing sidebar toolbars: hidden until hover or keyboard focus,
+   leaving a small pixel-bar hint. */
+.workspace-split.mod-left-split .nav-header,
+.workspace-split.mod-right-split .nav-header {
+  height: auto !important;
+  min-height: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background-color: transparent !important;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0 !important;
+}
+
+.workspace-split.mod-left-split .nav-header::before,
+.workspace-split.mod-right-split .nav-header::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 0;
+  background-color: var(--oc-border-strong);
+  margin: var(--oc-space-2) auto 0;
+  transition: opacity var(--oc-motion);
+  flex-shrink: 0;
+}
+.workspace-split.mod-left-split .nav-header:hover::before,
+.workspace-split.mod-right-split .nav-header:hover::before,
+.workspace-split.mod-left-split .nav-header:focus-within::before,
+.workspace-split.mod-right-split .nav-header:focus-within::before {
+  opacity: 0;
+}
+
+.workspace-split.mod-left-split .nav-header-title,
+.workspace-split.mod-right-split .nav-header-title {
+  display: none !important;
+}
+
+.workspace-split.mod-left-split .nav-buttons-container,
+.workspace-split.mod-right-split .nav-buttons-container {
+  display: flex !important;
+  justify-content: center;
+  /* Wraps so plugins with many buttons (Git: 8 icons + commit input) aren't
+     clipped; a no-op for single-row rails. */
+  flex-wrap: wrap;
+  gap: var(--oc-space-1);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin: 0 !important;
+  padding: 0 var(--oc-space-2);
+  pointer-events: none;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  /* Opacity only: the row snaps open, buttons fade in. */
+  transition: opacity var(--oc-motion);
+}
+.workspace-split.mod-left-split .nav-header:hover .nav-buttons-container,
+.workspace-split.mod-right-split .nav-header:hover .nav-buttons-container,
+.workspace-split.mod-left-split .nav-header:focus-within .nav-buttons-container,
+.workspace-split.mod-right-split .nav-header:focus-within .nav-buttons-container {
+  /* A ceiling, not a height: one-row rails stay ~32px; only Git uses more. */
+  max-height: 88px;
+  opacity: 1;
+  margin: var(--oc-space-1) 0 !important;
+  pointer-events: auto;
+}
+
+.workspace-split.mod-left-split .nav-buttons-container .clickable-icon,
+.workspace-split.mod-right-split .nav-buttons-container .clickable-icon {
+  color: var(--oc-muted);
+  border-radius: var(--oc-r-2);
+}
+.workspace-split.mod-left-split .nav-buttons-container .clickable-icon:hover,
+.workspace-split.mod-right-split .nav-buttons-container .clickable-icon:hover {
+  color: var(--oc-text);
+  background-color: var(--oc-tint-2);
+}
+.workspace-split.mod-left-split .nav-buttons-container .clickable-icon.is-active,
+.workspace-split.mod-right-split .nav-buttons-container .clickable-icon.is-active {
+  color: var(--oc-text);
+  background-color: var(--oc-tint-3);
+}
+
+/* Uniform 16px / 1.5px icons so the toolbar reads as an even row. */
+.workspace-split.mod-left-split .nav-buttons-container .clickable-icon svg,
+.workspace-split.mod-right-split .nav-buttons-container .clickable-icon svg,
+.workspace-split.mod-left-split .view-actions .clickable-icon svg,
+.workspace-split.mod-right-split .view-actions .clickable-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke-width: 1.5px !important;
+}
+
+/* Same top baseline for left and right sidebar content. */
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-right-split .view-content {
+  padding-top: var(--oc-space-2) !important;
+}
+.workspace-split.mod-left-split .view-content > :first-child,
+.workspace-split.mod-right-split .view-content > :first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Obsidian Git nests .nav-header inside .view-content; zero its top padding
+   so its hint bar aligns with the other rails. */
+.workspace-split.mod-right-split
+  .workspace-leaf-content[data-type="git-view"] .view-content {
+  padding-top: 0 !important;
+}
+
+/* Tree items in outline, backlinks, tag pane */
+.tree-item-self {
+  position: relative;
+  border-radius: var(--oc-r-2);
+  margin: 1px 0;
+  font-size: 13px;
+  color: var(--oc-text-2);
+  line-height: 1.5;
+}
+.tree-item-self:hover:not(.is-active) {
+  background-color: var(--oc-tint-2);
+}
+.tree-item-self .tree-item-inner {
+  color: inherit;
+}
+
+.tree-item-flair,
+.tree-item-self .tree-item-flair {
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-weight: 400;
+  color: var(--oc-faint);
+  background-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.tree-item-children {
+  padding-inline-start: var(--nav-item-children-padding-start, var(--nav-item-children-padding-left));
+  margin-inline-start: var(--nav-item-children-margin-start, var(--nav-item-children-margin-left));
+  border-inline-start: 1px solid var(--oc-hairline);
+}
+
+/* Right sidebar: quieter. Outline rows are muted; the current heading is
+   text-colored with a beak pixel instead of a fill. */
+.workspace-split.mod-right-split .tree-item-self {
+  color: var(--oc-muted);
+}
+.workspace-split.mod-right-split .tree-item-self:hover:not(.is-active) {
+  background-color: var(--oc-tint-1);
+  color: var(--oc-text);
+}
+.workspace-split.mod-right-split .tree-item-self.is-active {
+  background-color: transparent;
+  color: var(--oc-text);
+  font-weight: 500;
+}
+.workspace-split.mod-right-split .tree-item-self.is-active .tree-item-inner::before {
+  content: "";
+  display: inline-block;
+  width: var(--oc-px);
+  height: var(--oc-px);
+  margin-right: var(--oc-space-2);
+  vertical-align: middle;
+  background-color: var(--oc-beak);
+}
+
+/* Search / backlinks */
+.search-result-file-title {
+  color: var(--oc-text-2);
+}
+.search-result-file-matched-text,
+.search-result-file-match mark {
+  color: var(--oc-text);
+  font-weight: 600;
+  background-color: transparent;
+}
+.search-result-file-match {
+  color: var(--oc-muted);
+}
+.search-result-file-match:hover {
+  background-color: var(--oc-tint-1);
+}
+
+.workspace-split.mod-right-split input[type="search"] {
+  background-color: var(--background-primary);
+  border: 1px solid var(--oc-border);
+}
+
+/* ============================================================
+   7. SCROLLBARS
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--oc-border-strong);
+  border-radius: var(--oc-r-1);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--oc-muted);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ============================================================
+   8. TABS
+   ============================================================ */
+.workspace-tab-header-container {
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+  --tab-outline-width: 1px;
+  --tab-outline-color: var(--oc-hairline);
+  --tab-radius: var(--oc-r-2);
+  --tab-radius-active: var(--oc-r-2);
+  --tab-background-active: transparent;
+  background-color: var(--oc-surface);
+  border-bottom: 1px solid var(--oc-hairline) !important;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header-container .workspace-tab-header,
+.workspace-tab-header-container .workspace-tab-header-inner {
+  box-shadow: none !important;
+}
+
+/* Keep geometry scoped to the main editor: sidebar tab headers reuse these
+   classes and need Obsidian's native margins for alignment. */
+.mod-root .workspace-tab-header-container {
+  padding: 0 var(--oc-space-2);
+  gap: 0;
+  align-items: center;
+}
+
+.mod-root .workspace-tab-header-container .workspace-tab-header-container-inner {
+  margin: 0 !important;
+  align-items: center;
+  gap: var(--oc-space-1);
+}
+
+/* Obsidian owns both header pseudo-elements for decorative curves. */
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after {
+  display: none !important;
+}
+
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header .workspace-tab-header-inner {
+  border-radius: var(--oc-r-2) !important;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header,
+.workspace-split.mod-right-split .workspace-tab-header,
+.workspace-split.mod-left-split .workspace-tab-header:hover,
+.workspace-split.mod-right-split .workspace-tab-header:hover,
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header.is-active {
+  background-color: transparent !important;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header:hover .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: var(--oc-tint-2) !important;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--oc-tint-3) !important;
+}
+
+.mod-root .workspace-tab-header {
+  border: none;
+  background-color: transparent;
+  color: var(--oc-muted);
+  border-radius: var(--oc-r-2) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  font-family: var(--font-default);
+  font-weight: 400;
+  --tab-font-size: 13px;
+}
+
+.mod-root .workspace-tab-header .workspace-tab-header-inner {
+  background-color: transparent !important;
+  border: none;
+  border-radius: var(--oc-r-2);
+  height: 28px;
+  padding: 0 var(--oc-space-2);
+  align-items: center;
+}
+
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: transparent;
+  color: var(--oc-text);
+}
+
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--oc-tint-3) !important;
+  border: none;
+}
+
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before,
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
+  box-shadow: none !important;
+}
+
+.workspace-split.mod-root .workspace-tab-header:hover:not(.is-active) .workspace-tab-header-inner {
+  background-color: var(--oc-tint-2) !important;
+}
+
+.workspace-split.mod-root .workspace-tab-header:hover:not(.is-active) {
+  background-color: transparent;
+  color: var(--oc-text-2);
+}
+
+/* The title pseudo-element is free; the inner ::after is Obsidian's divider. */
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title::before {
+  content: '';
+  display: inline-block;
+  width: var(--oc-px);
+  height: var(--oc-px);
+  margin-inline-end: var(--oc-space-1);
+  background-color: var(--oc-beak);
+  vertical-align: middle;
+}
+
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-close-button {
+  color: var(--oc-muted);
+  border-radius: var(--oc-r-1);
+}
+
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--oc-tint-3);
+  color: var(--oc-text);
+}
+
+.workspace-split.mod-root .workspace-tab-header-inner-close-button.mod-pinned,
+.workspace-split.mod-root .workspace-tab-header-status-icon.mod-pinned {
+  width: var(--oc-space-4);
+  height: var(--oc-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspace-split.mod-root .workspace-tab-header-inner-close-button.mod-pinned svg,
+.workspace-split.mod-root .workspace-tab-header-status-icon.mod-pinned svg {
+  display: none !important;
+}
+
+.workspace-split.mod-root .workspace-tab-header-inner-close-button.mod-pinned::before,
+.workspace-split.mod-root .workspace-tab-header-status-icon.mod-pinned::before {
+  content: '';
+  width: var(--oc-px);
+  height: var(--oc-px);
+  background-color: var(--oc-faint);
+  flex-shrink: 0;
+}
+
+.workspace-tab-header-new-tab .clickable-icon,
+.workspace-tab-header-tab-list .clickable-icon {
+  background-color: transparent;
+  border-radius: var(--oc-r-2);
+  box-shadow: none;
+  color: var(--oc-muted);
+}
+
+.workspace-tab-header-new-tab .clickable-icon:hover,
+.workspace-tab-header-tab-list .clickable-icon:hover {
+  background-color: var(--oc-tint-2);
+  color: var(--oc-text);
+}
+
+/* ============================================================
+   9. TITLE BAR & STATUS BAR
+   ============================================================ */
+.titlebar {
+  background-color: var(--oc-surface);
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.titlebar-button {
+  border-radius: var(--oc-r-2);
+  color: var(--oc-muted);
+  opacity: 0.6;
+  transition: opacity var(--oc-motion);
+}
+
+.titlebar-button:hover {
+  background-color: var(--oc-tint-2);
+  color: var(--oc-text);
+  opacity: 1;
+}
+
+.status-bar {
+  --status-bar-background: transparent;
+  --status-bar-border-color: transparent;
+  --status-bar-border-width: 0;
+  --status-bar-radius: 0;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--oc-faint);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-variant-numeric: tabular-nums;
+  gap: 0;
+  min-height: 24px;
+  margin: 0 var(--oc-space-1) var(--oc-space-1) 0;
+  overflow: hidden;
+  padding: 2px var(--oc-space-2);
+}
+
+/* Ghost: no chrome at all; the counts sit quietly in the corner and come
+   forward on hover. */
+.status-bar-item {
+  align-items: center;
+  background-color: transparent;
+  border-radius: var(--oc-r-1);
+  color: var(--oc-faint);
+  min-height: 18px;
+  padding: 0 var(--oc-space-1);
+}
+
+.status-bar-item.plugin-editor-status,
+.status-bar-item.plugin-sync {
+  padding: 0 var(--oc-space-1);
+}
+
+.status-bar-item + .status-bar-item::before {
+  content: '·';
+  color: var(--oc-faint);
+  margin-inline: var(--oc-space-1);
+}
+
+.status-bar-item:hover {
+  background-color: transparent;
+  color: var(--oc-text-2);
+}
+
+.status-bar-item.mod-clickable {
+  cursor: pointer;
+}
+
+.status-bar .svg-icon,
+.status-bar .sync-status-icon,
+.status-bar .sync-status-icon.mod-success,
+.status-bar .sync-status-icon.mod-working {
+  color: var(--oc-faint) !important;
+}
+
+.status-bar-item:hover .svg-icon,
+.status-bar-item:hover .sync-status-icon {
+  color: var(--oc-text-2) !important;
+}
+
+.status-bar .sync-status-icon.mod-error,
+.status-bar .sync-status-icon.mod-error .svg-icon,
+.status-bar-item:hover .sync-status-icon.mod-error,
+.status-bar-item:hover .sync-status-icon.mod-error .svg-icon {
+  color: var(--oc-beak) !important;
+}
+
+/* ============================================================
+   10. TABLE
+   ============================================================ */
+.markdown-rendered table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: var(--oc-block-gap) 0;
+  border: 0;
+  font-size: 0.95em;
+  --table-column-alt-background: transparent;
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: transparent;
+}
+
+.markdown-rendered thead,
+.markdown-rendered tbody {
+  border: 0;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: var(--oc-space-2) var(--oc-space-3);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.markdown-rendered th {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--oc-border);
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-weight: 500;
+  letter-spacing: var(--oc-label-tracking);
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.markdown-rendered td {
+  border: 0;
+  border-bottom: 1px solid var(--oc-hairline);
+  color: var(--oc-text-2);
+  line-height: 1.55;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--oc-tint-1);
+}
+
+.markdown-rendered th a,
+.markdown-rendered td a,
+.markdown-rendered th code,
+.markdown-rendered td code {
+  overflow-wrap: anywhere;
+}
+
+.markdown-rendered table[data-compact] th,
+.markdown-rendered table[data-compact] td {
+  padding: var(--oc-space-1) var(--oc-space-3);
+}
+
+.table-view-table > thead > tr,
+.table-view-table > tbody > tr {
+  margin: 0;
+}
+
+.table-view-table > thead > tr > th {
+  font-size: var(--oc-label-size);
+}
+
+.table-view-table > tbody > tr > td {
+  font-size: 1em;
+}
+
+.markdown-source-view .cm-table,
+.markdown-source-view .HyperMD-table,
+.markdown-source-view .HyperMD-table-row,
+.markdown-source-view .HyperMD-table-cell {
+  color: var(--oc-text-2);
+  font-size: calc(var(--font-text-size) * 0.95) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  width: 100%;
+  max-width: 100%;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-table-widget table,
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper,
+.markdown-source-view.mod-cm6 .cm-table-widget .cm-line,
+.markdown-source-view.mod-cm6 .cm-table-widget-row .cm-table-widget-cell {
+  font-size: calc(var(--font-text-size) * 0.95) !important;
+  line-height: 1.6;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  overflow-wrap: break-word;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget th a,
+.markdown-source-view.mod-cm6 .cm-table-widget td a,
+.markdown-source-view.mod-cm6 .cm-table-widget th code,
+.markdown-source-view.mod-cm6 .cm-table-widget td code {
+  overflow-wrap: anywhere;
+}
+
+.markdown-source-view .cm-table-delimiter,
+.markdown-source-view .HyperMD-table-embed {
+  color: var(--oc-muted);
+}
+
+/* ============================================================
+   11. CALLOUT
+   ============================================================ */
+.callout {
+  --callout-glyph: var(--oc-ink);
+  overflow: hidden;
+  margin: var(--oc-block-gap) 0;
+  padding: var(--oc-space-3);
+  background-color: var(--oc-surface);
+  border: 1px solid var(--oc-hairline);
+  border-radius: var(--oc-r-2);
+  box-shadow: none;
+}
+
+.markdown-source-view .callout,
+.markdown-source-view .cm-callout {
+  display: block;
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--oc-text);
+  font-family: var(--font-default);
+  font-size: 0.9375em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.callout-title-inner {
+  color: var(--oc-text);
+  font-weight: 600;
+}
+
+.callout-icon {
+  display: flex;
+  flex: 0 0 var(--oc-glyph-size);
+  align-items: center;
+  justify-content: center;
+  width: var(--oc-glyph-size);
+  height: var(--oc-glyph-size);
+}
+
+/* Every type draws its own pixel glyph, so type reads without colour. */
+.callout-icon::before {
+  content: "";
+  display: block;
+  width: var(--oc-glyph-size);
+  height: var(--oc-glyph-size);
+  background-color: var(--callout-glyph);
+  -webkit-mask-image: var(--callout-glyph-mask);
+  mask-image: var(--callout-glyph-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.callout-icon svg {
+  display: none;
+}
+
+.callout-fold {
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--oc-faint);
+}
+
+/* Fold marker: pixel minus when open, plus when collapsed. */
+.callout-fold .svg-icon {
+  display: none;
+}
+.callout-fold::before {
+  content: "";
+  display: block;
+  width: var(--oc-glyph-size);
+  height: var(--oc-glyph-size);
+  background-color: currentColor;
+  -webkit-mask-image: var(--oc-glyph-minus);
+  mask-image: var(--oc-glyph-minus);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.callout.is-collapsed .callout-fold::before {
+  -webkit-mask-image: var(--oc-glyph-plus);
+  mask-image: var(--oc-glyph-plus);
+}
+
+.callout-content {
+  min-width: 0;
+  margin: var(--oc-space-1) 0 0 calc(var(--oc-glyph-size) + var(--oc-space-2));
+  padding: 0;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  background-color: transparent;
+  color: var(--oc-text-2);
+  font-size: 0.9375em;
+  line-height: 1.6;
+}
+
+.callout-content p {
+  margin: 0;
+}
+
+.callout-content > * + * {
+  margin-top: var(--oc-space-2);
+}
+
+.callout-content a {
+  color: var(--link-color);
+  text-decoration-color: var(--link-decoration-color);
+}
+
+.callout:is(
+  [data-callout="note"],
+  [data-callout="abstract"],
+  [data-callout="summary"],
+  [data-callout="tldr"],
+  [data-callout="info"],
+  [data-callout="todo"],
+  [data-callout="question"],
+  [data-callout="help"],
+  [data-callout="faq"],
+  [data-callout="example"]
+) {
+  --callout-glyph: var(--oc-ink);
+}
+
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  --callout-glyph: var(--oc-faint);
+}
+
+.callout:is(
+  [data-callout="tip"],
+  [data-callout="hint"],
+  [data-callout="important"],
+  [data-callout="success"],
+  [data-callout="check"],
+  [data-callout="done"]
+) {
+  --callout-glyph: var(--oc-tip);
+}
+
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --callout-glyph: var(--oc-warning);
+}
+
+.callout:is(
+  [data-callout="failure"],
+  [data-callout="fail"],
+  [data-callout="missing"],
+  [data-callout="danger"],
+  [data-callout="error"],
+  [data-callout="bug"]
+) {
+  --callout-glyph: var(--oc-beak);
+}
+
+/* Glyph per type: default note; groups below override. */
+.callout {
+  --callout-glyph-mask: var(--oc-glyph-note);
+}
+.callout:is(
+  [data-callout="abstract"],
+  [data-callout="summary"],
+  [data-callout="tldr"],
+  [data-callout="todo"],
+  [data-callout="example"]
+) {
+  --callout-glyph-mask: var(--oc-glyph-list);
+}
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) {
+  --callout-glyph-mask: var(--oc-glyph-question);
+}
+.callout:is([data-callout="quote"], [data-callout="cite"]) {
+  --callout-glyph-mask: var(--oc-glyph-quote);
+}
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) {
+  --callout-glyph-mask: var(--oc-glyph-tip);
+}
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --callout-glyph-mask: var(--oc-glyph-success);
+}
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --callout-glyph-mask: var(--oc-glyph-warning);
+}
+.callout:is(
+  [data-callout="failure"],
+  [data-callout="fail"],
+  [data-callout="missing"],
+  [data-callout="danger"],
+  [data-callout="error"],
+  [data-callout="bug"]
+) {
+  --callout-glyph-mask: var(--oc-glyph-danger);
+}
+
+/* ============================================================
+   12. CODE BLOCKS
+   ============================================================ */
+.markdown-rendered pre {
+  position: relative;
+  overflow: hidden;
+  margin: var(--oc-block-gap) 0;
+  padding: 0;
+  background-color: var(--oc-surface);
+  border: 1px solid var(--oc-hairline);
+  border-radius: var(--oc-r-2);
+  box-shadow: none;
+}
+
+.markdown-rendered pre code {
+  display: block;
+  padding: var(--oc-space-4);
+  overflow-x: auto;
+  background-color: transparent;
+  color: var(--oc-text-2);
+  font-family: var(--font-monospace);
+  font-size: 0.8125em;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.markdown-rendered pre:has(> code[class*="language-"])::before {
+  content: "code";
+  display: block;
+  padding: var(--oc-space-2) var(--oc-space-3);
+  background-color: var(--oc-surface);
+  border-bottom: 1px solid var(--oc-hairline);
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  font-weight: 500;
+  letter-spacing: var(--oc-label-tracking);
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.markdown-rendered pre > code[class*="language-"]::before {
+  display: none !important;
+}
+
+.markdown-rendered pre:has(> code:is(.language-js, .language-javascript))::before { content: "javascript"; }
+.markdown-rendered pre:has(> code:is(.language-ts, .language-typescript))::before { content: "typescript"; }
+.markdown-rendered pre:has(> code:is(.language-py, .language-python))::before { content: "python"; }
+.markdown-rendered pre:has(> code:is(.language-css, .language-scss, .language-less))::before { content: "css"; }
+.markdown-rendered pre:has(> code.language-html)::before { content: "html"; }
+.markdown-rendered pre:has(> code.language-json)::before { content: "json"; }
+.markdown-rendered pre:has(> code:is(.language-yaml, .language-yml))::before { content: "yaml"; }
+.markdown-rendered pre:has(> code:is(.language-md, .language-markdown))::before { content: "markdown"; }
+.markdown-rendered pre:has(> code:is(.language-bash, .language-shell, .language-sh, .language-zsh))::before { content: "shell"; }
+.markdown-rendered pre:has(> code.language-go)::before { content: "go"; }
+.markdown-rendered pre:has(> code:is(.language-rust, .language-rs))::before { content: "rust"; }
+.markdown-rendered pre:has(> code.language-java)::before { content: "java"; }
+.markdown-rendered pre:has(> code.language-c)::before { content: "c"; }
+.markdown-rendered pre:has(> code.language-cpp)::before { content: "c++"; }
+.markdown-rendered pre:has(> code.language-sql)::before { content: "sql"; }
+.markdown-rendered pre:has(> code.language-diff)::before { content: "diff"; }
+.markdown-rendered pre:has(> code.language-toml)::before { content: "toml"; }
+.markdown-rendered pre:has(> code.language-dockerfile)::before { content: "dockerfile"; }
+.markdown-rendered pre:has(> code.language-xml)::before { content: "xml"; }
+.markdown-rendered pre:has(> code.language-r)::before { content: "r"; }
+.markdown-rendered pre:has(> code:is(.language-ruby, .language-rb))::before { content: "ruby"; }
+.markdown-rendered pre:has(> code.language-php)::before { content: "php"; }
+.markdown-rendered pre:has(> code.language-swift)::before { content: "swift"; }
+.markdown-rendered pre:has(> code.language-kotlin)::before { content: "kotlin"; }
+.markdown-rendered pre:has(> code:is(.language-text, .language-plaintext))::before { content: "text"; }
+
+.markdown-rendered button.copy-code-button,
+.markdown-rendered pre:hover button.copy-code-button,
+.markdown-rendered pre > button.copy-code-button,
+.markdown-source-view button.copy-code-button,
+.markdown-source-view pre:hover button.copy-code-button,
+.markdown-source-view pre > button.copy-code-button,
+.cm-editor button.copy-code-button,
+.cm-editor pre:hover button.copy-code-button,
+.cm-editor pre > button.copy-code-button,
+.copy-code-button {
+  display: none !important;
+}
+
+.markdown-rendered pre[class*="language-"] code,
+.markdown-rendered pre:has(> code[class*="language-"]) code {
+  padding-top: var(--oc-space-3);
+}
+
+.markdown-source-view .HyperMD-codeblock {
+  background-color: var(--oc-surface);
+  border: 0 solid var(--oc-hairline);
+  border-inline-width: 1px;
+  border-radius: 0;
+  color: var(--oc-text-2);
+  font-family: var(--font-monospace);
+  font-size: 0.8125em;
+  line-height: 1.6;
+}
+
+.markdown-source-view .HyperMD-codeblock-begin {
+  border-top-width: 1px;
+  border-top-left-radius: var(--oc-r-2);
+  border-top-right-radius: var(--oc-r-2);
+}
+
+.markdown-source-view .HyperMD-codeblock-end {
+  border-bottom-width: 1px;
+  border-bottom-left-radius: var(--oc-r-2);
+  border-bottom-right-radius: var(--oc-r-2);
+}
+
+.markdown-source-view .HyperMD-codeblock-begin,
+.markdown-source-view .HyperMD-codeblock-end {
+  color: var(--oc-muted);
+}
+
+/* ============================================================
+   13. SYNTAX
+   ============================================================ */
+.markdown-rendered pre code .token {
+  color: var(--oc-text-2);
+}
+
+.cm-variable,
+.cm-variable-2,
+.cm-variable-3,
+.cm-link,
+.cm-property,
+.cm-tag,
+.cm-attribute,
+.markdown-rendered pre code .token.variable,
+.markdown-rendered pre code .token.parameter,
+.markdown-rendered pre code .token.property,
+.markdown-rendered pre code .token.tag,
+.markdown-rendered pre code .token.attr-name {
+  color: var(--oc-text-2);
+}
+
+.cm-keyword,
+.markdown-rendered pre code .token.keyword,
+.markdown-rendered pre code .token.atrule {
+  color: var(--oc-syn-keyword);
+  font-weight: 600;
+}
+
+.cm-string,
+.cm-string-2,
+.cm-qualifier,
+.markdown-rendered pre code .token.string,
+.markdown-rendered pre code .token.url,
+.markdown-rendered pre code .token.char,
+.markdown-rendered pre code .token.attr-value,
+.markdown-rendered pre code .token.selector,
+.markdown-rendered pre code .token.inserted {
+  color: var(--oc-syn-string);
+}
+
+.cm-number,
+.cm-atom,
+.markdown-rendered pre code .token.number,
+.markdown-rendered pre code .token.boolean,
+.markdown-rendered pre code .token.constant,
+.markdown-rendered pre code .token.symbol {
+  color: var(--oc-syn-number);
+}
+
+.cm-function,
+.markdown-rendered pre code .token.function,
+.markdown-rendered pre code .token.property-access {
+  color: var(--oc-syn-function);
+}
+
+.cm-builtin,
+.cm-type,
+.markdown-rendered pre code .token.builtin,
+.markdown-rendered pre code .token.class-name {
+  color: var(--oc-syn-type);
+}
+
+.cm-comment,
+.cm-meta,
+.markdown-rendered pre code .token.comment,
+.markdown-rendered pre code .token.prolog,
+.markdown-rendered pre code .token.doctype,
+.markdown-rendered pre code .token.cdata {
+  color: var(--oc-syn-comment);
+  font-style: italic;
+}
+
+.cm-punctuation,
+.cm-bracket,
+.cm-operator,
+.markdown-rendered pre code .token.punctuation,
+.markdown-rendered pre code .token.operator {
+  color: var(--oc-syn-punct);
+}
+
+/* ============================================================
+   14. CHECKBOXES & TASKS
+   ============================================================ */
+input[type="checkbox"].task-list-item-checkbox {
+  --checkbox-size: 14px;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border: 1px solid var(--checkbox-border-color);
+  border-radius: var(--oc-r-1);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+input[type="checkbox"].task-list-item-checkbox:hover {
+  border-color: var(--checkbox-border-color-hover);
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  border-color: var(--checkbox-color);
+  background-color: var(--checkbox-color);
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked::after {
+  background-color: var(--checkbox-marker-color);
+}
+
+.markdown-rendered ul > li.task-list-item[data-task="x"],
+.markdown-rendered ul > li.task-list-item[data-task="X"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"] {
+  color: var(--checklist-done-color);
+  text-decoration: var(--checklist-done-decoration);
+  text-decoration-color: var(--oc-faint);
+}
+
+/* Custom properties inherit from whichever element carries data-task, so the
+   same two consumers handle reading mode, Live Preview lines and inputs. */
+input:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]):checked,
+li:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]) > input:checked,
+li:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]) > p > input:checked {
+  --checkbox-marker-color: transparent;
+  color: var(--oc-task-color, var(--oc-muted));
+  background-color: currentColor !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0;
+  -webkit-mask-image: var(--oc-task-icon);
+  mask-image: var(--oc-task-icon);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+input:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]):checked::after,
+li:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]) > input:checked::after,
+li:is([data-task="/"], [data-task="-"], [data-task="!"], [data-task="?"], [data-task='"'], [data-task="“"], [data-task="*"], [data-task="<"], [data-task=">"], [data-task="b"], [data-task="c"], [data-task="d"], [data-task="f"], [data-task="i"], [data-task="I"], [data-task="k"], [data-task="l"], [data-task="p"], [data-task="S"], [data-task="u"], [data-task="w"]) > p > input:checked::after {
+  display: none;
+}
+
+[data-task="/"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-ink);
+}
+
+[data-task="-"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-faint);
+}
+
+.markdown-rendered li[data-task="-"].task-list-item,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--oc-faint);
+  text-decoration: line-through solid var(--oc-faint) 1px;
+}
+
+[data-task=">"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-beak);
+}
+
+[data-task="<"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-beak);
+}
+
+[data-task="?"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-muted);
+}
+
+[data-task="!"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%207%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --oc-task-color: var(--oc-warning);
+}
+
+[data-task="*"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22m8%201.8%201.7%204.1%204.4.3-3.3%202.9%201%204.3L8%2011.1l-3.8%202.3%201-4.3-3.3-2.9%204.4-.3L8%201.8Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task='"'],
+[data-task="“"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.5%205.1h3v3.1c0%202.2-1%203.5-3%204.2v-1.6c.9-.4%201.3-1%201.4-1.9H4.5V5.1Zm5.1%200h3v3.1c0%202.2-1%203.5-3%204.2v-1.6c.9-.4%201.3-1%201.4-1.9H9.6V5.1Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="l"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2014s4-4.4%204-7.3a4%204%200%200%200-8%200C4%209.6%208%2014%208%2014Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%226.7%22%20r%3D%221.45%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="b"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.5%202.5h7v11L8%2011.4l-3.5%202.1v-11Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="i"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%225.5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%225.3%22%20r%3D%220.9%22%20fill%3D%22black%22%2F%3E%3Cpath%20d%3D%22M8%207.2v4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="S"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%225.4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M8%203.9v8.2M10.4%205.3C9.8%204.8%209%204.5%208.1%204.5c-1.3%200-2.3.6-2.3%201.7%200%201.2%201.2%201.5%202.4%201.8%201.2.3%202.3.6%202.3%201.8s-1.1%201.8-2.5%201.8c-1%200-1.9-.3-2.6-1%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="I"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5.2%207a2.8%202.8%200%201%201%205.6%200c0%201-.45%201.45-1.05%202.05-.4.4-.65.78-.65%201.35H6.9c0-.57-.25-.95-.65-1.35C5.65%208.45%205.2%208%205.2%207Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6.65%2012h2.7M7.2%2014h1.6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="f"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8.4%201.8c.3%202.3%202.8%203.2%202.8%206.2a3.9%203.9%200%200%201-7.8%200c0-2%201.2-3.4%202.4-4.4-.1%201.8.8%202.7%201.5%203.2.4-1.3.2-3.3%201.1-5Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="k"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Ccircle%20cx%3D%225.8%22%20cy%3D%226.3%22%20r%3D%222.6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22m7.7%208.2%205%205M10.2%2010.7l1.5-1.5M11.7%2012.2l1.3-1.3%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="u"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3%2011.5%206.5%208l2.2%202.2L13%205.9%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M9.3%205.7H13v3.7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="d"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3%204.5%206.5%208l2.2-2.2L13%2010.1%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M9.3%2010.3H13V6.6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="w"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%20d%3D%22M2.3%2013.2h11.4l.55-8.2-3.75%203.15L8%202.6%205.5%208.15%201.75%205l.55%208.2Zm2.15-2h7.1l.22-2.9-1.95%201.65L8%205.9%206.18%209.95%204.23%208.3l.22%202.9Z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="p"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%205v6M5%208h6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E");
+}
+
+[data-task="c"] {
+  --oc-task-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M5%208h6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* ============================================================
+   15. LISTS
+   ============================================================ */
+.markdown-rendered,
+.markdown-source-view {
+  --list-marker-color: var(--oc-faint);
+  --list-marker-color-hover: var(--oc-faint);
+  --list-marker-color-collapsed: var(--oc-faint);
+  --collapse-icon-color: var(--oc-faint);
+  --collapse-icon-color-collapsed: var(--oc-faint);
+  --indentation-guide-width: 1px;
+  --indentation-guide-width-active: 1px;
+  --indentation-guide-color: var(--oc-hairline);
+  --indentation-guide-color-active: var(--oc-hairline);
+}
+
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  box-sizing: border-box;
+  width: var(--oc-px);
+  height: var(--oc-px);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--list-marker-color);
+  box-shadow: none;
+  transition: transform var(--oc-motion);
+}
+
+.markdown-rendered li li > .list-bullet,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .cm-formatting-list-ul .list-bullet {
+  --list-marker-color: transparent;
+  --list-marker-color-hover: transparent;
+  --list-marker-color-collapsed: transparent;
+}
+
+.markdown-rendered li li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .cm-formatting-list-ul .list-bullet::after {
+  border: 1px solid var(--oc-faint);
+}
+
+.markdown-rendered li li li > .list-bullet {
+  --list-marker-color: var(--oc-faint);
+  --list-marker-color-hover: var(--oc-faint);
+  --list-marker-color-collapsed: var(--oc-faint);
+}
+
+.markdown-rendered li li li > .list-bullet::after {
+  border: 0;
+}
+
+li.is-collapsed .list-bullet::after,
+.is-collapsed ~ .cm-formatting-list .list-bullet::after,
+.list-collapse-indicator:hover ~ .list-bullet::after,
+.cm-fold-indicator:hover ~ .list-bullet::after,
+.list-collapse-indicator:hover ~ .cm-formatting-list .list-bullet::after,
+.cm-fold-indicator:hover ~ .cm-formatting-list .list-bullet::after,
+li.is-collapsed .list-collapse-indicator:hover ~ .list-bullet::after,
+li.is-collapsed .cm-fold-indicator:hover ~ .list-bullet::after,
+.list-collapse-indicator:hover.is-collapsed ~ .list-bullet::after,
+.cm-fold-indicator:hover.is-collapsed ~ .list-bullet::after,
+li.is-collapsed .list-collapse-indicator:hover ~ .cm-formatting-list .list-bullet::after,
+li.is-collapsed .cm-fold-indicator:hover ~ .cm-formatting-list .list-bullet::after,
+.list-collapse-indicator:hover.is-collapsed ~ .cm-formatting-list .list-bullet::after,
+.cm-fold-indicator:hover.is-collapsed ~ .cm-formatting-list .list-bullet::after {
+  box-shadow: none;
+}
+
+.markdown-rendered ol > li::marker,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol {
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-source-view .cm-list {
+  color: var(--text-normal);
+}
+
+.markdown-rendered ul > li,
+.markdown-rendered ol > li {
+  margin-bottom: var(--oc-space-1);
+}
+
+.markdown-rendered li > ul,
+.markdown-rendered li > ol {
+  margin-top: var(--oc-space-1);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line {
+  padding-bottom: var(--oc-space-1);
+}
+
+/* ============================================================
+   16. TAGS
+   ============================================================ */
+.tag,
+.cm-hashtag {
+  background-color: var(--tag-background) !important;
+  border: none;
+  border-radius: var(--tag-radius);
+  padding: 2px 6px;
+  color: var(--tag-color) !important;
+  font-family: var(--font-monospace);
+  font-size: 0.8125em;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tag-pane-tag {
+  background-color: var(--tag-background);
+  border: none;
+  border-radius: var(--tag-radius);
+  box-shadow: none;
+  padding: 2px 6px;
+  color: var(--tag-color);
+  font-family: var(--font-monospace);
+  font-size: 0.8125em;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.markdown-rendered a.tag,
+.markdown-rendered td a.tag,
+.markdown-rendered th a.tag,
+.markdown-rendered li a.tag,
+.markdown-rendered blockquote a.tag,
+a.tag {
+  color: var(--tag-color) !important;
+}
+
+.tag:hover,
+.cm-hashtag:hover {
+  background-color: var(--tag-background-hover) !important;
+  color: var(--tag-color-hover) !important;
+}
+
+.tag-pane-tag:hover {
+  background-color: var(--tag-background-hover);
+  color: var(--tag-color-hover);
+}
+
+/* Live Preview splits tags into adjacent spans; only the outer ends get
+   horizontal padding and radii so the segments remain one continuous pill. */
+.cm-hashtag.cm-hashtag-begin {
+  border-radius: var(--tag-radius) 0 0 var(--tag-radius);
+  padding-left: 6px;
+  padding-right: 0;
+}
+
+.cm-hashtag.cm-hashtag-end {
+  border-radius: 0 var(--tag-radius) var(--tag-radius) 0;
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+.cm-hashtag:not(.cm-hashtag-begin):not(.cm-hashtag-end) {
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Adjacent-sibling chains light the whole tag without bleeding into later
+   tags. Longer tags only lose linked hover on their farthest segments. */
+.cm-hashtag-begin:hover + .cm-hashtag:not(.cm-hashtag-begin),
+.cm-hashtag-begin:hover + .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin),
+.cm-hashtag-begin:hover + .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin),
+.cm-hashtag-begin:has(+ .cm-hashtag:not(.cm-hashtag-begin):hover),
+.cm-hashtag-begin:has(+ .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin):hover),
+.cm-hashtag-begin:has(+ .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin) + .cm-hashtag:not(.cm-hashtag-begin):hover) {
+  background-color: var(--tag-background-hover) !important;
+  color: var(--tag-color-hover) !important;
+}
+
+.multi-select-pill {
+  --pill-color: var(--tag-color);
+  --pill-color-hover: var(--tag-color-hover);
+  background-color: var(--tag-background) !important;
+  border: none;
+  border-radius: var(--tag-radius);
+  box-shadow: none;
+  font-family: var(--font-monospace);
+  font-size: 0.8125em;
+  font-weight: 400;
+  overflow: visible;
+}
+
+.multi-select-pill-content {
+  padding: 2px 6px;
+  line-height: 1.4;
+}
+
+.multi-select-pill:hover {
+  background-color: var(--tag-background-hover) !important;
+}
+
+/* ============================================================
+   17. SETTINGS & MODALS
+   ============================================================ */
+.modal {
+  background-color: var(--oc-elevated);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-3);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.modal-bg {
+  background-color: var(--background-modifier-cover);
+}
+
+.modal.mod-settings {
+  --setting-item-background: transparent;
+  --setting-items-background: transparent;
+  --setting-items-radius: 0;
+  --setting-items-divider-color: var(--oc-hairline);
+  --setting-items-divider-width: 1px;
+  background-color: var(--oc-elevated);
+  font-family: var(--font-default);
+}
+
+.modal-content.sync-vault-share-container {
+  overflow: visible;
+}
+
+/* The modal clips the sidebar; a second radius leaves a double-arc sliver. */
+.vertical-tab-header {
+  background-color: var(--oc-surface);
+  border-right: 1px solid var(--oc-hairline);
+  box-shadow: none;
+}
+
+.vertical-tab-content-container {
+  background-color: var(--oc-elevated);
+}
+
+.vertical-tab-nav-item {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 2px var(--oc-space-2);
+  padding: var(--oc-space-1) var(--oc-space-3);
+  border-radius: var(--oc-r-2);
+  color: var(--oc-text-2);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.vertical-tab-nav-item-icon {
+  display: none !important;
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--oc-tint-3);
+  border: none;
+  box-shadow: none;
+  color: var(--oc-text);
+  font-weight: 600;
+}
+
+.vertical-tab-nav-item:hover:not(.is-active) {
+  background-color: var(--oc-tint-2);
+}
+
+.vertical-tab-header-group-title {
+  padding: var(--oc-space-2) var(--oc-space-3);
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: var(--oc-space-6);
+  min-height: 56px;
+  padding: var(--oc-space-4) 0;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+.modal.mod-settings .setting-item {
+  margin-bottom: 0;
+  padding: var(--oc-space-4);
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.setting-item-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.setting-item-control {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--oc-space-2);
+  min-height: 28px;
+}
+
+.setting-item-name {
+  color: var(--oc-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.setting-item-description {
+  margin-top: 2px;
+  color: var(--oc-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   18. FORMS & CONTROLS
+   ============================================================ */
+button.mod-cta,
+button.mod-warning,
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content) button {
+  border-radius: var(--oc-r-2) !important;
+  box-shadow: none !important;
+  font-family: var(--font-default);
+  font-weight: 500;
+  line-height: 1.4;
+  transition: transform var(--oc-motion), opacity var(--oc-motion);
+}
+
+button.mod-cta {
+  padding: var(--oc-space-1) var(--oc-space-4);
+  background-color: var(--oc-ink);
+  border: none;
+  color: var(--oc-ink-contrast);
+  font-size: 13px;
+}
+
+button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  color: var(--oc-ink-contrast);
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content) button:not(.mod-cta):not(.mod-warning):not(.clickable-icon) {
+  padding: var(--oc-space-1) var(--oc-space-3);
+  background-color: transparent;
+  border: 1px solid var(--oc-border);
+  color: var(--oc-text);
+  font-size: 13px;
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content) button:not(.mod-cta):not(.mod-warning):not(.clickable-icon):hover {
+  background-color: var(--oc-tint-2);
+}
+
+button.mod-warning {
+  padding: var(--oc-space-1) var(--oc-space-3);
+  background-color: transparent;
+  border: 1px solid var(--oc-beak);
+  color: var(--oc-beak);
+  font-size: 13px;
+}
+
+button.mod-warning:hover {
+  background-color: var(--oc-tint-2);
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content) button:not(.mod-cta):not(.mod-warning):not(.clickable-icon).mod-small,
+button.mod-cta.mod-small,
+button.mod-warning.mod-small {
+  padding: var(--oc-space-1) var(--oc-space-2);
+  font-size: 12px;
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content) button:not(.mod-cta):not(.mod-warning):not(.clickable-icon).mod-large,
+button.mod-cta.mod-large,
+button.mod-warning.mod-large {
+  padding: var(--oc-space-2) var(--oc-space-5);
+  font-size: 14px;
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content, .menu, .notice, .suggestion-container) .clickable-icon {
+  background-color: transparent;
+  border-radius: var(--oc-r-2);
+  box-shadow: none !important;
+}
+
+:where(.modal, .prompt, .setting-item-control, .vertical-tab-content, .modal-content, .menu, .notice, .suggestion-container) .clickable-icon:hover {
+  background-color: var(--oc-tint-2);
+}
+
+/* Keep Obsidian's variable-driven thumb geometry and translate3d movement. */
+.checkbox-container {
+  background-color: var(--oc-tint-4);
+  border-radius: var(--toggle-radius);
+  box-shadow: none;
+  transition: none;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--oc-ink);
+}
+
+.checkbox-container::after {
+  background-color: var(--toggle-thumb-color);
+  border-radius: var(--toggle-thumb-radius);
+  box-shadow: none;
+  transition: transform var(--oc-motion);
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--toggle-thumb-color-on);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+textarea {
+  padding: var(--oc-space-1) var(--oc-space-3);
+  background-color: var(--oc-surface);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-2);
+  box-shadow: none;
+  color: var(--oc-text);
+  font-family: var(--font-default);
+}
+
+input[type="text"]:hover,
+input[type="search"]:hover,
+input[type="password"]:hover,
+input[type="url"]:hover,
+input[type="number"]:hover,
+textarea:hover {
+  border-color: var(--oc-border-strong);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  background-color: var(--oc-surface);
+  border-color: var(--oc-ink);
+  box-shadow: inset 0 0 0 1px var(--oc-ink);
+  outline: none;
+}
+
+/* Preserve the search-icon gutter that generic input padding would replace. */
+.search-input-container input[type="search"],
+.search-input-container input[type="text"] {
+  padding-inline-start: calc(var(--oc-space-6) + 2px);
+}
+
+select,
+.dropdown,
+.setting-item .dropdown,
+.setting-item-control .dropdown,
+.vertical-tab-content .dropdown,
+.modal-content .dropdown {
+  min-height: 28px;
+  padding: var(--oc-space-1) var(--oc-space-5) var(--oc-space-1) var(--oc-space-2) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: var(--oc-surface) !important;
+  background-image: var(--oc-dropdown-arrow) !important;
+  background-repeat: no-repeat !important;
+  background-position: right var(--oc-space-1) center !important;
+  background-size: var(--oc-space-3) !important;
+  border: 1px solid var(--oc-border) !important;
+  border-radius: var(--oc-r-2) !important;
+  box-shadow: none !important;
+  color: var(--oc-text);
+  font-family: var(--font-default) !important;
+  font-size: 13px;
+  text-align: left;
+  field-sizing: content !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+select:hover,
+.dropdown:hover,
+.setting-item .dropdown:hover,
+.setting-item-control .dropdown:hover,
+.vertical-tab-content .dropdown:hover,
+.modal-content .dropdown:hover {
+  border-color: var(--oc-border-strong) !important;
+}
+
+select:focus,
+.dropdown:focus,
+.setting-item .dropdown:focus,
+.setting-item-control .dropdown:focus,
+.vertical-tab-content .dropdown:focus,
+.modal-content .dropdown:focus {
+  background-color: var(--oc-surface) !important;
+  border-color: var(--oc-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--oc-ink) !important;
+  outline: none;
+}
+
+/* ============================================================
+   19. PROMPT / COMMAND PALETTE
+   ============================================================ */
+.prompt {
+  background-color: var(--oc-elevated);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-3);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.prompt-input-container::before {
+  content: ">";
+  position: absolute;
+  top: 50%;
+  left: var(--oc-space-4);
+  color: var(--oc-beak);
+  font-family: var(--font-monospace);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+input.prompt-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--oc-space-6);
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--oc-hairline) !important;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--oc-text);
+  font-family: var(--font-monospace);
+  font-size: 14px;
+}
+
+input.prompt-input:hover,
+input.prompt-input:focus,
+input.prompt-input:focus-visible {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--oc-hairline) !important;
+  box-shadow: none;
+  outline: none;
+}
+
+.prompt-results {
+  padding: var(--oc-space-1);
+}
+
+.suggestion-item {
+  position: relative;
+  min-height: 32px;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-3);
+  border-radius: var(--oc-r-2);
+  color: var(--oc-text-2);
+  font-size: 13px;
+}
+
+.suggestion-item:hover {
+  background-color: var(--oc-tint-2);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--oc-tint-3);
+  color: var(--oc-text-2);
+}
+
+.suggestion-item.is-selected::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--oc-rail);
+  height: 14px;
+  background-color: var(--oc-beak);
+  transform: translateY(-50%);
+}
+
+.suggestion-item .suggestion-title,
+.suggestion-item .suggestion-note,
+.suggestion-item.mod-complex .suggestion-title,
+.suggestion-item.mod-complex .suggestion-note {
+  color: var(--oc-text-2);
+}
+
+.suggestion-item .suggestion-title {
+  font-weight: 400;
+}
+
+.suggestion-item .suggestion-note,
+.suggestion-item.mod-complex .suggestion-note {
+  font-size: 12px;
+}
+
+.suggestion-item .suggestion-highlight,
+.suggestion-item.mod-complex .suggestion-highlight {
+  background-color: transparent;
+  color: var(--oc-text);
+  font-weight: 600;
+}
+
+.suggestion-hotkey,
+.suggestion-item.mod-complex .suggestion-hotkey,
+.prompt kbd,
+.menu kbd,
+.suggestion-container kbd {
+  padding: 1px 5px;
+  background-color: transparent;
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-1);
+  box-shadow: none;
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.prompt-instructions {
+  align-items: center;
+  min-height: 28px;
+  padding: var(--oc-space-1) var(--oc-space-3);
+  border-top: 1px solid var(--oc-hairline);
+  color: var(--oc-muted);
+  font-family: var(--font-monospace);
+  font-size: var(--oc-label-size);
+  letter-spacing: var(--oc-label-tracking);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   20. MENUS, TOOLTIPS & NOTICES
+   ============================================================ */
+.menu,
+.suggestion-container,
+.suggestion-container.mod-search-suggestion,
+.is-mobile .suggestion-container {
+  padding: var(--oc-space-1);
+  background-color: var(--oc-elevated);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-3);
+  box-shadow: none;
+}
+
+.suggestion-container .suggestion,
+.suggestion-container.mod-search-suggestion .suggestion {
+  padding: 0;
+  background-color: transparent;
+}
+
+.menu-item {
+  min-height: 28px;
+  margin: 0;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  border-radius: var(--oc-r-2);
+  color: var(--oc-text-2);
+  font-size: 12px;
+}
+
+.menu-item:not(.is-label):not(.is-disabled):hover,
+.menu-item.is-selected,
+.menu-item:not(.is-label):not(.is-disabled).selected {
+  background-color: var(--oc-tint-2);
+  color: var(--oc-text);
+}
+
+.menu-item-icon {
+  color: var(--oc-muted);
+}
+
+.menu-item.is-warning:not(.is-disabled),
+.menu-item.is-warning:not(.is-disabled):hover,
+.menu-item.is-warning:not(.is-disabled).selected,
+.menu-item.is-warning.is-selected {
+  color: var(--oc-beak);
+}
+
+.menu-item.is-warning:not(.is-disabled) .menu-item-icon {
+  color: var(--oc-beak);
+}
+
+.menu-separator {
+  margin: var(--oc-space-1) 0;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+.suggestion-container .suggestion-item {
+  min-height: 28px;
+  padding: var(--oc-space-1) var(--oc-space-2);
+}
+
+.suggestion-container .suggestion-item:hover,
+.suggestion-container .suggestion-item.is-selected {
+  background-color: var(--oc-tint-2);
+}
+
+.suggestion-container .suggestion-item.is-selected::before {
+  display: none;
+}
+
+.tooltip,
+.tooltip.mod-error {
+  padding: var(--oc-space-1) var(--oc-space-2);
+  background-color: var(--oc-ink);
+  border: 0;
+  border-radius: var(--oc-r-2);
+  box-shadow: none;
+  color: var(--oc-ink-contrast);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  overflow: visible;
+}
+
+.tooltip .tooltip-arrow,
+.tooltip.mod-error .tooltip-arrow {
+  border-bottom-color: var(--oc-ink);
+}
+
+.tooltip.mod-right .tooltip-arrow,
+.tooltip.mod-error.mod-right .tooltip-arrow {
+  border-right-color: var(--oc-ink);
+  border-bottom-color: transparent;
+}
+
+.tooltip.mod-left .tooltip-arrow,
+.tooltip.mod-error.mod-left .tooltip-arrow {
+  border-bottom-color: transparent;
+  border-left-color: var(--oc-ink);
+}
+
+.tooltip.mod-top .tooltip-arrow,
+.tooltip.mod-error.mod-top .tooltip-arrow {
+  border-top-color: var(--oc-ink);
+  border-bottom-color: transparent;
+}
+
+.notice {
+  padding: var(--oc-space-3);
+  background-color: var(--oc-elevated);
+  border: 1px solid var(--oc-border);
+  border-radius: var(--oc-r-3);
+  box-shadow: none;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
+
+.notice,
+.notice * {
+  color: var(--oc-text) !important;
+  -webkit-text-fill-color: var(--oc-text) !important;
+}
+
+/* ============================================================
+   21. MOBILE / NARROW LAYOUT
+   ============================================================ */
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+
+  /* 40px is the minimum reliable touch row; the tree already carries its
+     own hover/active fills, so only the height changes on narrow screens. */
+  .nav-file-title,
+  .nav-folder-title,
+  .tree-item-self {
+    min-height: 40px;
+    padding-block: var(--oc-space-2);
+  }
+
+  .callout {
+    padding: var(--oc-space-2) var(--oc-space-3);
+    border-radius: var(--oc-r-2);
+  }
+
+  /* Code blocks keep the 4px radius; only the inset tightens. */
+  .markdown-rendered pre {
+    border-radius: var(--oc-r-2);
+  }
+
+  .markdown-rendered pre code {
+    padding: var(--oc-space-3) var(--oc-space-4);
+    font-size: 12px;
+  }
+
+  /* Overlays go square on narrow screens so they read as full-bleed sheets. */
+  .modal,
+  .prompt {
+    border-radius: 0;
+  }
+}
+
+/* Mobile side docks */
+.is-mobile .workspace-drawer {
+  background-color: var(--oc-surface);
+}
+
+.is-mobile .workspace-drawer-header {
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+.is-mobile .workspace-drawer-header-name {
+  font-family: var(--font-monospace);
+  color: var(--oc-text);
+  font-weight: 600;
+}
+
+.is-mobile .workspace-drawer-tab-option {
+  color: var(--oc-muted);
+  border-radius: var(--oc-r-1);
+}
+
+.is-mobile .workspace-drawer-tab-option.is-active {
+  color: var(--oc-text);
+  background-color: var(--oc-tint-3);
+  border-bottom: var(--oc-rail) solid var(--oc-beak);
+}
+
+/* ============================================================
+   22. REDUCED MOTION
+   ============================================================ */
+/* Honor the OS "reduce motion" setting: collapse every transition/animation
+   to a near-instant duration so vestibular-sensitive users don't get the
+   sidebar-toolbar slide, pill fade, or hover tweens. Not 0s — a 0.01ms floor
+   keeps transitionend events firing so any JS relying on them still resolves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* The vault wordmark cursor is decoration, not a progress cue: hold it
+     solid instead of letting the 0.01ms floor flash it once. */
+  .nav-folder.mod-root > .nav-folder-title .nav-folder-title-content::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   23. PLUGIN: CLAUDIAN
+   ============================================================ */
+/* Claudian pins its composer and permission row to the very bottom of the
+   pane and ships zero container padding, so the floating status chip (§15)
+   covers its bottom row and message bubbles sit flush against the pane
+   edge. Inset the panel column and reserve the chip's height + margin.
+   Scoped to .claudian-chat-panel — every other view is untouched, and the
+   rules simply no-op when the plugin isn't installed. */
+.claudian-chat-panel {
+  padding-inline: var(--oc-space-4);
+  padding-bottom: calc(var(--oc-space-6) + var(--oc-space-4));
+}

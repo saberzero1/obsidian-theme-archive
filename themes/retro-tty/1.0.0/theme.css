@@ -1,0 +1,757 @@
+/* =====================================================================
+   RETRO TTY — tema para Obsidian
+   Um terminal Linux de outra época, em cinco variações:
+
+     · Tux ........ grafite com o amarelo do Tux        (modo escuro, padrão)
+     · Dracula .... roxo, rosa e verde sobre grafite    (modo escuro)
+     · Fósforo .... verde de monitor antigo             (modo escuro)
+     · Âmbar ...... terminal VT                         (modo escuro)
+     · Papel ...... papel claro, para ambientes iluminados (modo claro)
+
+   A variação do modo escuro e os efeitos de tubo (CRT) são escolhidos
+   pelo plugin "Style Settings". Sem o plugin, o modo escuro usa Tux e
+   o modo claro usa Papel.
+
+   Versão 1.0.0
+   ===================================================================== */
+
+/* @settings
+name: Retro TTY
+id: retro-tty
+settings:
+  -
+    id: rt-cabecalho-variacoes
+    title: Variações
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: rt-variante
+    title: Variação do modo escuro
+    description: "O modo claro usa sempre a variação Papel. Alterne entre claro e escuro em Configurações → Aparência."
+    type: class-select
+    allowEmpty: false
+    default: rt-tux
+    options:
+      -
+        label: "Tux — grafite com o amarelo do Tux"
+        value: rt-tux
+      -
+        label: "Dracula — roxo, rosa e verde sobre grafite"
+        value: rt-dracula
+      -
+        label: "Fósforo — verde de monitor antigo"
+        value: rt-fosforo
+      -
+        label: "Âmbar — terminal VT"
+        value: rt-ambar
+  -
+    id: rt-cabecalho-efeitos
+    title: Efeitos de tubo (CRT)
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: rt-scanlines
+    title: Linhas de varredura
+    description: Sobrepõe finas linhas horizontais, como num monitor de tubo.
+    type: class-toggle
+    default: false
+  -
+    id: rt-scan-intensidade
+    title: Intensidade das linhas de varredura
+    type: variable-number-slider
+    default: 0.08
+    min: 0.02
+    max: 0.3
+    step: 0.01
+  -
+    id: rt-crt
+    title: Vinheta de tubo
+    description: Escurece suavemente as bordas da tela.
+    type: class-toggle
+    default: false
+  -
+    id: rt-cintilacao
+    title: Cintilação sutil
+    description: Leve oscilação de luminosidade. Fica desligada automaticamente quando o sistema pede movimento reduzido.
+    type: class-toggle
+    default: false
+  -
+    id: rt-brilho
+    title: Brilho de fósforo também em Tux e Dracula
+    description: Fósforo e Âmbar já brilham por padrão.
+    type: class-toggle
+    default: false
+  -
+    id: rt-sem-brilho
+    title: Desligar o brilho de Fósforo e Âmbar
+    type: class-toggle
+    default: false
+  -
+    id: rt-cabecalho-terminal
+    title: Detalhes de terminal
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: rt-cursor-bloco
+    title: Cursor em bloco no editor
+    type: class-toggle
+    default: true
+  -
+    id: rt-prompt-titulos
+    title: Prompt antes dos títulos
+    description: "Mostra $, > e >> antes dos títulos no modo de leitura, com um cursor piscando no título principal."
+    type: class-toggle
+    default: true
+  -
+    id: rt-formulario
+    title: Formulário contínuo (variação Papel)
+    description: Faixas verdes de papel de impressora matricial no modo claro.
+    type: class-toggle
+    default: false
+  -
+    id: rt-cabecalho-fontes
+    title: Fontes
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: rt-fonte
+    title: Fonte do texto e do código
+    description: Lista de fontes monoespaçadas, em ordem de preferência.
+    type: variable-text
+    default: '"IBM Plex Mono", "JetBrains Mono", "Fira Code", "Cascadia Mono", "DejaVu Sans Mono", "Liberation Mono", monospace'
+  -
+    id: rt-interface-proporcional
+    title: Interface com a fonte do sistema
+    description: Mantém a fonte monoespaçada apenas nas notas.
+    type: class-toggle
+    default: false
+*/
+
+
+/* ---------------------------------------------------------------------
+   0. Valores gerais
+   --------------------------------------------------------------------- */
+body {
+  --rt-fonte: "IBM Plex Mono", "JetBrains Mono", "Fira Code", "Cascadia Mono",
+              "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --rt-fonte-sistema: "Inter", "Cantarell", "Noto Sans", "Ubuntu", "Segoe UI",
+                      system-ui, sans-serif;
+  --rt-scan-intensidade: 0.08;
+  --rt-faixa: 3rem;
+  --rt-text-shadow: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   1. TUX — grafite com o amarelo do Tux (padrão do modo escuro)
+   --------------------------------------------------------------------- */
+.theme-dark {
+  --rt-bg:          #1d1e20;
+  --rt-bg-alt:      #242528;
+  --rt-bg-deep:     #161719;
+  --rt-hover:       #2c2e32;
+  --rt-line:        #323439;
+  --rt-line-strong: #46494f;
+
+  --rt-fg:          #dcd9d0;
+  --rt-fg-muted:    #a19e94;
+  --rt-fg-faint:    #6b6962;
+
+  --rt-accent:      #f5c211;
+  --rt-accent-rgb:  245, 194, 17;
+  --rt-accent-hover:#ffd84a;
+  --rt-accent-2:    #f08c1c;
+  --rt-accent-3:    #8fbf5a;
+  --rt-on-accent:   #161719;
+
+  --rt-link:        #f5c211;
+  --rt-link-ext:    #f08c1c;
+
+  --rt-h1: #f5c211;
+  --rt-h2: #f08c1c;
+  --rt-h3: #e8e4d8;
+  --rt-h4: #c9c4b6;
+  --rt-h5: #a19e94;
+  --rt-h6: #8a877e;
+
+  --rt-red:    #e5534b;  --rt-red-rgb:    229, 83, 75;
+  --rt-orange: #f08c1c;  --rt-orange-rgb: 240, 140, 28;
+  --rt-yellow: #f5c211;  --rt-yellow-rgb: 245, 194, 17;
+  --rt-green:  #8fbf5a;  --rt-green-rgb:  143, 191, 90;
+  --rt-cyan:   #5fb3b3;  --rt-cyan-rgb:   95, 179, 179;
+  --rt-blue:   #6f9fd8;  --rt-blue-rgb:   111, 159, 216;
+  --rt-purple: #b48ead;  --rt-purple-rgb: 180, 142, 173;
+  --rt-pink:   #d9779f;  --rt-pink-rgb:   217, 119, 159;
+
+  --rt-glow: 0 0 2px color-mix(in srgb, currentColor 55%, transparent),
+             0 0 9px color-mix(in srgb, currentColor 28%, transparent);
+  --rt-vinheta: rgba(0, 0, 0, 0.55);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. DRACULA — roxo, rosa e verde sobre grafite
+   --------------------------------------------------------------------- */
+.theme-dark.rt-dracula {
+  --rt-bg:          #1f2026;
+  --rt-bg-alt:      #26272f;
+  --rt-bg-deep:     #18191e;
+  --rt-hover:       #2f303a;
+  --rt-line:        #363844;
+  --rt-line-strong: #4a4d5e;
+
+  --rt-fg:          #f8f8f2;
+  --rt-fg-muted:    #b4b6c6;
+  --rt-fg-faint:    #6272a4;
+
+  --rt-accent:      #bd93f9;
+  --rt-accent-rgb:  189, 147, 249;
+  --rt-accent-hover:#d4b6ff;
+  --rt-accent-2:    #ff79c6;
+  --rt-accent-3:    #50fa7b;
+  --rt-on-accent:   #18191e;
+
+  --rt-link:        #8be9fd;
+  --rt-link-ext:    #ff79c6;
+
+  --rt-h1: #bd93f9;
+  --rt-h2: #ff79c6;
+  --rt-h3: #50fa7b;
+  --rt-h4: #8be9fd;
+  --rt-h5: #ffb86c;
+  --rt-h6: #f1fa8c;
+
+  --rt-red:    #ff5555;  --rt-red-rgb:    255, 85, 85;
+  --rt-orange: #ffb86c;  --rt-orange-rgb: 255, 184, 108;
+  --rt-yellow: #f1fa8c;  --rt-yellow-rgb: 241, 250, 140;
+  --rt-green:  #50fa7b;  --rt-green-rgb:  80, 250, 123;
+  --rt-cyan:   #8be9fd;  --rt-cyan-rgb:   139, 233, 253;
+  --rt-blue:   #8b9cfd;  --rt-blue-rgb:   139, 156, 253;
+  --rt-purple: #bd93f9;  --rt-purple-rgb: 189, 147, 249;
+  --rt-pink:   #ff79c6;  --rt-pink-rgb:   255, 121, 198;
+
+  --rt-vinheta: rgba(0, 0, 0, 0.55);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. FÓSFORO — verde de monitor antigo (fósforo P1)
+   --------------------------------------------------------------------- */
+.theme-dark.rt-fosforo {
+  --rt-bg:          #0a110b;
+  --rt-bg-alt:      #0e1810;
+  --rt-bg-deep:     #070c08;
+  --rt-hover:       #12241a;
+  --rt-line:        #1b3322;
+  --rt-line-strong: #2a5235;
+
+  --rt-fg:          #5df08a;
+  --rt-fg-muted:    #3fae63;
+  --rt-fg-faint:    #2a6e3f;
+
+  --rt-accent:      #7dff9d;
+  --rt-accent-rgb:  125, 255, 157;
+  --rt-accent-hover:#b4ffc6;
+  --rt-accent-2:    #b4ffc6;
+  --rt-accent-3:    #3fae63;
+  --rt-on-accent:   #07130a;
+
+  --rt-link:        #b4ffc6;
+  --rt-link-ext:    #7dff9d;
+
+  --rt-h1: #c8ffd6;
+  --rt-h2: #7dff9d;
+  --rt-h3: #5df08a;
+  --rt-h4: #4fd67a;
+  --rt-h5: #3fae63;
+  --rt-h6: #348f52;
+
+  /* Monocromático de propósito: os "matizes" são tons do mesmo fósforo */
+  --rt-red:    #e6ff7a;  --rt-red-rgb:    230, 255, 122;
+  --rt-orange: #c8ff6e;  --rt-orange-rgb: 200, 255, 110;
+  --rt-yellow: #d8ffa0;  --rt-yellow-rgb: 216, 255, 160;
+  --rt-green:  #5df08a;  --rt-green-rgb:  93, 240, 138;
+  --rt-cyan:   #5ff0c8;  --rt-cyan-rgb:   95, 240, 200;
+  --rt-blue:   #4fd6a8;  --rt-blue-rgb:   79, 214, 168;
+  --rt-purple: #8cf0b0;  --rt-purple-rgb: 140, 240, 176;
+  --rt-pink:   #a8ffcc;  --rt-pink-rgb:   168, 255, 204;
+
+  --rt-vinheta: rgba(0, 0, 0, 0.65);
+}
+
+
+/* ---------------------------------------------------------------------
+   4. ÂMBAR — terminal VT (fósforo P3)
+   --------------------------------------------------------------------- */
+.theme-dark.rt-ambar {
+  --rt-bg:          #120c04;
+  --rt-bg-alt:      #1a1207;
+  --rt-bg-deep:     #0c0803;
+  --rt-hover:       #24180a;
+  --rt-line:        #36270f;
+  --rt-line-strong: #553d17;
+
+  --rt-fg:          #ffb340;
+  --rt-fg-muted:    #c8862a;
+  --rt-fg-faint:    #7f561b;
+
+  --rt-accent:      #ffcc66;
+  --rt-accent-rgb:  255, 204, 102;
+  --rt-accent-hover:#ffe0a0;
+  --rt-accent-2:    #ffe0a0;
+  --rt-accent-3:    #c8862a;
+  --rt-on-accent:   #120c04;
+
+  --rt-link:        #ffe0a0;
+  --rt-link-ext:    #ffcc66;
+
+  --rt-h1: #ffe7b8;
+  --rt-h2: #ffcc66;
+  --rt-h3: #ffb340;
+  --rt-h4: #e89f35;
+  --rt-h5: #c8862a;
+  --rt-h6: #a87024;
+
+  --rt-red:    #ff7a3d;  --rt-red-rgb:    255, 122, 61;
+  --rt-orange: #ff9a2e;  --rt-orange-rgb: 255, 154, 46;
+  --rt-yellow: #ffd36b;  --rt-yellow-rgb: 255, 211, 107;
+  --rt-green:  #e6c25a;  --rt-green-rgb:  230, 194, 90;
+  --rt-cyan:   #ffe0a0;  --rt-cyan-rgb:   255, 224, 160;
+  --rt-blue:   #f0b860;  --rt-blue-rgb:   240, 184, 96;
+  --rt-purple: #ff9f6b;  --rt-purple-rgb: 255, 159, 107;
+  --rt-pink:   #ffb08a;  --rt-pink-rgb:   255, 176, 138;
+
+  --rt-vinheta: rgba(0, 0, 0, 0.65);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. PAPEL — papel claro, para ambientes iluminados (modo claro)
+   --------------------------------------------------------------------- */
+.theme-light {
+  --rt-bg:          #f4f0e4;
+  --rt-bg-alt:      #ebe6d6;
+  --rt-bg-deep:     #e4dece;
+  --rt-hover:       #e0d9c6;
+  --rt-line:        #d2c9b2;
+  --rt-line-strong: #b5ab92;
+
+  --rt-fg:          #2a2722;
+  --rt-fg-muted:    #5e584c;
+  --rt-fg-faint:    #8e8775;
+
+  --rt-accent:      #2f6b3a;
+  --rt-accent-rgb:  47, 107, 58;
+  --rt-accent-hover:#245530;
+  --rt-accent-2:    #9a4f12;
+  --rt-accent-3:    #2c4f8a;
+  --rt-on-accent:   #f4f0e4;
+
+  --rt-link:        #2c4f8a;
+  --rt-link-ext:    #9a4f12;
+
+  --rt-h1: #1f1d19;
+  --rt-h2: #2f6b3a;
+  --rt-h3: #9a4f12;
+  --rt-h4: #2c4f8a;
+  --rt-h5: #5e584c;
+  --rt-h6: #7a7363;
+
+  --rt-red:    #b3261e;  --rt-red-rgb:    179, 38, 30;
+  --rt-orange: #b35c12;  --rt-orange-rgb: 179, 92, 18;
+  --rt-yellow: #8a6d00;  --rt-yellow-rgb: 138, 109, 0;
+  --rt-green:  #2f6b3a;  --rt-green-rgb:  47, 107, 58;
+  --rt-cyan:   #1f6f78;  --rt-cyan-rgb:   31, 111, 120;
+  --rt-blue:   #2c4f8a;  --rt-blue-rgb:   44, 79, 138;
+  --rt-purple: #6a3d8a;  --rt-purple-rgb: 106, 61, 138;
+  --rt-pink:   #a33a6b;  --rt-pink-rgb:   163, 58, 107;
+
+  --rt-glow: none;
+  --rt-vinheta: rgba(70, 52, 20, 0.2);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. Ligação das cores às variáveis do Obsidian
+   --------------------------------------------------------------------- */
+.theme-dark,
+.theme-light {
+  /* Fundos */
+  --background-primary:            var(--rt-bg);
+  --background-primary-alt:        var(--rt-bg-alt);
+  --background-secondary:          var(--rt-bg-deep);
+  --background-secondary-alt:      var(--rt-bg-alt);
+  --background-modifier-border:        var(--rt-line);
+  --background-modifier-border-hover:  var(--rt-line-strong);
+  --background-modifier-border-focus:  var(--rt-accent);
+  --background-modifier-hover:         var(--rt-hover);
+  --background-modifier-active-hover:  rgba(var(--rt-accent-rgb), 0.16);
+  --background-modifier-form-field:    var(--rt-bg-deep);
+  --background-modifier-error:         var(--rt-red);
+  --background-modifier-success:       var(--rt-green);
+  --divider-color:                     var(--rt-line);
+
+  /* Texto */
+  --text-normal:        var(--rt-fg);
+  --text-muted:         var(--rt-fg-muted);
+  --text-faint:         var(--rt-fg-faint);
+  --text-accent:        var(--rt-accent);
+  --text-accent-hover:  var(--rt-accent-hover);
+  --text-on-accent:     var(--rt-on-accent);
+  --text-on-accent-inverted: var(--rt-on-accent);
+  --text-error:         var(--rt-red);
+  --text-warning:       var(--rt-orange);
+  --text-success:       var(--rt-green);
+  --text-selection:     rgba(var(--rt-accent-rgb), 0.26);
+  --text-highlight-bg:  rgba(var(--rt-accent-rgb), 0.28);
+  --caret-color:        var(--rt-accent);
+
+  /* Destaque e elementos interativos */
+  --color-accent:            var(--rt-accent);
+  --color-accent-1:          var(--rt-accent-hover);
+  --color-accent-2:          var(--rt-accent-hover);
+  --interactive-normal:      var(--rt-bg-alt);
+  --interactive-hover:       var(--rt-hover);
+  --interactive-accent:      var(--rt-accent);
+  --interactive-accent-hover:var(--rt-accent-hover);
+
+  /* Cores nomeadas (usadas por callouts, gráfico, etiquetas etc.) */
+  --color-red:    var(--rt-red);     --color-red-rgb:    var(--rt-red-rgb);
+  --color-orange: var(--rt-orange);  --color-orange-rgb: var(--rt-orange-rgb);
+  --color-yellow: var(--rt-yellow);  --color-yellow-rgb: var(--rt-yellow-rgb);
+  --color-green:  var(--rt-green);   --color-green-rgb:  var(--rt-green-rgb);
+  --color-cyan:   var(--rt-cyan);    --color-cyan-rgb:   var(--rt-cyan-rgb);
+  --color-blue:   var(--rt-blue);    --color-blue-rgb:   var(--rt-blue-rgb);
+  --color-purple: var(--rt-purple);  --color-purple-rgb: var(--rt-purple-rgb);
+  --color-pink:   var(--rt-pink);    --color-pink-rgb:   var(--rt-pink-rgb);
+
+  /* Títulos e ênfases */
+  --h1-color: var(--rt-h1);
+  --h2-color: var(--rt-h2);
+  --h3-color: var(--rt-h3);
+  --h4-color: var(--rt-h4);
+  --h5-color: var(--rt-h5);
+  --h6-color: var(--rt-h6);
+  --bold-color:   var(--rt-accent-hover);
+  --italic-color: var(--rt-fg);
+
+  /* Links e etiquetas */
+  --link-color:                 var(--rt-link);
+  --link-color-hover:           var(--rt-accent-hover);
+  --link-external-color:        var(--rt-link-ext);
+  --link-external-color-hover:  var(--rt-accent-hover);
+  --link-unresolved-color:      var(--rt-fg-faint);
+  --tag-color:              var(--rt-accent);
+  --tag-color-hover:        var(--rt-accent-hover);
+  --tag-background:         rgba(var(--rt-accent-rgb), 0.10);
+  --tag-background-hover:   rgba(var(--rt-accent-rgb), 0.20);
+  --tag-border-color:       rgba(var(--rt-accent-rgb), 0.45);
+  --tag-border-color-hover: rgba(var(--rt-accent-rgb), 0.70);
+  --tag-border-width:       1px;
+  --tag-radius:             2px;
+
+  /* Citações, listas, caixas de seleção e réguas */
+  --blockquote-border-color:  var(--rt-accent);
+  --blockquote-border-thickness: 3px;
+  --blockquote-color:         var(--rt-fg-muted);
+  --list-marker-color:        var(--rt-accent);
+  --list-marker-color-hover:  var(--rt-accent-hover);
+  --checkbox-color:           var(--rt-accent);
+  --checkbox-color-hover:     var(--rt-accent-hover);
+  --checkbox-border-color:    var(--rt-fg-muted);
+  --checkbox-border-color-hover: var(--rt-accent);
+  --checkbox-marker-color:    var(--rt-on-accent);
+  --checkbox-radius:          0;
+  --hr-color:                 var(--rt-line-strong);
+
+  /* Código */
+  --code-background:  var(--rt-bg-deep);
+  --code-normal:      var(--rt-fg);
+  --code-comment:     var(--rt-fg-faint);
+  --code-function:    var(--rt-green);
+  --code-keyword:     var(--rt-pink);
+  --code-string:      var(--rt-yellow);
+  --code-value:       var(--rt-purple);
+  --code-property:    var(--rt-cyan);
+  --code-tag:         var(--rt-blue);
+  --code-operator:    var(--rt-orange);
+  --code-important:   var(--rt-red);
+  --code-punctuation: var(--rt-fg-muted);
+
+  /* Tabelas */
+  --table-border-color:       var(--rt-line-strong);
+  --table-header-background:  var(--rt-bg-alt);
+  --table-header-color:       var(--rt-accent);
+  --table-row-alt-background: rgba(var(--rt-accent-rgb), 0.03);
+
+  /* Moldura da janela */
+  --titlebar-background:          var(--rt-bg-deep);
+  --titlebar-background-focused:  var(--rt-bg-deep);
+  --ribbon-background:            var(--rt-bg-deep);
+  --ribbon-background-collapsed:  var(--rt-bg-deep);
+  --status-bar-background:        var(--rt-bg-deep);
+  --status-bar-text-color:        var(--rt-fg-muted);
+  --status-bar-border-color:      var(--rt-line);
+  --nav-item-color-active:        var(--rt-accent);
+  --nav-item-background-active:   rgba(var(--rt-accent-rgb), 0.12);
+  --nav-item-color-hover:         var(--rt-fg);
+  --modal-background:             var(--rt-bg);
+  --modal-border-color:           var(--rt-line-strong);
+
+  /* Barras de rolagem */
+  --scrollbar-bg:               transparent;
+  --scrollbar-thumb-bg:         rgba(var(--rt-accent-rgb), 0.22);
+  --scrollbar-active-thumb-bg:  rgba(var(--rt-accent-rgb), 0.45);
+
+  /* Visão de grafo */
+  --graph-line:            var(--rt-line-strong);
+  --graph-node:            var(--rt-fg-muted);
+  --graph-node-focused:    var(--rt-accent);
+  --graph-node-tag:        var(--rt-green);
+  --graph-node-attachment: var(--rt-yellow);
+  --graph-node-unresolved: var(--rt-fg-faint);
+  --graph-text:            var(--rt-fg);
+
+  /* Cantos retos, como num terminal */
+  --radius-s:  2px;
+  --radius-m:  3px;
+  --radius-l:  4px;
+  --radius-xl: 6px;
+
+  /* Fontes */
+  --font-text-theme:       var(--rt-fonte);
+  --font-monospace-theme:  var(--rt-fonte);
+  --font-interface-theme:  var(--rt-fonte);
+}
+
+body.rt-interface-proporcional {
+  --font-interface-theme: var(--rt-fonte-sistema);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. Detalhes de terminal
+   --------------------------------------------------------------------- */
+
+/* Títulos com linha tracejada, como saída de terminal */
+.markdown-rendered h1 {
+  border-bottom: 1px dashed var(--rt-line-strong);
+  padding-bottom: 0.25em;
+}
+.markdown-rendered h2 {
+  border-bottom: 1px dotted var(--rt-line);
+  padding-bottom: 0.2em;
+}
+
+/* Prompt antes dos títulos (modo de leitura) */
+body.rt-prompt-titulos .markdown-rendered h1::before,
+body.rt-prompt-titulos .markdown-rendered h2::before,
+body.rt-prompt-titulos .markdown-rendered h3::before {
+  color: var(--rt-fg-faint);
+  font-weight: normal;
+}
+body.rt-prompt-titulos .markdown-rendered h1::before { content: "$ "; }
+body.rt-prompt-titulos .markdown-rendered h2::before { content: "> "; }
+body.rt-prompt-titulos .markdown-rendered h3::before { content: ">> "; }
+
+body.rt-prompt-titulos .markdown-rendered h1::after {
+  content: "▌";
+  margin-left: 0.15em;
+  color: var(--rt-accent);
+  font-weight: normal;
+  animation: rt-piscar 1.1s steps(1, end) infinite;
+}
+
+@keyframes rt-piscar {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* Cursor em bloco no editor */
+body.rt-cursor-bloco .markdown-source-view.mod-cm6 .cm-cursor,
+body.rt-cursor-bloco .markdown-source-view.mod-cm6 .cm-dropCursor {
+  border-left: 0.6ch solid var(--rt-accent);
+  margin-left: 0;
+  opacity: 0.7;
+}
+
+/* Marcadores de lista quadrados */
+.list-bullet::after {
+  border-radius: 0;
+}
+
+/* Código inline e blocos de código */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: var(--rt-accent-2);
+}
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  border-color: var(--rt-line);
+}
+.markdown-rendered pre {
+  border: 1px solid var(--rt-line);
+  border-left: 3px solid var(--rt-accent);
+}
+
+/* Réguas horizontais tracejadas */
+.markdown-rendered hr {
+  border-top-style: dashed;
+}
+
+/* Callouts como janelas de terminal */
+.callout {
+  border-radius: var(--radius-s);
+  border-left: 3px solid rgb(var(--callout-color));
+}
+.callout-title {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.92em;
+}
+
+/* Tabelas */
+.markdown-rendered th {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9em;
+}
+
+/* Paleta de comandos e seletores com moldura acesa */
+.prompt {
+  border: 1px solid var(--rt-accent);
+  box-shadow: 0 0 0 1px rgba(var(--rt-accent-rgb), 0.15),
+              0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.suggestion-item.is-selected {
+  background-color: rgba(var(--rt-accent-rgb), 0.16);
+  box-shadow: inset 2px 0 0 var(--rt-accent);
+}
+
+/* Explorador de arquivos */
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  box-shadow: inset 2px 0 0 var(--rt-accent);
+}
+
+/* Aba ativa com faixa superior acesa */
+.mod-root .workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 var(--rt-accent);
+}
+
+/* Barra de status em "linha de status" de terminal */
+.status-bar {
+  border-top: 1px solid var(--rt-line);
+  border-left: 1px solid var(--rt-line);
+  border-radius: 0;
+}
+
+/* Vídeo reverso para ==realces== em Fósforo e Âmbar */
+.theme-dark.rt-fosforo .markdown-rendered mark,
+.theme-dark.rt-ambar .markdown-rendered mark,
+.theme-dark.rt-fosforo .markdown-source-view.mod-cm6 .cm-highlight,
+.theme-dark.rt-ambar .markdown-source-view.mod-cm6 .cm-highlight {
+  background-color: var(--rt-accent);
+  color: var(--rt-on-accent);
+  text-shadow: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. Brilho de fósforo
+   --------------------------------------------------------------------- */
+.theme-dark.rt-fosforo:not(.rt-sem-brilho),
+.theme-dark.rt-ambar:not(.rt-sem-brilho),
+.theme-dark.rt-brilho {
+  --rt-text-shadow: var(--rt-glow);
+}
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content,
+.inline-title,
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self,
+.workspace-tab-header-inner-title,
+.status-bar,
+.prompt-input,
+.suggestion-item {
+  text-shadow: var(--rt-text-shadow);
+}
+
+
+/* ---------------------------------------------------------------------
+   9. Efeitos de tubo (CRT)
+   --------------------------------------------------------------------- */
+
+/* Linhas de varredura */
+body.rt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--rt-scan-intensidade)) 0px,
+    rgba(0, 0, 0, var(--rt-scan-intensidade)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Vinheta de tubo */
+body.rt-crt::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483001;
+  background: radial-gradient(ellipse at center,
+              transparent 58%, var(--rt-vinheta) 100%);
+}
+
+/* Cintilação sutil */
+body.rt-cintilacao .app-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483002;
+  background: rgba(255, 255, 255, 0.02);
+  animation: rt-cintilar 5s infinite;
+}
+
+@keyframes rt-cintilar {
+  0%, 100% { opacity: 0;   }
+  7%       { opacity: 0.8; }
+  9%       { opacity: 0.2; }
+  52%      { opacity: 0;   }
+  54%      { opacity: 0.6; }
+  56%      { opacity: 0;   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.rt-cintilacao .app-container::after { animation: none; opacity: 0; }
+  body.rt-prompt-titulos .markdown-rendered h1::after { animation: none; }
+}
+
+
+/* ---------------------------------------------------------------------
+   10. Formulário contínuo (Papel)
+   --------------------------------------------------------------------- */
+.theme-light.rt-formulario .markdown-source-view.mod-cm6 .cm-scroller,
+.theme-light.rt-formulario .markdown-preview-view {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--rt-green-rgb), 0.075) 0,
+    rgba(var(--rt-green-rgb), 0.075) var(--rt-faixa),
+    transparent var(--rt-faixa),
+    transparent calc(var(--rt-faixa) * 2)
+  );
+  background-attachment: local;
+}
