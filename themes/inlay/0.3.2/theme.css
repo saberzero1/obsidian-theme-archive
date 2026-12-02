@@ -1,0 +1,2036 @@
+/*
+ * Inlay — an Obsidian theme
+ * Neutral shell, the workspace as one floating card with a soft shadow,
+ * the right sidebar resting on the shell beside it.
+ *
+ * Only colour, surfaces, layout and shape change. Every dimension (bar heights,
+ * ribbon width, icon/button/row sizes) and all typography stay Obsidian's defaults,
+ * and note content (editor, reading view, properties) is not touched.
+ */
+
+/* @settings
+
+name: Inlay
+id: inlay
+settings:
+  -
+    id: inlay-h-colors
+    title: Barvy
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inlay-theme-accent
+    title: Použít akcent theme místo akcentu z nastavení Obsidianu
+    description: Zapnuto = barva níže. Vypnuto = akcent z Settings → Appearance.
+    type: class-toggle
+    default: false
+  -
+    id: inlay-accent
+    title: Akcent
+    type: variable-themed-color
+    opacity: false
+    format: hex
+    default-light: '#7c4dde'
+    default-dark: '#a58bf2'
+  -
+    id: inlay-chrome
+    title: Okno (rám kolem karty)
+    type: variable-themed-color
+    format: hex
+    default-light: '#f6f6f6'
+    default-dark: '#282828'
+  -
+    id: inlay-card
+    title: Karta (editor)
+    type: variable-themed-color
+    format: hex
+    default-light: '#ffffff'
+    default-dark: '#1c1c1c'
+  -
+    id: inlay-sidebar
+    title: Levý panel
+    type: variable-themed-color
+    format: hex
+    default-light: '#fafafa'
+    default-dark: '#232323'
+
+  -
+    id: inlay-h-layout
+    title: Rozvržení
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inlay-flat
+    title: Plochý režim
+    description: Bez plovoucí karty – klasické rozvržení přes celé okno.
+    type: class-toggle
+    default: false
+  -
+    id: inlay-gap
+    title: Mezera kolem karty
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: inlay-card-radius
+    title: Zaoblení karty
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 24
+    step: 1
+    format: px
+  -
+    id: inlay-hide-ring
+    title: Skrýt stín karty
+    type: class-toggle
+    default: false
+
+  -
+    id: inlay-h-tabs
+    title: Záložky a panely
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inlay-tab-close-hover
+    title: Křížek záložky jen při najetí
+    type: class-toggle
+    default: false
+  -
+    id: inlay-straight-guides
+    title: Rovné vodicí čáry stromu (místo zaoblených)
+    type: class-toggle
+    default: false
+  -
+    id: inlay-hide-nav-buttons
+    title: Skrýt tlačítka nad stromem, dokud na ně nenajedeš
+    type: class-toggle
+    default: false
+  -
+    id: inlay-codex-icons
+    title: Ikony ve stylu Codexu
+    description: Nahradí ikony Lucide v celé aplikaci vlastní lehčí sadou (menu, záložky, strom souborů, callouty…).
+    type: class-toggle
+    default: false
+  -
+    id: inlay-codex-rail
+    title: Ribbon ve stylu Codexu
+    description: Vlastní ikony pro vestavěné akce, větší zaoblená tlačítka a zvýraznění otevřeného grafu, canvasu nebo base.
+    type: class-toggle
+    default: false
+  -
+    id: inlay-rail-settings
+    title: Nastavení dole v ribbonu
+    description: Ozubené kolo se přesune z patičky levého panelu na spodek ribbonu – je vidět i se sbaleným panelem.
+    type: class-toggle
+    default: false
+
+  -
+    id: inlay-h-glass
+    title: Průsvitné okno
+    description: Funguje jen se zapnutým Settings → Appearance → Translucent window. Rozmazání pozadí obstarává macOS – jeho sílu nastavit nejde, tady se ladí vrstva nad ním.
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inlay-glass-opacity
+    title: Neprůhlednost shellu
+    description: 0 % = úplně průhledný, 100 % = plná barva.
+    type: variable-number-slider
+    default: 45
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: inlay-glass-frost
+    title: Zamlžení (frost)
+    description: Kolik se barva shellu přimíchá do bílé (ve tmavém režimu do černé).
+    type: variable-number-slider
+    default: 0
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: inlay-glass-frost-color
+    title: Barva zamlžení
+    type: variable-themed-color
+    format: hex
+    default-light: '#ffffff'
+    default-dark: '#000000'
+  -
+    id: inlay-glass-grain-on
+    title: Zrnitost skla
+    description: Jemný šum přes sklo. V průsvitném okně může při scrollování způsobovat stopy.
+    type: class-toggle
+    default: false
+  -
+    id: inlay-glass-grain
+    title: Síla zrnitosti
+    type: variable-number-slider
+    default: 0.05
+    min: 0
+    max: 0.3
+    step: 0.01
+  -
+    id: inlay-glass-card-opacity
+    title: Neprůhlednost karty
+    description: 100 % = karta je plná, nižší hodnoty nechají prosvítat i kartu.
+    type: variable-number-slider
+    default: 100
+    min: 40
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: inlay-glass-sidebar-opacity
+    title: Neprůhlednost levého panelu
+    type: variable-number-slider
+    default: 55
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: inlay-h-header
+    title: Skleněná hlavička poznámky
+    description: Lišta s cestou a názvem souboru nad poznámkou. Text pod ní při scrollování projíždí rozmazaný. Zamlžení a zrnitost bere ze sekce Průsvitné okno. S průsvitným oknem se vypne – rozmazání uvnitř průsvitného okna rozbíjí vykreslování při scrollování.
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: inlay-solid-header
+    title: Vypnout skleněnou hlavičku
+    type: class-toggle
+    default: false
+  -
+    id: inlay-header-opacity
+    title: Neprůhlednost hlavičky
+    type: variable-number-slider
+    default: 70
+    min: 0
+    max: 100
+    step: 1
+    format: '%'
+  -
+    id: inlay-header-blur
+    title: Rozmazání pod hlavičkou
+    type: variable-number-slider
+    default: 16
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  -
+    id: inlay-header-saturate
+    title: Sytost barev pod hlavičkou
+    type: variable-number-slider
+    default: 1.6
+    min: 1
+    max: 2.5
+    step: 0.1
+*/
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+
+body.theme-light {
+	/* Obsidian's own light palette: editor base-00, panels/title bar base-20 */
+	--inlay-accent: #7c4dde;
+	--inlay-accent-hover: #5f33c4;
+	--inlay-chrome: var(--color-base-20);
+	--inlay-card: var(--color-base-00);
+	--inlay-sidebar: var(--color-base-10);
+	--inlay-raised: var(--color-base-00);
+	--inlay-menu: var(--color-base-00);
+	--inlay-hover: color-mix(in oklch, var(--mono-100) 6.7%, transparent);
+	--inlay-active: color-mix(in oklch, var(--mono-100) 10%, transparent);
+	--inlay-hover-chrome: color-mix(in oklch, var(--mono-100) 6.7%, transparent);
+	--inlay-active-chrome: color-mix(in oklch, var(--mono-100) 10%, transparent);
+	--inlay-border: var(--color-base-30);
+	--inlay-divider: var(--color-base-35);
+	--inlay-guide: color-mix(in oklch, var(--mono-100) 12%, transparent);
+	--inlay-card-shadow: 0 0 0 1px var(--inlay-border), 0 1px 2px rgb(0 0 0 / 4%), 0 4px 16px rgb(0 0 0 / 7%);
+	--inlay-raise: 0 0 0 1px rgb(0 0 0 / 5%), 0 1px 2px rgb(0 0 0 / 5%);
+	--inlay-float: 0 0 0 1px rgb(0 0 0 / 6%), 0 2px 8px rgb(0 0 0 / 6%);
+	--inlay-pop: 0 0 0 1px rgb(0 0 0 / 7%), 0 10px 28px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 5%);
+	--inlay-modal-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 24px 64px rgb(0 0 0 / 18%);
+}
+
+body.theme-dark {
+	/* Obsidian's own dark palette: editor base-00, panels/title bar base-20 */
+	--inlay-accent: #a58bf2;
+	--inlay-accent-hover: #bba6f6;
+	--inlay-chrome: var(--color-base-20);
+	--inlay-card: var(--color-base-00);
+	--inlay-sidebar: var(--color-base-10);
+	--inlay-raised: var(--color-base-00);
+	--inlay-menu: var(--color-base-20);
+	--inlay-hover: color-mix(in oklch, var(--mono-100) 6.7%, transparent);
+	--inlay-active: color-mix(in oklch, var(--mono-100) 10%, transparent);
+	--inlay-hover-chrome: color-mix(in oklch, var(--mono-100) 6.7%, transparent);
+	--inlay-active-chrome: color-mix(in oklch, var(--mono-100) 10%, transparent);
+	--inlay-border: var(--color-base-30);
+	--inlay-divider: var(--color-base-35);
+	--inlay-guide: color-mix(in oklch, var(--mono-100) 12%, transparent);
+	--inlay-card-shadow: 0 0 0 1px var(--inlay-border), 0 4px 16px rgb(0 0 0 / 35%);
+	--inlay-raise: 0 0 0 1px rgb(255 255 255 / 6%), 0 1px 2px rgb(0 0 0 / 30%);
+	--inlay-float: 0 0 0 1px rgb(255 255 255 / 7%), 0 4px 12px rgb(0 0 0 / 35%);
+	--inlay-pop: 0 0 0 1px rgb(255 255 255 / 8%), 0 16px 40px rgb(0 0 0 / 50%);
+	--inlay-modal-shadow: 0 0 0 1px rgb(255 255 255 / 7%), 0 24px 64px rgb(0 0 0 / 60%);
+}
+
+body {
+	--inlay-gap: 8px;
+	--inlay-card-radius: 12px;
+	--inlay-glass-opacity: 45%;
+	--inlay-glass-frost: 0%;
+	--inlay-glass-grain: 0.05;
+	--inlay-glass-card-opacity: 100%;
+	--inlay-glass-sidebar-opacity: 55%;
+	--inlay-header-opacity: 70%;
+	--inlay-header-blur: 16px;
+	--inlay-header-saturate: 1.6;
+}
+
+body.theme-light {
+	--inlay-glass-frost-color: #fff;
+}
+
+body.theme-dark {
+	--inlay-glass-frost-color: #000;
+}
+
+/* ==========================================================================
+   2. Obsidian variables – colour only
+   ========================================================================== */
+
+body.theme-light,
+body.theme-dark {
+	--background-primary: var(--inlay-card);
+	--background-secondary: var(--inlay-sidebar);
+	--background-secondary-alt: var(--inlay-chrome);
+	--background-modifier-hover: var(--inlay-hover);
+	--background-modifier-active-hover: var(--inlay-active);
+	--background-modifier-border: var(--inlay-border);
+	--background-modifier-border-hover: var(--inlay-divider);
+	--divider-color: var(--inlay-border);
+	--titlebar-background: var(--inlay-chrome);
+	--titlebar-background-focused: var(--inlay-chrome);
+	--titlebar-border-width: 0;
+	--ribbon-background: var(--inlay-chrome);
+	--ribbon-background-collapsed: var(--inlay-chrome);
+	--tab-container-background: var(--inlay-chrome);
+	--sidebar-tab-container-background: var(--inlay-chrome);
+	--file-header-border: none;
+	--tab-outline-color: var(--inlay-border);
+	--nav-item-background-hover: var(--inlay-hover);
+	--nav-item-background-active: var(--inlay-active);
+	--nav-indentation-guide-color: var(--inlay-guide);
+	--modal-border-width: 0;
+	--modal-shadow: var(--inlay-modal-shadow);
+	--prompt-border-width: 0;
+	--menu-border-width: 0;
+	--menu-shadow: var(--inlay-pop);
+	--menu-background: var(--inlay-menu);
+	--suggestion-background: var(--inlay-menu);
+	--background-modifier-cover: rgb(20 20 18 / 18%);
+}
+
+body.inlay-theme-accent {
+	--color-accent: var(--inlay-accent);
+	--color-accent-1: var(--inlay-accent-hover);
+	--color-accent-2: var(--inlay-accent-hover);
+	--interactive-accent: var(--inlay-accent);
+	--interactive-accent-hover: var(--inlay-accent-hover);
+}
+
+/* ==========================================================================
+   3. Window: shell + one floating card
+   ========================================================================== */
+
+.app-container,
+.horizontal-main-container,
+.workspace {
+	background-color: var(--inlay-chrome);
+}
+
+body:not(.inlay-flat, .is-mobile) .workspace {
+	position: relative;
+	padding-bottom: var(--inlay-gap);
+}
+
+/* the gap right of the card is fixed to the editor, so toggling the right
+   sidebar never shifts the layout */
+body:not(.inlay-flat, .is-mobile) .workspace > .mod-root {
+	margin-inline-end: var(--inlay-gap);
+}
+
+/* the title-bar row is always shell */
+.workspace-split.mod-sidedock,
+.workspace-split.mod-sidedock > .workspace-tabs,
+.workspace-split.mod-root,
+.workspace-split.mod-root > .workspace-tabs,
+.workspace-split.mod-root > .workspace-split > .workspace-tabs,
+.workspace .workspace-tab-header-container,
+.workspace .mod-sidedock .workspace-tab-header-container,
+.workspace .sidebar-toggle-button {
+	background-color: var(--inlay-chrome);
+}
+
+.workspace-split.mod-sidedock,
+.workspace-split.mod-root,
+.workspace .sidebar-toggle-button {
+	border: none;
+}
+
+/* the right sidebar has no card under it, so no top edge either */
+.workspace .mod-secondary-split .workspace-tab-header-container {
+	border-bottom: none;
+}
+
+/* card surfaces */
+.mod-root .workspace-tab-container,
+.mod-root .workspace-tabs .workspace-leaf,
+.workspace-split.mod-root .view-content {
+	background-color: var(--inlay-card);
+}
+
+.mod-primary-split .workspace-tab-container,
+.mod-primary-split .workspace-leaf,
+.mod-primary-split .view-content {
+	background-color: var(--inlay-sidebar);
+}
+
+/* a second tab group in the left sidebar stays inside the card */
+.workspace .mod-primary-split > .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+	background-color: var(--inlay-sidebar);
+	border-top: 1px solid var(--inlay-border);
+}
+
+/* right sidebar rests on the shell, outside the card – like the ribbon */
+.mod-secondary-split {
+	--background-secondary: var(--inlay-chrome);
+	--background-modifier-hover: var(--inlay-hover-chrome);
+	--background-modifier-active-hover: var(--inlay-active-chrome);
+	--nav-item-background-hover: var(--inlay-hover-chrome);
+	--nav-item-background-active: var(--inlay-active-chrome);
+}
+
+.mod-secondary-split .workspace-tab-container,
+.mod-secondary-split .workspace-leaf,
+.mod-secondary-split .view-content {
+	background-color: var(--inlay-chrome);
+}
+
+.workspace .mod-secondary-split > .workspace-tabs:not(.mod-top) > .workspace-tab-header-container {
+	border-top: 1px solid var(--inlay-divider);
+}
+
+body:not(.inlay-flat, .is-mobile) .workspace > .mod-secondary-split {
+	margin-bottom: calc(-1 * var(--inlay-gap));
+}
+
+/* seams */
+.workspace-split.mod-primary-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-secondary-split > .workspace-leaf-resize-handle {
+	top: var(--header-height);
+	height: auto;
+}
+
+.workspace-split.mod-primary-split > .workspace-leaf-resize-handle {
+	border-color: var(--inlay-border);
+}
+
+.workspace-split.mod-secondary-split > .workspace-leaf-resize-handle {
+	border-color: transparent;
+}
+
+/* card shadow – one overlay following the card's outline */
+body:not(.inlay-hide-ring, .inlay-flat, .is-mobile) .workspace::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	top: var(--header-height);
+	bottom: var(--inlay-gap);
+	inset-inline: var(--ribbon-width) var(--inlay-gap);
+	border-radius: var(--inlay-card-radius);
+	box-shadow: var(--inlay-card-shadow);
+	z-index: 30;
+
+	/* Let the corner stroke reach the tab divider one pixel above the card.
+	   Keep the straight top edge clipped so active tabs remain connected.
+	   (polygon() is fully supported; the partial support is for SVG references.) */
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+	clip-path: polygon(
+		-64px -1px,
+		var(--inlay-card-radius) -1px,
+		var(--inlay-card-radius) 0,
+		calc(100% - var(--inlay-card-radius)) 0,
+		calc(100% - var(--inlay-card-radius)) -1px,
+		calc(100% + 64px) -1px,
+		calc(100% + 64px) calc(100% + 64px),
+		-64px calc(100% + 64px)
+	);
+}
+
+body:not(.inlay-hide-ring, .inlay-flat, .is-mobile, .show-ribbon) .workspace::after {
+	inset-inline-start: 0;
+}
+
+.workspace > .workspace-split.mod-root {
+	anchor-name: --inlay-card-end;
+}
+
+@supports (anchor-name: --a) {
+	body:not(.inlay-hide-ring, .inlay-flat, .is-mobile, .mod-rtl) .workspace::after {
+		inset-inline-end: auto;
+		right: anchor(--inlay-card-end right);
+	}
+}
+
+/* rounded card corners */
+body:not(.inlay-flat, .is-mobile) {
+	/* The tab-row border sits outside the rounded content's clip. Inset only
+	   its painted ends, keeping the tab outline and resize targets intact. */
+	& :is(.mod-primary-split, .mod-root) .workspace-tabs.mod-top > .workspace-tab-header-container {
+		--inlay-outline-start: 0px;
+		--inlay-outline-end: 0px;
+
+		border-image: linear-gradient(to right,
+			transparent var(--inlay-outline-start),
+			var(--tab-outline-color) var(--inlay-outline-start),
+			var(--tab-outline-color) calc(100% - var(--inlay-outline-end)),
+			transparent calc(100% - var(--inlay-outline-end))) 1;
+	}
+
+	& .mod-primary-split > .workspace-tabs.mod-top > .workspace-tab-header-container,
+	& .workspace:not(.is-left-sidedock-open) .mod-root .workspace-tabs.mod-top-left-space > .workspace-tab-header-container {
+		--inlay-outline-start: var(--inlay-card-radius);
+	}
+
+	& .mod-root > .workspace-tabs:last-child > .workspace-tab-header-container,
+	& .mod-root > .workspace-split:last-child > .workspace-tabs.mod-top > .workspace-tab-header-container {
+		--inlay-outline-end: var(--inlay-card-radius);
+	}
+
+	& .mod-primary-split > .workspace-tabs.mod-top > .workspace-tab-container {
+		border-start-start-radius: var(--inlay-card-radius);
+		overflow: hidden;
+	}
+
+	& .mod-primary-split .workspace-sidedock-vault-profile {
+		border-end-start-radius: var(--inlay-card-radius);
+	}
+
+	& .mod-primary-split > .workspace-tabs:last-child:not(.workspace-sidedock-vault-profile ~ *) > .workspace-tab-container {
+		border-end-start-radius: var(--inlay-card-radius);
+		overflow: hidden;
+	}
+
+	& .workspace-split.mod-root {
+		overflow: hidden;
+		border-end-end-radius: var(--inlay-card-radius);
+	}
+
+	& .mod-root > .workspace-tabs:last-child > .workspace-tab-container,
+	& .mod-root > .workspace-split:last-child > .workspace-tabs.mod-top > .workspace-tab-container {
+		border-start-end-radius: var(--inlay-card-radius);
+		overflow: hidden;
+	}
+
+	& .workspace:not(.is-left-sidedock-open) .mod-root {
+		border-end-start-radius: var(--inlay-card-radius);
+	}
+
+	& .workspace:not(.is-left-sidedock-open) .mod-root .workspace-tabs.mod-top-left-space > .workspace-tab-container {
+		border-start-start-radius: var(--inlay-card-radius);
+	}
+}
+
+/* ==========================================================================
+   4. Ribbon
+   ========================================================================== */
+
+.workspace-ribbon.mod-primary,
+.workspace-ribbon.mod-primary.is-collapsed,
+.workspace-ribbon.is-collapsed {
+	border: none;
+	background-color: var(--inlay-chrome);
+}
+
+.workspace-ribbon.mod-primary::before {
+	border-bottom: none;
+}
+
+.workspace-ribbon .side-dock-ribbon-action:hover,
+.workspace-ribbon .side-dock-settings .clickable-icon:hover {
+	background-color: var(--inlay-hover-chrome);
+}
+
+.workspace-ribbon .side-dock-ribbon-action.is-active,
+.workspace-ribbon .side-dock-ribbon-action.has-active-menu {
+	background-color: var(--inlay-active-chrome);
+}
+
+/* Codex-style rail – its glyphs come from the Codex icon set at the end of the file */
+body.inlay-codex-rail .workspace-ribbon.mod-primary .side-dock-actions {
+	gap: 8px;
+	padding-top: 4px;
+}
+
+body.inlay-codex-rail .workspace-ribbon .side-dock-ribbon-action,
+body.inlay-codex-rail .workspace-ribbon .side-dock-settings .clickable-icon {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 9px;
+	color: var(--text-muted);
+}
+
+body.inlay-codex-rail .workspace-ribbon .side-dock-ribbon-action:hover,
+body.inlay-codex-rail .workspace-ribbon .side-dock-ribbon-action.has-active-menu {
+	color: var(--text-normal);
+}
+
+/* the rail marks the view you are in, like Codex does. CSS has no other way to see the active view,
+   so this needs :has(); it only applies while the opt-in Codex rail is on. */
+/* stylelint-disable selector-pseudo-class-disallowed-list */
+body.inlay-codex-rail:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="graph"]) .side-dock-ribbon-action:has(> .lucide-git-fork),
+body.inlay-codex-rail:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="canvas"]) .side-dock-ribbon-action:has(> .lucide-layout-dashboard),
+body.inlay-codex-rail:has(.workspace-leaf.mod-active > .workspace-leaf-content[data-type="bases"]) .side-dock-ribbon-action:has(> .lucide-layout-list) {
+	color: var(--text-normal);
+	background-color: var(--inlay-active-chrome);
+}
+/* stylelint-enable selector-pseudo-class-disallowed-list */
+
+/* settings move from the vault profile to the foot of the rail */
+body.inlay-rail-settings:not(.is-mobile) .workspace-drawer-vault-actions > .clickable-icon:last-child {
+	position: fixed;
+	inset-inline-start: calc((var(--ribbon-width, 44px) - 32px) / 2);
+	bottom: 12px;
+	z-index: var(--layer-sidedock);
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 9px;
+	color: var(--text-muted);
+
+	&:hover {
+		color: var(--text-normal);
+		background-color: var(--inlay-hover-chrome);
+	}
+}
+
+/* a collapsed sidebar is display:none in Obsidian, which would take the settings button with it.
+   Obsidian sets that as an inline style (width is already 0 there), and only !important beats one. */
+body.inlay-rail-settings:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed {
+	/* stylelint-disable-next-line declaration-no-important */
+	display: flex !important;
+	min-width: 0;
+	overflow: hidden;
+	visibility: hidden;
+
+	& .workspace-drawer-vault-actions > .clickable-icon:last-child {
+		visibility: visible;
+	}
+}
+
+/* ==========================================================================
+   5. Tabs
+   ========================================================================== */
+
+body.inlay-tab-close-hover .mod-root .workspace-tab-header:not(:hover) .workspace-tab-header-inner-close-button {
+	opacity: 0;
+}
+
+/* buttons in the title bar hover against the shell */
+.workspace-tab-header-new-tab .clickable-icon:hover,
+.workspace-tab-header-tab-list .clickable-icon:hover,
+.sidebar-toggle-button .clickable-icon:hover,
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header:hover {
+	background-color: var(--inlay-hover-chrome);
+}
+
+.mod-primary-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-secondary-split .workspace-tab-header-container .workspace-tab-header.is-active {
+	background-color: var(--inlay-active-chrome);
+	box-shadow: none;
+}
+
+/* ==========================================================================
+   6. Sidebars
+   ========================================================================== */
+
+body.inlay-hide-nav-buttons .nav-header {
+	opacity: 0;
+	transition: opacity 150ms ease;
+}
+
+body.inlay-hide-nav-buttons .workspace-leaf:hover .nav-header {
+	opacity: 1;
+}
+
+.tree-item-self.is-selected,
+.tree-item-self.is-being-dragged-over {
+	background-color: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+
+/* curved "└" connectors – line and curve share one origin */
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children {
+	border-inline-start-color: transparent;
+}
+
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item {
+	position: relative;
+}
+
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item::before,
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+	inset-inline-start: calc(-1 * var(--nav-item-children-padding-start) - var(--nav-indentation-guide-width));
+	box-sizing: border-box;
+	border-inline-start: var(--nav-indentation-guide-width) solid var(--inlay-guide);
+}
+
+/* curve ends at the middle of the row (default row = padding + one line) */
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item::after {
+	top: 0;
+	height: calc(var(--size-4-1) + var(--nav-item-size) * var(--line-height-tight) / 2 + 1px);
+	width: 8px;
+	border-bottom: var(--nav-indentation-guide-width) solid var(--inlay-guide);
+	border-end-start-radius: 6px;
+}
+
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item:not(:last-child)::before {
+	top: 0;
+	bottom: 0;
+}
+
+body:not(.inlay-straight-guides) .nav-files-container .tree-item-children > .tree-item:last-child::before {
+	content: none;
+}
+
+/* vault switcher sits inside the card */
+body:not(.is-mobile) .workspace .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+	border-top: none;
+	background-color: var(--inlay-sidebar);
+}
+
+.search-result-file-matches {
+	background-color: var(--inlay-raised);
+	box-shadow: var(--inlay-raise);
+	border-radius: var(--radius-m);
+	overflow: hidden;
+}
+
+.mod-secondary-split .search-input-container input {
+	background-color: var(--inlay-raised);
+}
+
+/* ==========================================================================
+   7. View header
+   ========================================================================== */
+
+.workspace-leaf-content .view-header {
+	background-color: transparent;
+	border-bottom: none;
+}
+
+.view-header-breadcrumb,
+.view-header-title-parent {
+	color: var(--text-faint);
+}
+
+/* ==========================================================================
+   9. Empty states
+   ========================================================================== */
+
+.empty-state-action {
+	border-radius: var(--radius-m);
+}
+
+.empty-state-action:hover {
+	background-color: var(--inlay-hover);
+}
+
+/* ==========================================================================
+   10. Controls
+   ========================================================================== */
+
+.checkbox-container {
+	background-color: var(--inlay-divider);
+}
+
+.checkbox-container.is-enabled {
+	background-color: var(--interactive-accent);
+}
+
+/* ==========================================================================
+   11. Modals & settings
+   ========================================================================== */
+
+.modal {
+	border: none;
+	box-shadow: var(--inlay-modal-shadow);
+}
+
+.vertical-tab-header {
+	background-color: var(--inlay-sidebar);
+	border-inline-end: 1px solid var(--inlay-border);
+}
+
+.vertical-tab-nav-item:hover {
+	background-color: var(--inlay-hover);
+}
+
+.vertical-tab-nav-item.is-active {
+	background-color: var(--inlay-active);
+	color: var(--text-normal);
+}
+
+.vertical-tab-content-container {
+	background-color: var(--inlay-card);
+}
+
+.community-item {
+	border: none;
+	background-color: var(--inlay-raised);
+	box-shadow: var(--inlay-raise);
+}
+
+.community-item:hover {
+	box-shadow: var(--inlay-float);
+}
+
+.community-item.is-selected {
+	box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+/* ==========================================================================
+   12. Command palette, suggestions, menus, tooltips, notices, popovers
+   ========================================================================== */
+
+.prompt {
+	border: none;
+	box-shadow: var(--inlay-modal-shadow);
+	overflow: hidden;
+}
+
+.suggestion-item.is-selected {
+	background-color: var(--inlay-active);
+}
+
+.prompt-instructions {
+	border-top: 1px solid var(--inlay-border);
+}
+
+.suggestion-container {
+	border: none;
+	box-shadow: var(--inlay-pop);
+	overflow: hidden;
+}
+
+.menu {
+	border: none;
+}
+
+.menu-item.selected:not(.is-disabled, .is-label) {
+	background-color: var(--inlay-hover);
+}
+
+.notice {
+	background-color: var(--inlay-menu);
+	color: var(--text-normal);
+	box-shadow: var(--inlay-pop);
+}
+
+.popover,
+.popover.hover-popover {
+	border: none;
+	box-shadow: var(--inlay-pop);
+}
+
+/* ==========================================================================
+   13. Canvas & graph controls
+   ========================================================================== */
+
+.canvas-controls .canvas-control-group,
+.canvas-card-menu,
+.canvas-menu,
+.graph-controls {
+	border: none;
+	background-color: var(--inlay-menu);
+	box-shadow: var(--inlay-float);
+}
+
+/* ==========================================================================
+   14. Flat mode & mobile
+   ========================================================================== */
+
+body.inlay-flat .workspace-tab-container,
+body.inlay-flat .workspace-split.mod-root {
+	border-radius: 0;
+}
+
+body.is-mobile {
+	--inlay-gap: 0px;
+
+	/* drawers rest on the shell; the open note is the card */
+	--mobile-sidebar-background: var(--inlay-chrome);
+}
+
+body.is-mobile .workspace-drawer {
+	--background-secondary: var(--inlay-chrome);
+	--background-modifier-hover: var(--inlay-hover-chrome);
+	--background-modifier-active-hover: var(--inlay-active-chrome);
+	--nav-item-background-hover: var(--inlay-hover-chrome);
+	--nav-item-background-active: var(--inlay-active-chrome);
+}
+
+body.is-mobile .workspace-drawer :is(.workspace-tab-container, .workspace-leaf, .view-content, .workspace-drawer-inner, .workspace-drawer-active-tab-container) {
+	background-color: var(--inlay-chrome);
+}
+
+/* the note card gets rounded corners where it meets the shell on tablets */
+body.is-tablet:not(.inlay-flat) .workspace > .mod-root {
+	border-radius: var(--inlay-card-radius) var(--inlay-card-radius) 0 0;
+	overflow: hidden;
+}
+
+/* ==========================================================================
+   15. Translucent window (glass)
+   ========================================================================== */
+
+/* one tinted layer over the OS blur; everything that is "shell" above it is clear,
+   so stacked layers don't compound the tint */
+body.is-translucent:not(.is-fullscreen, .is-popout-window) {
+	--inlay-glass: color-mix(in srgb,
+		color-mix(in srgb, var(--inlay-chrome), var(--inlay-glass-frost-color) var(--inlay-glass-frost))
+		var(--inlay-glass-opacity), transparent);
+	--titlebar-background: transparent;
+	--titlebar-background-focused: transparent;
+	--ribbon-background: transparent;
+	--ribbon-background-collapsed: transparent;
+	--tab-container-background: transparent;
+	--sidebar-tab-container-background: transparent;
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .app-container {
+	background-color: var(--inlay-glass);
+}
+
+/* frosted grain */
+body.inlay-glass-grain-on.is-translucent:not(.is-fullscreen, .is-popout-window) .app-container {
+	isolation: isolate;
+}
+
+body.inlay-glass-grain-on.is-translucent:not(.is-fullscreen, .is-popout-window) .app-container::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--inlay-glass-grain);
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) :is(
+	.horizontal-main-container,
+	.workspace,
+	.titlebar,
+	.workspace-ribbon.mod-primary,
+	.mod-secondary-split .workspace-tab-container,
+	.mod-secondary-split .workspace-leaf,
+	.mod-secondary-split .view-content
+) {
+	background-color: transparent;
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .workspace-ribbon.mod-primary::before {
+	background-color: transparent;
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .workspace :is(
+	.workspace-split.mod-sidedock,
+	.workspace-split.mod-sidedock > .workspace-tabs,
+	.workspace-split.mod-root,
+	.workspace-split.mod-root > .workspace-tabs,
+	.workspace-split.mod-root > .workspace-split > .workspace-tabs,
+	.workspace-tab-header-container,
+	.mod-sidedock .workspace-tab-header-container,
+	.sidebar-toggle-button
+) {
+	background-color: transparent;
+}
+
+/* the card (and the left sidebar inside it) stay solid unless dialled down */
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .mod-root .workspace-tab-container {
+	background-color: color-mix(in srgb, var(--inlay-card) var(--inlay-glass-card-opacity), transparent);
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .workspace-split.mod-root :is(.workspace-leaf, .view-content) {
+	background-color: transparent;
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .workspace .mod-primary-split > .workspace-tabs > .workspace-tab-container {
+	background-color: color-mix(in srgb, var(--inlay-sidebar) var(--inlay-glass-sidebar-opacity), transparent);
+}
+
+/* Obsidian clears the vault profile's background-color with !important in translucent mode –
+   paint the sidebar back as a background image, which that rule leaves alone */
+body.is-translucent:not(.is-fullscreen, .is-popout-window, .is-mobile) .workspace .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+	--inlay-vault-profile-glass: color-mix(in srgb, var(--inlay-sidebar) var(--inlay-glass-sidebar-opacity), transparent);
+
+	background-image: linear-gradient(var(--inlay-vault-profile-glass), var(--inlay-vault-profile-glass));
+}
+
+body.is-translucent:not(.is-fullscreen, .is-popout-window) .mod-primary-split :is(.workspace-leaf, .view-content) {
+	background-color: transparent;
+}
+
+/* ==========================================================================
+   16. Glass note header
+   ========================================================================== */
+
+/* the header floats over the note; the note scrolls underneath it */
+body:not(.inlay-solid-header, .is-translucent, .is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 3;
+	isolation: isolate;
+	background-color: color-mix(in srgb,
+		color-mix(in srgb, var(--inlay-card), var(--inlay-glass-frost-color) var(--inlay-glass-frost))
+		var(--inlay-header-opacity), transparent);
+	backdrop-filter: blur(var(--inlay-header-blur)) saturate(var(--inlay-header-saturate));
+}
+
+/* same frosted grain as the shell */
+body.inlay-glass-grain-on:not(.inlay-solid-header, .is-translucent, .is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--inlay-glass-grain);
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* rounded card corners also on the glass header (backdrop blur ignores the parent's clip) */
+body:not(.inlay-solid-header, .is-translucent, .is-mobile, .inlay-flat) .mod-root > .workspace-tabs:last-child .view-header,
+body:not(.inlay-solid-header, .is-translucent, .is-mobile, .inlay-flat) .mod-root > .workspace-split:last-child > .workspace-tabs.mod-top .view-header {
+	border-start-end-radius: var(--inlay-card-radius);
+}
+
+body:not(.inlay-solid-header, .is-translucent, .is-mobile, .inlay-flat) .workspace:not(.is-left-sidedock-open) .mod-root .workspace-tabs.mod-top-left-space .view-header {
+	border-start-start-radius: var(--inlay-card-radius);
+}
+
+/* keep the first line clear of the header – only the start of the scroll area moves */
+body:not(.inlay-solid-header, .is-translucent, .is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+body:not(.inlay-solid-header, .is-translucent, .is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] .view-content .markdown-reading-view > .markdown-preview-view {
+	padding-top: calc(var(--file-margins-y) + var(--header-height));
+	scroll-padding-top: var(--header-height);
+}
+
+/* ==========================================================================
+   17. Pop-out windows
+   ========================================================================== */
+
+/* a pop-out has no ribbon or sidebars: the card gets the same gap on every side */
+body.is-popout-window:not(.inlay-flat, .is-mobile) .workspace > .mod-root {
+	margin-inline-start: var(--inlay-gap);
+	border-radius: 0 0 var(--inlay-card-radius) var(--inlay-card-radius);
+}
+
+body.is-popout-window:not(.inlay-hide-ring, .inlay-flat, .is-mobile) .workspace::after {
+	inset-inline-start: var(--inlay-gap);
+}
+
+body.is-popout-window:not(.inlay-flat, .is-mobile) .mod-root .workspace-tabs.mod-top > .workspace-tab-container {
+	border-start-start-radius: var(--inlay-card-radius);
+	border-start-end-radius: var(--inlay-card-radius);
+	overflow: hidden;
+}
+
+body.is-popout-window:not(.inlay-flat, .is-mobile) .mod-root .workspace-tabs.mod-top > .workspace-tab-header-container {
+	--inlay-outline-start: var(--inlay-card-radius);
+	--inlay-outline-end: var(--inlay-card-radius);
+}
+
+body.is-popout-window .titlebar,
+body.is-popout-window .app-container {
+	background-color: var(--inlay-chrome);
+}
+
+body.is-popout-window .titlebar-text {
+	color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Codex icon set
+   ========================================================================== */
+
+/* @inlay-icons:start – generated by scripts/build-icons.mjs, do not edit by hand */
+:is(body.inlay-codex-icons, body.inlay-codex-rail .workspace-ribbon) svg.svg-icon {
+	&:is(.lucide-x, .lucide-plus, .lucide-minus, .lucide-check, .lucide-chevron-down, .right-triangle, .lucide-right-triangle, .lucide-chevron-up, .lucide-chevron-right, .lucide-chevron-left, .lucide-chevrons-up-down, .lucide-chevrons-down-up, .lucide-chevrons-up, .lucide-chevrons-down, .lucide-more-vertical, .lucide-ellipsis-vertical, .lucide-more-horizontal, .lucide-ellipsis, .lucide-menu, .lucide-grip-vertical, .lucide-grip-horizontal, .lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up, .lucide-arrow-down, .lucide-arrow-up-right, .lucide-arrow-left-right, .lucide-arrow-up-down, .lucide-corner-down-right, .lucide-corner-right-up, .lucide-corner-right-down, .lucide-external-link, .lucide-square-arrow-out-up-right, .lucide-forward, .lucide-undo-2, .lucide-redo-2, .lucide-rotate-ccw, .lucide-rotate-cw, .lucide-refresh-cw, .lucide-repeat, .lucide-history, .lucide-move, .lucide-move-horizontal, .lucide-move-vertical, .lucide-maximize-2, .lucide-minimize-2, .lucide-maximize, .lucide-scaling, .lucide-navigation, .lucide-send, .lucide-sort-asc, .lucide-arrow-up-narrow-wide, .lucide-sort-desc, .lucide-arrow-down-wide-narrow, .lucide-arrow-down-az, .lucide-arrow-down-a-z, .lucide-arrow-up-za, .lucide-arrow-up-z-a, .lucide-filter, .lucide-funnel, .lucide-list-filter, .lucide-sliders-horizontal, .lucide-search, .lucide-zoom-in, .lucide-zoom-out, .lucide-settings, .help, .lucide-help, .lucide-help-circle, .lucide-circle-help, .lucide-info, .lucide-circle-info, .lucide-alert-circle, .lucide-circle-alert, .lucide-alert-triangle, .lucide-triangle-alert, .lucide-x-circle, .lucide-circle-x, .lucide-check-circle, .lucide-circle-check, .lucide-check-circle-2, .lucide-circle-check-big, .lucide-plus-circle, .lucide-circle-plus, .lucide-play-circle, .lucide-circle-play, .lucide-stop-circle, .lucide-circle-stop, .lucide-loader, .lucide-trash, .lucide-trash-2, .lucide-link, .lucide-unlink, .links-coming-in, .lucide-links-coming-in, .links-going-out, .lucide-links-going-out, .lucide-copy, .lucide-clipboard, .lucide-clipboard-check, .lucide-clipboard-list, .lucide-clipboard-type, .lucide-scissors, .lucide-pin, .lucide-pin-off, .lucide-lock, .lucide-eye, .lucide-eye-off, .lucide-bookmark, .lucide-bookmark-plus, .lucide-tag, .lucide-tags, .lucide-archive, .lucide-archive-x, .lucide-package-x, .lucide-globe, .lucide-globe-2, .lucide-download-cloud, .lucide-cloud-download, .lucide-download, .lucide-save, .lucide-clock, .lucide-timer, .lucide-users, .lucide-keyboard, .lucide-mic, .lucide-monitor, .lucide-smartphone, .lucide-tablet, .lucide-hard-drive, .lucide-sun, .lucide-moon, .lucide-heart, .lucide-ghost, .lucide-bug, .lucide-flame, .lucide-zap, .lucide-calculator, .lucide-life-buoy, .lucide-wrench, .lucide-palette, .lucide-paintbrush, .lucide-wand, .lucide-wand-2, .lucide-toy-brick, .vault, .lucide-vault, .lucide-paperclip, .lucide-mouse-pointer-click, .lucide-github, .lucide-file, .lucide-file-empty, .lucide-file-text, .document, .lucide-document, .lucide-file-plus, .lucide-file-question, .lucide-file-question-mark, .lucide-file-search, .lucide-file-down, .lucide-file-input, .lucide-file-signature, .lucide-file-pen-line, .lucide-file-image, .lucide-file-audio, .lucide-file-music, .lucide-file-symlink, .lucide-files, .lucide-copy-file, .lucide-sticky-note, .lucide-folder, .lucide-folder-closed, .lucide-folder-open, .lucide-folder-plus, .lucide-folder-search, .lucide-folder-tree, .lucide-book-open, .lucide-book-up, .lucide-library, .lucide-image, .lucide-image-off, .lucide-image-minus, .lucide-camera, .lucide-camera-off, .lucide-git-fork, .lucide-git-merge, .lucide-git-branch-plus, .lucide-layout-dashboard, .lucide-layout-grid, .lucide-layout-list, .lucide-layout, .lucide-panels-top-left, .lucide-table, .lucide-table-2, .lucide-grid, .lucide-grid-3x3, .lucide-grid-3-x-3, .lucide-columns, .lucide-columns-2, .lucide-gallery-vertical, .lucide-kanban-square, .lucide-square-kanban, .lucide-square, .lucide-square-dashed, .lucide-box-select, .lucide-group, .lucide-rectangle-vertical, .lucide-x-square, .lucide-square-x, .lucide-check-square, .lucide-square-check, .lucide-check-square-2, .lucide-square-check-big, .lucide-edit, .lucide-square-pen, .lucide-pen-box, .lucide-pencil-square, .lucide-edit-3, .lucide-pen-line, .lucide-pencil, .lucide-eraser, .lucide-highlighter, .lucide-square-function, .lucide-function-square, .lucide-sigma-square, .lucide-square-sigma, .lucide-sigma, .lucide-percent, .lucide-terminal, .lucide-terminal-square, .lucide-square-terminal, .lucide-picture-in-picture, .lucide-picture-in-picture-2, .sidebar-toggle-button-icon, .lucide-sidebar-toggle-button-icon, .sidebar-left, .lucide-sidebar-left, .lucide-panel-left, .sidebar-right, .lucide-sidebar-right, .lucide-panel-right, .lucide-panel-left-close, .lucide-panel-right-close, .lucide-panel-top-close, .lucide-panel-bottom-close, .lucide-separator-vertical, .lucide-separator-horizontal, .lucide-stretch-horizontal, .lucide-align-start-vertical, .lucide-align-end-vertical, .lucide-align-center-vertical, .lucide-align-start-horizontal, .lucide-align-end-horizontal, .lucide-align-center-horizontal, .lucide-fold-vertical, .lucide-unfold-vertical, .lucide-layers, .lucide-layers-2, .lucide-shapes, .lucide-ruler, .lucide-inspect, .lucide-square-mouse-pointer, .lucide-replace, .lucide-replace-all, .lucide-regex, .lucide-diff, .lucide-binary, .lucide-calendar, .lucide-calendar-days, .lucide-calendar-check, .lucide-calendar-plus, .lucide-calendar-minus, .lucide-calendar-range, .lucide-list, .lucide-list-ordered, .lucide-list-plus, .lucide-list-start, .lucide-list-end, .lucide-align-left, .lucide-text-align-start, .lucide-text-align-left, .lucide-align-center, .lucide-text-align-center, .lucide-align-right, .lucide-text-align-end, .lucide-text-align-right, .lucide-text, .lucide-indent, .lucide-outdent, .lucide-quote, .lucide-bold, .lucide-italic, .lucide-strikethrough, .lucide-heading, .lucide-heading-3, .lucide-heading-4, .lucide-heading-5, .lucide-heading-6, .lucide-heading-1, .lucide-heading-2, .lucide-type, .lucide-baseline, .lucide-text-cursor-input, .lucide-text-cursor, .lucide-text-select, .lucide-text-selection, .lucide-text-initial, .lucide-pilcrow) {
+		background-color: currentcolor;
+		mask: var(--inlay-icon) center / contain no-repeat;
+
+		& > * {
+			display: none;
+		}
+	}
+
+	&.lucide-x {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6.5 6.5l11 11M17.5 6.5l-11 11'/></svg>");
+	}
+
+	&.lucide-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5.5v13M5.5 12h13'/></svg>");
+	}
+
+	&.lucide-minus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 12h13'/></svg>");
+	}
+
+	&.lucide-check {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 12.5l4.25 4.25L18.5 7.5'/></svg>");
+	}
+
+	&.lucide-chevron-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 10l4.5 4.5 4.5-4.5'/></svg>");
+	}
+
+	&.right-triangle, &.lucide-right-triangle {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 8.5l7.5 7.5 7.5-7.5'/></svg>");
+	}
+
+	&.lucide-chevron-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 14l4.5-4.5 4.5 4.5'/></svg>");
+	}
+
+	&.lucide-chevron-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10 7.5l4.5 4.5-4.5 4.5'/></svg>");
+	}
+
+	&.lucide-chevron-left {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M14 7.5L9.5 12l4.5 4.5'/></svg>");
+	}
+
+	&.lucide-chevrons-up-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M8 9.5l4-4 4 4M8 14.5l4 4 4-4'/></svg>");
+	}
+
+	&.lucide-chevrons-down-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M8 5.5l4 4 4-4M8 18.5l4-4 4 4'/></svg>");
+	}
+
+	&.lucide-chevrons-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M8 12l4-4 4 4M8 17l4-4 4 4'/></svg>");
+	}
+
+	&.lucide-chevrons-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M8 7l4 4 4-4M8 12l4 4 4-4'/></svg>");
+	}
+
+	&.lucide-more-vertical, &.lucide-ellipsis-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='6' r='1.3' fill='%23000' stroke='none'/><circle cx='12' cy='12' r='1.3' fill='%23000' stroke='none'/><circle cx='12' cy='18' r='1.3' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-more-horizontal, &.lucide-ellipsis {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='12' r='1.3' fill='%23000' stroke='none'/><circle cx='12' cy='12' r='1.3' fill='%23000' stroke='none'/><circle cx='18' cy='12' r='1.3' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-menu {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M4.5 12h15M4.5 17h15'/></svg>");
+	}
+
+	&.lucide-grip-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='6' r='1.15' fill='%23000' stroke='none'/><circle cx='15' cy='6' r='1.15' fill='%23000' stroke='none'/><circle cx='9' cy='12' r='1.15' fill='%23000' stroke='none'/><circle cx='15' cy='12' r='1.15' fill='%23000' stroke='none'/><circle cx='9' cy='18' r='1.15' fill='%23000' stroke='none'/><circle cx='15' cy='18' r='1.15' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-grip-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='6' cy='9' r='1.15' fill='%23000' stroke='none'/><circle cx='12' cy='9' r='1.15' fill='%23000' stroke='none'/><circle cx='18' cy='9' r='1.15' fill='%23000' stroke='none'/><circle cx='6' cy='15' r='1.15' fill='%23000' stroke='none'/><circle cx='12' cy='15' r='1.15' fill='%23000' stroke='none'/><circle cx='18' cy='15' r='1.15' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-arrow-left {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5.5M10.5 7l-5 5 5 5'/></svg>");
+	}
+
+	&.lucide-arrow-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h13.5M13.5 7l5 5-5 5'/></svg>");
+	}
+
+	&.lucide-arrow-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 19V5.5M7 10.5l5-5 5 5'/></svg>");
+	}
+
+	&.lucide-arrow-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v13.5M7 13.5l5 5 5-5'/></svg>");
+	}
+
+	&.lucide-arrow-up-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 16.5l9-9M9 7.5h7.5V15'/></svg>");
+	}
+
+	&.lucide-arrow-left-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 5.5L4 9l3.5 3.5M4 9h16M16.5 11.5L20 15l-3.5 3.5M20 15H4'/></svg>");
+	}
+
+	&.lucide-arrow-up-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 19.5v-15M5 8l3.5-3.5L12 8M15.5 4.5v15M12 16l3.5 3.5L19 16'/></svg>");
+	}
+
+	&.lucide-corner-down-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 5v6.5a3 3 0 0 0 3 3h10M15 10.5l4 4-4 4'/></svg>");
+	}
+
+	&.lucide-corner-right-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 18.5h6.5a3 3 0 0 0 3-3V5M10.5 9l4-4 4 4'/></svg>");
+	}
+
+	&.lucide-corner-right-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5.5h6.5a3 3 0 0 1 3 3V19M10.5 15l4 4 4-4'/></svg>");
+	}
+
+	&.lucide-external-link, &.lucide-square-arrow-out-up-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4.5h6v6M19.5 4.5l-8 8M17 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h3'/></svg>");
+	}
+
+	&.lucide-forward {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 6l5 5-5 5M19.5 11H10a5 5 0 0 0-5 5v2.5'/></svg>");
+	}
+
+	&.lucide-undo-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9 14.5L4.5 10 9 5.5M4.5 10H15a4.5 4.5 0 0 1 0 9h-3'/></svg>");
+	}
+
+	&.lucide-redo-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M15 14.5l4.5-4.5L15 5.5M19.5 10H9a4.5 4.5 0 0 0 0 9h3'/></svg>");
+	}
+
+	&.lucide-rotate-ccw {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.5V9H9'/></svg>");
+	}
+
+	&.lucide-rotate-cw {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15'/></svg>");
+	}
+
+	&.lucide-refresh-cw {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15M4.5 19.5V15H9M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9M19.5 4.5V9H15'/></svg>");
+	}
+
+	&.lucide-repeat {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M17 3.5l3 3-3 3M20 6.5H8a4 4 0 0 0-4 4v1M7 20.5l-3-3 3-3M4 17.5h12a4 4 0 0 0 4-4v-1'/></svg>");
+	}
+
+	&.lucide-history {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.5V9H9'/><path d='M12 8v4l2.75 1.75'/></svg>");
+	}
+
+	&.lucide-move {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v16M4 12h16M9.5 6.5L12 4l2.5 2.5M9.5 17.5L12 20l2.5-2.5M6.5 9.5L4 12l2.5 2.5M17.5 9.5L20 12l-2.5 2.5'/></svg>");
+	}
+
+	&.lucide-move-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3'/></svg>");
+	}
+
+	&.lucide-move-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v16M9 7l3-3 3 3M9 17l3 3 3-3'/></svg>");
+	}
+
+	&.lucide-maximize-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 4.5h5v5M9.5 19.5h-5v-5M19.5 4.5l-6 6M4.5 19.5l6-6'/></svg>");
+	}
+
+	&.lucide-minimize-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 14H10v5.5M19.5 10H14V4.5M14 10l5.5-5.5M10 14l-5.5 5.5'/></svg>");
+	}
+
+	&.lucide-maximize {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 9V7A2.5 2.5 0 0 1 7 4.5h2M15 4.5h2A2.5 2.5 0 0 1 19.5 7v2M19.5 15v2a2.5 2.5 0 0 1-2.5 2.5h-2M9 19.5H7A2.5 2.5 0 0 1 4.5 17v-2'/></svg>");
+	}
+
+	&.lucide-scaling {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M20 13.5v3a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9A3.5 3.5 0 0 1 7.5 4h3M14 4h6v6M20 4l-8 8'/></svg>");
+	}
+
+	&.lucide-navigation {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 11.5L20 4l-7.5 16-2-6.5z'/></svg>");
+	}
+
+	&.lucide-send {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M20 4l-9.5 9.5M20 4l-5.5 15.5-4-6-6-4z'/></svg>");
+	}
+
+	&.lucide-sort-asc, &.lucide-arrow-up-narrow-wide {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7 19.5v-15M3.5 8L7 4.5 10.5 8'/><path d='M13.5 6h2.5M13.5 11h4.5M13.5 16h6.5'/></svg>");
+	}
+
+	&.lucide-sort-desc, &.lucide-arrow-down-wide-narrow {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4.5v15M3.5 16L7 19.5l3.5-3.5'/><path d='M13.5 6h6.5M13.5 11h4.5M13.5 16h2.5'/></svg>");
+	}
+
+	&.lucide-arrow-down-az, &.lucide-arrow-down-a-z {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4.5v15M3.5 16L7 19.5l3.5-3.5'/><path d='M14 10.5l2.5-6 2.5 6M14.75 8.75h3.5M14 13.5h5l-5 6h5'/></svg>");
+	}
+
+	&.lucide-arrow-up-za, &.lucide-arrow-up-z-a {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7 19.5v-15M3.5 8L7 4.5 10.5 8'/><path d='M14 4.5h5l-5 6h5M14 19.5l2.5-6 2.5 6M14.75 17.75h3.5'/></svg>");
+	}
+
+	&.lucide-filter, &.lucide-funnel {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 5.5h15l-5.75 7v5.5l-3.5 1.5v-7z'/></svg>");
+	}
+
+	&.lucide-list-filter {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M7.5 12h9M10.5 17h3'/></svg>");
+	}
+
+	&.lucide-sliders-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg>");
+	}
+
+	&.lucide-search {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.75' cy='10.75' r='6'/><path d='M15.25 15.25l4.25 4.25'/></svg>");
+	}
+
+	&.lucide-zoom-in {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.75' cy='10.75' r='6'/><path d='M15.25 15.25l4.25 4.25'/><path d='M8 10.75h5.5M10.75 8v5.5'/></svg>");
+	}
+
+	&.lucide-zoom-out {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='10.75' cy='10.75' r='6'/><path d='M15.25 15.25l4.25 4.25'/><path d='M8 10.75h5.5'/></svg>");
+	}
+
+	&.lucide-settings {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12.00 5.40L13.68 3.57L15.29 4.05L15.67 6.51L16.67 7.33L19.15 7.22L19.95 8.71L18.47 10.71L18.60 12.00L20.43 13.68L19.95 15.29L17.49 15.67L16.67 16.67L16.78 19.15L15.29 19.95L13.29 18.47L12.00 18.60L10.32 20.43L8.71 19.95L8.33 17.49L7.33 16.67L4.85 16.78L4.05 15.29L5.53 13.29L5.40 12.00L3.57 10.32L4.05 8.71L6.51 8.33L7.33 7.33L7.22 4.85L8.71 4.05L10.71 5.53z'/><circle cx='12' cy='12' r='2.75'/></svg>");
+	}
+
+	&.help, &.lucide-help, &.lucide-help-circle, &.lucide-circle-help {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.25-2.45 3.5'/><circle cx='12' cy='16.9' r='1.05' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-info, &.lucide-circle-info {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 11v5'/><circle cx='12' cy='8' r='1.05' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-alert-circle, &.lucide-circle-alert {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.75v5'/><circle cx='12' cy='16' r='1.05' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-alert-triangle, &.lucide-triangle-alert {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10.27 4.98a2 2 0 0 1 3.46 0l6.56 11.52A2 2 0 0 1 18.56 19.5H5.44a2 2 0 0 1-1.73-3z'/><path d='M12 9.5v4'/><circle cx='12' cy='16.4' r='1.05' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-x-circle, &.lucide-circle-x {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M9.5 9.5l5 5M14.5 9.5l-5 5'/></svg>");
+	}
+
+	&.lucide-check-circle, &.lucide-circle-check, &.lucide-check-circle-2, &.lucide-circle-check-big {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M8.5 12.25l2.4 2.4 4.6-4.9'/></svg>");
+	}
+
+	&.lucide-plus-circle, &.lucide-circle-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 8.5v7M8.5 12h7'/></svg>");
+	}
+
+	&.lucide-play-circle, &.lucide-circle-play {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M10.5 9.2v5.6a.6.6 0 0 0 .9.5l4.3-2.8a.6.6 0 0 0 0-1L11.4 8.7a.6.6 0 0 0-.9.5z'/></svg>");
+	}
+
+	&.lucide-stop-circle, &.lucide-circle-stop {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><rect x='9.5' y='9.5' width='5' height='5' rx='1.25'/></svg>");
+	}
+
+	&.lucide-loader {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1'/></svg>");
+	}
+
+	&.lucide-trash, &.lucide-trash-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 10.63A2.5 2.5 0 0 0 9.8 20h4.4a2.5 2.5 0 0 0 2.5-2.37L17.5 7M10.25 11v5M13.75 11v5'/></svg>");
+	}
+
+	&.lucide-link {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 13.5a3.54 3.54 0 0 0 5 0l2.5-2.5a3.54 3.54 0 0 0-5-5l-1 1M13.5 10.5a3.54 3.54 0 0 0-5 0L6 13a3.54 3.54 0 0 0 5 5l1-1'/></svg>");
+	}
+
+	&.lucide-unlink {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 7.5l1-1a3.54 3.54 0 0 1 5 5l-1 1M13.5 16.5l-1 1a3.54 3.54 0 0 1-5-5l1-1M5 5l2 2M17 17l2 2'/></svg>");
+	}
+
+	&.links-coming-in, &.lucide-links-coming-in {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12.5 11.5l-8 8M4.5 14.5v5h5M13.5 6.5l1-1a3.54 3.54 0 0 1 5 5l-1 1'/></svg>");
+	}
+
+	&.links-going-out, &.lucide-links-going-out {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 19.5l8-8M7.5 11.5h5v5M13.5 6.5l1-1a3.54 3.54 0 0 1 5 5l-1 1'/></svg>");
+	}
+
+	&.lucide-copy {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='8.5' y='8.5' width='11.5' height='11.5' rx='3'/><path d='M15.5 5.5A2 2 0 0 0 13.5 4H7a3 3 0 0 0-3 3v6.5a2 2 0 0 0 1.5 1.94'/></svg>");
+	}
+
+	&.lucide-clipboard {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='15.5' rx='3'/><rect x='9' y='3.5' width='6' height='3.5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-clipboard-check {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='15.5' rx='3'/><rect x='9' y='3.5' width='6' height='3.5' rx='1.5'/><path d='M9 13.25l2 2 4-4'/></svg>");
+	}
+
+	&.lucide-clipboard-list {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='15.5' rx='3'/><rect x='9' y='3.5' width='6' height='3.5' rx='1.5'/><path d='M9 11h6M9 14.5h4'/></svg>");
+	}
+
+	&.lucide-clipboard-type {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='15.5' rx='3'/><rect x='9' y='3.5' width='6' height='3.5' rx='1.5'/><path d='M9.5 11h5M12 11v5'/></svg>");
+	}
+
+	&.lucide-scissors {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='6.5' cy='7' r='2.5'/><circle cx='6.5' cy='17' r='2.5'/><path d='M8.6 8.4L19.5 17M8.6 15.6L19.5 7'/></svg>");
+	}
+
+	&.lucide-pin {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4.5h6M10 4.5v5.5l-3 3.5h10l-3-3.5V4.5M12 13.5v6'/></svg>");
+	}
+
+	&.lucide-pin-off {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9 4.5h6M10 4.5v5.5l-3 3.5h10l-3-3.5V4.5M12 13.5v6'/><path d='M4.5 4.5l15 15'/></svg>");
+	}
+
+	&.lucide-lock {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='10.5' width='14' height='9.5' rx='3'/><path d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5'/></svg>");
+	}
+
+	&.lucide-eye {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 12s3-6 8.5-6 8.5 6 8.5 6-3 6-8.5 6-8.5-6-8.5-6z'/><circle cx='12' cy='12' r='2.5'/></svg>");
+	}
+
+	&.lucide-eye-off {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9.9 6.25A8.4 8.4 0 0 1 12 6c5.5 0 8.5 6 8.5 6a14 14 0 0 1-2 2.8M6.6 7.6A13.8 13.8 0 0 0 3.5 12s3 6 8.5 6a8.3 8.3 0 0 0 4.4-1.25M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6'/><path d='M4.5 4.5l15 15'/></svg>");
+	}
+
+	&.lucide-bookmark {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5v12.6a.7.7 0 0 1-1.1.57L12 16.25l-4.9 3.42A.7.7 0 0 1 6 19.1z'/></svg>");
+	}
+
+	.mod-filled > &.lucide-bookmark {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5v12.6a.7.7 0 0 1-1.1.57L12 16.25l-4.9 3.42A.7.7 0 0 1 6 19.1z' fill='%23000'/></svg>");
+	}
+
+	&.lucide-bookmark-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5v12.6a.7.7 0 0 1-1.1.57L12 16.25l-4.9 3.42A.7.7 0 0 1 6 19.1z'/><path d='M12 7.5v5M9.5 10h5'/></svg>");
+	}
+
+	&.lucide-tag {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 11.2V5.5A1.5 1.5 0 0 1 5.5 4h5.7a2 2 0 0 1 1.41.59l7 7a2 2 0 0 1 0 2.82l-5.69 5.68a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 4 11.2z'/><circle cx='8.25' cy='8.25' r='1.25' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-tags {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 10.75V5.5A1.5 1.5 0 0 1 5 4h5.25a2 2 0 0 1 1.41.59l6.25 6.25a2 2 0 0 1 0 2.82l-5.07 5.07a2 2 0 0 1-2.82 0l-5.93-5.93a2 2 0 0 1-.59-1.41zM15 4l5.41 5.41a2.2 2.2 0 0 1 0 3.11L16 17'/><circle cx='7.5' cy='8' r='1.15' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-archive {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='4.5' width='17' height='4.5' rx='1.5'/><path d='M5 9v8a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 17V9M10 13h4'/></svg>");
+	}
+
+	&.lucide-archive-x, &.lucide-package-x {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='4.5' width='17' height='4.5' rx='1.5'/><path d='M5 9v8a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 17V9M10 12.5l4 4M14 12.5l-4 4'/></svg>");
+	}
+
+	&.lucide-globe, &.lucide-globe-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z'/></svg>");
+	}
+
+	&.lucide-download-cloud, &.lucide-cloud-download {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 17.5a4 4 0 0 1-.4-7.98 5.25 5.25 0 0 1 10.15 1.48 3.1 3.1 0 0 1-.25 6.5M12 12v7.5M9.5 17l2.5 2.5 2.5-2.5'/></svg>");
+	}
+
+	&.lucide-download {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14'/></svg>");
+	}
+
+	&.lucide-save {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 7a2.5 2.5 0 0 1 2.5-2.5h8.5L19.5 8v9.5a2.5 2.5 0 0 1-2.5 2.5H7.5A2.5 2.5 0 0 1 5 17.5zM8.5 4.5v4h6v-4M8.5 20v-5.5h7V20'/></svg>");
+	}
+
+	&.lucide-clock {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/></svg>");
+	}
+
+	&.lucide-timer {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13.5' r='7'/><path d='M10 3.5h4M12 13.5V10M17.5 7.5l1.25-1.25'/></svg>");
+	}
+
+	&.lucide-users {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='8.5' r='3.25'/><path d='M3.5 19.5a5.5 5.5 0 0 1 11 0M15.5 5.5a3.25 3.25 0 0 1 0 6.25M17 14.2a5.5 5.5 0 0 1 3.5 5.3'/></svg>");
+	}
+
+	&.lucide-keyboard {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='6' width='18' height='12' rx='3'/><circle cx='7' cy='10' r='0.95' fill='%23000' stroke='none'/><circle cx='10.33' cy='10' r='0.95' fill='%23000' stroke='none'/><circle cx='13.67' cy='10' r='0.95' fill='%23000' stroke='none'/><circle cx='17' cy='10' r='0.95' fill='%23000' stroke='none'/><path d='M8 14.5h8'/></svg>");
+	}
+
+	&.lucide-mic {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='3.5' width='6' height='10.5' rx='3'/><path d='M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5'/></svg>");
+	}
+
+	&.lucide-monitor {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='4.5' width='17' height='12' rx='3'/><path d='M8.5 20h7M12 16.5V20'/></svg>");
+	}
+
+	&.lucide-smartphone {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='6.5' y='3.5' width='11' height='17' rx='3'/><path d='M11 17.5h2'/></svg>");
+	}
+
+	&.lucide-tablet {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4.5' y='3.5' width='15' height='17' rx='3'/><path d='M11 17.5h2'/></svg>");
+	}
+
+	&.lucide-hard-drive {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='12' width='17' height='7.5' rx='2.5'/><path d='M3.5 14.5l2.4-6.9A2.5 2.5 0 0 1 8.27 6h7.46a2.5 2.5 0 0 1 2.37 1.6l2.4 6.9'/><circle cx='7.5' cy='15.75' r='1' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-sun {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3.75'/><path d='M12 3.5V5M12 19v1.5M3.5 12H5M19 12h1.5M6 6l1.05 1.05M16.95 16.95L18 18M6 18l1.05-1.05M16.95 7.05L18 6'/></svg>");
+	}
+
+	&.lucide-moon {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z'/></svg>");
+	}
+
+	&.lucide-heart {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6z'/></svg>");
+	}
+
+	&.lucide-ghost {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 19.5V11a6 6 0 0 1 12 0v8.5l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z'/><circle cx='9.75' cy='11' r='1' fill='%23000' stroke='none'/><circle cx='14.25' cy='11' r='1' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-bug {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='7.5' y='8' width='9' height='12' rx='4.5'/><path d='M9.5 8.5a2.5 2.5 0 0 1 5 0M12 12v8M7.5 13H4M20 13h-3.5M5 8l2.6 1.8M19 8l-2.6 1.8M5 19l2.8-2M19 19l-2.8-2'/></svg>");
+	}
+
+	&.lucide-flame {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.5a6 6 0 0 0 6-6c0-3.6-2.6-5.9-3.6-9-1.3 2.1-2 3.1-3.4 4.1-.9-.9-1.4-1.9-1.5-3.3C7.6 8.4 6 11.3 6 14.5a6 6 0 0 0 6 6z'/></svg>");
+	}
+
+	&.lucide-zap {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13 3.5L5 13.5h6.5L11 20.5l8-10h-6.5z'/></svg>");
+	}
+
+	&.lucide-calculator {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='3.5' width='14' height='17' rx='3'/><path d='M8.5 7.5h7'/><circle cx='8.75' cy='12' r='0.95' fill='%23000' stroke='none'/><circle cx='12' cy='12' r='0.95' fill='%23000' stroke='none'/><circle cx='15.25' cy='12' r='0.95' fill='%23000' stroke='none'/><circle cx='8.75' cy='15.75' r='0.95' fill='%23000' stroke='none'/><circle cx='12' cy='15.75' r='0.95' fill='%23000' stroke='none'/><circle cx='15.25' cy='15.75' r='0.95' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-life-buoy {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><circle cx='12' cy='12' r='3.5'/><path d='M6 6l3.5 3.5M14.5 14.5L18 18M18 6l-3.5 3.5M9.5 14.5L6 18'/></svg>");
+	}
+
+	&.lucide-wrench {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M14.6 6.6a1 1 0 0 0 0 1.4l1.4 1.4a1 1 0 0 0 1.4 0l3.1-3.1a5.5 5.5 0 0 1-7.3 7.3l-6.3 6.3a2 2 0 0 1-2.8-2.8l6.3-6.3a5.5 5.5 0 0 1 7.3-7.3z'/></svg>");
+	}
+
+	&.lucide-palette {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20a8 8 0 1 1 8-8c0 2.2-1.8 3-3.5 3H15a1.75 1.75 0 0 0-1.3 2.92A1.75 1.75 0 0 1 12 20z'/><circle cx='7.5' cy='11' r='1.05' fill='%23000' stroke='none'/><circle cx='9.5' cy='7.5' r='1.05' fill='%23000' stroke='none'/><circle cx='14' cy='7' r='1.05' fill='%23000' stroke='none'/><circle cx='16.75' cy='10' r='1.05' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-paintbrush {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M18.4 3.6a1.41 1.41 0 0 1 2 2L13 13l-2-2zM10 12a3.5 3.5 0 0 0-3.5 3.5c0 1.5-1.5 3-3 3 1 1 2.5 2 4.5 2a5 5 0 0 0 5-5c0-.6-.1-1.2-.4-1.7'/></svg>");
+	}
+
+	&.lucide-wand, &.lucide-wand-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 19.5L14 10M12.5 8.5l3 3M17.5 3.5v3M16 5h3M19.5 9.5v2M18.5 10.5h2M9 4v2M8 5h2'/></svg>");
+	}
+
+	&.lucide-toy-brick {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='9' width='17' height='10.5' rx='2.5'/><path d='M7.5 9V6.5h3V9M13.5 9V6.5h3V9'/></svg>");
+	}
+
+	&.vault, &.lucide-vault {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><circle cx='12' cy='12' r='3'/><circle cx='12' cy='12' r='0.9' fill='%23000' stroke='none'/><path d='M7.5 19.5v1.5M16.5 19.5v1.5'/></svg>");
+	}
+
+	&.lucide-paperclip {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19 11.5l-7.2 7.2a4.7 4.7 0 0 1-6.65-6.65l7.6-7.6a3.1 3.1 0 0 1 4.4 4.4l-7.6 7.6a1.55 1.55 0 0 1-2.2-2.2l7-7'/></svg>");
+	}
+
+	&.lucide-mouse-pointer-click {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9.5 9.5l4.6 10.5 1.55-4.45 4.35-1.55zM5.5 3.5V6M3.5 5.5H6M9.5 4.5L8 6M4.5 9.5L6 8'/></svg>");
+	}
+
+	&.lucide-github {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(12 12) scale(.9) translate(-12 -11)'><path d='M15 20.5v-3.4a3 3 0 0 0-.85-2.3c2.8-.3 5.85-1.4 5.85-6.3a4.9 4.9 0 0 0-1.35-3.4 4.6 4.6 0 0 0-.1-3.4s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.45 1.4 5.35 1.7 5.35 1.7a4.6 4.6 0 0 0-.1 3.4A4.9 4.9 0 0 0 3.9 8.5c0 4.9 3 6 5.85 6.3a3 3 0 0 0-.85 2.3v3.4M9 18c-3 .9-3-1.5-4.5-2'/></g></svg>");
+	}
+
+	&.lucide-file, &.lucide-file-empty {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/></svg>");
+	}
+
+	&.lucide-file-text, &.document, &.lucide-document {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M9 13h6M9 16.5h4'/></svg>");
+	}
+
+	&.lucide-file-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M12 11.5v6M9 14.5h6'/></svg>");
+	}
+
+	&.lucide-file-question, &.lucide-file-question-mark {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M10.25 12.25a1.9 1.9 0 0 1 3.6.75c0 1.2-1.85 1.5-1.85 2.5'/><circle cx='12' cy='17.75' r='0.95' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-file-search {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><circle cx='11.5' cy='14' r='2.25'/><path d='M13.2 15.7l1.8 1.8'/></svg>");
+	}
+
+	&.lucide-file-down {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5'/></svg>");
+	}
+
+	&.lucide-file-input {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M3 14.5h6.5M7 12l2.5 2.5L7 17'/></svg>");
+	}
+
+	&.lucide-file-signature, &.lucide-file-pen-line {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M8.5 17c1.2-1.5 2-1.5 2.5 0s1.5 1 3-1'/></svg>");
+	}
+
+	&.lucide-file-image {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><circle cx='10' cy='12.75' r='1.2' fill='%23000' stroke='none'/><path d='M8 17.5l2.5-2.25 1.75 1.5 2-1.75L16 17'/></svg>");
+	}
+
+	&.lucide-file-audio, &.lucide-file-music {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M10.5 17.5v-5l4-1v4.5'/><circle cx='9.35' cy='17.5' r='1.15'/><circle cx='13.35' cy='16' r='1.15'/></svg>");
+	}
+
+	&.lucide-file-symlink {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13.5 4H8a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5zM13.5 4v3.5A2 2 0 0 0 15.5 9.5H19'/><path d='M9 17.5v-1a3 3 0 0 1 3-3h3M13 11.5l2 2-2 2'/></svg>");
+	}
+
+	&.lucide-files, &.lucide-copy-file {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='8.5' y='7' width='11.5' height='13.5' rx='3'/><path d='M5 16.5V7.5A3.5 3.5 0 0 1 8.5 4h6'/></svg>");
+	}
+
+	&.lucide-sticky-note {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M15 20H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8zM15 20v-3.5a1.5 1.5 0 0 1 1.5-1.5H20'/></svg>");
+	}
+
+	&.lucide-folder, &.lucide-folder-closed {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17V7a2.5 2.5 0 0 1 2.5-2.5h3.1a2 2 0 0 1 1.55.74l1.25 1.56h5.1A2.5 2.5 0 0 1 20 9.3V17a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17z'/><path d='M4 10h16'/></svg>");
+	}
+
+	&.lucide-folder-open {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17V7a2.5 2.5 0 0 1 2.5-2.5h3.1a2 2 0 0 1 1.55.74l1.25 1.56h4.6A2.5 2.5 0 0 1 19.5 9.3V10M4 17l2.06-5.5A2.3 2.3 0 0 1 8.2 10h11.65a1.2 1.2 0 0 1 1.14 1.58l-1.91 5.7a2.5 2.5 0 0 1-2.37 1.72H6A2 2 0 0 1 4 17z'/></svg>");
+	}
+
+	&.lucide-folder-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17V7a2.5 2.5 0 0 1 2.5-2.5h3.1a2 2 0 0 1 1.55.74l1.25 1.56h5.1A2.5 2.5 0 0 1 20 9.3V17a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17z'/><path d='M12 10.5v6M9 13.5h6'/></svg>");
+	}
+
+	&.lucide-folder-search {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17V7a2.5 2.5 0 0 1 2.5-2.5h3.1a2 2 0 0 1 1.55.74l1.25 1.56h5.1A2.5 2.5 0 0 1 20 9.3V17a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17z'/><circle cx='11.5' cy='12.75' r='2.25'/><path d='M13.2 14.45l1.8 1.8'/></svg>");
+	}
+
+	&.lucide-folder-tree {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 4.5v11a2 2 0 0 0 2 2h4M4.5 9h6'/><rect x='12.5' y='6.5' width='8' height='5' rx='1.5'/><rect x='12.5' y='15' width='8' height='5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-book-open {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 7.5v12M12 7.5C10.5 6 8.5 5.5 4.5 5.5v12c4 0 6 .5 7.5 2 1.5-1.5 3.5-2 7.5-2v-12c-4 0-6 .5-7.5 2z'/></svg>");
+	}
+
+	&.lucide-book-up {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M18.5 15.5V5a1 1 0 0 0-1-1H8a2.5 2.5 0 0 0-2.5 2.5v11M5.5 17.5A2.5 2.5 0 0 1 8 15h10.5v5H8a2.5 2.5 0 0 1-2.5-2.5zM12 12V7.5M10 9.5l2-2 2 2'/></svg>");
+	}
+
+	&.lucide-library {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4.5' y='4.5' width='4' height='15' rx='1.5'/><rect x='10' y='4.5' width='4' height='15' rx='1.5'/><path d='M15.6 5.6l3.9 13.2'/></svg>");
+	}
+
+	&.lucide-image {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><circle cx='9' cy='9.75' r='1.6'/><path d='M20 15.5l-3.6-3.6a1.5 1.5 0 0 0-2.1 0L5 20'/></svg>");
+	}
+
+	&.lucide-image-off {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><circle cx='9' cy='9.75' r='1.6'/><path d='M20 15.5l-3.6-3.6a1.5 1.5 0 0 0-2.1 0L5 20'/><path d='M4.5 4.5l15 15'/></svg>");
+	}
+
+	&.lucide-image-minus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><circle cx='9' cy='9.75' r='1.6'/><path d='M20 15.5l-3.6-3.6a1.5 1.5 0 0 0-2.1 0L5 20'/></svg>");
+	}
+
+	&.lucide-camera {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9a2.5 2.5 0 0 1 2.5-2.5h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 9v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17z'/><circle cx='12' cy='12.75' r='3'/></svg>");
+	}
+
+	&.lucide-camera-off {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9a2.5 2.5 0 0 1 2.5-2.5h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 9v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17z'/><circle cx='12' cy='12.75' r='3'/><path d='M4.5 4.5l15 15'/></svg>");
+	}
+
+	&.lucide-git-fork {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='6.5' r='2.25'/><circle cx='7' cy='17.5' r='2.25'/><circle cx='17' cy='12' r='2.25'/><path d='M7 8.75v6.5M9.1 7.6l5.85 3.25M9.1 16.4l5.85-3.25'/></svg>");
+	}
+
+	&.lucide-git-merge {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='6.5' r='2.25'/><circle cx='7' cy='17.5' r='2.25'/><circle cx='17' cy='12' r='2.25'/><path d='M7 8.75v6.5M7 8.75A6 6 0 0 0 14.75 12'/></svg>");
+	}
+
+	&.lucide-git-branch-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='7' cy='17.5' r='2.25'/><circle cx='17' cy='7' r='2.25'/><path d='M7 4.5v10.75M17 9.25a6 6 0 0 1-8.25 6.25M17 14.5v5M14.5 17h5'/></svg>");
+	}
+
+	&.lucide-layout-dashboard {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='7' rx='2'/><rect x='13' y='4' width='7' height='7' rx='3.5'/><rect x='4' y='13' width='7' height='7' rx='2'/><rect x='13' y='13' width='7' height='7' rx='2'/></svg>");
+	}
+
+	&.lucide-layout-grid {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='7' rx='2'/><rect x='13' y='4' width='7' height='7' rx='2'/><rect x='4' y='13' width='7' height='7' rx='2'/><rect x='13' y='13' width='7' height='7' rx='2'/></svg>");
+	}
+
+	&.lucide-layout-list {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='6' height='6' rx='2'/><rect x='4' y='13.5' width='6' height='6' rx='2'/><path d='M13.5 6.25h6.5M13.5 9h4M13.5 15.25h6.5M13.5 18h4'/></svg>");
+	}
+
+	&.lucide-layout, &.lucide-panels-top-left {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M4 9.5h16M9.5 9.5v10'/></svg>");
+	}
+
+	&.lucide-table, &.lucide-table-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M4 9.5h16M4 14.5h16M10 9.5v10'/></svg>");
+	}
+
+	&.lucide-grid, &.lucide-grid-3x3, &.lucide-grid-3-x-3 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16'/></svg>");
+	}
+
+	&.lucide-columns, &.lucide-columns-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M12 4.5v15'/></svg>");
+	}
+
+	&.lucide-gallery-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4.5h14M5 19.5h14'/><rect x='4' y='7.5' width='16' height='9' rx='2.5'/></svg>");
+	}
+
+	&.lucide-kanban-square, &.lucide-square-kanban {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M8.5 8v5M12 8v8M15.5 8v3'/></svg>");
+	}
+
+	&.lucide-square {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/></svg>");
+	}
+
+	&.lucide-square-dashed, &.lucide-box-select {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5' stroke-dasharray='3 3.1'/></svg>");
+	}
+
+	&.lucide-group {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3.5' width='17' height='17' rx='3.5' stroke-dasharray='3 3.25'/><rect x='7' y='7' width='6' height='4.5' rx='1.25'/><rect x='11' y='12.5' width='6' height='4.5' rx='1.25'/></svg>");
+	}
+
+	&.lucide-rectangle-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='6.5' y='3.5' width='11' height='17' rx='3'/></svg>");
+	}
+
+	&.lucide-x-square, &.lucide-square-x {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M9.5 9.5l5 5M14.5 9.5l-5 5'/></svg>");
+	}
+
+	&.lucide-check-square, &.lucide-square-check, &.lucide-check-square-2, &.lucide-square-check-big {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M8.5 12.25l2.4 2.4 4.6-4.9'/></svg>");
+	}
+
+	&.lucide-edit, &.lucide-square-pen, &.lucide-pen-box, &.lucide-pencil-square {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M11 4.5H7.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V13M17.6 4.4a1.91 1.91 0 0 1 2.7 2.7l-7 7-3.3.6.6-3.3z'/></svg>");
+	}
+
+	&.lucide-edit-3, &.lucide-pen-line {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20h7.5M15.6 4.9a2.05 2.05 0 0 1 2.9 2.9L8.6 17.7l-3.6.8.8-3.6z'/></svg>");
+	}
+
+	&.lucide-pencil {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M15.6 4.9a2.05 2.05 0 0 1 2.9 2.9L8.6 17.7l-3.6.8.8-3.6zM13.5 7l3.5 3.5'/></svg>");
+	}
+
+	&.lucide-eraser {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 20h12M5.4 13.6l7.2-7.2a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8l-6.4 6.4a3 3 0 0 1-2.1.9H8.6a2 2 0 0 1-1.4-.6l-1.8-1.8a2 2 0 0 1 0-2.7zM9.5 9.5l5 5'/></svg>");
+	}
+
+	&.lucide-highlighter {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M9 11.5l-4 4 3.5 3.5 4-4M9 11.5l7-7a2 2 0 0 1 2.83 0l.67.67a2 2 0 0 1 0 2.83l-7 7zM4 20h4'/></svg>");
+	}
+
+	&.lucide-square-function, &.lucide-function-square {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M9 16.5c1.5 0 2-1 2.25-2.5l.75-4.5c.25-1.5.75-2.5 2.5-2.5M9.5 11.5H14'/></svg>");
+	}
+
+	&.lucide-sigma-square, &.lucide-square-sigma {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M15 8.5H9l3 3.5-3 3.5h6'/></svg>");
+	}
+
+	&.lucide-sigma {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M17 5.5H7l5.5 6.5L7 18.5h10'/></svg>");
+	}
+
+	&.lucide-percent {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M18.5 5.5l-13 13'/><circle cx='7' cy='7' r='2'/><circle cx='17' cy='17' r='2'/></svg>");
+	}
+
+	&.lucide-terminal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 7.5L10 12l-4.5 4.5M12.5 17h6'/></svg>");
+	}
+
+	&.lucide-terminal-square, &.lucide-square-terminal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M8 9.5l2.5 2.5L8 14.5M13 14.5h3'/></svg>");
+	}
+
+	&.lucide-picture-in-picture {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='5' width='17' height='14' rx='3.5'/><rect x='12' y='12' width='6' height='4.5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-picture-in-picture-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M20.5 10.5V8.5A3.5 3.5 0 0 0 17 5H7a3.5 3.5 0 0 0-3.5 3.5v7A3.5 3.5 0 0 0 7 19h3'/><rect x='13' y='13' width='8' height='6' rx='2'/></svg>");
+	}
+
+	&.sidebar-toggle-button-icon, &.lucide-sidebar-toggle-button-icon, &.sidebar-left, &.lucide-sidebar-left, &.lucide-panel-left {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M9.5 4.5v15'/></svg>");
+	}
+
+	&.sidebar-right, &.lucide-sidebar-right, &.lucide-panel-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M14.5 4.5v15'/></svg>");
+	}
+
+	&.lucide-panel-left-close {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M9.5 4.5v15M15.5 9.5L13 12l2.5 2.5'/></svg>");
+	}
+
+	&.lucide-panel-right-close {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M14.5 4.5v15M8.5 9.5L11 12l-2.5 2.5'/></svg>");
+	}
+
+	&.lucide-panel-top-close {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M4 9.5h16M9.5 15.5L12 13l2.5 2.5'/></svg>");
+	}
+
+	&.lucide-panel-bottom-close {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4.5' width='16' height='15' rx='3.5'/><path d='M4 14.5h16M9.5 8.5L12 11l2.5-2.5'/></svg>");
+	}
+
+	&.lucide-separator-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v16M8 8.5L4.5 12 8 15.5M16 8.5l3.5 3.5-3.5 3.5'/></svg>");
+	}
+
+	&.lucide-separator-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h16M8.5 8L12 4.5 15.5 8M8.5 16l3.5 3.5 3.5-3.5'/></svg>");
+	}
+
+	&.lucide-stretch-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5' width='16' height='5.5' rx='2'/><rect x='4' y='13.5' width='16' height='5.5' rx='2'/></svg>");
+	}
+
+	&.lucide-align-start-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 4v16'/><rect x='7.5' y='6' width='12' height='4.5' rx='1.5'/><rect x='7.5' y='13.5' width='8' height='4.5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-align-end-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 4v16'/><rect x='4.5' y='6' width='12' height='4.5' rx='1.5'/><rect x='8.5' y='13.5' width='8' height='4.5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-align-center-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4v2M12 10.5v3M12 18v2'/><rect x='6' y='6' width='12' height='4.5' rx='1.5'/><rect x='8' y='13.5' width='8' height='4.5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-align-start-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4.5h16'/><rect x='6' y='7.5' width='4.5' height='12' rx='1.5'/><rect x='13.5' y='7.5' width='4.5' height='8' rx='1.5'/></svg>");
+	}
+
+	&.lucide-align-end-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5h16'/><rect x='6' y='4.5' width='4.5' height='12' rx='1.5'/><rect x='13.5' y='8.5' width='4.5' height='8' rx='1.5'/></svg>");
+	}
+
+	&.lucide-align-center-horizontal {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h2M10.5 12h3M18 12h2'/><rect x='6' y='6' width='4.5' height='12' rx='1.5'/><rect x='13.5' y='8' width='4.5' height='8' rx='1.5'/></svg>");
+	}
+
+	&.lucide-fold-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.5V9M9.5 6.5L12 9l2.5-2.5M12 20.5V15M9.5 17.5L12 15l2.5 2.5M4.5 12h2M10.5 12h3M17.5 12h2'/></svg>");
+	}
+
+	&.lucide-unfold-vertical {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9V3.5M9.5 6L12 3.5 14.5 6M12 15v5.5M9.5 18l2.5 2.5 2.5-2.5M4.5 12h2M10.5 12h3M17.5 12h2'/></svg>");
+	}
+
+	&.lucide-layers {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4l8.5 4.5L12 13 3.5 8.5zM3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5'/></svg>");
+	}
+
+	&.lucide-layers-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4.5l8.5 4.5-8.5 4.5L3.5 9zM3.5 14L12 18.5l8.5-4.5'/></svg>");
+	}
+
+	&.lucide-shapes {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='16.5' r='3.5'/><rect x='13' y='13' width='7' height='7' rx='2'/><path d='M10.5 4l3.5 6h-7z'/></svg>");
+	}
+
+	&.lucide-ruler {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 3.5l5 5-12 12-5-5zM13 6l2 2M10.5 8.5l1.5 1.5M8 11l2 2M5.5 13.5l1.5 1.5'/></svg>");
+	}
+
+	&.lucide-inspect, &.lucide-square-mouse-pointer {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M20 11V7.5A3.5 3.5 0 0 0 16.5 4h-9A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20H11M12.5 12.5l3 8 1.25-3.75L20.5 15.5z'/></svg>");
+	}
+
+	&.lucide-replace, &.lucide-replace-all {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='7' rx='2'/><rect x='13' y='13' width='7' height='7' rx='2'/><path d='M13.5 6.5h3A1.5 1.5 0 0 1 18 8v2M10.5 17.5h-3A1.5 1.5 0 0 1 6 16v-2'/></svg>");
+	}
+
+	&.lucide-regex {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M17 4v7M14 5.75l6 3.5M20 5.75l-6 3.5'/><rect x='4.5' y='14.5' width='5' height='5' rx='1.25'/></svg>");
+	}
+
+	&.lucide-diff {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 4.5v7M8.5 8h7M8.5 17h7'/></svg>");
+	}
+
+	&.lucide-binary {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 5v5M15 14v5'/><rect x='13.5' y='5' width='4' height='5' rx='1.5'/><rect x='4.5' y='14' width='4' height='5' rx='1.5'/></svg>");
+	}
+
+	&.lucide-calendar {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/></svg>");
+	}
+
+	&.lucide-calendar-days {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/><circle cx='8.5' cy='13.75' r='0.9' fill='%23000' stroke='none'/><circle cx='12' cy='13.75' r='0.9' fill='%23000' stroke='none'/><circle cx='15.5' cy='13.75' r='0.9' fill='%23000' stroke='none'/><circle cx='8.5' cy='17' r='0.9' fill='%23000' stroke='none'/><circle cx='12' cy='17' r='0.9' fill='%23000' stroke='none'/></svg>");
+	}
+
+	&.lucide-calendar-check {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/><path d='M9.5 14.75l1.75 1.75 3.25-3.25'/></svg>");
+	}
+
+	&.lucide-calendar-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/><path d='M12 12.5v5M9.5 15h5'/></svg>");
+	}
+
+	&.lucide-calendar-minus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/><path d='M9.5 15h5'/></svg>");
+	}
+
+	&.lucide-calendar-range {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14.5' rx='3.5'/><path d='M4 10h16M8.5 3.5V7M15.5 3.5V7'/><path d='M8 13.75h4M12 17h4'/></svg>");
+	}
+
+	&.lucide-list {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='5.5' cy='7' r='1.15' fill='%23000' stroke='none'/><circle cx='5.5' cy='12' r='1.15' fill='%23000' stroke='none'/><circle cx='5.5' cy='17' r='1.15' fill='%23000' stroke='none'/><path d='M9.5 7h10M9.5 12h10M9.5 17h10'/></svg>");
+	}
+
+	&.lucide-list-ordered {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10 7h9.5M10 12h9.5M10 17h9.5M5 5.5h1V9.5M4.5 14.5a1.25 1.25 0 0 1 2.3.6c0 .9-2.3 1.9-2.3 3.4h2.5'/></svg>");
+	}
+
+	&.lucide-list-plus {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h11M4.5 12h11M4.5 17h7M17.5 14.5v5M15 17h5'/></svg>");
+	}
+
+	&.lucide-list-start {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h9M4.5 12h15M4.5 17h15M17 4.5L19.5 7 17 9.5'/></svg>");
+	}
+
+	&.lucide-list-end {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M4.5 12h15M4.5 17h9M17 14.5l2.5 2.5-2.5 2.5'/></svg>");
+	}
+
+	&.lucide-align-left, &.lucide-text-align-start, &.lucide-text-align-left {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M4.5 12h9M4.5 17h12'/></svg>");
+	}
+
+	&.lucide-align-center, &.lucide-text-align-center {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M7.5 12h9M6 17h12'/></svg>");
+	}
+
+	&.lucide-align-right, &.lucide-text-align-end, &.lucide-text-align-right {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M10.5 12h9M7.5 17h12'/></svg>");
+	}
+
+	&.lucide-text {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 7h15M4.5 12h15M4.5 17h9'/></svg>");
+	}
+
+	&.lucide-indent {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 6.5h15M10.5 12h9M4.5 17.5h15M5 9.5L7.5 12 5 14.5'/></svg>");
+	}
+
+	&.lucide-outdent {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 6.5h15M10.5 12h9M4.5 17.5h15M7.5 9.5L5 12l2.5 2.5'/></svg>");
+	}
+
+	&.lucide-quote {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='10' r='2.4'/><circle cx='16' cy='10' r='2.4'/><path d='M9.9 10c0 3.2-1.6 5.4-4.4 6.5M18.4 10c0 3.2-1.6 5.4-4.4 6.5'/></svg>");
+	}
+
+	&.lucide-bold {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z'/></svg>");
+	}
+
+	&.lucide-italic {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M10 5h8M6 19h8M14 5l-4 14'/></svg>");
+	}
+
+	&.lucide-strikethrough {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M16 7.5A3.5 3 0 0 0 12.5 5h-1A3.5 3.5 0 0 0 8 8.5c0 1.6 1 2.8 3 3.5M8 16.5a3.5 3 0 0 0 3.5 2.5h1a3.5 3.5 0 0 0 3.5-3.5c0-.6-.15-1.1-.4-1.5'/></svg>");
+	}
+
+	&.lucide-heading, &.lucide-heading-3, &.lucide-heading-4, &.lucide-heading-5, &.lucide-heading-6 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M6 5v14M16 5v14M6 12h10'/></svg>");
+	}
+
+	&.lucide-heading-1 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 6v12M13 6v12M5 12h8M17 11l2-1.5V18'/></svg>");
+	}
+
+	&.lucide-heading-2 {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 6v12M13 6v12M5 12h8M16.5 12a1.75 1.75 0 0 1 3.5 0c0 1.5-3.5 2.5-3.5 6H20'/></svg>");
+	}
+
+	&.lucide-type {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 7V5.5h14V7M12 5.5v13M9.5 18.5h5'/></svg>");
+	}
+
+	&.lucide-baseline {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M5 20h14M7.5 16l4.5-11 4.5 11M9.25 12h5.5'/></svg>");
+	}
+
+	&.lucide-text-cursor-input, &.lucide-text-cursor {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M9.5 5h5M9.5 19h5'/><path d='M7.5 8.5H6A2.5 2.5 0 0 0 3.5 11v2A2.5 2.5 0 0 0 6 15.5h1.5M16.5 8.5H18a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-1.5'/></svg>");
+	}
+
+	&.lucide-text-select, &.lucide-text-selection {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5' stroke-dasharray='3 3.1'/><path d='M8.5 9h7M8.5 12h7M8.5 15h4'/></svg>");
+	}
+
+	&.lucide-text-initial {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5.5h5M15 9.5h5M4 13.5h16M4 17.5h16M4 5.5h7M7.5 5.5v4.5'/></svg>");
+	}
+
+	&.lucide-pilcrow {
+		--inlay-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='%23000' stroke-width='1.333' stroke-linecap='round' stroke-linejoin='round'><path d='M13 4.5v15M17 4.5v15M19 4.5h-9a3.75 3.75 0 0 0 0 7.5h3'/></svg>");
+	}
+}
+
+/* @inlay-icons:end */

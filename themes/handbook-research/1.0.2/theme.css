@@ -1,0 +1,1546 @@
+/* @settings
+name: Handbook Research
+id: handbook-research
+settings:
+  - id: hb-line-width
+    title: 正文行宽
+    description: 阅读视图与编辑视图的正文最大宽度；建议 900–1300 px。
+    type: variable-number-slider
+    default: 1040
+    min: 680
+    max: 1600
+    step: 20
+    format: px
+  - id: hb-image-width
+    title: 图片最大宽度
+    description: 正文插图的最大显示宽度；附录数据表可通过 hb-wide-images 放开。
+    type: variable-number-slider
+    default: 640
+    min: 400
+    max: 1200
+    step: 20
+    format: px
+  - id: hb-image-max-height
+    title: 图片最大高度
+    description: 限制竖图/长图的显示高度，避免竖图占满整屏；推荐 55–70 vh。
+    type: variable-number-slider
+    default: 62
+    min: 30
+    max: 90
+    step: 2
+    format: vh
+*/
+
+/* ==========================================================================
+   Handbook Research — Obsidian theme for engineering handbooks
+   --------------------------------------------------------------------------
+   Design goals
+   1. Long-form reading: serif body, sans-serif headings/UI, 780 px measure.
+   2. Research lookup: strong heading hierarchy, sticky table headers,
+      high-contrast search hits, compact sidebars, visible links.
+   3. Figures: clean image frames and a dedicated caption bar so that
+      “图 5-9 …” reads as a caption, not as ordinary italic text.
+   4. Math and tables: no decoration; generous spacing; horizontal scroll
+      for wide formulas/tables.
+   5. Light “clean paper” and dark “cool charcoal” with academic blue accents.
+   6. Print/PDF friendly: avoid breaking figures, tables and headings.
+
+   The theme is intentionally self-contained. It replaces the old
+   reading-enhancement snippet; do not enable both at the same time.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Palette and typography tokens
+   -------------------------------------------------------------------------- */
+
+body.theme-light {
+  --background-primary: #fcfdfe;
+  --background-primary-alt: #f8f9fa;
+  --background-secondary: #f8f9fa;
+  --background-secondary-alt: #f1f4f8;
+  --background-tertiary: #eaecf0;
+  --background-modifier-border: #d0d7de;
+  --background-modifier-border-hover: #c8ccd1;
+  --background-modifier-border-focus: #1d5fa7;
+  --background-modifier-hover: rgba(29, 95, 167, 0.075);
+  --background-modifier-active-hover: rgba(29, 95, 167, 0.12);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-form-field-highlighted: #f8f9fa;
+  --background-modifier-box-shadow: rgba(32, 33, 34, 0.12);
+  --background-modifier-success: #dcfce7;
+  --background-modifier-error: #fee2e2;
+  --background-modifier-error-rgb: 185, 28, 28;
+
+  --text-normal: #202122;
+  --text-muted: #54595d;
+  --text-faint: #72777d;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #202122;
+  --text-accent: #1d5fa7;
+  --text-accent-hover: #164b86;
+  --text-selection: rgba(29, 95, 167, 0.16);
+  --text-highlight-bg: rgba(245, 158, 11, 0.24);
+
+  --interactive-accent: #1d5fa7;
+  --interactive-accent-hover: #164b86;
+  --interactive-accent-rgb: 29, 95, 167;
+  --interactive-normal: #f1f4f8;
+  --interactive-hover: #eaecf0;
+  --interactive-success: #15803d;
+
+  --link-color: #1d5fa7;
+  --link-color-hover: #164b86;
+  --link-external-color: #245ea8;
+  --link-external-color-hover: #164b86;
+  --link-unresolved-color: #b45309;
+  --link-unresolved-opacity: 0.82;
+
+  --tag-background: rgba(29, 95, 167, 0.10);
+  --tag-background-hover: rgba(29, 95, 167, 0.17);
+  --tag-color: #1d5fa7;
+  --tag-color-hover: #164b86;
+
+  --code-background: #f1f4f8;
+  --code-normal: #9a3412;
+  --code-comment: #72777d;
+  --code-function: #1d5fa7;
+  --code-important: #b91c1c;
+  --code-keyword: #7c3aed;
+  --code-operator: #b45309;
+  --code-property: #1d4ed8;
+  --code-punctuation: #54595d;
+  --code-string: #15803d;
+  --code-tag: #b45309;
+  --code-value: #9a3412;
+
+  --blockquote-border-color: #1d5fa7;
+  --blockquote-background-color: #f8f9fa;
+  --table-border-color: #d0d7de;
+  --table-header-background: #f1f4f8;
+  --table-row-background-hover: rgba(29, 95, 167, 0.065);
+  --table-row-alt-background: rgba(32, 33, 34, 0.022);
+
+  --h1-color: #202122;
+  --h2-color: #202122;
+  --h3-color: #1d5fa7;
+  --h4-color: #54595d;
+  --hr-color: #d0d7de;
+  --scrollbar-thumb-bg: rgba(35, 39, 46, 0.16);
+  --scrollbar-active-thumb-bg: rgba(35, 39, 46, 0.28);
+
+  --font-text: "Source Serif 4", "LXGW WenKai", "霞鹜文楷", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman",
+    serif;
+  --font-interface: var(
+    --font-interface-override,
+    "Segoe UI Variable Text",
+    "Segoe UI",
+    "Microsoft YaHei UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Inter",
+    sans-serif
+  );
+  --font-monospace: "JetBrains Mono", "Cascadia Code", "Consolas", "Menlo",
+    monospace;
+
+  --file-line-width: 1040px;
+  --hb-line-width: 1040px;
+  --line-height-normal: 1.8;
+  --p-spacing: 0.9em;
+  --font-text-size: 16px;
+
+  --nav-indentation-guide-color: var(--hb-nav-indent-guide);
+  --indentation-guide-color: var(--hb-nav-indent-guide);
+  --indentation-guide-color-active: var(--hb-nav-indent-guide-active);
+
+  --hb-vector-sidebar: #f8f9fa;
+  --hb-vector-status-bg: #f8f9fa;
+  --hb-vector-status-border: #c8ccd1;
+  --hb-vector-panel-border: #eaecf0;
+  --hb-vector-ui-border: #a2a9b1;
+  --hb-vector-ui-border-subtle: #c8ccd1;
+  --hb-vector-tab-top: #ffffff;
+  --hb-vector-tab-bottom: #dceaf6;
+  --hb-vector-tab-line: #a7d7f9;
+  --hb-nav-indent-guide: #dde3ea;
+  --hb-nav-indent-guide-active: #c5ced8;
+  --hb-nav-folder-nested: #32383f;
+  --hb-vector-nav-folder: #1f2328;
+  --hb-vector-nav-file: #1d5fa7;
+  --hb-vector-nav-file-hover: #164b86;
+  --hb-vector-nav-active-bg: #eef4fb;
+  --hb-vector-settings-bg: #ffffff;
+  --hb-vector-settings-nav-active: #eaecf0;
+  --hb-vector-input-hover: #f1f3f5;
+  --hb-vector-panel-muted: #f8f9fa;
+}
+
+body.theme-dark {
+  --background-primary: #181b20;
+  --background-primary-alt: #1e2229;
+  --background-secondary: #1e2229;
+  --background-secondary-alt: #242933;
+  --background-tertiary: #2a303a;
+  --background-modifier-border: #303640;
+  --background-modifier-border-hover: #38414e;
+  --background-modifier-border-focus: #6cb0ff;
+  --background-modifier-hover: rgba(108, 176, 255, 0.07);
+  --background-modifier-active-hover: rgba(108, 176, 255, 0.12);
+  --background-modifier-form-field: #1e2229;
+  --background-modifier-form-field-highlighted: #242933;
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.35);
+  --background-modifier-success: #14351f;
+  --background-modifier-error: #3a1717;
+  --background-modifier-error-rgb: 248, 113, 113;
+
+  --text-normal: #e6edf3;
+  --text-muted: #8b949e;
+  --text-faint: #6e7681;
+  --text-on-accent: #0d1117;
+  --text-on-accent-inverted: #e6edf3;
+  --text-accent: #6cb0ff;
+  --text-accent-hover: #8ec5ff;
+  --text-selection: rgba(108, 176, 255, 0.16);
+  --text-highlight-bg: rgba(245, 158, 11, 0.24);
+
+  --interactive-accent: #6cb0ff;
+  --interactive-accent-hover: #8ec5ff;
+  --interactive-accent-rgb: 108, 176, 255;
+  --interactive-normal: #242933;
+  --interactive-hover: #2a303a;
+  --interactive-success: #4ade80;
+
+  --link-color: #6cb0ff;
+  --link-color-hover: #8ec5ff;
+  --link-external-color: #58a6ff;
+  --link-external-color-hover: #8ec5ff;
+  --link-unresolved-color: #fbbf24;
+
+  --tag-background: rgba(108, 176, 255, 0.10);
+  --tag-background-hover: rgba(108, 176, 255, 0.17);
+  --tag-color: #8ec5ff;
+  --tag-color-hover: #b3d4ff;
+
+  --code-background: #1e2229;
+  --code-normal: #fca5a5;
+  --code-comment: #8b949e;
+  --code-function: #6cb0ff;
+  --code-important: #fca5a5;
+  --code-keyword: #c4b5fd;
+  --code-operator: #fbbf24;
+  --code-property: #93c5fd;
+  --code-punctuation: #8b949e;
+  --code-string: #86efac;
+  --code-tag: #fbbf24;
+  --code-value: #fca5a5;
+
+  --blockquote-border-color: #6cb0ff;
+  --blockquote-background-color: #1e2229;
+  --table-border-color: #303640;
+  --table-header-background: #242933;
+  --table-row-background-hover: rgba(108, 176, 255, 0.06);
+  --table-row-alt-background: rgba(255, 255, 255, 0.025);
+
+  --h1-color: #e6edf3;
+  --h2-color: #e6edf3;
+  --h3-color: #8ec5ff;
+  --h4-color: #8b949e;
+  --hr-color: #303640;
+  --scrollbar-thumb-bg: rgba(216, 220, 227, 0.16);
+  --scrollbar-active-thumb-bg: rgba(216, 220, 227, 0.28);
+
+  --hb-vector-sidebar: #1e2229;
+  --hb-vector-status-bg: #1e2229;
+  --hb-vector-status-border: #363b44;
+  --hb-vector-panel-border: #2a2f38;
+  --hb-vector-ui-border: #3a404a;
+  --hb-vector-ui-border-subtle: #434a56;
+  --hb-vector-tab-top: #1c1f24;
+  --hb-vector-tab-bottom: #222c38;
+  --hb-vector-tab-line: #354b66;
+  --hb-nav-indent-guide: #2d3440;
+  --hb-nav-indent-guide-active: #3d4756;
+  --hb-nav-folder-nested: #aeb6c2;
+  --hb-vector-nav-folder: #d8dee9;
+  --hb-vector-nav-file: #6cb0ff;
+  --hb-vector-nav-file-hover: #8ec5ff;
+  --hb-vector-nav-active-bg: #252d3a;
+  --hb-vector-settings-bg: #181b20;
+  --hb-vector-settings-nav-active: #2a2f38;
+  --hb-vector-input-hover: #262b33;
+  --hb-vector-panel-muted: #22262c;
+
+  --nav-indentation-guide-color: var(--hb-nav-indent-guide);
+  --indentation-guide-color: var(--hb-nav-indent-guide);
+  --indentation-guide-color-active: var(--hb-nav-indent-guide-active);
+}
+
+/* --------------------------------------------------------------------------
+   1. Base reading surface
+   -------------------------------------------------------------------------- */
+
+body {
+  --font-ui-small: 12px;
+  --font-ui-smaller: 11px;
+  --font-ui-medium: 14px;
+  --font-ui-large: 18px;
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --input-radius: 0px;
+  --button-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --tab-curve: 0px;
+  --checkbox-radius: 0px;
+  --nav-indentation-guide-width: 1px;
+  --nav-item-size: 0.8125rem;
+  --nav-item-children-padding-start: 16px;
+  --nav-item-children-margin-start: 12px;
+  --nav-item-weight: 400;
+  --nav-item-weight-active: 500;
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--text-faint);
+  --file-line-width: 1040px;
+  --hb-line-width: 1040px;
+  --hb-image-width: 640px;
+  --hb-image-max-height: 62vh;
+  --hb-wide-image-max-height: 82vh;
+  --font-text-size: 16px;
+  --line-height-normal: 1.8;
+  --p-spacing: 0.9em;
+  --font-text: "Source Serif 4", "LXGW WenKai", "霞鹜文楷", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "SimSun", Georgia, "Times New Roman",
+    serif;
+  --font-interface: var(
+    --font-interface-override,
+    "Segoe UI Variable Text",
+    "Segoe UI",
+    "Microsoft YaHei UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Inter",
+    sans-serif
+  );
+  --font-monospace: "JetBrains Mono", "Cascadia Code", "Consolas", "Menlo",
+    monospace;
+}
+
+/* Restore micro-rounding inside note body only (Vector chrome stays square). */
+.markdown-reading-view,
+.markdown-source-view.mod-cm6,
+.markdown-preview-view,
+.markdown-rendered,
+.metadata-container {
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+}
+
+.markdown-view,
+.markdown-preview-view,
+.markdown-reading-view,
+.markdown-rendered,
+.cm-content {
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  color: var(--text-normal);
+  text-align: left;
+  letter-spacing: 0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep a comfortable measure even when “Readable line length” is off. */
+body .markdown-reading-view .markdown-preview-sizer,
+body .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: var(--hb-line-width, 1040px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 44px);
+}
+
+/* Per-note width overrides. Add one of these to the note's frontmatter:
+   ---
+   cssclasses: [hb-width-wide]
+   ---
+   Available: hb-width-narrow / hb-width-normal / hb-width-wide / hb-width-full. */
+.hb-width-narrow .markdown-preview-sizer,
+.markdown-reading-view.hb-width-narrow .markdown-preview-sizer,
+.markdown-source-view.hb-width-narrow .cm-sizer,
+body.hb-width-narrow .markdown-reading-view .markdown-preview-sizer,
+body.hb-width-narrow .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: 760px;
+}
+
+.hb-width-normal .markdown-preview-sizer,
+.markdown-reading-view.hb-width-normal .markdown-preview-sizer,
+.markdown-source-view.hb-width-normal .cm-sizer,
+body.hb-width-normal .markdown-reading-view .markdown-preview-sizer,
+body.hb-width-normal .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: 1040px;
+}
+
+.hb-width-wide .markdown-preview-sizer,
+.markdown-reading-view.hb-width-wide .markdown-preview-sizer,
+.markdown-source-view.hb-width-wide .cm-sizer,
+body.hb-width-wide .markdown-reading-view .markdown-preview-sizer,
+body.hb-width-wide .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: 1240px;
+}
+
+.hb-width-full .markdown-preview-sizer,
+.markdown-reading-view.hb-width-full .markdown-preview-sizer,
+.markdown-source-view.hb-width-full .cm-sizer,
+body.hb-width-full .markdown-reading-view .markdown-preview-sizer,
+body.hb-width-full .markdown-source-view.mod-cm6 .cm-sizer {
+  max-width: 100%;
+}
+
+/* A little air at the top and bottom of a note. */
+body .markdown-reading-view .markdown-preview-sizer {
+  padding-top: 28px;
+  padding-bottom: 80px;
+}
+
+.markdown-rendered p,
+.markdown-rendered li,
+.markdown-rendered td,
+.markdown-rendered th {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.markdown-rendered p {
+  margin-block: 0.55em 0.9em;
+  orphans: 3;
+  widows: 3;
+}
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: 1.45em;
+  margin-block: 0.55em 1em;
+}
+
+.markdown-rendered li {
+  margin-block: 0.22em;
+}
+
+.markdown-rendered li::marker {
+  color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+.markdown-rendered strong {
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.markdown-rendered em {
+  font-style: italic;
+}
+
+.markdown-rendered hr {
+  border: 0;
+  border-top: 1px solid var(--hr-color);
+  margin: 2.4em 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Heading hierarchy
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.cm-s-obsidian .HyperMD-header {
+  font-family: var(--font-interface);
+  text-wrap: balance;
+  scroll-margin-top: 84px;
+}
+
+body .markdown-reading-view .markdown-rendered h1,
+.markdown-rendered h1,
+.cm-s-obsidian .HyperMD-header-1 {
+  font-size: 2.05em;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--h1-color);
+  margin-top: 2.3em;
+  margin-bottom: 0.85em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--interactive-accent);
+}
+
+body .markdown-reading-view .markdown-rendered h2,
+.markdown-rendered h2,
+.cm-s-obsidian .HyperMD-header-2 {
+  font-size: 1.48em;
+  font-weight: 680;
+  letter-spacing: -0.018em;
+  color: var(--h2-color);
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  padding-left: 0.55em;
+  border-left: 4px solid var(--interactive-accent);
+}
+
+body .markdown-reading-view .markdown-rendered h3,
+.markdown-rendered h3,
+.cm-s-obsidian .HyperMD-header-3 {
+  font-size: 1.2em;
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  color: var(--h3-color);
+  margin-top: 1.55em;
+  margin-bottom: 0.5em;
+}
+
+body .markdown-reading-view .markdown-rendered h4,
+.markdown-rendered h4,
+.cm-s-obsidian .HyperMD-header-4 {
+  font-size: 1.04em;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  color: var(--h4-color);
+  margin-top: 1.25em;
+  margin-bottom: 0.4em;
+}
+
+body .markdown-reading-view .markdown-rendered h5,
+body .markdown-reading-view .markdown-rendered h6,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  font-size: 0.95em;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 1.1em;
+}
+
+/* Avoid the “file name + H1” duplicate title. The inline title is kept for
+   notes that do not have an H1 (e.g. short fragments). */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- no :has() alternative */
+.markdown-preview-view:has(h1) .inline-title,
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+.markdown-source-view:has(.HyperMD-header-1) .inline-title {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Links, tags and highlights
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered a.internal-link,
+.cm-s-obsidian span.cm-hmd-internal-link {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px dashed color-mix(in srgb, var(--link-color) 45%, transparent);
+  padding-bottom: 0.5px;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.markdown-rendered a.internal-link:hover,
+.cm-s-obsidian span.cm-hmd-internal-link:hover {
+  color: var(--link-color-hover);
+  border-bottom: 1.5px solid currentColor;
+}
+
+.markdown-rendered a.internal-link.is-unresolved {
+  color: var(--link-unresolved-color);
+  border-bottom: 1px dotted currentColor;
+  opacity: var(--link-unresolved-opacity);
+}
+
+.markdown-rendered a.external-link,
+.cm-s-obsidian span.cm-link {
+  color: var(--link-external-color);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--link-external-color) 35%, transparent);
+}
+
+.markdown-rendered a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  display: inline-block;
+  padding: 0.08em 0.5em;
+  border-radius: 999px;
+  background: var(--tag-background);
+  color: var(--tag-color);
+  font-family: var(--font-interface);
+  font-size: 0.82em;
+  font-weight: 550;
+  line-height: 1.55;
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--tag-color) 14%, transparent);
+}
+
+.markdown-rendered a.tag:hover {
+  background: var(--tag-background-hover);
+  color: var(--tag-color-hover);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  background: linear-gradient(
+    104deg,
+    transparent 0%,
+    var(--text-highlight-bg) 10%,
+    var(--text-highlight-bg) 90%,
+    transparent 100%
+  );
+  color: inherit;
+  padding: 0.08em 0.28em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+::selection {
+  background: var(--text-selection);
+}
+
+/* --------------------------------------------------------------------------
+   4. Mathematics
+   -------------------------------------------------------------------------- */
+
+/* stylelint-disable selector-type-no-unknown -- MathJax CHTML custom elements */
+.markdown-rendered mjx-container[jax="CHTML"][display="true"],
+body .markdown-reading-view .markdown-rendered mjx-container[jax="CHTML"][display="true"],
+.markdown-rendered .math-block,
+body .markdown-reading-view .markdown-rendered .math-block,
+.cm-s-obsidian .math-block,
+.cm-embed-block .math,
+.cm-embed-block .math-block {
+  display: block;
+  margin: 1.15em 0;
+  padding: 0.25em 0.15em;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  font-size: 1.02em;
+}
+
+.cm-embed-block .math-block,
+.cm-embed-block > .math {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.markdown-rendered mjx-container:not([display="true"]),
+.cm-s-obsidian .math-inline {
+  padding: 0 0.14em;
+  vertical-align: -0.05em;
+}
+
+.markdown-rendered mjx-container[display="true"]::-webkit-scrollbar,
+.math-block::-webkit-scrollbar {
+  height: 3px;
+}
+
+.markdown-rendered mjx-container[display="true"]::-webkit-scrollbar-thumb,
+.math-block::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 3px;
+}
+/* stylelint-enable selector-type-no-unknown */
+
+/* --------------------------------------------------------------------------
+   5. Tables — research lookup
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered .table-wrapper {
+  overflow-x: auto;
+  margin: 1.6em 0;
+  border-radius: var(--radius-s);
+}
+
+.markdown-rendered table {
+  width: 100%;
+  min-width: 520px;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--font-interface);
+  font-size: 0.9em;
+  line-height: 1.55;
+  border-top: 2px solid var(--text-normal);
+  border-bottom: 2px solid var(--text-normal);
+  background: transparent;
+}
+
+.markdown-rendered thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.6em 0.8em;
+  font-weight: 650;
+  text-align: left;
+  color: var(--text-normal);
+  background: var(--table-header-background);
+  border-bottom: 1.5px solid var(--text-normal);
+  white-space: nowrap;
+}
+
+.markdown-rendered tbody td {
+  padding: 0.55em 0.8em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--table-border-color);
+  text-align: left;
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover {
+  background: var(--table-row-background-hover);
+}
+
+.markdown-rendered table code {
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+
+/* stylelint-disable-next-line selector-type-no-unknown -- MathJax in table cells */
+.markdown-rendered table mjx-container {
+  font-size: 0.95em;
+}
+
+/* --------------------------------------------------------------------------
+   6. Figures and captions
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered img,
+.markdown-preview-view .internal-embed.media-embed img,
+.markdown-rendered .image-embed img {
+  display: block;
+  width: auto;
+  max-width: min(100%, var(--hb-image-width, 640px));
+  max-height: var(--hb-image-max-height, 62vh);
+  height: auto;
+  object-fit: contain;
+  margin: 1.55em auto 0.45em;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+  background: #ffffff;
+  box-shadow: 0 3px 14px rgba(35, 39, 46, 0.07);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+body.theme-dark .markdown-rendered img,
+body.theme-dark .markdown-preview-view .internal-embed.media-embed img {
+  background: #f7f7f7;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Data-table scans in the appendix may use the full text width.
+   Add `cssclasses: [hb-wide-images]` to the note frontmatter. */
+.hb-wide-images .markdown-rendered img,
+.hb-wide-images .internal-embed img,
+.hb-wide-images .image-embed img,
+.markdown-preview-view.hb-wide-images .markdown-rendered img,
+.markdown-preview-view.hb-wide-images .internal-embed img,
+body.hb-wide-images .markdown-rendered img,
+body.hb-wide-images .internal-embed img,
+body.hb-wide-images .image-embed img {
+  max-width: 100%;
+  max-height: var(--hb-wide-image-max-height, 82vh);
+}
+
+.markdown-rendered img:hover {
+  box-shadow: 0 6px 22px rgba(35, 39, 46, 0.12);
+}
+
+.markdown-rendered p:has(img),
+.markdown-rendered .image-embed,
+.markdown-rendered .internal-embed.image-embed {
+  text-align: center;
+}
+
+/* Caption paragraph immediately below an image. The Markdown convention is
+   `![[assets/...]]` followed by `**图 5-9**　caption`.
+   The three selectors cover the common Obsidian DOM shapes: image inside a
+   paragraph, image embed as a block sibling, and an explicit class. */
+/* stylelint-disable selector-pseudo-class-disallowed-list -- caption heuristics need :has */
+.markdown-rendered :is(
+  p:has(img) + p:not(:has(img)),
+  .internal-embed.image-embed + p,
+  .image-embed + p,
+  .media-embed + p
+):has(> strong:first-child),
+.markdown-rendered .hb-caption {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, 720px);
+  margin: 0.35em auto 1.9em;
+  padding: 0.35em 0.8em 0.4em;
+  border-left: none;
+  border-bottom: 2px solid var(--interactive-accent);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-family: var(--font-interface);
+  font-size: 0.86em;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(35, 39, 46, 0.035);
+}
+
+.markdown-rendered :is(
+  p:has(img) + p:not(:has(img)),
+  .internal-embed.image-embed + p,
+  .image-embed + p,
+  .media-embed + p
+):has(> strong:first-child) em,
+.markdown-rendered .hb-caption em {
+  font-style: normal;
+}
+
+.markdown-rendered :is(
+  p:has(img) + p:not(:has(img)),
+  .internal-embed.image-embed + p,
+  .image-embed + p,
+  .media-embed + p
+):has(> strong:first-child) strong,
+.markdown-rendered .hb-caption strong {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0.03em 0.38em;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent) !important;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+body.theme-dark .markdown-rendered :is(
+  p:has(img) + p:not(:has(img)),
+  .internal-embed.image-embed + p,
+  .image-embed + p,
+  .media-embed + p
+):has(> strong:first-child),
+body.theme-dark .markdown-rendered .hb-caption {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+/* stylelint-enable selector-pseudo-class-disallowed-list */
+
+/* Optional HTML figure wrapper, if a note needs a visible caption rule. */
+.hb-figure {
+  margin: 1.8em 0;
+  text-align: center;
+}
+
+.hb-figure figcaption {
+  display: inline-block;
+  margin-top: 0.45em;
+  padding: 0.35em 0.8em;
+  border-left: 3px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  font-family: var(--font-interface);
+  font-size: 0.86em;
+  color: var(--text-normal);
+}
+
+/* --------------------------------------------------------------------------
+   7. Blockquotes and callouts
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered blockquote {
+  margin: 1.35em 0;
+  padding: 0.85em 1.1em;
+  border-left: 4px solid var(--blockquote-border-color);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background: var(--blockquote-background-color);
+  color: var(--text-normal);
+  font-style: normal;
+}
+
+.markdown-rendered blockquote p {
+  margin-block: 0.3em;
+}
+
+.markdown-rendered blockquote > :first-child {
+  margin-top: 0;
+}
+
+.markdown-rendered blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.callout {
+  margin: 1.3em 0;
+  padding: 0.8em 1em;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 4px solid var(--callout-color, var(--interactive-accent));
+  border-radius: var(--radius-m);
+  background: color-mix(
+    in srgb,
+    var(--callout-color, var(--interactive-accent)) 8%,
+    var(--background-primary)
+  );
+}
+
+.callout-title {
+  gap: 0.45em;
+  font-family: var(--font-interface);
+  font-weight: 650;
+  color: var(--callout-color, var(--interactive-accent));
+}
+
+.callout-content {
+  font-size: 0.97em;
+}
+
+.callout-content p:first-child {
+  margin-top: 0;
+}
+
+.callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+.callout[data-callout="figure"] {
+  --callout-color: var(--interactive-accent);
+  padding: 0.55em 0.9em;
+  border-left-width: 3px;
+  font-family: var(--font-interface);
+  font-size: 0.88em;
+}
+
+.callout[data-callout="figure"] .callout-title {
+  font-size: 0.95em;
+}
+
+/* --------------------------------------------------------------------------
+   8. Code
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  font-family: var(--font-monospace);
+  font-size: 0.87em;
+  padding: 0.12em 0.36em;
+  border-radius: 3px;
+  background: var(--code-background);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--code-normal);
+}
+
+.markdown-rendered pre {
+  margin: 1.3em 0;
+  padding: 1em 1.15em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--code-background);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.markdown-rendered pre code {
+  font-family: var(--font-monospace);
+  font-size: 0.86em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--code-normal);
+}
+
+.cm-s-obsidian .HyperMD-codeblock {
+  font-family: var(--font-monospace);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   9. Properties / frontmatter
+   -------------------------------------------------------------------------- */
+
+.metadata-container {
+  margin-block: 1em 1.6em;
+  padding: 0.75em 0.95em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  font-family: var(--font-interface);
+  font-size: 0.84em;
+}
+
+.metadata-property-key {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.metadata-property-value {
+  color: var(--text-normal);
+}
+
+/* --------------------------------------------------------------------------
+   10. Sidebar, file explorer, tabs, search and outline
+   -------------------------------------------------------------------------- */
+
+.nav-files-container,
+.workspace-leaf-content[data-type="outline"] .outline,
+.workspace-leaf-content[data-type="search"] .search-results-children {
+  font-family: var(--font-interface);
+  font-size: var(--nav-item-size);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  font-family: var(--font-interface);
+  font-size: var(--nav-item-size);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  border-radius: 0;
+  padding-block: 0.2em;
+  padding-inline: 0.5em;
+  min-height: calc(var(--nav-item-size) * 1.45);
+}
+
+.nav-folder-title {
+  font-weight: 500;
+}
+
+.nav-file-title {
+  font-weight: 400;
+}
+
+.nav-file-title.is-active {
+  font-weight: 500;
+}
+
+/* File-tree chrome colors and nesting: see §14 Workspace chrome (Vector). */
+
+.nav-file-tag {
+  font-family: var(--font-interface);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--font-interface);
+  font-size: 0.86em;
+}
+
+.status-bar {
+  font-family: var(--font-interface);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.search-result-file-title {
+  font-family: var(--font-interface);
+  font-size: var(--nav-item-size);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.search-result-file-matched-text {
+  background: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+  color: var(--text-normal);
+  border-radius: 2px;
+}
+
+.search-result-file-matches {
+  font-size: 0.88em;
+}
+
+/* Outline / table of contents. Put the “Outline” core view in the left
+   sidebar and keep it open while reading. */
+.workspace-leaf-content[data-type="outline"] .view-content {
+  padding: 0.55em 0.55em 1.2em;
+}
+
+.outline .tree-item-self {
+  padding: 0.28em 0.55em;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  line-height: 1.45;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.outline .tree-item-self:hover {
+  background: color-mix(in srgb, var(--text-muted) 5%, transparent);
+  color: var(--text-normal);
+}
+
+.outline .tree-item-inner {
+  font-family: var(--font-interface);
+  font-size: var(--nav-item-size);
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.outline .tree-item-self.is-active {
+  color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
+  font-weight: 500;
+}
+
+.outline .tree-item-children {
+  margin-left: 0.55em;
+  padding-left: 0.35em;
+  border-left: 1px solid var(--background-modifier-border);
+}
+
+.outline .tree-item-collapse-indicator {
+  color: var(--text-faint);
+}
+
+/* --------------------------------------------------------------------------
+   11. Scrollbars, focus and motion
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 16%, transparent);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 32%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Workspace chrome — Vector-style app UI (not note body)
+   -------------------------------------------------------------------------- */
+
+/* --- Reading surface (clean paper) vs chrome --- */
+.markdown-reading-view,
+.markdown-source-view.mod-cm6 .cm-scroller,
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  background-color: var(--background-primary);
+}
+
+/* --- Top bar: title bar + tab strip gradient --- */
+.titlebar,
+.mod-sidedock .workspace-tab-header-container,
+.mod-root .workspace-tab-header-container {
+  background: linear-gradient(
+    180deg,
+    var(--hb-vector-tab-top) 0%,
+    var(--hb-vector-tab-bottom) 100%
+  );
+  border-bottom: 1px solid var(--hb-vector-tab-line);
+  box-shadow: none;
+}
+
+.titlebar {
+  border-bottom: 1px solid var(--hb-vector-tab-line);
+}
+
+/* --- Tabs (square, active tab merges into page) --- */
+.workspace-tab-header-container-inner {
+  box-shadow: none;
+}
+
+.workspace-tab-header {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after,
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.workspace-tab-header:hover {
+  background: color-mix(in srgb, var(--text-muted) 6%, transparent);
+  color: var(--text-normal);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--hb-vector-tab-line);
+  border-bottom: 1px solid var(--background-primary);
+  margin-bottom: -1px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- Left dock, file tree, ribbon --- */
+.mod-sidedock,
+.mod-sidedock .workspace-tabs,
+.mod-sidedock .workspace-tab-header-container {
+  background-color: var(--hb-vector-sidebar);
+}
+
+.mod-sidedock .workspace-leaf-content,
+.mod-sidedock .view-content,
+.mod-sidedock .nav-files-container {
+  background-color: var(--hb-vector-sidebar);
+}
+
+.mod-root .workspace-split.mod-vertical > .workspace-leaf:first-child {
+  border-right: 1px solid var(--hb-vector-panel-border);
+}
+
+.workspace-ribbon.mod-left {
+  background: var(--hb-vector-sidebar);
+  border: 0;
+  box-shadow: none;
+  min-width: 2rem;
+  width: 2rem;
+}
+
+.side-dock-ribbon-action,
+.ribbon-action {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Do not zero .nav-folder-children padding — Obsidian applies
+   --nav-item-children-* and --nav-indentation-guide-* on the file tree. */
+.nav-files-container > .nav-folder {
+  margin-block-end: 2px;
+}
+
+.nav-files-container .nav-folder-children:hover {
+  --nav-indentation-guide-color: var(--hb-nav-indent-guide-active);
+  --indentation-guide-color: var(--hb-nav-indent-guide-active);
+}
+
+.nav-folder-collapse-indicator,
+.tree-item-collapse-indicator {
+  color: var(--nav-collapse-icon-color);
+}
+
+.nav-folder-collapse-indicator {
+  opacity: 0.92;
+}
+
+.nav-folder-title {
+  color: var(--hb-vector-nav-folder);
+  font-weight: 500;
+  border-radius: 0;
+  background: transparent;
+}
+
+.nav-folder-children .nav-folder-title {
+  color: var(--hb-nav-folder-nested);
+}
+
+.nav-folder-title:hover {
+  background: color-mix(in srgb, var(--text-muted) 5%, transparent);
+}
+
+.nav-file-title {
+  color: var(--hb-vector-nav-file);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 400;
+}
+
+.nav-file-title:hover {
+  color: var(--hb-vector-nav-file-hover);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+
+.nav-file-title.is-active {
+  background: var(--hb-vector-nav-active-bg);
+  color: var(--hb-vector-nav-file-hover);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-file-title-content,
+.tree-item-inner {
+  color: inherit;
+}
+
+/* --- Outline, backlinks, search in side panels --- */
+.workspace-leaf-content[data-type="outline"] .view-content,
+.workspace-leaf-content[data-type="backlink"] .view-content,
+.workspace-leaf-content[data-type="search"] .view-content {
+  background: var(--hb-vector-sidebar);
+}
+
+.outline .tree-item-self {
+  border-radius: 0;
+}
+
+.outline .tree-item-children {
+  margin-inline-start: 0.75em;
+  padding-inline-start: 0.5em;
+  border-inline-start: var(--nav-indentation-guide-width) solid
+    var(--nav-indentation-guide-color);
+}
+
+.outline .tree-item-self:hover {
+  background: color-mix(in srgb, var(--text-muted) 5%, transparent);
+}
+
+.outline .tree-item-self.is-active {
+  background: var(--hb-vector-nav-active-bg);
+  color: var(--hb-vector-nav-file);
+}
+
+.search-result-file-title {
+  color: var(--hb-vector-nav-file);
+}
+
+.search-result-file-matched-text {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--hb-vector-nav-file) 14%, transparent);
+}
+
+/* --- View header & status bar --- */
+.view-header {
+  background: var(--background-primary);
+  border: 0;
+  box-shadow: none;
+}
+
+.view-header-title-container {
+  border: 0;
+}
+
+.status-bar {
+  background: var(--hb-vector-status-bg);
+  border-top: 1px solid var(--hb-vector-status-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* --- Settings, modals, prompts, inputs (flat square) --- */
+.modal,
+.modal-container,
+.prompt,
+.suggestion-container {
+  border-radius: 0;
+  border: 1px solid var(--hb-vector-ui-border);
+  box-shadow: none;
+  background: var(--hb-vector-settings-bg);
+}
+
+.mod-settings .vertical-tab-content,
+.mod-settings .vertical-tab-header {
+  background: var(--hb-vector-settings-bg);
+}
+
+.mod-settings .vertical-tab-header {
+  border-right: 1px solid var(--hb-vector-ui-border);
+  border-bottom: 0;
+}
+
+.vertical-tab-nav-item {
+  border-radius: 0;
+}
+
+.vertical-tab-nav-item.is-active {
+  background: var(--hb-vector-settings-nav-active);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.setting-item {
+  border-top: 1px solid var(--hb-vector-panel-border);
+  background: transparent;
+}
+
+.setting-item:first-child {
+  border-top: 0;
+}
+
+.setting-item-heading {
+  background: var(--hb-vector-panel-muted);
+  border-bottom: 1px solid var(--hb-vector-ui-border-subtle);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea,
+.search-input,
+.metadata-input,
+.setting-item-control input,
+select.dropdown,
+.dropdown {
+  border-radius: 0;
+  border: 1px solid var(--hb-vector-ui-border);
+  box-shadow: none;
+  background: var(--hb-vector-settings-bg);
+}
+
+input[type="text"]:hover,
+input[type="search"]:hover,
+textarea:hover,
+select.dropdown:hover,
+.dropdown:hover {
+  background: var(--hb-vector-input-hover);
+}
+
+button,
+.mod-cta,
+.clickable-icon {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+button.mod-cta {
+  border: 1px solid var(--hb-vector-ui-border);
+}
+
+.prompt-input {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.workspace-sidedock-vault-profile {
+  background-color: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.workspace-sidedock-vault-profile .mod-cta,
+.workspace-sidedock-vault-profile .mod-settings {
+  border-color: var(--background-modifier-border);
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive adjustments
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .markdown-preview-sizer,
+  .markdown-source-view.mod-cm6 .cm-sizer {
+    padding-inline: 16px !important;
+  }
+
+  .markdown-rendered {
+    font-size: 15px;
+  }
+
+  .markdown-rendered h1 {
+    font-size: 1.8em;
+  }
+
+  .markdown-rendered h2 {
+    font-size: 1.35em;
+  }
+
+  .markdown-rendered table {
+    font-size: 0.84em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Print / PDF export
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .markdown-preview-view,
+  .markdown-rendered {
+    max-width: none !important;
+    padding: 0 !important;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  .markdown-rendered img,
+  .markdown-rendered table,
+  .markdown-rendered pre,
+  .markdown-rendered blockquote,
+  .markdown-rendered .callout {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .markdown-rendered :is(
+    p:has(img) + p:not(:has(img)),
+    .internal-embed.image-embed + p,
+    .image-embed + p,
+    .media-embed + p
+  ):has(> strong:first-child) {
+    break-before: avoid-page;
+    page-break-before: avoid;
+  }
+
+  .markdown-rendered a.internal-link {
+    color: #000000;
+    border-bottom: 0;
+  }
+
+  .markdown-rendered table {
+    min-width: 0;
+    font-size: 9pt;
+  }
+}

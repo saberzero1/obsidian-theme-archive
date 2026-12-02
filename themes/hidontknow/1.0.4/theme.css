@@ -1,0 +1,957 @@
+/*
+ * Hidontknow - Obsidian theme
+ * 灵感来自 Phycat（标题装饰）与 Blue Topaz（配色与组件），文件列表改编自 Phycat，其余为原创实现。
+ * 所有强调色由 --accent-h/s/l 推导；改色可用 CSS 片段覆盖 .theme-light / .theme-dark 下的这三个变量。
+ */
+
+/* ========== 基础变量 ========== */
+body {
+	--hd-radius: 8px;
+	--hd-transition: 0.25s ease;
+	--hd-h2-bg: linear-gradient(120deg, var(--color-accent), var(--hd-accent-2));
+	--radius-s: 4px;
+	--radius-m: 8px;
+	--radius-l: 12px;
+	--h1-size: 1.75em;
+	--h2-size: 1.5em;
+	--h3-size: 1.3em;
+	--h4-size: 1.15em;
+	--h5-size: 1.05em;
+	--h6-size: 1em;
+	--h1-weight: 700;
+	--h2-weight: 700;
+	--h3-weight: 650;
+	--h4-weight: 600;
+	--line-height-normal: 1.75;
+	--file-line-width: 46rem;
+	--callout-radius: var(--hd-radius);
+	--code-radius: var(--hd-radius);
+	--blockquote-border-thickness: 4px;
+	--table-header-weight: 600;
+	--tag-radius: 999px;
+	--tag-padding-x: 0.65em;
+	--checklist-done-color: var(--text-faint);
+
+	/* 块间距 = 编辑模式一个空行的高度，阅读模式按它排版 */
+	--hd-block-gap: calc(var(--font-text-size) * var(--line-height-normal));
+	--hd-code-line: calc(var(--font-text-size) * 0.875 * var(--line-height-normal)); /* 编辑模式一行代码的高度 */
+}
+
+.theme-light {
+	--accent-h: 210;
+	--accent-s: 80%;
+	--accent-l: 52%;
+	--hd-accent-soft: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 10%);
+	--hd-accent-mid: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 35%);
+	--hd-accent-2: hsl(calc(var(--accent-h) + 40) var(--accent-s) calc(var(--accent-l) + 8%));
+	--hd-on-accent: #fff;
+	--background-primary: #fdfdfe;
+	--background-primary-alt: #f5f7fa;
+	--background-secondary: #f2f5f9;
+	--background-secondary-alt: #e9eef4;
+	--text-normal: #24292f;
+	--text-muted: #5b6573;
+	--text-faint: #9aa3ae;
+	--h1-color: var(--text-normal);
+	--h3-color: var(--text-normal);
+	--h4-color: var(--color-accent);
+	--h5-color: var(--text-muted);
+	--h6-color: var(--text-faint);
+	--code-background: #f6f8fa;
+	--text-highlight-bg: hsl(48deg 100% 60% / 45%);
+	--blockquote-background-color: var(--hd-accent-soft);
+	--table-header-background: var(--hd-accent-soft);
+	--table-row-alt-background: rgb(0 0 0 / 1.8%);
+}
+
+.theme-dark {
+	--accent-h: 205;
+	--accent-s: 75%;
+	--accent-l: 62%;
+	--hd-accent-soft: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 12%);
+	--hd-accent-mid: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 35%);
+	--hd-accent-2: hsl(calc(var(--accent-h) + 40) var(--accent-s) calc(var(--accent-l) + 6%));
+
+	/* 暗色下强调色较亮，胶囊上用深色文字保证对比度 */
+	--hd-on-accent: #10151c;
+	--background-primary: #1b1e24;
+	--background-primary-alt: #20242b;
+	--background-secondary: #16181d;
+	--background-secondary-alt: #111317;
+	--text-normal: #d7dce2;
+	--text-muted: #9ba4b0;
+	--text-faint: #67707c;
+	--h1-color: var(--text-normal);
+	--h3-color: var(--text-normal);
+	--h4-color: var(--color-accent);
+	--h5-color: var(--text-muted);
+	--h6-color: var(--text-faint);
+	--code-background: #22262e;
+	--text-highlight-bg: hsl(45deg 90% 55% / 35%);
+	--blockquote-background-color: var(--hd-accent-soft);
+	--table-header-background: var(--hd-accent-soft);
+	--table-row-alt-background: rgb(255 255 255 / 2.5%);
+}
+
+/* ========== 标题（阅读 / 编辑模式一致） ========== */
+
+/* 编辑模式的装饰只用绝对定位伪元素和行内背景，整行宽度不变，避免点击错位 */
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+	position: relative;
+	padding-bottom: 0.35em;
+	text-align: center;
+}
+
+.markdown-preview-view h1::after,
+.markdown-source-view.mod-cm6 .HyperMD-header-1::after {
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 3em;
+	height: 4px;
+	border-radius: 4px;
+	background: linear-gradient(90deg, var(--color-accent), var(--hd-accent-2));
+	content: "";
+	pointer-events: none;
+	transform: translateX(-50%);
+	transition: width var(--hd-transition);
+}
+
+.markdown-preview-view h1:hover::after,
+.markdown-source-view.mod-cm6 .HyperMD-header-1:hover::after {
+	width: 60%;
+}
+
+/* H2 胶囊：编辑模式画在整行上并收缩到文字宽度，换行后仍是一整块，与阅读模式一致 */
+.markdown-preview-view h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
+	width: fit-content;
+	max-width: 100%;
+
+	/* 上下留白用透明边框：背景默认铺到边框下，效果同内边距，且不受 Obsidian 清零标题上内边距的规则影响 */
+	padding: 0 0.8em;
+	border-block: 0.2em solid transparent;
+	border-radius: var(--hd-radius);
+	background: var(--hd-h2-bg);
+	box-shadow: 0 3px 10px var(--hd-accent-mid);
+	color: var(--hd-on-accent);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header-2 .cm-header-2 {
+	color: inherit;
+}
+
+/* 编辑器插入的光标辅助图片（text-top）和折叠箭头（baseline）会把标题行框撑高 0.7–2px，对齐到行顶后与阅读模式同高 */
+.markdown-source-view.mod-cm6 .HyperMD-header > :is(img, .cm-fold-indicator) {
+	vertical-align: top;
+}
+
+.markdown-preview-view h2 .heading-collapse-indicator svg {
+	color: var(--hd-on-accent);
+}
+
+.markdown-preview-view h3,
+.markdown-source-view.mod-cm6 .HyperMD-header-3 {
+	position: relative;
+	padding-left: 0.7em;
+}
+
+.markdown-preview-view h3::before,
+.markdown-source-view.mod-cm6 .HyperMD-header-3::before {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 5px;
+	height: 1.1em;
+	border-radius: 4px;
+	background-color: var(--color-accent);
+	content: "";
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+/* ========== 段落间距（阅读 / 编辑模式一致） ========== */
+
+/* 编辑模式：去掉 Obsidian 按上下文给标题行加的额外间距，块之间只由空行隔开 */
+.markdown-source-view.mod-cm6 .cm-line {
+	--p-spacing-empty: 0px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+	--p-spacing: 0px;
+}
+
+/* 阅读模式：块自身不留外边距，相邻块之间隔一个空行的高度；用 ~ 而非 +，注释、脚注定义渲染出的空块不会吃掉间距 */
+.markdown-preview-view {
+	--heading-spacing: 0px;
+}
+
+.markdown-preview-sizer > [class^="el-"] > * {
+	margin-block: 0;
+}
+
+.markdown-preview-sizer > [class^="el-"] ~ [class^="el-"] {
+	padding-top: var(--hd-block-gap);
+}
+
+/* ========== 列表与任务缩进（阅读 / 编辑模式一致） ========== */
+
+/* 实时预览按标记（"- "、"1. "、复选框）的实际宽度计算每行缩进，
+   这里把标记统一成固定宽度，再让阅读模式第一层左边距与之相同；嵌套每层都是 --list-indent */
+body {
+	--hd-list-marker: round(1.625em, 1px); /* 编辑器按标记宽度向下取整算缩进，取整数像素才不丢小数 */
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .cm-formatting-list {
+	display: inline-flex;
+	width: var(--hd-list-marker);
+}
+
+/* 圆点居中于标记区，与阅读模式的圆点位置一致 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .list-bullet {
+	margin-inline-start: -2px;
+}
+
+/* 序号靠右，位数多时向左伸出，与阅读模式的列表序号一致；保留序号后的空格 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .cm-formatting-list-ol {
+	justify-content: flex-end;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .list-number {
+	white-space: pre;
+}
+
+/* 复选框靠右，与阅读模式一样位于文字左侧约 24px；宽度扣掉标签的 -0.25em 外边距和其后的空格 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .task-list-label {
+	display: inline-flex;
+	justify-content: flex-end;
+	width: calc(var(--hd-list-marker) + 0.25em - 0.275em); /* 0.25em 抵消 Obsidian 给标签的 -0.25em 外边距 */
+}
+
+/* 阅读模式复选框默认左移 1.5 倍尺寸，只在尺寸 = 16px 时让文字落在列表文字位置；改为左移"尺寸 + 右外边距"，任何字号都对齐 */
+.markdown-rendered ul > li.task-list-item > .task-list-item-checkbox,
+.markdown-rendered ul > li.task-list-item > p > .task-list-item-checkbox {
+	margin-inline-start: calc(-1 * var(--checkbox-size) - 0.6em);
+}
+
+/* 复选框到文字 = 右外边距 + 其后的空格，合计取阅读模式的 0.6em。
+   inline-flex 标签的基线就是复选框底边，再下移 0.2em，与阅读模式的定位方式相同，任何字号都同高 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line .task-list-label .task-list-item-checkbox {
+	top: 0.2em;
+	margin-inline-end: calc(0.6em - 0.275 * var(--font-text-size)); /* 0.6em 按复选框字号；空格宽按正文字号 */
+}
+
+.markdown-rendered :is(ul, ol) > li {
+	margin-inline-start: var(--hd-list-marker);
+}
+
+/* 已完成项的删除线会传给嵌套子列表且无法在子项上取消；inline-block 能截断传递，颜色也恢复，与编辑模式一致 */
+.markdown-rendered li.task-list-item:is([data-task="x"], [data-task="X"]) > :is(ul, ol) {
+	display: inline-block;
+	width: 100%;
+	vertical-align: top;
+	color: var(--text-normal);
+}
+
+/* Obsidian 默认在"有序列表里套无序列表"时只缩进 --hd-list-marker，统一为每层 --list-indent，与编辑模式的 Tab 缩进一致 */
+.markdown-rendered li > :is(ul, ol) > li {
+	margin-inline-start: var(--list-indent);
+}
+
+/* 编辑模式每行都有上下 --list-spacing；阅读模式父项的下内边距要到子列表结束才出现，子列表上移补回、下方抵消，每层不再早 1.2px */
+.markdown-rendered li > :is(ul, ol) {
+	margin-block: var(--list-spacing) calc(-1 * var(--list-spacing));
+}
+
+/* 编辑模式的图片嵌入是底部对齐的 inline-flex，阅读模式照做，去掉图片下方的基线空隙 */
+.markdown-rendered .internal-embed.image-embed {
+	display: inline-flex;
+	vertical-align: bottom;
+}
+
+/* 脚注上标不撑高所在行，与编辑模式一致 */
+.markdown-rendered sup.footnote-ref {
+	line-height: 0;
+}
+
+/* ========== 正文元素 ========== */
+.cm-s-obsidian span.cm-strong,
+.markdown-rendered strong {
+	color: var(--color-accent);
+}
+
+/* 胶囊内的粗体和 ## 标记跟随胶囊文字颜色 */
+.markdown-rendered h2 strong,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 .cm-formatting-header {
+	color: inherit;
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+	padding: 0 0.15em;
+	border-radius: 3px;
+}
+
+.markdown-rendered a,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link {
+	text-underline-offset: 3px;
+}
+
+/* 外链不显示末尾的箭头图标 */
+.external-link {
+	padding-right: 0;
+	background-image: none;
+}
+
+/* 引用块 */
+.markdown-rendered blockquote {
+	padding: 0.6em 1em;
+	border-radius: 0 var(--hd-radius) var(--hd-radius) 0;
+	background-color: var(--blockquote-background-color);
+}
+
+/* 编辑模式引用由多行拼成：首行、末行补内边距和圆角，与阅读模式一致 */
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+	padding-inline-end: 1em;
+}
+
+/* 每级 "> " 固定为色条 + 1em 宽，正文与阅读模式的左内边距对齐；编辑器按它的实际宽度（向下取整）算换行缩进。
+   嵌套级拆成 ">"（色条 + 0.75em）和其后的空格（0.25em），都取整数像素，避免累计成 39.99px 被取整成 39 */
+.markdown-source-view.mod-cm6 .HyperMD-quote > :is(.cm-formatting-quote, .cm-blockquote-border) {
+	display: inline-block;
+	min-width: calc(var(--blockquote-border-thickness) + 1em); /* 只补宽不限宽：行首还带 Tab 时按实际宽度，不会在里面折行 */
+	text-indent: 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote > .cm-blockquote-border {
+	min-width: calc(var(--blockquote-border-thickness) + 0.75em);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote > .cm-formatting-quote:not(.cm-formatting-quote-1) {
+	width: 0.25em;
+	min-width: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-quote) + .HyperMD-quote {
+	padding-top: 0.6em;
+	border-start-end-radius: var(--hd-radius);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote:has(+ .cm-line:not(.HyperMD-quote)) {
+	padding-bottom: 0.6em;
+	border-end-end-radius: var(--hd-radius);
+}
+
+/* 空的 ">" 行只当段落分隔，高度取阅读模式引用内的段落间距 1em */
+.markdown-source-view.mod-cm6 .HyperMD-quote:not(:has(> .cm-quote:not(.cm-formatting))) {
+	line-height: 1em;
+}
+
+/* 嵌套引用（第二级）：用 ::after 画出阅读模式里的内框，色条收到内框范围内；首行、末行的留白与阅读模式的外边距和内边距相同 */
+.markdown-source-view.mod-cm6 .HyperMD-quote-2 {
+	--hd-q2-top: 0px;
+	--hd-q2-bottom: 0px;
+	--hd-q2-radius-top: 0px;
+	--hd-q2-radius-bottom: 0px;
+
+	isolation: isolate;
+	padding-inline-end: 2em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote-2::after {
+	position: absolute;
+	z-index: -1;
+	inset: var(--hd-q2-top) 1em var(--hd-q2-bottom) calc(var(--blockquote-border-thickness) + 1em);
+	border-radius: 0 var(--hd-q2-radius-top) var(--hd-q2-radius-bottom) 0;
+	background-color: var(--blockquote-background-color);
+	content: "";
+	pointer-events: none;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote-2 > .cm-blockquote-border::before {
+	top: var(--hd-q2-top);
+	bottom: var(--hd-q2-bottom);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote-1 + .HyperMD-quote-2 {
+	--hd-q2-top: 1em;
+	--hd-q2-radius-top: var(--hd-radius);
+
+	padding-top: 1.6em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote-2:has(+ .cm-line:not(.HyperMD-quote-2)) {
+	--hd-q2-radius-bottom: var(--hd-radius);
+
+	padding-bottom: 0.6em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote-2:has(+ .cm-line:not(.HyperMD-quote)) {
+	--hd-q2-bottom: 0.6em;
+
+	padding-bottom: 1.2em;
+}
+
+/* 行内代码 */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code,
+.cm-s-obsidian .cm-inline-code:not(.cm-formatting) /* 盖过 Obsidian 同名规则的 0.15em 0.3em */ {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	color: var(--color-accent);
+}
+
+/* 代码块：左侧强调色条 */
+.markdown-rendered pre {
+	border: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--color-accent);
+}
+
+/* 编辑模式代码块由多行拼成：每行左色条 + 右边框，首行加上边框、末行加下边框，拼成和阅读模式一样的外框 */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+	border-right: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--color-accent);
+	padding-inline-end: var(--size-4-4); /* 右侧留白与阅读模式代码块相同，长行在同一处换行 */
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg {
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* 阅读模式代码没有缩进参考线，编辑模式代码块里也不画 */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-indent::before {
+	display: none;
+}
+
+/* 编辑模式的语言标签和阅读模式的复制按钮一样，悬停时才出现 */
+.markdown-source-view.mod-cm6 .code-block-flair {
+	opacity: 0;
+	transition: opacity var(--hd-transition);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin:hover .code-block-flair {
+	opacity: 1;
+}
+
+/* Mermaid 图用 Pele 渲染时（需配合插件）：颜色和字体跟随主题；mermaid.js 渲染时不受影响 */
+.pele {
+	--pele-bg: transparent;
+	--pele-fg: var(--text-normal);
+	--pele-muted: var(--text-muted);
+	--pele-line: var(--text-muted);
+	--pele-surface: var(--background-secondary);
+	--pele-surface-alt: var(--background-secondary-alt);
+	--pele-border: var(--hd-accent-mid);
+	--pele-accent: var(--color-accent);
+	--pele-font: var(--font-text);
+	--pele-radius: var(--radius-s);
+}
+
+/* Obsidian 暗色下会反转 mermaid.js 的浅色图；Pele 已按主题出深色，不能再反转 */
+.theme-dark .mermaid > svg.pele {
+	filter: none;
+}
+
+/* 表格 */
+.markdown-rendered table {
+	overflow: hidden;
+	border-radius: var(--hd-radius);
+	box-shadow: 0 0 0 1px var(--background-modifier-border);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+	background-color: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover {
+	background-color: var(--hd-accent-soft);
+}
+
+/* 分割线 */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+	height: 2px;
+	border: none;
+	background: linear-gradient(90deg, transparent, var(--hd-accent-mid), transparent);
+}
+
+.markdown-preview-view .markdown-preview-sizer > .el-hr > hr {
+	margin-block: calc((var(--hd-block-gap) - 2px) / 2);
+}
+
+/* 列表项里的代码块与顶层代码块高度相同（配合辅助插件，编辑模式里它是普通代码块）；
+   编辑模式里它在列表文字那一行的下内边距之后，阅读模式同样下移、底部抵消 */
+.markdown-rendered li > pre {
+	margin-block: var(--list-spacing) calc(-1 * var(--list-spacing));
+	padding-block: var(--hd-code-line);
+}
+
+.markdown-rendered li > pre > code {
+	display: block;
+	white-space: break-spaces;
+	overflow-wrap: anywhere;
+}
+
+/* 阅读模式补齐编辑模式的块高度：代码块首尾各占一行代码高，表格组件上下留 --size-4-4（编辑器固定用它，不随字号变），分割线占满一行 */
+.markdown-preview-sizer > .el-pre > pre {
+	padding-block: var(--hd-code-line);
+}
+
+/* pre 是正文字号，code 是代码字号，同行基线对齐会把每行撑高；code 设为块级后行高只由它自己决定 */
+.markdown-preview-sizer > .el-pre > pre > code {
+	display: block;
+	white-space: break-spaces; /* 与编辑器相同：行尾空格也占位，长行在同一处换行 */
+	overflow-wrap: anywhere;
+}
+
+.markdown-preview-sizer > .el-table > table {
+	margin-block: var(--size-4-4);
+}
+
+
+/* 标签 */
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+	background-color: var(--hd-accent-soft);
+	color: var(--color-accent);
+}
+
+/* Callout：左侧色条 + 浅底 */
+.callout {
+	border-left: 4px solid var(--callout-color);
+}
+
+
+/* ========== 界面 ========== */
+
+/* 激活标签页标题 */
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+	color: var(--color-accent);
+}
+
+/* ========== 文件列表（改编自 Phycat，MIT © XuJilong） ========== */
+
+/* 顺序沿用 Phycat 已验证的层叠关系，这里不按特异性重排 */
+/* stylelint-disable no-descending-specificity */
+body {
+	--nav-c-pink: #ff7096;
+	--nav-c-cyan: #3db8bf;
+	--nav-c-orange: #f59e0b;
+	--nav-c-green: #11aa63;
+	--nav-c-purple: #a06eb4;
+	--nav-c-red: #aa1141;
+	--nav-c-blue: #1d4e89;
+}
+
+/* 暗色下提亮深红、深蓝文件夹，避免和背景糊在一起 */
+.theme-dark {
+	--nav-c-red: #e0567a;
+	--nav-c-blue: #5b8fd6;
+}
+
+.nav-files-container {
+	--folder-color: var(--text-muted);
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-hover: var(--text-normal);
+	--nav-item-color-active: var(--color-accent);
+	--nav-item-weight-hover: var(--nav-item-weight);
+	--nav-item-background-hover: color-mix(in srgb, var(--color-accent), transparent 96%);
+	--nav-item-background-active: color-mix(in srgb, var(--color-accent), transparent 91%);
+	--background-modifier-active-hover: var(--nav-item-background-active);
+}
+
+.theme-dark .nav-files-container {
+	--nav-item-background-hover: color-mix(in srgb, var(--color-accent), transparent 94%);
+	--nav-item-background-active: color-mix(in srgb, var(--color-accent), transparent 86%);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+1),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+1) {
+	--folder-color: var(--nav-c-pink);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+2),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+2) {
+	--folder-color: var(--nav-c-cyan);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+3),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+3) {
+	--folder-color: var(--nav-c-orange);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+4),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+4) {
+	--folder-color: var(--nav-c-green);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+5),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+5) {
+	--folder-color: var(--nav-c-purple);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+6),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+6) {
+	--folder-color: var(--nav-c-red);
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root):nth-child(7n+7),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder:nth-child(7n+7) {
+	--folder-color: var(--nav-c-blue);
+}
+
+.nav-files-container .nav-folder {
+	border: 0;
+	border-radius: 0;
+	background-color: transparent;
+}
+
+.nav-files-container>div>.nav-folder:not(.mod-root),
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder {
+	margin-bottom: 4px;
+}
+
+.nav-files-container .nav-folder-title {
+	position: relative;
+	align-items: center;
+	min-height: 28px;
+	padding: 4px 8px;
+	margin: 1px 0;
+	border-radius: 10px;
+	color: var(--text-normal);
+	font-weight: 500;
+	transition: background-color 160ms ease;
+}
+
+:where(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder)>.nav-folder-title {
+	min-height: 28px;
+	background-color: color-mix(in srgb, var(--folder-color), transparent 95%);
+}
+
+.theme-dark :where(.nav-files-container > div > .nav-folder:not(.mod-root), .nav-files-container .nav-folder.mod-root > .nav-folder-children > .nav-folder)>.nav-folder-title {
+	background-color: color-mix(in srgb, var(--folder-color), transparent 92%);
+}
+
+.nav-files-container .nav-folder-title-content,
+.nav-files-container .nav-file-title-content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.nav-files-container .nav-folder-title-content:not([contenteditable="true"]),
+.nav-files-container .nav-file-title-content:not([contenteditable="true"]) {
+	white-space: var(--nav-item-white-space, nowrap);
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.nav-files-container .nav-folder-title>.collapse-icon {
+	position: static;
+	order: 2;
+	display: flex;
+	flex: 0 0 16px;
+	width: 16px;
+	margin-inline: 8px 0;
+	align-items: center;
+	justify-content: center;
+	color: var(--text-muted);
+	opacity: 0.65;
+}
+
+.nav-files-container .nav-folder-title>.collapse-icon svg.svg-icon {
+	width: 12px;
+	height: 12px;
+	color: inherit;
+	stroke-width: 1.6px;
+}
+
+.nav-files-container .nav-folder-children {
+	margin-inline-start: 18px;
+	padding-inline-start: 10px;
+	margin-block: 2px 4px;
+	border-inline-start: 1px solid color-mix(in srgb, var(--folder-color), transparent 82%);
+	transition: border-color 160ms ease;
+}
+
+.nav-files-container .nav-folder.mod-root>.nav-folder-children {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.nav-files-container .nav-file {
+	overflow: clip;
+	border-radius: 8px;
+}
+
+.nav-files-container .nav-folder:not(.mod-root) .nav-folder {
+	overflow: clip;
+	border-radius: 10px;
+}
+
+.nav-files-container .nav-file-title {
+	align-items: center;
+	min-height: 26px;
+	padding: 3px 8px;
+	margin: 1px 0;
+	border-radius: 8px;
+	color: var(--text-muted);
+	transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav-files-container .nav-file-title.is-active {
+	background-color: var(--nav-item-background-active);
+	color: var(--color-accent);
+	font-weight: 500;
+}
+
+.nav-files-container .nav-file-title.is-active .nav-file-title-content::before {
+	background-color: var(--color-accent);
+	opacity: 1;
+}
+
+@media (hover:hover) {
+	body:not(.is-grabbing) .nav-files-container .nav-folder-title:where(:not(.is-selected, .is-being-dragged, .is-being-dragged-over)):hover {
+		color: var(--text-normal);
+		font-weight: 500;
+		background-color: color-mix(in srgb, var(--folder-color), transparent 90%);
+	}
+
+	body:not(.is-grabbing) .nav-files-container .nav-file-title:where(:not(.is-selected, .is-being-dragged, .is-being-dragged-over)):hover {
+		color: var(--text-normal);
+		font-weight: var(--nav-item-weight);
+		background-color: var(--nav-item-background-hover);
+	}
+
+	body:not(.is-grabbing) .nav-files-container .nav-file-title.is-active:where(:not(.is-selected, .is-being-dragged, .is-being-dragged-over)):hover {
+		color: var(--color-accent);
+		font-weight: 500;
+		background-color: color-mix(in srgb, var(--color-accent), transparent 85%);
+	}
+
+	.nav-files-container .nav-folder:hover>.nav-folder-children {
+		border-inline-start-color: color-mix(in srgb, var(--folder-color), transparent 70%);
+	}
+
+	.nav-files-container .nav-folder-title:hover>.collapse-icon {
+		opacity: 0.95;
+	}
+}
+
+.nav-files-container :is(.nav-file-title, .nav-folder-title).is-selected {
+	color: var(--nav-item-color-selected);
+	background-color: var(--nav-item-background-selected);
+}
+
+.nav-files-container .nav-folder.is-being-dragged-over>.nav-folder-title,
+.nav-files-container :is(.nav-file-title, .nav-folder-title).is-being-dragged-over {
+	color: var(--color-accent);
+	background-color: color-mix(in srgb, var(--color-accent), transparent 85%);
+}
+
+.nav-files-container :is(.nav-file-title, .nav-folder-title).is-being-dragged {
+	color: var(--text-on-accent);
+	background-color: var(--interactive-accent);
+}
+
+.nav-files-container .nav-folder-title.is-being-dragged>.collapse-icon {
+	color: var(--text-on-accent);
+}
+
+.nav-files-container .nav-folder-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 8px;
+	vertical-align: text-bottom;
+	background-color: currentcolor;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* 文件图标外框与文件夹图标同宽（16px + 10px 间距），图形按 14px 居中，文件与文件夹文字对齐 */
+.nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
+	width: 16px;
+	height: 16px;
+	margin-right: 10px;
+	opacity: 0.6;
+	mask-position: center;
+	mask-size: 14px;
+}
+
+.nav-files-container .nav-file-title:hover .nav-file-title-content:not([contenteditable="true"])::before {
+	opacity: 0.9;
+}
+
+.nav-files-container .nav-folder-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z'/%3E%3C/svg%3E");
+	opacity: 0.8;
+}
+
+.nav-files-container .nav-folder:not(.is-collapsed)>.nav-folder-title .nav-folder-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+	opacity: 1;
+}
+
+.nav-files-container .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3C/svg%3E");
+}
+
+.nav-files-container .nav-file-title[data-path$=".png" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".jpg" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".jpeg" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".gif" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".svg" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".webp" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+}
+
+.nav-files-container .nav-file-title[data-path$=".canvas" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='9' x='3' y='3' rx='1'/%3E%3Crect width='7' height='5' x='14' y='3' rx='1'/%3E%3Crect width='7' height='9' x='14' y='12' rx='1'/%3E%3Crect width='7' height='5' x='3' y='16' rx='1'/%3E%3C/svg%3E");
+}
+
+.nav-files-container .nav-file-title[data-path$=".base" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'/%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'/%3E%3C/svg%3E");
+}
+
+/* 按扩展名区分文件类型（图标来自 Lucide，ISC 许可）；Excalidraw 写在笔记之后以覆盖 .md */
+
+/* 笔记 */
+.nav-files-container .nav-file-title[data-path$=".md" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+}
+
+/* PDF */
+.nav-files-container .nav-file-title[data-path$=".pdf" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M12 5v16'/%3E%3Cpath d='M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z'/%3E%3C/svg%3E");
+}
+
+/* 音频 */
+.nav-files-container .nav-file-title[data-path$=".mp3" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".wav" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".m4a" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ogg" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".flac" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".3gp" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3Ccircle cx='6' cy='19' r='3'/%3E%3C/svg%3E");
+}
+
+/* 视频 */
+.nav-files-container .nav-file-title[data-path$=".mp4" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".webm" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".mov" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".mkv" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ogv" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M7 3v18'/%3E%3Cpath d='M3 7.5h4'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M3 16.5h4'/%3E%3Cpath d='M17 3v18'/%3E%3Cpath d='M17 7.5h4'/%3E%3Cpath d='M17 16.5h4'/%3E%3C/svg%3E");
+}
+
+/* 代码 */
+.nav-files-container .nav-file-title[data-path$=".js" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ts" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".jsx" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".tsx" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".py" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".css" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".scss" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".json" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".html" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".xml" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".sh" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ps1" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".bat" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".java" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".c" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".cpp" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".h" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".go" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".rs" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".rb" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".php" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".sql" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".yaml" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".yml" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".toml" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".lua" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".kt" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".swift" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M10 12.5 8 15l2 2.5'/%3E%3Cpath d='m14 12.5 2 2.5-2 2.5'/%3E%3C/svg%3E");
+}
+
+/* 表格 */
+.nav-files-container .nav-file-title[data-path$=".csv" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".tsv" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".xlsx" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".xls" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ods" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".numbers" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Cline x1='3' x2='21' y1='9' y2='9'/%3E%3Cline x1='3' x2='21' y1='15' y2='15'/%3E%3Cline x1='9' x2='9' y1='9' y2='21'/%3E%3Cline x1='15' x2='15' y1='9' y2='21'/%3E%3C/svg%3E");
+}
+
+/* 文档（Word / LibreOffice / Pages） */
+.nav-files-container .nav-file-title[data-path$=".docx" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".doc" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".rtf" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".odt" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".pages" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M11 18h2'/%3E%3Cpath d='M12 12v6'/%3E%3Cpath d='M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5'/%3E%3C/svg%3E");
+}
+
+/* 演示（PowerPoint / LibreOffice / Keynote） */
+.nav-files-container .nav-file-title[data-path$=".pptx" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".ppt" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".odp" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".key" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M2 3h20'/%3E%3Cpath d='M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3'/%3E%3Cpath d='m7 21 5-5 5 5'/%3E%3C/svg%3E");
+}
+
+/* 压缩包 */
+.nav-files-container .nav-file-title[data-path$=".zip" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".7z" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".rar" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".tar" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".gz" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5'/%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'/%3E%3Cpath d='M8 12v-1'/%3E%3Cpath d='M8 18v-2'/%3E%3Cpath d='M8 7V6'/%3E%3Ccircle cx='8' cy='20' r='2'/%3E%3C/svg%3E");
+}
+
+/* Excalidraw */
+.nav-files-container .nav-file-title[data-path$=".excalidraw.md" i] .nav-file-title-content:not([contenteditable="true"])::before,
+.nav-files-container .nav-file-title[data-path$=".excalidraw" i] .nav-file-title-content:not([contenteditable="true"])::before {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='m18 13-.654-4.736a4 4 0 00-2.756-3.266l-9.163-2.9a2 2 0 00-2.017.493l-.82.819a2 2 0 00-.492 2.017l2.9 9.163a4 4 0 003.266 2.756L13 18'/%3E%3Cpath d='M18.648 12.352a1.205 1.205 0 011.704 0l1.296 1.296a1.205 1.205 0 010 1.704l-6.296 6.296a1.205 1.205 0 01-1.704 0l-1.296-1.296a1.205 1.205 0 010-1.704z'/%3E%3Cpath d='m3 3 6.586 6.586'/%3E%3Ccircle cx='11' cy='11' r='2'/%3E%3C/svg%3E");
+}
+
+.nav-files-container .nav-folder-title-content:not([contenteditable="true"])::before {
+	background-color: var(--hd-folder-icon-color, var(--folder-color));
+	margin-right: 10px;
+	opacity: 0.9;
+}
+
+.nav-files-container .nav-folder .nav-folder .nav-folder-title-content:not([contenteditable="true"])::before {
+	background-color: var(--hd-folder-icon-color, var(--text-muted));
+	opacity: 0.75;
+}
+
+.nav-files-container .nav-folder.mod-root>.nav-folder-children>.nav-folder>.nav-folder-title .nav-folder-title-content:not([contenteditable="true"])::before {
+	background-color: var(--hd-folder-icon-color, var(--folder-color));
+	opacity: 0.9;
+}
+
+/* 拖拽中的条目：文件夹图标改用文字颜色（各图标规则读取这个变量，无需 !important） */
+.nav-files-container :is(.nav-file-title, .nav-folder-title).is-being-dragged {
+	--hd-folder-icon-color: currentcolor;
+}
+/* stylelint-enable no-descending-specificity */
+
+@media (prefers-reduced-motion: reduce) {
+	.markdown-preview-view h1::after {
+		transition: none;
+	}
+}
