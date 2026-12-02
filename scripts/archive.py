@@ -57,7 +57,8 @@ CSS_FILES = ["theme.css", "obsidian.css"]
 TRACKED_FILES = ["manifest.json", *CSS_FILES]
 
 # Ranking when the same version is found in several places.
-SOURCE_RANK = {"quartz-themes": 1, "commit": 2, "release": 3}
+# vault: copies found in users' committed Obsidian vaults (import_vaults.py).
+SOURCE_RANK = {"vault": 1, "quartz-themes": 2, "commit": 3, "release": 4}
 
 USER_AGENT = "obsidian-theme-archive"
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "true", "GIT_NO_LAZY_FETCH": "1"}
@@ -637,6 +638,9 @@ class Archive:
         # snapshots; keep the first one seen.
         if source["type"] == "commit":
             return source.get("date", "") > cur_src.get("date", "")
+        if source["type"] == "vault":
+            # The copy shared by more vaults is the more trustworthy one.
+            return source.get("copies", 0) > cur_src.get("copies", 0)
         return False
 
     def store(self, tid: str, version: str, source: dict, files: dict[str, bytes]) -> bool:

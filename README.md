@@ -62,6 +62,7 @@ themes would get the same slug, the later one gets the owner appended
 | `1.2.3` | The `version` from `manifest.json`. |
 | `legacy-YYYYMMDD` | Before the theme had a `manifest.json`, Obsidian installed whatever was on the default branch. These are the last state of each day. |
 | `quartz-<hash>` | An unversioned snapshot imported from quartz-themes that matches nothing else in the archive. |
+| `vault-<hash>` | An unversioned pre-0.16 theme file found in a vault, kept only for themes whose repositories are gone. |
 
 When a version appears in more than one place, sources rank like this:
 
@@ -70,6 +71,7 @@ When a version appears in more than one place, sources rank like this:
 2. **Git history**: the last commit on the default branch whose
    `manifest.json` carried that version.
 3. **quartz-themes imports**, used only to fill gaps.
+4. **Copies found in public Obsidian vaults**, used only to fill gaps.
 
 Nothing is deleted from the archive when a theme or its repository disappears.
 
@@ -127,6 +129,29 @@ unless you pass `--retry`.
 export GITHUB_TOKEN=$(gh auth token) SWH_TOKEN="$(cat ~/.config/swh/token)"
 python3 scripts/recover.py
 ```
+
+### Copies in public vaults
+
+Many people push their vault, `.obsidian/` included, to GitHub. Quartz sites
+often keep it nested, under `content/.obsidian`. Obsidian stores installed
+themes there byte-for-byte, so a vault's history can hold versions that exist
+nowhere else.
+
+```sh
+python3 scripts/import_vaults.py discover   # search GitHub for vaults (slow, resumable)
+python3 scripts/import_vaults.py import     # walk their histories and fill gaps
+```
+
+`discover` searches theme manifests by name, which works at any folder depth
+(code search's `path:` qualifier only matches from the repository root). For
+themes whose repositories are gone, it also searches for legacy
+`themes/<Name>.css` files. `import` walks each vault's default-branch history.
+It accepts a copy only if its manifest names a registered theme and its author
+matches that theme (registry authors, repository owners, or the author in an
+upstream manifest already archived). It stores only versions that aren't
+archived yet, preferring the copy found in the most vaults. Each version's
+`archive.json` lists the vaults and commits it came from. Known vaults are
+tracked in `state/vaults.json`.
 
 `scripts/import_quartz_themes.py [path]` is a one-off import of the raw theme
 snapshots in the quartz-themes repository's history and theme cache.
