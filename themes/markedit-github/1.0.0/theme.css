@@ -1,0 +1,715 @@
+/* ==========================================================================
+   MarkEdit GitHub — an Obsidian port of MarkEdit's GitHub Light / GitHub Dark
+   Source of truth: MarkEdit CoreEditor/src/styling/themes/github-{light,dark}.ts
+                    MarkEdit CoreEditor/src/styling/builder.ts
+   Author: ported for @bono
+   ========================================================================== */
+
+/* @settings
+name: MarkEdit GitHub
+id: markedit-github
+settings:
+    -
+        id: me-quote-style
+        title: 引用块样式
+        description: MarkEdit 里引用正文是绿色斜体（tags.quote → base.green + italic）。
+        type: class-select
+        allowEmpty: false
+        default: me-quote-faithful
+        options:
+            - label: MarkEdit 原样（绿色斜体）
+              value: me-quote-faithful
+            - label: 正文色（不斜体）
+              value: me-quote-plain
+    -
+        id: me-normal-headings
+        title: 使用 Obsidian 默认大标题
+        description: 关闭后标题改为 MarkEdit 的紧凑比例（H1 1.33em / H2 1.2em / H3 1.07em）。
+        type: class-toggle
+        default: false
+    -
+        id: me-mono-table
+        title: 表格使用等宽字体
+        description: MarkEdit 的表格整体套用 ui-monospace。
+        type: class-toggle
+        default: false
+*/
+
+/* --------------------------------------------------------------------------
+   1. Palette — straight from github-light.ts / github-dark.ts
+   -------------------------------------------------------------------------- */
+
+.theme-light {
+  --me-accent: #0550ae;            /* accent      */
+  --me-heading: #214fa8;           /* .cm-md-header — measured on screen */
+  --me-text: #1f2328;              /* text        */
+  --me-comment: #6e7781;           /* comment     */
+  --me-bg: #ffffff;                /* background  */
+  --me-caret: #0969da;             /* caret       */
+  --me-selection: #add6ff;         /* selection   */
+  --me-active-line: #eaeef280;     /* activeLine  */
+  --me-line-number: #8c959f;       /* lineNumber  */
+  --me-search-match: #fae17d80;    /* searchMatch */
+  --me-lighter-bg: #f0f1f2;        /* lighterBackground over white, measured */
+  --me-bracket: #4ac26b99;         /* bracketBorder     */
+
+  --me-border: #d2d9df;            /* GitHub border, measured */
+  --me-border-muted: #d8dee4;
+  --me-bg-subtle: #f6f8fa;         /* GitHub canvas-subtle */
+  --me-bg-inset: #f6f8fa;
+  --me-code-block-bg: #ffffff;
+  --me-code-block-border: #d7d7d8;
+  --me-quote-color: #2d6130;       /* base.green, measured on screen */
+  --me-link: #152f65;              /* link, measured on screen */
+  --me-checkbox: #4086f7;          /* checked box, measured on screen */
+  --me-checkbox-border: #d4d4d4;   /* unchecked box border */
+  --me-hr: #b2c2e1;                /* accent blended, measured on screen */
+
+  --me-hl-keyword: #cf222e;
+  --me-hl-string: #0a3069;
+  --me-hl-number: #0550ae;
+  --me-hl-function: #8250df;
+  --me-hl-comment: #6e7781;
+  --me-hl-property: #1f2328;
+  --me-hl-tag: #116329;
+  --me-hl-constant: #8a3e16;       /* #953800 measured on screen */
+  --me-flair: #6e7781;             /* language tag / code flair text */
+  --me-hl-invalid: #82071e;
+
+  --me-tag-bg: #ddf4ff;
+  --me-tag-color: #0550ae;
+  --me-shadow: 0 1px 0 rgba(31, 35, 40, 0.04), 0 1px 3px rgba(31, 35, 40, 0.06);
+}
+
+.theme-dark {
+  --me-accent: #79c0ff;
+  --me-heading: #79c0ff;
+  --me-text: #e6edf3;
+  --me-comment: #8b949e;
+  --me-bg: #0d1117;
+  --me-caret: #2f81f7;
+  --me-selection: #264f78;
+  --me-active-line: #6e76811a;
+  --me-line-number: #6e7681;
+  --me-search-match: #f2cc6080;
+  --me-lighter-bg: #6e76811a;
+  --me-bracket: #3fb95099;
+
+  --me-border: #30363d;
+  --me-border-muted: #21262d;
+  --me-bg-subtle: #161b22;
+  --me-bg-inset: #010409;
+  --me-code-block-bg: #161b22;
+  --me-code-block-border: #30363d;
+  --me-quote-color: #7ee787;
+  --me-link: #a5d6ff;
+  --me-checkbox: #2f81f7;
+  --me-checkbox-border: #4a4a4a;
+  --me-hr: #30405f;
+
+  --me-hl-keyword: #ff7b72;
+  --me-hl-string: #a5d6ff;
+  --me-hl-number: #79c0ff;
+  --me-hl-function: #d2a8ff;
+  --me-hl-comment: #8b949e;
+  --me-hl-property: #e6edf3;
+  --me-hl-tag: #7ee787;
+  --me-hl-constant: #ffa657;
+  --me-flair: #8b949e;
+  --me-hl-invalid: #ffa198;
+
+  --me-tag-bg: #388bfd26;
+  --me-tag-color: #79c0ff;
+  --me-shadow: 0 0 0 1px #30363d;
+}
+
+/* --------------------------------------------------------------------------
+   2. Core surfaces & typography
+   -------------------------------------------------------------------------- */
+
+body {
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-interface: var(--font-text);
+  --font-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --background-primary: var(--me-bg);
+  --background-primary-alt: var(--me-bg-subtle);
+  --background-secondary: var(--me-bg-subtle);
+  --background-secondary-alt: var(--me-bg-subtle);
+  --background-modifier-border: var(--me-border);
+  --background-modifier-border-hover: var(--me-border);
+  --background-modifier-border-focus: var(--me-accent);
+  --background-modifier-hover: rgba(110, 118, 129, 0.12);
+  --background-modifier-active-hover: rgba(110, 118, 129, 0.18);
+  --background-modifier-form-field: var(--me-bg);
+
+  --text-normal: var(--me-text);
+  --text-muted: var(--me-comment);
+  --text-faint: var(--me-line-number);
+  --text-on-accent: #ffffff;
+  --text-selection: var(--me-selection);
+  --text-highlight-bg: var(--me-search-match);
+  --text-highlight-bg-rgb: 250, 225, 125;
+
+  --caret-color: var(--me-caret);
+  --block-cursor-background: var(--me-selection);
+
+  --accent-h: 212;
+  --accent-s: 92%;
+  --accent-l: 44%;
+  --color-accent: var(--me-accent);
+  --color-accent-1: var(--me-caret);
+  --color-accent-2: var(--me-caret);
+  --interactive-accent: var(--me-caret);
+  --interactive-accent-hover: var(--me-accent);
+  --text-accent: var(--me-caret);
+  --text-accent-hover: var(--me-accent);
+  --link-color: var(--me-link);
+  --link-color-hover: var(--me-accent);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-color: var(--me-link);
+  --link-external-color-hover: var(--me-accent);
+  --link-external-decoration: underline;
+  --link-unresolved-color: var(--me-hl-invalid);
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: rgba(130, 7, 30, 0.35);
+
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-l: 6px;
+  --input-radius: 6px;
+  --tab-radius-active: 6px;
+  --modal-radius: 12px;
+
+  --font-text-size: 16px;
+  --line-height-normal: 1.6;
+  --file-line-width: 760px;
+  --file-margins: 40px 40px;
+  --p-spacing: 1rem;
+  --heading-spacing: 1.6em;
+  --heading-formatting: var(--text-faint);
+
+  --bold-modifier: 200;
+  --italic-color: inherit;
+  --italic-weight: inherit;
+
+  --hr-color: var(--me-hr);
+  --hr-thickness: 4px;
+
+  --list-marker-color: var(--me-hl-constant);
+  --list-marker-color-collapsed: var(--me-comment);
+  --list-indent: 2em;
+
+  --checkbox-color: var(--me-checkbox);
+  --checkbox-marker-color: #ffffff;
+  --checkbox-border-color: var(--me-checkbox-border);
+  --checkbox-color-hover: var(--me-accent);
+  --checkbox-radius: 2px;
+  --checkbox-size: 15px;
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--me-comment);
+
+  --tag-background: var(--me-tag-bg);
+  --tag-color: var(--me-tag-color);
+  --tag-radius: 2em;
+  --tag-size: 0.85em;
+  --tag-padding-x: 0.5em;
+  --tag-padding-y: 0.15em;
+
+  --embed-border-start: 4px solid var(--me-border);
+  --embed-border-left: var(--embed-border-start);
+  --embed-background: transparent;
+
+  --table-background: transparent;
+  --table-border-width: 1px;
+  --table-border-color: var(--me-border);
+  --table-header-background: transparent;
+  --table-header-color: var(--me-text);
+  --table-header-weight: 600;
+  --table-cell-vertical-alignment: top;
+  --table-line-height: 1.5;
+  --table-column-min-width: 4ch;
+
+  --indentation-guide-color: rgba(110, 118, 129, 0.22);
+  --indentation-guide-color-active: rgba(110, 118, 129, 0.45);
+  --indentation-guide-width: 1px;
+
+  --scrollbar-thumb-bg: rgba(110, 118, 129, 0.3);
+  --scrollbar-active-thumb-bg: rgba(110, 118, 129, 0.5);
+
+  --modal-background: var(--me-bg);
+  --modal-border-color: var(--me-border);
+  --prompt-border-color: var(--me-border);
+  --menu-background: var(--me-bg);
+  --menu-border-color: var(--me-border);
+  --popover-background: var(--me-bg);
+
+  --code-size: 0.9em;
+  --code-radius: 3px;
+  --code-border-width: 0px;
+  --code-border-color: transparent;
+  --code-white-space: pre-wrap;
+  --code-background: var(--me-lighter-bg); /* inline code only, see §4 */
+  --code-normal: var(--me-text);
+  --code-comment: var(--me-hl-comment);
+  --code-function: var(--me-hl-function);
+  --code-important: var(--me-hl-keyword);
+  --code-keyword: var(--me-hl-keyword);
+  --code-operator: var(--me-hl-keyword);
+  --code-property: var(--me-hl-property);
+  --code-punctuation: var(--me-hl-property);
+  --code-string: var(--me-hl-string);
+  --code-tag: var(--me-hl-tag);
+  --code-value: var(--me-hl-number);
+}
+
+/* --------------------------------------------------------------------------
+   3. Headings — MarkEdit: +5 / +3 / +1 px over a 15px body, "bolder", no rules
+   -------------------------------------------------------------------------- */
+
+body {
+  --h1-size: 1.33em;
+  --h2-size: 1.2em;
+  --h3-size: 1.07em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+
+  --h1-color: var(--me-heading);
+  --h2-color: var(--me-heading);
+  --h3-color: var(--me-heading);
+  --h4-color: var(--me-heading);
+  --h5-color: var(--me-heading);
+  --h6-color: var(--me-heading);
+
+  --h1-line-height: 1.35;
+  --h2-line-height: 1.35;
+  --h3-line-height: 1.4;
+  --h4-line-height: 1.5;
+  --h5-line-height: 1.5;
+  --h6-line-height: 1.5;
+
+  --inline-title-color: var(--me-heading);
+  --inline-title-weight: 700;
+}
+
+body.me-normal-headings {
+  --h1-size: 1.802em;
+  --h2-size: 1.602em;
+  --h3-size: 1.424em;
+  --h4-size: 1.266em;
+  --h5-size: 1.125em;
+  --h6-size: 1em;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header-1,
+.HyperMD-header-2,
+.HyperMD-header-3,
+.HyperMD-header-4,
+.HyperMD-header-5,
+.HyperMD-header-6,
+.cm-s-obsidian .cm-header {
+  color: var(--me-heading);
+  border: none;
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 { font-weight: var(--h1-weight); }
+.markdown-rendered h2,
+.HyperMD-header-2 { font-weight: var(--h2-weight); }
+.markdown-rendered h3,
+.HyperMD-header-3 { font-weight: var(--h3-weight); }
+.markdown-rendered h4,
+.HyperMD-header-4 { font-weight: var(--h4-weight); }
+
+/* Heading marks (##) stay faint, as in MarkEdit. */
+.cm-s-obsidian .cm-formatting-header,
+.markdown-rendered .heading-collapse-indicator {
+  color: var(--heading-formatting);
+}
+
+/* --------------------------------------------------------------------------
+   4. Code — inline code is a light tint, fenced blocks are white + 1px border
+   -------------------------------------------------------------------------- */
+
+/* Inline code keeps --code-background (the #6e77811a tint). */
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  border-radius: 3px;
+  padding: 0.15em 0.32em;
+  border: none;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Fenced blocks are a separate surface in MarkEdit: white with a hairline. */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-preview-code-block pre,
+.markdown-source-view.mod-cm6 .cm-preview-code-block {
+  background-color: var(--me-code-block-bg);
+  border: 1px solid var(--me-code-block-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.markdown-rendered pre code,
+.markdown-source-view.mod-cm6 .cm-preview-code-block pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: var(--code-size);
+  line-height: 1.55;
+}
+
+/* Live-preview fenced block background (Obsidian paints .HyperMD-codeblock-bg). */
+.cm-s-obsidian div.HyperMD-codeblock-bg,
+.cm-s-obsidian div.HyperMD-codeblock-begin-bg,
+.cm-s-obsidian div.HyperMD-codeblock-end-bg {
+  background-color: var(--me-code-block-bg);
+  border-color: var(--me-code-block-border);
+}
+
+/* Obsidian normally draws the fenced block's left/right hairline and the
+   rounded beginning/end on those bg divs. Since the block surface is now
+   white (same as the page), those hairlines vanish — so re-draw a full
+   rounded frame on the single line-decorated wrapper instead. */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  border-left: 1px solid var(--me-code-block-border) !important;
+  border-right: 1px solid var(--me-code-block-border) !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
+  border-top: 1px solid var(--me-code-block-border) !important;
+  border-top-left-radius: 6px !important;
+  border-top-right-radius: 6px !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end-bg {
+  border-bottom: 1px solid var(--me-code-block-border) !important;
+  border-bottom-left-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  color: var(--code-normal);
+}
+
+.markdown-source-view.mod-cm6 .code-block-flair,
+.markdown-rendered button.copy-code-button {
+  color: var(--me-flair);
+  background: transparent;
+  border: 1px solid var(--me-code-block-border);
+  border-radius: 6px;
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+}
+
+.markdown-rendered button.copy-code-button:hover,
+.markdown-source-view.mod-cm6 .code-block-flair:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* Italic comments — MarkEdit sets `{ tags.meta, tags.comment } → italic` */
+.cm-comment,
+.cm-meta,
+.markdown-rendered .token.comment,
+.markdown-rendered .token.prolog,
+.markdown-rendered .token.doctype,
+.markdown-rendered .token.cdata {
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   5. Blockquote — 4px accent bar on the left, content in base.green italic
+   -------------------------------------------------------------------------- */
+
+body {
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--me-quote-color);
+  --blockquote-background-color: transparent;
+  --blockquote-color: var(--me-quote-color);
+  --blockquote-font-style: italic;
+  --blockquote-size: inherit;
+}
+
+body.me-quote-plain {
+  --blockquote-color: var(--text-normal);
+  --blockquote-font-style: normal;
+}
+
+.markdown-rendered blockquote {
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  padding-inline-start: 1em;
+  padding-block: 0.1em;
+  margin-block: 1em;
+  margin-inline: 0;
+  background-color: var(--blockquote-background-color);
+  color: var(--blockquote-color);
+  font-style: var(--blockquote-font-style);
+}
+
+/* Live preview: Obsidian draws the bar with a ::before pseudo element. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote:before,
+.markdown-source-view.mod-cm6 .cm-blockquote-border:before {
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  color: var(--blockquote-color);
+  font-style: var(--blockquote-font-style);
+}
+
+.markdown-rendered blockquote p {
+  margin-block: 0.35em;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tables — hairline grid, no fill, GitHub geometry
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: auto;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: 6px 13px;
+  border: 1px solid var(--me-border);
+}
+
+.markdown-rendered th {
+  font-weight: 600;
+  text-align: start;
+}
+
+.markdown-rendered table tr:nth-child(2n) td {
+  background-color: transparent;
+}
+
+body.me-mono-table .markdown-rendered table {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+}
+
+/* --------------------------------------------------------------------------
+   7. Lists, tasks, rules, highlights
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: 2em;
+}
+
+.markdown-rendered li::marker {
+  color: var(--me-hl-constant);
+}
+
+.markdown-rendered hr {
+  border: none;
+  border-top: var(--hr-thickness) solid var(--hr-color);
+  margin-block: 1.8em;
+}
+
+/* Obsidian already strips the native appearance; we only restyle the box. */
+input[type="checkbox"].task-list-item-checkbox {
+  border-radius: 2px;
+  border: 1.5px solid var(--me-checkbox-border);
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+  background-color: var(--me-checkbox);
+  border-color: var(--me-checkbox);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: inherit;
+  border-radius: 2px;
+  padding: 0.05em 0.1em;
+}
+
+/* MarkEdit underlines links and keeps them dark navy. */
+.markdown-rendered a,
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url {
+  color: var(--link-color);
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-rendered a.external-link {
+  color: var(--link-external-color);
+}
+
+.markdown-rendered a:hover {
+  color: var(--link-color-hover);
+}
+
+.markdown-rendered a.external-link::after,
+.external-link::after {
+  display: none;
+}
+
+.markdown-rendered a.tag,
+.cm-s-obsidian .cm-hashtag {
+  border-radius: 2em;
+  padding: 0.1em 0.5em;
+  border: none;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   8. App chrome — keep it flat like GitHub's canvas
+   -------------------------------------------------------------------------- */
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--me-bg-subtle);
+}
+
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title,
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder-title {
+  border-radius: 6px;
+}
+
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--me-bg);
+  box-shadow: inset 0 1px 0 var(--me-border);
+}
+
+.workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+
+.titlebar,
+.workspace-ribbon,
+.status-bar {
+  background-color: var(--me-bg-subtle);
+  border-color: var(--me-border);
+}
+
+.status-bar {
+  border-top: 1px solid var(--me-border);
+}
+
+.workspace-ribbon {
+  border-inline-end: 1px solid var(--me-border);
+}
+
+.view-header {
+  background-color: var(--me-bg);
+  border-bottom: 1px solid var(--me-border);
+}
+
+.workspace-leaf-resize-handle {
+  background-color: transparent;
+}
+
+.workspace-leaf-resize-handle:hover {
+  background-color: var(--me-border);
+}
+
+/* Frontmatter / properties read like a small GitHub table. */
+.metadata-container {
+  background-color: var(--me-bg-subtle);
+  border: 1px solid var(--me-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.metadata-property-key {
+  color: var(--me-comment);
+  font-weight: 500;
+}
+
+/* Callouts inherit the quote bar geometry. */
+.callout {
+  border-radius: 6px;
+  border: 1px solid var(--me-border);
+  border-inline-start: 4px solid rgb(var(--callout-color));
+  background-color: transparent;
+  padding: 8px 14px;
+}
+
+/* Search & selection */
+.cm-s-obsidian .cm-searchMatch {
+  background-color: var(--me-search-match);
+  color: inherit;
+}
+
+.cm-s-obsidian .cm-selectionBackground,
+.markdown-rendered ::selection {
+  background-color: var(--me-selection);
+}
+
+/* Cursor: 2px with a soft radius, like MarkEdit's macOS Sonoma caret. */
+.cm-s-obsidian .cm-cursor {
+  border-left-width: 2px;
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Embeds & media
+   -------------------------------------------------------------------------- */
+
+.markdown-rendered img {
+  border-radius: 6px;
+}
+
+.markdown-embed {
+  border-inline-start: 4px solid var(--me-border);
+  padding-inline-start: 1em;
+}
+
+.markdown-embed-title {
+  color: var(--me-comment);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   10. Dark-mode odds and ends
+   -------------------------------------------------------------------------- */
+
+.theme-dark .workspace-tab-header.is-active {
+  background-color: var(--me-bg);
+}
+
+.theme-dark .markdown-rendered mark {
+  color: #1f2328;
+}
+
+.theme-dark .modal,
+.theme-dark .prompt {
+  border: 1px solid var(--me-border);
+}

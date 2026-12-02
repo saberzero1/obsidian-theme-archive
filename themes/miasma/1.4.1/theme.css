@@ -1,0 +1,812 @@
+/* @settings
+name: Miasma
+id: miasma-theme
+settings:
+  -
+    id: miasma-compact
+    title: Compact interface
+    description: Tighter spacing and smaller UI text for dense workspaces.
+    type: class-toggle
+    addCommand: true
+  -
+    id: miasma-reading-serif
+    title: Serif Reading view
+    description: Use a literary serif in Reading view. Editing view stays sans.
+    type: class-toggle
+  -
+    id: miasma-quiet-sidebar
+    title: Quiet sidebar
+    description: Dim inactive side docks so the note stays dominant.
+    type: class-toggle
+  -
+    id: miasma-note-width
+    title: Note width
+    description: Maximum line length for notes.
+    type: variable-number-slider
+    default: 740
+    min: 520
+    max: 1100
+    step: 20
+    format: px
+  -
+    id: miasma-window-frame
+    title: Framed workspaces
+    description: Stronger Hyprland-style borders and active window accents.
+    type: class-toggle
+    addCommand: true
+  -
+    id: miasma-still
+    title: Disable interface motion
+    description: Turn off Miasma's hover, reveal and focus animations.
+    type: class-toggle
+    addCommand: true
+*/
+
+/*
+ * Miasma for Obsidian
+ *
+ * Architecture: this theme is variable-first. Obsidian's own stylesheet reads
+ * semantic variables (--h1-color, --link-color, --tab-background, ...) for every
+ * surface and element. Setting those variables here means the app applies our
+ * palette through its normal cascade, instead of us fighting its selectors with
+ * overrides. Element rules are used only where Obsidian exposes no variable.
+ *
+ * Palette: Miasma by xero, shipped with Omarchy. Base colors are used verbatim
+ * from colors.toml; "-text" variants are lighter versions of the same hues so
+ * body copy meets WCAG AA on the dark surfaces.
+ */
+
+/* Palette tokens ---------------------------------------------------------- */
+
+body {
+  /* Surfaces */
+  --miasma-bg: #222;
+  --miasma-bg-alt: #191919;
+  --miasma-bg-deep: #121212;
+  --miasma-bg-raised: #2c2c2c;
+  --miasma-hover: #2d2d26;
+  --miasma-active: #353529;
+  --miasma-border: #36362f;
+  --miasma-border-strong: #4a4a3f;
+
+  /* Text */
+  --miasma-fg: #c2c2b0;
+  --miasma-fg-soft: #a3a394;
+  --miasma-fg-muted: #8a8a7e;
+  --miasma-fg-faint: #7f7f74;
+  --miasma-fg-on-accent: #12120f;
+
+  /* Accent — olive is for interactive intent, not decoration */
+  --miasma-olive: #78824b;
+  --miasma-olive-text: #a8b07a;
+
+  /* Gold — navigation and links only */
+  --miasma-gold: #c9a554;
+  --miasma-gold-bright: #e0c98a;
+
+  /* Status hues — each has one job */
+  --miasma-green: #5f875f;
+  --miasma-green-text: #93a97e;
+  --miasma-orange: #b36d43;
+  --miasma-orange-text: #d99b62;
+  --miasma-terracotta: #b74;
+  --miasma-red-text: #d79a70;
+  --miasma-brown: #463121;
+
+  /* Decorative / structural */
+  --miasma-muted: #666;
+
+  /* Type */
+  --miasma-serif: "Noto Serif", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+  --font-ui-theme: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", sans-serif;
+  --font-text-theme: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "Fira Code", "SFMono-Regular", consolas, "Liberation Mono", monospace;
+
+  /* Map the overrideable tokens onto the variables Obsidian actually reads */
+  --font-interface: var(--font-ui-theme);
+  --font-text: var(--font-text-theme);
+  --font-monospace: var(--font-monospace-theme);
+
+  /* Progressively enhanced by Style Settings; safe without the plugin */
+  --file-line-width: var(--miasma-note-width, 740px);
+
+  /* Shared scale */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 10px;
+  --radius-xl: 14px;
+
+  /* Motion: derived from the same easing used for Omarchy panel transitions */
+  --miasma-duration-fast: 120ms;
+  --miasma-duration: 180ms;
+  --miasma-duration-slow: 260ms;
+  --miasma-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Borders and focus are structural, not decorative */
+  --miasma-border-soft: color-mix(in srgb, var(--miasma-olive) 28%, transparent);
+  --miasma-focus: color-mix(in srgb, var(--miasma-gold) 70%, transparent);
+
+  /* App-wide motion tokens */
+  --anim-duration-fast: var(--miasma-duration-fast);
+  --anim-duration-moderate: var(--miasma-duration);
+  --anim-motion-smooth: var(--miasma-ease);
+}
+
+/* Semantic mapping -------------------------------------------------------- */
+
+body.theme-dark {
+  /* Base palette -------------------------------------------------------- */
+  --accent-h: 71;
+  --accent-s: 27%;
+  --accent-l: 40%;
+  --color-base-00: var(--miasma-bg-deep);
+  --color-base-05: var(--miasma-bg-alt);
+  --color-base-10: var(--miasma-bg);
+  --color-base-20: var(--miasma-bg-raised);
+  --color-base-25: #3a3a30;
+  --color-base-30: var(--miasma-border-strong);
+  --color-base-35: #55554a;
+  --color-base-40: #6f6f65;
+  --color-base-50: var(--miasma-fg-faint);
+  --color-base-60: var(--miasma-fg-muted);
+  --color-base-70: var(--miasma-fg);
+  --color-base-100: var(--miasma-fg);
+  --color-red: var(--miasma-red-text);
+  --color-orange: var(--miasma-orange-text);
+  --color-yellow: var(--miasma-orange-text);
+  --color-green: var(--miasma-green-text);
+  --color-cyan: var(--miasma-gold);
+  --color-blue: var(--miasma-olive-text);
+  --color-purple: #b59a72;
+  --color-pink: #c99c7a;
+
+  /* Icons and interactive chrome ---------------------------------------- */
+  --icon-color: var(--miasma-fg-soft);
+  --icon-color-hover: var(--miasma-gold);
+  --icon-color-active: var(--miasma-gold);
+  --icon-color-focus: var(--miasma-gold-bright);
+  --icon-color-focused: var(--miasma-gold-bright);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+  --icon-stroke: 1.9px;
+  --clickable-icon-radius: var(--radius-s);
+  --ribbon-width: 48px;
+  --divider-color: var(--miasma-border-strong);
+  --divider-color-hover: var(--miasma-gold);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --sidebar-tab-container-background: var(--miasma-bg-deep);
+
+  /* Surfaces ------------------------------------------------------------ */
+  --background-primary: var(--miasma-bg);
+  --background-primary-alt: var(--miasma-bg-alt);
+  --background-secondary: var(--miasma-bg-alt);
+  --background-secondary-alt: var(--miasma-bg-deep);
+  --background-modifier-border: var(--miasma-border);
+  --background-modifier-border-hover: var(--miasma-border-strong);
+  --background-modifier-border-focus: var(--miasma-olive);
+  --background-modifier-hover: color-mix(in srgb, var(--miasma-olive) 16%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--miasma-olive) 26%, transparent);
+  --background-modifier-form-field: var(--miasma-hover);
+  --background-modifier-form-field-hover: var(--miasma-active);
+  --background-modifier-box-shadow: rgb(0 0 0 / 45%);
+  --background-modifier-cover: rgb(10 10 8 / 84%);
+  --background-modifier-message: var(--miasma-bg-raised);
+  --background-modifier-success: color-mix(in srgb, var(--miasma-green) 22%, transparent);
+  --background-modifier-warning: color-mix(in srgb, var(--miasma-orange) 22%, transparent);
+  --background-modifier-error: color-mix(in srgb, var(--miasma-terracotta) 20%, transparent);
+  --background-modifier-warning-hover: color-mix(in srgb, var(--miasma-orange) 32%, transparent);
+  --background-modifier-error-hover: color-mix(in srgb, var(--miasma-terracotta) 30%, transparent);
+
+  /* Text and interaction ------------------------------------------------ */
+  --text-normal: var(--miasma-fg);
+  --text-muted: var(--miasma-fg-soft);
+  --text-faint: var(--miasma-fg-muted);
+  --text-on-accent: var(--miasma-fg-on-accent);
+  --text-on-accent-inverted: var(--miasma-fg);
+  --text-accent: var(--miasma-gold);
+  --text-accent-hover: var(--miasma-gold-bright);
+  --text-success: var(--miasma-green-text);
+  --text-warning: var(--miasma-orange-text);
+  --text-error: var(--miasma-red-text);
+  --text-selection: color-mix(in srgb, var(--miasma-olive) 42%, var(--miasma-bg));
+  --caret-color: var(--miasma-gold);
+  --interactive-normal: var(--miasma-hover);
+  --interactive-hover: var(--miasma-active);
+  --interactive-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --interactive-accent-hover: color-mix(in srgb, var(--miasma-olive) 84%, #fff);
+
+  /* Links ---------------------------------------------------------------- */
+  --link-color: var(--miasma-gold);
+  --link-color-hover: var(--miasma-gold-bright);
+  --link-weight: 400;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--miasma-gold);
+  --link-external-color-hover: var(--miasma-gold-bright);
+  --link-unresolved-color: var(--miasma-orange-text);
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-opacity: 0.95;
+
+  /* Headings ------------------------------------------------------------- */
+  --h1-color: var(--miasma-gold);
+  --h2-color: color-mix(in srgb, var(--miasma-gold) 55%, var(--miasma-fg));
+  --h3-color: var(--miasma-olive-text);
+  --h4-color: var(--miasma-fg-muted);
+  --h5-color: var(--miasma-fg-muted);
+  --h6-color: var(--miasma-fg-muted);
+  --h1-size: 1.75em;
+  --h2-size: 1.45em;
+  --h3-size: 1.22em;
+  --h4-size: 1.08em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --heading-spacing: 1.4em;
+  --inline-title-color: var(--miasma-gold);
+  --inline-title-size: 1.85em;
+  --inline-title-weight: 600;
+
+  /* Body rhythm ---------------------------------------------------------- */
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.35;
+  --p-spacing: 1em;
+  --p-spacing-empty: 0.5em;
+  --list-spacing: 0.35em;
+  --list-marker-color: var(--miasma-olive-text);
+  --list-marker-color-hover: var(--miasma-gold);
+  --hr-color: var(--miasma-border-strong);
+  --hr-thickness: 1px;
+
+  /* Code ----------------------------------------------------------------- */
+  --code-background: var(--miasma-bg-alt);
+  --code-normal: var(--miasma-fg);
+  --code-border-color: var(--miasma-border);
+  --code-border-width: 1px;
+  --code-radius: var(--radius-s);
+  --code-size: 0.9em;
+  --code-comment: var(--miasma-fg-faint);
+  --code-function: var(--miasma-olive-text);
+  --code-important: var(--miasma-gold);
+  --code-keyword: var(--miasma-red-text);
+  --code-operator: var(--miasma-fg-muted);
+  --code-property: var(--miasma-gold);
+  --code-punctuation: var(--miasma-fg-muted);
+  --code-string: var(--miasma-green-text);
+  --code-tag: var(--miasma-orange-text);
+  --code-value: var(--miasma-orange-text);
+
+  /* Tables --------------------------------------------------------------- */
+  --table-background: var(--miasma-bg-alt);
+  --table-border-width: 1px;
+  --table-border-color: var(--miasma-border);
+  --table-header-background: var(--miasma-hover);
+  --table-header-background-hover: var(--miasma-active);
+  --table-header-color: var(--miasma-gold);
+  --table-header-weight: 600;
+  --table-text-color: var(--miasma-fg);
+  --table-row-alt-background: color-mix(in srgb, var(--miasma-olive) 5%, transparent);
+  --table-row-background-hover: var(--background-modifier-hover);
+
+  /* Tags ----------------------------------------------------------------- */
+  --tag-color: var(--miasma-gold);
+  --tag-color-hover: var(--miasma-gold-bright);
+  --tag-background: color-mix(in srgb, var(--miasma-olive) 14%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--miasma-olive) 26%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--miasma-olive) 30%, transparent);
+  --tag-border-color-hover: var(--miasma-olive);
+  --tag-border-width: 1px;
+  --tag-radius: 999px;
+  --tag-size: 0.85em;
+
+  /* Quotes and callouts -------------------------------------------------- */
+  --blockquote-border-color: var(--miasma-olive);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--miasma-fg);
+  --blockquote-background-color: color-mix(in srgb, var(--miasma-olive) 8%, transparent);
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0.85;
+  --callout-radius: var(--radius-m);
+  --callout-title-weight: 600;
+  --callout-default: var(--miasma-olive-text);
+  --callout-info: var(--miasma-olive-text);
+  --callout-tip: var(--miasma-gold);
+  --callout-success: var(--miasma-green-text);
+  --callout-warning: var(--miasma-orange-text);
+  --callout-error: var(--miasma-red-text);
+  --callout-question: var(--miasma-gold);
+  --callout-quote: var(--miasma-fg-muted);
+  --callout-summary: var(--miasma-olive-text);
+  --callout-todo: var(--miasma-olive-text);
+  --callout-bug: var(--miasma-orange-text);
+  --callout-example: var(--miasma-gold);
+  --callout-fail: var(--miasma-red-text);
+
+  /* File explorer and docks ---------------------------------------------- */
+  --nav-item-color: var(--miasma-fg-soft);
+  --nav-item-color-hover: var(--miasma-fg);
+  --nav-item-color-active: var(--miasma-gold);
+  --nav-item-color-selected: var(--miasma-gold);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: color-mix(in srgb, var(--miasma-olive) 18%, transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--miasma-olive) 22%, transparent);
+  --nav-item-radius: var(--radius-s);
+  --nav-heading-color: var(--miasma-fg-faint);
+  --nav-heading-color-hover: var(--miasma-fg-muted);
+  --nav-heading-weight: 500;
+  --nav-tag-color: var(--miasma-gold);
+  --nav-tag-background: color-mix(in srgb, var(--miasma-olive) 16%, transparent);
+  --nav-indentation-guide-color: var(--miasma-border);
+
+  /* Tabs ----------------------------------------------------------------- */
+  --tab-container-background: var(--miasma-bg-deep);
+  --tab-background: var(--miasma-bg-alt);
+  --tab-background-hover: var(--miasma-hover);
+  --tab-background-active: var(--miasma-bg);
+  --tab-text-color: var(--miasma-fg-muted);
+  --tab-text-color-active: var(--miasma-fg);
+  --tab-text-color-focused: var(--miasma-fg-muted);
+  --tab-text-color-focused-active-current: var(--miasma-fg);
+  --tab-divider-color: var(--miasma-bg-deep);
+  --tab-outline-color: var(--miasma-border);
+  --tab-outline-color-hover: var(--miasma-border-strong);
+  --tab-outline-width: 1px;
+  --tab-inner-border-width: 1px;
+  --tab-inner-border-color: transparent;
+  --tab-inner-border-color-hover: var(--miasma-border-soft);
+  --tab-inner-border-color-active: color-mix(in srgb, var(--miasma-gold) 42%, transparent);
+  --tab-radius: var(--radius-s);
+  --tab-radius-active: var(--radius-s);
+
+  /* Properties frame ---------------------------------------------------- */
+  --metadata-border-width: 1px;
+  --metadata-border-color: var(--miasma-border);
+  --metadata-border-radius: var(--radius-m);
+  --metadata-divider-color: var(--miasma-border);
+  --metadata-divider-color-hover: var(--miasma-olive);
+
+  /* Ribbon, status bar, shells ------------------------------------------- */
+  --ribbon-background: var(--miasma-bg-deep);
+  --ribbon-background-collapsed: var(--miasma-bg-deep);
+  --titlebar-background: var(--miasma-bg-deep);
+  --titlebar-background-focused: var(--miasma-bg-deep);
+  --titlebar-text-color: var(--miasma-fg-muted);
+  --titlebar-text-color-focused: var(--miasma-fg);
+  --status-bar-background: var(--miasma-bg-deep);
+  --status-bar-text-color: var(--miasma-fg-soft);
+  --status-bar-border-color: var(--miasma-border);
+  --status-bar-font-size: 0.85em;
+  --modal-background: var(--miasma-bg);
+  --modal-border-color: var(--miasma-border-strong);
+  --modal-radius: var(--radius-l);
+  --modal-shadow: 0 18px 48px rgb(0 0 0 / 55%);
+
+  /* Scrollbars ----------------------------------------------------------- */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgb(120 130 75 / 30%);
+  --scrollbar-active-thumb-bg: rgb(201 165 84 / 45%);
+  --scrollbar-radius: 8px;
+  --scrollbar-width: 8px;
+  --scrollbar-height: 8px;
+  --scrollbar-border-width: 2px;
+
+  /* Forms ---------------------------------------------------------------- */
+  --input-focus-border-color: var(--miasma-olive);
+  --input-placeholder-color: var(--miasma-fg-faint);
+  --checkbox-color: var(--miasma-olive);
+  --checkbox-color-hover: var(--miasma-olive-text);
+  --checkbox-border-color: var(--miasma-border-strong);
+  --checkbox-border-color-hover: var(--miasma-olive);
+
+  /* Graph and Canvas ----------------------------------------------------- */
+  --graph-text: var(--miasma-fg-muted);
+  --graph-node: var(--miasma-olive);
+  --graph-node-focused: var(--miasma-gold);
+  --graph-node-tag: var(--miasma-green-text);
+  --graph-node-attachment: var(--miasma-orange-text);
+  --graph-node-unresolved: var(--miasma-orange-text);
+  --graph-line: var(--miasma-fg-faint);
+  --canvas-background: var(--miasma-bg-deep);
+  --canvas-color-1: var(--miasma-olive);
+  --canvas-color-2: var(--miasma-green);
+  --canvas-color-3: var(--miasma-gold);
+  --canvas-color-4: var(--miasma-orange);
+  --canvas-color-5: var(--miasma-terracotta);
+  --canvas-color-6: var(--miasma-brown);
+}
+
+/* Element rules — only where Obsidian exposes no variable ----------------- */
+
+/* Workspace frame: the center pane reads as a window on a dark desktop */
+.workspace-split.mod-root .workspace-leaf {
+  border: 1px solid var(--miasma-border);
+  border-radius: var(--radius-m);
+  background: var(--miasma-bg-alt);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--miasma-fg) 4%, transparent);
+}
+
+.workspace-split.mod-root .workspace-tab-header-container {
+  border-bottom: 1px solid var(--miasma-border-strong);
+}
+
+.workspace-tab-header {
+  position: relative;
+  transition:
+    background-color var(--miasma-duration) var(--miasma-ease),
+    color var(--miasma-duration) var(--miasma-ease),
+    border-color var(--miasma-duration) var(--miasma-ease),
+    transform var(--miasma-duration) var(--miasma-ease);
+}
+
+.workspace-tab-header:hover {
+  transform: translateY(-1px);
+}
+
+.workspace-tab-header.is-active {
+  animation: miasma-tab-in var(--miasma-duration) var(--miasma-ease) both;
+}
+
+/* Ribbon and dock actions: visible icons, clear active state */
+.workspace-ribbon {
+  border-inline-end: 1px solid var(--miasma-border);
+}
+
+.side-dock-ribbon-action,
+.workspace-drawer-vault-actions .clickable-icon {
+  position: relative;
+  color: var(--miasma-fg-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  opacity: 1;
+  transition:
+    background-color var(--miasma-duration) var(--miasma-ease),
+    border-color var(--miasma-duration) var(--miasma-ease),
+    color var(--miasma-duration) var(--miasma-ease),
+    transform var(--miasma-duration) var(--miasma-ease);
+}
+
+.side-dock-ribbon-action svg,
+.workspace-drawer-vault-actions .clickable-icon svg {
+  opacity: 1;
+  transition: transform var(--miasma-duration-fast) var(--miasma-ease);
+}
+
+.side-dock-ribbon-action:hover,
+.workspace-drawer-vault-actions .clickable-icon:hover {
+  color: var(--miasma-gold);
+  background: var(--background-modifier-hover);
+  border-color: var(--miasma-border-soft);
+}
+
+.side-dock-ribbon-action:hover svg,
+.workspace-drawer-vault-actions .clickable-icon:hover svg {
+  transform: scale(1.08);
+}
+
+.side-dock-ribbon-action.is-active {
+  color: var(--miasma-gold);
+  background: color-mix(in srgb, var(--miasma-olive) 18%, transparent);
+  border-color: color-mix(in srgb, var(--miasma-gold) 32%, transparent);
+}
+
+.side-dock-ribbon-action.is-active::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: -1px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--miasma-gold);
+  animation: miasma-bar-in var(--miasma-duration) var(--miasma-ease) both;
+}
+
+/* Settings icon: always legible, even at 16px */
+.workspace-drawer-vault-actions .clickable-icon:last-child {
+  background: color-mix(in srgb, var(--miasma-olive) 22%, transparent);
+  border-color: color-mix(in srgb, var(--miasma-gold) 42%, transparent);
+}
+
+.svg-icon.lucide-settings {
+  color: var(--miasma-gold-bright);
+  opacity: 1;
+  stroke-width: 2.1px;
+}
+
+/* Notes: quiet shapes, no decoration for its own sake */
+.markdown-preview-view {
+  animation: miasma-enter var(--miasma-duration-slow) var(--miasma-ease) both;
+}
+
+.markdown-preview-view h1 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--miasma-border-soft);
+}
+
+.markdown-preview-view h2 {
+  padding-inline-start: 0.6em;
+  border-inline-start: 2px solid var(--miasma-olive);
+}
+
+/* Interactive content */
+.markdown-preview-view a,
+.markdown-preview-view .internal-link,
+.tag {
+  transition:
+    color var(--miasma-duration-fast) var(--miasma-ease),
+    background-color var(--miasma-duration-fast) var(--miasma-ease),
+    border-color var(--miasma-duration-fast) var(--miasma-ease),
+    transform var(--miasma-duration-fast) var(--miasma-ease);
+}
+
+.markdown-preview-view a:hover,
+.markdown-preview-view .internal-link:hover {
+  text-underline-offset: 4px;
+}
+
+.tag:hover {
+  transform: translateY(-1px);
+}
+
+/* Callouts read as desktop notifications */
+.callout {
+  border-inline-start: 2px solid var(--callout-color, var(--miasma-olive));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--callout-color, var(--miasma-olive)) 14%, transparent);
+  animation: miasma-rise var(--miasma-duration-slow) var(--miasma-ease) both;
+  transition:
+    transform var(--miasma-duration) var(--miasma-ease),
+    box-shadow var(--miasma-duration) var(--miasma-ease);
+}
+
+.callout:hover {
+  transform: translateX(2px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--callout-color, var(--miasma-olive)) 30%, transparent);
+}
+
+.callout-title {
+  letter-spacing: 0.01em;
+}
+
+/* File tree: small directional motion */
+.nav-file-title,
+.nav-folder-title {
+  position: relative;
+  transition:
+    background-color var(--miasma-duration) var(--miasma-ease),
+    color var(--miasma-duration) var(--miasma-ease),
+    transform var(--miasma-duration) var(--miasma-ease);
+}
+
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  transform: translateX(2px);
+}
+
+.nav-file-title.is-active::before,
+.nav-file-title.is-selected::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--miasma-gold);
+}
+
+/* Status bar and overlays */
+.status-bar {
+  border-top: 1px solid var(--miasma-border-strong);
+}
+
+.status-bar-item {
+  transition:
+    background-color var(--miasma-duration) var(--miasma-ease),
+    color var(--miasma-duration) var(--miasma-ease);
+}
+
+.status-bar-item:hover {
+  background: var(--background-modifier-hover);
+  color: var(--miasma-fg);
+}
+
+.modal,
+.popover,
+.menu,
+.suggestion-container {
+  animation: miasma-pop var(--miasma-duration) var(--miasma-ease) both;
+  transform-origin: top center;
+}
+
+:focus-visible {
+  outline: 2px solid var(--miasma-focus);
+  outline-offset: 2px;
+}
+
+/* Active line has no semantic variable */
+/* stylelint-disable-next-line selector-class-pattern -- CodeMirror class name */
+.cm-activeLine {
+  background: color-mix(in srgb, var(--miasma-olive) 7%, transparent);
+}
+
+/* Motion primitives ------------------------------------------------------- */
+
+@keyframes miasma-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes miasma-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes miasma-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes miasma-tab-in {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes miasma-bar-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Optional modes ---------------------------------------------------------- */
+
+.miasma-reading-serif .markdown-reading-view {
+  --font-text: var(--miasma-serif);
+}
+
+.miasma-quiet-sidebar .workspace-sidedock {
+  opacity: 0.88;
+}
+
+.miasma-window-frame .workspace-split.mod-root .workspace-leaf {
+  border-color: color-mix(in srgb, var(--miasma-gold) 28%, var(--miasma-border));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--miasma-olive) 18%, transparent),
+    0 6px 20px rgb(0 0 0 / 24%);
+}
+
+.miasma-window-frame .workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 var(--miasma-gold);
+}
+
+.miasma-still {
+  --miasma-duration-fast: 0ms;
+  --miasma-duration: 0ms;
+  --miasma-duration-slow: 0ms;
+  --anim-duration-fast: 0ms;
+  --anim-duration-moderate: 0ms;
+}
+
+.miasma-compact {
+  --font-ui-small: 0.85em;
+  --font-ui-smaller: 0.8em;
+  --nav-item-size: 0.85em;
+  --tab-font-size: 0.85em;
+  --status-bar-font-size: 0.78em;
+  --p-spacing: 0.7em;
+  --list-spacing: 0.2em;
+  --heading-spacing: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --miasma-duration-fast: 0ms;
+    --miasma-duration: 0ms;
+    --miasma-duration-slow: 0ms;
+    --anim-duration-fast: 0ms;
+    --anim-duration-moderate: 0ms;
+  }
+}
+
+/* Print and PDF export ---------------------------------------------------- */
+
+/* Obsidian renders exports through @media print. The entrance animation can
+   still be at opacity 0 in that snapshot, and light UI text can end up on a
+   white page when backgrounds are not printed. Use paper and ink here only. */
+
+/* stylelint-disable declaration-no-important -- Print rules must beat app print styles */
+
+@media print {
+  body.theme-dark {
+    --miasma-bg: #fff;
+    --miasma-bg-alt: #fff;
+    --miasma-bg-deep: #fff;
+    --miasma-bg-raised: #fff;
+    --miasma-hover: #f4f4ee;
+    --miasma-active: #eaeade;
+    --miasma-border: #d8d8cc;
+    --miasma-border-strong: #b6b6a8;
+    --miasma-fg: #1f1f1a;
+    --miasma-fg-soft: #45453d;
+    --miasma-fg-muted: #5c5c52;
+    --miasma-fg-faint: #6f6f64;
+    --miasma-olive: #78824b;
+    --miasma-olive-text: #4d5729;
+    --miasma-gold: #7a5a16;
+    --miasma-gold-bright: #6b4d10;
+    --miasma-green-text: #3f6b3f;
+    --miasma-orange-text: #8a4b22;
+    --miasma-red-text: #9b4b32;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #1f1f1a !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .print,
+  .print .markdown-preview-view,
+  .print .markdown-reading-view,
+  .print .workspace-leaf {
+    background: #fff !important;
+    color: #1f1f1a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print .markdown-preview-view mark {
+    color: #1f1f1a !important;
+    background: #f3e6ae !important;
+  }
+
+  .print .markdown-preview-view h1,
+  .print .markdown-preview-view .inline-title {
+    color: #6b4d10 !important;
+  }
+
+  .print .markdown-preview-view h2 {
+    color: #4d5729 !important;
+  }
+}
+
+/* stylelint-enable declaration-no-important */

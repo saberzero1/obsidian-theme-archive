@@ -1,0 +1,696 @@
+/* MuYun 慕云 · v0.2.0
+   a snug theme for long-form reading, fast writing & quick navigation
+   三支柱：① 阅读舒适 ② 写作高效 ③ 快速定位
+   本版按《MuYun 设计文档 v0.3》落地 B1–B8 全部批次（2026-09-24）。
+   约定：优先改 CSS 变量；组件选择器集中在文件末尾，并注明为什么变量解决不了。
+   动效四纪律：≤200ms / 只动 opacity+transform / reduced-motion 全关 / Style Settings 可关。 */
+
+/* ============ Style Settings（装插件后可调） ============ */
+/* @settings
+name: MuYun 慕云
+id: muyun-theme
+settings:
+  - id: link-color
+    title: 链接颜色
+    type: variable-color
+    format: hex
+    default: '#93A5DE'
+  - id: bold-color
+    title: 加粗锚点色
+    type: variable-color
+    format: hex
+    default: '#DDC79C'
+  - id: muyun-width
+    title: 行宽三档
+    type: class-select
+    allowEmpty: false
+    default: muyun-width-40
+    options:
+      - label: 40rem（默认 · 验收档）
+        value: muyun-width-40
+      - label: 46rem（放宽档）
+        value: muyun-width-46
+      - label: 52rem（宽幅档）
+        value: muyun-width-52
+  - id: muyun-legacy-accent
+    title: 恢复 MuYun 灰紫（深色交互色）
+    type: class-toggle
+    default: false
+  - id: muyun-lite
+    title: 效率模式（一键关闭全部动效）
+    type: class-toggle
+    default: false
+  - id: muyun-speed-fast
+    title: 动效提速档
+    type: class-toggle
+    default: false
+  - id: muyun-no-hover
+    title: 关闭 hover 渐亮
+    type: class-toggle
+    default: false
+  - id: muyun-no-expand
+    title: 关闭文件夹展开动效
+    type: class-toggle
+    default: false
+  - id: muyun-no-pop
+    title: 关闭勾选弹入
+    type: class-toggle
+    default: false
+  - id: muyun-fx-stagger
+    title: 搜索结果级联入场（默认关）
+    type: class-toggle
+    default: false
+  - id: muyun-fx-breathe
+    title: 活动段呼吸边（默认关）
+    type: class-toggle
+    default: false
+  - id: muyun-h1-color
+    title: H1 标题色（深色基准，双态同值）
+    type: variable-color
+    format: hex
+    default: '#DDC79C'
+  - id: muyun-h2-color
+    title: H2 标题色（慕云紫）
+    type: variable-color
+    format: hex
+    default: '#525288'
+  - id: muyun-h3-color
+    title: H3 标题色（深色基准，双态同值）
+    type: variable-color
+    format: hex
+    default: '#93A5DE'
+  - id: inline-title-size
+    title: 内联标题字号
+    type: variable-number
+    format: 'em'
+    default: 2.0
+    min: 1.5
+    max: 2.6
+    step: 0.1
+  - id: p-spacing
+    title: 段落间距
+    type: variable-number
+    format: 'rem'
+    default: 0.9
+    min: 0.6
+    max: 1.4
+    step: 0.05
+  - id: muyun-contrast
+    title: 正文对比度（柔和 / 标准 / 扎实）
+    type: class-select
+    allowEmpty: false
+    default: muyun-contrast-standard
+    options:
+      - label: 柔和 Soft（约 8.5:1，更护眼）
+        value: muyun-contrast-soft
+      - label: 标准 Standard（默认 ≈10:1）
+        value: muyun-contrast-standard
+      - label: 扎实 Firm（约 12.5:1，更清晰）
+        value: muyun-contrast-firm
+  - id: muyun-no-stripe
+    title: 关闭 H2 路标条
+    type: class-toggle
+    default: false
+  - id: muyun-hnum
+    title: 标题自动编号（H1→1 / H2→1.1 / H3→1.1.1）
+    type: class-toggle
+    default: false
+  - id: muyun-zebra
+    title: 表格斑马纹（偶数行微底）
+    type: class-toggle
+    default: false
+  - id: muyun-imgcard
+    title: 图片圆角卡片
+    type: class-toggle
+    default: false
+  - id: muyun-tabcard
+    title: 标签页圆角卡片化
+    type: class-toggle
+    default: false
+  - id: muyun-lnum
+    title: 代码块行号（仅阅读视图）
+    type: class-toggle
+    default: false
+*/
+
+/* ============ 深色 ── 墨蓝纸 ============ */
+.theme-dark {
+	/* ① 阅读舒适：低刺激底色与正文（v0.3 护眼定稿值） */
+	--background-primary: #16161D;
+	--background-secondary: #1D1D27;
+	--text-normal: #C6C9D4;
+	--text-muted: #8A8FA3;
+	--text-faint: #565B6E;
+
+	/* ③ 快速定位：扫描锚点 */
+	--text-accent: #B1AAD8;
+	/* Q2 定稿：深色交互强调跟随全局 accentColor，主题不定义 --interactive-accent；
+	   Phase 2 前置：muyun-legacy-accent 开关可恢复旧灰紫 #4C3A99（见文件末尾） */
+	--link-color: #93A5DE;
+	--link-color-hover: var(--text-accent);
+	--bold-color: #DDC79C;
+	--text-selection: rgba(126, 138, 204, 0.22);
+	--muyun-h1-color: var(--bold-color);
+	--muyun-h2-color: #525288;
+	--muyun-h3-color: var(--link-color);
+
+	/* 派生锚（设计文档 §4 ◇ 值随批次落地） */
+	--muyun-border: rgba(255, 255, 255, 0.10);
+	--muyun-border-strong: rgba(255, 255, 255, 0.22);
+	--muyun-hover: rgba(255, 255, 255, 0.05);
+	--muyun-active-line: rgba(255, 255, 255, 0.045);
+	--background-modifier-border: var(--muyun-border);
+	--background-modifier-border-hover: var(--muyun-border-strong);
+	--background-modifier-border-focus: var(--text-accent);
+	--code-background: #1D1D27;
+	--text-highlight-bg: rgba(221, 199, 156, 0.22);
+	--tag-color: var(--text-accent);
+	--tag-background: rgba(177, 170, 216, 0.10);
+	--scrollbar-thumb-bg: rgba(255, 255, 255, 0.14);
+	--scrollbar-active-thumb-bg: var(--text-accent);
+
+	/* 图谱池色 */
+	--graph-line: rgba(255, 255, 255, 0.22);
+	--graph-node: #8A8FA3;
+	--graph-node-focused: #B1AAD8;
+	--graph-node-tag: #3F8566;
+	--graph-node-attachment: #A0644C;
+	--graph-node-unresolved: #565B6E;
+}
+
+/* ============ 浅色 ── 暖纸（Q4：晨光纸面） ============ */
+.theme-light {
+	--background-primary: #F7F4ED;
+	--background-secondary: #EFEBE3;
+	--text-normal: #3B3B44;
+	--text-muted: #6B6F80;
+	--text-faint: #A0A3B0;
+
+	--interactive-accent: #4A3A7E; /* Q2 仅涉深色；浅色随护眼包定稿为墨紫 */
+	--text-accent: #6760A6;
+	--link-color: #4A6CAB;
+	--link-color-hover: var(--text-accent);
+	--bold-color: #8A6A30;
+	--text-selection: rgba(88, 78, 150, 0.12);
+	--muyun-h1-color: var(--bold-color);
+	--muyun-h2-color: #525288;
+	--muyun-h3-color: var(--link-color);
+
+	--muyun-border: rgba(0, 0, 0, 0.10);
+	--muyun-border-strong: rgba(0, 0, 0, 0.22);
+	--muyun-hover: rgba(0, 0, 0, 0.05);
+	--muyun-active-line: rgba(0, 0, 0, 0.045);
+	--background-modifier-border: var(--muyun-border);
+	--background-modifier-border-hover: var(--muyun-border-strong);
+	--background-modifier-border-focus: var(--text-accent);
+	--code-background: #EFEBE3;
+	--text-highlight-bg: rgba(138, 106, 48, 0.14);
+	--tag-color: var(--text-accent);
+	--tag-background: rgba(103, 96, 166, 0.08);
+	--scrollbar-thumb-bg: rgba(0, 0, 0, 0.16);
+	--scrollbar-active-thumb-bg: var(--text-accent);
+
+	--graph-line: rgba(0, 0, 0, 0.22);
+	--graph-node: #6B6F80;
+	--graph-node-focused: #6760A6;
+	--graph-node-tag: #3F8566;
+	--graph-node-attachment: #A0644C;
+	--graph-node-unresolved: #A0A3B0;
+}
+
+/* ============ 两套主题共用（官方推荐放在 body 上） ============ */
+body {
+	/* ① 长文三件套 */
+	--file-line-width: 40rem;
+	--font-text-size: 16.5px;
+	--p-spacing: 0.9rem;
+
+	/* ③ 内联标题（Q5：2.0em 拉开层级） */
+	--inline-title-size: 2.0em;
+	--muyun-inline-gap: 0.6em;
+
+	/* B8 动效令牌（时长三档中的「标准」档） */
+	--muyun-d1: 120ms;
+	--muyun-d2: 160ms;
+	--muyun-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+	/* B6 缩进参考线 */
+	--indentation-guide: var(--muyun-border);
+	--indentation-guide-active: var(--muyun-border-strong);
+
+	--checkbox-radius: 3px;
+	--code-radius: 4px;
+}
+body.muyun-speed-fast { --muyun-d1: 80ms; --muyun-d2: 110ms; }
+body.muyun-width-46 { --file-line-width: 46rem; }
+body.muyun-width-52 { --file-line-width: 52rem; }
+
+/* ============ 组件覆盖（变量解决不了的才到这里，按批次分组） ============ */
+
+/* ── B1 标题系统（Q1：仅染 H1–H3；双渲染层成对书写；色值可经 Style Settings 覆盖） ── */
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 { color: var(--muyun-h1-color); }
+.markdown-preview-view h2,
+.markdown-source-view.mod-cm6 .HyperMD-header-2 { color: var(--muyun-h2-color); }
+.markdown-preview-view h3,
+.markdown-source-view.mod-cm6 .HyperMD-header-3 { color: var(--muyun-h3-color); }
+
+/* Q5：内联标题与 H1 拉开（字号走 --inline-title-size 变量；间距变量官方未提供，此处选择器） */
+.inline-title { margin-bottom: var(--muyun-inline-gap); }
+
+/* H1 下划线（双渲染层示范，v0.1 沿革） */
+.markdown-preview-view h1,
+.HyperMD-header-1 {
+	padding-bottom: 0.25em;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ⑦c H2 路标条（B7 新提案·已拍板）：极速滚动时色块先于文字被捕捉；muyun-no-stripe 可关；
+   与标题自动编号互斥（muyun-hnum 开启时自动收条，避免三层信息叠加） */
+body:not(.muyun-no-stripe):not(.muyun-hnum) .markdown-preview-view h2,
+body:not(.muyun-no-stripe):not(.muyun-hnum) .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+	border-left: 3px solid var(--muyun-h2-color);
+	padding-left: 10px;
+}
+
+/* ── B2 正文密度与低刺激（引用/表格走 --background-modifier-border，随深浅自适应） ── */
+blockquote {
+	border-left: 2px solid var(--muyun-border-strong);
+	padding: 0.05em 0 0.05em 1.05em;
+}
+
+/* ── B3 锚点色系（加粗=--bold-color / 高亮=--text-highlight-bg / 标签=--tag-* / 内链见下） ── */
+.internal-link.is-unresolved { opacity: 0.55; }
+
+/* ── B4 代码块与行内代码（语言角标已定：去掉，保持原生形态；--code-background/--code-radius 已在上方变量区） ── */
+
+/* ── B5 Callout 语义配色（决策三定稿 + B5 补议拍板：取自用户调色板来源池；danger 红系为唯一池外例外） ──
+   note/info/todo        → 200  档 #7375AE（蓝紫）
+   tip/hint/important
+   success/check/done    → B200 #3F8566（苔绿）
+   abstract/summary/
+   tldr/example          → 500  档 #525288（慕云紫）
+   question/help/faq     → A200 #A0644C（陶土，与 warning 同族）
+   warning/caution       → A200 #A0644C
+   danger/error/bug/
+   failure/missing       → #7E3232 暗红（2026-09-24 用户拍板选 C）
+   quote/cite            → 灰           */
+.theme-dark, .theme-light {
+	--callout-color-note: 115, 117, 174;
+	--callout-color-info: 115, 117, 174;
+	--callout-color-todo: 115, 117, 174;
+	--callout-color-tip: 63, 133, 102;
+	--callout-color-hint: 63, 133, 102;
+	--callout-color-important: 63, 133, 102;
+	--callout-color-success: 63, 133, 102;
+	--callout-color-check: 63, 133, 102;
+	--callout-color-done: 63, 133, 102;
+	--callout-color-abstract: 82, 82, 136;
+	--callout-color-summary: 82, 82, 136;
+	--callout-color-tldr: 82, 82, 136;
+	--callout-color-example: 82, 82, 136;
+	--callout-color-question: 160, 100, 76;
+	--callout-color-help: 160, 100, 76;
+	--callout-color-faq: 160, 100, 76;
+	--callout-color-warning: 160, 100, 76;
+	--callout-color-caution: 160, 100, 76;
+	--callout-color-attention: 160, 100, 76;
+	--callout-color-danger: 126, 50, 50;
+	--callout-color-error: 126, 50, 50;
+	--callout-color-bug: 126, 50, 50;
+	--callout-color-failure: 126, 50, 50;
+	--callout-color-missing: 126, 50, 50;
+	--callout-color-quote: 158, 158, 158;
+	--callout-color-cite: 158, 158, 158;
+}
+
+/* ── B6 编辑态收尾（活动行 / 缩进参考线 / 选中=--text-selection） ── */
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+	background-color: var(--muyun-active-line);
+}
+
+/* ── B7 导航界面 ── */
+
+/* 文件树三件套：文件夹字重 / 当前项左条+底色 / hover 渐亮 / 缩进引导线 */
+.nav-folder-title { font-weight: 600; }
+.nav-file-title, .nav-folder-title {
+	transition: background-color var(--muyun-d1) var(--muyun-ease), color var(--muyun-d1) var(--muyun-ease);
+}
+.nav-file-title:hover, .nav-folder-title:hover { background-color: var(--muyun-hover); }
+.nav-file-title.is-active, .nav-folder-title.is-active {
+	background-color: var(--muyun-hover);
+	box-shadow: inset 2px 0 0 var(--text-accent);
+}
+.nav-folder-children {
+	margin-left: 12px;
+	padding-left: 7px;
+	border-left: 1px solid var(--muyun-border-strong);
+}
+
+/* 父链高亮（B7-H3）：悬停深层文件 → 祖先文件夹逐级亮起；:has() 需 Chromium 105+，不支持则静默降级 */
+@supports selector(:has(*)) {
+	.nav-files-container .nav-folder:has(:hover) > .nav-folder-title {
+		color: var(--text-normal);
+		background-color: var(--muyun-hover);
+	}
+}
+
+/* 标签页栏：活动色条淡入（L4）/ 非活动降级 */
+.workspace-tab-header { position: relative; }
+.workspace-tab-header::after {
+	content: "";
+	position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--text-accent);
+	opacity: 0;
+	transition: opacity 0.15s var(--muyun-ease);
+}
+.workspace-tab-header.is-active::after { opacity: 1; }
+.workspace-tab-header-inner-title { transition: color var(--muyun-d1) var(--muyun-ease); }
+.workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title { color: var(--text-muted); }
+.workspace-tab-header:hover .workspace-tab-header-inner-title { color: var(--text-normal); }
+
+/* 大纲（B7；类名已按 Obsidian 树系统核对 .tree-item-self/-children + .is-active）：
+   引导线 + hover 渐亮 + 当前小节左条 + 层级点色（金/紫/蓝 = 标题色系） */
+.workspace-leaf-content[data-type="outline"] .tree-item-children {
+	margin-left: 12px;
+	padding-left: 6px;
+	border-left: 1px solid var(--muyun-border-strong);
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+	transition: background-color var(--muyun-d1) var(--muyun-ease), color var(--muyun-d1) var(--muyun-ease);
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover { background-color: var(--muyun-hover); }
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+	color: var(--text-normal);
+	font-weight: 600;
+	background-color: var(--muyun-hover);
+	box-shadow: inset 2px 0 0 var(--text-accent);
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--muyun-h1-color);
+	flex: none;
+	margin-right: 2px;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-children .tree-item-self::before { background: var(--muyun-h2-color); }
+.workspace-leaf-content[data-type="outline"] .tree-item-children .tree-item-children .tree-item-self::before { background: var(--muyun-h3-color); }
+
+/* 快速切换器 / 命令面板：键盘选中行左条（B7-⑨） */
+.suggestion-item {
+	transition: background-color var(--muyun-d1) var(--muyun-ease);
+}
+.suggestion-item.is-selected {
+	background-color: var(--muyun-hover);
+	box-shadow: inset 2px 0 0 var(--text-accent);
+}
+
+/* 搜索 / 反链：命中词高亮（区别 ==高亮==：同底色+加粗+圆角）/ 文件名加重 */
+.search-result-file-title { font-weight: 600; }
+.search-result-file-matched-text {
+	background-color: var(--text-highlight-bg);
+	color: var(--text-normal);
+	font-weight: 600;
+	border-radius: 2px;
+	padding: 0 2px;
+}
+
+/* 搜索框 / 提示框输入：focus 环（L6） */
+.prompt-input, .search-input-container input {
+	transition: border-color 0.15s var(--muyun-ease), box-shadow 0.15s var(--muyun-ease);
+}
+.prompt-input:focus, .search-input-container input:focus {
+	border-color: var(--text-accent);
+	box-shadow: 0 0 0 3px var(--text-highlight-bg);
+}
+
+/* 右键菜单：hover 渐亮 + 左条 */
+.menu-item {
+	transition: background-color var(--muyun-d1) var(--muyun-ease);
+}
+.menu-item:hover, .menu-item.selected {
+	background-color: var(--muyun-hover);
+	box-shadow: inset 2px 0 0 var(--text-accent);
+}
+
+/* 状态栏 */
+.status-bar { color: var(--text-muted); }
+.status-bar-item:hover { color: var(--text-normal); }
+
+/* 滚动条：加宽 + hover 变 accent（长文位置感锚点 ⑫） */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+	background-color: var(--scrollbar-thumb-bg);
+	border-radius: 5px;
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+	background-color: var(--text-accent);
+	background-clip: content-box;
+}
+
+/* 标签面板：色卡与正文标签同款（B3/⑬） */
+.tag-pane-tag {
+	transition: background-color var(--muyun-d1) var(--muyun-ease);
+}
+.tag-pane-tag:hover { background-color: var(--text-highlight-bg); }
+
+/* 提示气泡：淡入上浮（L7/⑪） */
+.tooltip { animation: muyun-fade var(--muyun-d1) var(--muyun-ease); }
+
+/* 折叠指示器：hover 变 accent（⑦e 完整折叠态类名待 Phase 3 实测后补） */
+.collapse-indicator:hover, .collapse-icon:hover { color: var(--text-accent); }
+
+/* 决策七（前置落地）：恢复 MuYun 灰紫 —— 覆盖 Q2 的「跟随全局」 */
+body.theme-dark.muyun-legacy-accent { --interactive-accent: #4C3A99; }
+
+/* ── B8 动效层（L=反馈型默认开；H4/H7 默认关；效率模式与 reduced-motion 一键全关） ── */
+
+/* L1 hover 渐亮（文件树/菜单/建议行/图标/大纲/标签面板已随各组定义 transition） */
+.clickable-icon, .tree-item-self {
+	transition: background-color var(--muyun-d1) var(--muyun-ease), color var(--muyun-d1) var(--muyun-ease);
+}
+body.muyun-no-hover .nav-file-title,
+body.muyun-no-hover .nav-folder-title,
+body.muyun-no-hover .menu-item,
+body.muyun-no-hover .suggestion-item,
+body.muyun-no-hover .clickable-icon,
+body.muyun-no-hover .tree-item-self { transition: none; }
+
+/* L2 文件夹展开：子项淡入下滑 */
+@keyframes muyun-slide-in {
+	from { opacity: 0; transform: translateY(-4px); }
+	to { opacity: 1; transform: none; }
+}
+.nav-folder-children { animation: muyun-slide-in var(--muyun-d2) var(--muyun-ease); }
+body.muyun-no-expand .nav-folder-children { animation: none; }
+
+/* L3 勾选弹入 */
+@keyframes muyun-pop {
+	from { transform: scale(0.6); }
+	to { transform: scale(1); }
+}
+input.task-list-item-checkbox:checked { animation: muyun-pop 0.15s var(--muyun-ease); }
+body.muyun-no-pop input.task-list-item-checkbox:checked { animation: none; }
+.theme-dark, .theme-light { --checkbox-color: var(--interactive-accent); --checkbox-color-hover: var(--interactive-accent); --checkbox-border-color: var(--text-faint); }
+
+/* L5 活动行过渡 */
+.markdown-source-view.mod-cm6 .cm-line.cm-active {
+	transition: background-color var(--muyun-d1) var(--muyun-ease);
+}
+
+/* L6 输入 focus 环过渡已随 B7 组定义 */
+
+/* L8 深浅切换全局过渡（保守子集；Phase 3 大文档性能实测，超标则只保留侧栏） */
+body, .workspace-tabs, .workspace-leaf-content, .nav-files-container, .status-bar {
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* H4 搜索结果级联（默认关；muyun-fx-stagger 开启；封顶前 12 项，40ms 错峰） */
+@keyframes muyun-fade-in {
+	from { opacity: 0; transform: translateY(-3px); }
+	to { opacity: 1; transform: none; }
+}
+body.muyun-fx-stagger .search-results-children .search-result {
+	animation: muyun-fade-in var(--muyun-d1) var(--muyun-ease) both;
+}
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(2) { animation-delay: 40ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(3) { animation-delay: 80ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(4) { animation-delay: 120ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(5) { animation-delay: 160ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(6) { animation-delay: 200ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(7) { animation-delay: 240ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(8) { animation-delay: 280ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(9) { animation-delay: 320ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(10) { animation-delay: 360ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(11) { animation-delay: 400ms; }
+body.muyun-fx-stagger .search-results-children .search-result:nth-child(12) { animation-delay: 440ms; }
+
+/* H7 活动段呼吸边（默认关；持续动画与低刺激原则冲突，仅供手动开启） */
+@keyframes muyun-breathe {
+	0%, 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+	50% { box-shadow: 0 0 0 4px var(--tag-background); }
+}
+body.muyun-fx-breathe .markdown-source-view.mod-cm6 .cm-line.cm-active {
+	animation: muyun-breathe 2.4s ease-in-out infinite;
+}
+
+/* ⑦e 折叠标题态（类名已核对：.collapse-indicator + .is-collapsed）：折叠行降透明 */
+.markdown-source-view.mod-cm6 .HyperMD-header { transition: opacity 0.15s var(--muyun-ease); }
+.markdown-source-view.mod-cm6 .HyperMD-header.is-collapsed { opacity: 0.45; }
+@supports selector(:has(*)) {
+	.markdown-source-view.mod-cm6 .HyperMD-header:has(.collapse-indicator.is-collapsed) { opacity: 0.45; }
+}
+
+/* H5 折叠段落平滑展开：终判——CM6 折叠靠移除行节点实现，非 CSS 状态切换，纯 CSS 无法动画；转配套插件候选（Phase 5+） */
+
+/* ── 一键全关：效率模式 + 系统减弱动态效果 ── */
+body.muyun-lite *, body.muyun-lite *::before, body.muyun-lite *::after {
+	transition: none !important;
+	animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ── v0.4 嵌入（transclusion ![[笔记]]）：左条 + 微底，标示「这是引来的内容」 ── */
+.markdown-embed {
+	border-left: 3px solid var(--text-accent);
+	background-color: var(--muyun-hover);
+	border-radius: 6px;
+	padding: 0.35em 0.85em;
+	margin: 0 0 0.9em;
+}
+.markdown-embed .markdown-embed-title { font-weight: 600; }
+.markdown-embed-link { color: var(--text-faint); }
+.markdown-embed-link:hover { color: var(--text-accent); }
+
+/* ── v0.4 表格 hover 行高亮：宽表横向扫行不丢线 ── */
+.markdown-preview-view tbody td { transition: background-color var(--muyun-d1) var(--muyun-ease); }
+.markdown-preview-view tbody tr:hover td { background-color: var(--muyun-hover); }
+
+/* ── v0.4 正文对比度三档（标准 = 不挂类；仅动 --text-normal，锚点色不变） ── */
+body.muyun-contrast-soft.theme-dark  { --text-normal: #AFB3C2; }
+body.muyun-contrast-firm.theme-dark  { --text-normal: #D6D8E0; }
+body.muyun-contrast-soft.theme-light { --text-normal: #55555F; }
+body.muyun-contrast-firm.theme-light { --text-normal: #2C2C33; }
+
+/* ── v0.4 PDF 导出 / 打印：强制纸底深字——暗色主题不再产出深底 PDF ── */
+@media print {
+	.theme-dark, .theme-light {
+		--background-primary: #ffffff;
+		--background-secondary: #ffffff;
+		--text-normal: #1F1F24;
+		--text-muted: #5A5A64;
+		--text-faint: #8A8A93;
+		--text-accent: #4A3A7E;
+		--interactive-accent: #4A3A7E;
+		--link-color: #2F5AA8;
+		--bold-color: #6B5200;
+		--text-highlight-bg: #FFF3C4;
+		--code-background: #F5F5F0;
+		--tag-background: #EFEBE3;
+		--muyun-hover: transparent;
+		--muyun-border: #D8D8D2;
+		--muyun-border-strong: #B8B8B0;
+		--background-modifier-border: #D8D8D2;
+	}
+	.markdown-preview-view tbody tr:hover td { background-color: transparent; }
+}
+
+/* ── v0.4 移动端 / 窄屏：行长自适应 + 密度收紧（Phase 3 窄窗口基线） ── */
+@media (max-width: 750px) {
+	body {
+		--file-line-width: min(40rem, 92vw);
+		--inline-title-size: 1.7em;
+		--p-spacing: 0.75rem;
+	}
+	.markdown-preview-view h2 { padding-left: 8px; }
+	.nav-folder-children { margin-left: 8px; padding-left: 5px; }
+}
+
+/* ── v0.5 锦上添花批（S1–S5，全部默认关，Style Settings 独立开关） ── */
+
+/* S1 表格斑马纹（打印态经 --muyun-hover:transparent 自动豁免） */
+body.muyun-zebra .markdown-rendered tbody tr:nth-child(even) td {
+	background-color: var(--muyun-hover);
+}
+
+/* S2 图片圆角卡片（表情与 UI 图标豁免） */
+body.muyun-imgcard .markdown-rendered img:not(.emoji) {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	padding: 6px;
+	background: var(--background-secondary);
+	box-sizing: border-box;
+}
+
+/* S3 标签页圆角卡片化（活动标签浮起为卡片；accent 下划线保留） */
+body.muyun-tabcard .workspace-tab-header {
+	border: 1px solid transparent;
+	border-radius: 8px 8px 0 0;
+}
+body.muyun-tabcard .workspace-tab-header:not(.is-active):hover {
+	background-color: var(--muyun-hover);
+}
+body.muyun-tabcard .workspace-tab-header.is-active {
+	background-color: var(--background-secondary);
+	border-color: var(--background-modifier-border);
+	border-bottom-color: var(--background-secondary);
+}
+body.muyun-tabcard .workspace-tab-header.is-active::after { left: 8px; right: 8px; }
+
+/* S4 标题自动编号（仅阅读视图：实时预览 CM6 虚拟化会数错行，刻意不实现；
+   内联标题与 H4 以下不参与；与路标条互斥见上方选择器） */
+body.muyun-hnum .markdown-preview-view { counter-reset: muyun-h1; }
+body.muyun-hnum .markdown-preview-view h1 {
+	counter-reset: muyun-h2;
+	counter-increment: muyun-h1;
+}
+body.muyun-hnum .markdown-preview-view h1::before {
+	content: counter(muyun-h1) ". ";
+	color: var(--text-faint);
+}
+body.muyun-hnum .markdown-preview-view h2 {
+	counter-reset: muyun-h3;
+	counter-increment: muyun-h2;
+}
+body.muyun-hnum .markdown-preview-view h2::before {
+	content: counter(muyun-h1) "." counter(muyun-h2) "  ";
+	color: var(--muyun-h2-color);
+	opacity: 0.75;
+}
+body.muyun-hnum .markdown-preview-view h3 {
+	counter-increment: muyun-h3;
+}
+body.muyun-hnum .markdown-preview-view h3::before {
+	content: counter(muyun-h1) "." counter(muyun-h2) "." counter(muyun-h3) "  ";
+	color: var(--muyun-h3-color);
+	opacity: 0.75;
+}
+
+/* S5 代码块行号（仅阅读视图；理由同 S4。空行是否带 .cl 随版本有差异，Phase 3 盯） */
+body.muyun-lnum .markdown-preview-view pre code { counter-reset: muyun-ln; }
+body.muyun-lnum .markdown-preview-view pre code .cl {
+	display: block;
+	padding-left: 3.4em;
+	position: relative;
+}
+body.muyun-lnum .markdown-preview-view pre code .cl::before {
+	counter-increment: muyun-ln;
+	content: counter(muyun-ln);
+	position: absolute;
+	left: 0;
+	width: 2.4em;
+	text-align: right;
+	color: var(--text-faint);
+	border-right: 1px solid var(--background-modifier-border);
+	margin-right: 0.8em;
+}
+
+/* 注：v0.1 的 .muyun-wide（50rem 宽幅档）已由「行宽三档」muyun-width-52 替代（Q3 定稿）。 */

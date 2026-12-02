@@ -1,0 +1,537 @@
+/*───────────────────────────────────────────────────────
+OBSIDIANOTION
+A Notion-inspired look and feel for Obsidian.
+
+Version 2.0 — rebuilt from scratch
+Author: Diego Eis
+
+Scope: colors, typography, content formatting (headings,
+paragraphs, properties/frontmatter), sidebar structure,
+borders and spacing. Deliberately does NOT reproduce
+Notion-specific widgets (colored tags, emoji covers, page
+icons, kanban/table chrome, etc.) — see README.
+
+Readme:
+https://github.com/diegoeis/obsidianotion
+────────────────────────────────────────────────────── */
+
+/* ======================================================
+   1. FOUNDATIONS — shared across light & dark
+   ====================================================== */
+
+.theme-light,
+.theme-dark {
+  /* Typography — Notion ships a tuned Inter ("NotionInter").
+     We fall back to the open Inter family + system stack. */
+  --font-text-theme: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-interface-theme: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-monospace-theme: "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  --font-text-size: 16px;
+  --line-height-normal: 1.5;
+  --line-height-tight: 1.3;
+
+  /* Notion's headings are heavy (700) with tightening negative
+     tracking at larger sizes — scaled down from the 40/64px
+     marketing tokens to sizes that read well inside a note. */
+  --h1-size: 1.875em;
+  --h1-weight: 700;
+  --h1-line-height: 1.2;
+
+  --h2-size: 1.5em;
+  --h2-weight: 700;
+  --h2-line-height: 1.25;
+
+  --h3-size: 1.25em;
+  --h3-weight: 700;
+  --h3-line-height: 1.3;
+
+  --h4-size: 1.1em;
+  --h4-weight: 600;
+  --h4-line-height: 1.35;
+
+  --h5-size: 1em;
+  --h5-weight: 600;
+  --h5-line-height: 1.4;
+
+  --h6-size: 0.9em;
+  --h6-weight: 600;
+  --h6-line-height: 1.4;
+
+  --heading-spacing: 2em;
+  --p-spacing: 1em;
+
+  /* Notion's shape language: 12px cards, 8px utility controls,
+     4px inputs. No pill radii inside the app chrome. */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+
+  --border-width: 1px;
+
+  /* Elevation stays "barely-there" — hairlines first, shadow
+     only for genuinely floating surfaces (modals, popovers). */
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-m: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-l: 0 12px 28px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  --input-radius: var(--radius-s);
+  --button-radius: var(--radius-m);
+}
+
+/* ======================================================
+   2. COLOR — LIGHT ("daylight" canvas)
+   ====================================================== */
+
+.theme-light {
+  --color-accent-hsl: 205, 100%, 43%;
+
+  /* Notion Blue — the one structural accent. Used for the
+     active/focus signal, links and the interactive accent. */
+  --interactive-accent: #0075de;
+  --interactive-accent-hover: #005bab;
+  --color-accent: #0075de;
+
+  --text-accent: #0075de;
+  --text-accent-hover: #005bab;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #0075de;
+
+  /* Surfaces — warm paper sidebar, white content canvas. */
+  --background-primary: #ffffff;
+  --background-primary-alt: #ffffff;
+  --background-secondary: #F9F8F7;
+  --background-secondary-alt: #efeeec;
+
+  --background-modifier-hover: rgba(0, 0, 0, 0.05);
+  --background-modifier-active-hover: rgba(0, 0, 0, 0.08);
+  --background-modifier-border: #e6e6e6;
+  --background-modifier-border-hover: #d9d9d9;
+  --background-modifier-border-focus: #0075de;
+  --background-modifier-error: #fef1f0;
+  --background-modifier-error-hover: #fce4e2;
+  --background-modifier-success: #e9f6ea;
+  --background-modifier-message: rgba(0, 0, 0, 0.9);
+  --background-modifier-form-field: #ffffff;
+
+  --interactive-normal: #ffffff;
+  --interactive-hover: #f6f5f4;
+
+  /* Text — Notion's real body ink sits at ~rgb(55,53,47); this
+     matches the design doc's ink-secondary almost exactly. */
+  --text-normal: #31302e;
+  --text-muted: #615d59;
+  --text-faint: #a39e98;
+  --text-error: #eb5757;
+  --text-success: #1aae39;
+  --text-warning: #dd5b00;
+  --text-selection: rgba(0, 117, 222, 0.16);
+  --text-highlight-bg: rgba(255, 212, 0, 0.32);
+  --caret-color: #0075de;
+
+  --divider-color: #e6e6e6;
+  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.13);
+  --scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.22);
+  --scrollbar-bg: transparent;
+}
+
+/* ======================================================
+   3. COLOR — DARK ("night" canvas)
+   ====================================================== */
+
+.theme-dark {
+  --color-accent-hsl: 205, 90%, 60%;
+
+  --interactive-accent: #4dabf7;
+  --interactive-accent-hover: #74c0fc;
+  --color-accent: #4dabf7;
+
+  --text-accent: #4dabf7;
+  --text-accent-hover: #74c0fc;
+  --text-on-accent: #0b0d12;
+  --text-on-accent-inverted: #4dabf7;
+
+  --background-primary: #1f1f1f;
+  --background-primary-alt: #1f1f1f;
+  --background-secondary: #191919;
+  --background-secondary-alt: #141414;
+
+  --background-modifier-hover: rgba(255, 255, 255, 0.055);
+  --background-modifier-active-hover: rgba(255, 255, 255, 0.09);
+  --background-modifier-border: #2c2c2c;
+  --background-modifier-border-hover: #3a3a3a;
+  --background-modifier-border-focus: #4dabf7;
+  --background-modifier-error: #3a2422;
+  --background-modifier-error-hover: #482a27;
+  --background-modifier-success: #1e3324;
+  --background-modifier-message: rgba(255, 255, 255, 0.9);
+  --background-modifier-form-field: #262626;
+
+  --interactive-normal: #2a2a2a;
+  --interactive-hover: #333333;
+
+  --text-normal: #e6e6e4;
+  --text-muted: #9b9a97;
+  --text-faint: #6e6d6a;
+  --text-error: #ff6b6b;
+  --text-success: #51cf66;
+  --text-warning: #ffa94d;
+  --text-selection: rgba(77, 171, 247, 0.24);
+  --text-highlight-bg: rgba(255, 212, 0, 0.24);
+  --caret-color: #4dabf7;
+
+  --divider-color: #2c2c2c;
+  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.13);
+  --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.22);
+  --scrollbar-bg: transparent;
+}
+
+/* ======================================================
+   4. TYPOGRAPHY — headings & paragraphs
+   ====================================================== */
+
+.markdown-source-view.mod-cm6 .cm-line,
+.markdown-preview-view p {
+  line-height: var(--line-height-normal);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.cm-header {
+  color: var(--text-normal);
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  letter-spacing: -0.02em;
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  letter-spacing: -0.015em;
+}
+
+/* Inline (H1) title at the top of every note — Notion treats
+   the page title as a bold headline, the same weight/size as an
+   H1 inside the body (not larger). */
+.inline-title {
+  font-weight: 700;
+  font-size: 1.875em;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text-normal);
+}
+
+.markdown-rendered p,
+.markdown-source-view p {
+  color: var(--text-normal);
+}
+
+.markdown-rendered strong {
+  font-weight: 600;
+}
+
+.markdown-rendered a,
+.cm-link,
+.cm-hmd-internal-link {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.markdown-rendered a:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+
+blockquote {
+  border-left: 3px solid var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+code,
+.cm-inline-code {
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+}
+
+pre {
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-m);
+  border: var(--border-width) solid var(--background-modifier-border);
+}
+
+hr {
+  border-color: var(--background-modifier-border);
+}
+
+/* ======================================================
+   5. PROPERTIES — YAML frontmatter panel
+   ====================================================== */
+
+.metadata-container {
+  --metadata-background: transparent;
+  --metadata-border-color: var(--background-modifier-border);
+  --metadata-border-width: 0 0 var(--border-width) 0;
+  --metadata-padding: 0 0 var(--size-4-4) 0;
+  --metadata-gap: var(--size-4-1);
+
+  --metadata-divider-color: transparent;
+  --metadata-divider-color-hover: var(--background-modifier-border);
+  --metadata-divider-color-focus: var(--background-modifier-border-focus);
+  --metadata-divider-width: 0;
+
+  --metadata-property-padding: var(--size-2-1) var(--size-4-1);
+  --metadata-property-radius: var(--radius-s);
+  --metadata-property-radius-hover: var(--radius-s);
+  --metadata-property-radius-focus: var(--radius-s);
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: var(--background-modifier-hover);
+  --metadata-property-background-active: var(--background-modifier-active-hover);
+
+  --metadata-label-font-size: 14px;
+  --metadata-label-font-weight: 400;
+  --metadata-label-text-color: rgb(125, 122, 117);
+  --metadata-label-text-color-hover: var(--text-normal);
+  --metadata-label-width: 8.5em;
+
+  --metadata-input-font-size: 14px;
+  --metadata-input-text-color: var(--text-normal);
+  --metadata-input-background: transparent;
+  --metadata-input-background-hover: transparent;
+  --metadata-input-background-active: transparent;
+
+  margin-bottom: var(--size-4-4);
+}
+
+/* Property "key" icons — Notion keeps them small, muted glyphs
+   sitting quietly to the left of the label, never decorative. */
+.metadata-property-icon {
+  color: var(--text-faint);
+}
+
+/* "+ Add property" — a quiet, low-emphasis affordance in Notion,
+   never bold/black like a real action. */
+.metadata-add-button {
+  color: var(--text-faint);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.metadata-add-button:hover {
+  color: var(--text-muted);
+}
+
+/* Our generic text-input styling (section 8) boxes every <input>,
+   but property key/value fields should read as plain inline text,
+   not form fields — Notion never boxes a property name or value.
+   The key/value fields are contenteditable divs, not <input>s, so
+   every variant is listed explicitly and forced with !important —
+   Obsidian's own default property styling also draws this border. */
+.metadata-property-key,
+.metadata-property-key-input,
+.metadata-property-value,
+.metadata-input-longtext,
+.metadata-input-text,
+.metadata-input-number,
+.metadata-property-key input,
+.metadata-property-value input,
+.metadata-property-value textarea,
+.metadata-container input,
+.metadata-container textarea {
+  border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.metadata-property-key:focus,
+.metadata-property-key-input:focus,
+.metadata-property-value:focus,
+.metadata-input-longtext:focus,
+.metadata-input-text:focus,
+.metadata-property-key input:focus,
+.metadata-property-value input:focus,
+.metadata-property-value textarea:focus,
+.metadata-container input:focus,
+.metadata-container textarea:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ======================================================
+   6. SIDEBAR — structure of the left navigation
+   ====================================================== */
+
+.workspace-split.mod-left-split .workspace-tabs,
+.workspace-split.mod-right-split .workspace-tabs {
+  background-color: var(--background-secondary);
+}
+
+.nav-header {
+  padding: var(--size-4-2) var(--size-4-2) var(--size-4-1);
+}
+
+.nav-buttons-container {
+  border-bottom: none;
+  padding-bottom: var(--size-4-1);
+}
+
+.nav-files-container,
+.nav-folder.mod-root > .nav-folder-children {
+  padding-top: var(--size-2-1);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-background-selected: var(--background-modifier-hover);
+  --nav-item-weight: var(--font-normal);
+  --nav-item-weight-hover: var(--font-normal);
+  --nav-item-weight-active: var(--font-normal);
+  border-radius: var(--radius-s);
+  padding: var(--size-2-2) var(--size-4-2);
+}
+
+.nav-folder-title.is-active {
+  --nav-item-background-selected: var(--background-modifier-hover);
+  font-weight: var(--font-medium);
+}
+
+.nav-file-title-content,
+.nav-folder-title-content {
+  font-size: var(--font-ui-small);
+}
+
+/* File explorer folder chevrons — quiet, low-contrast */
+.nav-folder-collapse-indicator {
+  color: var(--text-faint);
+}
+
+/* Section headings inside the sidebar (Files, Tags, etc.) */
+.nav-header + .tree-item-self,
+.tree-item-self.nav-folder-title.mod-root {
+  font-weight: var(--font-medium);
+}
+
+/* Workspace ribbon — the far-left icon rail */
+.workspace-ribbon {
+  background-color: var(--background-secondary);
+  border-right: none;
+}
+
+.side-dock-actions .side-dock-ribbon-action,
+.workspace-ribbon .clickable-icon {
+  color: var(--text-muted);
+}
+
+/* ======================================================
+   7. TABS
+   ====================================================== */
+
+.workspace-tab-header {
+  --tab-radius: var(--radius-s) var(--radius-s) 0 0;
+  --tab-background-active: var(--background-primary);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-font-weight: var(--font-normal);
+}
+
+.workspace-tab-header-container {
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+/* ======================================================
+   8. BUTTONS & INPUTS
+   ====================================================== */
+
+button:not(.clickable-icon),
+.button-default {
+  background-color: var(--interactive-normal);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--button-radius);
+  font-weight: var(--font-medium);
+  box-shadow: none;
+}
+
+button:not(.clickable-icon):hover {
+  background-color: var(--interactive-hover);
+}
+
+.mod-cta {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border: none;
+}
+
+.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea,
+.search-input-container input {
+  background-color: var(--background-modifier-form-field);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--input-radius);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 1px var(--background-modifier-border-focus);
+}
+
+input[type="checkbox"] {
+  border-radius: var(--radius-s);
+}
+
+/* ======================================================
+   9. SURFACES — modals, popovers, cards get the
+      "barely-there" elevation described in the design doc
+   ====================================================== */
+
+.modal {
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+  border: none;
+}
+
+.menu,
+.suggestion-container,
+.popover {
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-m);
+  border: var(--border-width) solid var(--background-modifier-border);
+}
+
+.callout {
+  border-radius: var(--radius-m);
+  border: var(--border-width) solid var(--background-modifier-border);
+}
+
+/* ======================================================
+   10. STATUS BAR & WINDOW CHROME
+   ====================================================== */
+
+.status-bar {
+  background-color: var(--background-secondary);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.titlebar {
+  background-color: var(--background-secondary);
+}

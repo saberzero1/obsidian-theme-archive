@@ -1,0 +1,947 @@
+/*
+ * JetBrains ThinkRail for Obsidian
+ *
+ * Palette, type scale, radii and spacing are taken from JetBrains/thinkrail
+ * (apps/web/src/themes/bundled/{dark,light}.theme.json, styles/tokens.css,
+ * styles/generated/typography.css). Names in comments (background, header, sidebar...)
+ * are ThinkRail's own palette roles.
+ *
+ * Fonts: ThinkRail uses Geist and JetBrains Mono. This theme does not bundle them; it uses
+ * them when they are installed on the system and falls back to system fonts otherwise.
+ */
+
+/* @settings
+name: JetBrains ThinkRail
+id: jetbrains-thinkrail
+settings:
+    -
+        id: tr-properties-lines
+        title: Property lines
+        description: A faint line from each property name to its value, or a background on every other row.
+        type: class-select
+        allowEmpty: false
+        default: tr-properties-no-lines
+        options:
+            -
+                label: Hide lines
+                value: tr-properties-no-lines
+            -
+                label: Solid lines
+                value: tr-properties-lines
+            -
+                label: Dotted lines
+                value: tr-properties-dotted
+            -
+                label: Zebra striping
+                value: tr-properties-zebra
+    -
+        id: tr-leader-gap
+        title: Property line gap
+        description: Space between the line and the name, and between the line and the value.
+        type: variable-number-slider
+        default: 2
+        min: 0
+        max: 16
+        step: 1
+        format: px
+*/
+
+/* ---------- Tokens shared by both schemes ---------- */
+body {
+  /* Shape: 2 / 4 / 6 / 8, nothing above 8 (tokens.css) */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-xl: 8px;
+
+  /* Type */
+  --font-interface-theme: "Geist Variable", Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-text-theme: "Geist Variable", Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-monospace-theme: "JetBrains Mono Variable", "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", monospace;
+  /* Obsidian writes --font-text-size inline on body (16px by default), which overrides this.
+     Set Settings > Appearance > Font size to 14 to match ThinkRail. */
+  --font-text-size: 14px;
+  --font-smallest: 10px;
+  --font-smaller: 11px;
+  --font-small: 12px;
+  --font-ui-smaller: 11px;
+  --font-ui-small: 12px;
+  --font-ui-medium: 13px;
+  --font-ui-large: 16px;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-weight: 400;
+  --bold-weight: 500;
+  --line-height-normal: 1.45;
+  --line-height-tight: 1.25;
+  --p-spacing: 8px;
+
+  /* Lists: 2px between items, 16px indent per level, markers in the text color (Markdown.tsx) */
+  --list-spacing: 2px;
+  --list-indent: 16px;
+  --list-indent-editing: 16px;
+  --list-indent-source: 16px;
+  --list-marker-color: var(--tr-text);
+
+  /* Headings: 24 / 20 / 18 / 16 / 14 / 12 semibold, compact leading; h6 uppercase */
+  --h1-size: 24px;
+  --h2-size: 20px;
+  --h3-size: 18px;
+  --h4-size: 16px;
+  --h5-size: 14px;
+  --h6-size: 12px;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.25;
+  --h4-line-height: 1.25;
+  --h5-line-height: 1.25;
+  --h6-line-height: 1.25;
+  --h6-variant: normal;
+  --heading-spacing: 1.5em;
+
+  /* Code */
+  /* ThinkRail pairs 13px code with 14px text. Keeping that 13:14 ratio in em makes code follow
+     the Font size setting and the size of whatever it sits in (headings, callouts). */
+  --code-size: calc(13em / 14);
+
+  /* Components */
+  --input-radius: 4px;
+  --input-height: 28px;
+  --nav-item-size: 13px;
+  --nav-item-weight: 400;
+  --tab-font-size: 14px;
+  --tab-font-weight: 400;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --file-line-width: 760px;
+  --scrollbar-bg: transparent;
+}
+
+/* ---------- Dark (ThinkRail "Dark") ---------- */
+.theme-dark {
+  color-scheme: dark;
+
+  --tr-background: #09090b;
+  --tr-header: #18181b;
+  --tr-content: #18181b;
+  --tr-sidebar: #101013;
+  --tr-input: #18181b;
+  --tr-elevated: #09090b;
+  --tr-hover: #27272a;
+  --tr-border: #27272a;
+  --tr-border-strong: #3f3f46;
+  --tr-text: #f4f4f5;
+  --tr-muted: #babac1;
+  --tr-hint: #71717a;
+  --tr-accent: #8dff4f;
+  --tr-accent-hover: #59d915;
+  --tr-accent-solid: #8dff4f;
+  --tr-on-accent: #0a0a0a;
+  --tr-info: #6ac8ff;
+  --tr-success: #41cb66;
+  --tr-danger: #ff4b75;
+  --tr-warning: #ffd54b;
+  --tr-selection: rgba(106, 200, 255, 0.15);
+
+  --tr-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --tr-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --tr-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.4);
+  --tr-overlay: rgba(0, 0, 0, 0.5);
+  --tr-sunken: rgba(0, 0, 0, 0.12);
+
+  /* syntax (dark.theme.json) */
+  --tr-syn-fg: #e6edf3;
+  --tr-syn-comment: #8b949e;
+  --tr-syn-keyword: #ff7b72;
+  --tr-syn-string: #a5d6ff;
+  --tr-syn-number: #79c0ff;
+  --tr-syn-function: #d2a8ff;
+  --tr-syn-type: #ffa657;
+  --tr-syn-tag: #7ee787;
+}
+
+/* ---------- Light (ThinkRail "Light") ---------- */
+.theme-light {
+  color-scheme: light;
+
+  --tr-background: #ffffff;
+  --tr-header: #f4f4f5;
+  --tr-content: #e4e4e7;
+  --tr-sidebar: #fafafa;
+  --tr-input: #f4f4f5;
+  --tr-elevated: #ffffff;
+  --tr-hover: #d4d4d8;
+  --tr-border: #e4e4e7;
+  --tr-border-strong: #d4d4d8;
+  --tr-text: #27272a;
+  --tr-muted: #52525b;
+  --tr-hint: #71717a;
+  --tr-accent: #2a7314;
+  --tr-accent-hover: #59d915;
+  --tr-accent-solid: #8dff4f;
+  --tr-on-accent: #000000;
+  --tr-info: #2265cf;
+  --tr-success: #167230;
+  --tr-danger: #d02533;
+  --tr-warning: #946300;
+  --tr-selection: rgba(107, 87, 255, 0.22);
+
+  --tr-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --tr-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --tr-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.14);
+  --tr-overlay: rgba(0, 0, 0, 0.5);
+  --tr-sunken: rgba(0, 0, 0, 0.05);
+
+  --tr-syn-fg: #24292f;
+  --tr-syn-comment: #6e7781;
+  --tr-syn-keyword: #cf222e;
+  --tr-syn-string: #0a3069;
+  --tr-syn-number: #0550ae;
+  --tr-syn-function: #8250df;
+  --tr-syn-type: #953800;
+  --tr-syn-tag: #116329;
+}
+
+/* ---------- Map ThinkRail roles onto Obsidian variables ---------- */
+.theme-dark,
+.theme-light {
+  /* Surfaces */
+  --background-primary: var(--tr-background);
+  --background-primary-alt: var(--tr-header);
+  --background-secondary: var(--tr-sidebar);
+  --background-secondary-alt: var(--tr-sidebar);
+  --background-modifier-hover: var(--tr-hover);
+  --background-modifier-active-hover: color-mix(in srgb, var(--tr-accent) 20%, transparent);
+  --background-modifier-border: var(--tr-border);
+  --background-modifier-border-hover: var(--tr-border-strong);
+  --background-modifier-border-focus: var(--tr-accent);
+  --background-modifier-error: var(--tr-danger);
+  --background-modifier-error-hover: var(--tr-danger);
+  --background-modifier-success: var(--tr-success);
+  --background-modifier-message: var(--tr-elevated);
+  --background-modifier-form-field: var(--tr-input);
+  --background-modifier-cover: var(--tr-overlay);
+
+  /* Interactive */
+  --interactive-normal: var(--tr-input);
+  --interactive-hover: var(--tr-hover);
+  --interactive-accent: var(--tr-accent-solid);
+  --interactive-accent-hover: var(--tr-accent-hover);
+
+  /* Text */
+  --text-normal: var(--tr-text);
+  --text-muted: var(--tr-muted);
+  --text-faint: var(--tr-hint);
+  --text-on-accent: var(--tr-on-accent);
+  --text-on-accent-inverted: var(--tr-on-accent);
+  --text-success: var(--tr-success);
+  --text-warning: var(--tr-warning);
+  --text-error: var(--tr-danger);
+  --text-accent: var(--tr-accent);
+  --text-accent-hover: var(--tr-accent-hover);
+  --text-selection: var(--tr-selection);
+  --text-highlight-bg: color-mix(in srgb, var(--tr-warning) 40%, transparent);
+  --caret-color: var(--tr-accent);
+
+  /* Named colors used by callouts, graph, etc. */
+  --color-red: var(--tr-danger);
+  --color-orange: var(--tr-warning);
+  --color-yellow: var(--tr-warning);
+  --color-green: var(--tr-success);
+  --color-cyan: var(--tr-info);
+  --color-blue: var(--tr-info);
+  --color-purple: var(--tr-syn-function);
+  --color-pink: var(--tr-danger);
+  --color-accent: var(--tr-accent-solid);
+  --color-accent-1: var(--tr-accent-solid);
+  --color-accent-2: var(--tr-accent-hover);
+
+  /* Headings: ThinkRail uses a single text color, hierarchy comes from size */
+  --h1-color: var(--tr-text);
+  --h2-color: var(--tr-text);
+  --h3-color: var(--tr-text);
+  --h4-color: var(--tr-text);
+  --h5-color: var(--tr-text);
+  --h6-color: var(--tr-muted);
+  --bold-color: var(--tr-text);
+  --italic-color: var(--tr-text);
+
+  /* Links: ThinkRail's chat Markdown colors links with the accent and underlines them */
+  --link-color: var(--tr-accent);
+  --link-color-hover: var(--tr-accent);
+  --link-external-color: var(--tr-accent);
+  --link-external-color-hover: var(--tr-accent);
+  --link-unresolved-color: var(--tr-accent);
+  --link-unresolved-opacity: 0.6;
+
+  /* Code */
+  --code-background: var(--tr-elevated);
+  --code-normal: var(--tr-syn-fg);
+  --code-comment: var(--tr-syn-comment);
+  --code-function: var(--tr-syn-function);
+  --code-important: var(--tr-syn-type);
+  --code-keyword: var(--tr-syn-keyword);
+  --code-operator: var(--tr-syn-keyword);
+  --code-property: var(--tr-syn-number);
+  --code-punctuation: var(--tr-syn-fg);
+  --code-string: var(--tr-syn-string);
+  --code-tag: var(--tr-syn-tag);
+  --code-value: var(--tr-syn-number);
+
+  /* Blockquote */
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color: color-mix(in srgb, var(--tr-accent) 40%, transparent);
+  --blockquote-color: var(--tr-muted);
+  --blockquote-background-color: transparent;
+
+  /* Rules, tables */
+  --hr-color: var(--tr-border);
+  --table-border-color: var(--tr-border);
+  --table-header-background: var(--tr-header);
+  --table-header-background-hover: var(--tr-hover);
+  --table-header-weight: 600;
+  --table-header-color: var(--tr-text);
+  --table-row-background-hover: var(--tr-hover);
+
+  /* Tags: primary-subtle tint */
+  --tag-color: var(--tr-accent);
+  --tag-color-hover: var(--tr-accent);
+  --tag-background: color-mix(in srgb, var(--tr-accent) 10%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--tr-accent) 20%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--tr-accent) 40%, transparent);
+  --tag-border-color-hover: var(--tr-accent);
+  --tag-border-width: 1px;
+  --tag-radius: 4px;
+  --tag-size: 12px;
+  --tag-padding-x: 0.5em;
+  --tag-padding-y: 0.1em;
+
+  /* Checkbox */
+  --checkbox-radius: 4px;
+  --checkbox-color: var(--tr-accent-solid);
+  --checkbox-color-hover: var(--tr-accent-hover);
+  --checkbox-marker-color: var(--tr-on-accent);
+  --checkbox-border-color: var(--tr-border-strong);
+  --checkbox-border-color-hover: var(--tr-hint);
+
+  /* Navigation / file explorer */
+  --nav-item-color: var(--tr-muted);
+  --nav-item-color-hover: var(--tr-text);
+  --nav-item-color-active: var(--tr-text);
+  --nav-item-color-selected: var(--tr-text);
+  --nav-item-color-highlighted: var(--tr-accent);
+  --nav-item-background-hover: var(--tr-hover);
+  --nav-item-background-active: var(--tr-hover);
+  --nav-item-background-selected: var(--tr-hover);
+  --nav-indentation-guide-color: var(--tr-border);
+  --nav-collapse-icon-color: var(--tr-hint);
+  --nav-collapse-icon-color-collapsed: var(--tr-hint);
+  --nav-heading-color: var(--tr-muted);
+  --nav-heading-color-hover: var(--tr-text);
+
+  /* Tabs: strip sits on the workspace color, active tab is a flat raised chip */
+  --tab-container-background: var(--tr-background);
+  --tab-background-active: var(--tr-hover);
+  --tab-text-color: var(--tr-muted);
+  --tab-text-color-active: var(--tr-text);
+  --tab-text-color-focused: var(--tr-muted);
+  --tab-text-color-focused-active: var(--tr-text);
+  --tab-text-color-focused-active-current: var(--tr-text);
+  --tab-divider-color: var(--tr-border-strong);
+  --tab-outline-color: var(--tr-border-strong);
+  --tab-outline-width: 1px;
+  --tab-curve: 0;
+  /* The tab itself carries the hover and active fill, so the inner element stays transparent */
+  --tab-inner-background-hover: transparent;
+  --tab-inner-background-active: transparent;
+
+  /* Window chrome */
+  --titlebar-background: var(--tr-background);
+  --titlebar-background-focused: var(--tr-background);
+  --titlebar-text-color: var(--tr-muted);
+  --titlebar-text-color-focused: var(--tr-text);
+  --ribbon-background: var(--tr-sidebar);
+  --ribbon-background-collapsed: var(--tr-background);
+  --status-bar-background: var(--tr-sidebar);
+  --status-bar-border-color: var(--tr-border);
+  --status-bar-text-color: var(--tr-hint);
+  --divider-color: var(--tr-border);
+  --divider-color-hover: var(--tr-accent);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --icon-color: var(--tr-muted);
+  --icon-color-hover: var(--tr-text);
+  --icon-color-active: var(--tr-accent);
+  --icon-color-focused: var(--tr-text);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+  --indentation-guide-color: var(--tr-border);
+  --indentation-guide-color-active: var(--tr-border-strong);
+
+  /* Overlays */
+  --modal-background: var(--tr-elevated);
+  --modal-border-color: var(--tr-border-strong);
+  --modal-radius: 8px;
+  --prompt-border-width: 0;
+  --shadow-s: var(--tr-shadow-sm);
+  --shadow-l: var(--tr-shadow-lg);
+
+  /* Scrollbars (thin 6px, thumb only visible on hover; global.css) */
+  --scrollbar-thumb-bg: transparent;
+  --scrollbar-active-thumb-bg: var(--tr-border-strong);
+}
+
+/* ---------- Layout and surfaces ---------- */
+.app-container,
+.horizontal-main-container,
+.workspace {
+  background-color: var(--tr-background);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+}
+
+/* Sidebar: its own recessed tone, separated by a hairline, no gradients */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--tr-sidebar);
+}
+.workspace-ribbon.mod-left,
+.workspace-ribbon.mod-right {
+  border-color: var(--tr-border);
+}
+.workspace-tab-header-container,
+.workspace-tabs .workspace-tab-header-container {
+  border-bottom: 1px solid var(--tr-border);
+}
+.workspace-leaf-content[data-type="markdown"] .view-header {
+  background-color: var(--tr-background);
+  border-bottom: 1px solid var(--tr-border);
+}
+.view-header-title {
+  font-weight: 500;
+}
+
+/*
+ * Tabs, from ThinkRail's workbenchTabs.tsx: a strip (Obsidian's default row height) on the workspace color with a
+ * strong bottom border; square tabs 96-192px wide with a strong right border and muted text;
+ * the active tab gets the hover fill, normal text and a 2px rounded accent bar along the bottom.
+ * The close button is hidden until the tab is hovered.
+ * Scoped to .mod-root so the icon-only sidebar tab headers keep Obsidian's layout.
+ */
+.workspace-tab-header-container {
+  padding: 0;
+  border-bottom: 1px solid var(--tr-border-strong);
+}
+.mod-root .workspace-tab-header-container {
+  background-color: var(--tr-background);
+}
+.mod-root .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+}
+.mod-root .workspace-tab-header {
+  position: relative;
+  height: 100%;
+  min-width: 96px;
+  max-width: 192px;
+  padding: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--tr-border-strong);
+  background: transparent;
+  box-shadow: none;
+  color: var(--tr-muted);
+}
+.mod-root .workspace-tab-header::before,
+.mod-root .workspace-tab-header::after,
+.mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--tr-accent);
+  pointer-events: none;
+}
+.mod-root .workspace-tab-header.is-active {
+  background-color: var(--tr-hover);
+  color: var(--tr-text);
+}
+.mod-root .workspace-tab-header:not(.is-active):hover {
+  background-color: transparent;
+  color: var(--tr-text);
+}
+.mod-root .workspace-tab-header-inner {
+  gap: 4px;
+  padding: 0 4px 0 8px;
+  border-radius: 0;
+}
+.mod-root .workspace-tab-header-inner-title {
+  font-size: 14px;
+  font-weight: 400;
+}
+.mod-root .workspace-tab-header-inner-close-button {
+  padding: 2px;
+  border-radius: var(--radius-s);
+  opacity: 0;
+}
+.mod-root .workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+.mod-root .workspace-tab-header-inner-close-button:focus-visible {
+  opacity: 1;
+}
+.mod-root .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--tr-hover);
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--tr-border-strong);
+}
+.mod-root .workspace-tab-header:focus-visible {
+  outline: 2px solid var(--tr-accent);
+  outline-offset: -2px;
+}
+/* New-tab and tab-list buttons: square. The last tab's right border already divides them. */
+.mod-root .workspace-tab-header-new-tab .clickable-icon,
+.mod-root .workspace-tab-header-tab-list .clickable-icon {
+  border-radius: 0;
+}
+
+/* File explorer rows: 22px dense rows */
+.mod-root .nav-file-title,
+.mod-root .nav-folder-title {
+  border-radius: var(--radius-s);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+.mod-root .nav-file-title.is-active,
+.mod-root .nav-file-title.is-active:hover {
+  background-color: var(--tr-hover);
+  color: var(--tr-text);
+  box-shadow: inset 2px 0 0 var(--tr-accent);
+}
+
+/* Sidebar icon tabs: keep Obsidian's sizing, flat hover and accent-colored active icon */
+.mod-left-split .workspace-tab-header,
+.mod-right-split .workspace-tab-header {
+  border-radius: var(--radius-s);
+}
+.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--tr-accent);
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-s);
+}
+:hover::-webkit-scrollbar-thumb {
+  background-color: var(--tr-border-strong);
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--tr-muted);
+}
+
+/* ---------- Buttons and inputs ---------- */
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning) {
+  background-color: var(--tr-input);
+  border: 1px solid var(--tr-border);
+  box-shadow: none;
+  border-radius: var(--radius-s);
+}
+button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):hover {
+  background-color: var(--tr-hover);
+  border-color: var(--tr-border-strong);
+  box-shadow: none;
+}
+button.mod-cta {
+  background-color: var(--tr-accent-solid);
+  color: var(--tr-on-accent);
+  border: 1px solid transparent;
+  box-shadow: none;
+  font-weight: 500;
+}
+button.mod-cta:hover {
+  background-color: var(--tr-accent-hover);
+  box-shadow: none;
+}
+button.mod-warning {
+  background-color: var(--tr-danger);
+  color: #ffffff;
+  box-shadow: none;
+}
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select,
+.dropdown {
+  background-color: var(--tr-input);
+  border: 1px solid var(--tr-border);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus,
+.dropdown:focus {
+  border-color: var(--tr-accent);
+  box-shadow: 0 0 0 1px var(--tr-accent);
+}
+
+/* Properties (frontmatter): inputs inside them are bare text, so undo the form-field styling above */
+.metadata-container input,
+.metadata-container input:hover,
+.metadata-container input:focus,
+.metadata-container input:active,
+.metadata-container textarea,
+.metadata-container textarea:focus {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+/* Name and value are top aligned; long values wrap onto new lines. The name is an <input>,
+   which cannot wrap, so a long name is cut off with an ellipsis. */
+.metadata-property-value {
+  align-items: flex-start;
+}
+.metadata-input-longtext {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Experiment: a faint leader line from the end of the name to the start of the value, so it is
+ * easy to see which name a value belongs to. The name input shrinks to its text (field-sizing),
+ * and a ::after fills the rest of the name column. It is baseline aligned, so the line sits at
+ * the bottom of the text. --tr-leader-gap (default 2px, set by the Style Settings slider) is the
+ * space on each side of the line; the name input's own right padding is removed so both sides match.
+ * Off by default, which keeps Obsidian's layout. The Style Settings option "Property lines" adds
+ * .tr-properties-lines (solid) or .tr-properties-dotted to body to turn it on; without the plugin
+ * no class is set and the lines stay off.
+ */
+body:is(.tr-properties-lines, .tr-properties-dotted) input.metadata-property-key-input {
+  field-sizing: content;
+  align-self: baseline;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline-end: 0;
+}
+body:is(.tr-properties-lines, .tr-properties-dotted) .metadata-property-key::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: baseline;
+  height: 0;
+  margin-inline: var(--tr-leader-gap, 2px);
+  border-bottom: 1px solid var(--tr-border-strong);
+}
+body.tr-properties-dotted .metadata-property-key::after {
+  border-bottom-style: dotted;
+}
+body:is(.tr-properties-lines, .tr-properties-dotted) .metadata-property-value .metadata-input-longtext {
+  padding-inline-start: var(--tr-leader-gap, 2px);
+}
+
+/* Zebra striping: every other property row gets a background across the whole row, as in
+   ThinkRail's markdown tables (even rows use its "sunken" tint). No line, no gaps between rows. */
+body.tr-properties-zebra .metadata-properties {
+  gap: 0;
+}
+body.tr-properties-zebra .metadata-property:nth-child(even) {
+  background-color: var(--tr-sunken);
+}
+/* Toggles */
+.checkbox-container {
+  background-color: var(--tr-border-strong);
+}
+.checkbox-container.is-enabled {
+  background-color: var(--tr-accent-solid);
+}
+.checkbox-container.is-enabled:after {
+  background-color: var(--tr-on-accent);
+}
+
+/* ---------- Menus, popovers, modals: flat elevated surfaces ---------- */
+.menu,
+.suggestion-container,
+.popover,
+.tooltip,
+.notice {
+  background-color: var(--tr-elevated);
+  border: 1px solid var(--tr-border-strong);
+  border-radius: var(--radius-m);
+  box-shadow: var(--tr-shadow-md);
+  color: var(--tr-text);
+}
+/* The arrow is a separate element the border cannot wrap, so drop it for a flat tooltip */
+.tooltip .tooltip-arrow {
+  display: none;
+}
+.menu-item {
+  border-radius: var(--radius-s);
+}
+.menu-item.selected:not(.is-disabled),
+.menu-item:hover:not(.is-disabled) {
+  background-color: var(--tr-hover);
+}
+.suggestion-item.is-selected {
+  background-color: var(--tr-hover);
+  border-radius: var(--radius-s);
+}
+.modal {
+  border-radius: var(--radius-l);
+  box-shadow: var(--tr-shadow-lg);
+}
+.modal-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.prompt {
+  border-radius: var(--radius-l);
+  box-shadow: var(--tr-shadow-lg);
+}
+/* Command palette footer (the key hints): a hairline above it */
+.prompt-instructions {
+  border-top: 1px solid var(--tr-border);
+}
+
+/* Command palette input: keeps the form-field fill, but with square corners, no border and no
+   focus ring. Obsidian's own hairline stays under the input. */
+.prompt input.prompt-input,
+.prompt input.prompt-input:hover,
+.prompt input.prompt-input:focus,
+.prompt input.prompt-input:focus-visible {
+  background-color: var(--tr-input);
+  border: 0;
+  border-bottom: var(--border-width) solid var(--background-secondary);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- Reading and editing ---------- */
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  line-height: 1.45;
+}
+
+/* h6 is an uppercase eyebrow with wide tracking (typography.css) */
+.markdown-rendered h6,
+.HyperMD-header-6 {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/*
+ * Code, from ThinkRail's chat Markdown renderer: inline code has 2px corners and 2px 4px padding;
+ * fences have 4px corners and 8px padding; neither has a border. Both are filled with the
+ * "elevated" color, as in ThinkRail. That equals the page color in both bundled themes, so the
+ * fill is not visible against the page.
+ */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--tr-elevated);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.markdown-rendered pre {
+  background-color: var(--tr-elevated);
+  border: 0;
+  border-radius: var(--radius-s);
+  padding: 8px;
+}
+.markdown-rendered pre code {
+  background: none;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/* Blockquote, from ThinkRail's MarkdownPreview: 2px accent-40% rule, 12px indent, muted text, 12px margins */
+.markdown-rendered blockquote {
+  margin-block: 12px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--blockquote-border-color);
+  color: var(--tr-muted);
+}
+.markdown-rendered blockquote > :first-child {
+  margin-top: 0;
+}
+.markdown-rendered blockquote > :last-child {
+  margin-bottom: 0;
+}
+/* Lists: 8px above and below each list */
+.markdown-rendered ul,
+.markdown-rendered ol {
+  margin-block: 8px;
+}
+
+/* Tables: collapsed 1px muted border, 4px 8px cell padding, left-aligned semibold headers */
+.markdown-rendered table {
+  border-collapse: collapse;
+}
+.markdown-rendered td,
+.markdown-rendered th {
+  border: 1px solid var(--tr-border);
+  padding: 4px 8px;
+}
+.markdown-rendered th {
+  font-weight: 600;
+  text-align: left;
+}
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  border-radius: 2px;
+  color: var(--tr-text);
+}
+.markdown-rendered a,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link {
+  text-decoration: underline;
+}
+
+/* Task list: accent fill when done */
+input[type="checkbox"]:checked {
+  background-color: var(--tr-accent-solid);
+  border-color: var(--tr-accent-solid);
+}
+
+/*
+ * ---------- Callouts: ThinkRail's markdown alerts ----------
+ * From resource-renderers/support/markdownAlerts.tsx: a 2px left border in the variant color,
+ * a 12% tint of it (10% for "important"), 4px corners on the right side only, 8px 12px padding,
+ * 12px outside margin, a 14px semibold title row with a 16px icon and 4px gap, 4px paragraph
+ * margins and body text in the normal text color. Variants: note = info, tip = success,
+ * important = accent, warning = warning, caution = error.
+ */
+.callout {
+  --tr-callout: var(--tr-info);
+  --tr-callout-alpha: 12%;
+  --callout-padding: 0;
+  --callout-title-padding: 0;
+  --callout-content-padding: 0;
+  --callout-title-size: 14px;
+  --callout-title-weight: 600;
+  --callout-radius: 0 4px 4px 0;
+  margin-block: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 2px solid var(--tr-callout);
+  border-radius: 0 4px 4px 0;
+  background-color: color-mix(in srgb, var(--tr-callout) var(--tr-callout-alpha), transparent);
+  color: var(--tr-text);
+  mix-blend-mode: normal;
+  box-shadow: none;
+}
+.callout-title {
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 0;
+  line-height: 1.25;
+  color: var(--tr-callout);
+}
+.callout-icon,
+.callout-icon .svg-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--tr-callout);
+}
+.callout-content {
+  padding: 0;
+}
+.callout-content p {
+  margin-block: 4px;
+}
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"],
+.callout[data-callout="summary"],
+.callout[data-callout="abstract"],
+.callout[data-callout="tldr"] {
+  --tr-callout: var(--tr-info);
+  --callout-icon: lucide-info;
+}
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --tr-callout: var(--tr-success);
+  --callout-icon: lucide-lightbulb;
+}
+.callout[data-callout="important"] {
+  --tr-callout: var(--tr-accent);
+  --tr-callout-alpha: 10%;
+  --callout-icon: lucide-alert-circle;
+}
+.callout[data-callout="warning"],
+.callout[data-callout="attention"],
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --tr-callout: var(--tr-warning);
+  --callout-icon: lucide-alert-triangle;
+}
+.callout[data-callout="caution"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="fail"],
+.callout[data-callout="failure"],
+.callout[data-callout="missing"],
+.callout[data-callout="bug"] {
+  --tr-callout: var(--tr-danger);
+  --callout-icon: lucide-siren;
+}
+
+/* ---------- Status bar, graph ---------- */
+.status-bar {
+  border-top: 1px solid var(--tr-border);
+  font-size: 11px;
+}
+.graph-view.color-fill {
+  color: var(--tr-hint);
+}
+.graph-view.color-fill-highlight {
+  color: var(--tr-accent);
+}
+.graph-view.color-line {
+  color: var(--tr-border-strong);
+}
+.graph-view.color-text {
+  color: var(--tr-muted);
+}

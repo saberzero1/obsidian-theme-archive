@@ -1,0 +1,1989 @@
+/* @settings
+
+name: Kanso
+id: kanso-theme
+settings:
+  -
+    id: kanso-variant
+    title: Kanso Variant
+    description: Choose the active variant class for this theme.
+    type: class-select
+    allowEmpty: false
+    default: kanso-zen
+    options:
+      -
+        label: Zen (dark)
+        value: kanso-zen
+      -
+        label: Ink (dark)
+        value: kanso-ink
+      -
+        label: Mist (dark)
+        value: kanso-mist
+      -
+        label: Void (dark)
+        value: kanso-void
+      -
+        label: Pearl (light)
+        value: kanso-pearl
+  -
+    id: kanso-readable-line-width
+    title: Readable line width
+    type: variable-number-slider
+    default: 760
+    min: 560
+    max: 1440
+    step: 20
+    format: px
+  -
+    id: kanso-radius
+    title: Radius
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 18
+    step: 1
+    format: px
+  -
+    id: kanso-font-size
+    title: Editor font size
+    type: variable-number-slider
+    default: 16
+    min: 12
+    max: 22
+    step: 1
+    format: px
+  -
+    id: kanso-font-body
+    title: Body font
+    description: Font family for editor and reading view text.
+    type: variable-select
+    default: var(--font-text)
+    options:
+      -
+        label: Default
+        value: var(--font-text)
+      -
+        label: Sans-serif
+        value: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+      -
+        label: Serif
+        value: 'Georgia, Cambria, "Times New Roman", Times, serif'
+  -
+    id: kanso-font-heading
+    title: Heading font
+    description: Font family for headings.
+    type: variable-select
+    default: var(--kanso-font-body)
+    options:
+      -
+        label: Default
+        value: var(--kanso-font-body)
+      -
+        label: Sans-serif
+        value: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+      -
+        label: Serif
+        value: 'Georgia, Cambria, "Times New Roman", Times, serif'
+  -
+    id: kanso-font-mono
+    title: Monospace font
+    description: Font family for code blocks and inline code.
+    type: variable-select
+    default: var(--font-monospace)
+    options:
+      -
+        label: Default
+        value: var(--font-monospace)
+      -
+        label: System monospace
+        value: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
+      -
+        label: Classic monospace
+        value: 'Courier New, Courier, monospace'
+  -
+    id: kanso-checkbox-radius
+    title: Checkbox shape
+    description: Choose the shape of task checkboxes.
+    type: variable-select
+    default: 30%
+    options:
+      -
+        label: Square
+        value: 0%
+      -
+        label: Rounded
+        value: 30%
+      -
+        label: Circle
+        value: 50%
+  -
+    id: kanso-focus-mode
+    title: Focus mode
+    description: Hide the title bar, status bar, and left ribbon for distraction-free writing. Hover near an edge to bring its bar back.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-dim-inactive
+    title: Dim inactive panes
+    description: Subtly dim unfocused editor splits to draw focus to the active note, matching kanso.nvim's dimInactive option. Hovering reveals the pane.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-translucent-ui
+    title: Translucent UI
+    description: Apply a frosted-glass translucent backdrop with blur to the command palette and configuration windows, plus a solid, bordered status bar to match. Off by default.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-custom-accent
+    title: Custom accent color
+    description: Override the active variant's accent color. Off by default, so each variant keeps its own accent until you turn this on.
+    type: class-toggle
+  -
+    id: kanso-accent-color
+    title: Accent color
+    description: Used only while "Custom accent color" above is on.
+    type: variable-color
+    format: hex
+    default: '#7fb4ca'
+    alt-format:
+      -
+        id: kanso-accent-color-hsl
+        format: hsl-split
+  -
+    id: kanso-no-active-line
+    title: Disable active line highlight
+    description: Turn off the subtle highlight on the line your cursor is on while editing.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-image-zoom-disabled
+    title: Disable image zoom
+    description: Click and hold a rendered image in reading view to enlarge it. On by default; turn this on to disable it.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-minimal-mode
+    title: Minimal mode
+    description: Reduced color palette for a calmer, distraction-free writing experience. Subdues headings to monochromatic tones, softens tags and italics, and applies kanso.nvim's minimal code syntax.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-saturated-foreground
+    title: Saturated foreground
+    description: Increase the saturation of syntax highlighting and accent colors (+20% in dark mode, +40% in Pearl), matching kanso.nvim's saturated mode. Off by default.
+    type: class-toggle
+    default: false
+  -
+    id: kanso-folder-icons-disabled
+    title: Disable folder icons
+    description: Turn off folder icons before folder names in the file explorer.
+    type: class-toggle
+    default: false
+*/
+
+.theme-dark,
+.theme-dark.kanso-zen,
+.theme-light.kanso-zen,
+.theme-light.kanso-ink,
+.theme-light.kanso-mist,
+.theme-light.kanso-void {
+  --kanso-bg0: #090e13;
+  --kanso-bg1: #1c1e25;
+  --kanso-bg2: #22262d;
+  --kanso-bg3: #393b44;
+  --kanso-bg4: #4b4e57;
+  --kanso-fg: #c5c9c7;
+  --kanso-fg2: #f2f1ef;
+  --kanso-muted: #717c7c;
+  --kanso-muted-2: #909398;
+
+  /* With Translucent UI off, --text-faint (shared, unmixed, by --input-placeholder-color
+     and every plain --kanso-muted-colored UI text) measures below WCAG AA 4.5:1 for every
+     variant against that variant's settings-sidebar group titles on --kanso-bg1 - the
+     worst real surface it renders on - and Zen and Ink also miss it on --kanso-bg0 (the
+     search/command-palette placeholder); see the PR description for every measured
+     before/after ratio. Each variant below nudges its own --text-faint, independently of
+     this Zen default, instead of the shared --kanso-muted token itself, so borders, graph
+     nodes, and code comments keep their current color; the new value clears AA on both
+     surfaces while staying visibly dimmer than typed/title text. --kanso-muted-2
+     (--text-muted) already clears AA everywhere measured and is left untouched. With
+     Translucent UI on, the command palette and modal windows already set their own
+     brighter --text-faint locally, which wins there regardless of this value. */
+  --text-faint: #7c8888;
+  --kanso-red: #c34043;
+  --kanso-red-soft: #c4746e;
+  --kanso-orange: #b6927b;
+  --kanso-orange-soft: #b98d7b;
+  --kanso-yellow: #dca561;
+  --kanso-yellow-soft: #c4b28a;
+  --kanso-green: #98bb6c;
+  --kanso-green-soft: #8a9a7b;
+  --kanso-aqua: #8ea4a2;
+  --kanso-aqua-soft: #7aa89f;
+  --kanso-blue: #7fb4ca;
+  --kanso-blue-soft: #8ba4b0;
+  --kanso-violet: #938aa9;
+  --kanso-violet-soft: #8992a7;
+  --kanso-pink: #a292a3;
+  --kanso-search: #2d4f67;
+  --kanso-visual: #393b44;
+  --kanso-diff-add: #2b3328;
+  --kanso-diff-delete: #43242b;
+  --kanso-diff-change: #252535;
+}
+
+.theme-dark.kanso-ink,
+.theme-light.kanso-ink {
+  --kanso-bg0: #14171d;
+  --kanso-bg1: #1f1f26;
+  --kanso-bg2: #22262d;
+  --kanso-bg3: #393b44;
+  --kanso-bg4: #4b4e57;
+  --text-faint: #7e8a8a;
+}
+
+.theme-dark.kanso-mist,
+.theme-light.kanso-mist {
+  --kanso-bg0: #22262d;
+  --kanso-bg1: #2a2c35;
+  --kanso-bg2: #393b44;
+  --kanso-bg3: #5c6066;
+  --kanso-bg4: #717c7c;
+  --text-faint: #899797;
+}
+
+.theme-dark.kanso-void,
+.theme-light.kanso-void {
+  --kanso-bg0: #000;
+  --kanso-bg1: #10131a;
+  --kanso-bg2: #181b22;
+  --kanso-bg3: #22262d;
+  --kanso-bg4: #393b44;
+  --text-faint: #758080;
+}
+
+.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void),
+.theme-light.kanso-pearl,
+.theme-dark.kanso-pearl {
+  --kanso-bg0: #f2f1ef;
+  --kanso-bg1: #e2e1df;
+  --kanso-bg2: #dddddb;
+  --kanso-bg3: #cacac7;
+  --kanso-bg4: #9f9f99;
+  --kanso-fg: #22262d;
+  --kanso-fg2: #43436c;
+  --kanso-muted: #6d6d69;
+  --kanso-muted-2: #5c6068;
+  --text-faint: #636360;
+  --kanso-red: #c84053;
+  --kanso-red-soft: #d7474b;
+  --kanso-orange: #cc6d00;
+  --kanso-orange-soft: #b86828;
+  --kanso-yellow: #77713f;
+  --kanso-yellow-soft: #836f4a;
+  --kanso-green: #6f894e;
+  --kanso-green-soft: #6e915f;
+  --kanso-aqua: #597b75;
+  --kanso-aqua-soft: #5e857a;
+  --kanso-blue: #4d699b;
+  --kanso-blue-soft: #5a7785;
+  --kanso-violet: #624c83;
+  --kanso-violet-soft: #766b90;
+  --kanso-pink: #b35b79;
+  --kanso-search: #b5cbd2;
+  --kanso-visual: #dddddb;
+  --kanso-diff-add: #b7d0ae;
+  --kanso-diff-delete: #d9a594;
+  --kanso-diff-change: #d7e3d8;
+}
+
+/*
+ * Saturated foreground (Style Settings toggle, off by default).
+ * Ported from kanso.nvim's `foreground = "saturated"` option.
+ * Increases the saturation of syntax highlighting, headings, and accent
+ * colors (+20% in dark mode, +40% in Pearl/light mode) without altering
+ * UI backgrounds or base layout colors.
+ */
+.theme-dark.kanso-saturated-foreground,
+.theme-light.kanso-zen.kanso-saturated-foreground,
+.theme-light.kanso-ink.kanso-saturated-foreground,
+.theme-light.kanso-mist.kanso-saturated-foreground,
+.theme-light.kanso-void.kanso-saturated-foreground,
+.theme-dark.kanso-zen.kanso-saturated-foreground,
+.theme-dark.kanso-ink.kanso-saturated-foreground,
+.theme-dark.kanso-mist.kanso-saturated-foreground,
+.theme-dark.kanso-void.kanso-saturated-foreground,
+.kanso-saturated-foreground {
+  --kanso-red: #c93134;
+  --kanso-red-soft: #ca675f;
+  --kanso-orange: #bc8a6c;
+  --kanso-orange-soft: #bf856b;
+  --kanso-yellow: #e59f49;
+  --kanso-yellow-soft: #caac7a;
+  --kanso-green: #8fc055;
+  --kanso-green-soft: #7f9f6e;
+  --kanso-aqua: #81aaa9;
+  --kanso-aqua-soft: #6bae97;
+  --kanso-blue: #6ebbd4;
+  --kanso-blue-soft: #7eaaba;
+  --kanso-violet: #8a88b0;
+  --kanso-violet-soft: #7e91af;
+  --kanso-pink: #a08aa2;
+}
+
+.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void).kanso-saturated-foreground,
+.theme-light.kanso-pearl.kanso-saturated-foreground,
+.theme-dark.kanso-pearl.kanso-saturated-foreground,
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl) .kanso-saturated-foreground {
+  --kanso-red: #d72436;
+  --kanso-red-soft: #e42d2c;
+  --kanso-orange: #e05700;
+  --kanso-orange-soft: #c65d1b;
+  --kanso-yellow: #656720;
+  --kanso-yellow-soft: #72612b;
+  --kanso-green: #5e8f2f;
+  --kanso-green-soft: #5b9945;
+  --kanso-aqua: #3e8366;
+  --kanso-aqua-soft: #428f6a;
+  --kanso-blue: #2a73b1;
+  --kanso-blue-soft: #3d8077;
+  --kanso-violet: #44418f;
+  --kanso-violet-soft: #44418f;
+  --kanso-pink: #c04062;
+}
+
+body {
+  --kanso-readable-line-width: 760px;
+  --kanso-radius: 8px;
+  --kanso-font-size: 16px;
+  --kanso-font-body: var(--font-text);
+  --kanso-font-heading: var(--kanso-font-body);
+  --kanso-font-mono: var(--font-monospace);
+
+  --background-primary: var(--kanso-bg0);
+  --background-primary-alt: var(--kanso-bg1);
+  --background-secondary: var(--kanso-bg1);
+  --background-modifier-border: var(--kanso-bg3);
+  --background-modifier-border-hover: var(--kanso-bg4);
+  --background-modifier-border-focus: var(--kanso-blue);
+  --background-modifier-form-field-highlighted: var(--kanso-bg1);
+  --background-modifier-hover: color-mix(in srgb, var(--kanso-bg2) 72%, transparent);
+  --background-modifier-active-hover: var(--kanso-bg2);
+  --background-modifier-error: var(--kanso-red);
+  --background-modifier-error-hover: var(--kanso-red-soft);
+  --background-modifier-success: var(--kanso-green);
+
+  --text-normal: var(--kanso-fg);
+  --text-muted: var(--kanso-muted-2);
+  --text-faint: var(--kanso-muted);
+  --text-on-accent: var(--kanso-bg0);
+  --text-on-accent-inverted: var(--kanso-fg2);
+  --text-accent-hover: var(--kanso-aqua);
+  --text-error: var(--kanso-red);
+  --text-warning: var(--kanso-yellow);
+  --text-success: var(--kanso-green);
+  --text-highlight-bg: color-mix(in srgb, var(--kanso-yellow) 28%, transparent);
+  --text-highlight-bg-active: color-mix(in srgb, var(--kanso-yellow) 38%, transparent);
+  --text-search-bg: color-mix(in srgb, var(--kanso-search) 70%, transparent);
+  --text-search-bg-active: var(--kanso-search);
+  --search-result-background: color-mix(in srgb, var(--kanso-search) 70%, transparent);
+  --search-result-background-active: var(--kanso-search);
+
+  --graph-controls-width: 260px;
+  --graph-text: var(--kanso-fg);
+  --graph-line: color-mix(in srgb, var(--kanso-bg3) 85%, transparent);
+  --graph-node: var(--kanso-blue);
+  --graph-node-unresolved: var(--kanso-muted);
+  --graph-node-focused: var(--kanso-yellow);
+  --graph-node-tag: var(--kanso-violet);
+  --graph-node-attachment: var(--kanso-green);
+
+  --canvas-background: var(--kanso-bg0);
+  --canvas-card-label-color: var(--kanso-muted-2);
+  --canvas-dot-pattern: var(--kanso-bg3);
+  --canvas-color: var(--kanso-bg4);
+  --canvas-color-1: var(--kanso-red-soft);
+  --canvas-color-2: var(--kanso-green);
+  --canvas-color-3: var(--kanso-blue);
+  --canvas-color-4: var(--kanso-violet);
+  --canvas-color-5: var(--kanso-aqua);
+  --canvas-color-6: var(--kanso-yellow);
+
+  --interactive-success: var(--kanso-green);
+
+  --accent-h: 195;
+  --accent-s: 43%;
+  --accent-l: 65%;
+
+  --radius-s: calc(var(--kanso-radius) * 0.75);
+  --radius-m: var(--kanso-radius);
+  --radius-l: calc(var(--kanso-radius) * 1.5);
+  --input-radius: var(--radius-s);
+  --button-radius: var(--radius-s);
+  --tab-radius-active: var(--radius-s);
+
+  --font-text-size: var(--kanso-font-size);
+  --line-width: var(--kanso-readable-line-width);
+  --file-line-width: var(--kanso-readable-line-width);
+  --line-height-normal: 1.65;
+
+  --titlebar-background: var(--kanso-bg0);
+  --titlebar-background-focused: var(--kanso-bg0);
+  --titlebar-border-color: var(--kanso-bg3);
+  --titlebar-text-color: var(--kanso-muted-2);
+  --titlebar-text-color-focused: var(--kanso-fg);
+
+  --tab-container-background: var(--kanso-bg0);
+  --tab-outline-color: var(--kanso-bg3);
+  --tab-text-color: var(--kanso-muted-2);
+  --tab-text-color-active: var(--kanso-fg2);
+  --tab-background-active: var(--kanso-bg1);
+  --tab-divider-color: var(--kanso-bg3);
+
+  --nav-item-color: var(--kanso-muted-2);
+  --nav-item-color-hover: var(--kanso-fg2);
+  --nav-item-color-active: var(--kanso-blue);
+  --nav-item-background-hover: color-mix(in srgb, var(--kanso-bg2) 72%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--kanso-blue) 14%, transparent);
+
+  --dropdown-background: var(--kanso-bg1);
+  --dropdown-background-hover: var(--kanso-bg2);
+  --dropdown-background-position: right 0.5em top 50%;
+  --dropdown-background-size: 1em auto;
+  --dropdown-padding: 0 2em 0 0.75em;
+
+  --input-height: 32px;
+  --input-border-width: 1px;
+  --input-border-color: var(--kanso-bg3);
+  --input-border-color-hover: var(--kanso-bg4);
+  --input-background: var(--kanso-bg1);
+
+  --modal-background: var(--kanso-bg1);
+  --modal-border-color: var(--kanso-bg3);
+  --prompt-border-color: var(--kanso-bg3);
+  --popover-border-color: var(--kanso-bg3);
+  --menu-background: var(--kanso-bg1);
+  --menu-border-color: var(--kanso-bg3);
+  --menu-item-background-hover: color-mix(in srgb, var(--kanso-bg2) 72%, transparent);
+  --menu-item-color: var(--kanso-fg);
+  --menu-item-color-hover: var(--kanso-fg2);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--kanso-bg3);
+  --scrollbar-active-thumb-bg: var(--kanso-bg4);
+
+  --h1-color: var(--kanso-red-soft);
+  --h2-color: var(--kanso-green);
+  --h3-color: var(--kanso-blue);
+  --h4-color: var(--kanso-violet);
+  --h5-color: var(--kanso-aqua);
+  --h6-color: var(--kanso-yellow);
+  --h1-size: 1.75em;
+  --h2-size: 1.45em;
+  --h3-size: 1.25em;
+  --h4-size: 1.1em;
+  --h5-size: 1em;
+  --h6-size: 0.95em;
+  --heading-spacing: 1.15rem;
+
+  --link-color: var(--kanso-blue);
+  --link-color-hover: var(--kanso-aqua);
+  --link-external-color: var(--kanso-violet-soft);
+  --link-external-color-hover: var(--kanso-violet);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+
+  --code-normal: var(--kanso-fg);
+  --code-background: var(--kanso-bg1);
+  --code-comment: var(--kanso-muted);
+  --code-function: var(--kanso-blue-soft);
+  --code-important: var(--kanso-orange);
+  --code-keyword: var(--kanso-violet-soft);
+  --code-operator: var(--kanso-yellow-soft);
+  --code-property: var(--kanso-fg);
+  --code-punctuation: var(--kanso-muted-2);
+  --code-string: var(--kanso-green-soft);
+  --code-tag: var(--kanso-red-soft);
+  --code-value: var(--kanso-pink);
+
+  --blockquote-border-color: var(--kanso-violet);
+  --blockquote-background-color: color-mix(in srgb, var(--kanso-violet) 10%, transparent);
+  --table-border-color: var(--kanso-bg3);
+  --table-header-background: var(--kanso-bg1);
+  --table-row-alt-background: color-mix(in srgb, var(--kanso-bg1) 65%, transparent);
+  --tag-color: var(--kanso-yellow-soft);
+  --tag-background: color-mix(in srgb, var(--kanso-yellow) 14%, transparent);
+  --tag-color-hover: var(--kanso-bg0);
+  --tag-background-hover: var(--kanso-yellow);
+  --checkbox-color: var(--kanso-green);
+  --checkbox-color-hover: var(--kanso-green-soft);
+  --checkbox-border-color: var(--kanso-muted);
+  --checkbox-border-color-hover: var(--kanso-green);
+  --checkbox-marker-color: var(--kanso-bg0);
+  --kanso-checkbox-radius: 30%;
+  --checkbox-radius: var(--kanso-checkbox-radius);
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--kanso-muted-2);
+
+  --metadata-background: transparent;
+  --metadata-border-color: var(--kanso-bg3);
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: color-mix(in srgb, var(--kanso-bg2) 65%, transparent);
+  --metadata-property-background-active: var(--kanso-bg2);
+  --metadata-label-text-color: var(--kanso-muted-2);
+  --metadata-input-text-color: var(--kanso-fg);
+  --metadata-input-background: var(--kanso-bg1);
+  --metadata-input-background-hover: var(--kanso-bg2);
+  --metadata-input-background-active: var(--kanso-bg2);
+
+  --callout-border-width: 1px;
+  --callout-radius: var(--radius-m);
+}
+
+/*
+ * Obsidian's own app.css declares --background-secondary-alt,
+ * --background-modifier-form-field, --interactive-normal, --interactive-hover,
+ * --input-shadow(-hover), --background-modifier-cover,
+ * --background-modifier-box-shadow, --text-selection and the accent family on
+ * .theme-dark / .theme-light (specificity 0,1,0), which beats the body {}
+ * block above (0,0,1) regardless of CSS load order. Re-declare them here at
+ * body.theme-dark / body.theme-light (0,1,1), which always wins. This still
+ * loses to the more specific variant blocks below and to the
+ * .kanso-custom-accent block, so neither is affected.
+ */
+body.theme-dark,
+body.theme-light {
+  --background-secondary-alt: var(--kanso-bg2);
+  --background-modifier-form-field: var(--kanso-bg0);
+  --background-modifier-cover: color-mix(in srgb, var(--kanso-bg0) 60%, transparent);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.25);
+  --text-selection: color-mix(in srgb, var(--kanso-visual) 72%, transparent);
+  --interactive-normal: var(--kanso-bg1);
+  --interactive-hover: var(--kanso-bg2);
+  --interactive-accent: var(--kanso-blue);
+  --interactive-accent-hover: var(--kanso-aqua);
+  --color-accent: var(--kanso-blue);
+  --color-accent-1: var(--kanso-blue-soft);
+  --color-accent-2: var(--kanso-aqua);
+  --text-accent: var(--kanso-blue);
+  --input-shadow: none;
+  --input-shadow-hover: none;
+}
+
+body.theme-light {
+  --accent-h: 219;
+  --accent-s: 34%;
+  --accent-l: 45%;
+  --background-modifier-box-shadow: rgba(34, 38, 45, 0.15);
+  --text-on-accent: #f2f1ef;
+  --canvas-color: var(--kanso-bg3);
+}
+
+body.theme-light.kanso-zen,
+body.theme-light.kanso-ink,
+body.theme-light.kanso-mist,
+body.theme-light.kanso-void {
+  --accent-h: 195;
+  --accent-s: 43%;
+  --accent-l: 65%;
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.25);
+  --text-on-accent: var(--kanso-bg0);
+  --canvas-color: var(--kanso-bg4);
+}
+
+body.theme-dark.kanso-pearl {
+  --accent-h: 219;
+  --accent-s: 34%;
+  --accent-l: 45%;
+  --background-modifier-box-shadow: rgba(34, 38, 45, 0.15);
+  --text-on-accent: #f2f1ef;
+  --canvas-color: var(--kanso-bg3);
+}
+
+body.theme-dark.kanso-custom-accent,
+body.theme-light.kanso-custom-accent {
+  --accent-h: var(--kanso-accent-color-hsl-h, 195);
+  --accent-s: var(--kanso-accent-color-hsl-s, 43%);
+  --accent-l: var(--kanso-accent-color-hsl-l, 65%);
+  --background-modifier-border-focus: var(--kanso-accent-color, #7fb4ca);
+  --text-accent: var(--kanso-accent-color, #7fb4ca);
+  --text-accent-hover: color-mix(in srgb, var(--kanso-accent-color, #7fb4ca) 80%, var(--kanso-fg2) 20%);
+  --interactive-accent: var(--kanso-accent-color, #7fb4ca);
+  --interactive-accent-hover: color-mix(in srgb, var(--kanso-accent-color, #7fb4ca) 80%, var(--kanso-fg2) 20%);
+  --color-accent: var(--kanso-accent-color, #7fb4ca);
+  --color-accent-1: var(--kanso-accent-color, #7fb4ca);
+  --color-accent-2: var(--kanso-accent-color, #7fb4ca);
+  --nav-item-color-active: var(--kanso-accent-color, #7fb4ca);
+  --nav-item-background-active: color-mix(in srgb, var(--kanso-accent-color, #7fb4ca) 14%, transparent);
+  --link-color: var(--kanso-accent-color, #7fb4ca);
+  --link-color-hover: color-mix(in srgb, var(--kanso-accent-color, #7fb4ca) 80%, var(--kanso-fg2) 20%);
+}
+
+.markdown-source-view,
+.markdown-preview-view {
+  color: var(--text-normal);
+  font-size: var(--kanso-font-size);
+}
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  line-height: var(--line-height-normal);
+  font-family: var(--kanso-font-body);
+}
+
+.cm-header,
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-family: var(--kanso-font-heading);
+}
+
+.cm-formatting-header {
+  color: var(--kanso-muted);
+}
+
+.cm-em,
+em {
+  color: var(--kanso-yellow-soft);
+}
+
+.cm-strong,
+strong {
+  color: var(--kanso-fg2);
+}
+
+.cm-hashtag,
+a.tag {
+  border-radius: 0;
+  padding-inline: 0.15em;
+}
+
+.markdown-rendered code,
+.cm-inline-code {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.35em;
+}
+
+.markdown-rendered code {
+  font-family: var(--kanso-font-mono);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 1rem;
+  font-family: var(--kanso-font-mono);
+}
+
+.cm-s-obsidian .cm-inline-code,
+.cm-s-obsidian .HyperMD-codeblock {
+  font-family: var(--kanso-font-mono);
+}
+
+.cm-editor.cm-focused .cm-line.cm-active,
+.cm-editor.cm-focused .cm-gutterElement.cm-active {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--kanso-bg2) 55%, transparent),
+    color-mix(in srgb, var(--kanso-bg2) 55%, transparent)
+  );
+}
+
+.kanso-no-active-line .cm-editor.cm-focused .cm-line.cm-active,
+.kanso-no-active-line .cm-editor.cm-focused .cm-gutterElement.cm-active {
+  background-image: none;
+}
+
+blockquote,
+.markdown-rendered blockquote {
+  border-inline-start: 4px solid var(--blockquote-border-color);
+  background: var(--blockquote-background-color);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  padding: 0.35rem 1rem;
+}
+
+/*
+ * Obsidian pre-1.14 reads --callout-color as an "r, g, b" triplet inside
+ * rgba(var(--callout-color), a); Obsidian 1.14+ instead feeds it straight
+ * into color-mix() as a full color, where a triplet is invalid and the
+ * whole declaration falls back to no tint at all. Keep the triplet for
+ * anything else that still depends on it, but also set the callout's
+ * background, border and title/icon color ourselves with literal rgba()/
+ * rgb() values at higher specificity than Obsidian's own .callout /
+ * .callout-title / .callout-icon rules, so the result is identical on
+ * both Obsidian generations regardless of which form --callout-color takes.
+ */
+.callout[data-callout="note"],
+.callout[data-callout="info"] {
+  --callout-color: 127, 180, 202;
+
+  background-color: rgb(127 180 202 / 10%);
+  border-color: rgb(127 180 202 / 30%);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="done"] {
+  --callout-color: 152, 187, 108;
+
+  background-color: rgb(152 187 108 / 10%);
+  border-color: rgb(152 187 108 / 30%);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: 220, 165, 97;
+
+  background-color: rgb(220 165 97 / 10%);
+  border-color: rgb(220 165 97 / 30%);
+}
+
+.callout[data-callout="failure"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  --callout-color: 195, 64, 67;
+
+  background-color: rgb(195 64 67 / 10%);
+  border-color: rgb(195 64 67 / 30%);
+}
+
+.callout[data-callout="example"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"] {
+  --callout-color: 147, 138, 169;
+
+  background-color: rgb(147 138 169 / 10%);
+  border-color: rgb(147 138 169 / 30%);
+}
+
+.callout[data-callout="quote"] {
+  --callout-color: 113, 124, 124;
+
+  background-color: rgb(113 124 124 / 10%);
+  border-color: rgb(113 124 124 / 30%);
+}
+
+.callout[data-callout="note"] .callout-title,
+.callout[data-callout="note"] .callout-icon,
+.callout[data-callout="info"] .callout-title,
+.callout[data-callout="info"] .callout-icon {
+  color: rgb(127 180 202);
+}
+
+.callout[data-callout="tip"] .callout-title,
+.callout[data-callout="tip"] .callout-icon,
+.callout[data-callout="success"] .callout-title,
+.callout[data-callout="success"] .callout-icon,
+.callout[data-callout="done"] .callout-title,
+.callout[data-callout="done"] .callout-icon {
+  color: rgb(152 187 108);
+}
+
+.callout[data-callout="warning"] .callout-title,
+.callout[data-callout="warning"] .callout-icon,
+.callout[data-callout="caution"] .callout-title,
+.callout[data-callout="caution"] .callout-icon,
+.callout[data-callout="attention"] .callout-title,
+.callout[data-callout="attention"] .callout-icon {
+  color: rgb(220 165 97);
+}
+
+.callout[data-callout="failure"] .callout-title,
+.callout[data-callout="failure"] .callout-icon,
+.callout[data-callout="danger"] .callout-title,
+.callout[data-callout="danger"] .callout-icon,
+.callout[data-callout="error"] .callout-title,
+.callout[data-callout="error"] .callout-icon,
+.callout[data-callout="bug"] .callout-title,
+.callout[data-callout="bug"] .callout-icon {
+  color: rgb(195 64 67);
+}
+
+.callout[data-callout="example"] .callout-title,
+.callout[data-callout="example"] .callout-icon,
+.callout[data-callout="abstract"] .callout-title,
+.callout[data-callout="abstract"] .callout-icon,
+.callout[data-callout="summary"] .callout-title,
+.callout[data-callout="summary"] .callout-icon {
+  color: rgb(147 138 169);
+}
+
+.callout[data-callout="quote"] .callout-title,
+.callout[data-callout="quote"] .callout-icon {
+  color: rgb(113 124 124);
+}
+
+/* Callouts in Pearl (light theme): in light mode, pastel dark-mode callout
+   colors lack sufficient contrast against the bright background. These rules
+   override them with kanso.nvim's tuned Pearl palette (pearlBlue, pearlGreen,
+   pearlOrange, pearlRed, pearlViolet, and pearlMuted) for WCAG 2.1 AA compliant
+   contrast and readability. */
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="note"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="info"] {
+  --callout-color: 77, 105, 155;
+
+  background-color: rgb(77 105 155 / 10%);
+  border-color: rgb(77 105 155 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="tip"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="success"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="done"] {
+  --callout-color: 93, 116, 65;
+
+  background-color: rgb(93 116 65 / 10%);
+  border-color: rgb(93 116 65 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="warning"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="caution"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="attention"] {
+  --callout-color: 162, 86, 0;
+
+  background-color: rgb(162 86 0 / 10%);
+  border-color: rgb(162 86 0 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="failure"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="danger"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="error"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="bug"] {
+  --callout-color: 193, 55, 73;
+
+  background-color: rgb(193 55 73 / 10%);
+  border-color: rgb(193 55 73 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="example"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="abstract"],
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="summary"] {
+  --callout-color: 98, 76, 131;
+
+  background-color: rgb(98 76 131 / 10%);
+  border-color: rgb(98 76 131 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="quote"] {
+  --callout-color: 109, 109, 105;
+
+  background-color: rgb(109 109 105 / 10%);
+  border-color: rgb(109 109 105 / 30%);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="note"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="info"] :is(.callout-title, .callout-icon) {
+  color: rgb(77 105 155);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="tip"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="success"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="done"] :is(.callout-title, .callout-icon) {
+  color: rgb(93 116 65);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="warning"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="caution"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="attention"] :is(.callout-title, .callout-icon) {
+  color: rgb(162 86 0);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="failure"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="danger"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="error"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="bug"] :is(.callout-title, .callout-icon) {
+  color: rgb(193 55 73);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="example"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="abstract"] :is(.callout-title, .callout-icon),
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="summary"] :is(.callout-title, .callout-icon) {
+  color: rgb(98 76 131);
+}
+
+:is(.theme-light:not(.kanso-zen):not(.kanso-ink):not(.kanso-mist):not(.kanso-void), .kanso-pearl)
+  .callout[data-callout="quote"] :is(.callout-title, .callout-icon) {
+  color: rgb(109 109 105);
+}
+
+.markdown-rendered table {
+  border-collapse: collapse;
+}
+
+.markdown-rendered th {
+  color: var(--kanso-fg2);
+}
+
+.markdown-rendered hr {
+  border-color: var(--background-modifier-border);
+}
+
+.inline-title {
+  color: var(--kanso-yellow);
+}
+
+.inline-title:not([data-level]) {
+  font-family: var(--kanso-font-heading);
+}
+
+/* Task checkboxes (shape configurable via Style Settings) and alternate
+   checkbox states (the choice of alternate markers, and a paper airplane
+   for forwarded, is inspired by the Things community theme; the icons
+   themselves are Lucide's, see THIRD_PARTY_LICENSES.md; the colors and the
+   half-fill technique below are an original Kanso implementation). */
+
+li.task-list-item[data-task="-"] {
+  --checklist-done-decoration: line-through;
+  --checklist-done-color: var(--kanso-muted);
+  text-decoration: var(--checklist-done-decoration);
+  color: var(--checklist-done-color);
+}
+
+/* Live Preview renders the list number (ordered lists) and the task text
+   as separate sibling spans on the same line; decorate only the text span
+   so the strikethrough never crosses the list number. That span's text also
+   starts with the single literal space CodeMirror keeps between the checkbox
+   and the task text (for caret placement), so a plain text-decoration would
+   strike that leading gap too, and leaves a stray mark when the task has no
+   text at all. Paint the strike as a background line anchored to the span's
+   right edge and shrunk by one leading space's width instead, so it starts
+   at the task text and disappears entirely once the span holds only that
+   leading space. */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] :is(.cm-list-1, .cm-list-2, .cm-list-3):not(.cm-formatting-list) {
+  text-decoration: none;
+  color: var(--kanso-muted);
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: calc(100% - 1.15ch) 1.5px;
+}
+
+input[data-task="x"]:checked,
+li[data-task="x"] > input:checked,
+li[data-task="x"] > p > input:checked,
+input[data-task="-"]:checked,
+li[data-task="-"] > input:checked,
+li[data-task="-"] > p > input:checked,
+input[data-task=">"]:checked,
+li[data-task=">"] > input:checked,
+li[data-task=">"] > p > input:checked,
+input[data-task="<"]:checked,
+li[data-task="<"] > input:checked,
+li[data-task="<"] > p > input:checked,
+input[data-task="!"]:checked,
+li[data-task="!"] > input:checked,
+li[data-task="!"] > p > input:checked,
+input[data-task="?"]:checked,
+li[data-task="?"] > input:checked,
+li[data-task="?"] > p > input:checked,
+input[data-task="/"]:checked,
+li[data-task="/"] > input:checked,
+li[data-task="/"] > p > input:checked {
+  position: relative;
+  background-image: none;
+  --checkbox-marker-color: transparent;
+}
+
+input[data-task="-"]:checked,
+li[data-task="-"] > input:checked,
+li[data-task="-"] > p > input:checked,
+input[data-task="-"]:checked:hover,
+li[data-task="-"] > input:checked:hover,
+li[data-task="-"] > p > input:checked:hover {
+  background-color: var(--kanso-muted);
+  border-color: var(--kanso-muted);
+}
+
+input[data-task=">"]:checked,
+li[data-task=">"] > input:checked,
+li[data-task=">"] > p > input:checked,
+input[data-task=">"]:checked:hover,
+li[data-task=">"] > input:checked:hover,
+li[data-task=">"] > p > input:checked:hover {
+  background-color: var(--kanso-blue);
+  border-color: var(--kanso-blue);
+}
+
+input[data-task="<"]:checked,
+li[data-task="<"] > input:checked,
+li[data-task="<"] > p > input:checked,
+input[data-task="<"]:checked:hover,
+li[data-task="<"] > input:checked:hover,
+li[data-task="<"] > p > input:checked:hover {
+  background-color: var(--kanso-violet);
+  border-color: var(--kanso-violet);
+}
+
+input[data-task="!"]:checked,
+li[data-task="!"] > input:checked,
+li[data-task="!"] > p > input:checked,
+input[data-task="!"]:checked:hover,
+li[data-task="!"] > input:checked:hover,
+li[data-task="!"] > p > input:checked:hover {
+  background-color: var(--kanso-red);
+  border-color: var(--kanso-red);
+}
+
+input[data-task="?"]:checked,
+li[data-task="?"] > input:checked,
+li[data-task="?"] > p > input:checked,
+input[data-task="?"]:checked:hover,
+li[data-task="?"] > input:checked:hover,
+li[data-task="?"] > p > input:checked:hover {
+  background-color: var(--kanso-yellow);
+  border-color: var(--kanso-yellow);
+}
+
+input[data-task="/"]:checked,
+li[data-task="/"] > input:checked,
+li[data-task="/"] > p > input:checked,
+input[data-task="/"]:checked:hover,
+li[data-task="/"] > input:checked:hover,
+li[data-task="/"] > p > input:checked:hover {
+  background-color: transparent;
+  background-image: conic-gradient(var(--kanso-aqua) 0 50%, transparent 50% 100%);
+  border-color: var(--kanso-aqua);
+}
+
+input[data-task="x"]:checked::after,
+li[data-task="x"] > input:checked::after,
+li[data-task="x"] > p > input:checked::after,
+input[data-task="-"]:checked::after,
+li[data-task="-"] > input:checked::after,
+li[data-task="-"] > p > input:checked::after,
+input[data-task=">"]:checked::after,
+li[data-task=">"] > input:checked::after,
+li[data-task=">"] > p > input:checked::after,
+input[data-task="<"]:checked::after,
+li[data-task="<"] > input:checked::after,
+li[data-task="<"] > p > input:checked::after,
+input[data-task="!"]:checked::after,
+li[data-task="!"] > input:checked::after,
+li[data-task="!"] > p > input:checked::after,
+input[data-task="?"]:checked::after,
+li[data-task="?"] > input:checked::after,
+li[data-task="?"] > p > input:checked::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline-start: -1px;
+  width: var(--checkbox-size, 18px);
+  height: var(--checkbox-size, 18px);
+  -webkit-mask-position: 50% 50%;
+  -webkit-mask-size: 75%;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: 50% 50%;
+  mask-size: 75%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Alternate marker glyphs: exact Lucide (https://lucide.dev, ISC licence)
+   icon paths, unmodified, each drawn on Lucide's native 24x24 viewBox at
+   the same stroke width so the whole set reads as one family. Lucide
+   draws its icons bounding-box-centered on that viewBox's (12,12) middle
+   already, so the shared 50% 50% mask-position above is enough to keep
+   every glyph optically centered in the box, with no per-glyph position
+   offsets - verified by sampling each glyph's rendered pixel bounds (see
+   the PR description). */
+
+/* Done: Lucide "check". */
+input[data-task="x"]:checked::after,
+li[data-task="x"] > input:checked::after,
+li[data-task="x"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* Cancelled: Lucide "x". */
+input[data-task="-"]:checked::after,
+li[data-task="-"] > input:checked::after,
+li[data-task="-"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+}
+
+/* Forwarded: Lucide "send" (idea of a paper airplane for forwarded also
+   comes from the Things community theme, already credited in the README;
+   the icon itself is Lucide's). Drawn on a slightly expanded viewBox
+   (and stroke-width scaled up to compensate) so it reads at the same
+   apparent size as check/x instead of noticeably larger, since send's
+   path already reaches close to the edges of Lucide's native 24x24. */
+input[data-task=">"]:checked::after,
+li[data-task=">"] > input:checked::after,
+li[data-task=">"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='black' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='black' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/%3E%3Cpath d='m21.854 2.147-10.94 10.939'/%3E%3C/svg%3E");
+}
+
+/* Scheduled: Lucide "timer" (a stopwatch). Same expanded-viewBox treatment
+   as send above, to match the check/x apparent size. */
+input[data-task="<"]:checked::after,
+li[data-task="<"] > input:checked::after,
+li[data-task="<"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='black' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='10' x2='14' y1='2' y2='2'/%3E%3Cline x1='12' x2='15' y1='14' y2='11'/%3E%3Ccircle cx='12' cy='14' r='8'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30' fill='none' stroke='black' stroke-width='3.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='10' x2='14' y1='2' y2='2'/%3E%3Cline x1='12' x2='15' y1='14' y2='11'/%3E%3Ccircle cx='12' cy='14' r='8'/%3E%3C/svg%3E");
+}
+
+/* Important: the stem-and-dot from Lucide's "circle-alert", without its
+   outer circle (Kanso's own checkbox box already is the circle/container).
+   Lucide draws that stem-and-dot small, sized to sit inside the icon's own
+   circle outline; with the circle dropped, cropping the viewBox tightly
+   around just the stem and dot (and scaling stroke-width down to match)
+   zooms in on it so it reads at the same visual size and weight as the
+   check/x glyphs above, which use their full 24x24 viewBox. The crop's
+   vertical origin is nudged up slightly (4 -> 4.6) from a dead-center
+   crop so the glyph reads as optically centered in the box; this is a
+   mask-position:50% 50% crop-window shift, so it applies the same way
+   regardless of the checkbox's square/rounded/circle shape. */
+input[data-task="!"]:checked::after,
+li[data-task="!"] > input:checked::after,
+li[data-task="!"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4.6 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4.6 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+}
+
+/* Question: Kanso's own hand-drawn question mark from 1.0.1 (see
+   git show 1.0.1:theme.css), not a Lucide icon - kept because PR 12's
+   Lucide substitute (the inner curve-and-dot cropped out of
+   circle-question-mark, since Lucide has no standalone question-mark
+   glyph) read too small and lopsided at this size. Same shape and
+   proportions as 1.0.1, just cropped to a tight square viewBox (so
+   mask-size 75% doesn't stretch it the way the old 13x15 non-square
+   PR 12 crop and the original uncropped 16x16 did) and with
+   stroke-width and dot radius scaled down to match the crop so the
+   line weight reads the same as the Lucide check/x/important glyphs
+   beside it. The crop is sized a little looser than a bare tight
+   bbox (14.5 square instead of 13) so the glyph reads slightly
+   smaller than the first pass, while staying centered on the same
+   content midpoint. */
+input[data-task="?"]:checked::after,
+li[data-task="?"] > input:checked::after,
+li[data-task="?"] > p > input:checked::after {
+  background-color: var(--kanso-bg0);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.05 0.15 14.5 14.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M5.6 5.6C5.6 3.3 6.9 2.2 8.3 2.3C9.8 2.4 11 3.6 10.7 5.1C10.4 6.4 8.9 6.7 8.3 7.8C8 8.3 8 8.8 8 9.3'/%3E%3Ccircle cx='8' cy='12.4' r='0.87' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.05 0.15 14.5 14.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M5.6 5.6C5.6 3.3 6.9 2.2 8.3 2.3C9.8 2.4 11 3.6 10.7 5.1C10.4 6.4 8.9 6.7 8.3 7.8C8 8.3 8 8.8 8 9.3'/%3E%3Ccircle cx='8' cy='12.4' r='0.87' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* Tasks plugin (obsidian-tasks-group/obsidian-tasks) metadata, Reading view
+   and query results. The plugin tags each rendered task with data attributes
+   and wraps each metadata component in its own span; see its styling docs:
+   https://publish.obsidian.md/tasks/Advanced/Styling */
+
+.task-due,
+.task-scheduled,
+.task-start,
+.task-created,
+.task-done,
+.task-cancelled {
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+}
+
+.task-due,
+.task-scheduled,
+.task-start,
+.task-created {
+  color: var(--kanso-muted-2);
+}
+
+.task-due[data-task-due^="past"] {
+  color: var(--kanso-red);
+  font-weight: 600;
+}
+.task-due[data-task-due="today"] {
+  color: var(--kanso-orange);
+  font-weight: 600;
+}
+.task-scheduled[data-task-scheduled^="past"],
+.task-start[data-task-start^="past"] {
+  color: var(--kanso-orange);
+}
+
+.task-done,
+.task-cancelled {
+  color: var(--kanso-muted);
+}
+
+/* Focus mode (Style Settings toggle, off by default): hides the title bar,
+   status bar, and left ribbon for distraction-free writing, and hovering
+   near an edge brings each back without any JavaScript. The status bar is
+   already one of Obsidian's own fixed-position overlays, so hiding it costs
+   no layout space. The title bar is too, EXCEPT with a custom or native
+   title bar enabled (Settings > Interface > Window frame style), where
+   Obsidian reserves a var(--titlebar-height)-tall band above everything
+   else (`body.is-frameless:not(.is-hidden-frameless)` padding-top) to keep
+   it from overlapping the tab bar; that band stayed reserved even once the
+   title bar faded out, leaving an empty strip above the tab bar, so it is
+   now collapsed too, with the title bar's z-index raised to stay above the
+   tab bar/content once hovering reveals it again over that reclaimed space.
+   Collapsing that band also means the title bar's own box - still
+   hit-testable and, in Obsidian-frame mode, still an OS drag region even
+   at opacity: 0 - now sits on top of the tab bar underneath it, so while
+   hidden it loses pointer-events entirely and reveals only through a thin
+   top-edge strip, the same technique used for the ribbon below, keeping
+   tabs, the + button, and the view actions clickable through it.
+   (Native frame mode draws the real title bar outside the page entirely -
+   no `.titlebar` element or reserved band exists there, so there is
+   nothing to collapse or reveal.) The ribbon is a real flex-row column, so
+   merely hiding it left a dead strip of empty space and cut off any border
+   that used to run under it (the tab bar's bottom border, the view
+   header); it is now collapsed to zero width too, handing that space back
+   to the sidebar/content next to it, and reveals through a thin invisible
+   strip at its edge so hovering there still restores it (including its
+   Settings button) without any layout shift until that reveal happens.
+   Gated on a hover-capable pointer so touch devices, which have no way to
+   trigger :hover, keep all three always visible instead of getting stuck. */
+
+@media (hover: hover) {
+  .kanso-focus-mode.is-frameless:not(.is-hidden-frameless) {
+    padding-top: 0;
+  }
+
+  .kanso-focus-mode .titlebar,
+  .kanso-focus-mode .status-bar {
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .kanso-focus-mode.is-frameless:not(.is-hidden-frameless) .titlebar {
+    pointer-events: none;
+  }
+
+  /* An invisible hit-strip at the title bar's own top edge, kept
+     interactive even while the title bar itself is pointer-events: none,
+     so hovering there still brings it back. */
+  .kanso-focus-mode.is-frameless:not(.is-hidden-frameless) .titlebar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    pointer-events: auto;
+  }
+
+  .kanso-focus-mode .titlebar:hover,
+  .kanso-focus-mode .status-bar:hover {
+    opacity: 1;
+  }
+
+  .kanso-focus-mode.is-frameless:not(.is-hidden-frameless) .titlebar:hover {
+    pointer-events: auto;
+  }
+
+  .kanso-focus-mode .workspace-ribbon {
+    position: relative;
+    z-index: 2;
+    margin-inline-end: -44px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, margin-inline-end 0.15s ease;
+  }
+
+  /* A right-docked secondary ribbon sits after the content instead of
+     before it, so its own edge (and the space it gives back) is on the
+     opposite side. */
+  .kanso-focus-mode .workspace-ribbon:last-child {
+    margin-inline: -44px 0;
+  }
+
+  /* An invisible hit-strip at the ribbon's own edge, kept interactive even
+     while the ribbon itself is opacity: 0; pointer-events: none, so hover
+     can still be detected there to bring the ribbon back. */
+  .kanso-focus-mode .workspace-ribbon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    pointer-events: auto;
+  }
+
+  .kanso-focus-mode .workspace-ribbon:last-child::after {
+    left: auto;
+    right: 0;
+  }
+
+  .kanso-focus-mode .workspace-ribbon:hover,
+  .kanso-focus-mode .workspace-ribbon:focus-within {
+    margin-inline: 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Dim inactive panes (Style Settings toggle, off by default): inspired by
+   kanso.nvim's `dimInactive = true` option. Subtly dims unfocused editor
+   splits in the root workspace to focus attention on the active note. */
+
+.kanso-dim-inactive .workspace-split.mod-root .workspace-leaf {
+  transition: opacity 0.15s ease;
+}
+
+.kanso-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active) {
+  opacity: 0.55;
+}
+
+@media (hover: hover) {
+  .kanso-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active):hover {
+    opacity: 0.9;
+  }
+}
+
+.kanso-dim-inactive .workspace-split.mod-root .workspace-leaf.mod-active {
+  opacity: 1;
+}
+
+/* Translucent UI (command palette & configuration windows with blur, solid status bar):
+   displays word count and note statistics in an opaque, bordered status bar (kept solid
+   for contrast - the blur is a visual no-op there), the command palette / quick switcher,
+   and all modal configuration windows (settings, plugin options, community browsers) with
+   a serene semi-transparent frosted-glass backdrop that smoothly blurs content underneath
+   them. Muted/faint text on the still-translucent surfaces (prompt placeholder and hints,
+   modal and setting descriptions) is mixed 70% toward the normal foreground color so it
+   clears WCAG AA contrast over any backdrop while staying visibly dimmer than typed/title
+   text; the normal/emphasis text on those surfaces already had enough margin without any
+   change. */
+
+body.kanso-translucent-ui .status-bar {
+  background-color: var(--kanso-bg1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  box-shadow: 0 2px 10px var(--background-modifier-box-shadow);
+}
+
+body.kanso-translucent-ui .status-bar-item.mod-clickable:hover {
+  background-color: color-mix(in srgb, var(--kanso-bg2) 60%, transparent);
+  color: var(--kanso-fg2);
+}
+
+body.kanso-translucent-ui .prompt {
+  background-color: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  box-shadow: 0 16px 36px var(--background-modifier-box-shadow);
+  --text-muted: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+  --text-faint: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+  --input-placeholder-color: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+}
+
+body.kanso-translucent-ui .prompt input.prompt-input {
+  border-bottom: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal,
+body.kanso-translucent-ui .modal.mod-settings {
+  --modal-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --modal-sidebar-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --settings-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --setting-items-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --setting-items-border-color: color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  --setting-items-border-width: 1px;
+  --background-modifier-form-field: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --background-modifier-form-field-hover: color-mix(in srgb, var(--kanso-bg2) 60%, transparent);
+  --input-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --input-border-color: color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  --dropdown-background: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  --dropdown-background-hover: color-mix(in srgb, var(--kanso-bg2) 60%, transparent);
+  --divider-color: color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  --background-modifier-border: color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  --text-muted: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+  --text-faint: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+  --input-placeholder-color: color-mix(in srgb, var(--kanso-fg) 70%, var(--kanso-muted-2) 30%);
+  background-color: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+  box-shadow: 0 16px 36px var(--background-modifier-box-shadow);
+}
+
+body.kanso-translucent-ui .modal .vertical-tab-content,
+body.kanso-translucent-ui .modal .horizontal-tab-content,
+body.kanso-translucent-ui .modal .modal-content {
+  background-color: transparent;
+}
+
+body.kanso-translucent-ui .modal .vertical-tab-header {
+  background-color: transparent;
+  border-inline-end: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal .modal-sidebar-inner {
+  background-color: transparent;
+  border-inline-end: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal .setting-page-titlebar {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.kanso-translucent-ui .modal .setting-group .setting-items,
+body.kanso-translucent-ui .modal .setting-group .setting-group-search {
+  background-color: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal .community-item {
+  background-color: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal .modal-button-container {
+  background-color: transparent;
+  border-top: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+body.kanso-translucent-ui .modal input[type="text"],
+body.kanso-translucent-ui .modal input[type="search"],
+body.kanso-translucent-ui .modal select.dropdown {
+  background-color: color-mix(in srgb, var(--kanso-bg1) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--kanso-bg3) 60%, transparent);
+}
+
+/* Dataview plugin (blacksmithgu/obsidian-dataview): query tables and
+   inline fields. Its table rows, task hovers, and striping already follow
+   Kanso through the --table-* and --text-* variables. Its own stylesheet
+   sets `border-bottom: solid` on the header row (a 3px currentColor rule,
+   same selector and specificity as a plain override here, and loaded after
+   the theme), which reads as a thick near-white line; this replaces it
+   with a thin rule in Kanso's normal table-border color, matching how
+   Kanso borders every other table. The `.block-language-dataview` ancestor
+   gives this the extra specificity needed to win regardless of plugin vs.
+   theme stylesheet order. No-op without the plugin. */
+
+.block-language-dataview .table-view-table > thead > tr > th {
+  border-bottom: 1px solid var(--kanso-bg3);
+}
+
+.dataview.inline-field-key {
+  color: var(--kanso-muted-2);
+}
+
+.dataview.inline-field-value,
+.dataview.inline-field-standalone-value {
+  color: var(--kanso-fg2);
+}
+
+/* Kanban plugin (mgmeyers/obsidian-kanban): lanes, cards, and tags already
+   inherit Kanso through Obsidian's shared variables; these fill in the
+   handful of spots the plugin styles with its own hardcoded or unmapped
+   values. No-op without the plugin. */
+
+.kanban-plugin__lane {
+  border-radius: var(--radius-m);
+}
+
+.kanban-plugin__lane-title-text {
+  color: var(--kanso-fg2);
+}
+
+div.kanban-plugin__lane-title-count.wip-exceeded {
+  background-color: color-mix(in srgb, var(--kanso-red) 25%, transparent);
+  color: var(--kanso-fg2);
+}
+
+/* Excalidraw plugin (zsviczian/obsidian-excalidraw-plugin): the toolbar,
+   side panels, and popups around the canvas, which Excalidraw themes with
+   its own CSS variables, rewritten as an inline style on the `.excalidraw`
+   container every time a drawing opens (most visibly with Excalidraw's own
+   "Match Obsidian theme" setting, which samples a generic dark/light
+   palette rather than this theme's colors). These variables inherit, so an
+   inline value on `.excalidraw` itself can be beaten without `!important`
+   by redeclaring them one level down, on `.excalidraw`'s own direct
+   children (the top/bottom toolbar containers and the context-menu/eye
+   -dropper layers Excalidraw renders its islands and popups into): a normal
+   rule on a descendant always wins over a value the ancestor only has
+   inline. Verified live, with "Match Obsidian theme" on, that the toolbar
+   island, popups, and text still take Kanso's colors exactly as before in
+   both Zen and Pearl. The canvas itself cannot be reached from CSS at all:
+   it is painted by Excalidraw onto a <canvas> element, and with "Match
+   Obsidian theme" on, Excalidraw substitutes its own fixed default
+   dark/light canvas color (verified live: the rendered pixel color matches
+   neither the drawing's saved background nor any CSS custom property this
+   theme or Excalidraw itself exposes). No-op without the plugin. */
+
+.excalidraw.theme--dark > * {
+  --island-bg-color: var(--kanso-bg1);
+  --popup-bg-color: var(--kanso-bg1);
+  --popup-secondary-bg-color: var(--kanso-bg2);
+  --text-primary-color: var(--kanso-fg);
+  --popup-text-color: var(--kanso-fg);
+  --icon-fill-color: var(--kanso-fg);
+  --color-primary: var(--kanso-blue);
+  --button-gray-1: var(--kanso-bg2);
+}
+
+.excalidraw:not(.theme--dark) > * {
+  --island-bg-color: var(--kanso-bg0);
+  --popup-bg-color: var(--kanso-bg0);
+  --popup-secondary-bg-color: var(--kanso-bg1);
+  --text-primary-color: var(--kanso-fg);
+  --popup-text-color: var(--kanso-fg);
+  --icon-fill-color: var(--kanso-fg);
+  --color-primary: var(--kanso-blue);
+  --button-gray-1: var(--kanso-bg1);
+}
+
+/* Folder icons (Style Settings toggle, on by default): a Lucide "folder"
+   glyph before each folder name in the file explorer, swapped for Lucide
+   "folder-open" while the folder is expanded (Obsidian marks collapsed
+   folders with .is-collapsed on the .nav-folder). Drawn as a mask filled
+   with currentcolor, so it follows the nav item's own normal, hover, and
+   active colors instead of carrying a fixed color of its own. */
+body:not(.kanso-folder-icons-disabled) .nav-folder-title-content::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.15em;
+  background-color: currentcolor;
+  opacity: 0.75;
+  -webkit-mask-position: 50% 50%;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: 50% 50%;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E");
+}
+
+body:not(.kanso-folder-icons-disabled) .nav-folder.is-collapsed > .nav-folder-title .nav-folder-title-content::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+}
+
+/* Calendar plugin (liamcain/obsidian-calendar-plugin): day, week-number,
+   and title colors already follow Kanso, since the plugin's own --color-*
+   variables fall back to Obsidian's shared text and accent variables. This
+   adds a backdrop for days with a note, which the plugin otherwise leaves
+   unstyled; per-source dot colors are chosen in the plugin's own settings
+   and are not recolored here. No-op without the plugin. */
+
+.calendar .day.has-note:not(.today):not(.active) {
+  background-color: color-mix(in srgb, var(--kanso-blue) 10%, transparent);
+}
+
+/* Image zoom (Style Settings toggle, on by default): click and hold a
+   rendered image in reading view to enlarge it. Scoped to reading view only,
+   so it never touches Live Preview's image-embed resize handles. Excludes
+   images wrapped in a link and Excalidraw's embedded raster preview, so
+   those keep their own click behavior untouched.
+
+   An image can sit anywhere in the pane (flush against the sidebar, hugging
+   the right edge, in a narrow pane), so scaling it in place from its own
+   center can push it past the pane's edge, where the pane's own scrolling
+   overflow then clips it. Instead, the reading view (the non-scrolling
+   wrapper around the actual scrolling `.markdown-preview-view`, sized to
+   the visible pane rather than the full note) is always made the containing
+   block the image's `position: fixed` resolves against via `contain:
+   layout`: this centers a held image within the pane specifically (not the
+   window), regardless of where in the pane the image started or how far
+   the note is scrolled, and takes it out of the pane's own scroll clipping.
+   The max-width/max-height are the target on-screen size divided by the
+   scale factor, so after the transform scales it back up, the result lands
+   at that target size without exceeding it. Layout containment is a no-op
+   whenever nothing inside is actually being held, so it never changes how
+   the pane behaves the rest of the time. */
+
+body:not(.kanso-image-zoom-disabled) .markdown-reading-view {
+  contain: layout;
+}
+
+body:not(.kanso-image-zoom-disabled)
+  .markdown-reading-view
+  img:not(a img):not(.excalidraw-embedded-img) {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: zoom-in;
+}
+
+body:not(.kanso-image-zoom-disabled)
+  .markdown-reading-view
+  img:active:not(a img):not(.excalidraw-embedded-img) {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: auto;
+  height: auto;
+  max-width: 51%;
+  max-height: 51%;
+  transform: translate(-50%, -50%) scale(1.8);
+  box-shadow: 0 4px 24px var(--background-modifier-box-shadow);
+}
+
+/* Search highlights (kanso.nvim altBlue search palette): replaces harsh
+   yellow editor search matches with Kanso's calm, focused deep blue tone. */
+
+.cm-searching {
+  background-color: color-mix(in srgb, var(--kanso-search) 65%, transparent);
+  border-radius: var(--radius-s);
+}
+
+.cm-searching.cm-searching-current {
+  background-color: var(--kanso-search);
+  outline: 1px solid var(--kanso-blue);
+}
+
+.search-highlight,
+.suggestion-highlight {
+  color: var(--kanso-blue);
+  background-color: color-mix(in srgb, var(--kanso-search) 40%, transparent);
+  border-radius: 2px;
+}
+
+/* Git and Diff styling (kanso.nvim diffGreen, diffRed, diffYellow, diffBlue):
+   styles diff code blocks (```diff), Obsidian's native File Recovery diffs,
+   and community Git plugin gutter markers. */
+
+/* Diff code blocks (Live Preview & Reading View) */
+.markdown-rendered pre code.language-diff .token.inserted,
+.markdown-rendered pre code.language-diff .token.prefix.inserted,
+.cm-s-obsidian .HyperMD-codeblock .cm-inserted {
+  background-color: color-mix(in srgb, var(--kanso-diff-add) 60%, transparent);
+  color: var(--kanso-green);
+}
+
+.markdown-rendered pre code.language-diff .token.deleted,
+.markdown-rendered pre code.language-diff .token.prefix.deleted,
+.cm-s-obsidian .HyperMD-codeblock .cm-deleted {
+  background-color: color-mix(in srgb, var(--kanso-diff-delete) 60%, transparent);
+  color: var(--kanso-red);
+}
+
+.markdown-rendered pre code.language-diff .token.coord,
+.cm-s-obsidian .HyperMD-codeblock .cm-coord {
+  background-color: color-mix(in srgb, var(--kanso-diff-change) 60%, transparent);
+  color: var(--kanso-blue-soft);
+}
+
+/* Obsidian native File Recovery modal diff viewer */
+.diff-line-added,
+.diff-added {
+  background-color: color-mix(in srgb, var(--kanso-diff-add) 65%, transparent);
+  color: var(--kanso-green);
+}
+
+.diff-line-deleted,
+.diff-deleted {
+  background-color: color-mix(in srgb, var(--kanso-diff-delete) 65%, transparent);
+  color: var(--kanso-red);
+}
+
+/* Obsidian Git plugin gutter marks & source control list */
+.git-gutter-added,
+.diff-gutter-add {
+  border-inline-start: 3px solid var(--kanso-green);
+  background-color: color-mix(in srgb, var(--kanso-diff-add) 50%, transparent);
+}
+
+.git-gutter-deleted,
+.diff-gutter-del {
+  border-inline-start: 3px solid var(--kanso-red);
+  background-color: color-mix(in srgb, var(--kanso-diff-delete) 50%, transparent);
+}
+
+.git-gutter-modified,
+.diff-gutter-change {
+  border-inline-start: 3px solid var(--kanso-yellow);
+  background-color: color-mix(in srgb, var(--kanso-diff-change) 50%, transparent);
+}
+
+.git-view .git-item.added,
+.git-status-staged .git-item {
+  color: var(--kanso-green);
+}
+
+.git-view .git-item.deleted {
+  color: var(--kanso-red);
+}
+
+.git-view .git-item.modified {
+  color: var(--kanso-yellow);
+}
+
+/* Graph view styling (kanso.nvim graph palette & controls) */
+
+.graph-view-container .graph-controls {
+  background-color: var(--kanso-bg1);
+  border: 1px solid var(--kanso-bg3);
+  border-radius: var(--radius-m);
+  box-shadow: 0 4px 20px var(--background-modifier-box-shadow);
+}
+
+.graph-view-container .graph-controls .clickable-icon {
+  border-radius: var(--radius-s);
+}
+
+.graph-view-container .graph-controls .clickable-icon:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--kanso-fg2);
+}
+
+/* Canvas view styling (kanso.nvim canvas palette, card colors & controls) */
+
+.canvas-controls .canvas-control-group,
+.canvas-card-menu,
+.canvas-menu,
+.canvas-submenu {
+  background-color: var(--kanso-bg1);
+  border: 1px solid var(--kanso-bg3);
+  border-radius: var(--radius-m);
+  box-shadow: 0 4px 20px var(--background-modifier-box-shadow);
+}
+
+.canvas-controls .canvas-control-item {
+  background-color: var(--kanso-bg1);
+  border-bottom: 1px solid var(--kanso-bg3);
+  color: var(--kanso-muted-2);
+}
+
+.canvas-controls .canvas-control-item:last-child {
+  border-bottom: none;
+}
+
+.canvas-controls .canvas-control-item:hover,
+.canvas-card-menu .canvas-card-menu-button:hover,
+.canvas-menu .clickable-icon:hover,
+.canvas-submenu .clickable-icon:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--kanso-fg2);
+}
+
+/* Minimal mode (Style Settings toggle, off by default): inspired by
+   kanso.nvim's `minimal = true` option. Reduces visual noise and color
+   proliferation across notes for a calmer, distraction-free writing
+   experience. Replaces the multi-colored heading spectrum with an elegant
+   monochromatic typographic hierarchy, subdues tags and note title, renders
+   italics cleanly by slant rather than colored yellow, softens blockquotes
+   and links, and applies kanso.nvim's muted syntax palette to code blocks
+   and inline code. */
+
+body.kanso-minimal-mode,
+body.theme-dark.kanso-minimal-mode,
+body.theme-light.kanso-minimal-mode {
+  --h1-color: var(--kanso-fg2);
+  --h2-color: var(--kanso-fg);
+  --h3-color: var(--kanso-fg);
+  --h4-color: var(--kanso-fg);
+  --h5-color: var(--kanso-muted-2);
+  --h6-color: var(--kanso-muted-2);
+
+  --graph-node: var(--kanso-fg);
+  --graph-node-focused: var(--kanso-fg2);
+  --graph-node-tag: var(--kanso-muted-2);
+  --graph-node-attachment: var(--kanso-muted-2);
+  --graph-node-unresolved: var(--kanso-muted);
+  --graph-line: var(--kanso-bg2);
+
+  --canvas-dot-pattern: var(--kanso-bg2);
+  --canvas-color-1: var(--kanso-red-soft);
+  --canvas-color-2: var(--kanso-green-soft);
+  --canvas-color-3: var(--kanso-blue-soft);
+  --canvas-color-4: var(--kanso-violet-soft);
+  --canvas-color-5: var(--kanso-aqua-soft);
+  --canvas-color-6: var(--kanso-yellow-soft);
+
+  --tag-color: var(--kanso-muted-2);
+  --tag-background: color-mix(in srgb, var(--kanso-bg2) 75%, transparent);
+  --tag-color-hover: var(--kanso-fg2);
+  --tag-background-hover: var(--kanso-bg3);
+
+  --link-color: var(--kanso-blue-soft);
+  --link-color-hover: var(--kanso-blue);
+  --link-external-color: var(--kanso-blue-soft);
+  --link-external-color-hover: var(--kanso-blue);
+
+  --blockquote-border-color: var(--kanso-bg4);
+  --blockquote-background-color: color-mix(in srgb, var(--kanso-bg1) 60%, transparent);
+
+  /* Minimal syntax highlighting (matches kanso.nvim's minimal color scheme):
+     - Variables, Constants: White (foreground)
+     - Parameters: Gray
+     - Functions, Methods: Blue
+     - Types: Aqua
+     - Keywords, Statements: Gray
+     - Operators (=, +, *, etc.): Yellow
+     - Brackets, Punctuation: Gray
+     - Properties, Members: Violet
+     - Strings: Green
+     - Numbers: Pink */
+  --code-normal: var(--kanso-fg);
+  --code-comment: var(--kanso-muted);
+  --code-function: var(--kanso-blue-soft);
+  --code-important: var(--kanso-yellow-soft);
+  --code-keyword: var(--kanso-muted-2);
+  --code-operator: var(--kanso-yellow-soft);
+  --code-property: var(--kanso-violet-soft);
+  --code-punctuation: var(--kanso-muted);
+  --code-string: var(--kanso-green-soft);
+  --code-tag: var(--kanso-fg);
+  --code-value: var(--kanso-pink);
+}
+
+.kanso-minimal-mode .inline-title,
+.kanso-minimal-mode .inline-title:not([data-level]) {
+  color: var(--kanso-fg2);
+}
+
+.kanso-minimal-mode .cm-formatting-header {
+  color: var(--kanso-muted);
+  opacity: 0.6;
+}
+
+.kanso-minimal-mode .cm-em,
+.kanso-minimal-mode em {
+  color: inherit;
+}
+
+.kanso-minimal-mode .cm-strong,
+.kanso-minimal-mode strong {
+  color: var(--kanso-fg2);
+}
+
+.kanso-minimal-mode .markdown-rendered code,
+.kanso-minimal-mode .cm-s-obsidian .cm-inline-code {
+  background-color: color-mix(in srgb, var(--kanso-bg2) 50%, transparent);
+  border-color: transparent;
+  color: var(--kanso-fg2);
+}
+
+/* Explicit syntax token rules for Live Preview (CodeMirror 6) and Reading view (Prism) */
+.kanso-minimal-mode .cm-s-obsidian .cm-type,
+.kanso-minimal-mode .markdown-rendered code .token.class-name,
+.kanso-minimal-mode .markdown-rendered code .token.type {
+  color: var(--kanso-aqua);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-variable-2,
+.kanso-minimal-mode .markdown-rendered code .token.parameter {
+  color: var(--kanso-muted-2);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-property,
+.kanso-minimal-mode .markdown-rendered code .token.property {
+  color: var(--kanso-violet-soft);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-operator,
+.kanso-minimal-mode .markdown-rendered code .token.operator {
+  color: var(--kanso-yellow-soft);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-punctuation,
+.kanso-minimal-mode .cm-s-obsidian .cm-bracket,
+.kanso-minimal-mode .markdown-rendered code .token.punctuation {
+  color: var(--kanso-muted);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-keyword,
+.kanso-minimal-mode .markdown-rendered code .token.keyword {
+  color: var(--kanso-muted-2);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-def,
+.kanso-minimal-mode .markdown-rendered code .token.function {
+  color: var(--kanso-blue-soft);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-string,
+.kanso-minimal-mode .markdown-rendered code .token.string {
+  color: var(--kanso-green-soft);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-number,
+.kanso-minimal-mode .markdown-rendered code .token.number {
+  color: var(--kanso-pink);
+}
+
+.kanso-minimal-mode .cm-s-obsidian .cm-variable,
+.kanso-minimal-mode .cm-s-obsidian .cm-atom,
+.kanso-minimal-mode .markdown-rendered code .token.variable,
+.kanso-minimal-mode .markdown-rendered code .token.constant {
+  color: var(--kanso-fg);
+}
+
+/* Mobile polish (always on, scoped to Obsidian's own .is-mobile class; desktop
+   is unchanged). Kanso's own tightened tag padding (set above for desktop
+   density) carries over to mobile too, leaving tags below a comfortable tap
+   size. Obsidian's own mobile toolbar and safe-area handling are already
+   adequate (measured directly in-app) and are left untouched. */
+
+.is-mobile .cm-hashtag,
+.is-mobile a.tag {
+  padding-block: 0.45em;
+}
+
+/* Checkboxes keep Obsidian's own mobile size and position (growing the box
+   itself made it heavier than the text, mis-centered on the text line, and
+   wider than the content margin). Instead, an invisible ::before enlarges
+   only the tap target, centered on the existing box; the visible glyph
+   (::after, above) and checkbox size are untouched. */
+
+.is-mobile input.task-list-item-checkbox {
+  position: relative;
+}
+
+.is-mobile input.task-list-item-checkbox::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}

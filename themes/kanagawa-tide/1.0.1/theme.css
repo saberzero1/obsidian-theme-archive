@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   Kanagawa Tide — a theme for Obsidian
+   --------------------------------------------------------------------------
+   
+   Structure
+     1. Style Settings manifest
+     2. Palette — dark  (role variables, --kt-*)
+     3. Palette — light (same role variables)
+     4. Obsidian variable mapping (shared, reads only --kt-*)
+     5. Component rules
+     6. Style Settings overrides
+   ========================================================================== */
+
+/* @settings
+
+name: Kanagawa Tide
+id: kanagawa-tide
+settings:
+    -
+        id: kt-headings-heading
+        title: Headings
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: kt-heading-colours
+        title: Heading colours
+        description: Monochrome by default. "Faithful" uses the single heading colour both source palettes define; the hue scale is a Kanagawa-flavoured alternative.
+        type: class-select
+        allowEmpty: false
+        default: kt-headings-mono
+        options:
+            -
+                label: Monochrome
+                value: kt-headings-mono
+            -
+                label: Faithful to the palette
+                value: kt-headings-source
+            -
+                label: Kanagawa hue scale
+                value: kt-headings-hue
+    -
+        id: kt-bold-headings
+        title: Extra bold H1-H3
+        description: Use a heavier weight for the top three heading levels.
+        type: class-toggle
+        default: false
+    -
+        id: kt-editor-heading
+        title: Editor
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: kt-plain-emphasis
+        title: Plain bold and italic
+        description: Drop the tint on bold and italic text and inherit the body colour instead.
+        type: class-toggle
+        default: false
+    -
+        id: kt-active-line
+        title: Highlight the active line
+        description: Subtle background on the line holding the cursor.
+        type: class-toggle
+        default: false
+    -
+        id: kt-interface-heading
+        title: Interface
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: kt-no-tab-accent
+        title: Hide the accent bar on the active tab
+        type: class-toggle
+        default: false
+    -
+        id: kt-table-stripes
+        title: Zebra striping in tables
+        description: Tint every other row. Off by default so the header is the only toned band.
+        type: class-toggle
+        default: false
+    -
+        id: kt-chrome-depth
+        title: Chrome depth
+        description: Whether the sidebars, tab bar and status bar sit on the note background or sink below it. The default is flat in dark and layered in light.
+        type: class-select
+        allowEmpty: false
+        default: kt-chrome-auto
+        options:
+            -
+                label: Flat in dark, layered in light
+                value: kt-chrome-auto
+            -
+                label: Flat in both
+                value: kt-chrome-flat
+            -
+                label: Layered in both
+                value: kt-chrome-layered
+*/
+
+/* ==========================================================================
+   2. Palette — dark (Kanagawa Wave)
+   ========================================================================== */
+
+.theme-dark {
+  /* raw ink ---------------------------------------------------------- */
+  --kt-sumi-ink-0: #16161d;
+  --kt-sumi-ink-2: #1a1a22;
+  --kt-sumi-ink-3: #1f1f28;
+  --kt-sumi-ink-4: #2a2a37;
+  --kt-sumi-ink-5: #363646;
+  --kt-sumi-ink-6: #54546d;
+  --kt-wave-blue-1: #223249;
+  --kt-wave-blue-2: #2d4f67;
+
+  /* surfaces --------------------------------------------------------- */
+  /* Dark chrome is flat by default: sidebars, tab bar, title bar and status bar
+     all sit on the note background, separated by borders rather than by tone.
+     The layered sumi-ink tones stay one Style Settings option away. */
+  --kt-bg-canvas: var(--kt-sumi-ink-3);
+  --kt-bg-primary: #1f1f28;
+  --kt-bg-primary-alt: #2a2a37;
+  --kt-bg-secondary: var(--kt-sumi-ink-3);
+  --kt-bg-secondary-alt: var(--kt-sumi-ink-4);
+  --kt-bg-elevated: #2a2a37;
+  --kt-bg-sunken: #16161d;
+  --kt-bg-field: #16161d;
+
+  --kt-hover: rgba(45, 79, 103, 0.4);
+  --kt-hover-strong: rgba(45, 79, 103, 0.6);
+  /* Neutral hover for surfaces you also select text on: the wave-blue hover
+     above sits in the same hue family as the selection and swallows it. */
+  --kt-hover-neutral: rgba(84, 84, 109, 0.22);
+  --kt-active: #363646;
+  --kt-cover: rgba(22, 22, 29, 0.7);
+
+  --kt-border: #363646;
+  --kt-border-strong: #54546d;
+  --kt-divider: rgba(84, 84, 109, 0.35);
+
+  --kt-selection: rgba(34, 50, 73, 0.95);
+  --kt-selection-strong: rgba(45, 79, 103, 0.95);
+  --kt-highlight: rgba(230, 195, 132, 0.3);
+  --kt-highlight-active: rgba(255, 158, 59, 0.45);
+
+  /* text ------------------------------------------------------------- */
+  --kt-fg: #dcd7ba;
+  --kt-fg-strong: #f2ece0;
+  --kt-fg-muted: #c8c093;      /* oldWhite, Wave's statusBar/button foreground */
+  --kt-fg-faint: #727169;
+  --kt-fg-old-white: #c8c093;
+  --kt-on-accent: #16161d;
+  --kt-on-accent-inverted: #dcd7ba;
+
+  /* hues ------------------------------------------------------------- */
+  --kt-red: #c34043;
+  --kt-red-rgb: 195, 64, 67;
+  --kt-red-bright: #e82424;
+  --kt-peach: #ff5d62;
+  --kt-orange: #ffa066;
+  --kt-orange-rgb: 255, 160, 102;
+  --kt-orange-warm: #ff9e3b;
+  --kt-yellow: #e6c384;
+  --kt-yellow-rgb: 230, 195, 132;
+  --kt-yellow-deep: #dca561;
+  --kt-yellow-boat: #c0a36e;
+  --kt-green: #98bb6c;
+  --kt-green-rgb: 152, 187, 108;
+  --kt-green-autumn: #76946a;
+  --kt-cyan: #6a9589;
+  --kt-cyan-rgb: 106, 149, 137;
+  --kt-aqua: #7aa89f;
+  --kt-blue: #7e9cd8;
+  --kt-blue-rgb: 126, 156, 216;
+  --kt-blue-spring: #7fb4ca;
+  --kt-blue-dragon: #658594;
+  --kt-purple: #957fb8;
+  --kt-purple-rgb: 149, 127, 184;
+  --kt-pink: #d27e99;
+  --kt-pink-rgb: 210, 126, 153;
+  --kt-violet-soft: #9cabca;
+
+  /* roles ------------------------------------------------------------ */
+  /* Accent follows Obsidian's accent picker; the default below is
+     crystalBlue #7E9CD8. Settings > Appearance > Accent color sets
+     --accent-h/s/l inline on <body>, which overrides the values at the
+     bottom of this block, so every accented surface follows the choice. */
+  --kt-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --kt-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 7%));
+  --kt-link: #7e9cd8;
+  --kt-link-external: #6a9589;
+  --kt-link-unresolved: #c34043;
+
+  /* Both source themes colour every heading level alike (markup.heading);
+     the six-step scale below is opt-in through Style Settings. */
+  --kt-heading: #7e9cd8;
+  --kt-icon: #94938f;          /* toolbar, ribbon and header icons */
+  /* Neutral, not wave-blue: Wave itself reserves the blue for list hover and
+     uses sumi-ink tones for tabs (tab.hoverBackground #363646,
+     tab.activeBackground #2A2A37). */
+  --kt-icon-focused: var(--kt-fg-muted);   /* oldWhite — 5.41 on the active chip,
+                                              the dark counterpart of the light
+                                              palette's active foreground */
+  --kt-icon-bg-hover: #393a43;   /* 1.45 surface contrast against the chrome */
+  --kt-icon-bg-active: #41424d;  /* 1.64, one step above the hover */
+  /* Tooltips, notices and CodeMirror doc popups hardcode #FAFAFA as their text
+     colour in app.css, so this surface has to stay dark in both modes. */
+  --kt-message-bg: rgba(22, 22, 29, 0.95);
+
+  /* sidebar list: one text colour in every state, states read off the background */
+  --kt-nav-fg: #dcd7ba;
+  --kt-nav-fg-hover: #dcd7ba;
+  --kt-nav-fg-active: #dcd7ba;
+  --kt-nav-bg-hover: var(--kt-icon-bg-hover);
+  --kt-nav-bg-active: var(--kt-icon-bg-active);
+
+  --kt-h1: #7e9cd8;
+  --kt-h2: #7aa89f;
+  --kt-h3: #98bb6c;
+  --kt-h4: #e6c384;
+  --kt-h5: #ffa066;
+  --kt-h6: #957fb8;
+
+  --kt-bold: inherit;                /* Wave leaves markup.bold uncoloured */
+  --kt-italic: #e46876;              /* waveRed */
+  --kt-quote: inherit;
+  --kt-list-marker: #dcd7ba;
+
+  /* code ------------------------------------------------------------- */
+  --kt-code-bg: #16161d;
+  --kt-code-inline-bg: #16161d;
+  --kt-code-inline-fg: #ff9e3b;      /* roninYellow, Wave's textPreformat.foreground */
+  --kt-code-normal: #dcd7ba;
+  --kt-code-comment: #727169;
+  --kt-code-keyword: #957fb8;
+  --kt-code-function: #7e9cd8;
+  --kt-code-string: #98bb6c;
+  --kt-code-number: #d27e99;
+  --kt-code-value: #ffa066;
+  --kt-code-type: #7aa89f;
+  --kt-code-property: #e6c384;
+  --kt-code-tag: #e6c384;
+  --kt-code-operator: #9cabca;
+  --kt-code-punctuation: #9cabca;
+  --kt-code-important: #ff5d62;
+  --kt-code-regex: #c0a36e;
+  --kt-code-escape: #7fb4ca;
+
+  /* misc ------------------------------------------------------------- */
+  --kt-scrollbar-thumb: rgba(84, 84, 109, 0.4);
+  --kt-scrollbar-thumb-active: rgba(84, 84, 109, 0.7);
+  --kt-shadow-s: 0 1px 2px rgba(22, 22, 29, 0.55);
+  --kt-shadow-l: 0 10px 30px rgba(0, 0, 0, 0.55);
+
+  /* accent exposed to Obsidian's accent picker (overridable in settings) */
+  --accent-h: 220;
+  --accent-s: 54%;
+  --accent-l: 67%;
+}
+
+/* ==========================================================================
+   3. Palette — light (Kanagawa Neutral Light)
+   ========================================================================== */
+
+.theme-light {
+  /* raw paper -------------------------------------------------------- */
+  --kt-paper-0: #ffffff;
+  --kt-paper-1: #f5f5f2;
+  --kt-paper-2: #eeeeeb;
+  --kt-paper-3: #e5e5e1;
+  --kt-paper-4: #dcdcd7;
+  --kt-paper-5: #cdcdc9;
+
+  /* surfaces --------------------------------------------------------- */
+  /* Light keeps its layered chrome: on paper tones the tint reads as depth,
+     where the same move in dark reads as a hole in the page. */
+  --kt-bg-canvas: var(--kt-paper-3);
+  --kt-bg-primary: #f5f5f2;
+  --kt-bg-primary-alt: #eeeeeb;
+  --kt-bg-secondary: var(--kt-paper-2);
+  --kt-bg-secondary-alt: var(--kt-paper-3);
+  --kt-bg-elevated: #ffffff;
+  --kt-bg-sunken: #e9e9e6;
+  --kt-bg-field: #ffffff;
+
+  --kt-hover: rgba(216, 216, 229, 0.55);
+  --kt-hover-strong: rgba(216, 216, 229, 0.8);
+  --kt-hover-neutral: rgba(54, 54, 70, 0.06);   /* ~#E9E9E6, the palette's own neutral hover */
+  --kt-active: #d8d8e5;
+  --kt-cover: rgba(54, 54, 70, 0.25);
+
+  --kt-border: #d8d8d4;
+  --kt-border-strong: #cdcdc9;
+  --kt-divider: rgba(54, 54, 70, 0.12);
+
+  --kt-selection: rgba(216, 216, 229, 0.9);
+  --kt-selection-strong: rgba(201, 201, 221, 0.95);
+  --kt-highlight: rgba(230, 195, 132, 0.5);
+  --kt-highlight-active: rgba(230, 195, 132, 0.85);
+
+  /* text ------------------------------------------------------------- */
+  --kt-fg: #363646;
+  --kt-fg-strong: #292936;
+  --kt-fg-muted: #686874;
+  --kt-fg-faint: #92929a;
+  --kt-fg-old-white: #545464;
+  /* White, not ink: this tracks --accent-l. Ink was right while the default
+     accent sat at 66% lightness; at 52% it would land on #5464B6 at 2.19 and
+     fail. White reads 5.42 there. Both names carry the same value because the
+     @supports block below collapses them onto one derived colour anyway, so the
+     fallback stays consistent with the path modern engines take. Only
+     Chromium < 119 reads these two lines. */
+  --kt-on-accent: #ffffff;
+  --kt-on-accent-inverted: #ffffff;
+
+  /* hues ------------------------------------------------------------- */
+  --kt-red: #c84053;
+  --kt-red-rgb: 200, 64, 83;
+  --kt-red-bright: #b52a43;
+  --kt-peach: #b52a43;
+  --kt-orange: #b05238;
+  --kt-orange-rgb: 176, 82, 56;
+  --kt-orange-warm: #b05238;
+  --kt-yellow: #8a6508;
+  --kt-yellow-rgb: 138, 101, 8;
+  --kt-yellow-deep: #745400;
+  --kt-yellow-boat: #8a6508;
+  --kt-green: #587539;
+  --kt-green-rgb: 88, 117, 57;
+  --kt-green-autumn: #446528;
+  --kt-cyan: #2a7081;
+  --kt-cyan-rgb: 42, 112, 129;
+  --kt-aqua: #176273;
+  --kt-blue: #345e9d;
+  --kt-blue-rgb: 52, 94, 157;
+  --kt-blue-spring: #234f8d;
+  --kt-blue-dragon: #2a7081;
+  --kt-purple: #7851a9;
+  --kt-purple-rgb: 120, 81, 169;
+  --kt-pink: #b45b7a;
+  --kt-pink-rgb: 180, 91, 122;
+  --kt-violet-soft: #7e5d9e;
+
+  /* roles ------------------------------------------------------------ */
+  /* Default accent below is periwinkle #8692CB; see the note in .theme-dark. */
+  --kt-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --kt-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 7%));
+  --kt-link: #345e9d;
+  --kt-link-external: #b05238;
+  --kt-link-unresolved: #c84053;
+
+  --kt-icon: var(--kt-fg-muted);
+  /* On paper the translucent hover lands within 0.05 luminance of the chrome it
+     sits on — invisible. These are the selection lavender taken two and four
+     steps deeper, for ~3x and ~6x the separation. */
+  --kt-icon-focused: #545464;   /* oldWhite — 4.12 on the tinted active chip. Full
+                                   ink read as a hard stamp on paper; this sits a
+                                   clear step above the resting #686874 without
+                                   punching through. */
+  --kt-icon-bg-hover: #d7d7d5;   /* 1.13 surface contrast against the chrome */
+  --kt-icon-bg-active: #bbc0da;  /* 1.43 — same hue as #8692CB, calmed down */
+  --kt-message-bg: rgba(54, 54, 70, 0.95);
+
+  /* Darker than --kt-fg-muted, which the sidebar shares with body-adjacent
+     text: file names are small and sit on tinted chrome, so they carry their
+     own ink. 8.12 on the sidebar. Hover repeats the resting colour, 7.19 on
+     the chip below, and leaves the background to carry the state change on
+     its own. */
+  --kt-nav-fg: #454552;
+  --kt-nav-fg-hover: #454552;
+  --kt-nav-fg-active: var(--kt-fg-strong);   /* 10.33 on the active chip below */
+  /* Own values, not --kt-icon-bg-*: the sidebar rows step down through paper
+     tones, rest to hover to active, while tabs and icon buttons keep the
+     lavender chips they share with the rest of the chrome. 1.07 and 1.19
+     surface contrast against the sidebar, so the active row stays the deeper
+     of the two when the cursor passes over it. */
+  --kt-nav-bg-hover: #e1e1dd;
+  --kt-nav-bg-active: #dadae4;
+
+  --kt-heading: #345e9d;
+  --kt-h1: #345e9d;
+  --kt-h2: #2a7081;
+  --kt-h3: #587539;
+  --kt-h4: #8a6508;
+  --kt-h5: #b05238;
+  --kt-h6: #7851a9;
+
+  --kt-bold: #2a7081;
+  --kt-italic: #8a6508;
+  --kt-quote: #777780;
+  --kt-list-marker: #7851a9;
+
+  /* code ------------------------------------------------------------- */
+  --kt-code-bg: #eeeeeb;
+  --kt-code-inline-bg: #eeeeeb;
+  --kt-code-inline-fg: #587539;      /* markup.inline.raw */
+  --kt-code-normal: #363646;
+  --kt-code-comment: #777780;
+  --kt-code-keyword: #7851a9;
+  --kt-code-function: #345e9d;
+  --kt-code-string: #587539;
+  --kt-code-number: #b05238;
+  --kt-code-value: #b05238;
+  --kt-code-type: #2a7081;
+  --kt-code-property: #363646;
+  --kt-code-tag: #c84053;
+  --kt-code-operator: #7851a9;
+  --kt-code-punctuation: #686874;
+  --kt-code-important: #c84053;
+  --kt-code-regex: #8a6508;
+  --kt-code-escape: #2a7081;
+
+  /* misc ------------------------------------------------------------- */
+  --kt-scrollbar-thumb: rgba(54, 54, 70, 0.2);
+  --kt-scrollbar-thumb-active: rgba(54, 54, 70, 0.35);
+  --kt-shadow-s: 0 1px 2px rgba(54, 54, 70, 0.1);
+  --kt-shadow-l: 0 10px 30px rgba(54, 54, 70, 0.16);
+
+  /* Lightness dropped from 66% to 52%. At 66% the accent was #8691CB, which
+     reads 2.78 against --background-primary — below even the 3.0 graphics floor,
+     while serving as *text* on the active tab and as --text-accent. 52% gives
+     #5464B6 at 4.96, clear of AA, with the hue and the 40% saturation untouched
+     so the periwinkle character survives the move. */
+  --accent-h: 230;
+  --accent-s: 40%;
+  --accent-l: 52%;
+}
+
+/* ==========================================================================
+   4. Obsidian variable mapping
+   Written once for both modes — it reads role variables only, never a hex.
+   `body.theme-*` keeps it above Obsidian's own `.theme-*` defaults.
+   ========================================================================== */
+
+body.theme-dark,
+body.theme-light {
+  /* --- neutral scale (drives everything Obsidian derives on its own) --- */
+  --color-base-00: var(--kt-bg-primary);
+  --color-base-05: var(--kt-bg-secondary);
+  --color-base-10: var(--kt-bg-primary-alt);
+  --color-base-20: var(--kt-bg-secondary);
+  --color-base-25: var(--kt-bg-secondary-alt);
+  --color-base-30: var(--kt-border);
+  --color-base-35: var(--kt-border);
+  --color-base-40: var(--kt-border-strong);
+  --color-base-50: var(--kt-fg-faint);
+  --color-base-60: var(--kt-fg-faint);
+  --color-base-70: var(--kt-fg-muted);
+  --color-base-100: var(--kt-fg);
+
+  /* --- extended colours (callouts, canvas, graph, plugins) ------------ */
+  --color-red: var(--kt-red);
+  --color-red-rgb: var(--kt-red-rgb);
+  --color-orange: var(--kt-orange);
+  --color-orange-rgb: var(--kt-orange-rgb);
+  --color-yellow: var(--kt-yellow);
+  --color-yellow-rgb: var(--kt-yellow-rgb);
+  --color-green: var(--kt-green);
+  --color-green-rgb: var(--kt-green-rgb);
+  --color-cyan: var(--kt-cyan);
+  --color-cyan-rgb: var(--kt-cyan-rgb);
+  --color-blue: var(--kt-blue);
+  --color-blue-rgb: var(--kt-blue-rgb);
+  --color-purple: var(--kt-purple);
+  --color-purple-rgb: var(--kt-purple-rgb);
+  --color-pink: var(--kt-pink);
+  --color-pink-rgb: var(--kt-pink-rgb);
+
+  /* --- backgrounds ---------------------------------------------------- */
+  --background-primary: var(--kt-bg-primary);
+  --background-primary-alt: var(--kt-bg-primary-alt);
+  --background-secondary: var(--kt-bg-secondary);
+  --background-secondary-alt: var(--kt-bg-secondary-alt);
+
+  --background-modifier-hover: var(--kt-hover);
+  --background-modifier-active-hover: var(--kt-hover-strong);
+  --background-modifier-border: var(--kt-border);
+  --background-modifier-border-hover: var(--kt-border-strong);
+  --background-modifier-border-focus: var(--kt-accent);
+  --background-modifier-form-field: var(--kt-bg-field);
+  --background-modifier-message: var(--kt-message-bg);
+  --background-modifier-cover: var(--kt-cover);
+  --background-modifier-error-rgb: var(--kt-red-rgb);
+  --background-modifier-error: rgba(var(--kt-red-rgb), 0.2);
+  --background-modifier-error-hover: rgba(var(--kt-red-rgb), 0.35);
+  --background-modifier-success-rgb: var(--kt-green-rgb);
+  --background-modifier-success: rgba(var(--kt-green-rgb), 0.2);
+
+  /* --- text ------------------------------------------------------------ */
+  --text-normal: var(--kt-fg);
+  --text-muted: var(--kt-fg-muted);
+  --text-faint: var(--kt-fg-faint);
+  --text-on-accent: var(--kt-on-accent);
+  --text-on-accent-inverted: var(--kt-on-accent-inverted);
+  --text-error: var(--kt-red-bright);
+  --text-warning: var(--kt-orange-warm);
+  --text-success: var(--kt-green);
+  --text-selection: var(--kt-selection);
+  --text-highlight-bg: var(--kt-highlight);
+  --text-highlight-bg-active: var(--kt-highlight-active);
+  --text-accent: var(--kt-accent);
+  --text-accent-hover: var(--kt-accent-hover);
+
+  /* --- interactive ----------------------------------------------------- */
+  --interactive-normal: var(--kt-bg-primary-alt);
+  --interactive-hover: var(--kt-active);
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: var(--kt-accent-hover);
+
+  /* --- chrome ---------------------------------------------------------- */
+  --divider-color: var(--kt-border);
+  --divider-color-hover: var(--kt-accent);
+  --titlebar-background: var(--kt-bg-canvas);
+  --titlebar-background-focused: var(--kt-bg-canvas);
+  --titlebar-text-color: var(--kt-fg-muted);
+  --titlebar-text-color-focused: var(--kt-fg);
+  --titlebar-border-color: var(--kt-border);
+  --ribbon-background: var(--kt-bg-canvas);
+  --ribbon-background-collapsed: var(--kt-bg-secondary);
+  --status-bar-background: var(--kt-bg-canvas);
+  --status-bar-border-color: var(--kt-border);
+  --status-bar-text-color: var(--kt-fg-muted);
+  --sidebar-markdown-font-size: inherit;
+
+  --tab-container-background: var(--kt-bg-canvas);
+  --tab-outline-color: var(--kt-border);
+  --tab-divider-color: var(--kt-border);
+  --tab-text-color: var(--kt-fg-faint);
+  --tab-text-color-active: var(--kt-fg-muted);
+  --tab-text-color-focused: var(--kt-fg-muted);
+  --tab-text-color-focused-active: var(--kt-fg);
+  --tab-text-color-focused-active-current: var(--kt-accent);
+
+  --nav-item-color: var(--kt-nav-fg);
+  --nav-item-color-hover: var(--kt-nav-fg-hover);
+  --nav-item-color-active: var(--kt-nav-fg-active);
+  --nav-item-color-selected: var(--kt-nav-fg-active);
+  --nav-item-background-hover: var(--kt-nav-bg-hover);
+  --nav-item-background-active: var(--kt-nav-bg-active);
+  --nav-item-background-selected: var(--kt-nav-bg-active);
+  --nav-collapse-icon-color: var(--kt-fg-faint);
+  --nav-indentation-guide-color: var(--kt-divider);
+
+  /* Icons hold one colour through every state; hover, press and active read off
+     the background instead. */
+  --icon-color: var(--kt-icon);
+  --icon-color-hover: var(--kt-icon);
+  --icon-color-active: var(--kt-accent);
+  --icon-color-focused: var(--kt-icon-focused);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--kt-scrollbar-thumb);
+  --scrollbar-active-thumb-bg: var(--kt-scrollbar-thumb-active);
+
+  --shadow-s: var(--kt-shadow-s);
+  --shadow-l: var(--kt-shadow-l);
+
+  /* --- popovers, modals, prompts ---------------------------------------- */
+  --modal-background: var(--kt-bg-elevated);
+  --modal-border-color: var(--kt-border-strong);
+  --prompt-border-color: var(--kt-border-strong);
+  --popover-background: var(--kt-bg-elevated);
+
+  /* --- typography ------------------------------------------------------- */
+  /* Monochrome by default — size and weight carry the hierarchy, and the inline
+     note title comes along since Obsidian derives it from --h1-color. The
+     palette's own heading colour and the hue scale are Style Settings options. */
+  --h1-color: var(--kt-fg);
+  --h2-color: var(--kt-fg);
+  --h3-color: var(--kt-fg);
+  --h4-color: var(--kt-fg);
+  --h5-color: var(--kt-fg);
+  --h6-color: var(--kt-fg);
+  --bold-color: var(--kt-bold);
+  --italic-color: var(--kt-italic);
+  --blockquote-border-color: var(--kt-accent);
+  --blockquote-color: var(--kt-quote);
+  --blockquote-background-color: rgba(var(--kt-blue-rgb), 0.07);
+  --blockquote-font-style: italic;
+  --blockquote-style: italic;
+  --hr-color: var(--kt-border);
+  --list-marker-color: var(--kt-list-marker);
+  --list-marker-color-collapsed: var(--kt-orange);
+  --indentation-guide-color: var(--kt-divider);
+  --indentation-guide-color-active: var(--kt-border-strong);
+  --footnote-size: 0.875em;
+
+  /* Obsidian ships very tight defaults here: list items get 0.075em of padding
+     and paragraphs 1rem. Both are loosened a notch; --heading-spacing derives
+     from --p-spacing, so headings gain room with it. */
+  --p-spacing: 1.1rem;
+  --list-spacing: 0.3em;
+
+  /* --- links ------------------------------------------------------------ */
+  --link-color: var(--kt-link);
+  --link-color-hover: var(--kt-accent-hover);
+  --link-external-color: var(--kt-link-external);
+  --link-external-color-hover: var(--kt-aqua);
+  --link-unresolved-color: var(--kt-link-unresolved);
+  --link-unresolved-opacity: 0.7;
+  --link-unresolved-decoration-color: rgba(var(--kt-red-rgb), 0.4);
+  --link-unresolved-decoration-style: dotted;
+
+  /* --- tags -------------------------------------------------------------- */
+  --tag-color: var(--kt-cyan);
+  --tag-color-hover: var(--kt-fg);
+  --tag-background: rgba(var(--kt-cyan-rgb), 0.14);
+  --tag-background-hover: rgba(var(--kt-cyan-rgb), 0.28);
+
+  /* --- code -------------------------------------------------------------- */
+  --code-background: var(--kt-code-bg);
+  --code-border-color: var(--kt-border);
+  --code-border-width: 1px;
+  --code-normal: var(--kt-code-normal);
+  --code-comment: var(--kt-code-comment);
+  --code-keyword: var(--kt-code-keyword);
+  --code-function: var(--kt-code-function);
+  --code-string: var(--kt-code-string);
+  --code-value: var(--kt-code-value);
+  --code-property: var(--kt-code-property);
+  --code-tag: var(--kt-code-tag);
+  --code-operator: var(--kt-code-operator);
+  --code-punctuation: var(--kt-code-punctuation);
+  --code-important: var(--kt-code-important);
+
+  /* --- tables ------------------------------------------------------------- */
+  /* Obsidian ships every stripe transparent and leaves striping to the theme.
+     Row and column stripes at once produce a checkerboard, and the column rule
+     outranks the header rule, so it breaks the header up too. One tone for the
+     header, no stripes; row striping is opt-in through Style Settings. */
+  --table-header-background: var(--kt-bg-primary-alt);
+  --table-header-background-hover: var(--kt-active);
+  --table-header-color: var(--kt-fg);   /* Wave sets markup.table to fujiWhite;
+                                           weight and background carry the header */
+  --table-border-color: var(--kt-border);
+  --table-row-background-hover: var(--kt-hover-neutral);
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: var(--kt-hover-neutral);
+  --table-column-alt-background: transparent;
+  --table-selection: rgba(var(--kt-blue-rgb), 0.16);
+  --table-selection-border-color: var(--kt-accent);
+  --table-drag-handle-background-active: var(--kt-accent);
+
+  /* --- checkboxes and inputs ------------------------------------------------ */
+  --checkbox-color: var(--kt-accent);
+  --checkbox-color-hover: var(--kt-accent-hover);
+  --checkbox-border-color: var(--kt-border-strong);
+  --checkbox-border-color-hover: var(--kt-accent);
+  --checkbox-marker-color: var(--text-on-accent);
+  --checklist-done-color: var(--kt-fg-faint);
+  --toggle-thumb-color: var(--kt-fg);
+  --slider-track-background: var(--kt-border);
+  --slider-thumb-border-color: var(--kt-border-strong);
+
+  /* --- graph view ------------------------------------------------------------ */
+  --graph-line: var(--kt-divider);
+  --graph-node: var(--kt-fg);
+  --graph-node-focused: var(--kt-orange-warm);
+  --graph-node-tag: var(--kt-green);
+  --graph-node-attachment: var(--kt-pink);
+  --graph-node-unresolved: var(--kt-fg-faint);
+
+  /* --- canvas ---------------------------------------------------------------- */
+  --canvas-background: var(--kt-bg-sunken);
+  --canvas-dot-pattern: var(--kt-border);
+  --canvas-color-1: var(--kt-red-rgb);
+  --canvas-color-2: var(--kt-orange-rgb);
+  --canvas-color-3: var(--kt-yellow-rgb);
+  --canvas-color-4: var(--kt-green-rgb);
+  --canvas-color-5: var(--kt-cyan-rgb);
+  --canvas-color-6: var(--kt-purple-rgb);
+
+  /* --- properties / metadata --------------------------------------------------- */
+  --metadata-label-text-color: var(--kt-fg-muted);
+  --metadata-input-text-color: var(--kt-fg);
+  --metadata-divider-color: var(--kt-border);
+  --metadata-property-background-hover: var(--kt-hover-neutral);
+  --metadata-sidebar-label-text-color: var(--kt-fg-muted);
+}
+
+/* Legible labels on top of the accent, whatever accent is picked.
+   Obsidian sets --text-on-accent inline when a custom accent is chosen: for a
+   light accent it points the variable at --text-on-accent-inverted, for a dark
+   one it drops the override and uses --text-on-accent as written. Deriving both
+   from the accent's own perceptual lightness (OKLCH L, pivot 0.58) satisfies
+   either branch. Chromium < 119 keeps the static values above, which are tuned
+   for the theme's default accent. */
+@supports (color: oklch(from red l c h)) {
+  body.theme-dark,
+  body.theme-light {
+    --kt-on-accent-auto: oklch(from var(--interactive-accent) calc((0.58 - l) * 100) 0 h);
+    --text-on-accent: var(--kt-on-accent-auto);
+    --text-on-accent-inverted: var(--kt-on-accent-auto);
+  }
+}
+
+/* ==========================================================================
+   5. Components
+   ========================================================================== */
+
+/* --- workspace chrome ------------------------------------------------------ */
+.workspace-tab-header.is-active {
+  position: relative;
+}
+
+.workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--size-4-2) auto var(--size-4-2);
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background-color: var(--kt-accent);
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+
+.workspace-tab-header-container .workspace-tab-header.is-active.mod-active::after,
+.workspace-tabs.mod-active .workspace-tab-header.is-active::after {
+  opacity: 1;
+}
+
+.workspace-leaf-content[data-type="markdown"] .view-header,
+.workspace-split.mod-root .workspace-tab-header-container {
+  border-bottom: 1px solid var(--kt-border);
+}
+
+.status-bar {
+  border-top: 1px solid var(--kt-border);
+}
+
+.workspace-ribbon {
+  border-color: var(--kt-border);
+}
+
+/* --- selection -------------------------------------------------------------- */
+/* --text-selection, mapped above, already colours every unfocused selection
+   surface through Obsidian's own rules. Only the focused editor needs its own
+   stronger tint, and Obsidian reaches that node as
+   .markdown-source-view.mod-cm6 .cm-editor > .cm-scroller > .cm-selectionLayer >
+   .cm-selectionBackground, so the selector below has to match that depth to win
+   on specificity. */
+.markdown-source-view.mod-cm6
+  .cm-editor.cm-focused
+  .cm-scroller
+  .cm-selectionLayer
+  .cm-selectionBackground {
+  background-color: var(--kt-selection-strong);
+}
+
+.cm-editor .cm-cursor,
+.cm-editor .cm-cursor-primary {
+  border-left-color: var(--kt-accent);
+}
+
+/* --- headings ---------------------------------------------------------------- */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1 {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--kt-border);
+  margin-block-end: calc(var(--p-spacing) * 1.4);
+}
+
+/* No margin below it in the editor: CodeMirror measures line boxes, and the
+   blank markdown line after a heading already supplies the gap. */
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--kt-border);
+}
+
+/* --- links -------------------------------------------------------------------- */
+.cm-s-obsidian .cm-hmd-internal-link.is-unresolved {
+  color: var(--kt-link-unresolved);
+}
+
+/* Obsidian paints the external-link glyph as a background image and reserves
+   padding for it; both are dropped for a tinted rule under the text instead. A
+   border rather than a tinted underline: text-decoration-color is what the theme
+   checker flags as only partially supported, and a border sits at the same
+   offset. Obsidian re-applies its own underline on :hover, so that is cleared
+   at equal specificity here. */
+.external-link {
+  background-image: none;
+  padding-right: 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--kt-cyan-rgb), 0.45);
+}
+
+.external-link:hover {
+  text-decoration: none;
+  border-bottom-color: currentColor;
+}
+
+/* --- tags ---------------------------------------------------------------------- */
+.markdown-rendered a.tag,
+.cm-s-obsidian .cm-hashtag {
+  border: 1px solid rgba(var(--kt-cyan-rgb), 0.3);
+  border-radius: var(--radius-s);
+  padding: 2px 7px;
+  font-size: 0.85em;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cm-s-obsidian .cm-hashtag {
+  background-color: var(--tag-background);
+  color: var(--tag-color);
+  border-left: none;
+  border-right: none;
+}
+
+.cm-s-obsidian .cm-hashtag-begin {
+  border-left: 1px solid rgba(var(--kt-cyan-rgb), 0.3);
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+.cm-s-obsidian .cm-hashtag-end {
+  border-right: 1px solid rgba(var(--kt-cyan-rgb), 0.3);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+}
+
+/* --- blockquotes ----------------------------------------------------------------- */
+.markdown-rendered blockquote {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 0.6em 1.2em;
+}
+
+/* --- horizontal rule --------------------------------------------------------------- */
+.markdown-rendered hr {
+  border-top: 1px solid var(--kt-border);
+  background: none;
+}
+
+/* --- highlights and search ---------------------------------------------------------- */
+.markdown-rendered mark {
+  background-color: var(--kt-highlight);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.search-result-file-matched-text {
+  background-color: var(--kt-highlight-active);
+  color: var(--kt-fg-strong);
+}
+
+.suggestion-item.is-selected,
+.suggestion-item.mod-complex.is-selected {
+  background-color: var(--kt-active);
+}
+
+.suggestion-highlight {
+  color: var(--kt-accent);
+  font-weight: 600;
+}
+
+/* --- code ------------------------------------------------------------------------- */
+/* Wave carries two colours for inline code — markup.inline.raw in tokenColors
+   and textPreformat.foreground for rendered markdown. textPreformat wins here,
+   in every view, so a note never shows two colours for the same thing. */
+.markdown-rendered code {
+  background-color: var(--kt-code-inline-bg);
+  color: var(--kt-code-inline-fg);
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent;
+  color: var(--kt-code-normal);
+  border: none;
+  padding: 0;
+}
+
+.markdown-rendered pre {
+  background-color: var(--kt-code-bg);
+  border: 1px solid var(--kt-border);
+  border-radius: var(--radius-m);
+}
+
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--kt-code-inline-bg);
+  color: var(--kt-code-inline-fg);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background-color: var(--kt-code-bg);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top: 1px solid var(--kt-border);
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--kt-border);
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+}
+
+/* Syntax — reading view (Prism). Obsidian maps only a subset of tokens to
+   --code-*, so the rest are pinned here to stay faithful to the source themes. */
+.markdown-rendered .token.number,
+.markdown-rendered .token.symbol {
+  color: var(--kt-code-number);
+}
+
+.markdown-rendered .token.boolean,
+.markdown-rendered .token.constant,
+.markdown-rendered .token.builtin,
+.markdown-rendered .token.entity,
+.markdown-rendered .token.atrule {
+  color: var(--kt-code-value);
+}
+
+.markdown-rendered .token.class-name,
+.markdown-rendered .token.namespace,
+.markdown-rendered .token.selector {
+  color: var(--kt-code-type);
+}
+
+.markdown-rendered .token.attr-name,
+.markdown-rendered .token.property {
+  color: var(--kt-code-property);
+}
+
+.markdown-rendered .token.regex {
+  color: var(--kt-code-regex);
+}
+
+.markdown-rendered .token.escape,
+.markdown-rendered .token.char {
+  color: var(--kt-code-escape);
+}
+
+.markdown-rendered .token.url,
+.markdown-rendered .token.attr-value {
+  color: var(--kt-code-string);
+}
+
+.markdown-rendered .token.inserted {
+  color: var(--kt-green-autumn);
+}
+
+.markdown-rendered .token.deleted {
+  color: var(--kt-red);
+}
+
+.markdown-rendered .token.important,
+.markdown-rendered .token.bold {
+  color: var(--kt-code-important);
+}
+
+/* Syntax — live preview / source mode (CodeMirror stream tokens). */
+.markdown-source-view .HyperMD-codeblock .cm-number,
+.markdown-source-view .HyperMD-codeblock .cm-atom {
+  color: var(--kt-code-number);
+}
+
+.markdown-source-view .HyperMD-codeblock .cm-type,
+.markdown-source-view .HyperMD-codeblock .cm-variable-2 {
+  color: var(--kt-code-type);
+}
+
+.markdown-source-view .HyperMD-codeblock .cm-def {
+  color: var(--kt-code-function);
+}
+
+.markdown-source-view .HyperMD-codeblock .cm-builtin,
+.markdown-source-view .HyperMD-codeblock .cm-qualifier {
+  color: var(--kt-code-value);
+}
+
+.markdown-source-view .HyperMD-codeblock .cm-attribute {
+  color: var(--kt-code-property);
+}
+
+.markdown-source-view .HyperMD-codeblock .cm-meta {
+  color: var(--kt-code-comment);
+}
+
+/* --- markdown formatting characters in source mode ----------------------------- */
+.cm-s-obsidian .cm-formatting,
+.cm-s-obsidian .cm-formatting-header,
+.cm-s-obsidian .cm-formatting-list,
+.cm-s-obsidian .cm-formatting-quote {
+  color: var(--kt-fg-faint);
+}
+
+/* Link text itself is owned by Obsidian's span.cm-link / span.cm-url rules,
+   which read --link-color and --link-external-color from the mapping above.
+   Only the bracket punctuation is left to style here. */
+.cm-s-obsidian span.cm-formatting-link-string {
+  color: var(--kt-fg-muted);
+}
+
+.cm-s-obsidian .cm-formatting-list,
+.cm-s-obsidian .cm-formatting-list-ul,
+.cm-s-obsidian .cm-formatting-list-ol {
+  color: var(--kt-list-marker);
+}
+
+.cm-s-obsidian .cm-strikethrough {
+  color: var(--kt-fg-faint);
+}
+
+/* --- tables ---------------------------------------------------------------------- */
+.markdown-rendered table thead th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 4px/8px out of the box is cramped once cells hold more than a word. Live
+   Preview zeroes the cell padding and moves it to an inner wrapper, so both
+   places need setting or the two views drift apart. */
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: var(--size-4-2) var(--size-4-3);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: var(--size-4-2) var(--size-4-3);
+}
+
+/* --- callouts --------------------------------------------------------------------- */
+.callout {
+  border: 1px solid rgba(var(--callout-color), 0.25);
+  background-color: rgba(var(--callout-color), 0.08);
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  color: rgb(var(--callout-color));
+}
+
+/* --- embeds ------------------------------------------------------------------------ */
+.markdown-embed {
+  border-left: 2px solid var(--kt-border-strong);
+  padding-left: 1em;
+}
+
+/* --- properties -------------------------------------------------------------------- */
+.metadata-container {
+  background-color: var(--kt-bg-primary-alt);
+  border: 1px solid var(--kt-border);
+  border-radius: var(--radius-m);
+  padding: var(--size-4-2) var(--size-4-3);
+}
+
+/* --- vault switcher and lists ------------------------------------------------------- */
+.tree-item-self.is-active,
+.tree-item-self.is-selected {
+  border-radius: 0;
+}
+
+/* The sidebar tab strip reuses the note-tab variables. When its pane is the
+   active one, Obsidian's `body.is-focused .mod-active ...` rule (0,6,1) takes
+   over and paints the icon with the current-tab accent, which is meant for note
+   tabs — so clicking the tab made the icon *less* prominent than leaving it.
+   Redefining the variable inside the sidebars settles it by inheritance,
+   without a specificity fight. */
+.mod-left-split,
+.mod-right-split {
+  --tab-text-color-focused-active-current: var(--kt-icon-focused);
+}
+
+/* --- icon buttons ------------------------------------------------------------- */
+.clickable-icon:hover,
+.clickable-icon:active,
+.clickable-icon.has-active-menu {
+  background-color: var(--kt-icon-bg-hover);
+}
+
+.clickable-icon.is-active,
+.clickable-icon.is-active:hover {
+  background-color: var(--kt-icon-bg-active);
+}
+
+/* The sidebar tab strip — Files, Search, Bookmarks — is not made of
+   .clickable-icon either, and Obsidian scopes it per split at (0,4,0)-(0,6,0). */
+.workspace-tab-header-container .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background-color: var(--kt-icon-bg-hover);
+}
+
+.mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active,
+.mod-left-split .workspace-tab-header-container .workspace-tab-header.has-active-menu,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.has-active-menu {
+  background-color: var(--kt-icon-bg-active);
+}
+
+.mod-left-split .workspace-tab-header-container .workspace-tab-header.is-active:hover,
+.mod-right-split .workspace-tab-header-container .workspace-tab-header.is-active:hover {
+  background-color: var(--kt-icon-bg-active);
+}
+
+/* The tab bar and title bar carry icon buttons that are not .clickable-icon and
+   have their own, higher-specificity hover rules. Each one is matched here at
+   the same specificity so load order decides in the theme's favour. */
+.titlebar-button:hover,
+.view-header-title-parent .view-header-breadcrumb:hover,
+.nav-buttons-container .nav-action-button:hover,
+.workspace-tab-header .workspace-tab-header-status-icon:hover,
+.workspace-tab-header .workspace-tab-header-inner-close-button:hover,
+.workspace-tab-header.is-active .workspace-tab-header-status-icon:hover,
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--kt-icon-bg-hover);
+}
+
+.nav-buttons-container .nav-action-button.is-active,
+.view-header-title-parent .view-header-breadcrumb.has-active-menu {
+  background-color: var(--kt-icon-bg-active);
+}
+
+/* --- toggles ---------------------------------------------------------------------- */
+/* One variable paints the thumb in both states, and ink suits only the resting
+   one, where the thumb sits on the grey off-track. Switched on in light mode it
+   landed dark on the accent, the single place the thumb has to read against the
+   accent rather than the paper. Scoping the variable to the enabled container
+   gives that state the same accent-aware white the checkmarks already use, so a
+   light custom accent still gets a legible thumb. Dark is untouched: fujiWhite
+   is the lighter side of its accent. */
+body.theme-light .checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--text-on-accent);
+}
+
+/* --- scrollbars ---------------------------------------------------------------------- */
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   6. Style Settings overrides
+   Every toggle is off by default, so the theme looks identical whether or not
+   the Style Settings plugin is installed.
+   ========================================================================== */
+
+/* kt-headings-mono is the default and needs no rule — the base mapping above is
+   already monochrome. */
+body.kt-headings-source.theme-dark,
+body.kt-headings-source.theme-light {
+  --h1-color: var(--kt-heading);
+  --h2-color: var(--kt-heading);
+  --h3-color: var(--kt-heading);
+  --h4-color: var(--kt-heading);
+  --h5-color: var(--kt-heading);
+  --h6-color: var(--kt-heading);
+}
+
+body.kt-headings-hue.theme-dark,
+body.kt-headings-hue.theme-light {
+  --h1-color: var(--kt-h1);
+  --h2-color: var(--kt-h2);
+  --h3-color: var(--kt-h3);
+  --h4-color: var(--kt-h4);
+  --h5-color: var(--kt-h5);
+  --h6-color: var(--kt-h6);
+}
+
+body.kt-bold-headings .markdown-rendered h1,
+body.kt-bold-headings .markdown-rendered h2,
+body.kt-bold-headings .markdown-rendered h3,
+body.kt-bold-headings .cm-s-obsidian .HyperMD-header-1,
+body.kt-bold-headings .cm-s-obsidian .HyperMD-header-2,
+body.kt-bold-headings .cm-s-obsidian .HyperMD-header-3 {
+  font-weight: 800;
+}
+
+body.kt-plain-emphasis.theme-dark,
+body.kt-plain-emphasis.theme-light {
+  --bold-color: inherit;
+  --italic-color: inherit;
+}
+
+body.kt-active-line .markdown-source-view.mod-cm6 .cm-content > .cm-line.cm-active {
+  background-color: var(--kt-hover);
+  border-radius: var(--radius-s);
+}
+
+body.kt-no-tab-accent .workspace-tab-header.is-active::after {
+  display: none;
+}
+
+body.kt-table-stripes.theme-dark {
+  --table-row-alt-background: rgba(84, 84, 109, 0.1);
+}
+
+body.kt-table-stripes.theme-light {
+  --table-row-alt-background: rgba(54, 54, 70, 0.035);
+}
+
+/* kt-chrome-auto is the default and needs no rule: dark is already flat and
+   light already layered. Only the two crossing combinations are written out. */
+body.kt-chrome-layered.theme-dark {
+  --kt-bg-canvas: var(--kt-sumi-ink-0);
+  --kt-bg-secondary: var(--kt-sumi-ink-2);
+  --kt-bg-secondary-alt: var(--kt-sumi-ink-0);
+}
+
+body.kt-chrome-flat.theme-light {
+  --kt-bg-canvas: var(--kt-paper-1);
+  --kt-bg-secondary: var(--kt-paper-1);
+  --kt-bg-secondary-alt: var(--kt-paper-2);
+}
