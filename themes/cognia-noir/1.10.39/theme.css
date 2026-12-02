@@ -1,0 +1,2314 @@
+/* Cognia Noir
+   Notion-inspired, minimal. SF Pro typography. Dark and light modes.
+   True macOS vibrancy when Obsidian's "Translucent window" is on, via the
+   `body.is-translucent:not(.is-fullscreen)` pattern (workspace layers go
+   transparent so the NSVisualEffectView shows through). Dark mode paints a
+   wash over the vibrancy; light mode stays opaque.
+   Plugin-safe: workspace leaves for Excalidraw and Smart Connections (the
+   related-notes view, data-type="smart-connections-view") are opted out of
+   the translucent leaf-content force-paint, plus core Canvas as a defensive
+   measure. Highlightr is
+   editor-content only (no workspace leaf), so it needs no opt-out and is
+   unaffected by the force-paint either way.
+   v1.10.39 (Removed the only has-pseudo-class selector, flagged by Obsidian's theme
+            scan. Previous: v1.10.38 text-only selected tab.
+            Full version history lives in CHANGELOG.md and on the GitHub releases page.)
+
+   SECTIONS
+      0   Shared constants (theme-independent vars: radius, transition)
+      1   CSS variables -- dark theme
+      1b  CSS variables -- light theme
+      2   Typography
+      3   Headings
+      4   Workspace (translucency, leaf layout, note card, tray paint)
+      5   File explorer & sidebar lists
+      6   Editor content
+      7   Code blocks
+      8   Callouts
+      9   Blockquotes & dividers
+     10   Inputs, buttons
+     11   Checkboxes
+     12   Tables
+     13   Scrollbars
+     14   Status bar
+     15   Plugin safe-zones
+     16   Tags
+     17   Properties / frontmatter panel
+     18   Focus indicators
+     19   Quality-of-life (tab pills, sidebar chrome, bubble nav, FABs)
+     20   Print / PDF export
+     21   Mobile settings
+     22   Reduced motion
+*/
+
+/* @settings
+
+name: Cognia Noir
+id: cognia-noir
+settings:
+  -
+    id: cn-look
+    title: Color
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: cn-accent
+    title: Accent color
+    description: Used for links, focus rings, and selection. Defaults clear WCAG AA against each theme's canvas.
+    type: variable-themed-color
+    format: hex
+    default-dark: '#5b8def'
+    default-light: '#3a5fc7'
+  -
+    id: text-on-accent
+    title: Accent button label color
+    description: Pair with a custom accent so button labels remain readable in both normal and hover states. Defaults match the supplied accents.
+    type: variable-themed-color
+    format: hex
+    default-dark: '#111111'
+    default-light: '#ffffff'
+  -
+    id: cn-inline-code
+    title: Inline code color
+    description: Color of `inline code` text. Defaults clear WCAG AA against each theme's code background.
+    type: variable-themed-color
+    format: hex
+    default-dark: '#ee6666'
+    default-light: '#a8201a'
+  -
+    id: cn-grayscale
+    title: Grayscale UI
+    description: Desaturate the theme's colors (accent, links, callouts, tags, highlight, inline code, status) so the interface reads as pure black and white. Note images, code syntax highlighting, and delete/warning buttons keep their color.
+    type: class-toggle
+    default: false
+  -
+    id: cn-h-surfaces
+    title: Surfaces
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: cn-bg-tone-dark
+    title: Dark mode background
+    description: Background surfaces in dark mode (no effect in light mode). Charcoal is the default; Slate and Graphite are neutral grays; Pure black and True black are OLED-friendly; Warm and Zen add warmth.
+    type: class-select
+    default: cn-bgd-charcoal
+    options:
+      -
+        value: cn-bgd-charcoal
+        label: Charcoal (default)
+      -
+        value: cn-bgd-slate
+        label: Slate (neutral gray)
+      -
+        value: cn-bgd-graphite
+        label: Graphite (deep neutral)
+      -
+        value: cn-bgd-black
+        label: Pure black (OLED)
+      -
+        value: cn-bgd-trueblack
+        label: True black (#000)
+      -
+        value: cn-bgd-warm
+        label: Warm charcoal
+      -
+        value: cn-bgd-zen
+        label: Zen (soft warm gray)
+  -
+    id: cn-bg-tone-light
+    title: Light mode background
+    description: Background surfaces in light mode (no effect in dark mode). Paper (warm white) is the default; Pure white is crisp neutral; Mist and Stone are neutral grays; Warm and Zen add warmth.
+    type: class-select
+    default: cn-bgl-paper
+    options:
+      -
+        value: cn-bgl-paper
+        label: Paper (default)
+      -
+        value: cn-bgl-white
+        label: Pure white
+      -
+        value: cn-bgl-mist
+        label: Mist (light gray)
+      -
+        value: cn-bgl-stone
+        label: Stone (deeper gray)
+      -
+        value: cn-bgl-warm
+        label: Warm paper
+      -
+        value: cn-bgl-zen
+        label: Zen (soft warm)
+  -
+    id: cn-sidebar-style
+    title: Sidebar contrast
+    description: How the sidebars separate from the main editor.
+    type: class-select
+    default: cn-sidebar-flat
+    options:
+      -
+        value: cn-sidebar-flat
+        label: Flat (default)
+      -
+        value: cn-sidebar-border
+        label: Subtle border
+      -
+        value: cn-sidebar-lifted
+        label: Lifted (slightly darker)
+  -
+    id: cn-translucency
+    title: Translucency tint
+    description: Strength of the dark wash layered over macOS vibrancy. Pure shows raw vibrancy; Heavy dims it for legibility on bright wallpapers. Requires Settings -> Appearance -> Translucent window enabled (otherwise this knob has no effect).
+    type: class-select
+    default: cn-translucent-medium
+    options:
+      -
+        value: cn-translucent-off
+        label: Pure vibrancy
+      -
+        value: cn-translucent-light
+        label: Light
+      -
+        value: cn-translucent-medium
+        label: Medium (default)
+      -
+        value: cn-translucent-heavy
+        label: Heavy
+  -
+    id: cn-h-typography
+    title: Typography
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: cn-heading-scale
+    title: Heading scale
+    type: class-select
+    default: cn-headings-comfortable
+    options:
+      -
+        value: cn-headings-compact
+        label: Compact
+      -
+        value: cn-headings-comfortable
+        label: Comfortable (default)
+      -
+        value: cn-headings-large
+        label: Large
+  -
+    id: cn-editor-font-size
+    title: Editor font size
+    description: Note text size in pixels when Obsidian's own font size is at its default of 16. Obsidian's font size setting and zoom scale it from there.
+    type: variable-number-slider
+    default: 15
+    min: 12
+    max: 20
+    step: 1
+    format: ''
+  -
+    id: cn-ui-font
+    title: UI font
+    description: Font for UI chrome (sidebars, tabs, buttons, dialogs).
+    type: class-select
+    default: cn-ui-inter
+    options:
+      -
+        value: cn-ui-inter
+        label: Inter (default)
+      -
+        value: cn-ui-avenir
+        label: Avenir Next
+      -
+        value: cn-ui-system
+        label: System (SF Pro)
+  -
+    id: cn-note-font
+    title: Note font
+    description: Font for note content (editor and reading view).
+    type: class-select
+    default: cn-note-sfpro
+    options:
+      -
+        value: cn-note-sfpro
+        label: SF Pro (default)
+      -
+        value: cn-note-newyork
+        label: New York (Apple serif)
+      -
+        value: cn-note-georgia
+        label: Georgia (classic serif)
+      -
+        value: cn-note-avenir
+        label: Avenir Next
+  -
+    id: cn-heading-font
+    title: Heading font
+    description: Font for H1-H6. Pair with the note font above for a matched look.
+    type: class-select
+    default: cn-heading-sfpro
+    options:
+      -
+        value: cn-heading-sfpro
+        label: SF Pro (default)
+      -
+        value: cn-heading-newyork
+        label: New York (Apple serif)
+      -
+        value: cn-heading-georgia
+        label: Georgia (classic serif)
+  -
+    id: cn-title-align
+    title: Note title alignment
+    description: Alignment of the note title shown at the top of each note.
+    type: class-select
+    default: cn-title-center
+    options:
+      -
+        value: cn-title-center
+        label: Centered (default)
+      -
+        value: cn-title-left
+        label: Left
+  -
+    id: cn-note-line-height
+    title: Note line height
+    description: Line spacing for note content. 1.65 is the default comfortable reading density.
+    type: variable-number-slider
+    default: 1.65
+    min: 1.4
+    max: 2.0
+    step: 0.05
+    format: ''
+  -
+    id: cn-h-layout
+    title: Layout
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: file-line-width
+    title: Line width
+    description: Maximum width of the note content area. The theme default is 640px (about 90 characters per line); Obsidian's own default is 700px.
+    type: variable-number-slider
+    default: 640
+    min: 500
+    max: 1400
+    step: 10
+    format: 'px'
+  -
+    id: cn-bubble-nav
+    title: Bubble nav buttons
+    description: Collapses the file explorer / bookmarks action row (new note, new folder, sort, expand) into a small pill that expands on hover. Inspired by Velocity.
+    type: class-toggle
+    default: true
+  -
+    id: cn-hide-header-title
+    title: Hide header title
+    description: Hides the note title next to the back and forward arrows in Markdown notes. Applies only while Obsidian's "Show inline title" is on, so the title stays visible in the tab and at the top of the note.
+    type: class-toggle
+    default: true
+*/
+
+/* ============================================================
+   0. SHARED CONSTANTS - theme-independent values referenced in */
+
+:root {
+  --cn-radius: 8px;
+  --cn-radius-lg: 12px;
+  --cn-radius-xl: 16px;
+  --cn-radius-pill: 999px;
+  /* Radius scale: 4 (--radius-s), 8, 12, 16, pill. Micro radii (2px mark, */
+  /* 6px scrollbar thumb) stay literal. */
+  --cn-transition: 150ms cubic-bezier(0.2, 0, 0.2, 1);
+  --cn-transition-fast: 100ms ease-out;
+  --radius-s: 4px;
+  --radius-m: var(--cn-radius);
+  --radius-l: var(--cn-radius-lg);
+  /* Inline title tokens and heading line-heights are set on body (section 2): */
+  /* core defines them on body, which shadows any :root value. */
+  /* Editor font size (unitless: pixels at Obsidian's default 16px text size) */
+  /* and line height - driven by Style Settings sliders. */
+  --cn-editor-font-size: 15;
+  --cn-note-line-height: 1.65;
+  /* Heading font default - SF Pro Text to match body text (tight scale headers */
+  --cn-heading-font: "SF Pro Text", -apple-system, system-ui, BlinkMacSystemFont, sans-serif;
+  /* Heading sizes and weights - mode-independent. Colors stay in each */
+  --h1: 1.5em;
+  --h2: 1.3em;
+  --h3: 1.15em;
+  --h4: 1.05em;
+  --h5: 0.92em;
+  --h6: 0.85em;
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  /* Shared horizontal inset for sidebar panel boxes (folder box, */
+  --cn-panel-side-inset: 8px;
+}
+
+/* ============================================================
+   1. CSS VARIABLES - DARK THEME */
+
+.theme-dark {
+  /* Base palette. bg-primary lifted slightly off bg-secondary so the */
+  --cn-bg-primary: #1d1d1d;
+  --cn-bg-secondary: #202020;
+  --cn-bg-tertiary: #252525;
+  --cn-bg-elevated: #282828;
+  /* Dark mode is one uniform surface: the tray, the sidebar boxes */
+  /* (--background-secondary) and the top bar all take the note color, so the */
+  /* opaque look matches the translucent one and no seams show in any tone. */
+  /* Floating surfaces (menus, dialogs, status pill) keep --cn-bg-secondary. */
+  /* The Lifted sidebar style sets its own darker values further down. */
+  --cn-bg-note-tray: var(--cn-bg-primary);
+  --cn-border-subtle: rgba(255, 255, 255, 0.06);
+  --cn-border-strong: rgba(255, 255, 255, 0.10);
+  --cn-text-primary: #f0f0f0;
+  --cn-text-secondary: rgba(255, 255, 255, 0.72);
+  --cn-text-faint: rgba(255, 255, 255, 0.55);
+  --cn-accent: #5b8def;
+  --cn-accent-hover: color-mix(in srgb, var(--cn-accent) 80%, white);
+  /* Used by rgba()-based effects (selection, focus ring, link underline) */
+  /* Inline code red: brightened from #eb5757 (4.40:1 on bg-tertiary, just */
+  --cn-inline-code: #ee6666;
+
+  /* Theme-aware tokens - flipped in .theme-light so shared rules below */
+  --cn-strong-color: #ffffff;
+  --cn-divider: rgba(255, 255, 255, 0.22);
+  --cn-soft-overlay: rgba(255, 255, 255, 0.05);
+  --cn-medium-overlay: rgba(255, 255, 255, 0.09);
+  --cn-strong-overlay: rgba(255, 255, 255, 0.15);
+  /* State fills: translucent so hover/selected rows read on every tone. */
+  --cn-hover-fill: rgba(255, 255, 255, 0.07);
+  --cn-active-fill: rgba(255, 255, 255, 0.12);
+  --cn-danger: #d93a3a;
+  --cn-callout-default: #eab308;
+  --cn-tag-text: color-mix(in srgb, var(--cn-accent) 85%, white);
+  --cn-focus-glow: 0 0 0 3px color-mix(in srgb, var(--cn-accent) 25%, transparent);
+  --cn-checkbox-fill: rgba(255, 255, 255, 0.92);
+  --cn-checkbox-check: #1a1a1a;
+  --cn-checkbox-border: #858585;
+  --cn-lifted-tint: rgba(0, 0, 0, 0.18);
+
+  /* Modal chrome - backdrop dim behind dialogs and shadow under the dialog */
+  --cn-modal-backdrop: rgba(0, 0, 0, 0.65);
+  --cn-modal-shadow: rgba(0, 0, 0, 0.55);
+
+  /* Status / in-progress amber. Used for Obsidian Sync's syncing */
+  --cn-amber-warning: #ffd54f;
+
+  /* Translucent surface over macOS vibrancy. Vibrancy comes from Obsidian's */
+  --cn-tint-alpha: 0.18;
+  --workspace-background-translucent: color-mix(in srgb, var(--cn-bg-primary) 80%, transparent);
+
+  /* Default mapping (Translucent Window OFF or fullscreen): solid surfaces. */
+  --background-primary: var(--cn-bg-primary);
+  --background-primary-alt: var(--cn-bg-secondary);
+  --background-secondary: var(--cn-bg-primary);
+  --background-secondary-alt: var(--cn-bg-tertiary);
+  --background-modifier-border: var(--cn-border-subtle);
+  --background-modifier-border-hover: var(--cn-border-strong);
+  --divider-color: var(--cn-divider);
+  --divider-color-hover: rgba(255, 255, 255, 0.42);
+  --background-modifier-border-focus: var(--cn-accent);
+  --background-modifier-hover: var(--cn-hover-fill);
+  --background-modifier-active-hover: var(--cn-active-fill);
+  --background-modifier-form-field: var(--cn-bg-tertiary);
+  /* Core paints these surfaces from its own variables; setting the */
+  --background-modifier-cover: var(--cn-modal-backdrop);
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-color-active: var(--cn-text-primary);
+  --code-background: var(--cn-bg-tertiary);
+  /* Core red (#fb464c) is 4.16:1 on the Slate code surface; lifted for AA. */
+  --code-tag: #ff6b70;
+  --code-operator: #ff6b70;
+  /* Core blue (#027aff) is 2.95:1 against its callout box on Slate. */
+  --callout-info: #1685ff;
+  --callout-todo: #1685ff;
+  --callout-default: var(--cn-callout-default);
+  --scrollbar-thumb-bg: var(--cn-medium-overlay);
+  --scrollbar-active-thumb-bg: var(--cn-strong-overlay);
+
+  --text-normal: var(--cn-text-primary);
+  --text-muted: var(--cn-text-secondary);
+  --text-faint: var(--cn-text-faint);
+  --text-on-accent: #111111;
+  --text-accent: var(--cn-accent);
+  --text-accent-hover: var(--cn-accent-hover);
+  --text-selection: color-mix(in srgb, var(--cn-accent) 30%, transparent);
+  --text-highlight-bg: rgba(255, 221, 92, 0.38);
+  --text-highlight-bg-active: rgba(255, 221, 92, 0.38);
+
+  --color-accent: var(--cn-accent);
+  --interactive-accent: var(--cn-accent);
+  --highlight-background: var(--text-highlight-bg);
+  --checklist-done-color: var(--cn-text-faint);
+  --interactive-accent-hover: var(--cn-accent-hover);
+
+  /* Heading colors - mode-specific. Sizes and weights are in :root; line-heights on body. */
+  --h1-color: #ffffff;
+  --h2-color: #ffffff;
+  --h3-color: #ffffff;
+  --h4-color: #ffffff;
+  --h5-color: var(--cn-text-secondary);
+  --h6-color: var(--cn-text-secondary);
+
+  /* inline-title size, weight and line-height are set on body (section 2) */
+  --inline-title-color: var(--h1-color);
+
+  --tab-background-active: var(--cn-bg-primary);
+  --tab-text-color-focused-active: var(--cn-text-primary);
+  --tab-outline-color: var(--cn-border-subtle);
+  --titlebar-background: var(--cn-bg-primary);
+  --titlebar-background-focused: var(--cn-bg-primary);
+  --h1-size: var(--h1);
+  --h1-font: var(--cn-heading-font);
+  --h2-size: var(--h2);
+  --h2-font: var(--cn-heading-font);
+  --h3-size: var(--h3);
+  --h3-font: var(--cn-heading-font);
+  --h4-size: var(--h4);
+  --h4-font: var(--cn-heading-font);
+  --h5-size: var(--h5);
+  --h5-font: var(--cn-heading-font);
+  --h6-size: var(--h6);
+  --h6-font: var(--cn-heading-font);
+}
+
+/* ============================================================
+   1b. CSS VARIABLES - LIGHT THEME (Notion-warm off-white) */
+
+.theme-light {
+  /* Paper: soft warm off-white canvas, warm near-black text. */
+  --cn-bg-primary: #f5f4f0;
+  --cn-bg-secondary: #f7f6f3;
+  --cn-bg-tertiary: #ebebea;
+  --cn-bg-elevated: #e8e7e5;
+  /* Light mode is one uniform surface, like dark mode: the tray, the sidebar */
+  /* boxes (--background-secondary) and the top bar all take the note color. */
+  /* Floating surfaces (menus, dialogs, status pill) keep --cn-bg-secondary. */
+  --cn-bg-note-tray: var(--cn-bg-primary);
+  --cn-border-subtle: rgba(55, 53, 47, 0.09);
+  --cn-border-strong: rgba(55, 53, 47, 0.16);
+  --cn-text-primary: #37352f;
+  /* Secondary text: was #787774 (4.48:1 on white, fails AA by 0.02 and drops */
+  --cn-text-secondary: #55544f;
+  /* Small informational text stays readable on every opaque tone. */
+  --cn-text-faint: #656461;
+  /* Accent darkened for light mode: #5b8def yields 3.23:1 on white (link */
+  --cn-accent: #3a5fc7;
+  --cn-accent-hover: color-mix(in srgb, var(--cn-accent) 80%, black);
+  /* Inline code: #eb5757 yields 2.92:1 on bg-tertiary in light mode. */
+  --cn-inline-code: #a8201a;
+
+  /* Theme-aware tokens - Notion light values. Bold text uses the same */
+  --cn-strong-color: #37352f;
+  --cn-divider: rgba(55, 53, 47, 0.16);
+  --cn-soft-overlay: rgba(55, 53, 47, 0.06);
+  --cn-medium-overlay: rgba(55, 53, 47, 0.10);
+  --cn-strong-overlay: rgba(55, 53, 47, 0.18);
+  /* State fills: translucent so hover/selected rows read on every tone. */
+  --cn-hover-fill: rgba(55, 53, 47, 0.07);
+  --cn-active-fill: rgba(55, 53, 47, 0.12);
+  --cn-danger: #a8201a;
+  --cn-callout-default: #8a6100;
+  --cn-tag-text: color-mix(in srgb, var(--cn-accent) 90%, black);
+  --cn-focus-glow: 0 0 0 3px color-mix(in srgb, var(--cn-accent) 25%, transparent);
+  --cn-checkbox-fill: #37352f;
+  --cn-checkbox-check: #ffffff;
+  --cn-checkbox-border: #707070;
+  --cn-lifted-tint: rgba(55, 53, 47, 0.04);
+
+  /* Modal chrome - Notion-style: ~30% backdrop dim, soft 10% shadow. */
+  --cn-modal-backdrop: rgba(15, 15, 15, 0.30);
+  --cn-modal-shadow: rgba(15, 15, 15, 0.10);
+
+  /* Dark amber remains visible against light status-bar surfaces. */
+  --cn-amber-warning: #806000;
+
+  /* Translucency vars set as no-ops - light mode is opaque. The wash on */
+  --cn-tint-alpha: 0.0;
+  --workspace-background-translucent: rgba(255, 255, 255, var(--cn-tint-alpha));
+
+  --background-primary: var(--cn-bg-primary);
+  --background-primary-alt: var(--cn-bg-secondary);
+  --background-secondary: var(--cn-bg-primary);
+  --background-secondary-alt: var(--cn-bg-tertiary);
+  --background-modifier-border: var(--cn-border-subtle);
+  --background-modifier-border-hover: var(--cn-border-strong);
+  --divider-color: var(--cn-divider);
+  --divider-color-hover: rgba(55, 53, 47, 0.38);
+  --background-modifier-border-focus: var(--cn-accent);
+  --background-modifier-hover: var(--cn-hover-fill);
+  --background-modifier-active-hover: var(--cn-active-fill);
+  --background-modifier-form-field: #ffffff;
+  /* Core paints these surfaces from its own variables; setting the */
+  --background-modifier-cover: var(--cn-modal-backdrop);
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-color-active: var(--cn-text-primary);
+  --code-background: var(--cn-bg-tertiary);
+  /* Core light syntax colors fall to 1.6-3.7:1 on the code surface; these */
+  /* keep each hue and clear AA on every light tone. */
+  --code-function: #795d00;
+  --code-keyword: #ad2e6b;
+  --code-string: #057130;
+  --code-value: #6847cf;
+  --code-tag: #b82738;
+  --code-operator: #b82738;
+  --code-property: #006d6b;
+  --code-important: #994c00;
+  /* Core callout and graph colors fall below 3:1 on light surfaces; these */
+  /* keep each hue and clear 3:1 against the callout box on every light tone. */
+  --callout-bug: #c82a3d;
+  --callout-error: #c82a3d;
+  --callout-fail: #c82a3d;
+  --callout-warning: #a85300;
+  --callout-question: #a85300;
+  --callout-success: #057c34;
+  --callout-tip: #007876;
+  --callout-important: #007876;
+  --callout-summary: #007876;
+  --callout-info: #0868d2;
+  --callout-todo: #0868d2;
+  --callout-default: var(--cn-callout-default);
+  --callout-example: #734fe4;
+  --callout-quote: #6b6b6b;
+  --graph-node-tag: #057c34;
+  --graph-node-attachment: #866700;
+  /* Tab titles: faint text drops to 3.95:1 on the Lifted sidebar tray. */
+  --tab-text-color: var(--cn-text-secondary);
+  --tab-text-color-active: var(--cn-text-primary);
+  --scrollbar-thumb-bg: var(--cn-medium-overlay);
+  --scrollbar-active-thumb-bg: var(--cn-strong-overlay);
+
+  --text-normal: var(--cn-text-primary);
+  --text-muted: var(--cn-text-secondary);
+  --text-faint: var(--cn-text-faint);
+  --text-on-accent: #ffffff;
+  --text-accent: var(--cn-accent);
+  --text-accent-hover: var(--cn-accent-hover);
+  --text-selection: color-mix(in srgb, var(--cn-accent) 22%, transparent);
+  --text-highlight-bg: rgba(255, 212, 0, 0.32);
+  --text-highlight-bg-active: rgba(255, 212, 0, 0.50);
+
+  --color-accent: var(--cn-accent);
+  --interactive-accent: var(--cn-accent);
+  --highlight-background: var(--text-highlight-bg);
+  --checklist-done-color: var(--cn-text-faint);
+  --interactive-accent-hover: var(--cn-accent-hover);
+
+  /* Heading colors - mode-specific. Sizes and weights are in :root; line-heights on body. */
+  --h1-color: #37352f;
+  --h2-color: #37352f;
+  --h3-color: #37352f;
+  --h4-color: #37352f;
+  --h5-color: var(--cn-text-secondary);
+  --h6-color: var(--cn-text-secondary);
+
+  /* inline-title size, weight and line-height are set on body (section 2) */
+  --inline-title-color: var(--h1-color);
+
+  --tab-background-active: var(--cn-bg-primary);
+  --tab-text-color-focused-active: var(--cn-text-primary);
+  --tab-outline-color: var(--cn-border-subtle);
+  --titlebar-background: var(--cn-bg-primary);
+  --titlebar-background-focused: var(--cn-bg-primary);
+  --h1-size: var(--h1);
+  --h1-font: var(--cn-heading-font);
+  --h2-size: var(--h2);
+  --h2-font: var(--cn-heading-font);
+  --h3-size: var(--h3);
+  --h3-font: var(--cn-heading-font);
+  --h4-size: var(--h4);
+  --h4-font: var(--cn-heading-font);
+  --h5-size: var(--h5);
+  --h5-font: var(--cn-heading-font);
+  --h6-size: var(--h6);
+  --h6-font: var(--cn-heading-font);
+}
+
+/* ============================================================
+   Background tone variants - DARK MODE (Style Settings: cn-bg-tone-dark). */
+.theme-dark.cn-bgd-black {
+  --cn-bg-primary: #0d0d0d;
+  --cn-bg-secondary: #141414;
+  --cn-bg-tertiary: #1c1c1c;
+  --cn-bg-elevated: #222222;
+}
+
+.theme-dark.cn-bgd-warm {
+  --cn-bg-primary: #1c1a18;
+  --cn-bg-secondary: #232120;
+  --cn-bg-tertiary: #2a2725;
+  --cn-bg-elevated: #2b2826;
+}
+
+/* Zen: warm-gray identity carried via hue (red/orange undertone) rather than */
+.theme-dark.cn-bgd-zen {
+  --cn-bg-primary: #1f1c19;
+  --cn-bg-secondary: #181613;
+  --cn-bg-tertiary: #25221f;
+  --cn-bg-elevated: #2a2724;
+}
+
+/* Neutral gray tones - no warm or Zen hue, pure grayscale surfaces. */
+.theme-dark.cn-bgd-slate {
+  /* Lighter neutral than Charcoal, but the code surface (--cn-bg-tertiary) is */
+  --cn-bg-primary: #232323;
+  --cn-bg-secondary: #272727;
+  --cn-bg-tertiary: #2a2a2a;
+  --cn-bg-elevated: #2f2f2f;
+}
+.theme-dark.cn-bgd-graphite {
+  --cn-bg-primary: #161616;
+  --cn-bg-secondary: #1c1c1c;
+  --cn-bg-tertiary: #222222;
+  --cn-bg-elevated: #272727;
+}
+/* True black: pure #000000 canvas for maximum OLED contrast (from bg-primary). */
+/* Sidebar and tray follow the pure-black canvas (uniform dark surface). */
+.theme-dark.cn-bgd-trueblack {
+  --cn-bg-primary: #000000;
+  --cn-bg-secondary: #080808;
+  --cn-bg-tertiary: #101010;
+  --cn-bg-elevated: #171717;
+}
+
+/* ============================================================
+   Background tone variants - LIGHT MODE (Style Settings: cn-bg-tone-light). */
+.theme-light.cn-bgl-white {
+  --cn-bg-primary: #ffffff;
+  --cn-bg-secondary: #fafafa;
+  --cn-bg-tertiary: #f3f3f3;
+  --cn-bg-elevated: #ededed;
+}
+
+.theme-light.cn-bgl-warm {
+  --cn-bg-primary: #f7f3ec;
+  --cn-bg-secondary: #f0ebe1;
+  --cn-bg-tertiary: #ece6d9;
+  --cn-bg-elevated: #e9e3d5;
+}
+
+/* Zen light parity. Surfaces raised toward near-white-warm so the default light */
+.theme-light.cn-bgl-zen {
+  --cn-bg-primary: #f5f3ef;
+  --cn-bg-secondary: #eeece8;
+  --cn-bg-tertiary: #ece9e4;
+  --cn-bg-elevated: #e9e6e1;
+}
+
+/* Neutral gray tones - light parity (clean grays, no warm tint). Mist is the */
+.theme-light.cn-bgl-mist {
+  --cn-bg-primary: #f4f4f4;
+  --cn-bg-secondary: #ededed;
+  --cn-bg-tertiary: #e6e6e6;
+  --cn-bg-elevated: #e0e0e0;
+  --cn-text-faint: #5b5b5b;
+}
+.theme-light.cn-bgl-stone {
+  --cn-bg-primary: #ededed;
+  --cn-bg-secondary: #e6e6e6;
+  --cn-bg-tertiary: #dfdfdf;
+  --cn-bg-elevated: #d9d9d9;
+  --cn-text-faint: #5b5b5b;
+}
+
+/* ============================================================
+   Grayscale UI toggle (Style Settings: cn-grayscale) */
+body.cn-grayscale.cn-grayscale.theme-dark {
+  --cn-accent: #c3c3c3;
+  --cn-accent-hover: #e2e2e2;
+  --cn-inline-code: #c9c9c9;
+  --cn-amber-warning: #cccccc;
+  --text-highlight-bg: rgba(200, 200, 200, 0.30);
+  --text-highlight-bg-active: rgba(222, 222, 222, 0.40);
+}
+body.cn-grayscale.cn-grayscale.theme-light {
+  --cn-accent: #4d4d4d;
+  --cn-accent-hover: #2b2b2b;
+  --cn-inline-code: #444444;
+  --cn-amber-warning: #5a5a5a;
+  --text-highlight-bg: rgba(120, 120, 120, 0.30);
+  --text-highlight-bg-active: rgba(90, 90, 90, 0.42);
+}
+/* Callouts: drive every type's color from the grayed accent so tip/warning/ */
+body.cn-grayscale .callout { --callout-color: var(--cn-accent); }
+
+/* Translucency tint intensity = opacity of the unified subtle-glass surface */
+.theme-dark.cn-translucent-off    { --workspace-background-translucent: color-mix(in srgb, var(--cn-bg-primary) 45%, transparent); }
+.theme-dark.cn-translucent-light  { --workspace-background-translucent: color-mix(in srgb, var(--cn-bg-primary) 68%, transparent); }
+.theme-dark.cn-translucent-medium { --workspace-background-translucent: color-mix(in srgb, var(--cn-bg-primary) 80%, transparent); }
+.theme-dark.cn-translucent-heavy  { --workspace-background-translucent: color-mix(in srgb, var(--cn-bg-primary) 95%, transparent); }
+
+/* Light mode is opaque (Notion-style) so the Translucency tint knob has */
+
+/* Sidebar contrast variants - dark */
+/* Sidebar border on the inner edge only -- the edge that faces the note. */
+/* :not(.is-mobile) guard: on mobile, .workspace-split.mod-{left,right}-split */
+body:not(.is-mobile).theme-dark.cn-sidebar-border .workspace-split:is(.mod-left-split, .mod-primary-split) {
+  border-inline-end: 1px solid var(--cn-border-subtle);
+}
+body:not(.is-mobile).theme-dark.cn-sidebar-border .workspace-split:is(.mod-right-split, .mod-secondary-split) {
+  border-inline-start: 1px solid var(--cn-border-subtle);
+}
+
+/* Lifted sets both --background-secondary (panel) and --cn-bg-note-tray (workspace-split */
+.theme-dark.cn-sidebar-lifted              { --background-secondary: #1b1b1b; --cn-bg-note-tray: #0d0d0d; }
+/* Pure Black tray (#000000): one stop darker than its Lifted sidebar (#0a0a0a). */
+.theme-dark.cn-sidebar-lifted.cn-bgd-black  { --background-secondary: #0a0a0a; --cn-bg-note-tray: #000000; }
+.theme-dark.cn-sidebar-lifted.cn-bgd-warm   { --background-secondary: #1f1d1c; --cn-bg-note-tray: #131110; }
+.theme-dark.cn-sidebar-lifted.cn-bgd-zen    { --background-secondary: #110f0d; --cn-bg-note-tray: #0a0908; }
+.theme-dark.cn-sidebar-lifted.cn-bgd-slate     { --background-secondary: #1c1c1c; --cn-bg-note-tray: #121212; }
+.theme-dark.cn-sidebar-lifted.cn-bgd-graphite  { --background-secondary: #101010; --cn-bg-note-tray: #080808; }
+/* True black lifted: canvas is already #000, so sidebar/tray stay #000; */
+.theme-dark.cn-sidebar-lifted.cn-bgd-trueblack { --background-secondary: #000000; --cn-bg-note-tray: #000000; }
+
+/* Sidebar contrast variants - light */
+/* Same inner-edge-only rule for light mode. */
+body:not(.is-mobile).theme-light.cn-sidebar-border .workspace-split:is(.mod-left-split, .mod-primary-split) {
+  border-inline-end: 1px solid var(--cn-border-subtle);
+}
+body:not(.is-mobile).theme-light.cn-sidebar-border .workspace-split:is(.mod-right-split, .mod-secondary-split) {
+  border-inline-start: 1px solid var(--cn-border-subtle);
+}
+
+.theme-light.cn-sidebar-lifted             { --background-secondary: #ebeae6; --cn-bg-note-tray: #cdcbc6; }
+.theme-light.cn-sidebar-lifted.cn-bgl-white { --background-secondary: #f4f4f4; --cn-bg-note-tray: #e6e6e6; }
+.theme-light.cn-sidebar-lifted.cn-bgl-warm  { --background-secondary: #ebe5d9; --cn-bg-note-tray: #ddd6c8; }
+/* Zen tray: darker than its Lifted sidebar, with a warm undertone to match Zen surfaces. */
+.theme-light.cn-sidebar-lifted.cn-bgl-zen   { --background-secondary: #e6e3de; --cn-bg-note-tray: #c8c5c0; }
+.theme-light.cn-sidebar-lifted.cn-bgl-mist  { --background-secondary: #e9e9e9; --cn-bg-note-tray: #d6d6d6; }
+.theme-light.cn-sidebar-lifted.cn-bgl-stone { --background-secondary: #e2e2e2; --cn-bg-note-tray: #cfcfcf; }
+/* Tab titles sit on the darker Lifted tray; keep them at the stronger gray. */
+.theme-light.cn-sidebar-lifted { --tab-text-color: #4a4945; }
+
+
+/* Lifted translucency paints sidebar content, since core keeps split shells
+   transparent. Content surfaces preserve the tone-specific Lifted palette. */
+body.is-translucent.theme-dark:not(.is-fullscreen).cn-sidebar-lifted :is(:is(.mod-left-split, .mod-primary-split), :is(.mod-right-split, .mod-secondary-split)) .workspace-leaf-content,
+body.is-translucent.theme-dark:not(.is-fullscreen).cn-sidebar-lifted .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background-color: var(--background-secondary);
+}
+
+/* ============================================================
+   2. TYPOGRAPHY */
+
+body {
+  --font-interface-theme: "Inter", -apple-system, "SF Pro Text", system-ui, BlinkMacSystemFont, sans-serif;
+  --font-text-theme: "SF Pro Text", -apple-system, system-ui, BlinkMacSystemFont, sans-serif;
+  --font-monospace-theme: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Core defines the tokens below on body, so they are overridden here. */
+  --inline-title-size: calc(var(--h1) * 1.2);
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.2;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+  /* Links are underlined by the theme's own border-bottom (section 6); switch */
+  /* off core's text-decoration so internal links are not underlined twice. */
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: none;
+  /* Core fades unresolved links to 70% opacity, which fails AA. */
+  --link-unresolved-opacity: 1;
+  /* Fold arrow of a collapsed heading or list: neutral, not the accent. */
+  --collapse-icon-color-collapsed: var(--text-muted);
+  /* Readable measure: about 90 characters per line at the default text size. */
+  --file-line-width: 640px;
+  /* Code text close to body size (core: 0.875em). */
+  --code-size: 0.95em;
+  /* Collapsed list bullet and blockquote bar: neutral too. */
+  --list-marker-color-collapsed: var(--text-muted);
+  --blockquote-border-color: var(--text-faint);
+
+  /* --font-interface runs core's chain: the user's font setting, then the theme. */
+  font-family: var(--font-interface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Inter: calt, ss01 (open digits), kern, liga. Single-storey 'a' is cv11. */
+  font-feature-settings: "calt", "ss01", "kern", "liga";
+  letter-spacing: -0.005em;
+}
+
+/* UI font variants - selected via Style Settings */
+body.cn-ui-inter      { --font-interface-theme: "Inter", -apple-system, system-ui, sans-serif; }
+/* Avenir is a touch wider -- bump letter-spacing back to 0 */
+body.cn-ui-avenir     { --font-interface-theme: "Avenir Next", "Avenir", -apple-system, system-ui, sans-serif; letter-spacing: 0; font-feature-settings: "kern", "liga"; }
+body.cn-ui-system     { --font-interface-theme: -apple-system, "SF Pro Text", system-ui, BlinkMacSystemFont, sans-serif; font-feature-settings: "ss01", "ss02", "kern", "liga"; }
+
+/* Note font variants - selected via Style Settings */
+body.cn-note-sfpro   { --font-text-theme: "SF Pro Text", -apple-system, system-ui, BlinkMacSystemFont, sans-serif; }
+body.cn-note-newyork { --font-text-theme: ui-serif, "New York", Georgia, serif; }
+body.cn-note-georgia { --font-text-theme: Georgia, serif; }
+body.cn-note-avenir  { --font-text-theme: "Avenir Next", "Avenir", -apple-system, system-ui, sans-serif; }
+
+/* Heading font variants - selected via Style Settings */
+body.cn-heading-sfpro   { --cn-heading-font: "SF Pro Text", -apple-system, system-ui, BlinkMacSystemFont, sans-serif; }
+body.cn-heading-newyork { --cn-heading-font: ui-serif, "New York", Georgia, serif; }
+body.cn-heading-georgia { --cn-heading-font: Georgia, serif; }
+
+.markdown-source-view,
+.markdown-preview-view,
+.markdown-rendered {
+  font-family: var(--font-text);
+  font-size: calc(var(--font-text-size, 16px) * var(--cn-editor-font-size) / 16);
+  /* Core's inner editor scroller reads this inherited variable. */
+  --line-height-normal: var(--cn-note-line-height);
+  /* Tables follow the note text size (core pins them to 16px). */
+  --table-text-size: 1em;
+  line-height: var(--line-height-normal);
+  letter-spacing: -0.003em;
+}
+
+/* Editor base font size. Header lines are EXCLUDED: a header line is a */
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header) {
+  font-size: calc(var(--font-text-size, 16px) * var(--cn-editor-font-size) / 16);
+}
+
+/* ============================================================
+   3. HEADINGS - moderate scale, H1 heavier, H5/H6 muted labels */
+
+/* Tracking stays at 0 for the whole tight scale. The previous negative */
+.markdown-rendered h1, .markdown-rendered h2, .markdown-rendered h3,
+.markdown-rendered h4, .markdown-rendered h5, .markdown-rendered h6,
+.cm-header, .HyperMD-header {
+  font-family: var(--cn-heading-font);
+  letter-spacing: 0;
+}
+
+.markdown-rendered h1, .HyperMD-header-1 {
+  font-size: var(--h1); font-weight: var(--h1-weight); color: var(--h1-color);
+  line-height: var(--h1-line-height);
+  margin-top: 1.6em; margin-bottom: 0.5em;
+}
+.markdown-rendered h2, .HyperMD-header-2 {
+  font-size: var(--h2); font-weight: var(--h2-weight); color: var(--h2-color);
+  line-height: var(--h2-line-height);
+  margin-top: 1.5em; margin-bottom: 0.4em;
+}
+.markdown-rendered h3, .HyperMD-header-3 {
+  font-size: var(--h3); font-weight: var(--h3-weight); color: var(--h3-color);
+  line-height: var(--h3-line-height);
+  margin-top: 1.2em;
+}
+.markdown-rendered h4, .HyperMD-header-4 {
+  font-size: var(--h4); font-weight: var(--h4-weight); color: var(--h4-color);
+  line-height: var(--h4-line-height);
+}
+/* H5/H6 are quiet section labels: at/below body size, muted color, slightly */
+.markdown-rendered h5, .HyperMD-header-5 {
+  font-size: var(--h5); font-weight: var(--h5-weight); color: var(--h5-color);
+  line-height: var(--h5-line-height); letter-spacing: 0.02em;
+}
+.markdown-rendered h6, .HyperMD-header-6 {
+  font-size: var(--h6); font-weight: var(--h6-weight); color: var(--h6-color);
+  line-height: var(--h6-line-height); letter-spacing: 0.02em;
+}
+
+/* Heading scale variants - relative to the tight comfortable default. */
+.theme-dark.cn-headings-compact,
+.theme-light.cn-headings-compact {
+  --h1: 1.25em; --h2: 1.15em; --h3: 1.06em;
+  --h4: 1.0em; --h5: 0.9em; --h6: 0.85em;
+}
+.theme-dark.cn-headings-large,
+.theme-light.cn-headings-large {
+  --h1: 1.7em; --h2: 1.45em; --h3: 1.26em;
+  --h4: 1.12em; --h5: 1.0em; --h6: 0.92em;
+}
+
+.markdown-source-view .inline-title,
+.markdown-preview-view .inline-title,
+.inline-title {
+  font-family: var(--cn-heading-font);
+  font-weight: var(--inline-title-weight);
+  font-size: var(--inline-title-size);
+  line-height: var(--inline-title-line-height);
+  letter-spacing: -0.01em;
+  color: var(--inline-title-color);
+  text-align: center;
+  margin-bottom: 1.2em;
+}
+
+/* Style Settings: cn-title-align. Centered is the default (rule above). */
+body.cn-title-left .inline-title {
+  text-align: start;
+}
+
+/* ============================================================
+   4. WORKSPACE */
+
+.workspace-tab-header {
+  background-color: transparent;
+  border: none;
+  transition: background-color var(--cn-transition-fast), color var(--cn-transition-fast);
+}
+
+.workspace-tab-header-inner { border-radius: var(--radius-s); }
+/* Tab pin and link icons: neutral, not core's accent. */
+.mod-root .workspace-tab-header-status-icon { color: var(--text-muted); }
+
+.workspace-tab-header.is-active {
+  background-color: var(--cn-active-fill);
+  border-bottom: none;
+  border-radius: var(--radius-s);
+}
+
+/* Sidebar tab icons: core paints the active one at (0,3,0); match it so the */
+/* selected fill applies there too. */
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--cn-active-fill);
+  box-shadow: none;
+}
+
+/* Tab-row underline: core draws a full-width rule under every tab header */
+/* container and the ribbon's top spacer. Hidden here; the border width is */
+/* kept so the row height does not shift. */
+.workspace-tab-header-container,
+.workspace-ribbon.mod-primary::before {
+  border-bottom-color: transparent;
+}
+
+/* --- Translucent mode --- */
+
+/* All translucent-mode rules are scoped to .theme-dark. Light mode is */
+
+@media screen {
+
+body.is-translucent.theme-dark { background-color: transparent; }
+
+/* .workspace itself is NOT in this list -- it gets painted with */
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary),
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary)::before,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-tabs,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-tabs .workspace-leaf,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace .workspace-leaf,
+/* Plugin leaves (Terminal, Excalidraw, Smart Connections graph) assume */
+body.is-translucent.theme-dark:not(.is-fullscreen):not(.cn-sidebar-lifted) .workspace .workspace-tabs:not(.mod-stacked) .workspace-leaf-content:not([data-type="terminal"]):not([data-type="canvas"]):not([data-type="excalidraw"]):not([data-type="kanban"]):not([data-type="smart-connections-view"]),
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split.mod-root,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split:is(.mod-left-split, .mod-primary-split),
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split:is(.mod-right-split, .mod-secondary-split),
+body.is-translucent.theme-dark:not(.is-fullscreen) :is(.mod-left-split, .mod-primary-split) .workspace-tab-header-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) :is(.mod-right-split, .mod-secondary-split) .workspace-tab-header-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) .mod-top .workspace-tab-header-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) .view-header,
+body.is-translucent.theme-dark:not(.is-fullscreen) .horizontal-main-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) .titlebar {
+  /* .status-bar removed from this transparent-force list. Section 14 */
+  background-color: transparent;
+}
+
+/* Workspace wash on top of macOS vibrancy - dark mode only. Controlled */
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace {
+  background-color: var(--workspace-background-translucent);
+}
+
+} /* end @media screen - translucency transparency */
+
+/* Stacked tabs need an opaque fallback so text stays readable */
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-tabs.mod-stacked .workspace-leaf-content,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-tabs.mod-stacked .workspace-tab-container {
+  background-color: var(--cn-bg-primary);
+}
+
+/* Translucent-mode hover/active states use theme-aware overlay tokens */
+body.is-translucent.theme-dark:not(.is-fullscreen) {
+  --background-modifier-hover: var(--cn-hover-fill);
+  --background-modifier-active-hover: var(--cn-active-fill);
+}
+
+/* Light translucency keeps note and sidebar content opaque. Core intentionally
+   makes structural splits transparent with !important; paint content instead. */
+body.is-translucent.theme-light {
+  background-color: var(--cn-bg-primary);
+}
+body.is-translucent.theme-light .workspace {
+  background-color: var(--cn-bg-note-tray);
+}
+body.is-translucent.theme-light .workspace-split.mod-root .workspace-leaf-content:not([data-type="terminal"]):not([data-type="canvas"]):not([data-type="excalidraw"]):not([data-type="kanban"]):not([data-type="smart-connections-view"]) {
+  background-color: var(--cn-bg-primary);
+}
+body.is-translucent.theme-light :is(:is(.mod-left-split, .mod-primary-split), :is(.mod-right-split, .mod-secondary-split)) .workspace-leaf-content,
+body.is-translucent.theme-light .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background-color: var(--background-secondary);
+}
+body.is-translucent.theme-light .titlebar {
+  background-color: var(--titlebar-background);
+}
+
+/* ============================================================
+   4b. NOTE PANEL - soft card edge against the sidebar */
+
+/* Tray painted at two levels so the rounded reveal shows the same */
+body:not(.is-mobile) .workspace-split.mod-root,
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split),
+body:not(.is-mobile) .workspace-split:is(.mod-right-split, .mod-secondary-split),
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container,
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tab-container,
+body:not(.is-mobile) .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-tab-container {
+  background-color: var(--cn-bg-note-tray);
+}
+
+/* The left ribbon lives OUTSIDE the sidebar split (.side-dock-ribbon under */
+/* .workspace), so the tray rule above does not cover its floating-box */
+/* margins -- they revealed the bare workspace/body backdrop, a darker grey */
+/* than the sidebar tray (surfaced by the Obsidian 1.13.3 layout). Paint the */
+/* workspace backdrop the same tray color so the ribbon surround matches the */
+/* sidebar. Splits/leaves paint over it, so it only shows in the ribbon gaps. */
+body:not(.is-mobile) .workspace {
+  background-color: var(--cn-bg-note-tray);
+}
+
+/* Translucent dark: keep the tab-containers transparent so vibrancy */
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tabs:not(.mod-stacked) .workspace-tab-container,
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-tabs:not(.mod-stacked) .workspace-tab-container {
+  background-color: transparent;
+}
+
+/* Note panel: previously rounded the left edge facing the sidebar. */
+body:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content {
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Left sidebar: round the entire pane on the inside edge (right side */
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-tabs {
+  border-start-end-radius: var(--cn-radius-lg);
+  border-end-end-radius: var(--cn-radius-lg);
+  overflow: hidden;
+}
+
+/* Right sidebar (when open): mirror - round the inside edge (left). */
+body:not(.is-mobile) .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-tabs {
+  border-start-start-radius: var(--cn-radius-lg);
+  border-end-start-radius: var(--cn-radius-lg);
+  overflow: hidden;
+}
+
+/* Translucent dark: the note leaf body stays TRANSPARENT so it shows the single */
+body.is-translucent.theme-dark:not(.is-fullscreen) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf-content:not([data-type="terminal"]):not([data-type="canvas"]):not([data-type="excalidraw"]):not([data-type="kanban"]):not([data-type="smart-connections-view"]) {
+  background-color: transparent;
+}
+
+/* ============================================================
+   5. FILE EXPLORER & SIDEBAR LISTS */
+
+.nav-folder-title, .nav-file-title {
+  border-radius: var(--radius-s);
+  padding: 4px 8px;
+  color: var(--cn-text-secondary);
+  font-size: 0.92em;
+  transition: background-color var(--cn-transition-fast), color var(--cn-transition-fast);
+}
+
+.nav-file-title:hover, .nav-folder-title:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--cn-text-primary);
+}
+
+.nav-file-title.is-active, .nav-folder-title.is-active {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--cn-text-primary);
+  font-weight: 500;
+}
+
+.nav-folder-title { font-weight: 500; color: var(--cn-text-primary); }
+
+/* Tree-item active state (file explorer, tag pane, outline) is painted */
+
+/* ============================================================
+   6. EDITOR CONTENT */
+
+.markdown-source-view.mod-cm6 .cm-content { caret-color: var(--cn-accent); }
+/* Heading lines are excluded so core's space above headings applies. */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header) { padding: 1px 0; }
+/* Math delimiters ($, $$) in the editor: neutral, not core's accent. */
+.cm-s-obsidian span.cm-formatting-math { color: var(--text-faint); }
+
+/* Accent-tinted selection is painted by core from --text-selection, */
+
+/* Links */
+.cm-link, .cm-hmd-internal-link, a.internal-link, a.external-link {
+  color: var(--cn-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cn-accent);
+  transition: color var(--cn-transition-fast), border-color var(--cn-transition-fast);
+}
+
+/* Unresolved links: dashed underline at full opacity. */
+a.internal-link.is-unresolved,
+.cm-hmd-internal-link.is-unresolved,
+.is-unresolved .cm-hmd-internal-link {
+  border-bottom-style: dashed;
+}
+
+/* Links inside callouts take the text color: the accent drops to about 3.5:1 */
+/* on a tinted callout box. The underline keeps them identifiable. */
+.callout a.internal-link,
+.callout a.external-link {
+  color: inherit;
+  border-bottom-color: currentColor;
+}
+
+a.internal-link:hover, a.external-link:hover, .cm-link:hover {
+  color: var(--cn-accent-hover);
+  border-bottom-color: var(--cn-accent-hover);
+}
+/* Keep callout links on the text color while hovered (equal specificity, later). */
+.callout a.internal-link:hover,
+.callout a.external-link:hover {
+  color: inherit;
+  border-bottom-color: currentColor;
+}
+
+/* Bold - color only; let font-weight cascade so bold inside an H1 (weight */
+/* Inherit inline colors so links, callouts and plugin surfaces retain theirs. */
+.markdown-rendered strong, .cm-s-obsidian .cm-strong { color: inherit; }
+.markdown-rendered em, .cm-s-obsidian .cm-em { color: inherit; }
+
+/* Native ==highlight== - soft amber, readable on dark */
+.markdown-rendered mark,
+.markdown-preview-view mark,
+.cm-highlight {
+  background: var(--highlight-background, var(--text-highlight-bg));
+  color: var(--cn-strong-color);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   7. CODE - scoped to markdown content (not plugin UIs) */
+
+.markdown-rendered code,
+.markdown-preview-view code,
+.cm-inline-code {
+  background-color: var(--cn-bg-tertiary);
+  color: var(--cn-inline-code);
+  border-radius: var(--radius-s);
+  padding: 1px 6px;
+  font-family: var(--font-monospace-theme);
+  font-size: 0.95em;
+  border: none;
+}
+
+/* Out-specify core inline-code spans without recoloring fenced code. */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) span.cm-inline-code {
+  color: var(--cn-inline-code);
+}
+body.cn-grayscale :is(a.internal-link, a.external-link, .cm-hmd-internal-link, .cm-link) {
+  border-bottom-color: currentColor;
+}
+body.cn-grayscale :is(mark, .cm-highlight) {
+  --highlight-background: var(--text-highlight-bg);
+}
+
+/* Codeblock surface is painted by core from --code-background (reading */
+.markdown-rendered pre {
+  border-radius: var(--cn-radius);
+  border: none;
+  padding: 14px 16px;
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.95em;
+  color: var(--cn-text-primary);
+}
+
+.HyperMD-codeblock-begin-bg { border-top-left-radius: var(--cn-radius); border-top-right-radius: var(--cn-radius); }
+.HyperMD-codeblock-end-bg   { border-bottom-left-radius: var(--cn-radius); border-bottom-right-radius: var(--cn-radius); }
+
+/* ============================================================
+   8. CALLOUTS - tinted card with a thin border, amber default */
+
+/* Override default note callout color from Obsidian's blue to amber. */
+.callout[data-callout="note"],
+.callout:not([data-callout]) {
+  --callout-color: var(--cn-callout-default);
+}
+
+/* Box every callout as an opaque, theme-tinted card. */
+.callout {
+  background-color: var(--cn-bg-elevated);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--callout-color, var(--cn-callout-default)) 13%, transparent),
+    color-mix(in srgb, var(--callout-color, var(--cn-callout-default)) 13%, transparent));
+  border: 1px solid color-mix(in srgb, var(--callout-color, var(--cn-callout-default)) 32%, transparent);
+  border-radius: var(--cn-radius);
+  padding: 12px 16px;
+  margin: 1.2em 0;
+  mix-blend-mode: normal;
+}
+
+/* Unchecked checkbox border reaches 3:1 on the tinted callout box. */
+.theme-dark .callout { --cn-checkbox-border: #a3a3a3; }
+.theme-light .callout { --cn-checkbox-border: #636363; }
+
+.callout-title {
+  padding: 0 0 4px 0;
+  background: transparent;
+  font-weight: 600;
+  color: var(--cn-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.callout-title-inner { color: var(--cn-text-primary); }
+
+.callout-content {
+  padding: 6px 0 0 0;
+  color: var(--cn-text-primary);
+}
+
+.callout-icon {
+  color: var(--callout-color, var(--cn-callout-default));
+  display: inline-flex;
+  align-items: center;
+}
+
+.callout-icon svg { color: var(--callout-color, var(--cn-callout-default)); }
+
+/* ============================================================
+   9. BLOCKQUOTES & DIVIDERS */
+
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--cn-border-strong);
+  background: transparent;
+  color: var(--cn-text-secondary);
+  margin: 1em 0;
+  padding: 4px 0 4px 14px;
+}
+
+.markdown-rendered hr,
+.markdown-preview-view hr,
+hr {
+  border: none;
+  border-top: 1px solid var(--cn-divider);
+  margin: 2em 0;
+}
+
+/* HR rendered in Live Preview (CodeMirror). */
+.cm-line.HyperMD-hr-line {
+  position: relative;
+  color: transparent;
+}
+
+.cm-line.HyperMD-hr-line .cm-hr {
+  color: transparent;
+  background: transparent;
+}
+
+.cm-line.HyperMD-hr-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 1px solid var(--cn-divider);
+  pointer-events: none;
+}
+
+/* ============================================================
+   10. INPUTS, BUTTONS - scoped to Obsidian containers only */
+
+.modal input[type="text"],
+.modal input[type="search"],
+.modal input[type="email"],
+.modal input[type="password"],
+.modal textarea,
+.suggestion-container input,
+.workspace-leaf-content[data-type="search"] input,
+.search-input-container input,
+.view-header input[type="text"] {
+  background-color: var(--cn-bg-tertiary);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--radius-s);
+  color: var(--cn-text-primary);
+  transition: border-color var(--cn-transition-fast), background-color var(--cn-transition-fast);
+}
+
+/* Dropdowns - preserve Obsidian's native chevron icon. Use background-color */
+.modal select,
+.dropdown {
+  background-color: var(--cn-bg-tertiary);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--radius-s);
+  color: var(--cn-text-primary);
+  transition: border-color var(--cn-transition-fast), background-color var(--cn-transition-fast);
+}
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus,
+.suggestion-container input:focus,
+.workspace-leaf-content[data-type="search"] input:focus,
+.search-input-container input:focus {
+  border-color: var(--cn-accent);
+  outline: none;
+  box-shadow: var(--cn-focus-glow);
+}
+
+.modal button:not(.mod-warning):not(.mod-destructive),
+.suggestion-container button,
+.view-header button.clickable-icon,
+.nav-buttons-container button,
+.status-bar button,
+.workspace-tab-header-container .clickable-icon {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  color: var(--cn-text-primary);
+  transition: background-color var(--cn-transition-fast), border-color var(--cn-transition-fast);
+}
+
+.modal button:not(.mod-warning):not(.mod-destructive):hover,
+.suggestion-container button:hover,
+.view-header button.clickable-icon:hover,
+.nav-buttons-container button:hover,
+.status-bar button:hover,
+.workspace-tab-header-container .clickable-icon:hover {
+  background-color: var(--cn-soft-overlay);
+  border-color: transparent;
+}
+
+.modal button.mod-cta:not(.mod-warning):not(.mod-destructive) {
+  background: var(--cn-accent);
+  color: var(--text-on-accent);
+  border: none;
+}
+
+.modal button.mod-cta:not(.mod-warning):not(.mod-destructive):hover { background: var(--cn-accent-hover); }
+.modal button.mod-warning,
+.modal button.mod-destructive.mod-cta {
+  background: var(--cn-danger);
+  color: #ffffff;
+  --text-color: #ffffff;
+}
+.modal button.mod-warning:hover,
+.modal button.mod-destructive.mod-cta:hover {
+  background: color-mix(in srgb, var(--cn-danger) 85%, black);
+}
+
+/* Modals - restore opaque variables inside dialogs so any internal */
+.modal,
+.modal-container,
+.menu,
+.suggestion-container {
+  --background-primary: var(--cn-bg-primary);
+  --background-primary-alt: var(--cn-bg-secondary);
+  --background-secondary: var(--cn-bg-secondary);
+  --background-secondary-alt: var(--cn-bg-tertiary);
+  --background-modifier-hover: var(--cn-hover-fill);
+  --background-modifier-active-hover: var(--cn-active-fill);
+}
+
+.modal {
+  /* XL radius (16px): one step above --cn-radius-lg on the radius scale. */
+  border-radius: var(--cn-radius-xl);
+  background-color: var(--cn-bg-secondary);
+  border: 1px solid var(--cn-border-subtle);
+  box-shadow: 0 12px 48px var(--cn-modal-shadow);
+}
+
+/* Inner surfaces of the Settings dialog and other multi-pane modals */
+.modal-content,
+.modal-sidebar,
+.vertical-tab-content-container,
+.vertical-tab-content,
+.vertical-tab-header,
+.vertical-tab-nav-item {
+  background-color: var(--cn-bg-secondary);
+}
+
+body:not(.is-phone) .vertical-tab-nav-item.is-active,
+.vertical-tab-nav-item.is-active {
+  background-color: var(--cn-active-fill);
+}
+
+/* Modal backdrop dim is painted by core from --background-modifier-cover */
+.modal-bg {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-title {
+  /* var(--cn-heading-font) follows the Style Settings heading font knob */
+  font-family: var(--cn-heading-font);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Suggestion menu (cmd-P, file switcher) */
+.suggestion-container, .menu {
+  background-color: var(--cn-bg-secondary);
+  border: 1px solid var(--cn-border-subtle);
+  /* LG radius (12px): shared with the section 19b chrome boxes. */
+  border-radius: var(--cn-radius-lg);
+  /* Per-theme shadow alpha (heavy in dark, soft in light) so popovers */
+  box-shadow: 0 8px 32px var(--cn-modal-shadow);
+}
+
+/* Menus: core paints hover and keyboard selection from */
+/* --background-modifier-hover at (0,4,0), so drive it through the variable. */
+.menu { --background-modifier-hover: var(--cn-active-fill); }
+.suggestion-item.is-selected { background: var(--cn-active-fill); }
+/* Command palette and quick switcher: a leading bar marks the selected row. */
+.prompt .suggestion-item.is-selected { box-shadow: inset 3px 0 0 var(--cn-accent); }
+
+/* ============================================================
+   11. CHECKBOXES - scoped to markdown task lists only */
+
+.markdown-source-view input[type="checkbox"],
+.markdown-rendered input[type="checkbox"],
+.markdown-preview-view input[type="checkbox"],
+.HyperMD-task-line input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--cn-checkbox-border);
+  border-radius: var(--radius-s);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--cn-transition), border-color var(--cn-transition);
+  vertical-align: middle;
+}
+
+.markdown-source-view input[type="checkbox"]:hover,
+.markdown-rendered input[type="checkbox"]:hover,
+.markdown-preview-view input[type="checkbox"]:hover { border-color: var(--cn-text-secondary); }
+
+.markdown-source-view input[type="checkbox"]:checked,
+.markdown-rendered input[type="checkbox"]:checked,
+.markdown-preview-view input[type="checkbox"]:checked {
+  background-color: var(--cn-checkbox-fill);
+  border-color: var(--cn-checkbox-fill);
+}
+
+.markdown-source-view input[type="checkbox"]:checked::after,
+.markdown-rendered input[type="checkbox"]:checked::after,
+.markdown-preview-view input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--cn-checkbox-check);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  /* Replace core's masked tick instead of stacking both rendering methods. */
+  background: transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
+  inset-inline-start: 4px;
+}
+
+/* Core colors completed task text; reset nested lists so unchecked children
+   never inherit their parent's completed-task fading. */
+.markdown-rendered li.task-list-item :is(ul, ol) { color: var(--cn-text-primary); }
+
+/* ============================================================
+   12. TABLES */
+
+.markdown-rendered table {
+  /* Kept on border-collapse: collapse. Obsidian core borders every cell on all */
+  border-collapse: collapse;
+  border: 1px solid var(--cn-border-subtle);
+}
+
+.markdown-rendered th {
+  background: var(--cn-bg-tertiary);
+  color: var(--cn-text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--cn-border-subtle);
+}
+
+/* Header links take the text color: accent is 4.33-4.44:1 on the header surface. */
+.markdown-rendered th a.internal-link,
+.markdown-rendered th a.external-link,
+.markdown-rendered th a.internal-link:hover,
+.markdown-rendered th a.external-link:hover {
+  color: inherit;
+  border-bottom-color: currentColor;
+}
+
+.markdown-rendered td {
+  border-top: 1px solid var(--cn-border-subtle);
+  color: var(--cn-text-primary);
+}
+
+/* ============================================================
+   13. SCROLLBARS - minimal, visible at rest, stronger on hover */
+
+body.styled-scrollbars ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.styled-scrollbars ::-webkit-scrollbar-track { background: transparent; }
+body.styled-scrollbars ::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color var(--cn-transition);
+}
+body.styled-scrollbars ::-webkit-scrollbar-thumb:hover,
+body.styled-scrollbars ::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-active-thumb-bg);
+}
+
+/* ============================================================
+   14. STATUS BAR - floating pill, bottom-right */
+
+body:not(.is-mobile) .status-bar {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  left: auto;
+  top: auto;
+  width: fit-content;
+  max-width: calc(100vw - 16px);
+  height: auto;
+  background-color: var(--cn-bg-secondary);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-pill);
+  color: var(--cn-text-faint);
+  font-size: 0.72em;
+  padding: 2px 8px;
+  gap: 2px;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* Compact pill: 13px icons and a tight line box keep it about 22px tall. */
+body:not(.is-mobile) .status-bar .status-bar-item {
+  line-height: 1.2;
+}
+body:not(.is-mobile) .status-bar .status-bar-item .svg-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* (Removed the status-bar visibility force: Obsidian no longer dims */
+
+/* Obsidian Sync - paint the working/in-progress state amber so it reads */
+.sync-status-icon.mod-working {
+  color: var(--cn-amber-warning);
+}
+
+/* ============================================================
+   15. PLUGIN SAFE-ZONES */
+
+/* Excalidraw: plugin owns its full UI surface. Targeted overrides only */
+.excalidraw {
+  color: initial;
+}
+
+.excalidraw button,
+.excalidraw input,
+.excalidraw textarea,
+.excalidraw select {
+  font: inherit;
+}
+
+.excalidraw input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+/* Smart Connections related-notes view: leave any inline canvas */
+.smart-connections-view canvas { background: revert; }
+
+/* ============================================================
+   16. TAGS - pill style, accent-tinted */
+
+/* Pill styling for tags rendered inline in markdown content (a.tag, .tag, */
+/* :not(.token) keeps Prism's `.token.tag` spans in code blocks out of the pill. */
+a.tag,
+.tag:not(.token),
+.cm-hashtag {
+  background-color: color-mix(in srgb, var(--cn-accent) 12%, transparent);
+  color: var(--cn-tag-text);
+  border: 1px solid color-mix(in srgb, var(--cn-accent) 22%, transparent);
+  border-radius: var(--cn-radius-pill);
+  padding: 1px 8px;
+  font-size: 0.82em;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--cn-transition-fast), border-color var(--cn-transition-fast);
+}
+
+a.tag:hover, .tag:not(.token):hover {
+  background-color: color-mix(in srgb, var(--cn-accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--cn-accent) 38%, transparent);
+  color: var(--cn-accent-hover);
+}
+
+/* Tags inside callouts take the text color: accent drops to 3.4-4.1:1 on the tint. */
+.callout a.tag,
+.callout .tag:not(.token),
+.callout .cm-hashtag {
+  color: var(--cn-text-primary);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+.callout a.tag:hover, .callout .tag:not(.token):hover {
+  color: var(--cn-text-primary);
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+/* Live Preview: a tag is two adjacent spans, "#" and the name. Both take the */
+/* pill fill and border from the rule above; these rules round and pad only */
+/* the outer ends so the two halves read as one pill, matching reading view. */
+/* Core shapes the halves at (0,2,0), so the same specificity is used here. */
+.cm-hashtag.cm-hashtag-begin,
+.cm-hashtag.cm-hashtag-end {
+  border-radius: 0;
+  padding-inline: 0;
+}
+.cm-hashtag.cm-hashtag-begin {
+  border-inline-start: 1px solid color-mix(in srgb, var(--cn-accent) 22%, transparent);
+  border-inline-end: none;
+  border-start-start-radius: var(--cn-radius-pill);
+  border-end-start-radius: var(--cn-radius-pill);
+  padding-inline-start: 8px;
+}
+.cm-hashtag.cm-hashtag-end {
+  border-inline-start: none;
+  border-inline-end: 1px solid color-mix(in srgb, var(--cn-accent) 22%, transparent);
+  border-start-end-radius: var(--cn-radius-pill);
+  border-end-end-radius: var(--cn-radius-pill);
+  padding-inline-end: 8px;
+}
+
+/* ============================================================
+   17. PROPERTIES / FRONTMATTER PANEL */
+
+.metadata-container {
+  background-color: transparent;
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius);
+  padding: 8px 12px;
+  margin-bottom: 1.5em;
+}
+
+.metadata-properties-heading {
+  color: var(--cn-text-faint);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border: none;
+}
+
+.metadata-property {
+  border-top: 1px solid var(--cn-border-subtle);
+  padding: 4px 0;
+}
+.metadata-property:first-of-type { border-top: none; }
+
+.metadata-property-key {
+  color: var(--cn-text-secondary);
+  font-size: 0.88em;
+  font-weight: 500;
+}
+
+.metadata-property-key-input {
+  background-color: transparent;
+  color: var(--cn-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+}
+.metadata-property-key-input:focus {
+  background-color: var(--cn-bg-tertiary);
+  border-color: var(--cn-border-subtle);
+}
+
+.metadata-property-icon { color: var(--cn-text-faint); }
+
+.metadata-property-value {
+  color: var(--cn-text-primary);
+  font-size: 0.92em;
+}
+
+.metadata-input-longtext,
+.metadata-input-text,
+.metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"],
+.metadata-property-value textarea {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  color: var(--cn-text-primary);
+  padding: 2px 6px;
+}
+
+.metadata-input-longtext:focus,
+.metadata-input-text:focus,
+.metadata-property-value input:focus,
+.metadata-property-value textarea:focus {
+  background-color: var(--cn-bg-tertiary);
+  border-color: var(--cn-accent);
+  outline: none;
+  box-shadow: var(--cn-focus-glow);
+}
+
+.metadata-add-button {
+  color: var(--cn-text-faint);
+  font-size: 0.85em;
+  background-color: transparent;
+  border: none;
+  padding: 4px 0;
+}
+.metadata-add-button:hover {
+  color: var(--cn-text-primary);
+  background-color: transparent;
+}
+
+.multi-select-pill {
+  background-color: var(--cn-bg-tertiary);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--radius-s);
+  color: var(--cn-text-primary);
+  font-size: 0.85em;
+}
+.multi-select-pill:hover { background-color: var(--cn-bg-elevated); }
+
+/* ============================================================
+   18. FOCUS INDICATORS - keyboard accessibility */
+
+a.internal-link:focus-visible,
+a.external-link:focus-visible,
+.nav-file-title:focus-visible,
+.nav-folder-title:focus-visible,
+.tree-item-self:focus-visible,
+.workspace-tab-header:focus-visible,
+.modal button:focus-visible,
+.suggestion-container button:focus-visible,
+.menu-item:focus-visible,
+.clickable-icon:focus-visible {
+  outline: 2px solid var(--cn-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* ============================================================
+   19. QUALITY-OF-LIFE - Velocity-inspired refinements */
+
+/* --- Centered sidebar tab icons --- */
+:is(.mod-left-split, .mod-primary-split) .workspace-tab-header-container-inner,
+:is(.mod-right-split, .mod-secondary-split) .workspace-tab-header-container-inner {
+  margin-inline: auto;
+}
+
+/* --- Bubble nav buttons (Velocity pattern) --- */
+body.cn-bubble-nav:not(.is-mobile) .nav-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 6px 4px;
+  position: relative;
+}
+
+/* Small pill dash visible at rest as the hover affordance. */
+body.cn-bubble-nav:not(.is-mobile) .nav-header::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  border-radius: var(--cn-radius-pill);
+  background-color: var(--cn-text-faint);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity var(--cn-transition);
+}
+
+body.cn-bubble-nav:not(.is-mobile) .nav-header:hover::after,
+body.cn-bubble-nav:not(.is-mobile) .nav-header:focus-within::after {
+  opacity: 0;
+}
+
+body.cn-bubble-nav:not(.is-mobile) .nav-buttons-container {
+  flex-wrap: nowrap;
+  justify-content: center;
+  background-color: var(--cn-soft-overlay);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-pill);
+  padding: 3px 6px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  /* contain: layout isolates the max-height reflow to this element so the */
+  contain: layout;
+  transition: max-height var(--cn-transition),
+              opacity var(--cn-transition),
+              background-color var(--cn-transition),
+              border-color var(--cn-transition);
+}
+
+body.cn-bubble-nav:not(.is-mobile) .nav-header:hover .nav-buttons-container,
+body.cn-bubble-nav:not(.is-mobile) .nav-header:focus-within .nav-buttons-container {
+  max-height: 40px;
+  opacity: 1;
+  background-color: var(--cn-medium-overlay);
+  border-color: var(--cn-border-strong);
+}
+
+/* Search input below the bubble shouldn't slide as the bubble */
+body.cn-bubble-nav:not(.is-mobile) .nav-header > .search-input-container {
+  margin-block-start: 8px;
+}
+
+/* --- Click feedback on clickable icons --- */
+body:not(.is-mobile) .clickable-icon > .svg-icon {
+  transition: transform var(--cn-transition);
+}
+body:not(.is-mobile) .clickable-icon:active > .svg-icon {
+  transform: scale(0.85);
+}
+
+/* --- CSS class utilities (Velocity-inspired) --- */
+/* hide-metadata: core computes the properties-block display from */
+.hide-metadata {
+  --metadata-display-editing: none;
+  --metadata-display-reading: none;
+}
+
+.hide-title .inline-title:not([data-level]) { display: none; }
+.show-title .inline-title:not([data-level]) { display: block; }
+
+.style-justify :is(p, .cm-line:not(.HyperMD-header)) {
+  text-align: justify;
+}
+
+.style-wide { --file-line-width: 1400px; }
+
+.style-margin-top.markdown-source-view { padding-top: 28px; }
+.style-margin-top.markdown-preview-view { padding-top: 56px; }
+
+/* ============================================================
+   19b. CHROME SHAPES - Velocity-inspired */
+
+/* --- Apple-style continuous corners on rounded chrome --- */
+body:not(.is-phone) :is(
+  .workspace-tab-header,
+  .workspace-tab-header-inner,
+  .status-bar,
+  .status-bar-item.mod-clickable,
+  .modal,
+  .suggestion-container,
+  .menu,
+  .popover,
+  .notice,
+  .tooltip,
+  .checkbox-container,
+  .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+  .view-actions .clickable-icon,
+  .workspace-ribbon .clickable-icon,
+  .sidebar-toggle-button .clickable-icon,
+  .workspace-tab-header-tab-list .clickable-icon,
+  .view-header .clickable-icon) {
+  /* Follow core's per-platform corner (round elsewhere, superellipse(1.33) on */
+  /* macOS) instead of the old hardcoded `squircle`, which Obsidian 1.13.3's */
+  /* Chromium now honors as an over-tight pinch. Keep the Electron fallback for */
+  /* older Obsidian that predates standard `corner-shape` (manifest minApp 1.13.4). */
+  -electron-corner-smoothing: 60%;
+  corner-shape: var(--corner-shape);
+}
+
+/* --- Pill-shaped clickable icons in chrome --- */
+body:not(.is-phone) :is(.workspace-ribbon,
+    .workspace-sidedock-vault-profile,
+    .workspace-tab-header-tab-list,
+    .sidebar-toggle-button,
+    .view-header) .clickable-icon {
+  border-radius: var(--cn-radius);
+  min-height: 32px;
+  padding: 6px 10px;
+}
+
+/* --- Top-right window controls (dropdown chevron + sidebar */
+.workspace-tabs.mod-top .workspace-tab-header-tab-list,
+.workspace-tabs.mod-top .sidebar-toggle-button {
+  border-radius: var(--cn-radius-lg);
+}
+
+/* --- Top-bar tab pills --- */
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  border-radius: var(--cn-radius);
+  min-height: 32px;
+  padding: 0 2px;
+  margin-inline: 2px;
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover {
+  background-color: var(--cn-hover-fill);
+}
+
+/* Selected tab: no fill or outline. The brighter title marks it, between the */
+/* same thin separators as the other tabs (core hides the one after it). */
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::after {
+  opacity: 1;
+}
+/* First tab has no neighbor to draw its left separator. */
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active:first-child {
+  background: linear-gradient(var(--tab-divider-color), var(--tab-divider-color)) no-repeat left center / 1px 1em;
+}
+
+/* Hide Obsidian's default tab "ear" pseudo-elements that paint */
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after {
+  display: none;
+}
+
+/* Inner of the tab keeps its own rounding so the close button */
+body:not(.is-phone) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+  border-radius: calc(var(--cn-radius) - 2px);
+  min-height: 28px;
+  padding-inline: 8px;
+}
+
+/* New-tab "+" button matches the tab pill height so the row */
+body:not(.is-phone) .workspace-tab-header-new-tab {
+  border-radius: var(--cn-radius);
+  min-height: 32px;
+}
+
+body:not(.is-phone) .workspace-tab-header-new-tab > .clickable-icon {
+  border-radius: var(--cn-radius);
+  min-height: 28px;
+  min-width: 28px;
+}
+
+/* --- Sidebar tab headers (file explorer / bookmarks tabs) --- */
+body:not(.is-phone) .mod-sidedock .workspace-tab-header {
+  border-radius: var(--cn-radius-lg);
+  min-height: 34px;
+  min-width: 34px;
+}
+
+/* --- Vault profile / vault switcher (bottom-left) --- */
+.workspace-split:is(.mod-left-split, .mod-primary-split) > .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  border-radius: var(--cn-radius-lg);
+}
+
+/* --- View-header right-side action icons --- */
+body:not(.is-phone) .view-actions .clickable-icon:not(.mod-bookmark) {
+  border-radius: var(--cn-radius-pill);
+  min-height: 32px;
+  min-width: 32px;
+  padding: 6px;
+  border: 1px solid transparent;
+}
+
+body:not(.is-phone) .view-actions .clickable-icon:not(.mod-bookmark):hover {
+  border-color: var(--cn-border-subtle);
+}
+
+/* Breathing room around the FAB cluster. The icons sit too close */
+body:not(.is-phone) .mod-root .view-header .view-actions {
+  padding-top: 10px;
+  padding-right: 12px;
+  margin-left: auto;
+}
+
+/* Non-Markdown views keep native header titles and rename controls. */
+/* Exception (Style Settings: cn-hide-header-title, on by default): hide the header */
+/* title in Markdown notes while the inline title is shown. Core does the same */
+/* on phones. visibility (not display) keeps the header layout in place. */
+body.cn-hide-header-title.show-inline-title:not(.is-phone) .workspace-leaf-content[data-type="markdown"] .view-header-title-container {
+  visibility: hidden;
+}
+
+/* --- Status bar items - */
+.status-bar-item.mod-clickable {
+  border-radius: var(--cn-radius-pill);
+  padding: 1px 5px;
+}
+
+/* --- Popover / tooltip corner radius --- */
+.popover,
+.tooltip {
+  border-radius: var(--cn-radius);
+}
+
+/* --- Ribbon, folder, and vault-profile boxes --- */
+body:not(.is-phone) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  /* Subtle (matches the sidebar nav boxes) so the box top edge does not */
+  /* read as a bright line under the macOS traffic lights (was --cn-border-strong). */
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-lg);
+  /* Default top margin (36px) lines the ribbon-box top up with */
+  margin: 36px 4px 8px 8px;
+  -electron-corner-smoothing: 60%;
+  corner-shape: var(--corner-shape);
+  /* Load-bearing per v1.8.6: without these the ribbon container */
+  align-self: stretch;
+  height: auto;
+  /* The collapsed variant below changes margin-right by 4px. Animate it so the */
+  /* note does not jump 4px against the sidebar's own open/close motion. */
+  transition: margin-right var(--cn-transition);
+}
+
+/* When the left sidebar is collapsed only the ribbon box shows, */
+body:not(.is-phone) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
+  margin-right: 8px;
+}
+
+/* macOS frameless: bump the ribbon top so the box clears the */
+body.mod-macos.is-hidden-frameless:not(.is-phone):not(.is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  margin-top: 60px;
+}
+
+/* Sidebar leaf "panel boxes" - bordered rounded panels around */
+body:not(.is-phone) :is(:is(.mod-left-split, .mod-primary-split), :is(.mod-right-split, .mod-secondary-split)) .workspace-leaf-content:not([data-type="file-explorer"]):not([data-type="terminal"]):not([data-type="excalidraw"]) .view-content,
+body:not(.is-phone) :is(.mod-left-split, .mod-primary-split) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-lg);
+  margin: 4px var(--cn-panel-side-inset) 8px;
+  padding: 6px 4px;
+  -electron-corner-smoothing: 60%;
+  corner-shape: var(--corner-shape);
+}
+
+/* Vault profile (bottom-left strip with vault switcher, */
+body:not(.is-phone) .workspace-split:is(.mod-left-split, .mod-primary-split) > .workspace-sidedock-vault-profile {
+  position: relative;
+  margin-block: 4px 8px;
+  /* Suppress the top border core reintroduced in Obsidian 1.12 */
+  border-top: none;
+}
+
+body:not(.is-phone) .workspace-split:is(.mod-left-split, .mod-primary-split) > .workspace-sidedock-vault-profile::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cn-panel-side-inset);
+  right: var(--cn-panel-side-inset);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-lg);
+  pointer-events: none;
+  -electron-corner-smoothing: 60%;
+  corner-shape: var(--corner-shape);
+}
+
+/* v1.10.10 Removed the rule that hid hr.workspace-leaf-resize-handle */
+
+/* v1.10.23 Vault-profile top-border suppression moved into the */
+
+/* v1.10.15 Split-pane resize divider visibility. */
+.theme-dark .workspace-split.mod-root .workspace-leaf-resize-handle:not(.is-active) {
+  border-inline-end-color: rgba(255, 255, 255, 0.35);
+  transition: border-inline-end-color var(--cn-transition-fast);
+}
+.theme-dark .workspace-split.mod-root .workspace-leaf-resize-handle:not(.is-active):hover {
+  border-inline-end-color: rgba(255, 255, 255, 0.55);
+}
+.theme-light .workspace-split.mod-root .workspace-leaf-resize-handle:not(.is-active) {
+  border-inline-end-color: rgba(55, 53, 47, 0.28);
+  transition: border-inline-end-color var(--cn-transition-fast);
+}
+.theme-light .workspace-split.mod-root .workspace-leaf-resize-handle:not(.is-active):hover {
+  border-inline-end-color: rgba(55, 53, 47, 0.50);
+}
+
+/* Dividers inside the sidebars stay faint; the hover rules below strengthen them. */
+.theme-dark .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-leaf-resize-handle:not(.is-active),
+.theme-dark .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-leaf-resize-handle:not(.is-active) {
+  border-inline-end-color: rgba(255, 255, 255, 0.09);
+  border-inline-start-color: rgba(255, 255, 255, 0.09);
+  transition: border-color var(--cn-transition-fast);
+}
+.theme-dark .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-leaf-resize-handle:not(.is-active):hover,
+.theme-dark .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-leaf-resize-handle:not(.is-active):hover {
+  border-inline-end-color: rgba(255, 255, 255, 0.24);
+  border-inline-start-color: rgba(255, 255, 255, 0.24);
+}
+.theme-light .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-leaf-resize-handle:not(.is-active),
+.theme-light .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-leaf-resize-handle:not(.is-active) {
+  border-inline-end-color: rgba(55, 53, 47, 0.11);
+  border-inline-start-color: rgba(55, 53, 47, 0.11);
+  transition: border-color var(--cn-transition-fast);
+}
+.theme-light .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-leaf-resize-handle:not(.is-active):hover,
+.theme-light .workspace-split:is(.mod-right-split, .mod-secondary-split) .workspace-leaf-resize-handle:not(.is-active):hover {
+  border-inline-end-color: rgba(55, 53, 47, 0.30);
+  border-inline-start-color: rgba(55, 53, 47, 0.30);
+}
+
+/* The sidebar's own outer edge (the handle that is a direct child of the split) */
+/* is invisible at rest and appears on hover. The handle stays in the layout: */
+/* display:none killed the drag in v1.9.x. */
+.workspace-split:is(.mod-left-split, .mod-primary-split) > .workspace-leaf-resize-handle:not(.is-active):not(:hover),
+.workspace-split:is(.mod-right-split, .mod-secondary-split) > .workspace-leaf-resize-handle:not(.is-active):not(:hover) {
+  border-inline-end-color: transparent;
+  border-inline-start-color: transparent;
+}
+
+/* ============================================================
+   20. PRINT / PDF EXPORT */
+
+@media print {
+  /* Drop shadows and decorative blur in print */
+  .modal, .suggestion-container, .menu { box-shadow: none; }
+  .modal-bg { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Out-specify tone presets, grayscale and generated color settings. */
+  body.theme-dark.theme-dark.theme-dark,
+  body.theme-light.theme-light.theme-light {
+    --cn-bg-primary: #ffffff;
+    --cn-bg-secondary: #ffffff;
+    --cn-bg-tertiary: #f0f0f0;
+    --cn-bg-elevated: #f5f5f5;
+    --cn-bg-note-tray: #ffffff;
+    --cn-text-primary: #111111;
+    --cn-text-secondary: #444444;
+    --cn-text-faint: #555555;
+    --cn-strong-color: #111111;
+    --cn-accent: #274b8e;
+    --cn-accent-hover: #274b8e;
+    --cn-inline-code: #8b1914;
+    --cn-tag-text: #274b8e;
+    --cn-callout-default: #8a6100;
+    --code-function: #795d00;
+    --code-keyword: #ad2e6b;
+    --code-string: #057130;
+    --code-value: #6847cf;
+    --code-tag: #b82738;
+    --code-operator: #b82738;
+    --code-property: #006d6b;
+    --code-important: #994c00;
+    --callout-bug: #c82a3d;
+    --callout-error: #c82a3d;
+    --callout-fail: #c82a3d;
+    --callout-warning: #a85300;
+    --callout-question: #a85300;
+    --callout-success: #057c34;
+    --callout-tip: #007876;
+    --callout-important: #007876;
+    --callout-summary: #007876;
+    --callout-info: #0868d2;
+    --callout-todo: #0868d2;
+    --callout-default: #8a6100;
+    --callout-example: #734fe4;
+    --callout-quote: #6b6b6b;
+    --graph-node-tag: #057c34;
+    --graph-node-attachment: #866700;
+    --cn-border-subtle: #777777;
+    --cn-border-strong: #555555;
+    --cn-checkbox-border: #555555;
+    --cn-checkbox-fill: #111111;
+    --cn-checkbox-check: #ffffff;
+    --text-highlight-bg: #e5e5e5;
+    --text-highlight-bg-active: #dddddd;
+    --h1-color: #111111;
+    --h2-color: #111111;
+    --h3-color: #111111;
+    --h4-color: #111111;
+    --h5-color: #111111;
+    --h6-color: #111111;
+    background-color: #ffffff;
+    color: #111111;
+  }
+}
+
+/* ============================================================
+   21. MOBILE - settings card contrast, button visibility, */
+body.is-phone.theme-dark .modal.mod-settings .vertical-tab-content,
+body.is-phone.theme-dark .modal.mod-settings .modal-content {
+  background-color: var(--cn-bg-elevated);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius);
+}
+
+/* Non-CTA settings buttons (Open, Manage, Log out, Upgrade, */
+.modal.mod-settings button:not(.mod-cta):not(.clickable-icon):not(.mod-warning):not(.mod-destructive) {
+  background-color: var(--cn-bg-tertiary);
+  border: 1px solid var(--cn-border-subtle);
+}
+
+/* Community-plugin settings-tab icons: keep them all hidden, rows flush.
+   Core (Obsidian 1.13+) hides them at specificity (0,3,0). Smart Connections
+   re-shows ITS OWN icons via a stylesheet rule it injects at runtime, scoped at
+   (0,5,0) -- which out-specifies core (and load order, since it is appended
+   later). Re-hide just those by matching SC's own selector and out-specifying it
+   at (0,6,0) (doubled final class). Specificity wins outright, so no !important.
+   See DESIGN-NOTES.md, section 19/Quality-of-life, for the full SC writeup. */
+.vertical-tab-header-group-items[data-section="community-plugins"] .vertical-tab-nav-item-icon {
+  display: none;
+}
+.vertical-tab-header-group-items[data-section="community-plugins"] [data-setting-id^="smart-"]:not([data-setting-id^="smart-environment"]) .vertical-tab-nav-item-icon.vertical-tab-nav-item-icon {
+  display: none;
+}
+
+/* Smart Connections also prepends literal leading spaces to its tab names */
+.vertical-tab-header-group-items[data-section="community-plugins"] .vertical-tab-nav-item-title {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------
+   Mobile drawer view-picker popup. The dropdown that opens from */
+body.is-mobile .workspace-drawer-tab-options-list {
+  background-color: var(--cn-bg-elevated);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius);
+  box-shadow: 0 8px 32px var(--cn-modal-shadow);
+  /* Do NOT set `padding` here. Core gives the list */
+}
+
+/* Row styling only -- no size/spacing overrides. Core lays the rows */
+body.is-mobile .workspace-drawer-tab-options-list .workspace-tab-header {
+  border-radius: var(--radius-s);
+}
+
+/* Clear but restrained active highlight -- tertiary fill reads on the */
+body.is-mobile .workspace-drawer-tab-options-list .workspace-tab-header.is-active {
+  background-color: var(--cn-bg-tertiary);
+  color: var(--cn-text-primary);
+}
+
+/* Stop the "highlighted twice" look. The always-present */
+body.is-mobile .workspace-drawer-tab-options:not(.is-collapsed) .workspace-drawer-tab-select .workspace-tab-header-inner,
+body.is-mobile .workspace-drawer-tab-options:not(.is-collapsed) .workspace-drawer-tab-options-list .workspace-drawer-tab-select .workspace-tab-header-inner {
+  background-color: transparent;
+}
+
+/* ============================================================
+   22. REDUCED MOTION -- zero the transition-duration tokens for */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cn-transition: 0s;
+    --cn-transition-fast: 0s;
+  }
+}

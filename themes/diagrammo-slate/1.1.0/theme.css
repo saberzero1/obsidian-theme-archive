@@ -1,0 +1,2072 @@
+/* ============================================================================
+   Slate — an Obsidian theme
+   Port of the "Slate" palette from https://diagrammo.app/palette/
+
+   A cool-gray slate ground with a confident corporate blue, a muted teal
+   accent, and a nine-hue categorical spectrum tuned to a single perceived
+   weight. This theme spends that spectrum aggressively: headings, callouts,
+   tags, folders, syntax, tasks and graph nodes all carry hue.
+   ========================================================================= */
+
+/* @settings
+
+name: Slate
+id: diagrammo-slate
+settings:
+  -
+    id: slate-color-heading
+    title: Color
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: slate-plain-headings
+    title: Plain headings
+    description: Turn off the H1–H6 spectrum ladder; headings use the body ink.
+    type: class-toggle
+    default: false
+  -
+    id: slate-plain-heading-tint
+    title: No heading tint
+    description: Remove the fading background wash behind each heading.
+    type: class-toggle
+    default: false
+  -
+    id: slate-plain-folders
+    title: Plain folders
+    description: Turn off file-explorer folder tinting by nesting depth.
+    type: class-toggle
+    default: false
+  -
+    id: slate-plain-tags
+    title: Plain tags
+    description: Turn off per-tag hues; all tags use the teal accent.
+    type: class-toggle
+    default: false
+  -
+    id: slate-plain-rule
+    title: Plain horizontal rules
+    description: Render --- as a hairline instead of a spectrum gradient.
+    type: class-toggle
+    default: false
+  -
+    id: slate-plain-emphasis
+    title: Plain bold & italic
+    description: Turn off colored emphasis; bold and italic use the body ink.
+    type: class-toggle
+    default: false
+  -
+    id: slate-show-view-header-title
+    title: Show note title in the view header
+    description: Restore the note name above the note, next to the nav buttons.
+    type: class-toggle
+    default: false
+  -
+    id: slate-show-inline-title
+    title: Show inline title
+    description: Restore the large note name at the top of the note body.
+    type: class-toggle
+    default: false
+  -
+    id: slate-show-breadcrumbs
+    title: Show folder breadcrumbs
+    description: Restore the truncated folder path (needs the view header title).
+    type: class-toggle
+    default: false
+  -
+    id: slate-cvd-ladder
+    title: Colorblind-safe ladder
+    description: Reorder the depth ladder to lead with blue and orange instead of red and green.
+    type: class-toggle
+    default: false
+  -
+    id: slate-typography-heading
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: slate-sans-body
+    title: Sans-serif body
+    description: Use the interface sans for note body text instead of the serif.
+    type: class-toggle
+    default: false
+  -
+    id: slate-line-width
+    title: Line width
+    description: Readable measure for note content.
+    type: variable-text
+    default: 42rem
+
+*/
+
+/* ---------------------------------------------------------------------------
+   1. Palette
+   ------------------------------------------------------------------------ */
+
+.theme-light {
+  /* ground */
+  --sl-bg-rgb: 255, 255, 255;
+  --sl-surface-rgb: 243, 245, 248;
+  --sl-overlay-rgb: 234, 238, 243;
+  --sl-border-rgb: 212, 218, 225;
+  --sl-text-rgb: 31, 41, 51;
+  --sl-muted-rgb: 91, 102, 114;
+
+  /* roles */
+  --sl-primary-rgb: 59, 110, 165;
+  --sl-accent-rgb: 58, 145, 136;
+
+  /* spectrum */
+  --sl-red-rgb: 192, 80, 77;
+  --sl-orange-rgb: 204, 122, 51;
+  --sl-yellow-rgb: 201, 162, 39;
+  --sl-green-rgb: 91, 147, 87;
+  --sl-blue-rgb: 59, 110, 165;
+  --sl-purple-rgb: 125, 91, 166;
+  --sl-teal-rgb: 58, 145, 136;
+  --sl-cyan-rgb: 79, 150, 196;
+  --sl-gray-rgb: 126, 138, 151;
+
+  /* fills and washes. Every alpha the theme uses lives here rather than at its
+     point of use, so the dark ground can carry its own values. Color at a low
+     alpha reads weaker against #161b22 than against white, so the dark set
+     runs roughly 1.4x throughout. */
+  --sl-wash: 0.1;
+  --sl-wash-strong: 0.18;
+  --slate-tint-1: 0.12;
+  --slate-tint-2: 0.10;
+  --slate-tint-3: 0.09;
+  --slate-tint-4: 0.07;
+  --slate-tint-5: 0.06;
+  --slate-tint-6: 0.05;
+  --slate-halo: 0.18;
+  --slate-file-alpha: 0.75;
+  --slate-quote-wash: 0.06;
+  --slate-guide-alpha: 0.35;
+  --slate-rule-alpha: 0.3;
+  --sl-shadow-color: 31, 41, 51;
+  --sl-shadow-strength: 0.09;
+  color-scheme: light;
+}
+
+.theme-dark {
+  /* ground */
+  --sl-bg-rgb: 22, 27, 34;
+  --sl-surface-rgb: 32, 40, 51;
+  --sl-overlay-rgb: 41, 50, 62;
+  --sl-border-rgb: 56, 66, 79;
+  --sl-text-rgb: 230, 234, 239;
+  --sl-muted-rgb: 154, 165, 177;
+
+  /* roles */
+  --sl-primary-rgb: 91, 155, 213;
+  --sl-accent-rgb: 69, 179, 163;
+
+  /* spectrum */
+  --sl-red-rgb: 224, 123, 110;
+  --sl-orange-rgb: 224, 151, 90;
+  --sl-yellow-rgb: 217, 189, 90;
+  --sl-green-rgb: 116, 181, 110;
+  --sl-blue-rgb: 91, 155, 213;
+  --sl-purple-rgb: 165, 133, 201;
+  --sl-teal-rgb: 69, 179, 163;
+  --sl-cyan-rgb: 98, 176, 217;
+  --sl-gray-rgb: 149, 161, 174;
+
+  --sl-wash: 0.14;
+  --sl-wash-strong: 0.24;
+  --slate-tint-1: 0.18;
+  --slate-tint-2: 0.16;
+  --slate-tint-3: 0.14;
+  --slate-tint-4: 0.12;
+  --slate-tint-5: 0.10;
+  --slate-tint-6: 0.08;
+  --slate-halo: 0.24;
+  --slate-file-alpha: 0.82;
+  --slate-quote-wash: 0.10;
+  --slate-guide-alpha: 0.45;
+  --slate-rule-alpha: 0.4;
+  --sl-shadow-color: var(--sl-bg-rgb);
+  --sl-shadow-strength: 0.4;
+  color-scheme: dark;
+}
+
+body {
+  --sl-bg: rgb(var(--sl-bg-rgb));
+  --sl-surface: rgb(var(--sl-surface-rgb));
+  --sl-overlay: rgb(var(--sl-overlay-rgb));
+  --sl-border: rgb(var(--sl-border-rgb));
+  --sl-text: rgb(var(--sl-text-rgb));
+  --sl-muted: rgb(var(--sl-muted-rgb));
+  --sl-primary: rgb(var(--sl-primary-rgb));
+  --sl-accent: rgb(var(--sl-accent-rgb));
+
+  --sl-red: rgb(var(--sl-red-rgb));
+  --sl-orange: rgb(var(--sl-orange-rgb));
+  --sl-yellow: rgb(var(--sl-yellow-rgb));
+  --sl-green: rgb(var(--sl-green-rgb));
+  --sl-blue: rgb(var(--sl-blue-rgb));
+  --sl-purple: rgb(var(--sl-purple-rgb));
+  --sl-teal: rgb(var(--sl-teal-rgb));
+  --sl-cyan: rgb(var(--sl-cyan-rgb));
+  --sl-gray: rgb(var(--sl-gray-rgb));
+
+  /* The ladder: one warm-to-cool sequence shared by heading level, folder
+     depth, list depth and quote depth, so nesting reads the same everywhere.
+     Yellow is absent because it cannot carry ink on the light ground. */
+  --slate-depth-1: var(--sl-red-rgb);
+  --slate-depth-2: var(--sl-orange-rgb);
+  --slate-depth-3: var(--sl-green-rgb);
+  --slate-depth-4: var(--sl-teal-rgb);
+  --slate-depth-5: var(--sl-blue-rgb);
+  --slate-depth-6: var(--sl-purple-rgb);
+
+  /* The rotation: the full spectrum minus yellow, used wherever a set of peers
+     needs distinct hues with no inherent order — tags by name, icons by
+     position. Eight steps so it wraps cleanly on 8n+k. */
+  --slate-rot-1: var(--sl-red-rgb);
+  --slate-rot-2: var(--sl-orange-rgb);
+  --slate-rot-3: var(--sl-green-rgb);
+  --slate-rot-4: var(--sl-teal-rgb);
+  --slate-rot-5: var(--sl-cyan-rgb);
+  --slate-rot-6: var(--sl-blue-rgb);
+  --slate-rot-7: var(--sl-purple-rgb);
+  --slate-rot-8: var(--sl-gray-rgb);
+}
+
+/* The default ladder puts red at 1 and green at 3. Under deuteranopia and
+   protanopia those two are the hardest pair in the palette to tell apart.
+   Level is also carried by wash strength and type size, so the ladder is not
+   the only signal — but where it is the only one (folder depth, bullets), an
+   alternate ordering leads with the blue/orange pair that survives every
+   common form of color vision deficiency. */
+body.slate-cvd-ladder {
+  --slate-depth-1: var(--sl-blue-rgb);
+  --slate-depth-2: var(--sl-orange-rgb);
+  --slate-depth-3: var(--sl-purple-rgb);
+  --slate-depth-4: var(--sl-teal-rgb);
+  --slate-depth-5: var(--sl-red-rgb);
+  --slate-depth-6: var(--sl-gray-rgb);
+}
+
+/* ---------------------------------------------------------------------------
+   2. Typography
+   ------------------------------------------------------------------------ */
+
+body {
+  --font-interface-theme: "Inter", "Inter Variable", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-text-theme: "Iowan Old Style", "Charter", "Palatino", "Source Serif Pro",
+    Georgia, serif;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", "Berkeley Mono",
+    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --file-line-width: var(--slate-line-width, 42rem);
+  --line-height-normal: 1.7;
+  --line-height-tight: 1.35;
+  --p-spacing: 1.1rem;
+
+  --font-weight: 400;
+  --bold-weight: 650;
+
+  --h1-size: 2rem;
+  --h2-size: 1.55rem;
+  --h3-size: 1.28rem;
+  --h4-size: 1.1rem;
+  --h5-size: 1rem;
+  --h6-size: 0.9rem;
+
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 650;
+  --h4-weight: 650;
+  --h5-weight: 650;
+  --h6-weight: 700;
+
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+
+  --h1-variant: normal;
+  --h6-variant: normal;
+
+  --code-size: 0.875em;
+  --font-adaptive-normal: 16px;
+
+  --radius-s: 4px;
+  --radius-m: 7px;
+  --radius-l: 11px;
+  --radius-xl: 16px;
+
+  --input-shadow: none;
+  --shadow-s: 0 1px 2px rgba(var(--sl-shadow-color), var(--sl-shadow-strength));
+  --shadow-l: 0 8px 28px rgba(var(--sl-shadow-color), var(--sl-shadow-strength));
+}
+
+/* Opt-out: sans everywhere. */
+body.slate-sans-body {
+  --font-text-theme: var(--font-interface-theme);
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  letter-spacing: 0.002em;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.HyperMD-header {
+  letter-spacing: -0.018em;
+  font-family: var(--font-interface-theme);
+}
+
+/* ---------------------------------------------------------------------------
+   3. Core surfaces
+   ------------------------------------------------------------------------ */
+
+body {
+  --background-primary: var(--sl-bg);
+  --background-primary-alt: var(--sl-surface);
+  --background-secondary: var(--sl-surface);
+  --background-secondary-alt: var(--sl-overlay);
+
+  --background-modifier-hover: rgba(var(--sl-primary-rgb), 0.09);
+  --background-modifier-active-hover: rgba(var(--sl-primary-rgb), 0.16);
+  --background-modifier-border: var(--sl-border);
+  --background-modifier-border-hover: rgba(var(--sl-primary-rgb), 0.45);
+  --background-modifier-border-focus: var(--sl-primary);
+  --background-modifier-form-field: rgba(var(--sl-overlay-rgb), 0.7);
+  --background-modifier-error: rgba(var(--sl-red-rgb), 0.22);
+  --background-modifier-error-hover: rgba(var(--sl-red-rgb), 0.34);
+  --background-modifier-error-rgb: var(--sl-red-rgb);
+  --background-modifier-success: rgba(var(--sl-green-rgb), 0.24);
+  --background-modifier-success-rgb: var(--sl-green-rgb);
+  --background-modifier-message: rgba(var(--sl-text-rgb), 0.85);
+
+  /* Workspace splitters: hairline, low contrast, no grab-bar bulk. */
+  --divider-color: rgba(var(--sl-border-rgb), 0.55);
+  --divider-color-hover: rgba(var(--sl-primary-rgb), 0.35);
+  --divider-width: 1px;
+  --divider-width-hover: 1px;
+  --divider-vertical-height: 100%;
+  --hr-color: rgba(var(--sl-border-rgb), 0.55);
+
+  --modal-background: var(--sl-bg);
+  --modal-border-color: var(--sl-border);
+  --prompt-border-color: var(--sl-border);
+
+  --titlebar-background: var(--sl-surface);
+  --titlebar-background-focused: var(--sl-surface);
+  --titlebar-border-color: var(--sl-border);
+  --ribbon-background: var(--sl-surface);
+  --ribbon-background-collapsed: var(--sl-surface);
+  --status-bar-background: var(--sl-surface);
+  --status-bar-border-color: var(--sl-border);
+
+  --tab-outline-color: var(--sl-border);
+  --tab-container-background: var(--sl-surface);
+  --tab-text-color-focused-active: var(--sl-primary);
+  --tab-text-color-focused-active-current: var(--sl-primary);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(var(--sl-gray-rgb), 0.35);
+  --scrollbar-active-thumb-bg: rgba(var(--sl-primary-rgb), 0.6);
+
+  --indentation-guide-color: rgba(var(--sl-gray-rgb), 0.25);
+  --indentation-guide-color-active: rgba(var(--sl-primary-rgb), 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   4. Text, links and interactive
+   ------------------------------------------------------------------------ */
+
+body {
+  --text-normal: var(--sl-text);
+  --text-muted: var(--sl-muted);
+  --text-faint: rgba(var(--sl-muted-rgb), 0.62);
+  /* Slate's textOnFillLight, identical in both modes. */
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: rgb(var(--sl-bg-rgb));
+
+  --text-accent: var(--sl-primary);
+  --text-accent-hover: var(--sl-cyan);
+  --text-error: var(--sl-red);
+  --text-warning: var(--sl-orange);
+  --text-success: var(--sl-green);
+
+  --text-selection: rgba(var(--sl-primary-rgb), 0.22);
+  --text-highlight-bg: rgba(var(--sl-yellow-rgb), 0.38);
+  --text-highlight-bg-active: rgba(var(--sl-orange-rgb), 0.5);
+
+  --interactive-normal: var(--sl-surface);
+  --interactive-hover: var(--sl-overlay);
+  --interactive-accent: var(--sl-primary);
+  --interactive-accent-hover: rgba(var(--sl-primary-rgb), 0.86);
+
+  --color-accent: var(--sl-primary);
+  --color-accent-1: var(--sl-cyan);
+  --color-accent-2: var(--sl-accent);
+
+  --icon-color: var(--sl-muted);
+  --icon-color-hover: var(--sl-primary);
+  --icon-color-active: var(--sl-primary);
+  --icon-color-focused: var(--sl-text);
+
+  --link-color: var(--sl-primary);
+  --link-color-hover: var(--sl-cyan);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--sl-purple);
+  --link-external-color-hover: rgba(var(--sl-purple-rgb), 0.8);
+  --link-unresolved-color: var(--sl-red);
+  --link-unresolved-opacity: 0.75;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: rgba(var(--sl-red-rgb), 0.6);
+}
+
+/* Obsidian's named color slots — used by plugins, canvas and the picker. */
+body {
+  --color-red-rgb: var(--sl-red-rgb);
+  --color-red: var(--sl-red);
+  --color-orange-rgb: var(--sl-orange-rgb);
+  --color-orange: var(--sl-orange);
+  --color-yellow-rgb: var(--sl-yellow-rgb);
+  --color-yellow: var(--sl-yellow);
+  --color-green-rgb: var(--sl-green-rgb);
+  --color-green: var(--sl-green);
+  --color-cyan-rgb: var(--sl-cyan-rgb);
+  --color-cyan: var(--sl-cyan);
+  --color-blue-rgb: var(--sl-blue-rgb);
+  --color-blue: var(--sl-blue);
+  --color-purple-rgb: var(--sl-purple-rgb);
+  --color-purple: var(--sl-purple);
+  --color-pink-rgb: var(--sl-red-rgb);
+  --color-pink: var(--sl-red);
+}
+
+/* ---------------------------------------------------------------------------
+   5. Headings — the loudest part of the theme
+   ------------------------------------------------------------------------ */
+
+/* A warm-to-cool sweep. Yellow is deliberately absent: at #c9a227 it lands at
+   2.4:1 on the light ground, well under the 3:1 floor for large text, and the
+   palette is used verbatim rather than darkened to compensate. Yellow keeps
+   its fill duties (highlight, canvas, plugin color slot) where it works. */
+body {
+  --h1-color: var(--sl-red);
+  --h2-color: var(--sl-orange);
+  --h3-color: var(--sl-green);
+  --h4-color: var(--sl-teal);
+  --h5-color: var(--sl-blue);
+  --h6-color: var(--sl-purple);
+}
+
+body.slate-plain-headings {
+  --h1-color: var(--sl-text);
+  --h2-color: var(--sl-text);
+  --h3-color: var(--sl-text);
+  --h4-color: var(--sl-text);
+  --h5-color: var(--sl-text);
+  --h6-color: var(--sl-muted);
+}
+
+/* A flat wash behind each heading in its own hue, on a rounded block,
+   stepping down in strength as the level descends. Level is then encoded
+   twice — which hue, and how much of it — so the ladder survives even where
+   two adjacent hues are hard to tell apart.
+
+   Reading view pulls the band into the left margin so the text stays on the
+   measure; live preview only paints, since the line already owns its padding
+   and a negative margin there causes horizontal overflow. */
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h1,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  background-color: rgba(var(--slate-depth-1), var(--slate-tint-1));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h2,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  background-color: rgba(var(--slate-depth-2), var(--slate-tint-2));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h3,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  background-color: rgba(var(--slate-depth-3), var(--slate-tint-3));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h4,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-4 {
+  background-color: rgba(var(--slate-depth-4), var(--slate-tint-4));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h5,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-5 {
+  background-color: rgba(var(--slate-depth-5), var(--slate-tint-5));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered h6,
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header-6 {
+  background-color: rgba(var(--slate-depth-6), var(--slate-tint-6));
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header {
+  border-radius: var(--radius-m);
+}
+
+/* Obsidian gives live-preview heading lines 0.25em of bottom padding and none
+   at the top, which is invisible until a background makes the box visible.
+   Balanced so the text sits centered in the tint. */
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-source-view.mod-cm6 .HyperMD-header {
+  padding-top: 0.12em;
+  padding-bottom: 0.12em;
+  padding-left: 0.6em;
+}
+
+body:not(.slate-plain-headings):not(.slate-plain-heading-tint) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0.12em 0.6em;
+  margin-inline-start: -0.6em;
+}
+
+/* Fold arrows and the collapse indicator pick up the heading hue. */
+.markdown-rendered h1 .collapse-indicator svg { color: var(--h1-color); }
+.markdown-rendered h2 .collapse-indicator svg { color: var(--h2-color); }
+.markdown-rendered h3 .collapse-indicator svg { color: var(--h3-color); }
+.markdown-rendered h4 .collapse-indicator svg { color: var(--h4-color); }
+.markdown-rendered h5 .collapse-indicator svg { color: var(--h5-color); }
+.markdown-rendered h6 .collapse-indicator svg { color: var(--h6-color); }
+
+/* Heading markup (#, ##) in live preview stays quiet but keeps the hue. */
+.markdown-source-view.mod-cm6 .cm-header .cm-formatting-header {
+  opacity: 0.4;
+}
+
+/* Outline pane echoes the same ladder. */
+.outline-view .tree-item-self[data-heading-level="1"] .tree-item-inner { color: var(--h1-color); }
+.outline-view .tree-item-self[data-heading-level="2"] .tree-item-inner { color: var(--h2-color); }
+.outline-view .tree-item-self[data-heading-level="3"] .tree-item-inner { color: var(--h3-color); }
+.outline-view .tree-item-self[data-heading-level="4"] .tree-item-inner { color: var(--h4-color); }
+.outline-view .tree-item-self[data-heading-level="5"] .tree-item-inner { color: var(--h5-color); }
+.outline-view .tree-item-self[data-heading-level="6"] .tree-item-inner { color: var(--h6-color); }
+
+/* ---------------------------------------------------------------------------
+   6. Inline markup
+   ------------------------------------------------------------------------ */
+
+body {
+  --bold-color: var(--sl-primary);
+  --italic-color: var(--sl-accent);
+  --blockquote-border-color: var(--sl-accent);
+  --blockquote-background-color: rgba(var(--sl-accent-rgb), 0.06);
+  --embed-border-left: 2px solid rgba(var(--sl-purple-rgb), 0.5);
+  --embed-background: rgba(var(--sl-purple-rgb), 0.04);
+}
+
+body.slate-plain-emphasis {
+  --bold-color: var(--sl-text);
+  --italic-color: var(--sl-text);
+}
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .cm-blockquote {
+  background: var(--blockquote-background-color);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 0.15em 0.9em;
+}
+
+mark,
+.cm-highlight {
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+}
+
+del,
+s {
+  color: var(--text-faint);
+  text-decoration-color: rgba(var(--sl-red-rgb), 0.8);
+}
+
+/* Spectrum rule. Scoped to note content so plugin panes in the sidebar keep
+   their own hairlines. Deliberately faint — it marks a break, not a heading. */
+body:not(.slate-plain-rule) .markdown-rendered hr,
+body:not(.slate-plain-rule) .markdown-source-view.mod-cm6 .cm-hr::before {
+  border: none;
+  height: 1px;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--sl-red),
+    var(--sl-orange),
+    var(--sl-yellow),
+    var(--sl-green),
+    var(--sl-teal),
+    var(--sl-cyan),
+    var(--sl-blue),
+    var(--sl-purple)
+  );
+  opacity: 0.3;
+}
+
+body:not(.slate-plain-rule) .markdown-source-view.mod-cm6 .cm-hr {
+  background: none;
+}
+
+body:not(.slate-plain-rule) .markdown-source-view.mod-cm6 .cm-hr::before {
+  content: "";
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   7. Code
+   ------------------------------------------------------------------------ */
+
+body {
+  --code-background: rgba(var(--sl-purple-rgb), 0.1);
+  --code-normal: var(--sl-text);
+  --code-white: var(--sl-text);
+  --code-comment: rgba(var(--sl-gray-rgb), 0.95);
+  --code-function: var(--sl-purple);
+  --code-important: var(--sl-red);
+  --code-keyword: var(--sl-red);
+  --code-operator: var(--sl-orange);
+  --code-property: var(--sl-cyan);
+  --code-punctuation: var(--sl-muted);
+  --code-string: var(--sl-green);
+  --code-tag: var(--sl-blue);
+  --code-value: var(--sl-teal);
+
+  --pre-code-background: var(--sl-surface);
+  --code-radius: var(--radius-s);
+}
+
+/* Inline code: purple ink on a purple wash, per the palette's code role. */
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: var(--sl-purple);
+  background: var(--code-background);
+  border-radius: var(--radius-s);
+  padding: 0.12em 0.35em;
+  font-size: var(--code-size);
+}
+
+/* Fenced blocks sit on the neutral panel, not the purple wash. */
+.markdown-rendered pre,
+.markdown-rendered pre code,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background: var(--pre-code-background);
+  color: var(--code-normal);
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--sl-border);
+  border-left: 3px solid rgba(var(--sl-purple-rgb), 0.7);
+  border-radius: var(--radius-m);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top: 1px solid var(--sl-border);
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--sl-border);
+  border-radius: 0 0 var(--radius-m) var(--radius-m);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  border-left: 3px solid rgba(var(--sl-purple-rgb), 0.7);
+}
+
+.markdown-rendered .code-block-flair,
+.markdown-source-view .code-block-flair {
+  color: var(--sl-purple);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   8. Callouts — every default type gets a distinct hue
+   ------------------------------------------------------------------------ */
+
+body {
+  --callout-border-width: 0px;
+  --callout-border-opacity: 0.28;
+  --callout-padding: 0.85em 1em;
+  --callout-radius: var(--radius-m);
+  --callout-title-size: 1em;
+
+  /* Callout titles are ink, so yellow is out here too. */
+  --callout-note: var(--sl-blue-rgb);
+  --callout-abstract: var(--sl-gray-rgb);
+  --callout-summary: var(--sl-gray-rgb);
+  --callout-tldr: var(--sl-gray-rgb);
+  --callout-info: var(--sl-blue-rgb);
+  --callout-todo: var(--sl-blue-rgb);
+  --callout-tip: var(--sl-teal-rgb);
+  --callout-hint: var(--sl-teal-rgb);
+  --callout-important: var(--sl-teal-rgb);
+  --callout-success: var(--sl-green-rgb);
+  --callout-check: var(--sl-green-rgb);
+  --callout-done: var(--sl-green-rgb);
+  --callout-question: var(--sl-cyan-rgb);
+  --callout-help: var(--sl-cyan-rgb);
+  --callout-faq: var(--sl-cyan-rgb);
+  --callout-warning: var(--sl-orange-rgb);
+  --callout-caution: var(--sl-orange-rgb);
+  --callout-attention: var(--sl-orange-rgb);
+  --callout-failure: var(--sl-red-rgb);
+  --callout-fail: var(--sl-red-rgb);
+  --callout-missing: var(--sl-red-rgb);
+  --callout-danger: var(--sl-red-rgb);
+  --callout-error: var(--sl-red-rgb);
+  --callout-bug: var(--sl-red-rgb);
+  --callout-example: var(--sl-purple-rgb);
+  --callout-quote: var(--sl-gray-rgb);
+  --callout-cite: var(--sl-gray-rgb);
+}
+
+.callout {
+  background: rgba(var(--callout-color), var(--sl-wash));
+  border-left: 3px solid rgba(var(--callout-color), 0.85);
+  mix-blend-mode: var(--highlight-mix-blend-mode, normal);
+}
+
+.callout-title {
+  color: rgb(var(--callout-color));
+  font-weight: var(--bold-weight);
+  letter-spacing: -0.01em;
+}
+
+.callout-icon .svg-icon {
+  color: rgb(var(--callout-color));
+}
+
+/* Foldable callouts get a matching chevron. */
+.callout.is-collapsible .callout-fold svg {
+  color: rgb(var(--callout-color));
+}
+
+/* ---------------------------------------------------------------------------
+   9. Lists, tasks and checkboxes
+   ------------------------------------------------------------------------ */
+
+body {
+  --checkbox-color: var(--sl-accent);
+  --checkbox-color-hover: var(--sl-teal);
+  --checkbox-border-color: rgba(var(--sl-gray-rgb), 0.7);
+  --checkbox-border-color-hover: var(--sl-primary);
+  --checkbox-marker-color: var(--sl-bg);
+  --checklist-done-color: var(--text-faint);
+  --checklist-done-decoration: line-through;
+  --list-marker-color: var(--sl-primary);
+  --list-marker-color-hover: var(--sl-cyan);
+  --list-marker-color-collapsed: var(--sl-orange);
+  --list-indent: 1.6em;
+  --list-bullet-size: 0.5em;
+}
+
+/* Extended task states. Each glyph carries its own hue so a task board of
+   mixed states reads at a glance. */
+input[data-task=">"]:checked,
+li[data-task=">"] > input:checked,
+li[data-task=">"] > p > input:checked {
+  --checkbox-color: var(--sl-blue);
+  --checkbox-color-hover: var(--sl-blue);
+}
+
+input[data-task="!"]:checked,
+li[data-task="!"] > input:checked,
+li[data-task="!"] > p > input:checked {
+  --checkbox-color: var(--sl-orange);
+  --checkbox-color-hover: var(--sl-orange);
+}
+
+/* Yellow is skipped here as well: the white check marker sits at 2.4:1 on a
+   #c9a227 fill, so the glyph disappears. */
+input[data-task="?"]:checked,
+li[data-task="?"] > input:checked,
+li[data-task="?"] > p > input:checked {
+  --checkbox-color: var(--sl-cyan);
+  --checkbox-color-hover: var(--sl-cyan);
+}
+
+input[data-task="*"]:checked,
+li[data-task="*"] > input:checked,
+li[data-task="*"] > p > input:checked {
+  --checkbox-color: var(--sl-purple);
+  --checkbox-color-hover: var(--sl-purple);
+}
+
+input[data-task="-"]:checked,
+li[data-task="-"] > input:checked,
+li[data-task="-"] > p > input:checked {
+  --checkbox-color: var(--sl-red);
+  --checkbox-color-hover: var(--sl-red);
+}
+
+li[data-task="-"].task-list-item.is-checked {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* Only a genuine [x] is dimmed; the extended states stay readable. */
+.task-list-item.is-checked:not([data-task="x"]):not([data-task="X"]) {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------------
+   10. Tags — hued by first character (reading view + tag pane)
+   ------------------------------------------------------------------------ */
+
+body {
+  --tag-color: var(--sl-accent);
+  --tag-background: rgba(var(--sl-accent-rgb), var(--sl-wash));
+  --tag-background-hover: rgba(var(--sl-accent-rgb), var(--sl-wash-strong));
+  --tag-border-width: 1px;
+  --tag-border-color: rgba(var(--sl-accent-rgb), 0.3);
+  --tag-border-color-hover: rgba(var(--sl-accent-rgb), 0.6);
+  --tag-radius: 1em;
+  --tag-padding-x: 0.65em;
+  --tag-padding-y: 0.18em;
+  --tag-weight: 500;
+  --tag-decoration: none;
+}
+
+/* CSS cannot hash a string, so the tag's first character selects the bucket.
+   Eight buckets, letters stepping through the spectrum and wrapping every
+   eighth. Yellow sits this one out — tag text is small ink on a light wash. */
+body:not(.slate-plain-tags) {
+  --slate-tag-1: var(--slate-rot-1);
+  --slate-tag-2: var(--slate-rot-2);
+  --slate-tag-3: var(--slate-rot-3);
+  --slate-tag-4: var(--slate-rot-4);
+  --slate-tag-5: var(--slate-rot-5);
+  --slate-tag-6: var(--slate-rot-6);
+  --slate-tag-7: var(--slate-rot-7);
+  --slate-tag-8: var(--slate-rot-8);
+}
+
+body:not(.slate-plain-tags) a.tag[href^="#a" i],
+body:not(.slate-plain-tags) a.tag[href^="#i" i],
+body:not(.slate-plain-tags) a.tag[href^="#q" i],
+body:not(.slate-plain-tags) a.tag[href^="#y" i] { --slate-tag: var(--slate-tag-1); }
+body:not(.slate-plain-tags) a.tag[href^="#b" i],
+body:not(.slate-plain-tags) a.tag[href^="#j" i],
+body:not(.slate-plain-tags) a.tag[href^="#r" i],
+body:not(.slate-plain-tags) a.tag[href^="#z" i] { --slate-tag: var(--slate-tag-2); }
+body:not(.slate-plain-tags) a.tag[href^="#c" i],
+body:not(.slate-plain-tags) a.tag[href^="#k" i],
+body:not(.slate-plain-tags) a.tag[href^="#s" i] { --slate-tag: var(--slate-tag-3); }
+body:not(.slate-plain-tags) a.tag[href^="#d" i],
+body:not(.slate-plain-tags) a.tag[href^="#l" i],
+body:not(.slate-plain-tags) a.tag[href^="#t" i] { --slate-tag: var(--slate-tag-4); }
+body:not(.slate-plain-tags) a.tag[href^="#e" i],
+body:not(.slate-plain-tags) a.tag[href^="#m" i],
+body:not(.slate-plain-tags) a.tag[href^="#u" i] { --slate-tag: var(--slate-tag-5); }
+body:not(.slate-plain-tags) a.tag[href^="#f" i],
+body:not(.slate-plain-tags) a.tag[href^="#n" i],
+body:not(.slate-plain-tags) a.tag[href^="#v" i] { --slate-tag: var(--slate-tag-6); }
+body:not(.slate-plain-tags) a.tag[href^="#g" i],
+body:not(.slate-plain-tags) a.tag[href^="#o" i],
+body:not(.slate-plain-tags) a.tag[href^="#w" i] { --slate-tag: var(--slate-tag-7); }
+body:not(.slate-plain-tags) a.tag[href^="#h" i],
+body:not(.slate-plain-tags) a.tag[href^="#p" i],
+body:not(.slate-plain-tags) a.tag[href^="#x" i],
+body:not(.slate-plain-tags) a.tag[href^="#0"],
+body:not(.slate-plain-tags) a.tag[href^="#1"],
+body:not(.slate-plain-tags) a.tag[href^="#2"],
+body:not(.slate-plain-tags) a.tag[href^="#3"],
+body:not(.slate-plain-tags) a.tag[href^="#4"],
+body:not(.slate-plain-tags) a.tag[href^="#5"],
+body:not(.slate-plain-tags) a.tag[href^="#6"],
+body:not(.slate-plain-tags) a.tag[href^="#7"],
+body:not(.slate-plain-tags) a.tag[href^="#8"],
+body:not(.slate-plain-tags) a.tag[href^="#9"] { --slate-tag: var(--slate-tag-8); }
+
+body:not(.slate-plain-tags) a.tag[style],
+body:not(.slate-plain-tags) a.tag {
+  --tag-color: rgb(var(--slate-tag, var(--sl-accent-rgb)));
+  --tag-background: rgba(var(--slate-tag, var(--sl-accent-rgb)), var(--sl-wash));
+  --tag-background-hover: rgba(var(--slate-tag, var(--sl-accent-rgb)), var(--sl-wash-strong));
+  --tag-border-color: rgba(var(--slate-tag, var(--sl-accent-rgb)), 0.35);
+  --tag-border-color-hover: rgba(var(--slate-tag, var(--sl-accent-rgb)), 0.65);
+}
+
+/* Live preview has no tag name in the DOM, so it takes the accent pill. */
+.markdown-source-view.mod-cm6 .cm-hashtag {
+  background: var(--tag-background);
+  color: var(--tag-color);
+  border: 1px solid rgba(var(--sl-accent-rgb), 0.3);
+  border-left-width: 0;
+  border-right-width: 0;
+  padding: var(--tag-padding-y) 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-hashtag-begin {
+  border-left-width: 1px;
+  border-radius: var(--tag-radius) 0 0 var(--tag-radius);
+  padding-left: var(--tag-padding-x);
+}
+
+.markdown-source-view.mod-cm6 .cm-hashtag-end {
+  border-right-width: 1px;
+  border-radius: 0 var(--tag-radius) var(--tag-radius) 0;
+  padding-right: var(--tag-padding-x);
+}
+
+/* ---------------------------------------------------------------------------
+   11. File explorer — folders tinted by nesting depth
+   ------------------------------------------------------------------------ */
+
+body {
+  --nav-item-color: var(--sl-muted);
+  --nav-item-color-hover: var(--sl-text);
+  --nav-item-color-active: var(--sl-text);
+  --nav-item-color-selected: var(--sl-text);
+  --nav-item-background-hover: rgba(var(--sl-primary-rgb), 0.09);
+  --nav-item-background-active: rgba(var(--sl-primary-rgb), 0.14);
+  --nav-item-background-selected: rgba(var(--sl-primary-rgb), 0.14);
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-color: rgba(var(--sl-gray-rgb), 0.22);
+  --nav-file-tag: var(--sl-purple);
+  --nav-collapse-icon-color: var(--sl-muted);
+  --nav-collapse-icon-color-collapsed: var(--sl-orange);
+}
+
+/* Depth 1 through 6, one hue per level, sharing the ladder in section 16.
+
+   Depth is counted in .nav-folder ancestors, not in container elements. The
+   explorer has no wrapper around the top level — folders sit straight in
+   .nav-files-container — so counting containers puts every level one step
+   short, and counting child combinators additionally breaks when a plugin
+   re-renders the tree. An element's folder ancestors survive both.
+
+   Each rule is one class longer than the last, so the deepest match wins.
+   The variable lands on .nav-folder rather than on the title so the folder's
+   own children container inherits it for the left rule. */
+body:not(.slate-plain-folders) .nav-files-container .nav-folder {
+  --slate-depth: var(--slate-depth-1);
+}
+body:not(.slate-plain-folders) .nav-folder .nav-folder {
+  --slate-depth: var(--slate-depth-2);
+}
+body:not(.slate-plain-folders) .nav-folder .nav-folder .nav-folder {
+  --slate-depth: var(--slate-depth-3);
+}
+body:not(.slate-plain-folders) .nav-folder .nav-folder .nav-folder .nav-folder {
+  --slate-depth: var(--slate-depth-4);
+}
+body:not(.slate-plain-folders) .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
+  --slate-depth: var(--slate-depth-5);
+}
+body:not(.slate-plain-folders) .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
+  --slate-depth: var(--slate-depth-6);
+}
+
+body:not(.slate-plain-folders) .nav-folder-title {
+  color: rgb(var(--slate-depth, var(--sl-muted-rgb)));
+  font-weight: 600;
+}
+
+body:not(.slate-plain-folders) .nav-folder-title .collapse-icon svg {
+  color: rgb(var(--slate-depth, var(--sl-muted-rgb)));
+  opacity: 0.8;
+}
+
+body:not(.slate-plain-folders) .nav-folder-title:hover {
+  background: rgba(var(--slate-depth, var(--sl-primary-rgb)), 0.12);
+}
+
+/* Each folder's children container carries a rule in that folder's own hue. */
+body:not(.slate-plain-folders) .nav-folder .nav-folder-children {
+  border-left: 1px solid rgba(var(--slate-depth, var(--sl-gray-rgb)), var(--slate-rule-alpha));
+}
+
+/* Files inherit their folder's hue at reduced strength, so a subtree reads as
+   one block of color. The folder still leads: full strength and heavier. Files
+   sitting at the vault root inherit nothing and fall back to the muted ink. */
+body:not(.slate-plain-folders) .nav-file-title {
+  color: rgba(var(--slate-depth, var(--sl-muted-rgb)), var(--slate-file-alpha));
+  font-weight: 400;
+}
+
+body:not(.slate-plain-folders) .nav-file-title:hover,
+body:not(.slate-plain-folders) .nav-file-title.is-active,
+body:not(.slate-plain-folders) .nav-file-title.has-focus {
+  color: rgb(var(--slate-depth, var(--sl-text-rgb)));
+}
+
+body:not(.slate-plain-folders) .nav-file-title.is-active {
+  background: rgba(var(--slate-depth, var(--sl-primary-rgb)), 0.14);
+  font-weight: 600;
+}
+
+body.slate-plain-folders .nav-file-title {
+  color: var(--nav-item-color);
+}
+
+body.slate-plain-folders .nav-file-title.is-active .nav-file-title-content {
+  color: var(--sl-primary);
+}
+
+.workspace-leaf-content[data-type="search"] .search-result-file-title {
+  color: var(--sl-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   12. Tables, properties and embeds
+   ------------------------------------------------------------------------ */
+
+body {
+  --table-header-background: rgba(var(--sl-primary-rgb), 0.12);
+  --table-header-background-hover: rgba(var(--sl-primary-rgb), 0.18);
+  --table-header-color: var(--sl-primary);
+  --table-header-weight: 650;
+  --table-row-background-hover: rgba(var(--sl-primary-rgb), 0.06);
+  --table-row-alt-background: rgba(var(--sl-surface-rgb), 0.55);
+  --table-border-color: var(--sl-border);
+  --table-border-width: 1px;
+  --table-column-alt-background: transparent;
+  --table-selection: rgba(var(--sl-primary-rgb), 0.18);
+
+  --metadata-background: rgba(var(--sl-surface-rgb), 0.6);
+  --metadata-divider-color: var(--sl-border);
+  --metadata-label-text-color: var(--sl-muted);
+  --metadata-input-text-color: var(--sl-text);
+  --metadata-sidebar-label-text-color: var(--sl-muted);
+  --metadata-property-radius: var(--radius-s);
+}
+
+.markdown-rendered table {
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.metadata-property-key-input {
+  font-weight: 550;
+}
+
+/* Property values that are internal links or tags keep their hue. */
+.metadata-property[data-property-key] .multi-select-pill {
+  background: rgba(var(--sl-accent-rgb), var(--sl-wash));
+  color: var(--sl-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   13. Graph view
+   ------------------------------------------------------------------------ */
+
+body {
+  --graph-line: rgba(var(--sl-gray-rgb), 0.35);
+  --graph-node: var(--sl-primary);
+  --graph-node-focused: var(--sl-orange);
+  --graph-node-tag: var(--sl-teal);
+  --graph-node-attachment: var(--sl-purple);
+  --graph-node-unresolved: var(--sl-red);
+  --graph-text: var(--sl-text);
+}
+
+/* ---------------------------------------------------------------------------
+   14. Canvas
+   ------------------------------------------------------------------------ */
+
+body {
+  --canvas-background: var(--sl-bg);
+  --canvas-card-label-color: var(--sl-muted);
+  --canvas-dot-pattern: rgba(var(--sl-gray-rgb), 0.28);
+  --canvas-color-1: var(--sl-red-rgb);
+  --canvas-color-2: var(--sl-orange-rgb);
+  --canvas-color-3: var(--sl-yellow-rgb);
+  --canvas-color-4: var(--sl-green-rgb);
+  --canvas-color-5: var(--sl-cyan-rgb);
+  --canvas-color-6: var(--sl-purple-rgb);
+}
+
+/* ---------------------------------------------------------------------------
+   15. Chrome details
+   ------------------------------------------------------------------------ */
+
+/* Splitters stay hairlines. The spectrum gradient is note content only — it
+   must never leak onto workspace chrome or a plugin pane's own divider. */
+.workspace-leaf-resize-handle,
+.workspace-split > hr,
+.workspace-tabs hr,
+.workspace-leaf-content:not([data-type="markdown"]) hr {
+  background-image: none;
+  height: auto;
+  opacity: 1;
+}
+
+.workspace-leaf-content:not([data-type="markdown"]) hr {
+  border: none;
+  border-top: 1px solid rgba(var(--sl-border-rgb), 0.55);
+}
+
+/* Active tab flags itself with a primary top rule. */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 0 var(--sl-primary);
+}
+
+/* Sidebar section headers. */
+.workspace-leaf-content .nav-header,
+.workspace-leaf-content .view-header-title {
+  color: var(--sl-text);
+}
+
+/* The note's name is on its tab. Repeating it in the view header and again as
+   an inline title states it three times before a word of content. Both copies
+   are hidden by default; the tab keeps the identity, and the view header keeps
+   its nav buttons and actions. Toggles restore either one.
+
+   The breadcrumb chain goes with the header title. Obsidian truncates every
+   folder to a few characters once a note is more than two deep, so it reads as
+   noise rather than navigation. */
+body:not(.slate-show-view-header-title) .view-header-title-container {
+  display: none;
+}
+
+body:not(.slate-show-breadcrumbs) .view-header-title-parent {
+  display: none;
+}
+
+body:not(.slate-show-inline-title) .inline-title {
+  display: none;
+}
+
+.view-header-title-parent .view-header-breadcrumb {
+  color: var(--sl-muted);
+}
+
+/* Status bar reads as ancillary, not primary UI. */
+.status-bar-item {
+  color: var(--sl-muted);
+}
+
+/* Search hits and command palette matches use the accent, not the highlight. */
+.suggestion-highlight,
+.search-result-file-matched-text {
+  color: var(--sl-orange);
+  background: rgba(var(--sl-orange-rgb), var(--sl-wash));
+}
+
+.suggestion-item.is-selected {
+  background: rgba(var(--sl-primary-rgb), 0.16);
+}
+
+/* Buttons. */
+button.mod-cta,
+.mod-cta {
+  color: var(--text-on-accent);
+}
+
+button.mod-warning {
+  background: var(--sl-red);
+  color: #ffffff;
+}
+
+/* Sliders, toggles. */
+.checkbox-container.is-enabled {
+  background: var(--sl-accent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--sl-primary);
+}
+
+/* Vim mode cursor, if enabled, uses the accent for visibility. */
+.cm-vim-cursor-layer .cm-cursor {
+  background: rgba(var(--sl-accent-rgb), 0.55);
+}
+
+/* Active line and selection in the editor. */
+.markdown-source-view.mod-cm6 .cm-active-line {
+  background: rgba(var(--sl-primary-rgb), 0.05);
+}
+
+.markdown-source-view.mod-cm6 .cm-selectionBackground,
+.markdown-source-view.mod-cm6 .cm-line::selection {
+  background: var(--text-selection);
+}
+
+/* ---------------------------------------------------------------------------
+   16. Depth ladders — lists, quotes, indentation
+
+   The same six-step ladder the file explorer uses, so nesting reads the same
+   way whether it is folders, bullets or quotes. Markers and rules are fills,
+   not ink, so the light-ground contrast ceiling does not apply.
+   ------------------------------------------------------------------------ */
+
+/* The bullet is 0.3em by default, which leaves the hue almost no area to live
+   in. It grows, and carries a halo of its own hue so the color reads from a
+   distance without the dot itself becoming heavy. --slate-marker holds the
+   level's triplet because box-shadow needs the components, not a color. */
+.markdown-rendered .list-bullet::after,
+.markdown-source-view.mod-cm6 .list-bullet::after {
+  box-shadow: 0 0 0 3px rgba(var(--slate-marker, var(--sl-gray-rgb)), var(--slate-halo));
+}
+
+/* Reading view: nesting is real DOM nesting, so the cascade does the work. */
+.markdown-rendered ul,
+.markdown-rendered ol {
+  --list-marker-color: rgb(var(--slate-depth-1));
+  --slate-marker: var(--slate-depth-1);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-1));
+}
+.markdown-rendered ul ul,
+.markdown-rendered ul ol,
+.markdown-rendered ol ul,
+.markdown-rendered ol ol {
+  --list-marker-color: rgb(var(--slate-depth-2));
+  --slate-marker: var(--slate-depth-2);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-2));
+}
+.markdown-rendered ul ul ul,
+.markdown-rendered ol ol ol,
+.markdown-rendered ul ol ul,
+.markdown-rendered ol ul ol {
+  --list-marker-color: rgb(var(--slate-depth-3));
+  --slate-marker: var(--slate-depth-3);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-3));
+}
+.markdown-rendered ul ul ul ul,
+.markdown-rendered ol ol ol ol {
+  --list-marker-color: rgb(var(--slate-depth-4));
+  --slate-marker: var(--slate-depth-4);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-4));
+}
+.markdown-rendered ul ul ul ul ul,
+.markdown-rendered ol ol ol ol ol {
+  --list-marker-color: rgb(var(--slate-depth-5));
+  --slate-marker: var(--slate-depth-5);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-5));
+}
+.markdown-rendered ul ul ul ul ul ul,
+.markdown-rendered ol ol ol ol ol ol {
+  --list-marker-color: rgb(var(--slate-depth-6));
+  --slate-marker: var(--slate-depth-6);
+  --list-marker-color-collapsed: rgb(var(--slate-depth-6));
+}
+
+/* Live preview tags each list line with its depth as HyperMD-list-line-N, and
+   .list-bullet::after takes its fill from --list-marker-color, so the bullet
+   ladder works there too. (The class is absent from Obsidian's own stylesheet
+   but present in the DOM — do not conclude it is unavailable from app.css.) */
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1 {
+  --list-marker-color: rgb(var(--slate-depth-1));
+  --slate-marker: var(--slate-depth-1);
+  --list-marker-color-hover: rgb(var(--slate-depth-1));
+}
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 {
+  --list-marker-color: rgb(var(--slate-depth-2));
+  --slate-marker: var(--slate-depth-2);
+  --list-marker-color-hover: rgb(var(--slate-depth-2));
+}
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3 {
+  --list-marker-color: rgb(var(--slate-depth-3));
+  --slate-marker: var(--slate-depth-3);
+  --list-marker-color-hover: rgb(var(--slate-depth-3));
+}
+.markdown-source-view.mod-cm6 .HyperMD-list-line-4 {
+  --list-marker-color: rgb(var(--slate-depth-4));
+  --slate-marker: var(--slate-depth-4);
+  --list-marker-color-hover: rgb(var(--slate-depth-4));
+}
+.markdown-source-view.mod-cm6 .HyperMD-list-line-5 {
+  --list-marker-color: rgb(var(--slate-depth-5));
+  --slate-marker: var(--slate-depth-5);
+  --list-marker-color-hover: rgb(var(--slate-depth-5));
+}
+.markdown-source-view.mod-cm6 .HyperMD-list-line-6 {
+  --list-marker-color: rgb(var(--slate-depth-6));
+  --slate-marker: var(--slate-depth-6);
+  --list-marker-color-hover: rgb(var(--slate-depth-6));
+}
+
+/* Guides key off .cm-indent position, one span per indentation step, so each
+   vertical rule takes the hue of the level it introduces. */
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(1) {
+  --indentation-guide-color: rgba(var(--slate-depth-1), var(--slate-guide-alpha));
+}
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(2) {
+  --indentation-guide-color: rgba(var(--slate-depth-2), var(--slate-guide-alpha));
+}
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(3) {
+  --indentation-guide-color: rgba(var(--slate-depth-3), var(--slate-guide-alpha));
+}
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(4) {
+  --indentation-guide-color: rgba(var(--slate-depth-4), var(--slate-guide-alpha));
+}
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(5) {
+  --indentation-guide-color: rgba(var(--slate-depth-5), var(--slate-guide-alpha));
+}
+.markdown-source-view.mod-cm6 .cm-indent:nth-of-type(6) {
+  --indentation-guide-color: rgba(var(--slate-depth-6), var(--slate-guide-alpha));
+}
+
+/* Nested quotes cycle the same ladder on the border and the wash. */
+.markdown-rendered blockquote {
+  --blockquote-border-color: rgb(var(--slate-depth-1));
+  --blockquote-background-color: rgba(var(--slate-depth-1), var(--slate-quote-wash));
+}
+.markdown-rendered blockquote blockquote {
+  --blockquote-border-color: rgb(var(--slate-depth-2));
+  --blockquote-background-color: rgba(var(--slate-depth-2), var(--slate-quote-wash));
+}
+.markdown-rendered blockquote blockquote blockquote {
+  --blockquote-border-color: rgb(var(--slate-depth-3));
+  --blockquote-background-color: rgba(var(--slate-depth-3), var(--slate-quote-wash));
+}
+.markdown-rendered blockquote blockquote blockquote blockquote {
+  --blockquote-border-color: rgb(var(--slate-depth-4));
+  --blockquote-background-color: rgba(var(--slate-depth-4), var(--slate-quote-wash));
+}
+
+/* Live preview quotes carry HyperMD-quote-N the same way. The unnumbered rule
+   comes first as the floor for depths past the ladder; the numbered ones match
+   its specificity and follow, so they win. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  --blockquote-border-color: rgb(var(--slate-depth-1));
+  --blockquote-background-color: rgba(var(--slate-depth-1), var(--slate-quote-wash));
+}
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote-2 {
+  --blockquote-border-color: rgb(var(--slate-depth-2));
+  --blockquote-background-color: rgba(var(--slate-depth-2), var(--slate-quote-wash));
+}
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote-3 {
+  --blockquote-border-color: rgb(var(--slate-depth-3));
+  --blockquote-background-color: rgba(var(--slate-depth-3), var(--slate-quote-wash));
+}
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote-4 {
+  --blockquote-border-color: rgb(var(--slate-depth-4));
+  --blockquote-background-color: rgba(var(--slate-depth-4), var(--slate-quote-wash));
+}
+
+/* ---------------------------------------------------------------------------
+   17. Editor and inline detail
+   ------------------------------------------------------------------------ */
+
+body {
+  --inline-title-color: var(--sl-primary);
+  --inline-title-weight: 700;
+  --inline-title-size: 2.1rem;
+}
+
+/* Gutter: quiet numbers, primary on the active line, orange fold arrows to
+   match the collapsed-folder indicator. */
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement {
+  color: var(--text-faint);
+}
+
+.markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement.cm-active {
+  color: var(--sl-primary);
+  font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 .cm-foldGutter .cm-gutterElement svg,
+.markdown-source-view.mod-cm6 .cm-fold-indicator .collapse-icon svg {
+  color: var(--sl-orange);
+}
+
+/* Markdown comments read as apparatus, not content. */
+.markdown-source-view.mod-cm6 .cm-comment {
+  color: var(--sl-gray);
+  font-style: italic;
+}
+
+/* Footnotes: reference and definition share the accent so the jump target is
+   obvious in both directions. */
+.markdown-rendered .footnote-ref a,
+.markdown-rendered sup[id^="fnref"] a,
+.markdown-source-view.mod-cm6 .cm-footref {
+  color: var(--sl-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.markdown-rendered .footnote-backref {
+  color: var(--sl-accent);
+}
+
+.markdown-rendered .footnotes {
+  border-top: 1px solid rgba(var(--sl-border-rgb), 0.55);
+  color: var(--text-muted);
+}
+
+/* Math sits in the teal accent. */
+.markdown-rendered .math,
+.markdown-source-view.mod-cm6 .cm-math,
+.markdown-source-view.mod-cm6 .HyperMD-math {
+  color: var(--sl-teal);
+}
+
+/* Block identifiers and transclusion chrome. */
+.markdown-source-view.mod-cm6 .cm-blockid {
+  color: var(--sl-purple);
+  opacity: 0.7;
+}
+
+.markdown-embed-title,
+.markdown-embed .markdown-embed-link {
+  color: var(--sl-purple);
+}
+
+/* Link types. Plain note links keep the primary blue; these carve out the
+   cases where the target is not simply another note. */
+.markdown-rendered a.internal-link[href*="#^"],
+.markdown-source-view.mod-cm6 .cm-link-alias[href*="#^"] {
+  color: var(--sl-purple);
+}
+
+.markdown-rendered a.internal-link[href*="#"]:not([href*="#^"]) {
+  color: var(--sl-cyan);
+}
+
+.markdown-rendered a.internal-link[href$=".pdf"],
+.markdown-rendered a.internal-link[href$=".png"],
+.markdown-rendered a.internal-link[href$=".jpg"],
+.markdown-rendered a.internal-link[href$=".jpeg"],
+.markdown-rendered a.internal-link[href$=".gif"],
+.markdown-rendered a.internal-link[href$=".svg"],
+.markdown-rendered a.internal-link[href$=".webp"],
+.markdown-rendered a.internal-link[href$=".mp4"],
+.markdown-rendered a.internal-link[href$=".mp3"],
+.markdown-rendered a.internal-link[href$=".canvas"] {
+  color: var(--sl-teal);
+}
+
+/* Frontmatter links and property values. */
+.metadata-link,
+.metadata-property .internal-link {
+  color: var(--sl-primary);
+}
+
+/* Editor affordances. */
+.markdown-source-view.mod-cm6 .cm-matchingBracket {
+  background: rgba(var(--sl-accent-rgb), 0.22);
+  color: var(--sl-accent);
+}
+
+.markdown-source-view.mod-cm6 .cm-nonmatchingBracket {
+  background: rgba(var(--sl-red-rgb), 0.22);
+}
+
+/* ---------------------------------------------------------------------------
+   18. Chrome and panes
+
+   Tab and sidebar icons take a hue per view type, so the workspace reads by
+   color before it reads by label.
+   ------------------------------------------------------------------------ */
+
+.workspace-tab-header[data-type="markdown"] .workspace-tab-header-inner-icon {
+  color: var(--sl-primary);
+}
+.workspace-tab-header[data-type="canvas"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="excalidraw"] .workspace-tab-header-inner-icon {
+  color: var(--sl-purple);
+}
+.workspace-tab-header[data-type="pdf"] .workspace-tab-header-inner-icon {
+  color: var(--sl-red);
+}
+.workspace-tab-header[data-type="image"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="video"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="audio"] .workspace-tab-header-inner-icon {
+  color: var(--sl-green);
+}
+.workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="localgraph"] .workspace-tab-header-inner-icon {
+  color: var(--sl-teal);
+}
+.workspace-tab-header[data-type="bases"] .workspace-tab-header-inner-icon {
+  color: var(--sl-orange);
+}
+.workspace-tab-header[data-type="file-explorer"] .workspace-tab-header-inner-icon {
+  color: var(--sl-orange);
+}
+.workspace-tab-header[data-type="search"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="all-properties"] .workspace-tab-header-inner-icon {
+  color: var(--sl-cyan);
+}
+.workspace-tab-header[data-type="bookmarks"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="starred"] .workspace-tab-header-inner-icon {
+  color: var(--sl-red);
+}
+.workspace-tab-header[data-type="tag"] .workspace-tab-header-inner-icon {
+  color: var(--sl-accent);
+}
+.workspace-tab-header[data-type="outline"] .workspace-tab-header-inner-icon {
+  color: var(--sl-green);
+}
+.workspace-tab-header[data-type="backlink"] .workspace-tab-header-inner-icon,
+.workspace-tab-header[data-type="outgoing-link"] .workspace-tab-header-inner-icon {
+  color: var(--sl-purple);
+}
+.workspace-tab-header[data-type="calendar"] .workspace-tab-header-inner-icon {
+  color: var(--sl-blue);
+}
+
+/* Result counts and tree flairs: a quiet pill rather than bare digits. */
+.tree-item-flair,
+.search-result-count,
+.backlink-pane .tree-item-flair {
+  color: var(--sl-primary);
+  background: rgba(var(--sl-primary-rgb), var(--sl-wash));
+  border-radius: 1em;
+  padding: 0 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-result-file-title .tree-item-flair {
+  color: var(--sl-accent);
+  background: rgba(var(--sl-accent-rgb), var(--sl-wash));
+}
+
+/* Unlinked mentions read cooler than linked ones. */
+.backlink-pane > .tree-item:nth-of-type(2) .tree-item-flair {
+  color: var(--sl-gray);
+  background: rgba(var(--sl-gray-rgb), var(--sl-wash));
+}
+
+/* Status bar: quiet until touched. */
+.status-bar-item.mod-clickable:hover {
+  color: var(--sl-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   19. Chrome: rail, icons, menus, modals, search
+
+   Every selector below was checked against Obsidian's own stylesheet rather
+   than assumed. .clickable-icon is the widest lever in the app — toolbars,
+   view actions, note header buttons, pane controls and the ribbon rail all
+   resolve to it — so its state ladder is set once and inherited everywhere.
+   ------------------------------------------------------------------------ */
+
+.clickable-icon {
+  color: var(--sl-muted);
+}
+
+.clickable-icon:hover {
+  color: var(--sl-primary);
+  background-color: rgba(var(--sl-primary-rgb), 0.1);
+}
+
+.clickable-icon.is-active,
+.clickable-icon.has-active-menu {
+  color: var(--sl-accent);
+  background-color: rgba(var(--sl-accent-rgb), var(--sl-wash));
+}
+
+.clickable-icon.is-active:hover {
+  color: var(--sl-accent);
+  background-color: rgba(var(--sl-accent-rgb), var(--sl-wash-strong));
+}
+
+.clickable-icon.mod-warning {
+  color: var(--sl-red);
+}
+
+/* Rail and pane-action icons take a hue by position. There is no attribute on
+   a ribbon button that says what it does — the label is plugin-supplied and
+   localized — so position is the only stable key available. 8n+k wraps, so a
+   rail of any length stays evenly spread across the rotation. */
+
+.side-dock-ribbon-action:nth-of-type(8n+1),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+1),
+.view-actions .clickable-icon:nth-of-type(8n+1) {
+  --slate-icon: var(--slate-rot-1);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+2),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+2),
+.view-actions .clickable-icon:nth-of-type(8n+2) {
+  --slate-icon: var(--slate-rot-2);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+3),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+3),
+.view-actions .clickable-icon:nth-of-type(8n+3) {
+  --slate-icon: var(--slate-rot-3);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+4),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+4),
+.view-actions .clickable-icon:nth-of-type(8n+4) {
+  --slate-icon: var(--slate-rot-4);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+5),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+5),
+.view-actions .clickable-icon:nth-of-type(8n+5) {
+  --slate-icon: var(--slate-rot-5);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+6),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+6),
+.view-actions .clickable-icon:nth-of-type(8n+6) {
+  --slate-icon: var(--slate-rot-6);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+7),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+7),
+.view-actions .clickable-icon:nth-of-type(8n+7) {
+  --slate-icon: var(--slate-rot-7);
+}
+
+.side-dock-ribbon-action:nth-of-type(8n+8),
+.nav-buttons-container .clickable-icon:nth-of-type(8n+8),
+.view-actions .clickable-icon:nth-of-type(8n+8) {
+  --slate-icon: var(--slate-rot-8);
+}
+
+.side-dock-ribbon-action,
+.nav-buttons-container .clickable-icon,
+.view-actions .clickable-icon {
+  color: rgba(var(--slate-icon, var(--sl-muted-rgb)), 0.9);
+}
+
+.side-dock-ribbon-action:hover,
+.nav-buttons-container .clickable-icon:hover,
+.view-actions .clickable-icon:hover {
+  color: rgb(var(--slate-icon, var(--sl-primary-rgb)));
+  background-color: rgba(var(--slate-icon, var(--sl-primary-rgb)), var(--sl-wash));
+}
+
+.side-dock-ribbon-action.is-active,
+.nav-buttons-container .clickable-icon.is-active,
+.view-actions .clickable-icon.is-active {
+  color: rgb(var(--slate-icon, var(--sl-accent-rgb)));
+  background-color: rgba(var(--slate-icon, var(--sl-accent-rgb)), var(--sl-wash-strong));
+}
+
+/* Closing a tab is destructive enough to warrant the red. */
+.workspace-tab-header-inner-close-button:hover {
+  color: var(--sl-red);
+  background-color: rgba(var(--sl-red-rgb), var(--sl-wash));
+}
+
+/* Dragging a pane: the drop target takes the primary. */
+.workspace-drop-overlay::before {
+  background-color: rgba(var(--sl-primary-rgb), 0.14);
+  border: 2px solid rgba(var(--sl-primary-rgb), 0.5);
+  border-radius: var(--radius-m);
+}
+
+/* Context menus. */
+.menu-item-icon {
+  color: var(--sl-muted);
+}
+
+.menu-item:hover .menu-item-icon,
+.menu-item:hover .menu-item-title {
+  color: var(--sl-primary);
+}
+
+.menu-item.is-warning .menu-item-icon,
+.menu-item.is-warning .menu-item-title {
+  color: var(--sl-red);
+}
+
+.menu-item.is-warning:hover {
+  background-color: rgba(var(--sl-red-rgb), var(--sl-wash));
+}
+
+.menu-item.is-label {
+  color: var(--text-faint);
+}
+
+/* Tooltips and toasts sit on the overlay surface, not a bespoke gray. */
+.tooltip {
+  background-color: var(--sl-overlay);
+  color: var(--sl-text);
+  border: 1px solid var(--sl-border);
+  border-radius: var(--radius-s);
+}
+
+.tooltip.mod-error {
+  background-color: rgba(var(--sl-red-rgb), var(--sl-wash-strong));
+  color: var(--sl-red);
+  border-color: rgba(var(--sl-red-rgb), 0.4);
+}
+
+.notice {
+  background-color: var(--sl-overlay);
+  color: var(--sl-text);
+  border-left: 3px solid var(--sl-accent);
+}
+
+/* Command palette hotkey hints. */
+.prompt-instruction-command {
+  color: var(--sl-primary);
+  font-weight: 600;
+}
+
+.prompt-instruction {
+  color: var(--text-faint);
+}
+
+/* Settings and the plugin/theme browser. */
+.vertical-tab-header-group-title {
+  color: var(--sl-accent);
+  font-weight: 650;
+}
+
+.vertical-tab-nav-item:hover {
+  color: var(--sl-primary);
+  background-color: rgba(var(--sl-primary-rgb), 0.09);
+}
+
+.vertical-tab-nav-item.is-active {
+  color: var(--sl-primary);
+  background-color: rgba(var(--sl-primary-rgb), 0.14);
+  font-weight: 600;
+}
+
+.vertical-tab-header-title {
+  color: var(--sl-text);
+}
+
+.setting-item-name {
+  color: var(--sl-text);
+  font-weight: 600;
+}
+
+.community-item-name {
+  color: var(--sl-primary);
+  font-weight: 650;
+}
+
+.community-item-author {
+  color: var(--text-muted);
+}
+
+.community-item-downloads-text {
+  color: var(--sl-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.community-item-badge.mod-update {
+  background-color: rgba(var(--sl-orange-rgb), var(--sl-wash-strong));
+  color: var(--sl-orange);
+}
+
+/* Search input and its toggles. */
+.search-input-container input:focus {
+  border-color: var(--sl-primary);
+  box-shadow: 0 0 0 2px rgba(var(--sl-primary-rgb), 0.18);
+}
+
+.search-input-clear-button:hover {
+  color: var(--sl-red);
+}
+
+/* Empty panes: present, not apologetic. */
+.empty-state-title {
+  color: var(--sl-muted);
+}
+
+.empty-state-action {
+  color: var(--sl-primary);
+}
+
+.empty-state-action:hover {
+  color: var(--sl-cyan);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------------
+   21. Mermaid
+
+   Mermaid injects its own <style> into each diagram's SVG, scoped by the
+   diagram's id — that is an id selector, so nothing here lands without
+   !important. This is the one place in the theme that needs it.
+
+   Verified against the section-N pattern four other themes in the wild rely
+   on. The flowchart, sequence and class selectors are mermaid's documented
+   public class names; they are stable across mermaid 10 and 11 but are the
+   part most likely to need revisiting if mermaid restructures its output.
+   ------------------------------------------------------------------------ */
+
+/* Mermaid inherits the body font into the diagram, so a serif reading face
+   ends up in flowchart labels. Diagrams are interface, not prose. Mermaid sets
+   font-family from its own theme variables, hence the override. */
+.mermaid,
+.mermaid text,
+.mermaid span,
+.mermaid p,
+.mermaid div,
+.block-language-mermaid text,
+svg[id^="mermaid-"] text {
+  font-family: var(--font-interface-theme) !important;
+}
+
+/* Flowchart and graph nodes. */
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .node polygon,
+.mermaid .node path {
+  fill: rgba(var(--sl-primary-rgb), var(--sl-wash)) !important;
+  stroke: var(--sl-primary) !important;
+  stroke-width: 1.5px !important;
+}
+
+/* Labels. Node fills land but text has resisted three rounds of increasingly
+   specific class selectors, so this stops naming mermaid's classes entirely and
+   targets every element that can carry a glyph. Both properties are set because
+   SVG text takes `fill` while the HTML inside a <foreignObject> takes `color`,
+   and which one a diagram uses moves between mermaid versions. Shapes are
+   untouched — no rect, path, circle or polygon appears here. The container is
+   matched three ways so a change to how Obsidian wraps the diagram cannot
+   silently drop the rules. */
+.mermaid text,
+.mermaid tspan,
+.mermaid span,
+.mermaid p,
+.mermaid div,
+.mermaid label,
+.block-language-mermaid text,
+.block-language-mermaid tspan,
+.block-language-mermaid span,
+.block-language-mermaid p,
+.block-language-mermaid div,
+svg[id^="mermaid-"] text,
+svg[id^="mermaid-"] tspan,
+svg[id^="mermaid-"] span,
+svg[id^="mermaid-"] p,
+svg[id^="mermaid-"] div {
+  color: var(--sl-text) !important;
+  fill: var(--sl-text) !important;
+}
+
+/* Exception: edge labels are apparatus, not content. */
+.mermaid .edgeLabel rect,
+.mermaid .edgeLabel foreignObject > div {
+  background-color: var(--sl-surface) !important;
+  fill: var(--sl-surface) !important;
+}
+
+.mermaid .edgeLabel,
+.mermaid .edgeLabel *,
+.block-language-mermaid .edgeLabel *,
+svg[id^="mermaid-"] .edgeLabel * {
+  color: var(--sl-muted) !important;
+  fill: var(--sl-muted) !important;
+}
+
+/* Subgraphs and clusters. */
+.mermaid .cluster rect {
+  fill: rgba(var(--sl-gray-rgb), 0.06) !important;
+  stroke: rgba(var(--sl-gray-rgb), 0.5) !important;
+}
+
+.mermaid .cluster text,
+.mermaid .cluster .nodeLabel {
+  fill: var(--sl-muted) !important;
+}
+
+/* Sequence diagrams. */
+.mermaid .actor {
+  fill: rgba(var(--sl-accent-rgb), var(--sl-wash)) !important;
+  stroke: var(--sl-accent) !important;
+}
+
+.mermaid text.actor,
+.mermaid text.actor > tspan {
+  fill: var(--sl-text) !important;
+  stroke: none !important;
+}
+
+.mermaid .messageText {
+  fill: var(--sl-text) !important;
+  stroke: none !important;
+}
+
+.mermaid .labelBox {
+  fill: rgba(var(--sl-primary-rgb), var(--sl-wash)) !important;
+  stroke: var(--sl-primary) !important;
+}
+
+.mermaid .labelText,
+.mermaid .labelText > tspan,
+.mermaid .loopText,
+.mermaid .loopText > tspan {
+  fill: var(--sl-text) !important;
+}
+
+.mermaid .loopLine {
+  stroke: var(--sl-purple) !important;
+}
+
+.mermaid .note {
+  fill: rgba(var(--sl-yellow-rgb), var(--sl-wash-strong)) !important;
+  stroke: rgba(var(--sl-yellow-rgb), 0.6) !important;
+}
+
+.mermaid .noteText,
+.mermaid .noteText > tspan {
+  fill: var(--sl-text) !important;
+}
+
+/* Class, state and ER diagrams. Mermaid 11 renders these through the same
+   node path as flowcharts, so the old per-diagram class names no longer match.
+   The svg carries its type in aria-roledescription, which is stable and is the
+   only reliable way left to give a diagram type its own hue. */
+.mermaid svg[aria-roledescription="classDiagram"] .node rect,
+.mermaid svg[aria-roledescription="classDiagram"] .node path,
+.mermaid svg[aria-roledescription="stateDiagram"] .node rect,
+.mermaid .classGroup rect,
+.mermaid .statediagram-state rect,
+.mermaid .stateGroup rect {
+  fill: rgba(var(--sl-purple-rgb), var(--sl-wash)) !important;
+  stroke: var(--sl-purple) !important;
+}
+
+.mermaid svg[aria-roledescription="classDiagram"] line,
+.mermaid .classGroup line,
+.mermaid .statediagram-state .divider {
+  stroke: rgba(var(--sl-purple-rgb), 0.5) !important;
+}
+
+.mermaid svg[aria-roledescription="er"] .node rect,
+.mermaid .entityBox {
+  fill: rgba(var(--sl-teal-rgb), var(--sl-wash)) !important;
+  stroke: var(--sl-teal) !important;
+}
+
+/* Mindmaps and gantt sections walk the rotation, one hue per section. */
+.mermaid .section-0 rect,
+.mermaid .section-0 path,
+.mermaid .section-0 line,
+.mermaid .section-edge-0 {
+  fill: rgb(var(--slate-rot-1)) !important;
+  stroke: rgb(var(--slate-rot-1)) !important;
+}
+
+.mermaid .section-1 rect,
+.mermaid .section-1 path,
+.mermaid .section-1 line,
+.mermaid .section-edge-1 {
+  fill: rgb(var(--slate-rot-2)) !important;
+  stroke: rgb(var(--slate-rot-2)) !important;
+}
+
+.mermaid .section-2 rect,
+.mermaid .section-2 path,
+.mermaid .section-2 line,
+.mermaid .section-edge-2 {
+  fill: rgb(var(--slate-rot-3)) !important;
+  stroke: rgb(var(--slate-rot-3)) !important;
+}
+
+.mermaid .section-3 rect,
+.mermaid .section-3 path,
+.mermaid .section-3 line,
+.mermaid .section-edge-3 {
+  fill: rgb(var(--slate-rot-4)) !important;
+  stroke: rgb(var(--slate-rot-4)) !important;
+}
+
+.mermaid .section-4 rect,
+.mermaid .section-4 path,
+.mermaid .section-4 line,
+.mermaid .section-edge-4 {
+  fill: rgb(var(--slate-rot-5)) !important;
+  stroke: rgb(var(--slate-rot-5)) !important;
+}
+
+.mermaid .section-5 rect,
+.mermaid .section-5 path,
+.mermaid .section-5 line,
+.mermaid .section-edge-5 {
+  fill: rgb(var(--slate-rot-6)) !important;
+  stroke: rgb(var(--slate-rot-6)) !important;
+}
+
+.mermaid .section-6 rect,
+.mermaid .section-6 path,
+.mermaid .section-6 line,
+.mermaid .section-edge-6 {
+  fill: rgb(var(--slate-rot-7)) !important;
+  stroke: rgb(var(--slate-rot-7)) !important;
+}
+
+/* Exception: mindmap and gantt section labels sit on a saturated fill from the
+   rotation, so they take the on-fill white in both modes rather than the body
+   ink — which would be near-black on a red section in light mode. Covers both
+   the SVG-text and foreignObject label paths. */
+.mermaid .mindmap-node text,
+.mermaid .mindmap-node text tspan,
+.mermaid .mindmap-node foreignObject *,
+.mermaid .mindmap-node .nodeLabel,
+.mermaid .mindmap-node .nodeLabel *,
+.mermaid .sectionTitle,
+.mermaid .sectionTitle *,
+.block-language-mermaid .mindmap-node *,
+svg[id^="mermaid-"] .mindmap-node * {
+  color: var(--text-on-accent) !important;
+  fill: var(--text-on-accent) !important;
+}
+
+/* Gantt grid and today marker. */
+.mermaid .grid .tick line {
+  stroke: rgba(var(--sl-gray-rgb), 0.3) !important;
+}
+
+.mermaid .today {
+  stroke: var(--sl-red) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   20. Print and motion
+   ------------------------------------------------------------------------ */
+
+/* Print and PDF export stay on the light ground regardless of app theme, and
+   drop every wash: a 12% tint that reads as color on screen prints as a gray
+   band, and the bullet halos print as smudges. Hue on the ink itself is kept,
+   since that is what carries the structure. */
+@media print {
+  body {
+    --background-primary: #ffffff;
+    --text-normal: #1f2933;
+    --slate-tint-1: 0;
+    --slate-tint-2: 0;
+    --slate-tint-3: 0;
+    --slate-tint-4: 0;
+    --slate-tint-5: 0;
+    --slate-tint-6: 0;
+    --slate-halo: 0;
+    --slate-quote-wash: 0;
+  }
+
+  .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+    padding: 0;
+    margin-inline-start: 0;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered code {
+    background: none;
+  }
+
+  hr {
+    background: none;
+    border-top: 1px solid #d4dae1;
+  }
+}
+
+/* The theme adds transitions to bullets, icons and washes. Honor the system
+   setting rather than animating regardless. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+  }
+}

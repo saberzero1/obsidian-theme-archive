@@ -1,0 +1,833 @@
+@charset "UTF-8";
+
+/*
+=======================================================================
+Composed for Obsidian
+=======================================================================
+Version: 1.1.1
+Description: Clean, paper-like aesthetic with consistent behavior
+             across Reading Mode and Live Preview Mode.
+             PDF/Print export optimized for publishable book quality.
+             Attempting to achieve the visual feel of LaTeX typesetting.
+
+Table of Contents:
+  1. CSS Variables
+  2. Core Layout & Background
+  3. Sidebar
+  4. Typography - Headings
+  5. Typography - Text Elements
+  6. Inline Code & Syntax Highlighting
+  7. Tables
+  8. Blockquotes
+  9. Callouts
+  10. UI Cleanup
+  11. Scrollbars
+  12. Print / PDF Export
+
+Note:
+  This theme is designed to be light-only,
+  and it deliberately hides some UI to achieve a zen-like interface.
+=======================================================================
+*/
+
+body {
+    /* ===== 1. CSS VARIABLES ===== */
+
+    /* --- Color Palette --- */
+    --paper-bg: #faf9f5;
+    --paper-text: #000000;
+    --paper-text-code: #0b0b0bdc;
+    --paper-code-bg: #eaecee;
+    --paper-border: #dad6cf;
+    --paper-border-strong: rgba(0, 0, 0, 0.8);
+    --paper-border-table: #d0d7de;
+    --paper-highlight: rgba(243, 232, 164, 0.69);
+    --paper-table-stripe: rgba(227, 235, 243, 0.23);
+    --paper-list-marker-color: rgb(89, 89, 89);
+    --paper-quote-border: #bbb;
+    --paper-quote-text: #555;
+
+    /* --- Paper Typography Scale --- */
+    --paper-body-line-height: 1.65;
+    --paper-prose-align: justify;
+    --paper-prose-align-last: start;
+    --paper-prose-hyphens: auto;
+    --paper-heading-line-height: 1.22;
+    --h1-size: 1.7rem;
+    --h2-size: 1.4rem;
+    --h3-size: 1.2rem;
+    --h4-size: 1.1rem;
+    --h5-size: 0.9rem;
+    --h6-size: 0.8rem;
+    --h1-line-height: var(--paper-heading-line-height);
+    --h2-line-height: var(--paper-heading-line-height);
+    --h3-line-height: var(--paper-heading-line-height);
+    --h4-line-height: var(--paper-heading-line-height);
+    --h5-line-height: var(--paper-heading-line-height);
+    --h6-line-height: var(--paper-heading-line-height);
+    --h1-weight: 700;
+    --h2-weight: 640;
+    --h3-weight: 620;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 600;
+    --h4-style: italic;
+
+    --file-line-width: 640px;
+
+    /* --- Print Rhythm --- */
+    --paper-print-bg: #fff;
+    --paper-print-text: #000000;
+    --paper-print-line-height: 1.58;
+    --paper-print-paragraph-gap: 0.72em;
+    --app-bg: #ffffff;
+    --app-bg-alt: #f6f6f6;
+    --sidebar-bg: #f9f8f4;
+
+    /* --- Obsidian Native Variable Mapping --- */
+    --background-primary: var(--app-bg);
+    --background-primary-alt: var(--app-bg-alt);
+    --background-secondary: var(--sidebar-bg);
+    --background-modifier-border: var(--paper-border);
+    --background-modifier-border-hover: var(--paper-border-table);
+    --text-normal: var(--paper-text);
+    --code-background: var(--paper-code-bg);
+    --code-normal: var(--paper-text-code);
+    --blockquote-border-color: var(--paper-quote-border);
+    --blockquote-border-thickness: 0.5pt;
+    --blockquote-color: var(--paper-quote-text);
+    --blockquote-font-style: italic;
+    --blockquote-background-color: transparent;
+
+    --table-header-border-width: 0;
+    --table-header-border-color: var(--paper-border-strong);
+    --table-header-weight: 600;
+    --table-column-first-border-width: 0;
+    --table-column-last-border-width: 0;
+    --table-cell-vertical-alignment: middle;
+
+    /* --- Code Syntax Colors --- */
+    --code-keyword: #0d47a1;
+    --code-string: #00796b;
+    --code-number: rgba(167, 98, 9, 0.86);
+    --code-function: #00838f;
+    --code-comment: #6a737d;
+    --code-operator: #0d47a1;
+    --code-variable: #b12020;
+    --code-class: #6d4c41;
+    --code-attribute: #5e35b1;
+}
+
+/* ===== 2. CORE LAYOUT & BACKGROUND ===== */
+
+/* Paper background belongs to Markdown content. */
+.workspace-leaf-content[data-type="markdown"]
+    :is(
+        .markdown-source-view.mod-cm6,
+        .markdown-preview-view,
+        .markdown-rendered
+    ) {
+    background-color: var(--paper-bg);
+    color: var(--paper-text);
+}
+
+/* Keep the document serif without leaking it into Obsidian's UI chrome. */
+.markdown-preview-view,
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+    font-family: var(--font-text);
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
+    text-rendering: optimizeLegibility;
+}
+
+.workspace-leaf-content[data-type="markdown"] .view-header {
+    --background-primary: var(--paper-bg);
+    --file-header-background: var(--paper-bg);
+    --file-header-background-focused: var(--paper-bg);
+}
+
+/* Active markdown tab matches the paper document surface. */
+.workspace-tab-header.is-active[data-type="markdown"] {
+    --tab-background-active: var(--paper-bg);
+    --tab-outline-color: var(--paper-border);
+    background-color: var(--paper-bg);
+    z-index: 1;
+}
+
+.workspace-tab-header.is-active[data-type="markdown"]
+    .workspace-tab-header-inner {
+    background-color: var(--paper-bg);
+}
+
+/* ===== 3. SIDEBAR ===== */
+
+.theme-light {
+    --background-secondary-alt: var(--sidebar-bg);
+}
+
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content {
+    background-color: var(--sidebar-bg);
+}
+
+/* ===== 4. TYPOGRAPHY - HEADINGS ===== */
+
+/* Shared heading rhythm: restrained, LaTeX-inspired hierarchy. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6
+    :is(
+        .HyperMD-header-1,
+        .HyperMD-header-2,
+        .HyperMD-header-3,
+        .HyperMD-header-4,
+        .HyperMD-header-5,
+        .HyperMD-header-6
+    ) {
+    color: var(--paper-text);
+    line-height: var(--paper-heading-line-height);
+    letter-spacing: -0.01em;
+}
+
+/* --- H1: centered paper title --- */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+    text-align: center;
+    text-wrap: balance;
+}
+
+.markdown-rendered h1 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.7rem auto 1.95rem;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+    padding-block: 0.5rem 0.85rem;
+}
+
+/* Live Preview keeps Markdown blank lines visible, so heading padding is tighter. */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-1 {
+    padding-block: 0.5rem 0.35rem;
+}
+
+/* --- H2: primary section heading --- */
+.markdown-rendered h2 {
+    margin-block: 1.8rem 0.75rem;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-2 {
+    padding-block: 0.3rem 0;
+}
+
+/* --- H3: subsection heading --- */
+.markdown-rendered h3 {
+    margin-block: 1.45rem 0.55rem;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-3 {
+    padding-block: 0.15rem 0;
+}
+
+/* --- H4: paragraph-level heading --- */
+.markdown-rendered h4 {
+    margin-block: 1.2rem 0.45rem;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-4 {
+    padding-block: 0.05rem 0;
+}
+
+/* --- H5 & H6: I strongly recommend not to use H5 or H6 headings, as they are nested too deeply --- */
+.markdown-rendered h5,
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6 .HyperMD-header-5,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 {
+    color: var(--text-muted);
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+}
+
+.markdown-rendered h5,
+.markdown-rendered h6 {
+    margin-block: 1rem 0.35rem;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview
+    :is(.HyperMD-header-5, .HyperMD-header-6) {
+    padding-block: 0;
+}
+
+.markdown-rendered > :is(h1, h2, h3, h4, h5, h6):first-child,
+.markdown-preview-section > :first-child > :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 0;
+}
+
+/* ===== 5. TYPOGRAPHY - TEXT ELEMENTS ===== */
+
+/* Links - both modes */
+:is(
+    .markdown-rendered a,
+    .markdown-source-view.mod-cm6 .cm-link,
+    .markdown-source-view.mod-cm6 .cm-hmd-internal-link,
+    .markdown-source-view.mod-cm6 .cm-url,
+    .markdown-source-view.mod-cm6 .cm-underline
+) {
+    text-decoration: underline;
+}
+
+/* Highlights - both modes */
+:is(.markdown-rendered mark, .markdown-source-view.mod-cm6 .cm-highlight) {
+    background-color: var(--paper-highlight);
+    color: inherit;
+    border-radius: 2px;
+    padding: 1px 2px;
+}
+
+/* Keep prose rhythm out of UI labels and fenced-code defaults. */
+.markdown-source-view.mod-cm6,
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+    line-height: var(--paper-body-line-height);
+}
+
+/* --- Typeset-style full justification for prose (read mode only) --- */
+.markdown-rendered p {
+    text-align: var(--paper-prose-align);
+    text-align-last: var(--paper-prose-align-last);
+    hyphens: var(--paper-prose-hyphens);
+}
+
+/* Paragraphs in loose lists and table cells inherit these too. */
+.markdown-rendered :is(li, th, td) {
+    --paper-prose-align: start;
+    --paper-prose-align-last: auto;
+    --paper-prose-hyphens: manual;
+    text-align-last: auto;
+    hyphens: manual;
+}
+
+/* --- A list should feel attached to the sentence that introduces it --- */
+.markdown-rendered p:has(+ :is(ul, ol)),
+.markdown-rendered .el-p:has(+ :is(.el-ul, .el-ol)) > p {
+    margin-bottom: 0.25em;
+}
+
+.markdown-rendered :is(ul, ol) {
+    margin-block: 0.2em 0.85em;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) + :is(ul, ol),
+.markdown-rendered
+    :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6)
+    + :is(.el-ul, .el-ol)
+    > :is(ul, ol) {
+    margin-top: 1em;
+}
+
+.markdown-rendered li {
+    margin-block: 0.12em;
+}
+
+.markdown-rendered li > :is(ul, ol) {
+    margin-block: 0.12em 0.25em;
+}
+
+/* --- List markers --- */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1 .list-bullet::after {
+    /* Bullet */
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background-color: var(--paper-list-marker-color);
+}
+
+.markdown-rendered ul > li > ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .list-bullet::after {
+    /* Hollow Bullet */
+    height: 4px;
+    width: 4px;
+    background-color: transparent;
+    border-color: var(--paper-list-marker-color);
+    border-style: solid;
+    border-radius: 50%;
+    border-width: 1px;
+}
+
+.markdown-rendered ul > li > ul > li > ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3 .list-bullet::after {
+    /* Hyphen */
+    content: "-";
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    border: none;
+    color: var(--paper-list-marker-color);
+    font-family: var(--font-text);
+    font-size: 0.9em;
+    line-height: 1;
+}
+
+/* Ordered numbers read like text; unordered bullets stay slightly quieter. */
+.markdown-rendered ol > li::marker,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol {
+    color: var(--paper-text);
+}
+
+/* ===== 6. INLINE CODE & SYNTAX HIGHLIGHTING ===== */
+
+/*
+ * Fenced codeblock layout intentionally uses Obsidian defaults.
+ * Inline code and syntax token colors use the original theme palette.
+ */
+
+:is(
+    .markdown-rendered code,
+    .markdown-rendered pre,
+    .markdown-source-view.mod-cm6 .cm-inline-code,
+    .markdown-source-view.mod-cm6 .HyperMD-codeblock
+) {
+    font-variant-ligatures: none;
+    text-rendering: auto;
+}
+
+/* --- Inline Code --- */
+:is(
+    .markdown-rendered code:not(pre code),
+    .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting)
+) {
+    background-color: var(--paper-code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--paper-text-code);
+    font-family: var(--font-monospace);
+    font-size: 0.9em;
+}
+
+/* --- Syntax Highlighting: original palette --- */
+.markdown-source-view.mod-cm6 :is(.cm-keyword, .cm-builtin),
+.markdown-rendered :is(.token.keyword, .token.builtin) {
+    color: var(--code-keyword);
+    font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 :is(.cm-string, .cm-string-2),
+.markdown-rendered .token.string {
+    color: var(--code-string);
+}
+
+.markdown-source-view.mod-cm6 :is(.cm-number, .cm-atom),
+.markdown-rendered :is(.token.number, .token.boolean, .token.constant) {
+    color: var(--code-number);
+    font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 :is(.cm-def, .cm-callee, .cm-property),
+.markdown-rendered :is(.token.function, .token.property) {
+    color: var(--code-function);
+    font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 .cm-comment,
+.markdown-rendered .token.comment {
+    color: var(--code-comment);
+    font-style: italic;
+}
+
+.markdown-source-view.mod-cm6 .cm-operator,
+.markdown-rendered .token.operator {
+    color: var(--code-operator);
+}
+
+.markdown-source-view.mod-cm6 :is(.cm-variable, .cm-variable-2, .cm-variable-3),
+.markdown-rendered .token.variable {
+    color: var(--code-variable);
+}
+
+.markdown-source-view.mod-cm6 :is(.cm-type, .cm-tag),
+.markdown-rendered :is(.token.class-name, .token.tag) {
+    color: var(--code-class);
+    font-weight: 600;
+}
+
+.markdown-source-view.mod-cm6 .cm-attribute,
+.markdown-rendered .token.attr-name {
+    color: var(--code-attribute);
+}
+
+.markdown-rendered .token.punctuation {
+    color: var(--paper-text);
+}
+
+/* ===== 7. TABLES ===== */
+
+/* Live Preview table widgets also carry .markdown-rendered. */
+.markdown-rendered table {
+    width: 100%;
+    font-size: 0.95em;
+}
+
+.markdown-rendered :is(th, td) {
+    font-size: inherit;
+    line-height: inherit;
+    border: none;
+    padding: 8px 12px;
+}
+
+.markdown-rendered th {
+    border-bottom: 2px solid var(--paper-border-strong);
+}
+
+.markdown-rendered td {
+    border-top: 1px solid var(--paper-border-table);
+}
+
+.markdown-rendered tbody tr:last-child td {
+    border-bottom: 1px solid var(--paper-border-table);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+    background-color: var(--paper-table-stripe);
+}
+
+/* Obsidian keeps editable cells unpadded and sizes their inner wrappers. */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding: 8px 12px;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .cm-line {
+    line-height: inherit;
+    padding: 0;
+}
+
+/* ===== 8. BLOCKQUOTES ===== */
+
+/* Reading view and quote bars use the native variables above. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+    color: var(--blockquote-color);
+    font-style: var(--blockquote-font-style);
+}
+
+/* ===== 9. CALLOUTS ===== */
+
+/*
+    I personally do not recommend using callouts in Obsidian though.
+    I understand that people like them; however, they are not part of
+    the standard syntax and therefore cannot be rendered in other editors.
+    Anyway, I will still style it by my taste.
+*/
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .callout {
+    background: transparent;
+    border: 0.75pt solid var(--paper-border-strong);
+    border-radius: 0.85em;
+    box-shadow: none;
+    color: var(--paper-text);
+    line-height: 1.35;
+    margin-block: 1em;
+    padding: 0.55em 0.75em 0.6em;
+    text-align: start;
+    text-align-last: auto;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout
+    :is(.callout-icon, .callout-fold) {
+    display: none;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout
+    :is(.callout-title, .callout-title-inner) {
+    color: inherit;
+    display: inline;
+    font: inherit;
+    font-weight: 700;
+    padding: 0;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout
+    .callout-title-inner::after {
+    content: ":";
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .callout-content {
+    color: inherit;
+    display: contents;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout-content
+    > p:first-child {
+    display: inline;
+    margin: 0;
+    text-align: inherit;
+    text-align-last: inherit;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout-content
+    > p:first-child::before {
+    content: " ";
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6)
+    .callout-content
+    > p:first-child
+    + * {
+    margin-block-start: 0.55em;
+}
+
+/* ===== 10. UI CLEANUP ===== */
+
+/* Use Obsidian's native sidebar toggles as invisible edge targets. */
+body:not(.is-mobile)
+    .workspace
+    .sidebar-toggle-button:is(.mod-left, .mod-right) {
+    display: block;
+    position: fixed;
+    inset-block: var(--header-height) 0 !important;
+    width: 18px;
+    height: auto;
+    margin: 0;
+    padding: 0 !important;
+    opacity: 0;
+    z-index: 20 !important;
+}
+
+body:not(.is-mobile) .workspace .sidebar-toggle-button.mod-left {
+    inset-inline-start: 0;
+}
+
+body:not(.is-mobile) .workspace .sidebar-toggle-button.mod-right {
+    inset-inline-end: 0;
+}
+
+body:not(.is-mobile)
+    .workspace
+    .sidebar-toggle-button:is(.mod-left, .mod-right)
+    .clickable-icon {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* Smooth transitions for interactive elements */
+.workspace-tab-header,
+.nav-file-title,
+.nav-folder-title {
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+/* Keep the caret dark on the paper surface. */
+.markdown-source-view.mod-cm6 .cm-line {
+    caret-color: var(--paper-text);
+}
+
+/* Center embedded images */
+.markdown-rendered img {
+    display: block;
+    margin-inline: auto;
+}
+
+.workspace-tab-header-tab-list {
+    display: none !important;
+}
+
+/* ===== 11. SCROLLBARS ===== */
+
+/* Obsidian selects native or styled scrollbars for each platform. */
+body:not(.is-mobile) {
+    --scrollbar-width: 4px;
+    --scrollbar-height: 4px;
+    --scrollbar-border-width: 0px;
+    --scrollbar-radius: 3px;
+    --scrollbar-thumb-bg: var(--text-faint);
+    --scrollbar-active-thumb-bg: var(--text-muted);
+}
+
+/* Non-auto scrollbar-width bypasses WebKit styling, so use it only natively. */
+body:not(.is-mobile):not(.styled-scrollbars) {
+    --scrollbar-native-width: thin;
+}
+
+/* ===== 12. PRINT / PDF EXPORT ===== */
+
+@media print {
+    @page {
+        margin: 2.35cm 2.45cm 2.5cm;
+        size: A4;
+    }
+
+    /* Native export renders a separate document inside .print. */
+    .print .markdown-rendered {
+        background: var(--paper-print-bg);
+        color: var(--paper-print-text);
+        font-family: var(--font-text);
+        font-size: 11pt;
+        line-height: var(--paper-print-line-height);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .print .markdown-preview-view {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        scrollbar-gutter: auto;
+    }
+
+    .print .markdown-rendered .page-break {
+        break-before: page;
+        height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+        break-after: avoid;
+        color: var(--paper-print-text);
+        line-height: 1.22;
+    }
+
+    .print .markdown-rendered h1 {
+        font-size: 18pt;
+        margin: 1.8em auto 1.15em;
+        text-align: center;
+    }
+
+    .print .markdown-rendered h2 {
+        font-size: 14pt;
+        margin: 1.55em 0 0.65em;
+    }
+
+    .print .markdown-rendered h3 {
+        font-size: 12.2pt;
+        margin: 1.25em 0 0.5em;
+    }
+
+    .print .markdown-rendered h4 {
+        font-size: 11pt;
+        margin: 1em 0 0.4em;
+    }
+
+    .print .markdown-rendered :is(h5, h6) {
+        font-size: 10pt;
+        margin: 0.9em 0 0.35em;
+    }
+
+    .print .markdown-rendered > :is(h1, h2, h3, h4, h5, h6):first-child,
+    .print .markdown-rendered
+        > :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6):first-child
+        > :is(h1, h2, h3, h4, h5, h6) {
+        margin-top: 0;
+    }
+
+    .print .markdown-rendered p,
+    .print .markdown-rendered :is(ul, ol) li p {
+        margin: 0 0 var(--paper-print-paragraph-gap);
+        orphans: 3;
+        widows: 3;
+        text-align: var(--paper-prose-align);
+        text-align-last: var(--paper-prose-align-last);
+        hyphens: var(--paper-prose-hyphens);
+    }
+
+    .print .markdown-rendered .callout {
+        --paper-prose-align: start;
+        --paper-prose-align-last: auto;
+        --paper-prose-hyphens: manual;
+    }
+
+    .print .markdown-rendered p:has(+ :is(ul, ol)),
+    .print .markdown-rendered li > p:has(+ :is(ul, ol)),
+    .print .markdown-rendered .el-p:has(+ :is(.el-ul, .el-ol)) > p {
+        margin-bottom: 0.25em;
+    }
+
+    .print .markdown-rendered :is(ul, ol),
+    .print .markdown-rendered :is(.el-ul, .el-ol) > :is(ul, ol) {
+        margin: 0.2em 0 0.85em 1.2em;
+        padding-left: 1.15em;
+    }
+
+    .print .markdown-rendered li {
+        margin-block: 0.16em;
+    }
+
+    .print .markdown-rendered li > :is(ul, ol) {
+        margin-block: 0.12em 0.25em;
+    }
+
+    /* Native markers replace decorative spans, but never task checkboxes. */
+    .print .markdown-rendered .list-bullet {
+        display: none;
+    }
+
+    .print .markdown-rendered ul > li:not(.task-list-item) {
+        list-style-type: disc;
+    }
+
+    .print .markdown-rendered ul ul > li:not(.task-list-item) {
+        list-style-type: circle;
+    }
+
+    .print .markdown-rendered ul ul ul > li:not(.task-list-item) {
+        list-style-type: "- ";
+    }
+
+    .print .markdown-rendered ul > li:not(.task-list-item)::marker {
+        color: var(--paper-list-marker-color);
+    }
+
+    .print .markdown-rendered ol > li:not(.task-list-item)::marker {
+        color: var(--paper-print-text);
+    }
+
+    .print .markdown-rendered blockquote {
+        margin: 0.85em 0 0.95em;
+        padding-left: 0.9em;
+    }
+
+    .print .markdown-rendered :is(table, pre) {
+        margin-block: 1.05em;
+    }
+
+    .print .markdown-rendered table {
+        font-size: inherit;
+        line-height: 1.45;
+    }
+
+    /* Override the app's important print display while still expanding folds. */
+    .print .markdown-preview-view .callout-content {
+        display: contents !important;
+    }
+
+    .print .markdown-rendered .callout-content > p:first-child {
+        margin: 0;
+    }
+
+    .print .markdown-rendered img {
+        max-width: 100%;
+        height: auto;
+        break-inside: avoid;
+    }
+
+    .print .markdown-rendered :is(.markdown-embed, .internal-embed) {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* ===== END OF THEME ===== */

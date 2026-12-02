@@ -1,0 +1,196 @@
+/*
+Contemporary theme for Obsidian
+https://github.com/jsmorabito/obsidian-contemporary
+
+Built up one change at a time.
+Written against Obsidian's own CSS variables and selectors (checked against 1.9.x).
+
+Changes so far:
+  1. Pill tabs
+  2. Left sidebar: Files / Search / Bookmarks as labelled rows
+     - turn off the ribbon for the full effect (Settings -> Appearance -> "Show ribbon")
+     - the Files row gets a hover "..." menu from the companion plugin
+       "Contemporary Theme Settings"
+  3. Right sidebar: a widget alone in its pane shows its name next to its icon
+  4. Pinned tabs shrink to icon-only
+*/
+
+/* =========================================================================
+   1. Pill tabs (main editor area)
+   ========================================================================= */
+
+.workspace-tab-header-container {
+  border-bottom: 0; /* no hairline under the tab bar */
+}
+
+/* Remove Obsidian's folder-tab curves and the divider between tabs */
+.workspace .mod-root .workspace-tab-header::before,
+.workspace .mod-root .workspace-tab-header::after,
+.workspace .mod-root .workspace-tab-header.is-active::before,
+.workspace .mod-root .workspace-tab-header.is-active::after,
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
+  box-shadow: none;
+}
+
+.workspace .mod-root .workspace-tab-header,
+.workspace .mod-root .workspace-tab-header.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace .mod-root .workspace-tab-header-inner {
+  border-radius: var(--radius-m);
+  border: 1px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+/* The active tab is the soft card */
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+
+/* Inactive tabs carry a barely-there neutral fill (adapts to light and dark), tinted on hover */
+.workspace .mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
+  background-color: var(--background-primary-alt);
+}
+
+@media (hover: hover) {
+  .workspace .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+    background-color: var(--background-modifier-hover);
+  }
+}
+
+.workspace .mod-root .workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+}
+
+/* =========================================================================
+   2. Left sidebar: Files / Search / Bookmarks as labelled rows
+   ========================================================================= */
+
+.mod-left-split {
+  --sidebar-tab-text-display: block; /* Obsidian hides sidebar tab titles via this variable */
+}
+
+/* Every tab group in the left sidebar lists its tabs as vertical rows */
+.mod-left-split .workspace-tabs.mod-top > .workspace-tab-header-container {
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 var(--size-4-2) var(--size-4-2);
+}
+
+/* Only the topmost group sits under the window controls: reserve that row for them.
+   The leading `body` makes this one element more specific than Obsidian's macOS rule
+   that insets the container by the traffic-light width, so padding-left wins without
+   needing to force it. */
+body .workspace .mod-left-split .workspace-tabs.mod-top-left-space > .workspace-tab-header-container {
+  padding-top: var(--header-height);
+  padding-left: var(--size-4-2);
+}
+
+/* The sidebar toggle is a flex child of that container; pin it to the top row instead */
+.mod-left-split .workspace-tabs.mod-top-left-space > .workspace-tab-header-container > .sidebar-toggle-button {
+  position: absolute;
+  top: 0;
+  right: var(--size-4-2);
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-container-inner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header {
+  width: 100%;
+  height: var(--size-4-8);
+  border-radius: var(--radius-m);
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-inner {
+  gap: var(--size-4-2);
+  padding: 0 var(--size-4-2);
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-inner-title {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header.is-active {
+  background-color: transparent; /* the list is navigation, not a selection */
+}
+
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+}
+
+@media (hover: hover) {
+  .mod-left-split .workspace-tabs.mod-top .workspace-tab-header:hover {
+    background-color: var(--background-modifier-hover);
+  }
+}
+
+/* The "new tab"/list buttons beside the icon strip have no place in a list */
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-new-tab,
+.mod-left-split .workspace-tabs.mod-top .workspace-tab-header-tab-list {
+  display: none;
+}
+
+/* =========================================================================
+   3. Right sidebar: a widget alone in its pane shows its name
+   ========================================================================= */
+
+/* A tab header that is the only one in its group gets a label; groups with several
+   tabs stay icon-only. Moving widgets between panes adds/removes the label by itself. */
+.mod-right-split .workspace-tab-header:only-child {
+  width: auto;
+}
+
+/* No fill: a lone header is a title, not a button. Obsidian fills the active, hovered and
+   menu-open states separately (some at higher specificity), so each is listed. */
+.mod-right-split .workspace-tab-header:only-child,
+.mod-right-split .workspace-tab-header.is-active:only-child,
+.mod-right-split .workspace-tab-header.has-active-menu:only-child,
+.mod-right-split .workspace-tab-header:only-child:hover,
+.mod-right-split .workspace-tab-header.is-active:only-child:hover,
+.mod-right-split .workspace-tab-header.has-active-menu:only-child:hover {
+  background-color: transparent;
+}
+
+.mod-right-split .workspace-tab-header:only-child .workspace-tab-header-inner {
+  gap: var(--size-4-2); /* icon-to-label space; matches the left sidebar rows */
+  padding: 0 var(--size-4-2);
+}
+
+.mod-right-split .workspace-tab-header:only-child .workspace-tab-header-inner-title {
+  display: block;
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+/* =========================================================================
+   4. Pinned tabs shrink to icon-only
+   ========================================================================= */
+
+/* Specificity here (4 classes) beats Obsidian's max-width rule (3), so nothing needs forcing. */
+.workspace .mod-root .workspace-tab-header:has(.mod-pinned) {
+  max-width: 48px;
+}
+
+.workspace .mod-root .workspace-tab-header:has(.mod-pinned) .workspace-tab-header-inner-title,
+.workspace .mod-root .workspace-tab-header:has(.mod-pinned) .workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tab-header:has(.mod-pinned) .workspace-tab-header-status-container .workspace-tab-header-status-icon {
+  display: none;
+}
