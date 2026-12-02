@@ -41,9 +41,13 @@ REGISTRY_FILE = ROOT / "registry.json"
 STATE_FILE = ROOT / "state" / "repos.json"
 INDEX_FILE = ROOT / "THEMES.md"
 GALLERY_DIR = ROOT / "gallery"
+EXCLUDE_FILE = ROOT / "excluded.txt"
 
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
 SCREENSHOT_MAX_BYTES = 25 * 1024**2
+# GitHub rejects any push containing a file over 100 MB. One such file would
+# make every daily run fail on the same commit, so never write one.
+FILE_MAX_BYTES = 95 * 1024**2
 
 RELEASES_REPO = "https://github.com/obsidianmd/obsidian-releases.git"
 LIST_FILES = ["community-themes.json", "community-css-themes.json"]
@@ -120,6 +124,19 @@ def safe_version(v: str) -> str | None:
     if v in (".", ".."):
         return None
     return v
+
+
+def load_excluded() -> set[str]:
+    """Theme ids or owner/repo names (lowercase) whose authors asked to be removed."""
+    try:
+        lines = EXCLUDE_FILE.read_text().splitlines()
+    except FileNotFoundError:
+        return set()
+    return {ln.split("#", 1)[0].strip().lower() for ln in lines} - {""}
+
+
+def is_excluded(tid: str, theme: dict, excluded: set[str]) -> bool:
+    return tid.lower() in excluded or any(r["repo"].lower() in excluded for r in theme["repos"])
 
 
 def norm_repo(repo: str) -> str:
@@ -577,6 +594,17 @@ class Archive:
         self.removed: list[str] = []
         self.screenshots_added: list[str] = []
         self.screenshots_updated: list[str] = []
+        # Things a maintainer should know about, for the run summary.
+        self.events: dict[str, list[str]] = {
+            "error": [],
+            "newly_unavailable": [],
+            "deferred": [],
+            "oversized": [],
+        }
+
+    def event(self, kind: str, text: str) -> None:
+        with self.lock:
+            self.events[kind].append(text)
 
     def existing(self, tid: str, version: str) -> dict | None:
         return read_json(THEMES_DIR / tid / version / "archive.json", None)
@@ -612,7 +640,12 @@ class Archive:
         return False
 
     def store(self, tid: str, version: str, source: dict, files: dict[str, bytes]) -> bool:
+        skipped = {k: len(v) for k, v in files.items() if len(v) > FILE_MAX_BYTES}
+        if skipped:
+            files = {k: v for k, v in files.items() if k not in skipped}
         if not any(f in files for f in CSS_FILES):
+            for k, size in skipped.items():
+                self.event("oversized", f"{tid}/{version}/{k} ({size / 1024**2:.0f} MB) not archived")
             return False
         version_dir = THEMES_DIR / tid / version
         with self.lock:
@@ -640,10 +673,14 @@ class Archive:
                 "files": {k: sha256(v) for k, v in sorted(files.items())},
                 "archived_at": (current or {}).get("archived_at") or now_iso(),
             }
+            if skipped:
+                meta["skipped_files"] = skipped
             if current:
                 meta["updated_at"] = now_iso()
             write_json(version_dir / "archive.json", meta)
-            return True
+        for k, size in skipped.items():
+            self.event("oversized", f"{tid}/{version}/{k} ({size / 1024**2:.0f} MB) not archived")
+        return True
 
 
 def image_ext(path: str, data: bytes) -> str | None:
@@ -860,6 +897,8 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
         except subprocess.TimeoutExpired:
             refs = None
         if refs is None:
+            if st.get("status") != "unavailable":
+                archive.event("newly_unavailable", f"{tid}: {repo}")
             st["status"] = "unavailable"
             st.setdefault("unavailable_since", now_iso())
             results[key] = st
@@ -884,11 +923,13 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
                 n_rel = archive_repo_releases(repo_dir, tid, repo, gh, archive)
             except RateLimited as e:
                 log(f"  {tid}: {repo} deferred ({e})")
+                archive.event("deferred", f"{tid}: {repo}")
                 st["status"] = "pending"
                 results[key] = st
                 continue
             except Exception as e:  # noqa: BLE001 - keep going with other repos
                 log(f"  {tid}: {repo} failed: {e}")
+                archive.event("error", f"{tid}: {repo}: {str(e)[:300]}")
                 st["status"] = "error"
                 st["error"] = str(e)[:500]
                 results[key] = st
@@ -914,6 +955,7 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
                 archive_screenshot(tid, r["repo"], r["screenshot"], st, gh, archive)
             except Exception as e:  # noqa: BLE001
                 log(f"  {tid}: screenshot failed: {e}")
+                archive.event("error", f"{tid}: screenshot: {str(e)[:300]}")
         break
     return results
 
@@ -924,7 +966,8 @@ def cmd_fetch(args) -> None:
         sys.exit("registry.json missing; run `archive.py registry` first")
     state = read_json(STATE_FILE, {})
     themes = registry["themes"]
-    selected = list(themes.items())
+    excluded = load_excluded()
+    selected = [(t, v) for t, v in themes.items() if not is_excluded(t, v, excluded)]
     if args.only:
         wanted = set(args.only)
         selected = [(t, v) for t, v in selected if t in wanted or any(r["repo"] in wanted for r in v["repos"])]
@@ -966,13 +1009,63 @@ def cmd_fetch(args) -> None:
         "removed_files": sorted(archive.removed),
         "screenshots_added": sorted(archive.screenshots_added),
         "screenshots_updated": sorted(archive.screenshots_updated),
+        "events": {k: sorted(v) for k, v in archive.events.items()},
     }
+    write_step_summary(summary, state, len(selected))
     log(
         f"fetch: {len(archive.added)} versions added, {len(archive.updated)} updated; "
         f"{len(archive.screenshots_added)} screenshots added, {len(archive.screenshots_updated)} updated"
     )
     if args.summary:
         Path(args.summary).write_text(json.dumps(summary, indent=2) + "\n")
+
+
+def write_step_summary(summary: dict, state: dict, scanned: int) -> None:
+    """Report the run in the GitHub Actions UI (no-op outside Actions)."""
+    events = summary["events"]
+    in_actions = bool(os.environ.get("GITHUB_ACTIONS"))
+    titles = {
+        "error": "Failed",
+        "newly_unavailable": "Repository newly unreachable",
+        "deferred": "Deferred (API rate limit)",
+        "oversized": "File over GitHub's size limit",
+    }
+    if in_actions:
+        # Annotations show up on the run page itself.
+        for kind in ("error", "oversized", "newly_unavailable"):
+            for text in events[kind]:
+                level = "error" if kind == "error" else "warning"
+                print(f"::{level} title={titles[kind]}::{text}", flush=True)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    statuses: dict[str, int] = {}
+    for v in state.values():
+        statuses[v.get("status", "?")] = statuses.get(v.get("status", "?"), 0) + 1
+    shots = len(summary["screenshots_added"]) + len(summary["screenshots_updated"])
+    lines = [
+        "## Theme archive run",
+        "",
+        f"Scanned {scanned} themes: **{len(summary['added'])}** new versions, "
+        f"**{len(summary['updated'])}** updated, **{shots}** screenshots.",
+        "",
+        "Repositories: " + ", ".join(f"{n} {k}" for k, n in sorted(statuses.items())) + ".",
+        "",
+    ]
+    for kind, items in events.items():
+        if not items:
+            continue
+        lines += [f"### {titles[kind]} ({len(items)})", ""]
+        lines += [f"- {t}" for t in items[:100]]
+        if len(items) > 100:
+            lines.append(f"- … and {len(items) - 100} more")
+        lines.append("")
+    if summary["added"]:
+        lines += ["<details><summary>New versions</summary>", ""]
+        lines += [f"- {v}" for v in summary["added"][:300]]
+        lines += ["", "</details>", ""]
+    with open(path, "a") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 # --------------------------------------------------------------------------
@@ -997,7 +1090,10 @@ def cmd_index(_args=None) -> None:
     state = read_json(STATE_FILE, {})
     rows = []
     total_versions = 0
+    excluded = load_excluded()
     for tid, t in registry["themes"].items():
+        if is_excluded(tid, t, excluded):
+            continue
         d = THEMES_DIR / tid
         versions = sorted((p.name for p in d.iterdir() if p.is_dir()), key=version_key) if d.exists() else []
         total_versions += len(versions)
@@ -1036,7 +1132,10 @@ def cmd_index(_args=None) -> None:
 def write_gallery(registry: dict, per_row: int = 3) -> None:
     """gallery/<letter>.md: screenshot grids, one page per first letter."""
     pages: dict[str, list[tuple[str, dict, str]]] = {}
+    excluded = load_excluded()
     for tid, t in registry["themes"].items():
+        if is_excluded(tid, t, excluded):
+            continue
         shot = theme_screenshot(tid)
         if not shot:
             continue

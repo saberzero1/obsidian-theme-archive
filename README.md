@@ -9,6 +9,21 @@ See [THEMES.md](THEMES.md) for the full list, or browse the
 [gallery](gallery/README.md) if you remember what a theme looked like but not
 its name.
 
+## Licensing and removal
+
+The themes in `themes/` belong to their authors and are distributed under
+each theme's own license. See the repository linked in each version's
+`archive.json`. Some themes were published without a license; they're kept
+for preservation and reference only, and no rights to them are granted.
+The [LICENSE](LICENSE) in this repository covers only the archive tooling
+(`scripts/`, the workflow) and the generated index files, not the themes or
+screenshots.
+
+If you're a theme author and want your theme removed from this archive,
+please open an issue naming the theme. It will be deleted from `themes/` and
+listed in [`excluded.txt`](excluded.txt), which keeps future runs from
+archiving it again.
+
 ## Layout
 
 ```
