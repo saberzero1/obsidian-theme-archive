@@ -64,7 +64,9 @@ TRACKED_FILES = ["manifest.json", *CSS_FILES]
 # Ranking when the same version is found in several places.
 # vault: copies found in users' committed Obsidian vaults (import_vaults.py).
 # jsdelivr: files cached by cdn.jsdelivr.net from a repository that is now gone.
-SOURCE_RANK = {"vault": 1, "quartz-themes": 2, "jsdelivr": 3, "commit": 4, "release": 5}
+# "branch" is a commit on a branch or tag other than the default branch:
+# the author's own content, but not what Obsidian installed.
+SOURCE_RANK = {"vault": 1, "quartz-themes": 2, "jsdelivr": 3, "branch": 4, "commit": 5, "release": 6}
 
 USER_AGENT = "obsidian-theme-archive"
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "true", "GIT_NO_LAZY_FETCH": "1"}
@@ -642,7 +644,7 @@ class Archive:
         # Same kind of source: a later commit carrying the same version is
         # the more complete state of that version. Releases are immutable
         # snapshots; keep the first one seen.
-        if source["type"] == "commit":
+        if source["type"] in ("commit", "branch"):
             return source.get("date", "") > cur_src.get("date", "")
         if source["type"] == "vault":
             # The copy shared by more vaults is the more trustworthy one.
@@ -785,6 +787,8 @@ def archive_repo_git(
     revs: list[str] | None = None,
     source_extra: dict | None = None,
     allow=None,
+    source_type: str = "commit",
+    accept=None,
 ) -> int:
     """Archive one snapshot per manifest version (plus legacy obsidian.css states).
 
@@ -792,20 +796,29 @@ def archive_repo_git(
     `allow(commit, ts, people)` filters commits, where `people` is
     (author name, author email, committer name, committer email); it is used
     when recovering from forks. `source_extra` is merged into each version's
-    source.
+    source. With source_type "branch", commits are walked with --source, each
+    version records the ref it was found through, and no legacy snapshots are
+    kept (Obsidian only installed the default branch). `accept(version,
+    manifest, ref)` filters versions in that mode.
     """
+    branch_mode = source_type == "branch"
     if revs is None:
         revs = ["HEAD"]
         for b in branches:
             if git("rev-parse", "--verify", "-q", f"refs/heads/{b}", cwd=repo_dir, check=False).strip():
                 revs.append(f"refs/heads/{b}")
+    fmt = "%H%x00%ct%x00%an%x00%ae%x00%cn%x00%ce" + ("%x00%S" if branch_mode else "")
     log_out = git(
-        "log", "--format=%H%x00%ct%x00%an%x00%ae%x00%cn%x00%ce", "--no-renames", *revs, "--", *TRACKED_FILES,
+        "log", f"--format={fmt}", *(["--source"] if branch_mode else []), "--no-renames", *revs,
+        "--", *TRACKED_FILES,
         cwd=repo_dir, check=False,
     ).decode("utf-8", "replace")
     commits = []
+    ref_of: dict[str, str] = {}
     for line in log_out.splitlines():
         h, ts, *people = line.split("\0")
+        if branch_mode:
+            ref_of[h] = people.pop()
         if allow is None or allow(h, int(ts), tuple(people)):
             commits.append((h, int(ts)))
     if not commits:
@@ -831,9 +844,11 @@ def archive_repo_git(
             if moid not in manifest_cache:
                 manifest_cache[moid] = manifest_version(reader.read(moid))
             v = manifest_cache[moid]
+            if v and accept and not accept(v, reader.read(moid), ref_of.get(h, "")):
+                continue
             if v and (v not in chosen or ts > chosen[v][1]):
                 chosen[v] = (h, ts)
-        else:
+        elif not branch_mode:
             day = f"legacy-{datetime.fromtimestamp(ts, timezone.utc):%Y%m%d}"
             if day not in legacy or ts > legacy[day][1]:
                 legacy[day] = (h, ts)
@@ -845,6 +860,9 @@ def archive_repo_git(
         [per_commit[h][f] for _, (h, _) in selected for f in TRACKED_FILES],
     )
     count = 0
+    # Branch versions whose CSS is already archived under another version
+    # string ("2.2" vs "2.2.0") add nothing.
+    known = archive.known_hashes(tid) if branch_mode else set()
     for version, (h, ts) in selected:
         files = {}
         for f in TRACKED_FILES:
@@ -853,11 +871,65 @@ def archive_repo_git(
                 data = reader.read(oid)
                 if data is not None:
                     files[f] = data
-        source = {"type": "commit", "repo": repo, "commit": h, "date": iso(ts), **(source_extra or {})}
+        if branch_mode and not (THEMES_DIR / tid / version).exists():
+            if any(sha256(files[f]) in known for f in CSS_FILES if f in files):
+                continue
+        source = {"type": source_type, "repo": repo, "commit": h, "date": iso(ts), **(source_extra or {})}
+        if branch_mode:
+            source["ref"] = ref_of[h]
         if archive.store(tid, version, source, files):
             count += 1
     reader.close()
     return count
+
+
+def archive_repo_branches(
+    repo_dir: Path, tid: str, repo: str, branches: list[str], names: list[str], archive: Archive
+) -> int:
+    """Versions that exist only on other branches or tags (never on the default
+    or listed branches): an old major version's branch, history that was later
+    rewritten but is still tagged, and the like. Ranked below default-branch
+    commits, so they only fill gaps.
+
+    The manifest must name the theme (one of its registered names). A version
+    found only on a branch, not a tag, must also be older than the newest
+    version from the default branch or a release: newer ones are unreleased
+    work in progress (feature and agent branches), older ones a superseded
+    release line.
+    """
+    wanted = {slugify(n) for n in names}
+    ceiling = None
+    for meta in (THEMES_DIR / tid).glob("*/archive.json"):
+        m = read_json(meta, {})
+        if m.get("source", {}).get("type") in ("commit", "release") and not m["version"].startswith("legacy-"):
+            k = version_key(m["version"])
+            if ceiling is None or k > ceiling:
+                ceiling = k
+
+    def accept(version: str, manifest: bytes | None, ref: str) -> bool:
+        m = parse_json_bytes(manifest) if manifest else None
+        if not isinstance(m, dict) or slugify(str(m.get("name", ""))) not in wanted:
+            return False
+        if ref.startswith("refs/tags/"):
+            return True
+        return ceiling is not None and version_key(version) < ceiling
+
+    main = ["HEAD", *(f"refs/heads/{b}" for b in branches)]
+    main = [r for r in main if git("rev-parse", "--verify", "-q", r, cwd=repo_dir, check=False).strip()]
+    main_ids = {git("rev-parse", r, cwd=repo_dir).decode().strip() for r in main}
+    out = git("for-each-ref", "--format=%(refname)%00%(objectname)%00%(*objectname)",
+              "refs/heads", "refs/tags", cwd=repo_dir).decode("utf-8", "replace")
+    others = []
+    for line in out.splitlines():
+        ref, oid, peeled = line.split("\0")
+        if (peeled or oid) not in main_ids:
+            others.append(ref)
+    if not others:
+        return 0
+    return archive_repo_git(
+        repo_dir, tid, repo, [], archive,
+        revs=[*others, "--not", *main], source_type="branch", accept=accept,
+    )
 
 
 def archive_repo_releases(repo_dir: Path, tid: str, repo: str, gh: GitHub, archive: Archive) -> int:
@@ -953,6 +1025,10 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
                 git("clone", "-q", "--bare", "--filter=blob:none", url, str(repo_dir), timeout=1800)
                 n_git = archive_repo_git(repo_dir, tid, repo, r.get("branches", []), archive)
                 n_rel = archive_repo_releases(repo_dir, tid, repo, gh, archive)
+                # After the releases, which set the newest released version.
+                n_git += archive_repo_branches(
+                    repo_dir, tid, repo, r.get("branches", []), theme.get("names") or [theme["name"]], archive
+                )
             except RateLimited as e:
                 log(f"  {tid}: {repo} deferred ({e})")
                 archive.event("deferred", f"{tid}: {repo}")

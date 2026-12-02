@@ -73,7 +73,7 @@ this one file describes everything; individual files are then fetched from
           "manifest": true,          // whether manifest.json was archived
           "min_app_version": "1.0.0",
           "remote_hosts": ["…"],     // hosts the stylesheet loads files from (fonts, images), outside comments; only present when it does
-          "source": "release",       // release | commit | quartz-themes | jsdelivr | vault
+          "source": "release",       // release | commit | branch | jsdelivr | quartz-themes | vault
           "date": "…"
         }
       ]
@@ -115,8 +115,14 @@ When a version appears in more than one place, sources rank like this:
    release). Modern Obsidian installs these.
 2. **Git history**: the last commit on the default branch whose
    `manifest.json` carried that version.
-3. **quartz-themes imports**, used only to fill gaps.
-4. **Copies found in public Obsidian vaults**, used only to fill gaps.
+3. **Other branches and tags** (source `branch`, with the `ref`): versions
+   that never reached the current default branch, such as an old major
+   version's branch after a new one became the default, or tags left over
+   from history that was later rewritten. Pre-manifest snapshots aren't taken
+   from them, since Obsidian only installed the default branch.
+4. **jsDelivr's cache** of a deleted repository.
+5. **quartz-themes imports**, used only to fill gaps.
+6. **Copies found in public Obsidian vaults**, used only to fill gaps.
 
 Nothing is deleted from the archive when a theme or its repository disappears.
 
