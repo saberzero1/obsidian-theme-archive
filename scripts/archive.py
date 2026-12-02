@@ -259,7 +259,8 @@ class UnionFind:
 
 def clone_releases(workdir: Path, existing: Path | None) -> Path:
     if existing:
-        git("fetch", "-q", "origin", cwd=existing)
+        # Update branches explicitly: bare clones have no fetch refspec.
+        git("fetch", "-q", "--update-head-ok", "origin", "+refs/heads/*:refs/heads/*", cwd=existing)
         return existing
     dest = workdir / "obsidian-releases"
     git("clone", "-q", "--bare", "--filter=blob:none", RELEASES_REPO, str(dest))
@@ -320,10 +321,13 @@ def build_registry(repo: Path) -> None:
                 name = str(e["name"]).strip()
                 nkey = "n:" + name.lower()
                 if f == REMOVED_FILE:
+                    # Keep the date the entry first appeared, so later edits
+                    # to the removed list don't rewrite every entry.
+                    prev = removed.get(nkey, {})
                     removed[nkey] = {
                         "reason": e.get("reason"),
                         "issue": e.get("issue"),
-                        "date": iso(ts),
+                        "date": prev.get("date", iso(ts)),
                     }
                     names_seen.setdefault(nkey, name)
                     continue
@@ -432,6 +436,13 @@ def build_registry(repo: Path) -> None:
         }
         if rem and not theme["listed"]:
             theme["removed"] = rem
+        # `last_listed` is only meaningful once something is delisted; for
+        # listed entries it would change with every obsidian-releases commit.
+        for r in repos:
+            if "r:" + r["repo"].lower() in head_repos:
+                r.pop("last_listed", None)
+        if theme["listed"]:
+            del theme["last_listed"]
         tid = None
         for r in repos:
             tid = old_by_key.get("r:" + r["repo"].lower())
@@ -755,7 +766,8 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
     results = {}
     seen_refs: dict[str, str] = {}
     # Newest repo first so redirects resolve to the current name.
-    for r in sorted(theme["repos"], key=lambda r: r["last_listed"], reverse=True):
+    # (currently listed repos have no last_listed and sort first)
+    for r in sorted(theme["repos"], key=lambda r: r.get("last_listed", "9999"), reverse=True):
         repo = r["repo"]
         key = repo.lower()
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
@@ -766,7 +778,6 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
             refs = ls_remote_hash(url)
         except subprocess.TimeoutExpired:
             refs = None
-        st["checked_at"] = now_iso()
         if refs is None:
             st["status"] = "unavailable"
             st.setdefault("unavailable_since", now_iso())
