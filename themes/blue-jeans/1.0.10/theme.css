@@ -1,0 +1,587 @@
+/* @settings
+name: Blue Jeans
+id: aetherglass-theme
+settings:
+  - id: ag-heading-surface
+    title: Superfícies & Frosted Glass
+    type: heading
+    level: 2
+    collapsed: false
+  - id: ag-glass-blur
+    title: Intensidade do Blur (Frosted Glass)
+    description: Controla o desfoque de fundo em painéis, barras laterais e modais.
+    type: variable-number-slider
+    default: 20
+    min: 0
+    max: 36
+    step: 2
+    format: px
+  - id: ag-glass-opacity
+    title: Opacidade dos Cards de Vidro
+    type: variable-number-slider
+    default: 0.64
+    min: 0.40
+    max: 1
+    step: 0.01
+  - id: ag-card-radius
+    title: Arredondamento dos Cards
+    type: variable-number-slider
+    default: 16
+    min: 8
+    max: 24
+    step: 1
+    format: px
+  - id: ag-heading-neon
+    title: Neon Minimalista & Pastas Semânticas
+    type: heading
+    level: 2
+  - id: ag-accent-color
+    title: Cor padrão do tema
+    description: Usada quando a cor de destaque do Obsidian está no padrão.
+    type: variable-themed-color
+    format: hsl-split
+    default-dark: '#4CF3FA'
+    default-light: '#0891B2'
+  - id: ag-folder-tint-strength
+    title: Cores das pastas
+    description: Alterna entre a paleta Blue Jeans e as cores de bases, projects, raw e synthesis.
+    type: variable-select
+    default: '0%'
+    options:
+      - label: Coloridas
+        value: '100%'
+      - label: Blue Jeans
+        value: '0%'
+*/
+
+/* ==========================================================================
+   Blue Jeans 1.0.9 — Rander Carrijo
+   Preset padrão: Cyan Lumina (Dark)
+   Obsidian 1.15.1+
+   ========================================================================== */
+
+body {
+  --font-interface-theme: "Plus Jakarta Sans", -apple-system, blinkmacsystemfont, sans-serif;
+  --font-text-theme: "Plus Jakarta Sans", -apple-system, blinkmacsystemfont, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", ui-monospace, monospace;
+  --ag-glass-blur: 20px;
+  --ag-glass-opacity: 0.64;
+  --ag-folder-tint-strength: 0%;
+  --ag-card-radius: 16px;
+  --ag-control-radius: 6px;
+  --button-radius: var(--ag-control-radius);
+  --clickable-icon-radius: var(--ag-control-radius);
+  --input-radius: var(--ag-control-radius);
+  --ag-glow-strength: 0.16;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: var(--ag-card-radius);
+  --anim-duration-fast: 140ms;
+  --anim-duration-moderate: 220ms;
+  --anim-motion-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-dark {
+  --accent-h: var(--ag-accent-color-h, 182.41);
+  --accent-s: var(--ag-accent-color-s, 94.57%);
+  --accent-l: var(--ag-accent-color-l, 63.92%);
+  --ag-frame-background: #001735;
+  --ag-panel-background: #01274d;
+  --ag-denim-edge: #92bbe3;
+  --ag-denim-thread: #bfd8ee;
+  --ag-folder-cream-edge: #fbefcd;
+  --background-primary: rgb(1 43 85 / var(--ag-glass-opacity));
+  --background-primary-alt: rgb(1 39 77 / 72%);
+  --background-secondary: rgb(1 35 77 / 68%);
+  --background-secondary-alt: rgb(0 23 53 / 84%);
+  --background-modifier-border: color-mix(in srgb, var(--ag-denim-edge) 30%, transparent);
+  --background-modifier-border-hover: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --background-modifier-hover: rgb(255 255 255 / 6%);
+  --text-normal: #fcefd6;
+  --text-muted: #b2c9e6;
+  --text-faint: #96b1d0;
+  --shadow-s: 0 12px 32px -14px rgb(2 6 18 / 65%);
+  --shadow-l: 0 24px 60px -18px rgb(2 6 18 / 82%);
+}
+
+.theme-light {
+  --accent-h: var(--ag-accent-color-h, 191.65);
+  --accent-s: var(--ag-accent-color-s, 91.40%);
+  --accent-l: var(--ag-accent-color-l, 36.47%);
+  --ag-frame-background: #d8e7f5;
+  --ag-panel-background: #ecf5ff;
+  --ag-denim-edge: #436b93;
+  --ag-denim-thread: #385d85;
+  --ag-folder-cream-edge: #805b32;
+  --background-primary: rgb(249 252 255 / var(--ag-glass-opacity));
+  --background-primary-alt: rgb(235 245 255 / 78%);
+  --background-secondary: rgb(242 248 255 / 72%);
+  --background-secondary-alt: rgb(220 235 249 / 86%);
+  --background-modifier-border: color-mix(in srgb, var(--ag-denim-edge) 32%, transparent);
+  --background-modifier-border-hover: color-mix(in srgb, var(--color-accent) 38%, transparent);
+  --background-modifier-hover: rgb(15 23 42 / 5%);
+  --text-normal: #102a45;
+  --text-muted: #385774;
+  --text-faint: #4a6681;
+  --shadow-s: 0 10px 28px -12px rgb(15 23 42 / 12%);
+  --shadow-l: 0 22px 54px -18px rgb(15 23 42 / 20%);
+}
+
+/* Shared chrome and control colors */
+:is(.theme-dark, .theme-light) {
+  --ag-panel-border: color-mix(in srgb, var(--ag-denim-edge) 57%, var(--ag-frame-background));
+  --ag-panel-inset: inset 0 0 0 1px var(--ag-frame-background), inset 0 0 0 2px var(--ag-panel-border);
+  --ag-denim-weave: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ag-denim-edge) 9%, transparent) 0 1px, transparent 1px 4px);
+  --ag-control-border: color-mix(in srgb, var(--ag-denim-edge) 82%, var(--ag-panel-background));
+  --ag-control-background: color-mix(in srgb, var(--ag-denim-edge) 12%, var(--ag-panel-background));
+  --ag-control-thread: color-mix(in srgb, var(--ag-denim-thread) 58%, transparent);
+  --ag-control-hover: color-mix(in srgb, var(--color-accent) 14%, var(--ag-control-background));
+  --ag-control-active: color-mix(in srgb, var(--color-accent) 25%, var(--ag-panel-background));
+  --ag-control-light: rgb(248 252 255 / 15%);
+  --ag-control-shadow: inset 0 1px 0 var(--ag-control-light), 0 1px 1px var(--ag-frame-background);
+  --ag-control-pressed: inset 0 1px 2px color-mix(in srgb, var(--ag-frame-background) 70%, transparent);
+  --interactive-normal: var(--ag-control-background);
+  --interactive-hover: var(--ag-control-hover);
+  --input-shadow: var(--ag-control-shadow);
+  --input-shadow-hover: var(--ag-control-shadow);
+  --dropdown-background: var(--ag-control-background);
+  --background-modifier-border-focus: var(--link-color);
+  --ribbon-background: var(--ag-frame-background);
+  --ribbon-background-collapsed: var(--ag-frame-background);
+  --titlebar-background: var(--ag-frame-background);
+  --titlebar-background-focused: var(--ag-frame-background);
+  --tab-container-background: var(--ag-frame-background);
+  --tab-outline-color: var(--ag-panel-border);
+  --link-color: color-mix(in srgb, var(--color-accent) 25%, var(--text-normal));
+  --link-color-hover: var(--text-normal);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--link-color-hover);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --scrollbar-thumb-bg: var(--ag-control-border);
+}
+
+/* Workspace chassis */
+.workspace,
+.workspace-ribbon.mod-primary::before,
+.workspace-split.mod-sidedock {
+  background-color: var(--ag-frame-background);
+}
+
+.workspace-ribbon.mod-primary {
+  border-inline-end-color: var(--ag-panel-border);
+}
+
+.workspace-ribbon.mod-primary,
+.nav-header .nav-buttons-container {
+  background-image: var(--ag-denim-weave);
+}
+
+.workspace-ribbon .side-dock-ribbon-action {
+  inline-size: 30px;
+  block-size: 30px;
+  padding: var(--size-2-2);
+}
+
+.workspace-split.mod-root .view-header,
+.workspace-split.mod-sidedock .workspace-leaf-content {
+  background-color: var(--ag-panel-background);
+}
+
+.nav-header .nav-buttons-container,
+.nav-files-container {
+  margin-inline: var(--size-4-2);
+  border: 1px solid var(--ag-panel-border);
+  border-radius: var(--ag-control-radius);
+  box-shadow: var(--ag-panel-inset);
+}
+
+.nav-header .nav-buttons-container {
+  gap: var(--size-2-2);
+  padding: var(--size-2-2);
+  background-color: var(--ag-frame-background);
+}
+
+.nav-files-container {
+  margin-block-end: var(--size-4-2);
+  padding-block-start: var(--size-4-2);
+  background-color: var(--ag-panel-background);
+}
+
+/* Dialog surfaces */
+.modal {
+  backdrop-filter: blur(var(--ag-glass-blur)) saturate(140%);
+  border: 1px solid var(--ag-panel-border);
+  border-radius: var(--ag-card-radius);
+  box-shadow: var(--ag-panel-inset), var(--shadow-s);
+  transition:
+    background-color var(--anim-duration-moderate) var(--anim-motion-smooth),
+    border-color var(--anim-duration-moderate) var(--anim-motion-smooth),
+    box-shadow var(--anim-duration-moderate) var(--anim-motion-smooth);
+}
+
+/* Each tab has a single outline. Suppress the native connector curves and divider. */
+.workspace-tab-header-container {
+  --tab-curve: 0px;
+  --tab-divider-color: transparent;
+}
+
+.workspace-tab-header-container .workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header::after {
+  content: none;
+}
+
+.workspace-tabs .workspace-tab-header-container .workspace-tab-header {
+  --tab-inner-border-width: 0px;
+
+  margin-inline: var(--size-2-1);
+  margin-block-end: var(--size-2-1);
+  border: 1px solid var(--ag-control-border);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-control-background);
+  box-shadow: var(--ag-control-shadow);
+
+  &:not(.is-active):hover {
+    background-color: var(--ag-control-hover);
+    box-shadow: var(--ag-control-shadow);
+  }
+
+  &.is-active {
+    border-color: var(--color-accent);
+    background-color: var(--ag-control-active);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) calc(var(--ag-glow-strength) * 100%), transparent), var(--ag-control-pressed);
+  }
+}
+
+/* Native controls retain their built-in behavior and semantic colors. */
+button,
+select,
+.dropdown,
+.combobox-button,
+input[type="color"],
+.draw-in-canvas-color-disc-palette-swatch {
+  border: 1px solid var(--ag-control-border);
+}
+
+select.dropdown:not(.is-measuring) {
+  background-color: var(--ag-control-background);
+
+  &:hover {
+    background-color: var(--ag-control-hover);
+  }
+}
+
+button:not(:disabled):active,
+.checkbox-container::after,
+input[type="range"]::-webkit-slider-thumb {
+  box-shadow: var(--ag-control-pressed);
+}
+
+.checkbox-container {
+  outline: 1px solid var(--ag-control-border);
+}
+
+input[type="range"]::-webkit-slider-thumb,
+::-webkit-scrollbar-thumb {
+  border: 1px solid var(--ag-control-border);
+}
+
+:is(
+  .clickable-icon,
+  .text-icon-button,
+  .canvas-control-item,
+  .setting-group-filter,
+  .metadata-add-button,
+  .workspace-drawer-vault-switcher,
+  .mobile-toolbar-option,
+  .mobile-navbar-action,
+  .style-manager-icon-button,
+  .style-manager-theme-trigger,
+  .style-manager-isolate-badge,
+  :where(.workspace-drawer-tab-select) .workspace-tab-header-inner,
+  :where(.mobile-tab) :is(.mobile-tab-pin, .close-button)
+) {
+  border: 1px solid var(--ag-control-border);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-control-background);
+  box-shadow: var(--ag-control-shadow);
+
+  &:hover {
+    background-color: var(--ag-control-hover);
+    box-shadow: var(--ag-control-shadow);
+  }
+
+  &:is(.is-active, [aria-pressed="true"], :active) {
+    border-color: var(--color-accent);
+    background-color: var(--ag-control-active);
+    box-shadow: var(--ag-control-pressed);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
+    box-shadow: var(--ag-control-shadow);
+  }
+}
+
+/* Cream folders, indigo subfolders, and a cyan active folder. */
+.nav-folder-title:where([data-path]:not([data-path="/"])) {
+  --ag-folder-color: color-mix(in srgb, var(--ag-nav-tint, #fcddb5) var(--ag-folder-tint-strength), #fcddb5);
+  --ag-folder-edge: var(--ag-folder-cream-edge);
+  --ag-control-thread: #8b6b43;
+  --nav-item-color: #0a182a;
+  --nav-item-color-hover: var(--nav-item-color);
+  --nav-item-background-hover: var(--ag-folder-color);
+  --nav-collapse-icon-color: var(--nav-item-color);
+
+  margin-block-end: var(--size-4-1);
+  border: 1px solid var(--ag-folder-edge);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-folder-color);
+  box-shadow: var(--ag-control-shadow);
+}
+
+.nav-folder-title:where([data-path*="/"]:not([data-path="/"])) {
+  --ag-folder-color: #1d4162;
+  --ag-folder-edge: #7197ae;
+  --ag-control-thread: #a0b9cc;
+  --nav-item-color: #fcefd6;
+}
+
+.nav-folder-title:where([data-path]:not([data-path="/"])):where(:hover, :focus-visible, :active, .mobile-tap, .is-active, .is-selected) {
+  --ag-folder-color: #135777;
+  --ag-folder-edge: var(--color-accent);
+  --ag-control-thread: var(--color-accent);
+  --nav-item-color: #fcefd6;
+  --nav-item-color-active: var(--nav-item-color);
+  --nav-item-color-selected: var(--nav-item-color);
+  --nav-item-background-active: var(--ag-folder-color);
+  --nav-item-background-selected: var(--ag-folder-color);
+  --nav-collapse-icon-color: var(--color-accent);
+}
+
+.nav-file-title {
+  --nav-item-background-hover: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--color-accent) 11%, transparent);
+
+  gap: var(--size-4-1);
+}
+
+.nav-file-title-content {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding: var(--size-2-1) var(--size-2-3);
+  border: 1px solid var(--ag-control-border);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-control-background);
+  box-shadow: var(--ag-control-shadow);
+}
+
+.nav-file-title:is(:hover, .is-active) .nav-file-title-content {
+  border-color: var(--color-accent);
+  background-color: var(--ag-control-active);
+}
+
+.nav-folder-title[data-path="bases"] {
+  --ag-nav-tint: #fb7185;
+}
+
+.nav-folder-title[data-path="projects"] {
+  --ag-nav-tint: #fbbf24;
+}
+
+.nav-folder-title[data-path="raw"] {
+  --ag-nav-tint: #a3e635;
+}
+
+.nav-folder-title[data-path="synthesis"] {
+  --ag-nav-tint: #34d399;
+}
+
+/* Navigable rows and their native selection states */
+:is(
+  :where(.prompt-results) > .suggestion-item,
+  :where(.mod-settings) .vertical-tab-nav-item,
+  .menu-item:where(:not(.is-label)),
+  .community-item,
+  .search-result-file-title
+) {
+  margin-block-end: var(--size-2-2);
+  border: 1px solid var(--ag-control-border);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-control-background);
+  box-shadow: var(--ag-control-shadow);
+
+  &:hover {
+    background-color: var(--ag-control-hover);
+  }
+}
+
+:is(.prompt-results .suggestion-item, .community-item, .menu-item):is(.is-selected, .selected),
+body .mod-settings .vertical-tab-nav-item.is-active {
+  border-color: var(--color-accent);
+  background-color: var(--ag-control-active);
+  box-shadow: var(--ag-control-pressed);
+}
+
+/* Stitch inside the control border and leave the native focus outline free. */
+:where(
+  button:not(:disabled),
+  select.dropdown:not(.is-measuring),
+  .combobox-button,
+  .workspace-tab-header,
+  .clickable-icon:not(.workspace-tab-header-inner-close-button),
+  .text-icon-button,
+  .metadata-add-button,
+  .canvas-control-item,
+  .mobile-toolbar-option,
+  .mobile-navbar-action,
+  .nav-folder-title[data-path]:not([data-path="/"]),
+  .nav-file-title-content,
+  .prompt-results > .suggestion-item,
+  .mod-settings .vertical-tab-nav-item,
+  .menu-item:not(.is-label),
+  .search-result-file-title
+):not(:focus-visible) {
+  outline: 1px dashed var(--ag-control-thread);
+  outline-offset: -3px;
+}
+
+/* Text links remain inline and use the same perimeter as the other controls. */
+a:where([href], .internal-link, .external-link),
+.metadata-link-inner,
+:where(.is-live-preview) :is(.cm-hmd-internal-link, .cm-link, .cm-url):where(:not(.cm-formatting)) .cm-underline {
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: none;
+
+  padding: 0.06em 0.35em;
+  border: 1px solid var(--ag-control-border);
+  border-radius: var(--ag-control-radius);
+  background-color: var(--ag-control-background);
+  box-shadow: inset 0 1px 0 var(--ag-control-light);
+  box-decoration-break: clone;
+
+  &:where(:not(:focus-visible, .is-unresolved)) {
+    outline: 1px dashed var(--ag-control-thread);
+    outline-offset: -2px;
+  }
+
+  &:hover {
+    border-color: var(--color-accent);
+    background-color: var(--ag-control-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
+  }
+}
+
+a.external-link {
+  padding-inline-end: 1.1em;
+}
+
+a.is-unresolved,
+:where(.is-live-preview) .is-unresolved > .cm-underline {
+  border-style: dashed;
+}
+
+:where(.is-live-preview) .is-unresolved > .cm-underline:not(:focus-visible) {
+  outline-style: none;
+}
+
+a.tag,
+:where(.is-live-preview) .cm-hashtag {
+  --tag-color: var(--link-color);
+  --tag-color-hover: var(--link-color-hover);
+  --tag-background: var(--ag-control-background);
+  --tag-background-hover: var(--ag-control-hover);
+  --tag-border-color: var(--ag-control-border);
+  --tag-border-color-hover: var(--color-accent);
+  --tag-border-width: 1px;
+  --tag-radius: var(--ag-control-radius);
+}
+
+/* Obsidian Bases table and numeric alignment */
+.bases-table-container,
+.markdown-rendered table {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.bases-tbody) .bases-tr:hover {
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+/* Graph view controls and edges */
+.graph-controls {
+  backdrop-filter: blur(calc(var(--ag-glass-blur) * 1.1));
+  background: var(--background-secondary);
+  border: 1px solid var(--ag-panel-border);
+  border-radius: var(--ag-card-radius);
+  box-shadow: var(--ag-panel-inset), var(--shadow-l);
+}
+
+.theme-light {
+  --ag-graph-surface: #edf6ff;
+  --ag-graph-field: #c3daf2;
+  --ag-graph-signal: #1756a0;
+  --ag-graph-tag: #6f39a6;
+  --ag-graph-label: #102944;
+}
+
+.theme-dark {
+  --ag-graph-surface: #06162f;
+  --ag-graph-field: #142d57;
+  --ag-graph-signal: #9cf5ff;
+  --ag-graph-tag: #c9aaff;
+  --ag-graph-label: #e8f4ff;
+}
+
+.graph-view {
+  --graph-node: color-mix(in srgb, var(--color-accent) 68%, var(--ag-graph-signal));
+  --graph-node-focused: var(--ag-graph-signal);
+  --graph-node-tag: var(--ag-graph-tag);
+  --graph-node-attachment: var(--text-muted);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: color-mix(in srgb, var(--graph-node) 34%, var(--ag-graph-surface));
+  --graph-text: var(--ag-graph-label);
+}
+
+:where([data-type="graph"], [data-type="localgraph"]) .view-content {
+  background-color: var(--ag-graph-surface);
+  background-image:
+    radial-gradient(ellipse at center, var(--ag-graph-field), transparent 63%),
+    repeating-radial-gradient(circle at center, transparent 0 35px, color-mix(in srgb, var(--ag-graph-signal) 8%, transparent) 36px, transparent 37px 72px),
+    radial-gradient(circle, color-mix(in srgb, var(--ag-graph-signal) 14%, transparent) 1px, transparent 1px);
+  background-position: 50% 50%, center, center;
+  background-size: 160% 160%, 100% 100%, 24px 24px;
+}
+
+.graph-view.color-fill { color: var(--graph-node); }
+.graph-view.color-line { color: var(--graph-line); }
+.graph-view.color-line-highlight { color: var(--ag-graph-signal); }
+
+@keyframes ag-graph-field-drift {
+  0%, 100% { background-position: 24% 35%, center, center; }
+  25% { background-position: 70% 25%, center, center; }
+  50% { background-position: 76% 65%, center, center; }
+  75% { background-position: 30% 75%, center, center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-type="graph"], [data-type="localgraph"]) .view-content {
+    animation: ag-graph-field-drift 28s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    --anim-duration-fast: 0ms;
+    --anim-duration-moderate: 0ms;
+  }
+}
