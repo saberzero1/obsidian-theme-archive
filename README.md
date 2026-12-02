@@ -200,7 +200,8 @@ matches that theme (registry authors, repository owners, or the author in an
 upstream manifest already archived). It stores only versions that aren't
 archived yet, preferring the copy found in the most vaults. Each version's
 `archive.json` lists the vaults and commits it came from. Known vaults are
-tracked in `state/vaults.json`.
+tracked in `state/vaults.json`, along with versions rejected after a manual check
+(its `rejected` map), which `import` never stores again.
 
 `scripts/import_quartz_themes.py [path]` is a one-off import of the raw theme
 snapshots in the quartz-themes repository's history and theme cache.

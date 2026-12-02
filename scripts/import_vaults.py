@@ -219,6 +219,7 @@ class Verifier:
         self.matcher = Matcher(registry)
         self.lost = lost
         self.authors: dict[str, set[str]] = {}
+        self.names: dict[str, set[str]] | None = None
 
     def people(self, tid) -> set[str]:
         if tid not in self.authors:
@@ -253,10 +254,19 @@ class Verifier:
                 return None
             version = A.manifest_version(data["manifest.json"])
             return (tid, version) if version else None
-        # No manifest: only for lost themes, exact name, unversioned.
-        names = {norm(n): tid for tid, t in self.registry["themes"].items() if tid in self.lost for n in t["names"]}
-        tid = names.get(norm(snap["name"]))
-        if not tid:
+        # No manifest: only for lost themes, exact name, unversioned. The name
+        # must be unambiguous across every theme's current and former names
+        # (bcdavasconcelos's "Ayu" is not taronull's theme once called "Ayu").
+        if self.names is None:
+            self.names = {}
+            for t_id, t in self.registry["themes"].items():
+                for n in t["names"]:
+                    self.names.setdefault(norm(n), set()).add(t_id)
+        tids = self.names.get(norm(snap["name"]), set())
+        if len(tids) != 1:
+            return None
+        (tid,) = tids
+        if tid not in self.lost:
             return None
         css = data.get("theme.css") or data.get("obsidian.css")
         return tid, f"vault-{A.sha256(css)[:12]}"
@@ -330,8 +340,13 @@ def cmd_import(args):
 
     # Best-supported candidates first: when two versions carry identical CSS
     # (e.g. manifests saying "1.1" and "1.1.0"), only the first is stored.
+    # Versions checked by hand and found not to be real releases (a local
+    # build, for example), keyed "theme-id/version" with the reason.
+    rejected = vaults.get("rejected", {})
     stored = 0
     for (tid, version), by_hash in sorted(found.items(), key=support):
+        if f"{tid}/{version}" in rejected:
+            continue
         known = archive.known_hashes(tid)
         if set(by_hash) & known:
             continue  # this exact CSS is already archived for the theme
