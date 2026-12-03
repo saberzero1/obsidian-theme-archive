@@ -1,0 +1,700 @@
+/* 
+  name: Volcanic Glass 
+  version: 1.2.1
+  author: thornling
+  description: A transparent theme for Dark/Light mode */
+
+/* variables */
+:root {
+  --blur-window: blur(5px) saturate(105%) brightness(110%);
+  --blur-overlay: blur(25px) saturate(140%) brightness(80%);
+  /* mobile */
+  --bright-overlay: saturate(105%) brightness(150%);
+}
+  /* mac translucent window (incompatible with backdrop filter) */
+body.mod-macos.is-translucent {
+  --blur-window: none !important;
+  --blur-overlay: none !important;
+}
+.theme-dark {
+  --glass-window: rgba(0,0,0,0.3);
+  --glass-modal: rgba(25,29,36,0.4);
+  --glass-menu: rgba(0,0,0,0.7);
+
+  --glass-window-inactive: rgba(255,255,255,0.1);
+  
+  --text-normal: rgba(255,255,255,1);
+  --text-muted: rgba(255,255,255,0.68);
+  --text-faint: rgba(255,255,255,0.25);
+
+  --text-normal-inactive: rgba(255,255,255,0.8);  
+  --text-muted-inactive: rgba(255,255,255,0.5);
+  --text-embossed: rgba(0,0,0,0.9);
+
+  --dropdown-color: rgba(20,20,20,1);
+
+  --modal-boost: rgba(0,0,0,0.7);
+
+  --background-modifier-hover: rgba(255,255,255,0.05);
+  --interactive-hover: rgba(255,255,255,0.01);
+  --interactive-normal: rgba(0,0,0,0.25);
+
+  --inactive-gradient-1: rgba(255,255,255,0.12);
+  --inactive-gradient-2: rgba(255,255,255,0.05);
+  --inactive-gradient-3: rgba(255,255,255,0);
+
+  --active-gradient-1: rgba(0,0,0,0.5);
+  --active-gradient-2: rgba(0,0,0,0.7);
+}
+.theme-light {
+  --glass-window: rgba(225,240,255,0.15);
+  --glass-modal: rgba(225,240,255,0.3);
+  --glass-menu: rgba(225,240,255,0.6);
+  
+  --glass-window-inactive: rgba(255,255,255,0.35);
+
+  --text-normal: rgba(0,0,0,1);
+  --text-muted: rgba(0,0,0,0.68);
+  --text-faint: rgba(0,0,0,0.25);
+
+  --text-normal-inactive: rgba(0,0,0,0.7);
+  --text-muted-inactive: rgba(0,0,0,0.4);
+  --text-embossed: rgba(0,0,0,0.8);
+
+  --dropdown-color: rgba(230,230,230,1);
+
+  --modal-boost: rgba(255,255,255,0.1);
+
+  --background-modifier-hover: rgba(255,255,255,0.12);
+  --interactive-hover: rgba(255,255,255,0.5);
+  --interactive-normal: rgba(255,255,255,0.35);
+
+  --inactive-gradient-1: rgba(255,255,255,0.45);
+  --inactive-gradient-2: rgba(255,255,255,0.3);
+  --inactive-gradient-3: rgba(255,255,255,0.15);
+
+  --active-gradient-1: rgba(255,255,255,0.8);
+  --active-gradient-2: rgba(255,255,255,0.5);
+}
+body.mod-macos.is-translucent.theme-light {
+  --modal-boost: rgba(255,255,255,0.7);
+}
+  /* base transparency */
+body.theme-dark,
+body.theme-light {
+  --color-base-00: transparent;
+  --background-primary: transparent;
+  --background-primary-alt: transparent;
+  --background-secondary: transparent;
+  --background-secondary-alt: transparent !important;
+  --workspace-background-translucent: transparent;
+  --background-modifier-border: transparent;
+    /* borders */
+  --divider-width: 0px !important;
+  --tab-divider-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-outline-color: transparent;
+  --border-bottom-color: transparent !important;
+}
+
+/* containers */
+  /* app */
+body:not(.is-mobile).obsidian-app::before {
+  content: "";
+  position: fixed;
+  inset: 0;  
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--glass-window);
+  backdrop-filter: var(--blur-window);
+  -webkit-backdrop-filter: var(--blur-window);
+}
+    /* mobile wallpaper blur */
+body.is-mobile.obsidian-app::before {
+  content: "";
+  position: fixed;
+  inset: 0;  
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--glass-window);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+  /* modal */
+body:not(.is-popout-window) .modal,
+.prompt,
+.hover-popover,
+[class*="suggestion-container"],
+      /* mobile */
+body:not(.is-phone) .workspace-drawer:is(
+  .mod-left,
+  .mod-right
+):not(.is-pinned) {
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.05),
+    0 10px 20px rgba(0,0,0,0.15),
+    0 20px 50px rgba(0,0,0,0.2),
+    0 0 80px rgba(0,0,0,0.1) !important;
+  transition: 
+    background-color 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+    /* shadows for desktop */
+body:not(.is-mobile) :is(
+  .modal,
+  .prompt,
+  .hover-popover,
+  [class*="suggestion-container"]
+) {
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+    /* compensate for blur filter */
+body.mod-macos.is-translucent :is(
+  .modal,
+  .prompt,
+  .hover-popover,
+  [class*="suggestion-container"]
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inherit;
+  background: var(--modal-boost);
+}
+    /* shadows for tablet */
+body.theme-dark.is-tablet .workspace-drawer:is(
+  .mod-left,
+  .mod-right
+):not(.is-pinned),             
+body.theme-dark.is-tablet .modal.modal.mod-settings {
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.05),
+    0 10px 20px rgba(0,0,0,0.4),
+    0 20px 50px rgba(0,0,0,0.6),
+    0 0 80px rgba(0,0,0,0.8) !important;
+}
+    /* slider fix */
+body [class="slider"] {
+  --slider-track-background: var(--text-faint);
+}
+  /* menu */
+body:not(.is-mobile) .menu,
+.notice,
+.tooltip {
+  background-color: var(--glass-menu) !important;
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  border: none;
+}	
+    /* error */
+.tooltip.mod-error {
+  background-color: var(--background-modifier-error) !important;
+  opacity: 0.8 !important;
+}
+      /* transparent menus */
+body:not(.is-mobile) :is(
+  .prompt-results,
+  .suggestion-container,
+  .suggestion-item
+) {
+  background-color: transparent;
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+body:not(.mod-macos).is-mobile .suggestion-container {
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+      /* tab options */
+body.is-phone :is(
+  .workspace-drawer:is(.mod-left, .mod-right)
+  .workspace-tab-header-inner,
+  .workspace-drawer-tab-options-list
+) {
+  background-color: transparent;
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+body:not(.is-phone) :is(
+  .workspace-drawer:is(
+    .mod-left,
+    .mod-right
+  ) 
+  .workspace-drawer-tab-options-list
+) {
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  background-color: var(--glass-menu);
+}
+        /* button overlap fix */
+.workspace-drawer.mod-right 
+.workspace-drawer-tab-options:not(.is-collapsed) ~ 
+.workspace-drawer-active-tab-content .nav-buttons-container {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+      /* search bar fix */
+body.is-tablet .workspace-drawer.mod-right [class="search-input-container"] {
+  margin-top: 64px;
+}
+      /* tab switcher */
+.mobile-tab-switcher {
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+.mobile-tab-preview,
+.mobile-tab-preview-embed {
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-window);
+  -webkit-backdrop-filter: var(--blur-window);
+}
+
+/* workspace */
+  /* inactive tabs */
+    /* titles */
+body:not(.is-mobile) .mod-stacked .workspace-tab-header .workspace-tab-header-inner-title {
+  color: var(--text-embossed);
+  filter: drop-shadow(-0.5px 0.5px 0px rgba(255,255,255,0.1));
+}
+    /* icons */
+body:not(.is-mobile) :is(
+  .mod-top-left-space .workspace-tab-header:not(.is-active) *,
+  .mod-stacked :is(
+    .workspace-tab-header,
+    .workspace-leaf
+  ):not(.mod-active)
+    svg
+) {	
+  stroke-width: 2.5px;
+  color: rgba(0,0,0,0.8);
+  filter: drop-shadow(-0.5px 0.5px 0px rgba(255,255,255,0.1));
+}
+    /* x button */
+.mod-stacked .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+  opacity: 0.7; 
+}
+.mod-stacked .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+}
+  /* notes */
+    /* title */
+.mod-stacked .workspace-leaf:not(.mod-active) :has(
+  .inline-title,
+    /* content */
+  .cm-content
+) {
+  color: var(--text-normal-inactive);
+}
+.mod-root .mod-stacked .workspace-leaf:not(.mod-active) .workspace-leaf-content {
+  --text-normal: var(--text-normal-inactive);
+  --text-muted: var(--text-muted-inactive);
+  --view-header-title-color: var(--text-normal-inactive);
+}
+      /* code and table fix */
+.mod-stacked .workspace-leaf:not(.mod-active) :is(
+  .cm-inline-code,
+  .HyperMD-codeblock,
+  .table-editor th,
+  .table-editor td
+) {
+  color: var(--text-muted-inactive);
+}
+      /* border fix */
+.cm-line hr {
+  --background-modifier-border: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border) !important;
+}
+      /* accent colors */
+.workspace-leaf:not(.mod-active) .cm-content :is(.cm-link, .cm-underline, .external-link, .internal-link) {
+  color: var(--link-color);
+  filter: opacity(0.6) saturate(0.7);
+}
+  /* stacked */
+    /* leaf */
+.mod-root .mod-stacked .workspace-leaf-content {
+  background: linear-gradient(
+    140deg,
+    var(--inactive-gradient-1) 0%,
+    var(--inactive-gradient-2) 90%,
+    var(--inactive-gradient-3) 100%);
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  transition: 
+    background-color 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+body.mod-macos.is-translucent.theme-dark .mod-root .mod-stacked .workspace-leaf-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inherit;
+  background: var(--glass-menu);
+}
+body.mod-macos.is-translucent.theme-light .mod-root .mod-stacked .workspace-leaf-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inherit;
+  background: var(--modal-boost);
+  opacity: 0.9;
+}
+      /* active */
+.mod-root .mod-stacked .workspace-leaf.mod-active:has(.workspace-leaf-content
+) {
+  background: linear-gradient(
+    140deg,
+    var(--active-gradient-1) 0%,
+    var(--active-gradient-2) 100%);
+  background-color: var(--glass-modal);
+  opacity: 0.8;
+  clip-path: inset(-100px -100px -100px 0px);
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.1),
+    0 10px 20px rgba(0,0,0,0.5),
+    0 20px 50px rgba(0,0,0,0.4),
+    0 0 80px rgba(0,0,0,0.8);
+}
+.theme-dark .mod-root .mod-stacked .workspace-leaf.mod-active:has(.workspace-leaf-content)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inherit;  
+  background: var(--modal-boost);
+}
+    /* spine */
+.mod-stacked .workspace-tab-header {
+  background-color: var(--glass-window-inactive) !important;
+  box-shadow: 
+    -5px 0 15px -5px rgba(0,0,0,0.1),
+    -6px 0 10px -4px rgba(0,0,0,0.2) !important;
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  border-radius: 4px 0 0 4px !important;
+  transition: 
+    background-color 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+body:not(.is-mobile) .mod-stacked .workspace-tab-header {
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+body.mod-macos.is-translucent .mod-stacked .workspace-tab-header-inner {
+  background-color: var(--glass-modal);
+}
+      /* active */
+.mod-stacked .workspace-tab-header:has(+ .workspace-leaf.mod-active) {
+  background-color: var(--glass-modal) !important;
+  clip-path: inset(-100px 0px -100px -100px);
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.1),
+    0 10px 20px rgba(0,0,0,0.3),
+    0 20px 50px rgba(0,0,0,0.2),
+    0 0 80px rgba(0,0,0,0.4) !important;
+}
+body.mod-macos.is-translucent.theme-light .mod-stacked .workspace-tab-header:has(
+  + .workspace-leaf.mod-active
+) .workspace-tab-header-inner {
+  background-color: var(--modal-boost) !important;
+}
+        /* title */
+.mod-stacked .workspace-tab-header:has(+ .workspace-leaf.mod-active) .workspace-tab-header-inner-title {
+  color: var(--text-normal);
+  filter: none;
+}
+        /* icons */
+.mod-stacked .workspace-tab-header:has(+ .workspace-leaf.mod-active)
+  svg {
+  color: var(--text-normal);
+  stroke-width: 2px;
+  filter: none;
+}
+
+/* interactive elements */
+  /* status bar */
+.status-bar {
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+}
+
+  /* input box */
+body:not(.is-mobile) :is(
+  textarea,
+  .multi-select-container,
+  input.metadata-input-text,
+  :is(.prompt-input, input
+  ):is(
+    [type='date'],
+    [type='datetime-local'],
+    [type='text'],
+    [type='search'],
+    [type='email'],
+    [type='password'],
+    [type='number']
+  )
+):not([type='color']) {
+  background-color: var(--glass-window);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  box-shadow: 
+    inset 0 4px 8px rgba(0,0,0,0.3),
+    inset 0 1px 3px rgba(0,0,0,0.2),
+    0 1px 1px rgba(255,255,255,0.1);
+  transition: 
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+    /* mobile */
+body.is-mobile :is(
+  textarea,
+  .multi-select-container,
+  input.metadata-input-text,
+  :is(
+    .prompt-input,
+    input
+  ):is(
+    [type='date'],
+    [type='datetime-local'],
+    [type='text'],
+    [type='search'],
+    [type='email'],
+    [type='password'],
+    [type='number'])
+):not([type='color']) {
+  --interactive-normal: transparent;
+  background-color: transparent;
+  backdrop-filter: var(--bright-overlay);
+  -webkit-backdrop-filter: var(--bright-overlay);
+  border-radius: 36px;
+  border: none;
+  box-shadow: none;
+}
+    /* focus */
+body:not(.is-mobile) :is(
+  textarea,
+  .multi-select-container,
+  input:is(
+    .metadata-input-text,
+    [type])
+) :is(
+  :active,
+  :focus,
+  :focus-visible
+) {
+  background-color: var(--glass-modal);
+  box-shadow: 
+    inset 0 5px 12px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.1);
+}
+  /* dropdown menu */
+.dropdown option {
+  background-color: var(--dropdown-color);
+}
+  /* mobile buttons */
+body.mod-ios .app-container .horizontal-main-container {
+  --interactive-normal: transparent !important;
+}
+    /* layering */
+      /* no contrast needed */
+body:not(.is-macos) .clickable-icon.workspace-drawer-header-icon,
+body:is(
+  .workspace-split.mod-root :is(.view-content *),
+  .workspace-drawer-header,
+  .modal-header
+) .clickable-icon {
+  background-image: none;
+  backdrop-filter: var(--bright-overlay);
+  -webkit-backdrop-filter: var(--bright-overlay);
+  border: none;
+  box-shadow: none;
+}
+      /* more contrast needed */
+.workspace-drawer-active-tab-content .nav-buttons-container .clickable-icon {
+  -webkit-backdrop-filter: var(--blur-window);
+  backdrop-filter: var(--blur-window);
+  background-color: var(--glass-menu);
+}
+body.is-tablet .workspace-drawer-active-tab-content .nav-buttons-container .clickable-icon {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2),
+    0 6px 6px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.1);
+}
+body.is-phone :is(
+  .workspace-split .clickable-icon:not(.view-content *),
+  .modal-close-button.mod-raised.clickable-icon,
+  .modal-header .clickable-icon
+) {
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  background-color: var(--glass-modal);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: var(--blur-modal);
+  border: none;
+  box-shadow: none;
+}
+.mobile-navbar {
+  backdrop-filter: var(--blur-window);
+  -webkit-backdrop-filter: var(--blur-window);
+  border: none;
+  box-shadow: none;
+}
+      /* extra contrast needed */
+.dropdown,
+:is(
+  .setting-item-control,
+  .modal-button-container,
+  .community-modal-button-container
+) button:not(
+  .mod-cta,
+  .mod-warning
+),
+.modal-container input:is(
+  [type='date'],
+  [type='datetime-local'],
+  [type='text'],
+  [type='search'],
+  [type='email'],
+  [type='password'],
+  [type='number']
+) {
+  background-color: var(--glass-window-inactive) !important;
+}
+  /* tables */
+.table-cell-wrapper {
+  background-color: var(--glass-window);
+  overflow: hidden;
+  border: 1px solid var(--glass-menu) !important;
+}
+body:not(.is-mobile) .table-cell-wrapper {
+  box-shadow: 
+    inset 0px 0px 15px 2px rgba(0,0,0,0.2),
+    inset 0px 0px 5px 1px rgba(0,0,0,0.4),
+    0 1px 1px rgba(255,255,255,0.1);
+}
+.table-editor th:first-child .table-cell-wrapper { 
+  border-top-left-radius: 4px; 
+}
+.table-editor th:last-child .table-cell-wrapper { 
+  border-top-right-radius: 4px; 
+}
+.table-editor tr:last-child td:first-child .table-cell-wrapper { 
+  border-bottom-left-radius: 4px; 
+}
+.table-editor tr:last-child td:last-child .table-cell-wrapper { 
+  border-bottom-right-radius: 4px; 
+}
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn {
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+  background-color: var(--glass-window);
+}
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
+  overflow: hidden;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--glass-window);
+}
+    /* embed */
+.markdown-preview-view table {
+  background-color: var(--glass-window);
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 
+    inset 0px 0px 15px 2px rgba(0,0,0,0.2),
+    inset 0px 0px 5px 1px rgba(0,0,0,0.4),
+    0 1px 1px rgba(255,255,255,0.1);
+}
+.markdown-preview-view th,
+.markdown-preview-view td {
+    border: 1px solid var(--glass-menu) !important;
+}
+
+/* specific elements */
+  /* base header */
+.bases-table-header-label {
+  color: var(--text-normal);
+  filter: drop-shadow(-0.5px 0.5px 0px rgba(255,255,255,0.1));
+}
+.bases-thead {
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  background-color: var(--glass-window);
+  width: calc(100% - 16px) !important; 
+  margin-left: 8px;
+  margin-right: 8px;
+  overflow-x: hidden;
+  box-shadow:
+    0 10px 20px rgba(0,0,0,0.2),
+    0 6px 6px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.theme-dark .bases-thead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inherit;
+  border-radius: 4px;
+  background: var(--glass-modal);
+}
+  /* canvas */
+.canvas-card-menu,
+.canvas-controls .canvas-control-group.mod-raised {
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  background-color: transparent;
+  box-shadow: 
+    0 1px 4px rgba(0,0,0,0.2),
+    0 0 0 1px rgba(0,0,0,0.01);
+}
+.canvas-node-container {
+  background-color: var(--glass-modal);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.5);
+  border-top: 0.1px solid rgba(255,255,255,0.2);
+  box-shadow: 
+    0 10px 20px rgba(0,0,0,0.5);
+}
+.canvas-node-placeholder::after {
+  background-color: transparent;
+}
+    /* embed */
+svg.canvas-minimap {
+  background-color: var(--glass-menu);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  box-shadow: 
+    inset 0 4px 10px rgba(0,0,0,0.4),
+    inset 0 1px 8px rgba(0,0,0,0.3),
+    0 1px 1px rgba(255,255,255,0.1);
+  border-radius: 4px;
+  transition: 
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+svg.canvas-minimap path {
+  stroke: var(--glass-window-inactive);
+}
+svg.canvas-minimap rect {
+  fill: var(--text-faint);
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}

@@ -125,7 +125,10 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/purple-aurora"><img src="../themes/purple-aurora/screenshot.png" alt="Purple Aurora" width="100%" loading="lazy"></a><br><a href="../themes/purple-aurora"><b>Purple Aurora</b></a></td>
+<td width="33%" valign="top"><a href="../themes/purple-mushroom-fantasy"><img src="../themes/purple-mushroom-fantasy/screenshot.png" alt="Purple Mushroom Fantasy" width="100%" loading="lazy"></a><br><a href="../themes/purple-mushroom-fantasy"><b>Purple Mushroom Fantasy</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/purple-owl"><img src="../themes/purple-owl/screenshot.png" alt="Purple Owl" width="100%" loading="lazy"></a><br><a href="../themes/purple-owl"><b>Purple Owl</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/pxld"><img src="../themes/pxld/screenshot.png" alt="Pxld" width="100%" loading="lazy"></a><br><a href="../themes/pxld"><b>Pxld</b></a></td>
 </tr>
 </table>

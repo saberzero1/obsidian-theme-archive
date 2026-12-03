@@ -129,44 +129,49 @@
 <td width="33%" valign="top"><a href="../themes/composer"><img src="../themes/composer/screenshot.png" alt="Composer" width="100%" loading="lazy"></a><br><a href="../themes/composer"><b>Composer</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/connect-da-dots"><img src="../themes/connect-da-dots/screenshot.png" alt="Connect Da Dots" width="100%" loading="lazy"></a><br><a href="../themes/connect-da-dots"><b>Connect Da Dots</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/consolas"><img src="../themes/consolas/screenshot.png" alt="Consolas" width="100%" loading="lazy"></a><br><a href="../themes/consolas"><b>Consolas</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/contemporary"><img src="../themes/contemporary/screenshot.png" alt="Contemporary" width="100%" loading="lazy"></a><br><a href="../themes/contemporary"><b>Contemporary</b></a></td>
-<td width="33%" valign="top"><a href="../themes/copper-rose"><img src="../themes/copper-rose/screenshot.png" alt="Copper Rose" width="100%" loading="lazy"></a><br><a href="../themes/copper-rose"><b>Copper Rose</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/copper-rose"><img src="../themes/copper-rose/screenshot.png" alt="Copper Rose" width="100%" loading="lazy"></a><br><a href="../themes/copper-rose"><b>Copper Rose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cordyceps"><img src="../themes/cordyceps/screenshot.png" alt="Cordyceps" width="100%" loading="lazy"></a><br><a href="../themes/cordyceps"><b>Cordyceps</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cortex"><img src="../themes/cortex/screenshot.png" alt="Cortex" width="100%" loading="lazy"></a><br><a href="../themes/cortex"><b>Cortex</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cosmic"><img src="../themes/cosmic/screenshot.png" alt="Cosmic" width="100%" loading="lazy"></a><br><a href="../themes/cosmic"><b>Cosmic</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/cosmic"><img src="../themes/cosmic/screenshot.png" alt="Cosmic" width="100%" loading="lazy"></a><br><a href="../themes/cosmic"><b>Cosmic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cosmic-events"><img src="../themes/cosmic-events/screenshot.png" alt="Cosmic Events" width="100%" loading="lazy"></a><br><a href="../themes/cosmic-events"><b>Cosmic Events</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cosmical"><img src="../themes/cosmical/screenshot.png" alt="Cosmical" width="100%" loading="lazy"></a><br><a href="../themes/cosmical"><b>Cosmical</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/cosmos"><img src="../themes/cosmos/screenshot.png" alt="Cosmos" width="100%" loading="lazy"></a><br><a href="../themes/cosmos"><b>Cosmos</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/cosmos"><img src="../themes/cosmos/screenshot.png" alt="Cosmos" width="100%" loading="lazy"></a><br><a href="../themes/cosmos"><b>Cosmos</b></a></td>
 <td width="33%" valign="top"><a href="../themes/countryside-dark-claude"><img src="../themes/countryside-dark-claude/screenshot.png" alt="Countryside-Dark-Claude" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-claude"><b>Countryside-Dark-Claude</b></a></td>
 <td width="33%" valign="top"><a href="../themes/countryside-dark-grok"><img src="../themes/countryside-dark-grok/screenshot.png" alt="Countryside-Dark-Grok" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-grok"><b>Countryside-Dark-Grok</b></a></td>
-<td width="33%" valign="top"><a href="../themes/covert"><img src="../themes/covert/screenshot.jpg" alt="Covert" width="100%" loading="lazy"></a><br><a href="../themes/covert"><b>Covert</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/covert"><img src="../themes/covert/screenshot.jpg" alt="Covert" width="100%" loading="lazy"></a><br><a href="../themes/covert"><b>Covert</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cozy-journal"><img src="../themes/cozy-journal/screenshot.png" alt="Cozy Journal" width="100%" loading="lazy"></a><br><a href="../themes/cozy-journal"><b>Cozy Journal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cranky-goblin"><img src="../themes/cranky-goblin/screenshot.jpg" alt="cranky goblin" width="100%" loading="lazy"></a><br><a href="../themes/cranky-goblin"><b>cranky goblin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/creature"><img src="../themes/creature/screenshot.png" alt="Creature" width="100%" loading="lazy"></a><br><a href="../themes/creature"><b>Creature</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/creature"><img src="../themes/creature/screenshot.png" alt="Creature" width="100%" loading="lazy"></a><br><a href="../themes/creature"><b>Creature</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/creme-brulee"><img src="../themes/creme-brulee/screenshot.png" alt="Creme brulee" width="100%" loading="lazy"></a><br><a href="../themes/creme-brulee"><b>Creme brulee</b></a></td>
 <td width="33%" valign="top"><a href="../themes/crestfall"><img src="../themes/crestfall/screenshot.png" alt="Crestfall" width="100%" loading="lazy"></a><br><a href="../themes/crestfall"><b>Crestfall</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cupertino"><img src="../themes/cupertino/screenshot.png" alt="Cupertino" width="100%" loading="lazy"></a><br><a href="../themes/cupertino"><b>Cupertino</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/cupertino"><img src="../themes/cupertino/screenshot.png" alt="Cupertino" width="100%" loading="lazy"></a><br><a href="../themes/cupertino"><b>Cupertino</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cupertino-soft"><img src="../themes/cupertino-soft/screenshot.png" alt="Cupertino Soft" width="100%" loading="lazy"></a><br><a href="../themes/cupertino-soft"><b>Cupertino Soft</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/curiosity"><img src="../themes/curiosity/screenshot.png" alt="Curiosity" width="100%" loading="lazy"></a><br><a href="../themes/curiosity"><b>Curiosity</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyber"><img src="../themes/cyber/screenshot.png" alt="Cyber" width="100%" loading="lazy"></a><br><a href="../themes/cyber"><b>Cyber</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyber-glow"><img src="../themes/cyber-glow/screenshot.png" alt="Cyber Glow" width="100%" loading="lazy"></a><br><a href="../themes/cyber-glow"><b>Cyber Glow</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cyber-glow"><img src="../themes/cyber-glow/screenshot.png" alt="Cyber Glow" width="100%" loading="lazy"></a><br><a href="../themes/cyber-glow"><b>Cyber Glow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberdynalsynth"><img src="../themes/cyberdynalsynth/screenshot.png" alt="CyberDynalSynth" width="100%" loading="lazy"></a><br><a href="../themes/cyberdynalsynth"><b>CyberDynalSynth</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/cyberglow"><img src="../themes/cyberglow/screenshot.png" alt="CyberGlow" width="100%" loading="lazy"></a><br><a href="../themes/cyberglow"><b>CyberGlow</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cybertron"><img src="../themes/cybertron/screenshot.png" alt="Cybertron" width="100%" loading="lazy"></a><br><a href="../themes/cybertron"><b>Cybertron</b></a></td>

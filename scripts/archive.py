@@ -610,6 +610,7 @@ def build_registry(repo: Path) -> None:
     # this run could read it (obsidian-releases' last revision otherwise).
     # Its entries also carry the listing on past obsidian-releases.
     dstate = read_json(DIRECTORY_FILE, {})
+    unlisted: dict[str, dict] = {}
     now_idx = (len(commits), "directory")
     if dstate.get("list_ok") and dstate.get("list"):
         head_repos = set()
@@ -693,6 +694,24 @@ def build_registry(repo: Path) -> None:
             uf.union(ra, rb)
             group_listed[ra] |= group_listed.pop(rb)
 
+    # Themes submitted to the directory that never became installable (a
+    # failed release scan, no matching release, or withdrawn before listing).
+    # Never listed, so never merged with a listed theme by name.
+    for key, d in dstate.get("submitted", {}).items():
+        rkey = "r:" + key
+        if rkey in entries:
+            continue
+        uf.find(rkey)
+        listed_at[rkey] = {(len(commits), "submitted:" + key)}
+        entries[rkey] = {
+            "repo": d["repo"], "names": [d["name"]],
+            "authors": [d["author"]] if d.get("author") else [], "branches": [],
+            "first_listed": d["submitted"], "last_listed": d["submitted"],
+            "modes": d.get("modes") or [], "source": "directory-submitted",
+            **({"screenshot": d["screenshot"]} if d.get("screenshot") else {}),
+        }
+        unlisted[rkey] = d
+
     # Group repos into themes; attach each name to the repo that held it last.
     groups: dict[str, dict] = {}
     for rkey, info in entries.items():
@@ -713,6 +732,7 @@ def build_registry(repo: Path) -> None:
 
     themes: dict[str, dict] = {}
     pending = []
+    themes_unlisted: list[dict] = []
     for root, g in groups.items():
         repos = sorted(g["repos"], key=lambda r: r["first_listed"])
         names: list[str] = []
@@ -742,6 +762,21 @@ def build_registry(repo: Path) -> None:
         }
         if rem and not theme["listed"]:
             theme["removed"] = rem
+        if all("r:" + r["repo"].lower() in unlisted for r in repos):
+            d = unlisted["r:" + repos[-1]["repo"].lower()]
+            for r in repos:
+                r.pop("first_listed", None)
+                r.pop("last_listed", None)
+            theme.pop("first_listed", None)
+            theme.pop("last_listed", None)
+            theme.pop("removed", None)
+            theme["unlisted"] = {
+                "submitted": d["submitted"],
+                "directory_status": d["directory_status"],
+                "why": d["why_unlisted"],
+            }
+            themes_unlisted.append(theme)
+            continue
         # `last_listed` is only meaningful once something is delisted; for
         # listed entries it would change with every obsidian-releases commit.
         for r in repos:
@@ -764,8 +799,17 @@ def build_registry(repo: Path) -> None:
         else:
             pending.append(theme)
 
+    # Unlisted themes keep their id by repository only (never by name, which a
+    # listed theme may share); the rest get ids after the listed ones.
+    for theme in themes_unlisted:
+        tid = next((old_by_key[k] for r in theme["repos"] if (k := "r:" + r["repo"].lower()) in old_by_key), None)
+        if tid and tid not in themes:
+            themes[tid] = theme
+        else:
+            pending.append(theme)
+
     # Assign ids to new themes: slug of the newest name, disambiguated by owner.
-    for theme in sorted(pending, key=lambda t: t["first_listed"]):
+    for theme in sorted(pending, key=lambda t: t.get("first_listed") or t["unlisted"]["submitted"]):
         base = slugify(theme["name"])
         tid = base
         if tid in themes:
@@ -924,9 +968,15 @@ class Archive:
         if source["type"] == "vault":
             # The copy shared by more vaults is the more trustworthy one.
             return source.get("copies", 0) > cur_src.get("copies", 0)
+        if source["type"] == "release":
+            # Releases are immutable, so normally the first one seen stays. But a
+            # release tagged with this version beats one that only claimed it
+            # through an un-bumped manifest.json.
+            version = current.get("version", "")
+            return tag_version(source.get("tag", "")) == version != tag_version(cur_src.get("tag", ""))
         return False
 
-    def store(self, tid: str, version: str, source: dict, files: dict[str, bytes]) -> bool:
+    def store(self, tid: str, version: str, source: dict, files: dict[str, bytes], force: bool = False) -> bool:
         skipped = {k: len(v) for k, v in files.items() if len(v) > FILE_MAX_BYTES}
         if skipped:
             files = {k: v for k, v in files.items() if k not in skipped}
@@ -937,7 +987,9 @@ class Archive:
         version_dir = THEMES_DIR / tid / version
         with self.lock:
             current = self.existing(tid, version)
-            if not self.should_write(current, source, files):
+            if force and current and current.get("files") != {k: sha256(v) for k, v in files.items()}:
+                pass
+            elif not self.should_write(current, source, files):
                 return False
             label = f"{tid}/{version}"
             (self.updated if current else self.added).append(label)
@@ -1416,7 +1468,8 @@ def archive_repo_releases(repo_dir: Path, tid: str, repo: str, gh: GitHub, archi
         return 0
     reader = BlobReader(repo_dir)
     count = 0
-    for rel in releases:
+    candidates = []
+    for rel in sorted(releases, key=lambda r: r.get("published_at") or r.get("created_at") or ""):
         if rel.get("draft"):
             continue
         assets = {a["name"]: a for a in rel.get("assets", []) if a.get("name") in TRACKED_FILES}
@@ -1439,17 +1492,48 @@ def archive_repo_releases(repo_dir: Path, tid: str, repo: str, gh: GitHub, archi
         version = manifest_version(files.get("manifest.json")) or safe_version(tag)
         if not version:
             continue
-        source = {
-            "type": "release",
-            "repo": repo,
-            "tag": tag,
-            "release": rel.get("html_url"),
-            "date": rel.get("published_at") or rel.get("created_at"),
-        }
-        if archive.store(tid, version, source, files):
-            count += 1
+        candidates.append((version, tag, rel, files))
     reader.close()
+
+    # Authors sometimes publish several releases without bumping manifest.json,
+    # so they'd all claim one version. The release tagged with that version
+    # (else the oldest) keeps it; the others are stored under their own tag.
+    by_version: dict[str, list] = {}
+    for c in candidates:
+        by_version.setdefault(c[0], []).append(c)
+    for version, group in by_version.items():
+        keeper = next((c for c in group if tag_version(c[1]) == version), group[0])
+        for c in group:
+            _, tag, rel, files = c
+            name = version
+            source = {
+                "type": "release",
+                "repo": repo,
+                "tag": tag,
+                "release": rel.get("html_url"),
+                "date": rel.get("published_at") or rel.get("created_at"),
+            }
+            force = False
+            if c is not keeper:
+                name = tag_version(tag)
+                if not name or name == version or name in by_version:
+                    continue
+                source["manifest_version"] = version
+            else:
+                # Correct an earlier run that let another release of this group
+                # take the version.
+                cur = (archive.existing(tid, version) or {}).get("source", {})
+                force = (cur.get("type") == "release" and cur.get("repo", "").lower() == repo.lower()
+                         and cur.get("tag") != tag and any(o[1] == cur.get("tag") for o in group))
+            if archive.store(tid, name, source, files, force=force):
+                count += 1
     return count
+
+
+def tag_version(tag: str) -> str | None:
+    """A release tag as a version ("v1.2.0" -> "1.2.0"), or None if it isn't one."""
+    t = re.sub(r"^[vV]\.?(?=\d)", "", tag or "")
+    return safe_version(t) if re.fullmatch(r"\d+(\.\d+)+([-+][0-9A-Za-z.-]+)?", t) else None
 
 
 def ls_remote_hash(url: str) -> str | None:
@@ -1709,12 +1793,7 @@ def cmd_index(_args=None) -> None:
         versions = sorted((p.name for p in d.iterdir() if p.is_dir()), key=version_key) if d.exists() else []
         total_versions += len(versions)
         repo = t["repos"][-1]["repo"]
-        if t["listed"]:
-            status = "listed"
-        elif t.get("removed"):
-            status = "removed"
-        else:
-            status = "delisted"
+        status = theme_status(t)
         if state.get(repo.lower(), {}).get("status") == "unavailable":
             status += ", repo gone"
         latest = versions[-1] if versions else "—"
@@ -1744,6 +1823,8 @@ def cmd_index(_args=None) -> None:
 def theme_status(t: dict) -> str:
     if t["listed"]:
         return "listed"
+    if t.get("unlisted"):
+        return "unlisted"  # submitted to the directory, never installable
     return "removed" if t.get("removed") else "delisted"
 
 
@@ -1851,6 +1932,7 @@ def write_api_index(registry: dict, state: dict) -> None:
             "modes": latest_repo.get("modes") or [],
             "screenshot": theme_screenshot(tid),
             "previews": theme_previews(tid),
+            "unlisted": {k: t["unlisted"][k] for k in ("submitted", "why")} if t.get("unlisted") else None,
             "first_listed": t.get("first_listed"),
             "last_listed": t.get("last_listed"),
             "versions": versions,

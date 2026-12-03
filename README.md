@@ -64,7 +64,8 @@ this one file describes everything; individual files are then fetched from
       "author": "…",
       "repo": "owner/name",          // latest repository
       "repos": ["…"],                // every repository, oldest first
-      "status": "listed",            // listed | delisted | removed
+      "status": "listed",            // listed | delisted | removed | unlisted
+      "unlisted": {"submitted": "…", "why": "…"},  // only for unlisted themes (see below)
       "repo_gone": false,
       "modes": ["dark", "light"],
       "screenshot": "screenshot.png",  // in themes/<id>/, if any
@@ -110,7 +111,7 @@ themes would get the same slug, the later one gets the owner appended
 
 | Version directory | Meaning |
 | --- | --- |
-| `1.2.3` | The `version` from `manifest.json`. |
+| `1.2.3` | The `version` from `manifest.json`. When several releases carry the same manifest version (the author didn't bump it), the release tagged with that version keeps it, or else the oldest; the others are stored under their tag, and their `archive.json` records the `manifest_version` they claimed. |
 | `legacy-YYYYMMDD` | Before the theme had a `manifest.json`, Obsidian installed whatever was on the default branch. These are the last state of each day. |
 | `quartz-<hash>` | An unversioned snapshot imported from quartz-themes that matches nothing else in the archive. |
 | `jsdelivr-<hash>` | An unversioned file jsDelivr cached from a deleted repository's default branch. |
@@ -221,6 +222,45 @@ unless you pass `--retry`.
 export GITHUB_TOKEN=$(gh auth token) SWH_TOKEN="$(cat ~/.config/swh/token)"
 python3 scripts/recover.py
 ```
+
+### Submitted but never listed
+
+Some themes were submitted to the community directory but never became
+installable, so they never appeared in any theme list. These are archived
+too, with status `unlisted` and an `unlisted` record in the registry saying
+when they were submitted and why they weren't listed:
+
+- the release scan reported errors: a manifest name that didn't match the
+  listing, a missing screenshot or release file, a stylesheet over 5 MB, or
+  remote resources,
+- no release matched the version in `manifest.json`,
+- or the submission was archived before it was ever listed (by its author,
+  or automatically when the repository disappeared).
+
+They come from a copy of the directory's database (13 October 2026), which
+is kept in `state/directory.json` under `submitted`. Drafts that were never
+submitted are not included, and neither are entries banned as unapproved
+copies of someone else's theme. Unlisted themes are never merged with a
+listed theme that has the same name; one with a clashing id gets the owner
+appended.
+
+### Known missing releases
+
+A copy of the community directory's database (13 October 2026) lists every
+release it had ingested: version, tag, commit and the sha256 of each release
+file. Matching it against the archive found releases the archive lacked:
+
+- Releases the author later deleted, from repositories that still exist.
+  GitHub still served most of them, either as the release files themselves
+  or as the commit by its hash.
+- Releases from repositories that are gone, recovered from Software Heritage
+  by commit hash, which finds commits wherever they were archived.
+
+Recovered versions record `found_via` in their `archive.json`, and
+`release_digest_verified` when the file matches the digest the directory
+recorded. Releases that no source has yet are listed in
+[`state/missing-releases.json`](state/missing-releases.json) with their tags,
+commits and digests, so a copy found later can be checked against them.
 
 ### Copies in public vaults
 

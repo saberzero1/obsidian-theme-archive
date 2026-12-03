@@ -9,8 +9,11 @@
 <td width="33%" valign="top"><a href="../themes/quest-journal"><img src="../themes/quest-journal/screenshot.png" alt="Quest Journal" width="100%" loading="lazy"></a><br><a href="../themes/quest-journal"><b>Quest Journal</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/quiet-night"><img src="../themes/quiet-night/screenshot.png" alt="Quiet Night" width="100%" loading="lazy"></a><br><a href="../themes/quiet-night"><b>Quiet Night</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/quiet-paper"><img src="../themes/quiet-paper/screenshot.png" alt="Quiet Paper" width="100%" loading="lazy"></a><br><a href="../themes/quiet-paper"><b>Quiet Paper</b></a></td>
 <td width="33%" valign="top"><a href="../themes/quietus"><img src="../themes/quietus/screenshot.png" alt="Quietus" width="100%" loading="lazy"></a><br><a href="../themes/quietus"><b>Quietus</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/quillcode"><img src="../themes/quillcode/screenshot.png" alt="Quillcode" width="100%" loading="lazy"></a><br><a href="../themes/quillcode"><b>Quillcode</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>

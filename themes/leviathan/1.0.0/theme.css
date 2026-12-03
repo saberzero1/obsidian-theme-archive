@@ -1,0 +1,1464 @@
+/* =========================================================================
+   LEVIATHAN — A deep-sea PDA terminal theme for Obsidian
+   Inspired by Subnautica's Altera-tech research interfaces.
+   Source design: Stitch export "Subsurface Terminal" (see design/)
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+/* -------------------------------------------------------------------------
+   1. DESIGN TOKENS — sourced 1:1 from design/stitch-mockups/.../DESIGN.md
+   ------------------------------------------------------------------------- */
+
+.theme-dark {
+  /* Surfaces */
+  --lev-surface:                  #111318;
+  --lev-surface-dim:              #111318;
+  --lev-surface-bright:           #37393e;
+  --lev-surface-container-lowest: #0c0e12;
+  --lev-surface-container-low:    #1a1c20;
+  --lev-surface-container:        #1e2024;
+  --lev-surface-container-high:   #282a2e;
+  --lev-surface-container-highest:#333539;
+  --lev-surface-variant:          #333539;
+
+  /* Text */
+  --lev-on-surface:               #e2e2e8;
+  --lev-on-surface-variant:       #bbc9cf;
+  --lev-outline:                  #859399;
+  --lev-outline-variant:          #3c494e;
+
+  /* Bioluminescent primary (cyan) */
+  --lev-primary:                  #a4e6ff;
+  --lev-primary-fixed:            #b7eaff;
+  --lev-primary-fixed-dim:        #4cd6ff;
+  --lev-primary-container:        #00d1ff;
+  --lev-on-primary:               #003543;
+  --lev-on-primary-container:     #00566a;
+
+  /* Seafoam secondary */
+  --lev-secondary:                #daffeb;
+  --lev-secondary-container:      #00f7b6;
+  --lev-secondary-fixed:          #3dffbf;
+  --lev-secondary-fixed-dim:      #00e1a6;
+  --lev-on-secondary:             #003827;
+
+  /* Warning orange tertiary */
+  --lev-tertiary:                 #ffd3b4;
+  --lev-tertiary-container:       #ffae6d;
+  --lev-tertiary-fixed-dim:       #ffb77f;
+  --lev-on-tertiary:              #4e2600;
+
+  /* Error / critical */
+  --lev-error:                    #ffb4ab;
+  --lev-error-container:          #93000a;
+  --lev-on-error-container:       #ffdad6;
+
+  /* Effect tuning (override-friendly for future Style Settings plugin) */
+  --lev-glow-strength:            0.4;
+  --lev-scanline-opacity:         0.08;
+  --lev-blur-amount:              16px;
+  --lev-radar-sweep-duration:     8s;
+}
+
+/* -------------------------------------------------------------------------
+   2. MAP DESIGN TOKENS → OBSIDIAN'S BUILT-IN CSS VARIABLES (dark)
+   ------------------------------------------------------------------------- */
+
+.theme-dark {
+  /* Base color scale (Obsidian uses --color-base-* throughout) */
+  --color-base-00:                var(--lev-surface);
+  --color-base-05:                var(--lev-surface-container-lowest);
+  --color-base-10:                var(--lev-surface-container-low);
+  --color-base-20:                var(--lev-surface-container);
+  --color-base-25:                var(--lev-surface-container-high);
+  --color-base-30:                var(--lev-surface-container-highest);
+  --color-base-35:                var(--lev-surface-bright);
+  --color-base-40:                var(--lev-outline-variant);
+  --color-base-50:                var(--lev-outline);
+  --color-base-60:                #9ba9af;
+  --color-base-70:                var(--lev-on-surface-variant);
+  --color-base-100:               var(--lev-on-surface);
+
+  /* Backgrounds */
+  --background-primary:           var(--lev-surface);
+  --background-primary-alt:       var(--lev-surface-container-low);
+  --background-secondary:         var(--lev-surface-container);
+  --background-secondary-alt:     var(--lev-surface-container-high);
+  --background-modifier-hover:    rgba(164, 230, 255, 0.06);
+  --background-modifier-active-hover: rgba(164, 230, 255, 0.12);
+  --background-modifier-border:   rgba(255, 255, 255, 0.06);
+  --background-modifier-border-hover: rgba(164, 230, 255, 0.25);
+  --background-modifier-border-focus: var(--lev-primary);
+  --background-modifier-form-field: var(--lev-surface-container-high);
+  --background-modifier-form-field-highlighted: var(--lev-surface-container-highest);
+  --background-modifier-success:  rgba(0, 247, 182, 0.15);
+  --background-modifier-error:    rgba(255, 180, 171, 0.15);
+  --background-modifier-error-hover: rgba(255, 180, 171, 0.25);
+  --background-modifier-cover:    rgba(12, 14, 18, 0.78);
+  --background-modifier-message:  var(--lev-surface-container);
+
+  /* Text */
+  --text-normal:                  var(--lev-on-surface);
+  --text-muted:                   var(--lev-on-surface-variant);
+  --text-faint:                   var(--lev-outline);
+  --text-on-accent:               var(--lev-on-primary);
+  --text-accent:                  var(--lev-primary);
+  --text-accent-hover:            var(--lev-primary-fixed-dim);
+  --text-error:                   var(--lev-error);
+  --text-success:                 var(--lev-secondary-fixed);
+  --text-warning:                 var(--lev-tertiary-container);
+  --text-selection:               rgba(164, 230, 255, 0.30);
+  --text-highlight-bg:            rgba(255, 174, 109, 0.25);
+  --text-highlight-fg:            var(--lev-tertiary);
+
+  /* Interactive */
+  --interactive-normal:           var(--lev-surface-container-high);
+  --interactive-hover:            var(--lev-surface-bright);
+  --interactive-accent:           var(--lev-primary-container);
+  --interactive-accent-hover:     var(--lev-primary-fixed-dim);
+
+  /* Borders & radii */
+  --radius-s:                     4px;
+  --radius-m:                     8px;
+  --radius-l:                     12px;
+  --radius-xl:                    16px;
+  --divider-color:                rgba(255, 255, 255, 0.05);
+
+  /* Fonts */
+  --font-text-theme:              'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-interface-theme:         'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-monospace-theme:         'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+  --font-text-size:               16px;
+  --font-smallest:                10px;
+  --font-smaller:                 12px;
+  --font-small:                   13px;
+  --font-ui-smaller:              12px;
+  --font-ui-small:                13px;
+  --font-ui-medium:               14px;
+  --font-ui-large:                16px;
+  --line-height-normal:           1.6;
+  --line-height-tight:            1.3;
+
+  /* Headings */
+  --h1-color:                     var(--lev-primary-fixed);
+  --h2-color:                     var(--lev-primary);
+  --h3-color:                     var(--lev-primary-fixed-dim);
+  --h4-color:                     var(--lev-secondary-fixed);
+  --h5-color:                     var(--lev-tertiary-container);
+  --h6-color:                     var(--lev-on-surface-variant);
+  --h1-weight:                    700;
+  --h2-weight:                    600;
+  --h3-weight:                    600;
+  --h1-size:                      2em;
+  --h2-size:                      1.5em;
+  --h3-size:                      1.25em;
+  --heading-formatting:           var(--lev-outline-variant);
+
+  /* Tags & links */
+  --tag-color:                    var(--lev-primary);
+  --tag-background:               rgba(164, 230, 255, 0.08);
+  --tag-background-hover:         rgba(164, 230, 255, 0.18);
+  --tag-border-color:             rgba(164, 230, 255, 0.30);
+  --tag-border-width:             1px;
+  --tag-padding-x:                10px;
+  --tag-padding-y:                3px;
+  --tag-radius:                   999px;
+  --link-color:                   var(--lev-primary);
+  --link-color-hover:             var(--lev-primary-fixed-dim);
+  --link-decoration:              none;
+  --link-decoration-hover:        underline;
+  --link-external-color:          var(--lev-secondary-fixed);
+  --link-external-decoration:     none;
+  --link-unresolved-color:        var(--lev-tertiary-container);
+  --link-unresolved-opacity:      0.8;
+  --link-unresolved-filter:       none;
+  --link-unresolved-decoration-style: dashed;
+
+  /* Code */
+  --code-background:              var(--lev-surface-container-highest);
+  --code-normal:                  var(--lev-on-surface);
+  --code-comment:                 var(--lev-outline);
+  --code-function:                var(--lev-primary);
+  --code-important:               var(--lev-tertiary-container);
+  --code-keyword:                 var(--lev-primary-fixed-dim);
+  --code-operator:                var(--lev-on-surface-variant);
+  --code-property:                var(--lev-secondary-fixed-dim);
+  --code-punctuation:             var(--lev-on-surface-variant);
+  --code-string:                  var(--lev-secondary-container);
+  --code-tag:                     var(--lev-primary);
+  --code-value:                   var(--lev-tertiary-container);
+  --code-size:                    0.92em;
+  --code-radius:                  6px;
+  --code-white-space:             pre;
+
+  /* Syntax accent colors (used in callouts, mermaid, etc.) */
+  --color-red:                    var(--lev-error);
+  --color-orange:                 var(--lev-tertiary-container);
+  --color-yellow:                 var(--lev-tertiary);
+  --color-green:                  var(--lev-secondary-fixed);
+  --color-cyan:                   var(--lev-primary);
+  --color-blue:                   var(--lev-primary-fixed-dim);
+  --color-purple:                 #d0a3ff;
+  --color-pink:                   #ffa3d8;
+
+  --color-red-rgb:                255, 180, 171;
+  --color-orange-rgb:             255, 174, 109;
+  --color-yellow-rgb:             255, 211, 180;
+  --color-green-rgb:              61, 255, 191;
+  --color-cyan-rgb:               164, 230, 255;
+  --color-blue-rgb:               76, 214, 255;
+  --color-purple-rgb:             208, 163, 255;
+  --color-pink-rgb:               255, 163, 216;
+
+  /* Tabs */
+  --tab-background-active:        var(--lev-surface-container);
+  --tab-text-color:               var(--lev-on-surface-variant);
+  --tab-text-color-focused-active: var(--lev-primary);
+  --tab-text-color-focused-active-current: var(--lev-primary);
+  --tab-outline-color:            transparent;
+  --tab-curve:                    8px;
+  --tab-radius-active:            8px 8px 0 0;
+
+  /* Modal */
+  --modal-background:             rgba(30, 32, 36, 0.92);
+  --modal-border-color:           rgba(164, 230, 255, 0.20);
+  --modal-radius:                 12px;
+  --prompt-input-height:          44px;
+  --prompt-border-width:          1px;
+  --prompt-border-color:          rgba(164, 230, 255, 0.30);
+
+  /* Graph view */
+  --graph-line:                   rgba(164, 230, 255, 0.35);
+  --graph-node:                   var(--lev-primary-fixed-dim);
+  --graph-node-tag:               var(--lev-tertiary-container);
+  --graph-node-attachment:        var(--lev-secondary-fixed-dim);
+  --graph-node-unresolved:        var(--lev-outline);
+  --graph-node-focused:           var(--lev-primary);
+  --graph-text:                   var(--lev-on-surface);
+
+  /* Scrollbar */
+  --scrollbar-active-thumb-bg:    rgba(164, 230, 255, 0.55);
+  --scrollbar-bg:                 transparent;
+  --scrollbar-thumb-bg:           rgba(164, 230, 255, 0.18);
+
+  /* Misc */
+  --hr-color:                     var(--lev-outline-variant);
+  --hr-thickness:                 1px;
+  --checkbox-color:               var(--lev-primary);
+  --checkbox-color-hover:         var(--lev-primary-fixed-dim);
+  --checkbox-border-color:        var(--lev-outline);
+  --checkbox-border-color-hover:  var(--lev-primary);
+  --checkbox-radius:              2px;
+  --table-header-background:      var(--lev-surface-container);
+  --table-row-background-hover:   rgba(164, 230, 255, 0.04);
+  --table-border-color:           var(--lev-outline-variant);
+  --table-cell-vertical-alignment: top;
+
+  /* Callouts use --callout-color (rgb) — covered by --color-*-rgb above */
+  --blockquote-background-color:  rgba(164, 230, 255, 0.04);
+  --blockquote-border-color:      var(--lev-primary-fixed-dim);
+  --blockquote-border-thickness:  3px;
+  --blockquote-color:             var(--lev-on-surface);
+  --blockquote-font-style:        normal;
+}
+
+/* -------------------------------------------------------------------------
+   3. LIGHT MODE — functional fallback (theme is dark-first).
+   ------------------------------------------------------------------------- */
+
+.theme-light {
+  --lev-surface:                  #f4f8fb;
+  --lev-on-surface:                #0e1418;
+  --lev-on-surface-variant:        #364045;
+  --lev-outline:                   #5e6a70;
+  --lev-outline-variant:           #c4d0d5;
+  --lev-primary:                   #006d83;
+  --lev-primary-fixed-dim:         #0093b3;
+  --lev-primary-container:         #00b4d8;
+
+  --color-base-00:                 #ffffff;
+  --color-base-05:                 #f0f4f7;
+  --color-base-10:                 #e6edf0;
+  --color-base-20:                 #dde6ea;
+  --color-base-25:                 #d2dde2;
+  --color-base-30:                 #c4d0d5;
+  --color-base-35:                 #b3c2c8;
+  --color-base-40:                 #95a4aa;
+  --color-base-50:                 #5e6a70;
+  --color-base-70:                 #364045;
+  --color-base-100:                #0e1418;
+
+  --background-primary:            var(--color-base-00);
+  --background-primary-alt:        var(--color-base-05);
+  --background-secondary:          var(--color-base-10);
+  --background-secondary-alt:      var(--color-base-20);
+  --background-modifier-border:    rgba(0, 0, 0, 0.08);
+  --background-modifier-hover:     rgba(0, 109, 131, 0.06);
+
+  --text-normal:                   var(--lev-on-surface);
+  --text-muted:                    var(--lev-on-surface-variant);
+  --text-faint:                    var(--lev-outline);
+  --text-accent:                   var(--lev-primary);
+  --text-accent-hover:             var(--lev-primary-fixed-dim);
+  --text-on-accent:                #ffffff;
+
+  --interactive-accent:            var(--lev-primary-container);
+  --interactive-accent-hover:      var(--lev-primary-fixed-dim);
+
+  --h1-color:                      var(--lev-primary);
+  --h2-color:                      var(--lev-primary);
+  --h3-color:                      var(--lev-primary-fixed-dim);
+
+  --code-background:               #eef3f6;
+  --link-color:                    var(--lev-primary);
+
+  --tag-color:                     var(--lev-primary);
+  --tag-background:                rgba(0, 109, 131, 0.08);
+  --tag-border-color:              rgba(0, 109, 131, 0.30);
+
+  --lev-scanline-opacity:          0.03;
+  --lev-glow-strength:             0.15;
+}
+
+/* -------------------------------------------------------------------------
+   4. BODY / GLOBAL — scanline overlay & atmospheric backdrop
+   ------------------------------------------------------------------------- */
+
+body {
+  font-family: var(--font-text-theme);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle scanline overlay — pointer-events none so it never interferes */
+.theme-dark .app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, var(--lev-scanline-opacity)) 2px,
+    rgba(0, 0, 0, var(--lev-scanline-opacity)) 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Selection */
+::selection {
+  background: var(--text-selection);
+  color: var(--lev-primary-fixed);
+}
+
+/* -------------------------------------------------------------------------
+   5. SCROLLBARS — ultra-thin bioluminescent
+   ------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-active-thumb-bg);
+  box-shadow: 0 0 6px rgba(164, 230, 255, 0.4);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   6. TITLEBAR & WORKSPACE TABS — "ALTERA_OS_TERMINAL" top app bar
+   ------------------------------------------------------------------------- */
+
+.titlebar,
+.workspace-tabs.mod-top-left-space .workspace-tab-header-container,
+.workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  background: rgba(17, 19, 24, 0.55);
+  backdrop-filter: blur(var(--lev-blur-amount));
+  -webkit-backdrop-filter: blur(var(--lev-blur-amount));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 0 rgba(76, 214, 255, 0.05),
+              0 0 18px rgba(76, 214, 255, 0.06);
+}
+
+.titlebar-text {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lev-primary);
+}
+
+.workspace-tab-header {
+  background: transparent;
+  border-radius: var(--tab-radius-active);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.workspace-tab-header-inner {
+  padding: 6px 12px;
+}
+.workspace-tab-header-inner-title {
+  font-family: var(--font-interface-theme);
+  font-size: 13px;
+  font-weight: 500;
+}
+.workspace-tab-header.is-active {
+  background: var(--lev-surface-container);
+  position: relative;
+}
+.workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: var(--lev-primary);
+  border-radius: 2px 2px 0 0;
+  box-shadow: 0 0 8px rgba(164, 230, 255, 0.6);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--lev-primary);
+}
+
+/* -------------------------------------------------------------------------
+   7. SIDEBAR / FILE EXPLORER — glass panel with terminal typography
+   ------------------------------------------------------------------------- */
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background: rgba(26, 28, 32, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid var(--divider-color);
+}
+
+.workspace-ribbon {
+  background: var(--lev-surface-container-lowest);
+  border-right: 1px solid var(--divider-color);
+}
+.workspace-ribbon .side-dock-ribbon-action {
+  color: var(--lev-on-surface-variant);
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  color: var(--lev-primary);
+  background: rgba(164, 230, 255, 0.08);
+}
+.workspace-ribbon .side-dock-ribbon-action.is-active {
+  color: var(--lev-primary);
+  background: rgba(164, 230, 255, 0.12);
+  box-shadow: inset 2px 0 0 var(--lev-primary);
+}
+
+.nav-header {
+  border-bottom: 1px solid var(--divider-color);
+}
+
+.nav-files-container {
+  padding: 8px 4px;
+  font-family: var(--font-monospace-theme);
+  font-size: 12.5px;
+}
+
+.nav-folder-title,
+.nav-file-title {
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: var(--lev-on-surface-variant);
+  transition: background 0.12s ease, color 0.12s ease;
+  border-left: 2px solid transparent;
+}
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background: rgba(164, 230, 255, 0.06);
+  color: var(--lev-on-surface);
+}
+.nav-folder-title-content,
+.nav-file-title-content {
+  font-family: var(--font-monospace-theme);
+  letter-spacing: 0.01em;
+}
+.nav-folder-title .nav-folder-collapse-indicator {
+  color: var(--lev-outline);
+}
+
+/* Active file marker — bioluminescent left rail */
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  background: rgba(164, 230, 255, 0.10);
+  color: var(--lev-primary);
+  border-left-color: var(--lev-primary);
+  box-shadow: inset 0 0 0 1px rgba(164, 230, 255, 0.15);
+}
+.nav-file-title.is-active .nav-file-title-content {
+  color: var(--lev-primary);
+}
+
+/* Folder icon tint per depth (subtle hierarchy) */
+.nav-folder.mod-root > .nav-folder-title { display: none; }
+
+/* -------------------------------------------------------------------------
+   8. VIEW HEADER — pane title bar
+   ------------------------------------------------------------------------- */
+
+.view-header {
+  background: rgba(17, 19, 24, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--divider-color);
+  height: 44px;
+}
+.view-header-title {
+  font-family: var(--font-interface-theme);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--lev-on-surface);
+}
+.view-header-icon {
+  color: var(--lev-primary-fixed-dim);
+}
+.view-actions {
+  gap: 4px;
+}
+.view-action {
+  border-radius: 6px;
+  color: var(--lev-on-surface-variant);
+}
+.view-action:hover {
+  color: var(--lev-primary);
+  background: rgba(164, 230, 255, 0.08);
+}
+
+/* -------------------------------------------------------------------------
+   9. EDITOR — markdown content (Live Preview + Source + Reading)
+   ------------------------------------------------------------------------- */
+
+.workspace-leaf-content {
+  background: var(--background-primary);
+}
+
+.markdown-source-view.mod-cm6,
+.markdown-preview-view {
+  padding-top: 1rem;
+}
+
+.cm-editor {
+  background: transparent;
+}
+.cm-line {
+  font-family: var(--font-text-theme);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+}
+.cm-content {
+  caret-color: var(--lev-primary);
+}
+.cm-cursor,
+.cm-cursorLayer .cm-cursor {
+  border-left: 2px solid var(--lev-primary);
+  box-shadow: 0 0 6px rgba(164, 230, 255, 0.6);
+}
+
+/* Headings */
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.cm-header-1 {
+  color: var(--h1-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--divider-color);
+  padding-bottom: 0.4em;
+  margin-top: 1.4em;
+}
+.markdown-preview-view h2,
+.cm-header-2 {
+  color: var(--h2-color);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.6em;
+}
+.markdown-preview-view h3,
+.cm-header-3 {
+  color: var(--h3-color);
+  font-weight: 600;
+}
+.markdown-preview-view h4,
+.cm-header-4 { color: var(--h4-color); }
+.markdown-preview-view h5,
+.cm-header-5 { color: var(--h5-color); }
+.markdown-preview-view h6,
+.cm-header-6 { color: var(--h6-color); }
+
+/* Links */
+.cm-link,
+.cm-hmd-internal-link,
+.internal-link {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(164, 230, 255, 0.35);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.internal-link:hover,
+.cm-hmd-internal-link:hover {
+  color: var(--link-color-hover);
+  border-bottom-color: var(--lev-primary-fixed-dim);
+}
+.external-link {
+  color: var(--link-external-color);
+  border-bottom: 1px dotted rgba(61, 255, 191, 0.4);
+}
+.is-unresolved {
+  color: var(--link-unresolved-color);
+  border-bottom-style: dashed;
+}
+
+/* Tags — terminal chips */
+.tag,
+.cm-hashtag {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  border-radius: var(--tag-radius);
+  background: var(--tag-background);
+  color: var(--tag-color);
+  border: 1px solid var(--tag-border-color);
+  text-decoration: none;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.tag:hover {
+  background: var(--tag-background-hover);
+  box-shadow: 0 0 8px rgba(164, 230, 255, 0.2);
+}
+
+/* Inline code — secondary accent badge */
+.markdown-preview-view code:not(pre code),
+.cm-inline-code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.88em;
+  padding: 1px 6px;
+  background: rgba(61, 255, 191, 0.10);
+  color: var(--lev-secondary-fixed);
+  border-radius: 4px;
+  border: 1px solid rgba(61, 255, 191, 0.2);
+}
+
+/* Code blocks — sonar/scanline texture */
+.markdown-preview-view pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg,
+.cm-s-obsidian .HyperMD-codeblock {
+  background: var(--code-background) !important;
+  font-family: var(--font-monospace-theme);
+  font-size: 0.92em;
+  border-radius: var(--code-radius);
+}
+
+.markdown-preview-view pre {
+  position: relative;
+  padding: 1em 1.2em;
+  border: 1px solid var(--divider-color);
+  overflow: hidden;
+  background-image:
+    linear-gradient(
+      var(--code-background) 50%,
+      rgba(164, 230, 255, 0.015) 50%
+    );
+  background-size: 100% 4px;
+}
+.markdown-preview-view pre::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--lev-tertiary-container);
+  box-shadow: 0 0 8px rgba(255, 174, 109, 0.5);
+}
+.markdown-preview-view pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--code-normal);
+}
+
+/* Blockquotes — cyan rail with glow */
+.markdown-preview-view blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  background: var(--blockquote-background-color);
+  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  padding: 0.5em 1em;
+  border-radius: 0 6px 6px 0;
+  box-shadow: -1px 0 8px rgba(76, 214, 255, 0.15);
+}
+
+/* Horizontal rule */
+.markdown-preview-view hr {
+  border: 0;
+  border-top: 1px solid var(--hr-color);
+  margin: 2em 0;
+  position: relative;
+}
+.markdown-preview-view hr::after {
+  content: "// END SECTION";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translateX(-50%);
+  background: var(--background-primary);
+  color: var(--lev-outline);
+  font-family: var(--font-monospace-theme);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  padding: 0 12px;
+}
+
+/* Lists */
+.markdown-preview-view ul li::marker {
+  color: var(--lev-primary-fixed-dim);
+}
+.markdown-preview-view ol li::marker {
+  color: var(--lev-tertiary-container);
+  font-family: var(--font-monospace-theme);
+}
+
+/* Checkboxes — bioluminescent */
+.markdown-preview-view input[type="checkbox"],
+.cm-line .task-list-label-checkbox,
+.markdown-rendered ul.contains-task-list .task-list-item-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1.5px solid var(--checkbox-border-color);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  position: relative;
+  vertical-align: middle;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.markdown-preview-view input[type="checkbox"]:hover {
+  border-color: var(--checkbox-border-color-hover);
+}
+.markdown-preview-view input[type="checkbox"]:checked,
+.markdown-rendered ul.contains-task-list .task-list-item-checkbox:checked {
+  background: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+  box-shadow: 0 0 8px rgba(164, 230, 255, 0.5);
+}
+.markdown-preview-view input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px; top: 1px;
+  width: 4px; height: 8px;
+  border: solid var(--lev-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Tables */
+.markdown-preview-view table {
+  border-collapse: collapse;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.markdown-preview-view th {
+  background: var(--table-header-background);
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lev-primary);
+  border-bottom: 2px solid var(--lev-primary-fixed-dim);
+  padding: 8px 12px;
+}
+.markdown-preview-view td {
+  padding: 8px 12px;
+  border-top: 1px solid var(--table-border-color);
+}
+.markdown-preview-view tr:hover td {
+  background: var(--table-row-background-hover);
+}
+
+/* Callouts */
+.callout {
+  border-radius: 8px;
+  border: 1px solid rgba(var(--callout-color, 164, 230, 255), 0.35);
+  background: rgba(var(--callout-color, 164, 230, 255), 0.08);
+  padding: 12px 16px;
+}
+.callout-title {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+   10. PROPERTIES (right sidebar metadata) & BACKLINKS
+   ------------------------------------------------------------------------- */
+
+.metadata-container,
+.backlink-pane,
+.outgoing-link-pane,
+.tag-pane-tags {
+  background: rgba(30, 32, 36, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--divider-color);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px;
+}
+.metadata-property-key,
+.tree-item-self .tree-item-inner {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lev-outline);
+}
+.metadata-property-icon {
+  color: var(--lev-primary-fixed-dim);
+}
+.metadata-property[data-property-type="text"] .metadata-property-value,
+.metadata-property-value {
+  font-family: var(--font-text-theme);
+  color: var(--lev-on-surface);
+}
+.metadata-property[data-property-type="tags"] .multi-select-pill {
+  background: var(--tag-background);
+  color: var(--tag-color);
+  border: 1px solid var(--tag-border-color);
+  border-radius: 999px;
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+}
+
+.backlink-pane .tree-item-self:hover,
+.outgoing-link-pane .tree-item-self:hover {
+  background: rgba(164, 230, 255, 0.06);
+  border-radius: 6px;
+}
+.search-result-file-title {
+  color: var(--lev-primary-fixed-dim);
+  font-family: var(--font-interface-theme);
+  font-weight: 500;
+}
+.search-result-file-match {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  color: var(--lev-on-surface-variant);
+  border-left: 2px solid rgba(164, 230, 255, 0.2);
+  padding-left: 8px;
+}
+.search-result-file-matched-text {
+  background: rgba(164, 230, 255, 0.18);
+  color: var(--lev-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* -------------------------------------------------------------------------
+   11. GRAPH VIEW — sonar overlay + radar sweep
+   ------------------------------------------------------------------------- */
+
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+  position: relative;
+  background:
+    radial-gradient(circle at center, rgba(0, 31, 40, 0.85) 0%, rgba(12, 14, 18, 0.95) 75%),
+    var(--background-primary);
+  overflow: hidden;
+}
+
+/* Concentric sonar rings */
+.workspace-leaf-content[data-type="graph"] .view-content::before,
+.workspace-leaf-content[data-type="localgraph"] .view-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0, transparent calc(10vmin - 1px), rgba(164, 230, 255, 0.08) calc(10vmin), transparent calc(10vmin + 1px)),
+    radial-gradient(circle at 50% 50%, transparent 0, transparent calc(20vmin - 1px), rgba(164, 230, 255, 0.07) calc(20vmin), transparent calc(20vmin + 1px)),
+    radial-gradient(circle at 50% 50%, transparent 0, transparent calc(30vmin - 1px), rgba(164, 230, 255, 0.06) calc(30vmin), transparent calc(30vmin + 1px)),
+    radial-gradient(circle at 50% 50%, transparent 0, transparent calc(40vmin - 1px), rgba(164, 230, 255, 0.05) calc(40vmin), transparent calc(40vmin + 1px));
+  z-index: 0;
+}
+
+/* Radar sweep — respects reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-leaf-content[data-type="graph"] .view-content::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50vmin;
+    height: 2px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, transparent 0%, rgba(164, 230, 255, 0.4) 60%, rgba(164, 230, 255, 0.8) 100%);
+    box-shadow: 0 0 12px rgba(164, 230, 255, 0.6);
+    pointer-events: none;
+    animation: lev-radar-sweep var(--lev-radar-sweep-duration) linear infinite;
+    z-index: 1;
+    opacity: 0.5;
+  }
+}
+
+@keyframes lev-radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Graph controls panel */
+.graph-controls {
+  background: rgba(30, 32, 36, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--divider-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+.graph-controls .tree-item-self.is-clickable:hover {
+  background: rgba(164, 230, 255, 0.08);
+}
+.graph-controls .setting-item-name {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lev-on-surface-variant);
+}
+
+/* -------------------------------------------------------------------------
+   12. COMMAND PALETTE / SUGGESTIONS — terminal prompt
+   ------------------------------------------------------------------------- */
+
+.modal-bg {
+  background: rgba(12, 14, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.prompt {
+  background: rgba(30, 32, 36, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 247, 182, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6),
+              0 0 24px rgba(0, 247, 182, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Internal scanline texture */
+.prompt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.prompt-input-container {
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid rgba(164, 230, 255, 0.2);
+  background: rgba(17, 19, 24, 0.5);
+  padding: 4px 12px;
+}
+.prompt-input-container::before {
+  content: ">";
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--lev-primary);
+  font-family: var(--font-monospace-theme);
+  font-weight: 700;
+  vertical-align: middle;
+}
+.prompt-input {
+  background: transparent;
+  border: none;
+  color: var(--lev-primary);
+  font-family: var(--font-monospace-theme);
+  font-size: 14px;
+  caret-color: var(--lev-primary);
+}
+.prompt-input::placeholder {
+  color: rgba(187, 201, 207, 0.5);
+}
+
+.suggestion-container {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.suggestion-item {
+  padding: 8px 16px;
+  font-family: var(--font-monospace-theme);
+  font-size: 13px;
+  color: var(--lev-on-surface);
+  border-left: 2px solid transparent;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+.suggestion-item:hover {
+  background: rgba(164, 230, 255, 0.06);
+  border-left-color: var(--lev-primary);
+  color: var(--lev-primary);
+}
+.suggestion-item.is-selected {
+  background: rgba(164, 230, 255, 0.12);
+  border-left-color: var(--lev-primary);
+  color: var(--lev-primary);
+  font-weight: 600;
+  box-shadow: inset 20px 0 20px -20px rgba(164, 230, 255, 0.3);
+}
+.suggestion-item.is-selected::after {
+  content: "↵";
+  float: right;
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  background: rgba(164, 230, 255, 0.15);
+  color: var(--lev-primary);
+  padding: 1px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(164, 230, 255, 0.3);
+  letter-spacing: 0.1em;
+}
+
+.suggestion-hotkey {
+  font-family: var(--font-monospace-theme);
+  font-size: 10px;
+  background: rgba(164, 230, 255, 0.10);
+  color: var(--lev-primary);
+  border: 1px solid rgba(164, 230, 255, 0.25);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+.suggestion-group-title {
+  font-family: var(--font-monospace-theme);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--lev-outline);
+  padding: 8px 16px 4px;
+  position: relative;
+}
+.suggestion-group-title::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 999px;
+  background: var(--lev-outline);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* Footer hint bar — handled by Obsidian's .prompt-instructions if present */
+.prompt-instructions {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(164, 230, 255, 0.1);
+  background: rgba(12, 14, 18, 0.6);
+  padding: 6px 16px;
+  font-family: var(--font-monospace-theme);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--lev-outline);
+  text-transform: uppercase;
+}
+.prompt-instruction-command {
+  background: rgba(164, 230, 255, 0.08);
+  color: var(--lev-primary);
+  border: 1px solid rgba(164, 230, 255, 0.2);
+  border-radius: 3px;
+  padding: 1px 6px;
+  margin-right: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   13. MODALS / SETTINGS — bento panels with bioluminescent borders
+   ------------------------------------------------------------------------- */
+
+.modal {
+  background: rgba(30, 32, 36, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--modal-border-color);
+  border-radius: var(--modal-radius);
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.65),
+              0 0 30px rgba(164, 230, 255, 0.08);
+}
+.modal-title {
+  font-family: var(--font-interface-theme);
+  font-weight: 700;
+  color: var(--lev-primary);
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid rgba(164, 230, 255, 0.18);
+  padding-bottom: 12px;
+}
+.modal-close-button {
+  color: var(--lev-on-surface-variant);
+}
+.modal-close-button:hover {
+  color: var(--lev-error);
+}
+
+/* Settings sidebar */
+.modal.mod-settings .vertical-tab-header {
+  background: rgba(26, 28, 32, 0.5);
+  border-right: 1px solid var(--divider-color);
+}
+.vertical-tab-header-group-title {
+  font-family: var(--font-monospace-theme);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--lev-outline);
+}
+.vertical-tab-nav-item {
+  font-family: var(--font-interface-theme);
+  font-size: 13.5px;
+  color: var(--lev-on-surface-variant);
+  border-radius: 4px;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.vertical-tab-nav-item:hover {
+  background: rgba(164, 230, 255, 0.05);
+  color: var(--lev-on-surface);
+}
+.vertical-tab-nav-item.is-active {
+  background: rgba(164, 230, 255, 0.10);
+  color: var(--lev-primary);
+  border-left-color: var(--lev-primary);
+}
+
+/* Settings cards (each .setting-item is a row, group them in cards) */
+.modal.mod-settings .vertical-tab-content {
+  background: transparent;
+}
+.setting-item {
+  border-top: 1px solid var(--divider-color);
+  padding: 16px 0;
+}
+.setting-item-name {
+  font-family: var(--font-interface-theme);
+  font-weight: 500;
+  color: var(--lev-on-surface);
+}
+.setting-item-description {
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--lev-on-surface-variant);
+}
+
+/* Buttons */
+button,
+.mod-cta,
+.clickable-icon {
+  font-family: var(--font-interface-theme);
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+button.mod-cta,
+.mod-cta {
+  background: var(--lev-primary-container);
+  color: var(--lev-on-primary);
+  border: none;
+  padding: 8px 16px;
+}
+button.mod-cta:hover,
+.mod-cta:hover {
+  background: var(--lev-primary-fixed-dim);
+  box-shadow: 0 0 16px rgba(76, 214, 255, 0.4);
+}
+button:not(.mod-cta):not(.clickable-icon) {
+  background: transparent;
+  border: 1px solid var(--lev-primary);
+  color: var(--lev-primary);
+  padding: 6px 14px;
+}
+button:not(.mod-cta):not(.clickable-icon):hover {
+  background: rgba(164, 230, 255, 0.08);
+  box-shadow: 0 0 12px rgba(164, 230, 255, 0.2);
+}
+
+/* Toggle switches */
+.checkbox-container {
+  background: var(--lev-surface-container-high);
+  border: 1px solid var(--lev-outline-variant);
+  border-radius: 999px;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.checkbox-container.is-enabled {
+  background: var(--lev-primary-container);
+  border-color: var(--lev-primary);
+  box-shadow: 0 0 10px rgba(164, 230, 255, 0.4);
+}
+.checkbox-container::after {
+  background: var(--lev-surface);
+  border: 1.5px solid var(--lev-outline);
+}
+.checkbox-container.is-enabled::after {
+  background: var(--lev-on-primary);
+  border-color: var(--lev-on-primary);
+}
+
+/* Dropdowns, inputs */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+.dropdown {
+  background: var(--lev-surface-container-high);
+  border: 1px solid var(--lev-outline-variant);
+  border-radius: 6px;
+  color: var(--lev-on-surface);
+  font-family: var(--font-interface-theme);
+  padding: 6px 10px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+.dropdown:focus {
+  outline: none;
+  border-color: var(--lev-primary);
+  box-shadow: 0 0 0 1px rgba(164, 230, 255, 0.2), 0 0 12px rgba(164, 230, 255, 0.15);
+}
+.dropdown {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--lev-primary) 50%),
+    linear-gradient(135deg, var(--lev-primary) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) calc(50% - 2px),
+    calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+/* Slider (range) */
+input[type="range"] {
+  appearance: none;
+  height: 4px;
+  background: var(--lev-surface-variant);
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 18px;
+  background: var(--lev-primary);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(164, 230, 255, 0.6);
+}
+
+/* -------------------------------------------------------------------------
+   14. STATUS BAR — "SYSTEM STATUS: SYNC ACTIVE"
+   ------------------------------------------------------------------------- */
+
+.status-bar {
+  background: rgba(12, 14, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(164, 230, 255, 0.18);
+  font-family: var(--font-monospace-theme);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lev-secondary-fixed);
+  height: 28px;
+}
+.status-bar-item {
+  color: var(--lev-outline);
+  border-right: 1px solid var(--divider-color);
+  padding: 0 12px;
+}
+.status-bar-item:hover {
+  color: var(--lev-primary);
+}
+.status-bar-item.mod-clickable:hover {
+  background: rgba(164, 230, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-bar::before {
+    content: "";
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 999px;
+    background: var(--lev-secondary-fixed);
+    margin: 0 10px 0 14px;
+    box-shadow: 0 0 6px rgba(61, 255, 191, 0.7);
+    animation: lev-pulse 2s ease-in-out infinite;
+    vertical-align: middle;
+  }
+}
+
+@keyframes lev-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(61, 255, 191, 0.7); }
+  50%      { opacity: 0.4; box-shadow: 0 0 12px rgba(61, 255, 191, 1); }
+}
+
+/* -------------------------------------------------------------------------
+   15. MENUS, TOOLTIPS, NOTICES
+   ------------------------------------------------------------------------- */
+
+.menu {
+  background: rgba(30, 32, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  padding: 4px;
+}
+.menu-item {
+  border-radius: 4px;
+  font-family: var(--font-interface-theme);
+  font-size: 13px;
+  color: var(--lev-on-surface);
+  padding: 6px 10px;
+}
+.menu-item:hover,
+.menu-item.selected,
+.menu-item.is-active {
+  background: rgba(164, 230, 255, 0.10);
+  color: var(--lev-primary);
+}
+.menu-separator {
+  background: var(--divider-color);
+  margin: 4px 0;
+}
+
+.tooltip {
+  background: rgba(12, 14, 18, 0.95);
+  border: 1px solid rgba(164, 230, 255, 0.25);
+  border-radius: 4px;
+  color: var(--lev-primary);
+  font-family: var(--font-monospace-theme);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.notice {
+  background: rgba(30, 32, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(164, 230, 255, 0.25);
+  border-radius: 8px;
+  color: var(--lev-on-surface);
+  font-family: var(--font-interface-theme);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55),
+              0 0 16px rgba(164, 230, 255, 0.1);
+}
+
+/* -------------------------------------------------------------------------
+   16. EMBEDS / MEDIA — for the photos/videos/links use case
+   ------------------------------------------------------------------------- */
+
+.markdown-preview-view .internal-embed,
+.markdown-rendered .internal-embed {
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--lev-surface-container-low);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.markdown-preview-view img,
+.markdown-preview-view video {
+  border-radius: 6px;
+  border: 1px solid rgba(164, 230, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.markdown-preview-view iframe {
+  border: 1px solid var(--divider-color);
+  border-radius: 8px;
+  background: var(--lev-surface-container-lowest);
+}
+
+/* External link cards (Obsidian's link preview if enabled) */
+.external-link::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.8em;
+  vertical-align: super;
+  opacity: 0.7;
+}
+
+/* -------------------------------------------------------------------------
+   17. PROGRESS BARS, NOTICES, MISC SMALL TOUCHES
+   ------------------------------------------------------------------------- */
+
+progress {
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--lev-surface-variant);
+  overflow: hidden;
+}
+progress::-webkit-progress-value {
+  background: var(--lev-primary);
+  box-shadow: 0 0 8px rgba(164, 230, 255, 0.5);
+}
+progress::-moz-progress-bar {
+  background: var(--lev-primary);
+}
+
+/* Focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--lev-primary-fixed-dim);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduce visual noise in print */
+@media print {
+  .app-container::before { display: none; }
+  .status-bar::before { animation: none; }
+}
+
+/* End of Leviathan theme.
+   Tweakable design tokens live in section 1 (--lev-*). */

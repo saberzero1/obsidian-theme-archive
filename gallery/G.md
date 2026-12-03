@@ -20,32 +20,37 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/github-dark-dimmed"><img src="../themes/github-dark-dimmed/screenshot.png" alt="GitHub Dark Dimmed" width="100%" loading="lazy"></a><br><a href="../themes/github-dark-dimmed"><b>GitHub Dark Dimmed</b></a></td>
+<td width="33%" valign="top"><a href="../themes/github-dark-dimmed-theme"><img src="../themes/github-dark-dimmed-theme/screenshot.png" alt="GitHub Dark Dimmed Theme" width="100%" loading="lazy"></a><br><a href="../themes/github-dark-dimmed-theme"><b>GitHub Dark Dimmed Theme</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/github-flavored-markdown"><img src="../themes/github-flavored-markdown/screenshot.png" alt="GitHub Flavored Markdown" width="100%" loading="lazy"></a><br><a href="../themes/github-flavored-markdown"><b>GitHub Flavored Markdown</b></a></td>
-<td width="33%" valign="top"><a href="../themes/github-theme"><img src="../themes/github-theme/screenshot.png" alt="GitHub Theme" width="100%" loading="lazy"></a><br><a href="../themes/github-theme"><b>GitHub Theme</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/github-style"><img src="../themes/github-style/screenshot.png" alt="GitHub Style" width="100%" loading="lazy"></a><br><a href="../themes/github-style"><b>GitHub Style</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/github-theme"><img src="../themes/github-theme/screenshot.png" alt="GitHub Theme" width="100%" loading="lazy"></a><br><a href="../themes/github-theme"><b>GitHub Theme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/githubdhc"><img src="../themes/githubdhc/screenshot.png" alt="GitHubDHC" width="100%" loading="lazy"></a><br><a href="../themes/githubdhc"><b>GitHubDHC</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/gitsidian"><img src="../themes/gitsidian/screenshot.png" alt="Gitsidian" width="100%" loading="lazy"></a><br><a href="../themes/gitsidian"><b>Gitsidian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glacial-bloom"><img src="../themes/glacial-bloom/screenshot.png" alt="Glacial Bloom" width="100%" loading="lazy"></a><br><a href="../themes/glacial-bloom"><b>Glacial Bloom</b></a></td>
+<td width="33%" valign="top"><a href="../themes/glass-effect"><img src="../themes/glass-effect/screenshot.png" alt="Glass Effect" width="100%" loading="lazy"></a><br><a href="../themes/glass-effect"><b>Glass Effect</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/glass-effect"><img src="../themes/glass-effect/screenshot.png" alt="Glass Effect" width="100%" loading="lazy"></a><br><a href="../themes/glass-effect"><b>Glass Effect</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glass-robo"><img src="../themes/glass-robo/screenshot.png" alt="Glass Robo" width="100%" loading="lazy"></a><br><a href="../themes/glass-robo"><b>Glass Robo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glass-scholar"><img src="../themes/glass-scholar/screenshot.png" alt="Glass Scholar" width="100%" loading="lazy"></a><br><a href="../themes/glass-scholar"><b>Glass Scholar</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/glass-shelf"><img src="../themes/glass-shelf/screenshot.png" alt="Glass Shelf" width="100%" loading="lazy"></a><br><a href="../themes/glass-shelf"><b>Glass Shelf</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/glass-shelf"><img src="../themes/glass-shelf/screenshot.png" alt="Glass Shelf" width="100%" loading="lazy"></a><br><a href="../themes/glass-shelf"><b>Glass Shelf</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glassfelt"><img src="../themes/glassfelt/screenshot.png" alt="Glassfelt" width="100%" loading="lazy"></a><br><a href="../themes/glassfelt"><b>Glassfelt</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glassive"><img src="../themes/glassive/screenshot.png" alt="Glassive" width="100%" loading="lazy"></a><br><a href="../themes/glassive"><b>Glassive</b></a></td>
+<td width="33%" valign="top"><a href="../themes/gneiss"><img src="../themes/gneiss/screenshot.png" alt="Gneiss" width="100%" loading="lazy"></a><br><a href="../themes/gneiss"><b>Gneiss</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/gneiss"><img src="../themes/gneiss/screenshot.png" alt="Gneiss" width="100%" loading="lazy"></a><br><a href="../themes/gneiss"><b>Gneiss</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gogoga"><img src="../themes/gogoga/screenshot.png" alt="gogoga" width="100%" loading="lazy"></a><br><a href="../themes/gogoga"><b>gogoga</b></a></td>
 <td width="33%" valign="top"><a href="../themes/golden-book"><img src="../themes/golden-book/screenshot.png" alt="Golden Book" width="100%" loading="lazy"></a><br><a href="../themes/golden-book"><b>Golden Book</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/golden-coffee"><img src="../themes/golden-coffee/screenshot.png" alt="Golden Coffee" width="100%" loading="lazy"></a><br><a href="../themes/golden-coffee"><b>Golden Coffee</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/golden-coffee"><img src="../themes/golden-coffee/screenshot.png" alt="Golden Coffee" width="100%" loading="lazy"></a><br><a href="../themes/golden-coffee"><b>Golden Coffee</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/golden-topaz"><img src="../themes/golden-topaz/screenshot.png" alt="Golden Topaz" width="100%" loading="lazy"></a><br><a href="../themes/golden-topaz"><b>Golden Topaz</b></a></td>
+<td width="33%" valign="top"><a href="../themes/gotham"><img src="../themes/gotham/screenshot.png" alt="Gotham" width="100%" loading="lazy"></a><br><a href="../themes/gotham"><b>Gotham</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/gothic"><img src="../themes/gothic/screenshot.png" alt="Gothic" width="100%" loading="lazy"></a><br><a href="../themes/gothic"><b>Gothic</b></a></td>
 </tr>
 <tr>

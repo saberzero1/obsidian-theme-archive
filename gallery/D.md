@@ -61,41 +61,44 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/desserts"><img src="../themes/desserts/screenshot.jpg" alt="Desserts" width="100%" loading="lazy"></a><br><a href="../themes/desserts"><b>Desserts</b></a></td>
 <td width="33%" valign="top"><a href="../themes/devhelper"><img src="../themes/devhelper/screenshot.png" alt="DevHelper" width="100%" loading="lazy"></a><br><a href="../themes/devhelper"><b>DevHelper</b></a></td>
-<td width="33%" valign="top"><a href="../themes/diagrammo-slate"><img src="../themes/diagrammo-slate/screenshot.png" alt="Diagrammo Slate" width="100%" loading="lazy"></a><br><a href="../themes/diagrammo-slate"><b>Diagrammo Slate</b></a></td>
+<td width="33%" valign="top"><a href="../themes/devils-never-cry"><img src="../themes/devils-never-cry/screenshot.png" alt="Devils Never Cry" width="100%" loading="lazy"></a><br><a href="../themes/devils-never-cry"><b>Devils Never Cry</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/diagrammo-slate"><img src="../themes/diagrammo-slate/screenshot.png" alt="Diagrammo Slate" width="100%" loading="lazy"></a><br><a href="../themes/diagrammo-slate"><b>Diagrammo Slate</b></a></td>
 <td width="33%" valign="top"><a href="../themes/didadi"><img src="../themes/didadi/screenshot.png" alt="DIDADI" width="100%" loading="lazy"></a><br><a href="../themes/didadi"><b>DIDADI</b></a></td>
 <td width="33%" valign="top"><a href="../themes/digital-rust"><img src="../themes/digital-rust/screenshot.png" alt="Digital Rust" width="100%" loading="lazy"></a><br><a href="../themes/digital-rust"><b>Digital Rust</b></a></td>
-<td width="33%" valign="top"><a href="../themes/discordian"><img src="../themes/discordian/screenshot.png" alt="Discordian" width="100%" loading="lazy"></a><br><a href="../themes/discordian"><b>Discordian</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/discordian"><img src="../themes/discordian/screenshot.png" alt="Discordian" width="100%" loading="lazy"></a><br><a href="../themes/discordian"><b>Discordian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dishonored-dunwall"><img src="../themes/dishonored-dunwall/screenshot.png" alt="Dishonored - Dunwall" width="100%" loading="lazy"></a><br><a href="../themes/dishonored-dunwall"><b>Dishonored - Dunwall</b></a></td>
 <td width="33%" valign="top"><a href="../themes/docgen"><img src="../themes/docgen/screenshot.png" alt="Docgen" width="100%" loading="lazy"></a><br><a href="../themes/docgen"><b>Docgen</b></a></td>
-<td width="33%" valign="top"><a href="../themes/doctorfree"><img src="../themes/doctorfree/screenshot.png" alt="Doctorfree" width="100%" loading="lazy"></a><br><a href="../themes/doctorfree"><b>Doctorfree</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/doctorfree"><img src="../themes/doctorfree/screenshot.png" alt="Doctorfree" width="100%" loading="lazy"></a><br><a href="../themes/doctorfree"><b>Doctorfree</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/dolch"><img src="../themes/dolch/screenshot.png" alt="Dolch" width="100%" loading="lazy"></a><br><a href="../themes/dolch"><b>Dolch</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/doomesque"><img src="../themes/doomesque/screenshot.png" alt="DoomEsque" width="100%" loading="lazy"></a><br><a href="../themes/doomesque"><b>DoomEsque</b></a></td>
-<td width="33%" valign="top"><a href="../themes/dracula-lyt"><img src="../themes/dracula-lyt/screenshot.jpg" alt="Dracula + LYT" width="100%" loading="lazy"></a><br><a href="../themes/dracula-lyt"><b>Dracula + LYT</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/dracula-lyt"><img src="../themes/dracula-lyt/screenshot.jpg" alt="Dracula + LYT" width="100%" loading="lazy"></a><br><a href="../themes/dracula-lyt"><b>Dracula + LYT</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dracula-for-obsidian"><img src="../themes/dracula-for-obsidian/screenshot.jpg" alt="Dracula for Obsidian" width="100%" loading="lazy"></a><br><a href="../themes/dracula-for-obsidian"><b>Dracula for Obsidian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dracula-gemini"><img src="../themes/dracula-gemini/screenshot.png" alt="Dracula Gemini" width="100%" loading="lazy"></a><br><a href="../themes/dracula-gemini"><b>Dracula Gemini</b></a></td>
-<td width="33%" valign="top"><a href="../themes/dracula-official"><img src="../themes/dracula-official/screenshot.png" alt="Dracula Official" width="100%" loading="lazy"></a><br><a href="../themes/dracula-official"><b>Dracula Official</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/dracula-official"><img src="../themes/dracula-official/screenshot.png" alt="Dracula Official" width="100%" loading="lazy"></a><br><a href="../themes/dracula-official"><b>Dracula Official</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dracula-plus"><img src="../themes/dracula-plus/screenshot.png" alt="Dracula Plus" width="100%" loading="lazy"></a><br><a href="../themes/dracula-plus"><b>Dracula Plus</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/dracula-slim"><img src="../themes/dracula-slim/screenshot.png" alt="Dracula Slim" width="100%" loading="lazy"></a><br><a href="../themes/dracula-slim"><b>Dracula Slim</b></a></td>
-<td width="33%" valign="top"><a href="../themes/drosmaztheme"><img src="../themes/drosmaztheme/screenshot.png" alt="DrosmazTheme" width="100%" loading="lazy"></a><br><a href="../themes/drosmaztheme"><b>DrosmazTheme</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/drosmaztheme"><img src="../themes/drosmaztheme/screenshot.png" alt="DrosmazTheme" width="100%" loading="lazy"></a><br><a href="../themes/drosmaztheme"><b>DrosmazTheme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/duality"><img src="../themes/duality/screenshot.png" alt="Duality" width="100%" loading="lazy"></a><br><a href="../themes/duality"><b>Duality</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/dune"><img src="../themes/dune/screenshot.jpg" alt="Dune" width="100%" loading="lazy"></a><br><a href="../themes/dune"><b>Dune</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/dunite"><img src="../themes/dunite/screenshot.png" alt="Dunite" width="100%" loading="lazy"></a><br><a href="../themes/dunite"><b>Dunite</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/dunite"><img src="../themes/dunite/screenshot.png" alt="Dunite" width="100%" loading="lazy"></a><br><a href="../themes/dunite"><b>Dunite</b></a></td>
 <td width="33%" valign="top"><a href="../themes/duotone"><img src="../themes/duotone/screenshot.png" alt="Duotone" width="100%" loading="lazy"></a><br><a href="../themes/duotone"><b>Duotone</b></a></td>
 <td width="33%" valign="top"><a href="../themes/duskstone"><img src="../themes/duskstone/screenshot.png" alt="Duskstone" width="100%" loading="lazy"></a><br><a href="../themes/duskstone"><b>Duskstone</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/dynamic-color"><img src="../themes/dynamic-color/screenshot.png" alt="Dynamic Color" width="100%" loading="lazy"></a><br><a href="../themes/dynamic-color"><b>Dynamic Color</b></a></td>
 </tr>
 </table>

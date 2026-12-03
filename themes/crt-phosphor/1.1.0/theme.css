@@ -1,0 +1,1789 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CRT PHOSPHOR - An Obsidian Theme
+   Version: 1.0.0
+   Author: Jim Christian (jimchristian.net)
+
+   A nostalgic CRT terminal aesthetic with green, amber, and white phosphor
+   color variants. Configurable via Style Settings plugin.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STYLE SETTINGS PLUGIN CONFIGURATION
+   Install "Style Settings" plugin to customize these options in Obsidian
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* @settings
+
+name: CRT Phosphor
+id: crt-phosphor
+settings:
+  -
+    id: phosphor-heading
+    title: Phosphor Color
+    type: heading
+    level: 1
+    collapsed: false
+    description: "Defaults to P1 Green. Change hue and saturation below, or use a CSS snippet (see README)."
+  -
+    id: phosphor-hue
+    title: Phosphor Hue
+    description: "Green=150, Amber=38, White=200 (or any value 0-360)"
+    type: variable-number-slider
+    default: 150
+    min: 0
+    max: 360
+    step: 1
+    format:
+  -
+    id: phosphor-sat
+    title: Phosphor Saturation
+    description: "Green/Amber=100%, White=15%"
+    type: variable-number-slider
+    default: 100
+    min: 0
+    max: 100
+    step: 5
+    format: "%"
+  -
+    id: effects-heading
+    title: CRT Effects
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: no-crt-scanlines
+    title: Disable Scanlines
+    description: Turn off horizontal scanline effect
+    type: class-toggle
+    default: false
+  -
+    id: no-crt-sweep
+    title: Disable Refresh Sweep
+    description: Turn off animated phosphor refresh line
+    type: class-toggle
+    default: false
+  -
+    id: no-crt-vignette
+    title: Disable Screen Vignette
+    description: Turn off edge darkening for CRT curvature effect
+    type: class-toggle
+    default: false
+  -
+    id: crt-flicker
+    title: Screen Flicker
+    description: Enable subtle screen flicker effect
+    type: class-toggle
+    default: false
+  -
+    id: no-crt-text-glow
+    title: Disable Text Glow
+    description: Turn off phosphor glow on text
+    type: class-toggle
+    default: false
+  -
+    id: no-crt-boot-sequence
+    title: Disable Boot Sequence
+    description: Turn off CRT power-on animation when Obsidian loads
+    type: class-toggle
+    default: false
+  -
+    id: no-crt-phosphor-persistence
+    title: Disable Phosphor Persistence
+    description: Turn off ghosting/afterglow effect on text
+    type: class-toggle
+    default: false
+  -
+    id: tuning-heading
+    title: Effect Tuning
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: scanline-intensity
+    title: Scanline Intensity
+    type: variable-number-slider
+    default: 0.15
+    min: 0
+    max: 0.5
+    step: 0.05
+    format:
+  -
+    id: sweep-speed
+    title: Sweep Speed (seconds)
+    type: variable-number-slider
+    default: 12
+    min: 5
+    max: 30
+    step: 1
+    format: s
+  -
+    id: glow-intensity
+    title: Glow Intensity
+    type: variable-number-slider
+    default: 0.35
+    min: 0.1
+    max: 0.8
+    step: 0.05
+    format:
+  -
+    id: persistence-duration
+    title: Phosphor Persistence Duration
+    description: How long the ghosting trail lasts (in seconds)
+    type: variable-number-slider
+    default: 0.4
+    min: 0.1
+    max: 1.0
+    step: 0.1
+    format: s
+  -
+    id: persistence-intensity
+    title: Phosphor Persistence Intensity
+    description: How visible the ghost trail is
+    type: variable-number-slider
+    default: 0.6
+    min: 0.2
+    max: 1.0
+    step: 0.1
+    format:
+  -
+    id: typography-heading
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: crt-font-family
+    title: Font Family
+    description: Monospace font for the CRT look
+    type: variable-text
+    default: '"IBM Plex Mono", "Fira Code", "SF Mono", "Monaco", "Consolas", monospace'
+  -
+    id: crt-font-size
+    title: Base Font Size
+    type: variable-number-slider
+    default: 14
+    min: 12
+    max: 20
+    step: 1
+    format: px
+
+*/
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES - Core Variables
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Style Settings variables with defaults */
+  --scanline-intensity: 0.15;
+  --sweep-speed: 12s;
+  --glow-intensity: 0.35;
+  --persistence-duration: 0.4s;
+  --persistence-intensity: 0.6;
+  --crt-font-family: "IBM Plex Mono", "Fira Code", "SF Mono", "Monaco", "Consolas", monospace;
+  --crt-font-size: 14px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   PHOSPHOR COLOR
+   Override --phosphor-hue and --phosphor-sat to change the display color.
+   Presets: Green (150, 100%), Amber (38, 100%), White (200, 15%)
+   All derived colors compute from these two variables automatically.
+   ────────────────────────────────────────────────────────────────────────── */
+body {
+  /* P1 Green (Classic) - default */
+  --phosphor-hue: 150;
+  --phosphor-sat: 100%;
+
+  /* Primary colors - computed from hue/sat */
+  --crt-primary: hsl(var(--phosphor-hue), var(--phosphor-sat), 55%);
+  --crt-primary-dim: hsl(var(--phosphor-hue), var(--phosphor-sat), 40%);
+  --crt-primary-bright: hsl(var(--phosphor-hue), var(--phosphor-sat), 70%);
+  --crt-primary-ultra: hsl(var(--phosphor-hue), var(--phosphor-sat), 85%);
+
+  /* Glow colors */
+  --crt-glow: hsla(var(--phosphor-hue), var(--phosphor-sat), 55%, var(--glow-intensity));
+  --crt-glow-strong: hsla(var(--phosphor-hue), var(--phosphor-sat), 55%, 0.6);
+  --crt-glow-subtle: hsla(var(--phosphor-hue), var(--phosphor-sat), 55%, 0.15);
+
+  /* Sweep line color */
+  --sweep-color: hsla(var(--phosphor-hue), var(--phosphor-sat), 55%, 0.35);
+  --sweep-highlight: rgba(255, 255, 255, 0.4);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SHARED THEME VARIABLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body {
+  /* Background colors */
+  --crt-bg-black: #050505;
+  --crt-bg-dark: #0a0a0a;
+  --crt-bg-subtle: #111111;
+  --crt-bg-hover: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.08);
+  --crt-bg-active: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.15);
+
+  /* Borders */
+  --crt-border: 1px solid hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.3);
+  --crt-border-bright: 1px solid hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.5);
+
+  /* Typography */
+  --crt-line-height: 1.6;
+
+  /* Obsidian variable overrides */
+  --background-primary: var(--crt-bg-black);
+  --background-primary-alt: var(--crt-bg-dark);
+  --background-secondary: var(--crt-bg-dark);
+  --background-secondary-alt: var(--crt-bg-subtle);
+  --background-modifier-border: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.2);
+  --background-modifier-form-field: var(--crt-bg-dark);
+  --background-modifier-form-field-highlighted: var(--crt-bg-subtle);
+  --background-modifier-box-shadow: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.1);
+  --background-modifier-success: hsla(var(--phosphor-hue), var(--phosphor-sat), 40%, 0.2);
+  --background-modifier-error: hsla(0, 70%, 40%, 0.2);
+  --background-modifier-error-hover: hsla(0, 70%, 40%, 0.3);
+  --background-modifier-cover: rgba(0, 0, 0, 0.8);
+
+  --text-normal: var(--crt-primary);
+  --text-muted: var(--crt-primary-dim);
+  --text-faint: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.4);
+  --text-accent: var(--crt-primary-bright);
+  --text-accent-hover: var(--crt-primary-ultra);
+  --text-error: hsl(0, 70%, 55%);
+  --text-error-hover: hsl(0, 70%, 65%);
+  --text-highlight-bg: var(--crt-glow-subtle);
+  --text-highlight-bg-active: var(--crt-glow);
+  --text-selection: var(--crt-glow);
+  --text-on-accent: var(--crt-bg-black);
+
+  --interactive-normal: var(--crt-bg-subtle);
+  --interactive-hover: var(--crt-bg-hover);
+  --interactive-accent: var(--crt-primary);
+  --interactive-accent-hsl: var(--phosphor-hue), var(--phosphor-sat), 55%;
+  --interactive-accent-hover: var(--crt-primary-bright);
+
+  --scrollbar-active-thumb-bg: var(--crt-glow);
+  --scrollbar-bg: var(--crt-bg-dark);
+  --scrollbar-thumb-bg: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.3);
+
+  --highlight-mix-blend-mode: lighten;
+
+  /* Font application */
+  --font-text: var(--crt-font-family);
+  --font-monospace: var(--crt-font-family);
+  --font-interface: var(--crt-font-family);
+
+  font-family: var(--crt-font-family);
+  font-size: var(--crt-font-size);
+  line-height: var(--crt-line-height);
+  background-color: var(--crt-bg-black);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CRT EFFECTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SCANLINES
+   ────────────────────────────────────────────────────────────────────────── */
+body:not(.no-crt-scanlines) .workspace::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, var(--scanline-intensity)) 3px,
+    rgba(0, 0, 0, var(--scanline-intensity)) 4px
+  );
+  z-index: 9998;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SWEEP REFRESH LINE
+   ────────────────────────────────────────────────────────────────────────── */
+body:not(.no-crt-sweep) .workspace::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--sweep-highlight) 8%,
+    var(--sweep-color) 25%,
+    hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.2) 45%,
+    hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.1) 65%,
+    hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.05) 80%,
+    transparent 90%
+  );
+  background-size: 100% 400%;
+  background-repeat: no-repeat;
+  animation: crt-band-sweep var(--sweep-speed) linear infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes crt-band-sweep {
+  0% { background-position-y: -250%; }
+  100% { background-position-y: 150%; }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SCREEN VIGNETTE
+   ────────────────────────────────────────────────────────────────────────── */
+body:not(.no-crt-vignette)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.25) 85%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   SCREEN FLICKER
+   ────────────────────────────────────────────────────────────────────────── */
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+}
+
+body.crt-flicker .workspace-leaf-content {
+  animation: crt-flicker 0.1s infinite;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   TEXT GLOW
+   ────────────────────────────────────────────────────────────────────────── */
+body:not(.no-crt-text-glow) .markdown-preview-view,
+body:not(.no-crt-text-glow) .markdown-source-view,
+body:not(.no-crt-text-glow) .view-content,
+body:not(.no-crt-text-glow) .nav-file-title,
+body:not(.no-crt-text-glow) .nav-folder-title {
+  text-shadow:
+    0 0 2px var(--crt-glow),
+    0 0 4px var(--crt-glow);
+}
+
+/* Stronger glow for headers */
+body:not(.no-crt-text-glow) .markdown-preview-view h1,
+body:not(.no-crt-text-glow) .markdown-preview-view h2,
+body:not(.no-crt-text-glow) .markdown-preview-view h3,
+body:not(.no-crt-text-glow) .cm-header {
+  text-shadow:
+    0 0 4px var(--crt-glow),
+    0 0 8px var(--crt-glow),
+    0 0 12px var(--crt-glow-subtle);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   BOOT SEQUENCE ANIMATION
+   Simulates CRT power-on with warm-up, flicker, and stabilization
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Main boot sequence keyframes */
+@keyframes crt-boot-power-on {
+  0% {
+    opacity: 0;
+    filter: brightness(0) blur(10px);
+    transform: scale(1, 0.005);
+  }
+  /* Horizontal line appears */
+  5% {
+    opacity: 1;
+    filter: brightness(2) blur(5px);
+    transform: scale(1, 0.005);
+  }
+  /* Line expands vertically with overscan */
+  15% {
+    filter: brightness(1.8) blur(3px);
+    transform: scale(1.02, 0.5);
+  }
+  /* Almost full with brightness spike */
+  25% {
+    filter: brightness(2.5) blur(2px);
+    transform: scale(1.01, 0.95);
+  }
+  /* Brief dim */
+  30% {
+    filter: brightness(0.7) blur(1px);
+    transform: scale(1, 1);
+  }
+  /* Brightness recovery with flicker */
+  40% {
+    filter: brightness(1.3) blur(0);
+    transform: scale(1, 1);
+  }
+  45% {
+    filter: brightness(0.9);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+  55% {
+    filter: brightness(0.95);
+  }
+  /* Stabilization */
+  70% {
+    filter: brightness(1.05);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) blur(0);
+    transform: scale(1, 1);
+  }
+}
+
+/* Scanline warm-up - they appear after the screen */
+@keyframes crt-boot-scanlines {
+  0%, 30% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Phosphor warm-up glow */
+@keyframes crt-boot-glow {
+  0%, 20% {
+    text-shadow: none;
+  }
+  40% {
+    text-shadow:
+      0 0 20px var(--crt-glow-strong),
+      0 0 40px var(--crt-glow);
+  }
+  60% {
+    text-shadow:
+      0 0 8px var(--crt-glow),
+      0 0 16px var(--crt-glow);
+  }
+  100% {
+    text-shadow:
+      0 0 2px var(--crt-glow),
+      0 0 4px var(--crt-glow);
+  }
+}
+
+/* "SYSTEM READY" text flash overlay */
+@keyframes crt-boot-ready-text {
+  0%, 70% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Apply boot sequence to workspace */
+body:not(.no-crt-boot-sequence) .workspace {
+  animation: crt-boot-power-on 2.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+/* Delayed scanline appearance */
+body:not(.no-crt-boot-sequence):not(.no-crt-scanlines) .workspace::before {
+  animation: crt-boot-scanlines 2.5s ease-out;
+}
+
+/* Text glow warm-up */
+body:not(.no-crt-boot-sequence):not(.no-crt-text-glow) .view-content {
+  animation: crt-boot-glow 3s ease-out;
+}
+
+/* Boot screen overlay with "SYSTEM READY" message */
+body:not(.no-crt-boot-sequence)::after {
+  content: "■ SYSTEM READY";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--crt-font-family);
+  font-size: 18px;
+  color: var(--crt-primary-bright);
+  text-shadow:
+    0 0 10px var(--crt-glow-strong),
+    0 0 20px var(--crt-glow),
+    0 0 30px var(--crt-glow);
+  z-index: 10000;
+  pointer-events: none;
+  animation: crt-boot-ready-text 3s ease-out forwards;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   PHOSPHOR PERSISTENCE / GHOSTING
+   Simulates the slow decay of CRT phosphor - text leaves a fading trail
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Base persistence effect on text elements */
+body:not(.no-crt-phosphor-persistence) .cm-line,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view p,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view li,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h1,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h2,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h3,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h4,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h5,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view h6,
+body:not(.no-crt-phosphor-persistence) .nav-file-title,
+body:not(.no-crt-phosphor-persistence) .nav-folder-title {
+  position: relative;
+  transition:
+    color var(--persistence-duration) ease-out,
+    text-shadow var(--persistence-duration) ease-out;
+}
+
+/* Ghost trail pseudo-element */
+body:not(.no-crt-phosphor-persistence) .cm-line::after,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view p::after {
+  content: attr(data-ghost);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--crt-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(var(--persistence-duration) * 2) ease-out;
+}
+
+/* Persistence on scroll - creates trailing glow effect */
+@keyframes phosphor-trail {
+  0% {
+    text-shadow:
+      0 0 4px var(--crt-glow),
+      0 2px 8px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.5)),
+      0 4px 12px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.3)),
+      0 6px 16px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.15));
+  }
+  100% {
+    text-shadow:
+      0 0 2px var(--crt-glow),
+      0 0 4px var(--crt-glow);
+  }
+}
+
+/* Apply persistence animation during scroll */
+body:not(.no-crt-phosphor-persistence) .cm-scroller:active .cm-line,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view:active p,
+body:not(.no-crt-phosphor-persistence) .markdown-preview-view:active li {
+  animation: phosphor-trail var(--persistence-duration) ease-out;
+}
+
+/* Enhanced persistence effect - staggered glow layers */
+body:not(.no-crt-phosphor-persistence):not(.no-crt-text-glow) .cm-line {
+  text-shadow:
+    0 0 2px var(--crt-glow),
+    0 0 4px var(--crt-glow),
+    0 1px 2px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.3));
+}
+
+/* Cursor trail effect - ghost follows the cursor */
+body:not(.no-crt-phosphor-persistence) .cm-cursor {
+  box-shadow:
+    0 0 4px var(--crt-glow-strong),
+    0 2px 6px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.6)),
+    0 4px 8px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.4)),
+    0 6px 10px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.2));
+  transition: box-shadow var(--persistence-duration) ease-out;
+}
+
+/* Selection persistence - selected text leaves stronger trail */
+body:not(.no-crt-phosphor-persistence) ::selection {
+  background: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.5));
+  text-shadow:
+    0 0 8px var(--crt-glow-strong),
+    0 0 16px var(--crt-glow);
+}
+
+/* Link hover persistence */
+body:not(.no-crt-phosphor-persistence) a:hover,
+body:not(.no-crt-phosphor-persistence) .internal-link:hover {
+  text-shadow:
+    0 0 4px var(--crt-glow-strong),
+    0 0 8px var(--crt-glow),
+    0 0 12px hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, calc(var(--persistence-intensity) * 0.5));
+  transition: text-shadow var(--persistence-duration) ease-out;
+}
+
+body:not(.no-crt-phosphor-persistence) a,
+body:not(.no-crt-phosphor-persistence) .internal-link {
+  transition:
+    text-shadow calc(var(--persistence-duration) * 1.5) ease-out,
+    color var(--persistence-duration) ease-out;
+}
+
+/* File explorer item persistence on hover */
+body:not(.no-crt-phosphor-persistence) .nav-file-title,
+body:not(.no-crt-phosphor-persistence) .nav-folder-title {
+  transition:
+    background var(--persistence-duration) ease-out,
+    color var(--persistence-duration) ease-out,
+    text-shadow calc(var(--persistence-duration) * 2) ease-out;
+}
+
+body:not(.no-crt-phosphor-persistence) .nav-file-title:hover,
+body:not(.no-crt-phosphor-persistence) .nav-folder-title:hover {
+  text-shadow:
+    0 0 6px var(--crt-glow-strong),
+    0 0 12px var(--crt-glow);
+}
+
+/* Tab switching persistence */
+body:not(.no-crt-phosphor-persistence) .workspace-tab-header {
+  transition:
+    background var(--persistence-duration) ease-out,
+    box-shadow calc(var(--persistence-duration) * 2) ease-out;
+}
+
+/* Button click persistence */
+body:not(.no-crt-phosphor-persistence) button:active,
+body:not(.no-crt-phosphor-persistence) .clickable-icon:active {
+  box-shadow:
+    0 0 15px var(--crt-glow-strong),
+    0 0 25px var(--crt-glow),
+    inset 0 0 10px var(--crt-glow-subtle);
+  transition: box-shadow 0s;
+}
+
+body:not(.no-crt-phosphor-persistence) button,
+body:not(.no-crt-phosphor-persistence) .clickable-icon {
+  transition: box-shadow calc(var(--persistence-duration) * 2) ease-out;
+}
+
+/* Typing persistence - characters glow brighter when just typed */
+@keyframes char-phosphor-decay {
+  0% {
+    color: var(--crt-primary-ultra);
+    text-shadow:
+      0 0 8px var(--crt-glow-strong),
+      0 0 16px var(--crt-glow);
+  }
+  100% {
+    color: var(--crt-primary);
+    text-shadow:
+      0 0 2px var(--crt-glow),
+      0 0 4px var(--crt-glow);
+  }
+}
+
+/* Modal/popup persistence */
+body:not(.no-crt-phosphor-persistence) .modal {
+  transition:
+    opacity 0.3s ease-out,
+    box-shadow calc(var(--persistence-duration) * 3) ease-out;
+}
+
+body:not(.no-crt-phosphor-persistence) .modal-close-button:hover {
+  text-shadow: 0 0 10px var(--crt-glow-strong);
+  transition: text-shadow var(--persistence-duration) ease-out;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WORKSPACE & LAYOUT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.workspace {
+  background-color: var(--crt-bg-black);
+}
+
+.workspace-split {
+  background-color: var(--crt-bg-black);
+}
+
+.workspace-leaf {
+  background-color: var(--crt-bg-black);
+}
+
+.workspace-leaf-content {
+  background-color: var(--crt-bg-black);
+}
+
+.view-content {
+  background-color: var(--crt-bg-black);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RETRO TABS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .workspace-tab-header-container {
+  background: var(--crt-bg-black);
+  border-bottom: var(--crt-border);
+  padding: 4px 4px 0 4px;
+}
+
+body.theme-dark .workspace-tab-header {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 4px 12px;
+  margin-right: 2px;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+body.theme-dark .workspace-tab-header::before {
+  content: "[ ";
+  color: var(--crt-primary-dim);
+  font-family: var(--crt-font-family);
+  font-weight: normal;
+}
+
+body.theme-dark .workspace-tab-header::after {
+  content: " ]";
+  color: var(--crt-primary-dim);
+  font-family: var(--crt-font-family);
+  font-weight: normal;
+}
+
+body.theme-dark .workspace-tab-header:hover {
+  background: var(--crt-bg-hover);
+}
+
+body.theme-dark .workspace-tab-header.is-active {
+  background: var(--crt-bg-active);
+  border-color: var(--crt-primary);
+  box-shadow:
+    0 0 8px var(--crt-glow),
+    inset 0 0 4px var(--crt-glow-subtle);
+}
+
+body.theme-dark .workspace-tab-header.is-active::before {
+  content: "[*";
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .workspace-tab-header.is-active::after {
+  content: "*]";
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .workspace-tab-header-inner-title {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--crt-primary-bright);
+  text-shadow: 0 0 6px var(--crt-glow);
+}
+
+body.theme-dark .workspace-tab-header-inner-close-button {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .workspace-tab-header-inner-close-button:hover {
+  color: var(--crt-primary-bright);
+  background: hsla(0, 70%, 50%, 0.2);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RETRO STATUS BAR
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .status-bar {
+  background: var(--crt-bg-black);
+  border-top: var(--crt-border);
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+  font-size: 11px;
+  padding: 2px 8px;
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+body.theme-dark .status-bar::before {
+  content: ">>> ";
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .status-bar-item {
+  color: var(--crt-primary);
+  border-left: 1px solid hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.3);
+  padding: 0 8px;
+  margin: 0;
+}
+
+body.theme-dark .status-bar-item:first-child {
+  border-left: none;
+}
+
+body.theme-dark .status-bar-item:hover {
+  color: var(--crt-primary-bright);
+  background: var(--crt-bg-hover);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RETRO CHECKBOXES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.2em;
+  height: 1.2em;
+  border: var(--crt-border-bright);
+  background: var(--crt-bg-black);
+  margin-right: 0.5em;
+  vertical-align: middle;
+  cursor: pointer;
+  position: relative;
+  border-radius: 2px;
+  box-shadow:
+    0 0 4px var(--crt-glow),
+    inset 0 0 2px var(--crt-glow-subtle);
+  transition: all 0.1s ease;
+}
+
+body.theme-dark .task-list-item-checkbox:hover {
+  background: var(--crt-bg-hover);
+  box-shadow:
+    0 0 8px var(--crt-glow),
+    inset 0 0 4px var(--crt-glow-subtle);
+}
+
+body.theme-dark .task-list-item-checkbox:checked {
+  background: var(--crt-bg-active);
+}
+
+body.theme-dark .task-list-item-checkbox:checked::after {
+  content: "X";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--crt-font-family);
+  font-size: 0.85em;
+  font-weight: bold;
+  color: var(--crt-primary-bright);
+  text-shadow: 0 0 6px var(--crt-glow-strong);
+}
+
+body.theme-dark .task-list-item.is-checked .task-list-item-checkbox ~ * {
+  color: var(--crt-primary-dim);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FILE EXPLORER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .nav-files-container {
+  background: var(--crt-bg-black);
+}
+
+body.theme-dark .nav-file-title,
+body.theme-dark .nav-folder-title {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+  background: transparent;
+  border-radius: 0;
+  padding: 2px 8px;
+  transition: all 0.1s ease;
+}
+
+body.theme-dark .nav-file-title:hover,
+body.theme-dark .nav-folder-title:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .nav-file-title.is-active,
+body.theme-dark .nav-folder-title.is-active {
+  background: var(--crt-bg-active);
+  color: var(--crt-primary-bright);
+  box-shadow: inset 2px 0 0 var(--crt-primary);
+}
+
+/* Folder collapse indicators */
+body.theme-dark .nav-folder-collapse-indicator {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .collapse-icon svg {
+  color: var(--crt-primary-dim);
+}
+
+/* Tree connector styling */
+body.theme-dark .tree-item-self {
+  color: var(--crt-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SCROLLBARS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--crt-bg-dark);
+  border-left: var(--crt-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.3);
+  border: 1px solid hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.5);
+  box-shadow: 0 0 8px var(--crt-glow);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--crt-bg-black);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BUTTONS & INPUTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark button,
+body.theme-dark .clickable-icon {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.1s ease;
+}
+
+body.theme-dark button:hover,
+body.theme-dark .clickable-icon:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+  box-shadow: 0 0 8px var(--crt-glow);
+  border-color: var(--crt-primary);
+}
+
+body.theme-dark button:active,
+body.theme-dark .clickable-icon:active {
+  background: var(--crt-bg-active);
+}
+
+/* Text inputs */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+body.theme-dark .search-input {
+  background: var(--crt-bg-black);
+  border: var(--crt-border);
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+  caret-color: var(--crt-primary-bright);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+body.theme-dark input:focus,
+textarea:focus,
+body.theme-dark .search-input:focus {
+  border-color: var(--crt-primary);
+  box-shadow:
+    0 0 8px var(--crt-glow),
+    inset 0 0 4px var(--crt-glow-subtle);
+  outline: none;
+}
+
+body.theme-dark input::placeholder,
+textarea::placeholder {
+  color: var(--crt-primary-dim);
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SEARCH & COMMAND PALETTE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .prompt {
+  background: var(--crt-bg-black);
+  border: var(--crt-border-bright);
+  box-shadow:
+    0 0 20px var(--crt-glow),
+    0 0 40px var(--crt-glow-subtle);
+}
+
+body.theme-dark .prompt-input {
+  background: var(--crt-bg-dark);
+  border-bottom: var(--crt-border);
+}
+
+body.theme-dark .prompt-input input {
+  font-size: 16px;
+}
+
+body.theme-dark .suggestion-item {
+  background: transparent;
+  color: var(--crt-primary);
+  border-left: 2px solid transparent;
+}
+
+body.theme-dark .suggestion-item:hover,
+body.theme-dark .suggestion-item.is-selected {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+  border-left-color: var(--crt-primary);
+}
+
+body.theme-dark .suggestion-hotkey {
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary-dim);
+  border: var(--crt-border);
+  font-family: var(--crt-font-family);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MODALS & POPUPS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .modal-container {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+body.theme-dark .modal {
+  background: var(--crt-bg-black);
+  border: var(--crt-border-bright);
+  box-shadow:
+    0 0 30px var(--crt-glow),
+    0 0 60px var(--crt-glow-subtle);
+}
+
+body.theme-dark .modal-title {
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--crt-glow);
+  border-bottom: var(--crt-border);
+  padding-bottom: 8px;
+}
+
+body.theme-dark .modal-close-button {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .modal-close-button:hover {
+  color: var(--crt-primary-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MARKDOWN ELEMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Headings ───────────────────────────────────────────────────────────── */
+
+body.theme-dark .markdown-preview-view h1,
+body.theme-dark .markdown-preview-view h2,
+body.theme-dark .markdown-preview-view h3,
+body.theme-dark .markdown-preview-view h4,
+body.theme-dark .markdown-preview-view h5,
+body.theme-dark .markdown-preview-view h6,
+body.theme-dark .HyperMD-header {
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+  border-bottom: none;
+  position: relative;
+}
+
+body.theme-dark .markdown-preview-view h1::before { content: "# "; color: var(--crt-primary-dim); }
+body.theme-dark .markdown-preview-view h2::before { content: "## "; color: var(--crt-primary-dim); }
+body.theme-dark .markdown-preview-view h3::before { content: "### "; color: var(--crt-primary-dim); }
+body.theme-dark .markdown-preview-view h4::before { content: "#### "; color: var(--crt-primary-dim); }
+body.theme-dark .markdown-preview-view h5::before { content: "##### "; color: var(--crt-primary-dim); }
+body.theme-dark .markdown-preview-view h6::before { content: "###### "; color: var(--crt-primary-dim); }
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+
+body.theme-dark a,
+body.theme-dark .internal-link,
+body.theme-dark .external-link,
+body.theme-dark .cm-url,
+body.theme-dark .cm-link {
+  color: var(--crt-primary-bright);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--crt-primary-dim);
+}
+
+body.theme-dark a:hover,
+body.theme-dark .internal-link:hover,
+body.theme-dark .external-link:hover {
+  color: var(--crt-primary-ultra);
+  text-shadow: 0 0 8px var(--crt-glow-strong);
+  border-bottom-style: solid;
+}
+
+body.theme-dark .external-link::after {
+  content: " [ext]";
+  font-size: 0.75em;
+  color: var(--crt-primary-dim);
+  vertical-align: super;
+}
+
+/* ── Code ───────────────────────────────────────────────────────────────── */
+
+body.theme-dark code,
+body.theme-dark .cm-inline-code {
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+  border: var(--crt-border);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+pre,
+body.theme-dark .markdown-preview-view pre,
+body.theme-dark .HyperMD-codeblock {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  padding: 12px;
+  position: relative;
+  overflow-x: auto;
+}
+
+body.theme-dark .markdown-preview-view pre::before {
+  content: "┌─ CODE ─────────────────────────────────────────────────────────────┐";
+  display: block;
+  color: var(--crt-primary-dim);
+  font-size: 10px;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+pre code,
+body.theme-dark .HyperMD-codeblock .cm-line {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ── Blockquotes ────────────────────────────────────────────────────────── */
+
+body.theme-dark blockquote,
+body.theme-dark .markdown-preview-view blockquote {
+  border-left: 3px solid var(--crt-primary);
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary-dim);
+  padding: 8px 16px;
+  margin: 16px 0;
+  font-style: italic;
+}
+
+/* ── Lists ──────────────────────────────────────────────────────────────── */
+
+body.theme-dark .markdown-preview-view ul > li::marker {
+  content: "* ";
+  color: var(--crt-primary);
+}
+
+body.theme-dark .markdown-preview-view ol > li::marker {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .cm-formatting-list {
+  color: var(--crt-primary-dim);
+}
+
+/* ── Horizontal Rules ───────────────────────────────────────────────────── */
+
+body.theme-dark hr,
+body.theme-dark .markdown-preview-view hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--crt-primary),
+    transparent
+  );
+  margin: 24px 0;
+  box-shadow: 0 0 8px var(--crt-glow);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+
+body.theme-dark table,
+body.theme-dark .markdown-preview-view table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+body.theme-dark th,
+body.theme-dark td,
+body.theme-dark .markdown-preview-view th,
+body.theme-dark .markdown-preview-view td {
+  border: var(--crt-border);
+  padding: 8px 12px;
+  color: var(--crt-primary);
+}
+
+body.theme-dark th,
+body.theme-dark .markdown-preview-view th {
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary-bright);
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+
+body.theme-dark tr:hover td {
+  background: var(--crt-bg-hover);
+}
+
+/* ── Tags ───────────────────────────────────────────────────────────────── */
+
+body.theme-dark .tag,
+body.theme-dark a.tag,
+body.theme-dark .cm-hashtag {
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary);
+  border: var(--crt-border);
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: var(--crt-font-family);
+  font-size: 0.85em;
+  text-decoration: none;
+}
+
+body.theme-dark .tag:hover,
+body.theme-dark a.tag:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+  box-shadow: 0 0 6px var(--crt-glow);
+  border-bottom: var(--crt-border);
+}
+
+/* ── Callouts ───────────────────────────────────────────────────────────── */
+
+body.theme-dark .callout {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  border-left: 3px solid var(--crt-primary);
+}
+
+body.theme-dark .callout-title {
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+  text-transform: uppercase;
+}
+
+body.theme-dark .callout-content {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .callout-icon {
+  color: var(--crt-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SIDEBAR & RIBBON
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .workspace-ribbon {
+  background: var(--crt-bg-black);
+  border-right: var(--crt-border);
+}
+
+body.theme-dark .workspace-ribbon-collapse-btn,
+body.theme-dark .side-dock-ribbon-action {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .workspace-ribbon-collapse-btn:hover,
+body.theme-dark .side-dock-ribbon-action:hover {
+  color: var(--crt-primary-bright);
+  background: var(--crt-bg-hover);
+}
+
+body.theme-dark .side-dock-settings,
+body.theme-dark .side-dock-actions {
+  border-top: var(--crt-border);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TITLE BAR & HEADERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .titlebar {
+  background: var(--crt-bg-black);
+  border-bottom: var(--crt-border);
+}
+
+body.theme-dark .titlebar-text {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .view-header {
+  background: var(--crt-bg-dark);
+  border-bottom: var(--crt-border);
+}
+
+body.theme-dark .view-header-title {
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .view-header-title-container::after {
+  background: transparent;
+}
+
+body.theme-dark .view-actions {
+  background: transparent;
+}
+
+body.theme-dark .view-action {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .view-action:hover {
+  color: var(--crt-primary-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOOLTIPS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .tooltip {
+  background: var(--crt-bg-black);
+  color: var(--crt-primary);
+  border: var(--crt-border-bright);
+  font-family: var(--crt-font-family);
+  box-shadow: 0 0 12px var(--crt-glow);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CURSOR & SELECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .cm-cursor,
+body.theme-dark .cm-cursor-primary {
+  border-left-color: var(--crt-primary-bright);
+  border-left-width: 2px;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+body.theme-dark .cm-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+::selection {
+  background: var(--crt-glow);
+  color: var(--crt-primary-ultra);
+}
+
+body.theme-dark .cm-selectionBackground,
+body.theme-dark .cm-content ::selection {
+  background: var(--crt-glow);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GRAPH VIEW
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .graph-view.color-fill {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .graph-view.color-circle {
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .graph-view.color-line {
+  color: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.4);
+}
+
+body.theme-dark .graph-view.color-text {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .graph-view.color-fill-highlight {
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .graph-view.color-fill-unresolved {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .graph-view.color-fill-attachment {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .graph-view.color-fill-tag {
+  color: var(--crt-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SETTINGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .vertical-tab-header {
+  background: var(--crt-bg-black);
+  border-right: var(--crt-border);
+}
+
+body.theme-dark .vertical-tab-header-group-title {
+  color: var(--crt-primary-dim);
+  font-family: var(--crt-font-family);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+body.theme-dark .vertical-tab-nav-item {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .vertical-tab-nav-item:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .vertical-tab-nav-item.is-active {
+  background: var(--crt-bg-active);
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .vertical-tab-content {
+  background: var(--crt-bg-black);
+}
+
+body.theme-dark .setting-item {
+  border-top: var(--crt-border);
+}
+
+body.theme-dark .setting-item-name {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .setting-item-description {
+  color: var(--crt-primary-dim);
+}
+
+/* Toggle switches */
+body.theme-dark .checkbox-container {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+}
+
+body.theme-dark .checkbox-container.is-enabled {
+  background: var(--crt-bg-active);
+  border-color: var(--crt-primary);
+}
+
+body.theme-dark .checkbox-container::after {
+  background: var(--crt-primary-dim);
+}
+
+body.theme-dark .checkbox-container.is-enabled::after {
+  background: var(--crt-primary-bright);
+  box-shadow: 0 0 6px var(--crt-glow);
+}
+
+/* Dropdown menus */
+body.theme-dark .dropdown {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .dropdown:hover {
+  border-color: var(--crt-primary);
+}
+
+/* Sliders */
+input[type="range"] {
+  background: var(--crt-bg-dark);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--crt-primary);
+  border: 1px solid var(--crt-primary-bright);
+  box-shadow: 0 0 6px var(--crt-glow);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--crt-bg-subtle);
+  border: var(--crt-border);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   COMMUNITY PLUGINS LIST
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .community-item {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+}
+
+body.theme-dark .community-item:hover {
+  background: var(--crt-bg-hover);
+  border-color: var(--crt-primary);
+}
+
+body.theme-dark .community-item-name {
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .community-item-author {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .community-item-desc {
+  color: var(--crt-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   EMPTY STATES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .empty-state {
+  color: var(--crt-primary-dim);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .empty-state-title {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .empty-state-action {
+  color: var(--crt-primary-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   NOTICES & NOTIFICATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .notice {
+  background: var(--crt-bg-dark);
+  color: var(--crt-primary);
+  border: var(--crt-border-bright);
+  font-family: var(--crt-font-family);
+  box-shadow: 0 0 15px var(--crt-glow);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MENU & CONTEXT MENUS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .menu {
+  background: var(--crt-bg-black);
+  border: var(--crt-border-bright);
+  box-shadow: 0 0 15px var(--crt-glow);
+}
+
+body.theme-dark .menu-item {
+  color: var(--crt-primary);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .menu-item:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .menu-separator {
+  background: hsla(var(--phosphor-hue), var(--phosphor-sat), 50%, 0.3);
+}
+
+body.theme-dark .menu-item-icon {
+  color: var(--crt-primary-dim);
+}
+
+body.theme-dark .menu-item:hover .menu-item-icon {
+  color: var(--crt-primary-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FRONTMATTER / PROPERTIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .metadata-container {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+}
+
+body.theme-dark .metadata-property {
+  border-bottom: var(--crt-border);
+}
+
+body.theme-dark .metadata-property-key {
+  color: var(--crt-primary-dim);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .metadata-property-value {
+  color: var(--crt-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CANVAS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .canvas {
+  background-color: var(--crt-bg-black);
+}
+
+body.theme-dark .canvas-node {
+  background-color: var(--crt-bg-dark);
+  border: var(--crt-border);
+}
+
+body.theme-dark .canvas-node.is-focused {
+  border-color: var(--crt-primary);
+  box-shadow: 0 0 12px var(--crt-glow);
+}
+
+body.theme-dark .canvas-node-content {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .canvas-edge path {
+  stroke: var(--crt-primary);
+}
+
+body.theme-dark .canvas-control-item {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+  color: var(--crt-primary);
+}
+
+body.theme-dark .canvas-control-item:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CALENDAR PLUGIN SUPPORT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark #calendar-container {
+  background: var(--crt-bg-black);
+}
+
+body.theme-dark .day {
+  color: var(--crt-primary);
+}
+
+body.theme-dark .day:hover {
+  background: var(--crt-bg-hover);
+  color: var(--crt-primary-bright);
+}
+
+body.theme-dark .today {
+  background: var(--crt-bg-active);
+  color: var(--crt-primary-bright);
+  box-shadow: 0 0 6px var(--crt-glow);
+}
+
+body.theme-dark .active {
+  background: var(--crt-bg-active);
+  border: var(--crt-border-bright);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   DATAVIEW PLUGIN SUPPORT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .dataview {
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .dataview table {
+  border: var(--crt-border);
+}
+
+body.theme-dark .dataview th {
+  background: var(--crt-bg-subtle);
+  color: var(--crt-primary-bright);
+  border: var(--crt-border);
+}
+
+body.theme-dark .dataview td {
+  border: var(--crt-border);
+  color: var(--crt-primary);
+}
+
+body.theme-dark .dataview tr:hover td {
+  background: var(--crt-bg-hover);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KANBAN PLUGIN SUPPORT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.theme-dark .kanban-plugin {
+  background: var(--crt-bg-black);
+}
+
+body.theme-dark .kanban-plugin__lane {
+  background: var(--crt-bg-dark);
+  border: var(--crt-border);
+}
+
+body.theme-dark .kanban-plugin__lane-header-wrapper {
+  border-bottom: var(--crt-border);
+}
+
+body.theme-dark .kanban-plugin__lane-title {
+  color: var(--crt-primary-bright);
+  font-family: var(--crt-font-family);
+}
+
+body.theme-dark .kanban-plugin__item {
+  background: var(--crt-bg-subtle);
+  border: var(--crt-border);
+  color: var(--crt-primary);
+}
+
+body.theme-dark .kanban-plugin__item:hover {
+  border-color: var(--crt-primary);
+  box-shadow: 0 0 6px var(--crt-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   END CRT PHOSPHOR THEME
+   ═══════════════════════════════════════════════════════════════════════════ */

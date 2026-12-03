@@ -1,0 +1,560 @@
+/* =========================================================================
+   HOW THIS FILE AVOIDS !important
+   =========================================================================
+   Obsidian loads CSS in this order: core app CSS -> active theme CSS ->
+   your snippets, last. That means at EQUAL selector specificity, a snippet
+   rule already wins over the theme without any !important — it just has
+   to not lose the specificity contest outright.
+
+   Two techniques are used below instead of !important:
+
+   1. Cascade order (the default). Most rules here target the exact same
+      classes Obsidian/themes use for these elements at the same
+      specificity, so plain source order settles it in our favor.
+
+   2. Selector doubling, e.g. `.workspace-tab-header.workspace-tab-header`.
+      Repeating a class in a compound selector doesn't change what it
+      matches, it only adds one extra "class" to the specificity count.
+      This is used on the handful of elements themes most commonly restyle
+      (tabs, status bar, modals, menus, tooltips, accent buttons, tables,
+      callouts) as a safety margin, in case a given theme happens to style
+      that element with a slightly higher-specificity selector than ours.
+
+   The one place a real specificity fight is likely — Obsidian's own
+   system CSS variables (--text-normal, --background-primary, etc.), which
+   themes typically set on `.theme-dark` / `.theme-light` — is handled by
+   scoping our override to `body.theme-dark, body.theme-light`, which
+   outranks a bare `.theme-dark` class rule.
+
+   If you find one specific rule still losing after installing this on top
+   of a particular theme, the fix is to double that rule's class one more
+   time (`.foo.foo.foo`), not to add !important back.
+   ========================================================================= */
+
+:root {
+    /* Background image */
+    --bg-image: url('https://r4.wallpaperflare.com/wallpaper/790/734/537/landscape-digital-art-coast-sky-wallpaper-2fbce811ee788644e4f742a5f338be69.jpg');
+
+    /* Blur scale */
+    --blur-xs: 2px;
+    --blur-sm: 6px;
+    --blur-md: 8px;
+    --blur-lg: 12px;
+    --blur-xl: 16px;
+
+    /* Surface color bases (RGB triples, combined with opacity vars below) */
+    --surface-ribbon-rgb: 35, 35, 35;
+    --surface-panel-rgb: 15, 15, 15;
+    --surface-panel-dark-rgb: 0, 0, 0;
+    --surface-tab-rgb: 30, 30, 30;
+    --surface-float-rgb: 20, 20, 20;
+    --surface-white-rgb: 255, 255, 255;
+
+    /* Opacity scale */
+    --opacity-panel-main: 0.62;
+    --opacity-panel-sidebar: 0.32;
+    --opacity-tab: 0.2;
+    --opacity-float: 0.3;
+    --opacity-float-soft: 0.25;
+    --opacity-card-base: 0.01;
+    --opacity-card-hover: 0.08;
+    --opacity-card-active: 0.14;
+    --opacity-input-bg: 0.08;
+    --opacity-input-bg-focus: 0.14;
+    --opacity-ring: 0.06;
+    --opacity-ring-focus: 0.18;
+
+    /* Spacing and radius */
+    --spacing-gap: 10px;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-dimmed: 0 2px 10px rgba(0, 0, 0, 0.25),
+                      0 0 0 1px rgba(var(--surface-white-rgb), 0.03);
+    --shadow-lifted: 0 8px 32px rgba(0, 0, 0, 0.35),
+                      0 0 0 1px rgba(var(--surface-white-rgb), 0.06);
+    --shadow-soft-sm: 0 2px 12px rgba(0, 0, 0, 0.3),
+                       0 0 0 1px rgba(var(--surface-white-rgb), 0.05);
+
+    /* Card colors */
+    --card-bg: rgba(var(--surface-float-rgb), var(--opacity-card-base));
+    --card-bg-hover: rgba(var(--surface-white-rgb), var(--opacity-card-hover));
+    --card-bg-active: rgba(var(--surface-white-rgb), var(--opacity-card-active));
+
+    /* Input colors */
+    --input-bg: rgba(var(--surface-white-rgb), var(--opacity-input-bg));
+    --input-bg-focus: rgba(var(--surface-white-rgb), var(--opacity-input-bg-focus));
+    --input-ring: rgba(var(--surface-white-rgb), var(--opacity-ring));
+    --input-ring-focus: rgba(var(--surface-white-rgb), var(--opacity-ring-focus));
+
+    /* Text and list marker colors */
+    --text-color-normal: #f0f0f0;
+    --text-color-muted: #f0f0f0;
+    --text-color-faint: #d4d4d4;
+    --text-color-marker: #ffffff;
+
+    /* Content font weight */
+    --content-font-weight: 500;
+}
+
+body.theme-dark,
+body.theme-light {
+    --background-primary: rgba(var(--surface-float-rgb), 0);
+    --background-secondary: rgba(var(--surface-float-rgb), 0.25);
+    --bases-table-header-background: rgba(var(--surface-float-rgb), 0.25);
+    --bases-table-group-background: rgba(var(--surface-float-rgb), 0.25);
+    --code-background: rgba(var(--surface-float-rgb), 0.7);
+    --icon-color: #fefefe;
+    --text-normal: var(--text-color-normal);
+    --text-muted: var(--text-color-muted);
+    --text-faint: var(--text-color-faint);
+    --list-marker-color: var(--text-color-marker);
+    --font-weight: var(--content-font-weight);
+}
+
+/* Global background image */
+body {
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* App container, workspace, tabs, titlebar, view content/header: strip default backgrounds so the body image shows through
+   (each class below is doubled — e.g. `.workspace.workspace` — purely to add
+   specificity headroom; it doesn't change what the selector matches) */
+.app-container.app-container,
+.workspace.workspace,
+.workspace-split.workspace-split,
+.workspace-leaf.workspace-leaf,
+.workspace-tabs.workspace-tabs,
+.workspace-tab-header-container.workspace-tab-header-container,
+.workspace-tab-header.workspace-tab-header.tappable:before,
+.workspace-tab-header.workspace-tab-header.tappable:after,
+.workspace-ribbon.mod-left.mod-left:before,
+.titlebar.titlebar,
+.view-content.view-content,
+.view-header.view-header {
+    background-color: transparent;
+}
+
+/* Tab-to-tab divider line (the ::after on each tab's inner content).
+   Confirmed via devtools: Obsidian's own app.css sets this at
+   `.workspace .mod-root .workspace-tab-header-inner::after`
+   (3 classes + pseudo-element = specificity 0,3,1). Anchoring to the real
+   parent `.workspace-tab-header` and tripling the target class gives
+   0,4,1 here, which clears theirs outright rather than tying. */
+.workspace-tab-header .workspace-tab-header-inner.workspace-tab-header-inner.workspace-tab-header-inner::after {
+    background-color: transparent;
+}
+
+.workspace-tab-header-container .workspace-tab-header.workspace-tab-header::before,
+.workspace-tab-header-container .workspace-tab-header.workspace-tab-header::after {
+  content: none;
+}
+
+/* Left ribbon (activity bar) top border */
+.workspace-ribbon.mod-left.mod-left:before {
+  border-bottom: none;
+}
+
+/* Left ribbon (activity bar) glass panel */
+.workspace-ribbon.mod-left.side-dock-ribbon.mod-left {
+    background-color: rgba(var(--surface-ribbon-rgb), var(--opacity-panel-main));
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    border: none;
+    gap: var(--spacing-gap);
+    margin-bottom: var(--spacing-gap);
+}
+
+/* Pane resize handle: invisible at rest so it blends into the glass panels,
+   with a soft highlight on hover/drag so it stays easy to find.
+   Obsidian's own core CSS (app.css) draws this border with the *logical*
+   properties border-inline-end-style / border-inline-end-width (for RTL
+   support), scoped to a 3-class selector like
+   `.workspace-split.mod-vertical > * > .workspace-leaf-resize-handle`.
+   border-inline-style / border-block-style are the logical shorthands that
+   cover both the "start" and "end" side in each axis, so one line each
+   handles horizontal and vertical splits. `.workspace-split` plus a tripled
+   class here gives specificity 0,4,0 — a clear win over their 0,3,0,
+   instead of leaning on a tie. */
+.workspace-split .workspace-leaf-resize-handle.workspace-leaf-resize-handle.workspace-leaf-resize-handle {
+  border-inline-style: none;
+  border-block-style: none;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+.workspace-split .workspace-leaf-resize-handle.workspace-leaf-resize-handle.workspace-leaf-resize-handle:hover,
+.workspace-split .workspace-leaf-resize-handle.workspace-leaf-resize-handle.workspace-leaf-resize-handle:active {
+  background-color: rgba(var(--surface-white-rgb), 0.18);
+}
+
+/* Top tab bar container */
+.workspace-tabs .workspace-tab-container {
+  height: auto;
+  margin: var(--spacing-gap) 0;
+}
+
+.workspace-split.mod-vertical.mod-root {
+  gap: var(--spacing-gap);
+}
+
+/* Top tab bar container, left sidebar */
+.workspace.is-left-sidedock-open
+.workspace-split.mod-horizontal.mod-sidedock.mod-left-split  .workspace-tab-container {
+  width: auto;
+  margin: var(--spacing-gap);
+}
+
+/* Tab bar container, right sidebar */
+.workspace-split.mod-horizontal.mod-sidedock.mod-right-split .workspace-tab-container {
+  width: auto;
+  margin: var(--spacing-gap);
+}
+
+.workspace:not(.is-left-sidedock-open):not(.is-right-sidedock-open)
+.workspace-split.mod-vertical.mod-root {
+  margin: 0 var(--spacing-gap) var(--spacing-gap) var(--spacing-gap);
+}
+
+.workspace.is-left-sidedock-open:not(.is-right-sidedock-open)
+.workspace-split.mod-vertical.mod-root {
+  margin: 0 var(--spacing-gap) var(--spacing-gap) 0;
+}
+
+.workspace:not(.is-left-sidedock-open).is-right-sidedock-open
+.workspace-split.mod-vertical.mod-root {
+  margin: 0 0 0 var(--spacing-gap); 
+}
+
+
+/* Main editor pane content (root split) */
+.workspace-split.mod-root .workspace-leaf-content.workspace-leaf-content {
+    background-color: rgba(var(--surface-panel-rgb), var(--opacity-panel-sidebar));
+    backdrop-filter: blur(var(--blur-lg));
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    border-radius: var(--radius-lg);
+    border: none;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left sidebar pane content (file explorer, etc.): dimmed and flattened so it recedes behind the main panel */
+.workspace-split.mod-left-split .workspace-leaf-content.workspace-leaf-content {
+    background-color: rgba(var(--surface-panel-rgb), var(--opacity-panel-sidebar));
+    backdrop-filter: blur(var(--blur-sm));
+    -webkit-backdrop-filter: blur(var(--blur-sm));
+    border-radius: var(--radius-lg);
+    border: none;
+    opacity: 0.92;
+}
+
+/* Right sidebar pane content (outline, etc.): same recessed, flattened treatment */
+.workspace-split.mod-right-split .workspace-leaf-content.workspace-leaf-content {
+    background-color: rgba(var(--surface-panel-dark-rgb), var(--opacity-panel-sidebar));
+    backdrop-filter: blur(var(--blur-sm));
+    -webkit-backdrop-filter: blur(var(--blur-sm));
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: var(--shadow-dimmed);
+    opacity: 0.92;
+}
+
+/* Main editor view content: extra padding for breathing room */
+.workspace-split.mod-root .view-content {
+    padding: 4px 8px;
+}
+
+/* Top tab header container */
+.workspace-tab-header-container.workspace-tab-header-container {
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: none;
+}
+
+/* Individual tab header pseudo-elements */
+.workspace-tab-header.workspace-tab-header.tappable:before,
+.workspace-tab-header.workspace-tab-header.tappable:after {
+  box-shadow: none;
+}
+
+/* Individual tab header */
+.workspace-tab-header.workspace-tab-header {
+    background-color: rgba(var(--surface-tab-rgb), var(--opacity-tab));
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    border-radius: var(--radius-pill);
+    border: none;
+    margin: 2px 3px;
+    color: #f0f0f0;
+}
+/* Active tab header */
+.workspace-tab-header.workspace-tab-header.is-active {
+    background-color: var(--card-bg-active);
+    color: #ffffff;
+}
+
+/* Bottom status bar: detached from the edge into its own floating island */
+.status-bar.status-bar {
+    background-color: rgba(var(--surface-float-rgb), var(--opacity-float));
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    border: none;
+    border-radius: var(--radius-md);
+    margin: var(--spacing-gap);
+    box-shadow: var(--shadow-soft-sm);
+}
+
+/* Bottom-left vault name / settings block */
+.workspace-sidedock-vault-profile.workspace-sidedock-vault-profile {
+    width: auto;
+    background-color: rgba(var(--surface-float-rgb), var(--opacity-float-soft));
+    background-image: none;
+    backdrop-filter: blur(var(--blur-sm));
+    -webkit-backdrop-filter: blur(var(--blur-sm));
+    border: none;
+    border-radius: var(--radius-md);
+    margin: var(--spacing-gap);
+    box-shadow: var(--shadow-soft-sm);
+}
+
+/* Modal backdrop overlay */
+.modal-bg.modal-bg {
+    background-color: rgba(var(--surface-panel-dark-rgb), 0.5);
+}
+
+/* Modal dialog (settings, confirmation dialogs, etc.) */
+.modal-container .modal.modal {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(var(--blur-xl));
+    -webkit-backdrop-filter: blur(var(--blur-xl));
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: var(--shadow-lifted);
+}
+
+/* Settings panel left navigation */
+.vertical-tab-header.vertical-tab-header,
+.vertical-tab-content-container.vertical-tab-content-container {
+    background-color: transparent;
+    border: none;
+}
+/* Settings panel left navigation, active item */
+.vertical-tab-nav-item.vertical-tab-nav-item.is-active {
+    background-color: var(--card-bg-active);
+    border-radius: var(--radius-md);
+}
+
+/* Command palette / quick switcher container */
+.prompt.prompt {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(var(--blur-xl));
+    -webkit-backdrop-filter: blur(var(--blur-xl));
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: var(--shadow-lifted);
+}
+/* Command palette / quick switcher suggestion item, selected or hovered */
+.suggestion-item.suggestion-item.is-selected,
+.suggestion-item.suggestion-item:hover {
+    background-color: var(--card-bg-hover);
+    border-radius: var(--radius-md);
+}
+
+/* Right-click context menu */
+.menu.menu {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(var(--blur-xl));
+    -webkit-backdrop-filter: blur(var(--blur-xl));
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: var(--shadow-soft-sm);
+}
+/* Right-click context menu item */
+.menu-item.menu-item {
+    border-radius: 6px;
+}
+/* Right-click context menu item, hovered */
+.menu-item.menu-item:hover {
+    background-color: var(--card-bg-hover);
+}
+
+/* Tooltip */
+.tooltip.tooltip {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft-sm);
+}
+
+/* Search box, command palette input, and general text inputs */
+input[type="text"],
+input[type="search"],
+.search-input-container input,
+.prompt-input {
+    background-color: var(--input-bg);
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: 0 0 0 1px var(--input-ring) inset;
+    color: var(--text-color-normal);
+}
+/* Search box, command palette input, and general text inputs, focused */
+input[type="text"]:focus,
+input[type="search"]:focus,
+.prompt-input:focus {
+    background-color: var(--input-bg-focus);
+    box-shadow: 0 0 0 1px var(--input-ring-focus) inset;
+}
+
+/* Generic buttons and modal buttons */
+button,
+.modal button {
+    border-radius: var(--radius-pill);
+    border: none;
+}
+/* Primary call-to-action button (e.g. Save, Confirm) — doubled since accent
+   buttons are one of the things themes most often restyle */
+button.mod-cta.mod-cta {
+    background-color: hsl(var(--interactive-accent-hsl));
+    border-radius: var(--radius-pill);
+    border: none;
+}
+
+/* Sidebar file/folder tree text and empty-state label */
+.workspace-leaf-content .tree-item-inner.tree-item-inner,
+.workspace-leaf-content .tree-item-flair.tree-item-flair,
+.workspace-leaf-content .search-empty-state.search-empty-state {
+    color: #e0e0e0;
+}
+/* File/folder tree item */
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+    border: none;
+}
+/* File/folder tree item, hovered */
+.nav-file-title.nav-file-title:hover,
+.nav-folder-title.nav-folder-title:hover,
+.tree-item-self.tree-item-self:hover {
+    background-color: var(--card-bg-hover);
+    border-radius: var(--radius-pill);
+}
+/* File/folder tree item, active (currently open file) */
+.nav-file-title.nav-file-title.is-active,
+.tree-item-self.tree-item-self.is-active {
+    background-color: var(--card-bg-active);
+    border-radius: var(--radius-pill);
+}
+/* File/folder tree item: side margin so the pill highlight doesn't touch the edges */
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+    margin: 1px 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--surface-white-rgb), 0.2);
+    border-radius: 10px;
+    border: none;
+    background-clip: content-box;
+}
+/* Scrollbar thumb, hovered */
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(var(--surface-white-rgb), 0.35);
+}
+
+/* Editor lines and rendered paragraphs/lists/tables: body text weight (text-shadow is a fake-bold trick to bypass Obsidian's bold rendering)
+   `.markdown-rendered` is doubled throughout this section — reading-view
+   typography (headings, tables, callouts) is the single most commonly
+   restyled category across community themes, so this is the one place
+   worth the extra specificity margin everywhere. */
+.markdown-source-view.mod-cm6 .cm-line.cm-line,
+.markdown-rendered.markdown-rendered p,
+.markdown-rendered.markdown-rendered li,
+.markdown-rendered.markdown-rendered table {
+    font-weight: var(--content-font-weight);
+    text-shadow: 0px 0px 0px rgba(200, 200, 200, 1);
+}
+
+/* Highlighted (==mark==) text: remove the fake-bold text-shadow so it stays legible on its highlight background */
+.markdown-source-view.mod-cm6 .cm-line.cm-line mark,
+.markdown-rendered.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-line.cm-line mark strong,
+.markdown-rendered.markdown-rendered mark strong {
+    text-shadow: none;
+}
+
+/* Rendered headings: glow effect */
+.markdown-rendered.markdown-rendered h1,
+.markdown-rendered.markdown-rendered h2,
+.markdown-rendered.markdown-rendered h3,
+.markdown-rendered.markdown-rendered h4,
+.markdown-rendered.markdown-rendered h5,
+.markdown-rendered.markdown-rendered h6 {
+    text-shadow: 0 0 6px rgba(var(--surface-white-rgb), 0.5);
+}
+
+/* Rendered table: rounded floating card instead of hard grid lines */
+.markdown-rendered.markdown-rendered table {
+    background-color: rgba(var(--surface-panel-dark-rgb), 0.25);
+    border: none;
+    border-radius: var(--radius-md);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft-sm);
+}
+/* Rendered table cells */
+.markdown-rendered.markdown-rendered th,
+.markdown-rendered.markdown-rendered td {
+    border: none;
+}
+/* Rendered table header cells */
+.markdown-rendered.markdown-rendered th {
+    background-color: rgba(var(--surface-white-rgb), 0.15);
+}
+
+/* Callout block */
+.markdown-rendered.markdown-rendered .callout {
+    background-color: rgba(var(--callout-color), 0.12);
+    border: none;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(var(--blur-md));
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    box-shadow: var(--shadow-soft-sm);
+}
+
+/* Spoiler-answer block (hides quiz answers/spoilers until hovered) — a
+   custom class of yours, not something any theme also targets, so there
+   was never really a cascade fight here to begin with. */
+.spoiler-answer {
+    color: transparent;
+    background-color: rgba(var(--surface-white-rgb), 0.4);
+    border-radius: var(--radius-md);
+    padding: 0 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-shadow: none;
+}
+
+/* Spoiler-answer block, hovered: reveal text and fade the background */
+.spoiler-answer:hover {
+    color: var(--text-color-normal);
+    background-color: rgba(var(--surface-white-rgb), 0.1);
+}
