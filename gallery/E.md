@@ -36,7 +36,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/emerald"><img src="../themes/emerald/screenshot.png" alt="Emerald" width="100%" loading="lazy"></a><br><a href="../themes/emerald"><b>Emerald</b></a></td>
 <td width="33%" valign="top"><a href="../themes/emerald-echo"><img src="../themes/emerald-echo/screenshot.png" alt="Emerald Echo" width="100%" loading="lazy"></a><br><a href="../themes/emerald-echo"><b>Emerald Echo</b></a></td>
-<td width="33%" valign="top"><a href="../themes/emerald-synth"><img src="../themes/emerald-synth/screenshot.png" alt="Emerald Synth" width="100%" loading="lazy"></a><br><a href="../themes/emerald-synth"><b>Emerald Synth</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/emerald-synth"><img src="../themes/emerald-synth/screenshot.png" alt="Emerald Synth" width="100%" loading="lazy"></a><br><a href="../themes/emerald-synth"><b>Emerald Synth</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/emrald"><img src="../themes/emrald/screenshot.png" alt="EMRALD" width="100%" loading="lazy"></a><br><a href="../themes/emrald"><b>EMRALD</b></a></td>

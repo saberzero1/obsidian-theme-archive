@@ -89,7 +89,7 @@
 <td width="33%" valign="top"><a href="../themes/notswift"><img src="../themes/notswift/screenshot.png" alt="NotSwift" width="100%" loading="lazy"></a><br><a href="../themes/notswift"><b>NotSwift</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/nott-dagr"><img src="../themes/nott-dagr/screenshot.png" alt="Nott Dagr" width="100%" loading="lazy"></a><br><a href="../themes/nott-dagr"><b>Nott Dagr</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/nott-dagr"><img src="../themes/nott-dagr/screenshot.png" alt="Nott Dagr" width="100%" loading="lazy"></a><br><a href="../themes/nott-dagr"><b>Nott Dagr</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nous-research"><img src="../themes/nous-research/screenshot.jpg" alt="Nous Research" width="100%" loading="lazy"></a><br><a href="../themes/nous-research"><b>Nous Research</b></a></td>
 <td width="33%" valign="top"><a href="../themes/novadust"><img src="../themes/novadust/screenshot.png" alt="Novadust" width="100%" loading="lazy"></a><br><a href="../themes/novadust"><b>Novadust</b></a></td>
 </tr>

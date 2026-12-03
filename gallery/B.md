@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/bliss"><img src="../themes/bliss/screenshot.png" alt="Bliss" width="100%" loading="lazy"></a><br><a href="../themes/bliss"><b>Bliss</b></a></td>
 <td width="33%" valign="top"><a href="../themes/blobob"><img src="../themes/blobob/screenshot.png" alt="blobob" width="100%" loading="lazy"></a><br><a href="../themes/blobob"><b>blobob</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/bloc"><img src="../themes/bloc/screenshot.png" alt="Bloc" width="100%" loading="lazy"></a><br><a href="../themes/bloc"><b>Bloc</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/bloc"><img src="../themes/bloc/screenshot.png" alt="Bloc" width="100%" loading="lazy"></a><br><a href="../themes/bloc"><b>Bloc</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/blood-rush"><img src="../themes/blood-rush/screenshot.jpg" alt="Blood Rush" width="100%" loading="lazy"></a><br><a href="../themes/blood-rush"><b>Blood Rush</b></a></td>

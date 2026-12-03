@@ -35,7 +35,7 @@
 | [Alchemy](themes/alchemy) | [kinmury/Alchemy](https://github.com/kinmury/Alchemy) | 2 | legacy-20220707 | delisted, repo gone | [view](themes/alchemy/screenshot.png) |
 | [Aletheum](themes/aletheum) | [aletheum-io/obsidian-aletheum-theme](https://github.com/aletheum-io/obsidian-aletheum-theme) | 0 | — | unlisted, repo gone |  |
 | [Alice Velvet](themes/alice-velvet) | [kaymade/alice-velvet](https://github.com/kaymade/alice-velvet) | 6 | 1.0.5 | listed | [view](themes/alice-velvet/screenshot.png) |
-| [Alien](themes/alien) | [jabaho9523/AlienTheme](https://github.com/jabaho9523/AlienTheme) | 5 | 1.0.4 | delisted | [view](themes/alien/screenshot.png) |
+| [Alien](themes/alien) | [jabaho9523/AlienTheme](https://github.com/jabaho9523/AlienTheme) | 5 | 1.0.4 | listed | [view](themes/alien/screenshot.png) |
 | [All Hallows Eve](themes/all-hallows-eve) | [ramenofficialgovpatsy/All-Hallows-Eve](https://github.com/ramenofficialgovpatsy/All-Hallows-Eve) | 3 | 1.0.1 | listed | [view](themes/all-hallows-eve/screenshot.png) |
 | [Allium](themes/allium) | [xainapse/Allium](https://github.com/xainapse/Allium) | 9 | 2.0.7 | listed | [view](themes/allium/screenshot.png) |
 | [Amber Cathode](themes/amber-cathode) | [bkindler/amber-cathode](https://github.com/bkindler/amber-cathode) | 1 | 1.0.0 | listed | [view](themes/amber-cathode/screenshot.png) |
@@ -122,7 +122,7 @@
 | [Blade Runner](themes/blade-runner) | [ducktapekiller/blade-runner](https://github.com/ducktapekiller/blade-runner) | 5 | 1.0.4 | listed | [view](themes/blade-runner/screenshot.png) |
 | [Bliss](themes/bliss) | [itsjusthaif/obsidian-bliss](https://github.com/itsjusthaif/obsidian-bliss) | 5 | 1.3.0 | listed | [view](themes/bliss/screenshot.png) |
 | [blobob](themes/blobob) | [kazi-aidah/blobob](https://github.com/kazi-aidah/blobob) | 3 | 0.2.1 | delisted | [view](themes/blobob/screenshot.png) |
-| [Bloc](themes/bloc) | [draivika/bloc](https://github.com/draivika/bloc) | 3 | 0.1.2 | delisted | [view](themes/bloc/screenshot.png) |
+| [Bloc](themes/bloc) | [draivika/bloc](https://github.com/draivika/bloc) | 3 | 0.1.2 | listed | [view](themes/bloc/screenshot.png) |
 | [Blood Rush](themes/blood-rush) | [incantatem2/Obsidian-blood-rush](https://github.com/incantatem2/Obsidian-blood-rush) | 2 | 1.0.2 | listed | [view](themes/blood-rush/screenshot.jpg) |
 | [Blossom](themes/blossom) | [blossomtheme/Obsidian](https://github.com/blossomtheme/Obsidian) | 2 | 2.0.0 | listed | [view](themes/blossom/screenshot.png) |
 | [Blue Archive](themes/blue-archive) | [millennium-robotics-lab/blue-obsidian](https://github.com/millennium-robotics-lab/blue-obsidian) | 3 | 3.0.0 | listed | [view](themes/blue-archive/screenshot.png) |
@@ -390,7 +390,7 @@
 | [Dissociated IdentiTea](themes/dissociated-identitea) | [7eahaus/dissociated-identitea](https://github.com/7eahaus/dissociated-identitea) | 2 | 1.2.0 | delisted |  |
 | [Docgen](themes/docgen) | [iammaxim/obsidian-docgen-theme](https://github.com/iammaxim/obsidian-docgen-theme) | 3 | 0.2.0 | listed | [view](themes/docgen/screenshot.png) |
 | [Doctorfree](themes/doctorfree) | [doctorfree/Obsidian-Doctorfree](https://github.com/doctorfree/Obsidian-Doctorfree) | 21 | 1.0.3 | delisted | [view](themes/doctorfree/screenshot.png) |
-| [Dolch](themes/dolch) | [futurecreator/obsidian-dolch-theme](https://github.com/futurecreator/obsidian-dolch-theme) | 1 | 1.0.0 | delisted | [view](themes/dolch/screenshot.png) |
+| [Dolch](themes/dolch) | [futurecreator/obsidian-dolch-theme](https://github.com/futurecreator/obsidian-dolch-theme) | 1 | 1.0.0 | listed | [view](themes/dolch/screenshot.png) |
 | [DoomEsque](themes/doomesque) | [blursedperf/obsidian-theme-doomesque](https://github.com/blursedperf/obsidian-theme-doomesque) | 46 | 1.2.8 | listed | [view](themes/doomesque/screenshot.png) |
 | [Dossier](themes/dossier) | [real-fruit-snacks/obsidian-dossier](https://github.com/real-fruit-snacks/obsidian-dossier) | 1 | 1.0.1 | delisted, repo gone |  |
 | [Dracula for Obsidian](themes/dracula-for-obsidian) | [jarodise/Dracula-for-Obsidian.md](https://github.com/jarodise/Dracula-for-Obsidian.md) | 26 | 0.0.0 | listed | [view](themes/dracula-for-obsidian/screenshot.jpg) |
@@ -426,7 +426,7 @@
 | [Ember Graphite](themes/ember-graphite) | [hpdipto/obsidian-ember](https://github.com/hpdipto/obsidian-ember) | 3 | 1.0.2 | listed | [view](themes/ember-graphite/screenshot.png) |
 | [Emerald](themes/emerald) | [gracejoseph1236/obsidian-emerald](https://github.com/gracejoseph1236/obsidian-emerald) | 13 | legacy-20211012 | listed | [view](themes/emerald/screenshot.png) |
 | [Emerald Echo](themes/emerald-echo) | [malcolmmielle/Emerald-Echo](https://github.com/malcolmmielle/Emerald-Echo) | 1 | 0.0.1 | listed | [view](themes/emerald-echo/screenshot.png) |
-| [Emerald Synth](themes/emerald-synth) | [malleroid/emerald-synth-obsidian](https://github.com/malleroid/emerald-synth-obsidian) | 1 | 0.1.0 | delisted | [view](themes/emerald-synth/screenshot.png) |
+| [Emerald Synth](themes/emerald-synth) | [malleroid/emerald-synth-obsidian](https://github.com/malleroid/emerald-synth-obsidian) | 1 | 0.1.0 | listed | [view](themes/emerald-synth/screenshot.png) |
 | [EMRALD](themes/emrald) | [admiral9k/emrald-obsidian-theme](https://github.com/admiral9k/emrald-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/emrald/screenshot.png) |
 | [Enchanted](themes/enchanted) | [enchantedcoloring/obsidian](https://github.com/enchantedcoloring/obsidian) | 7 | 1.0.8 | listed | [view](themes/enchanted/screenshot.jpg) |
 | [Encore](themes/encore) | [carbonateb/obsidian-encore-theme](https://github.com/carbonateb/obsidian-encore-theme) | 51 | 2.11.0 | listed | [view](themes/encore/screenshot.png) |
@@ -826,7 +826,7 @@
 | [Nothing](themes/nothing) | [dashedman/obsidian-nothing-theme](https://github.com/dashedman/obsidian-nothing-theme) | 1 | 1.0.0 | listed | [view](themes/nothing/screenshot.png) |
 | [Notion Style](themes/notion-style) | [chonnz/obsidian-notion-style](https://github.com/chonnz/obsidian-notion-style) | 1 | 1.1.0 | listed | [view](themes/notion-style/screenshot.png) |
 | [NotSwift](themes/notswift) | [davidjroos/obsidian-notswift](https://github.com/davidjroos/obsidian-notswift) | 16 | 1.2.2 | listed | [view](themes/notswift/screenshot.png) |
-| [Nott Dagr](themes/nott-dagr) | [asgardehs/nott-dagr-obsidian](https://github.com/asgardehs/nott-dagr-obsidian) | 3 | 1.0.2 | delisted | [view](themes/nott-dagr/screenshot.png) |
+| [Nott Dagr](themes/nott-dagr) | [asgardehs/nott-dagr-obsidian](https://github.com/asgardehs/nott-dagr-obsidian) | 3 | 1.0.2 | listed | [view](themes/nott-dagr/screenshot.png) |
 | [Nous](themes/nous) | [islgl/nous-obsidian-theme](https://github.com/islgl/nous-obsidian-theme) | 1 | 1.0.0 | delisted, repo gone |  |
 | [Nous Research](themes/nous-research) | [nilederg/Obsidian-Nous-Research-Theme](https://github.com/nilederg/Obsidian-Nous-Research-Theme) | 2 | 1.1.3 | listed | [view](themes/nous-research/screenshot.jpg) |
 | [Novadust](themes/novadust) | [mmartamg/novadust-obsidian](https://github.com/mmartamg/novadust-obsidian) | 2 | 1.1.0 | listed | [view](themes/novadust/screenshot.png) |

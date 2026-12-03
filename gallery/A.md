@@ -51,7 +51,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/alchemy"><img src="../themes/alchemy/screenshot.png" alt="Alchemy" width="100%" loading="lazy"></a><br><a href="../themes/alchemy"><b>Alchemy</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/alice-velvet"><img src="../themes/alice-velvet/screenshot.png" alt="Alice Velvet" width="100%" loading="lazy"></a><br><a href="../themes/alice-velvet"><b>Alice Velvet</b></a></td>
-<td width="33%" valign="top"><a href="../themes/alien"><img src="../themes/alien/screenshot.png" alt="Alien" width="100%" loading="lazy"></a><br><a href="../themes/alien"><b>Alien</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/alien"><img src="../themes/alien/screenshot.png" alt="Alien" width="100%" loading="lazy"></a><br><a href="../themes/alien"><b>Alien</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/all-hallows-eve"><img src="../themes/all-hallows-eve/screenshot.png" alt="All Hallows Eve" width="100%" loading="lazy"></a><br><a href="../themes/all-hallows-eve"><b>All Hallows Eve</b></a></td>
