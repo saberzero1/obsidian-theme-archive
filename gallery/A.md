@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/adwaita-modern"><img src="../themes/adwaita-modern/screenshot.png" alt="Adwaita Modern" width="100%" loading="lazy"></a><br><a href="../themes/adwaita-modern"><b>Adwaita Modern</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/adwaita-notes"><img src="../themes/adwaita-notes/screenshot.webp" alt="Adwaita Notes" width="100%" loading="lazy"></a><br><a href="../themes/adwaita-notes"><b>Adwaita Notes</b></a></td>
+<td width="33%" valign="top"><a href="../themes/adwaita-notes"><img src="../themes/adwaita-notes/screenshot.png" alt="Adwaita Notes" width="100%" loading="lazy"></a><br><a href="../themes/adwaita-notes"><b>Adwaita Notes</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aera"><img src="../themes/aera/screenshot.png" alt="Aera" width="100%" loading="lazy"></a><br><a href="../themes/aera"><b>Aera</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aether-core"><img src="../themes/aether-core/screenshot.png" alt="Aether Core" width="100%" loading="lazy"></a><br><a href="../themes/aether-core"><b>Aether Core</b></a></td>
 </tr>

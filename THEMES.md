@@ -20,7 +20,7 @@
 | [Adwaita](themes/adwaita) | [birneee/obsidian-adwaita-theme](https://github.com/birneee/obsidian-adwaita-theme) | 7 | 0.5.0 | listed | [view](themes/adwaita/screenshot.png) |
 | [Adwaita Flexoki](themes/adwaita-flexoki) | [chillbok/obsidian-adwaita-flexoki](https://github.com/chillbok/obsidian-adwaita-flexoki) | 11 | 1.1.2 | listed | [view](themes/adwaita-flexoki/screenshot.png) |
 | [Adwaita Modern](themes/adwaita-modern) | [mogpduck/obsidian-Adwaita](https://github.com/mogpduck/obsidian-Adwaita) | 2 | 1.0.1 | listed | [view](themes/adwaita-modern/screenshot.png) |
-| [Adwaita Notes](themes/adwaita-notes) | [paolo-santucci/obsidian-adwaita-notes](https://github.com/paolo-santucci/obsidian-adwaita-notes) | 4 | 1.0.3 | listed | [view](themes/adwaita-notes/screenshot.webp) |
+| [Adwaita Notes](themes/adwaita-notes) | [paolo-santucci/obsidian-adwaita-notes](https://github.com/paolo-santucci/obsidian-adwaita-notes) | 4 | 1.0.3 | listed | [view](themes/adwaita-notes/screenshot.png) |
 | [Aera](themes/aera) | [def-peter/obsidian-aera-theme](https://github.com/def-peter/obsidian-aera-theme) | 8 | 1.0.6 | listed | [view](themes/aera/screenshot.png) |
 | [Aether Core](themes/aether-core) | [cosmicseafox/Aether-Core](https://github.com/cosmicseafox/Aether-Core) | 1 | 1.0.0 | listed | [view](themes/aether-core/screenshot.png) |
 | [Aether Works](themes/aether-works) | [anthonyfitzpatrick/obsidian-theme-aether-works](https://github.com/anthonyfitzpatrick/obsidian-theme-aether-works) | 4 | 1.0.0 | listed | [view](themes/aether-works/screenshot.png) |
