@@ -1790,7 +1790,7 @@ def cmd_index(_args=None) -> None:
         if is_excluded(tid, t, excluded):
             continue
         d = THEMES_DIR / tid
-        versions = sorted((p.name for p in d.iterdir() if (p / "archive.json").is_file()), key=version_key) if d.exists() else []
+        versions = sorted((p.name for p in d.iterdir() if (p / "archive.json").is_file()), key=lambda n: (version_key(n), n)) if d.exists() else []
         total_versions += len(versions)
         repo = t["repos"][-1]["repo"]
         status = theme_status(t)
@@ -1912,7 +1912,7 @@ def write_api_index(registry: dict, state: dict) -> None:
         if not d.exists():
             continue
         versions = []
-        for vdir in sorted((p for p in d.iterdir() if (p / "archive.json").is_file()), key=lambda p: version_key(p.name)):
+        for vdir in sorted((p for p in d.iterdir() if (p / "archive.json").is_file()), key=lambda p: (version_key(p.name), p.name)):
             entry = version_entry(vdir, hosts_cache)
             if entry:
                 versions.append(entry)
@@ -1948,9 +1948,39 @@ def write_api_index(registry: dict, state: dict) -> None:
         "generated_from_date": registry.get("generated_from_date"),
         "themes": themes,
     }
-    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    text = format_api_index(data)
     if not API_INDEX_FILE.exists() or API_INDEX_FILE.read_text() != text:
         API_INDEX_FILE.write_text(text)
+
+
+def format_api_index(data: dict) -> str:
+    """index.json with one line per theme field and per version, so a commit's
+    diff shows only what changed while staying close to compact in size."""
+
+    def dump(value) -> str:
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    def block(items: list[str], indent: str) -> str:
+        return ",\n".join(indent + item for item in items)
+
+    def theme(t: dict) -> str:
+        fields = []
+        for key, value in t.items():
+            if key == "versions" and value:
+                rows = block([dump(v) for v in value], "   ")
+                fields.append(f'{dump(key)}:[\n{rows}\n  ]')
+            else:
+                fields.append(f"{dump(key)}:{dump(value)}")
+        return "{\n" + block(fields, "  ") + "\n }"
+
+    top = []
+    for key, value in data.items():
+        if key == "themes":
+            rows = block([f"{dump(tid)}:{theme(t)}" for tid, t in value.items()], " ")
+            top.append(f'{dump(key)}:{{\n{rows}\n}}' if value else f"{dump(key)}:{{}}")
+        else:
+            top.append(f"{dump(key)}:{dump(value)}")
+    return "{\n" + ",\n".join(top) + "\n}\n"
 
 
 def write_gallery(registry: dict, per_row: int = 3) -> None:
