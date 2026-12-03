@@ -1790,7 +1790,7 @@ def cmd_index(_args=None) -> None:
         if is_excluded(tid, t, excluded):
             continue
         d = THEMES_DIR / tid
-        versions = sorted((p.name for p in d.iterdir() if p.is_dir()), key=version_key) if d.exists() else []
+        versions = sorted((p.name for p in d.iterdir() if (p / "archive.json").is_file()), key=version_key) if d.exists() else []
         total_versions += len(versions)
         repo = t["repos"][-1]["repo"]
         status = theme_status(t)
@@ -1912,7 +1912,7 @@ def write_api_index(registry: dict, state: dict) -> None:
         if not d.exists():
             continue
         versions = []
-        for vdir in sorted((p for p in d.iterdir() if p.is_dir()), key=lambda p: version_key(p.name)):
+        for vdir in sorted((p for p in d.iterdir() if (p / "archive.json").is_file()), key=lambda p: version_key(p.name)):
             entry = version_entry(vdir, hosts_cache)
             if entry:
                 versions.append(entry)
