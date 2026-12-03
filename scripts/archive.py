@@ -32,6 +32,7 @@ import threading
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -57,6 +58,13 @@ FILE_MAX_BYTES = 95 * 1024**2
 RELEASES_REPO = "https://github.com/obsidianmd/obsidian-releases.git"
 LIST_FILES = ["community-themes.json", "community-css-themes.json"]
 REMOVED_FILE = "community-css-themes-removed.json"
+
+# The community directory, which obsidian-releases now mirrors every couple
+# of hours (and will eventually replace). Its feed lists new themes and
+# releases from about the last two days; each theme's page names its repo.
+DIRECTORY = "https://community.obsidian.md"
+DIRECTORY_FEED = f"{DIRECTORY}/themes/feed.xml"
+DIRECTORY_FILE = ROOT / "state" / "directory.json"
 
 CSS_FILES = ["theme.css", "obsidian.css"]
 TRACKED_FILES = ["manifest.json", *CSS_FILES]
@@ -298,9 +306,127 @@ def clone_releases(workdir: Path, existing: Path | None) -> Path:
 
 
 def cmd_registry(args) -> None:
+    if not args.no_directory:
+        try:
+            update_directory()
+        except Exception as e:  # noqa: BLE001 - obsidian-releases alone still works
+            warn(f"directory: feed not read: {e}")
     with tempfile.TemporaryDirectory(prefix="ota-registry-") as tmp:
         repo = clone_releases(Path(tmp), Path(args.releases_repo) if args.releases_repo else None)
         build_registry(repo)
+
+
+def warn(msg: str) -> None:
+    log(msg)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning::{msg}", flush=True)
+
+
+def http_get(url: str, timeout: int = 60) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read()
+
+
+def parse_directory_feed(xml: bytes) -> list[dict]:
+    """Items of the themes feed: {kind, id, version, name, author, date}."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+
+    items = []
+    for it in ET.fromstring(xml).findall("./channel/item"):
+        parts = (it.findtext("guid") or "").split(":", 3)
+        if len(parts) < 3 or parts[1] != "theme" or parts[0] not in ("entry", "release"):
+            continue
+        title = it.findtext("title") or ""
+        name, _, author = title.rpartition(" by ")
+        if not name:
+            name, author = title, ""
+        version = parts[3] if len(parts) > 3 else None
+        if version and name.endswith(" " + version):
+            name = name[: -len(version) - 1]
+        try:
+            date = iso(int(parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()))
+        except (TypeError, ValueError):
+            date = None
+        items.append({"kind": parts[0], "id": parts[2], "version": version,
+                      "name": name.strip(), "author": author.strip(), "date": date})
+    return items
+
+
+def directory_repo(theme_id: str) -> str | None:
+    """The GitHub repo a directory theme page names, or None if the page is
+    gone (the site answers a missing theme with HTTP 200 and a "Theme Not
+    Found" page, so the status code alone says nothing)."""
+    try:
+        html = http_get(f"{DIRECTORY}/themes/{urllib.parse.quote(theme_id)}").decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    m = re.search(r'repoUrl\\?":\\?"https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?\\?"', html)
+    return m.group(1) if m else None
+
+
+def update_directory() -> None:
+    """Record themes the community directory lists that obsidian-releases
+    doesn't (yet). Its mirror lags by a couple of hours, and it will be
+    retired; build_registry merges these entries in.
+
+    state/directory.json: {"feed": {"newest": date}, "ids": {directory id:
+    repo} for the ids in the current feed}, "themes": {repo key: {repo, id,
+    name, author, first_listed, gone?}}}. "ids" means each page is fetched
+    once, not every hour.
+    """
+    state = read_json(DIRECTORY_FILE, {})
+    state.setdefault("feed", {})
+    ids = state.setdefault("ids", {})
+    state.setdefault("themes", {})
+    items = parse_directory_feed(http_get(DIRECTORY_FEED))
+    dates = [i["date"] for i in items if i["date"]]
+    newest = state["feed"].get("newest")
+    if newest and dates and min(dates) > newest:
+        warn(f"directory: the feed now starts at {min(dates)}, after the last item seen ({newest});"
+             " themes listed in between may have been missed")
+    registry = read_json(REGISTRY_FILE, {"themes": {}})
+    listed_repos = {
+        r["repo"].lower() for t in registry["themes"].values() for r in t["repos"] if r.get("source") != "directory"
+    }
+
+    # Oldest first, so first_listed is the entry's own date where possible.
+    for item in sorted(items, key=lambda i: i["date"] or ""):
+        if item["id"] in ids:
+            continue
+        repo = directory_repo(item["id"])
+        if not repo:
+            log(f"directory: no repository found for theme {item['id']} (retried next run)")
+            continue
+        ids[item["id"]] = repo
+        key = repo.lower()
+        if key in listed_repos or key in state["themes"]:
+            continue
+        state["themes"][key] = {
+            "repo": repo,
+            "id": item["id"],
+            "name": item["name"],
+            "author": item["author"],
+            "first_listed": item["date"],
+        }
+        log(f"directory: new theme {item['name']} ({repo})")
+
+    # Themes only the directory knows: notice when they disappear again.
+    for key, t in state["themes"].items():
+        if key in listed_repos or t.get("gone"):
+            continue
+        if directory_repo(t["id"]) is None:
+            t["gone"] = now_iso()
+            log(f"directory: {t['name']} ({t['repo']}) is no longer listed")
+    if dates:
+        state["feed"]["newest"] = max([*dates, newest or ""])
+    in_feed = {i["id"] for i in items}
+    state["ids"] = {k: v for k, v in sorted(ids.items()) if k in in_feed}
+    state["themes"] = dict(sorted(state["themes"].items()))
+    write_json(DIRECTORY_FILE, state)
 
 
 def build_registry(repo: Path) -> None:
@@ -406,6 +532,37 @@ def build_registry(repo: Path) -> None:
         if listed_now:
             head_repos = listed_now
     reader.close()
+
+    # Themes the community directory lists but obsidian-releases doesn't.
+    # They count as listed alongside everything currently listed, so a
+    # same-named listed theme is never merged with them.
+    directory = read_json(DIRECTORY_FILE, {"themes": {}})["themes"]
+    now_idx = (len(commits), "directory")
+    for rkey in head_repos:
+        listed_at[rkey].add(now_idx)
+    for key, d in directory.items():
+        rkey = "r:" + key
+        if rkey in entries:
+            continue  # obsidian-releases has it; that history is richer
+        uf.find(rkey)
+        listed_at[rkey] = {now_idx} if not d.get("gone") else {(len(commits), "directory-gone:" + key)}
+        nkey = "n:" + d["name"].lower()
+        if rkey not in name_repos.setdefault(nkey, []):
+            name_repos[nkey].append(rkey)
+        names_seen.setdefault(nkey, d["name"])
+        info = {
+            "repo": d["repo"],
+            "names": [d["name"]],
+            "authors": [d["author"]] if d.get("author") else [],
+            "branches": [],
+            "first_listed": d["first_listed"] or now_iso(),
+            "last_listed": d.get("gone") or d["first_listed"] or now_iso(),
+            "modes": [],
+            "source": "directory",
+        }
+        entries[rkey] = info
+        if not d.get("gone"):
+            head_repos.add(rkey)
 
     # Repos that share a name are the same theme (a rename, transfer or
     # account rename) only if they were never listed at the same time.
@@ -513,6 +670,7 @@ def build_registry(repo: Path) -> None:
 
     registry = {
         "source": "https://github.com/obsidianmd/obsidian-releases",
+        "directory": DIRECTORY_FEED,
         "generated_from_commit": commits[-1][0] if commits else None,
         "generated_from_date": iso(last_commit_ts) if commits else None,
         "themes": dict(sorted(themes.items())),
@@ -1432,6 +1590,7 @@ def main():
 
     def add_registry_args(sp):
         sp.add_argument("--releases-repo", help="existing clone of obsidian-releases to reuse")
+        sp.add_argument("--no-directory", action="store_true", help="don't read the community directory feed")
 
     def add_fetch_args(sp):
         sp.add_argument("--jobs", type=int, default=8)

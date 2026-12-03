@@ -37,6 +37,7 @@ gallery/           # screenshot grids, one page per letter (generated)
 index.json         # machine-readable list of every theme and version (generated)
 registry.json      # every theme ever listed in obsidian-releases, with its names and repos
 state/repos.json   # per-repository bookkeeping for incremental runs
+state/directory.json  # themes seen in the community directory's feed
 ```
 
 Files are stored byte-for-byte; `.gitattributes` disables line-ending
@@ -141,7 +142,9 @@ different file. Images over 25 MB are skipped.
 - `registry`: clones [obsidian-releases](https://github.com/obsidianmd/obsidian-releases)
   and reads every revision of `community-themes.json`,
   `community-css-themes.json` and `community-css-themes-removed.json` to list
-  every theme that was ever available.
+  every theme that was ever available. It also reads the
+  [community directory](https://community.obsidian.md/themes)'s feed (see
+  below).
 - `fetch`: for each theme repository, runs `git ls-remote` and skips the repo
   if its refs are unchanged since the last run. Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
@@ -211,6 +214,23 @@ tracked in `state/vaults.json`, along with versions rejected after a manual chec
 
 `scripts/import_quartz_themes.py [path]` is a one-off import of the raw theme
 snapshots in the quartz-themes repository's history and theme cache.
+
+### The community directory
+
+obsidian-releases is now a mirror of the community directory, updated every
+couple of hours, and the directory will eventually replace it. `registry`
+reads the directory's [themes feed](https://community.obsidian.md/themes/feed.xml),
+which lists new themes and releases from roughly the last two days. For a
+theme it hasn't seen, it reads the theme's directory page, which names its
+GitHub repository. Themes that obsidian-releases doesn't list yet are added
+to the registry (their repo entry has `"source": "directory"`), so they're
+archived within the hour instead of after the next mirror. A theme that is
+listed and removed again between two mirror runs is still archived.
+
+Once obsidian-releases lists a theme, its entry there takes over. If the feed
+starts after the newest item the previous run saw, the run warns that themes
+listed in between may have been missed. That only happens if the workflow
+was down for about two days. `--no-directory` skips the feed.
 
 ### Automation
 
