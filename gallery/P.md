@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/pine-forest-berry"><img src="../themes/pine-forest-berry/screenshot.png" alt="Pine Forest Berry" width="100%" loading="lazy"></a><br><a href="../themes/pine-forest-berry"><b>Pine Forest Berry</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pine-rose"><img src="../themes/pine-rose/screenshot.jpg" alt="Pine Rosé" width="100%" loading="lazy"></a><br><a href="../themes/pine-rose"><b>Pine Rosé</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/pine-rose"><img src="../themes/pine-rose/screenshot.jpg" alt="Pine Rosé" width="100%" loading="lazy"></a><br><a href="../themes/pine-rose"><b>Pine Rosé</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pink-muted-rose"><img src="../themes/pink-muted-rose/screenshot.png" alt="Pink Muted Rose" width="100%" loading="lazy"></a><br><a href="../themes/pink-muted-rose"><b>Pink Muted Rose</b></a></td>
 </tr>
 <tr>

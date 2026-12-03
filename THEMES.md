@@ -610,7 +610,7 @@
 | [Kage](themes/kage) | [workingyuanyuan/obsidian-kage-theme](https://github.com/workingyuanyuan/obsidian-kage-theme) | 6 | 1.0.4 | listed | [view](themes/kage/screenshot.png) |
 | [Kakano](themes/kakano) | [isaacfreeman/kakano-obsidian-theme](https://github.com/isaacfreeman/kakano-obsidian-theme) | 168 | 8.2.7 | listed | [view](themes/kakano/screenshot.png) |
 | [Kami Reader](themes/kami-reader) | [kkenny0/obsidian-kami](https://github.com/kkenny0/obsidian-kami) | 14 | 0.3.1 | listed | [view](themes/kami-reader/screenshot.png) |
-| [Kanagawa](themes/kanagawa) | [sspaeti/obsidian_kanagawa](https://github.com/sspaeti/obsidian_kanagawa) | 11 | 4.0.1 | delisted | [view](themes/kanagawa/screenshot.png) |
+| [Kanagawa](themes/kanagawa) | [sspaeti/obsidian_kanagawa](https://github.com/sspaeti/obsidian_kanagawa) | 11 | 4.0.1 | listed | [view](themes/kanagawa/screenshot.png) |
 | [Kanagawa Hokusai](themes/kanagawa-hokusai) | [k3-2o/kanagawa-hokusai](https://github.com/k3-2o/kanagawa-hokusai) | 2 | 1.0.0 | listed | [view](themes/kanagawa-hokusai/screenshot.png) |
 | [Kanagawa Palette](themes/kanagawa-palette) | [kmkkiii/obsidian-kanagawa-theme](https://github.com/kmkkiii/obsidian-kanagawa-theme) | 1 | 1.0.0 | listed | [view](themes/kanagawa-palette/screenshot.png) |
 | [Kanagawa Paper](themes/kanagawa-paper) | [sspaeti/obsidian_kanagawa_paper](https://github.com/sspaeti/obsidian_kanagawa_paper) | 2 | 2.0.0 | listed | [view](themes/kanagawa-paper/screenshot.jpg) |
@@ -931,7 +931,7 @@
 | [Phosphor-Mono](themes/phosphor-mono) | [willn-dev/Phosphor-Mono](https://github.com/willn-dev/Phosphor-Mono) | 1 | 1.0.0 | listed | [view](themes/phosphor-mono/screenshot.png) |
 | [Phycat](themes/phycat) | [sumruler/obsidian-theme-phycat](https://github.com/sumruler/obsidian-theme-phycat) | 32 | 0.3.10 | listed | [view](themes/phycat/screenshot.png) |
 | [Pine Forest Berry](themes/pine-forest-berry) | [nilahn/pine_forest_berry](https://github.com/nilahn/pine_forest_berry) | 6 | 0.0.0 | listed | [view](themes/pine-forest-berry/screenshot.png) |
-| [Pine Rosé](themes/pine-rose) | [sspaeti/obsidian_rose_pine](https://github.com/sspaeti/obsidian_rose_pine) | 4 | 3.0.1 | delisted | [view](themes/pine-rose/screenshot.jpg) |
+| [Pine Rosé](themes/pine-rose) | [sspaeti/obsidian_rose_pine](https://github.com/sspaeti/obsidian_rose_pine) | 4 | 3.0.1 | listed | [view](themes/pine-rose/screenshot.jpg) |
 | [Pink Muted Rose](themes/pink-muted-rose) | [50tech50style/pink-muted-rose-obsidian](https://github.com/50tech50style/pink-muted-rose-obsidian) | 1 | 1.0.0 | listed | [view](themes/pink-muted-rose/screenshot.png) |
 | [Pink Topaz](themes/pink-topaz) | [shaggyfeng/obsidian-Pink-topaz-theme](https://github.com/shaggyfeng/obsidian-Pink-topaz-theme) | 3 | 0.0.0 | listed | [view](themes/pink-topaz/screenshot.png) |
 | [Pink Violet Dream](themes/pink-violet-dream) | [dammitqueen/Pink-Violet-Dream](https://github.com/dammitqueen/Pink-Violet-Dream) | 3 | 1.0.2 | listed | [view](themes/pink-violet-dream/screenshot.png) |

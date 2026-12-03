@@ -9,7 +9,7 @@
 <td width="33%" valign="top"><a href="../themes/kami-reader"><img src="../themes/kami-reader/screenshot.png" alt="Kami Reader" width="100%" loading="lazy"></a><br><a href="../themes/kami-reader"><b>Kami Reader</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/kanagawa"><img src="../themes/kanagawa/screenshot.png" alt="Kanagawa" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa"><b>Kanagawa</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/kanagawa"><img src="../themes/kanagawa/screenshot.png" alt="Kanagawa" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa"><b>Kanagawa</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kanagawa-hokusai"><img src="../themes/kanagawa-hokusai/screenshot.png" alt="Kanagawa Hokusai" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-hokusai"><b>Kanagawa Hokusai</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kanagawa-palette"><img src="../themes/kanagawa-palette/screenshot.png" alt="Kanagawa Palette" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-palette"><b>Kanagawa Palette</b></a></td>
 </tr>
