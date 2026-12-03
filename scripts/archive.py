@@ -64,6 +64,9 @@ REMOVED_FILE = "community-css-themes-removed.json"
 # releases from about the last two days; each theme's page names its repo.
 DIRECTORY = "https://community.obsidian.md"
 DIRECTORY_FEED = f"{DIRECTORY}/themes/feed.xml"
+# The canonical current theme list, in community-css-themes.json's format
+# (it is what obsidian-releases mirrors). Regenerated hourly.
+DIRECTORY_LIST = f"{DIRECTORY}/assets/community-themes.json"
 DIRECTORY_FILE = ROOT / "state" / "directory.json"
 
 CSS_FILES = ["theme.css", "obsidian.css"]
@@ -355,11 +358,14 @@ def parse_directory_feed(xml: bytes) -> list[dict]:
 
 
 def directory_page(theme_id: str) -> dict | None:
-    """{repo, images} from a directory theme page, or None if the page is gone
-    (the site answers a missing theme with HTTP 200 and a "Theme Not Found"
-    page, so the status code alone says nothing). `images` are the ids of the
-    screenshots the author uploaded, cover first, served re-encoded as WebP
-    from /api/images/<id>."""
+    """{repo, images, previews} from a directory theme page, or None if the
+    page is gone (the site answers a missing theme with HTTP 200 and a "Theme
+    Not Found" page, so the status code alone says nothing).
+
+    The page has a desktop gallery (variant "landscape") and optionally a
+    mobile one ("portrait"): `previews` is {"desktop": [ids], "mobile": [ids]}
+    in the author's order, each served re-encoded as WebP from
+    /api/images/<id>. `images` is all of them, cover first."""
     try:
         html = http_get(f"{DIRECTORY}/themes/{urllib.parse.quote(theme_id)}").decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
@@ -369,9 +375,61 @@ def directory_page(theme_id: str) -> dict | None:
     m = re.search(r'repoUrl\\?":\\?"https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?\\?"', html)
     if not m:
         return None
-    imgs = re.search(r'imageIds\\?":\[([0-9,\s]*)\]', html)
-    images = [int(x) for x in imgs.group(1).split(",") if x.strip()] if imgs else []
-    return {"repo": m.group(1), "images": images}
+    previews: dict[str, list[int]] = {}
+    for g in re.finditer(r'imageIds\\?":\[([0-9,\s]*)\][^{}]*?variant\\?":\\?"(landscape|portrait)', html):
+        kind = "desktop" if g.group(2) == "landscape" else "mobile"
+        ids = [int(x) for x in g.group(1).split(",") if x.strip()]
+        if ids and kind not in previews:
+            previews[kind] = ids
+    images = previews.get("desktop", []) + previews.get("mobile", [])
+    return {"repo": m.group(1), "images": images, "previews": previews}
+
+
+def update_directory_list(state: dict) -> None:
+    """Read the directory's canonical theme list into state["list"]: every
+    repo it has listed since we started reading it, {repo, name, author,
+    modes, screenshot, legacy?, first_listed, delisted?}. Unlike
+    obsidian-releases it has no history, so this is where the listing
+    history continues. state["list_ok"] says whether this run read it; if
+    not, build_registry falls back to obsidian-releases for what's listed.
+    """
+    try:
+        data = json.loads(http_get(DIRECTORY_LIST))
+        if not isinstance(data, list) or len(data) < 100:
+            raise ValueError(f"unexpected content ({type(data).__name__}, {len(data)} entries)")
+    except Exception as e:  # noqa: BLE001
+        warn(f"directory: {DIRECTORY_LIST} not read, using obsidian-releases for the current list: {e}")
+        state["list_ok"] = False
+        return
+    listing = state.setdefault("list", {})
+    seen = set()
+    now = now_iso()
+    for e in data:
+        if not isinstance(e, dict) or not e.get("repo") or not e.get("name"):
+            continue
+        repo = norm_repo(str(e["repo"]))
+        key = repo.lower()
+        seen.add(key)
+        d = listing.setdefault(key, {"first_listed": now})
+        d.update({
+            "repo": repo,
+            "name": str(e["name"]).strip(),
+            "author": str(e.get("author") or ""),
+            "modes": e["modes"] if isinstance(e.get("modes"), list) else [],
+            "screenshot": str(e.get("screenshot") or "").strip().lstrip("/"),
+        })
+        if e.get("legacy"):
+            d["legacy"] = True
+        else:
+            d.pop("legacy", None)
+        if d.pop("delisted", None):
+            log(f"directory: {d['name']} ({repo}) is listed again")
+    for key, d in listing.items():
+        if key not in seen and not d.get("delisted"):
+            d["delisted"] = now
+            log(f"directory: {d['name']} ({d['repo']}) was delisted")
+    state["list"] = dict(sorted(listing.items()))
+    state["list_ok"] = True
 
 
 def update_directory() -> None:
@@ -388,16 +446,20 @@ def update_directory() -> None:
     state.setdefault("feed", {})
     ids = state.setdefault("ids", {})
     state.setdefault("themes", {})
+    update_directory_list(state)
     items = parse_directory_feed(http_get(DIRECTORY_FEED))
     dates = [i["date"] for i in items if i["date"]]
     newest = state["feed"].get("newest")
+    # Ids with feed items since the last run: fetch refreshes their previews.
+    recent = {i["id"] for i in items if not newest or (i["date"] or "") > newest}
+    state["recent"] = sorted(set(state.get("recent", [])) | recent)
     if newest and dates and min(dates) > newest:
         warn(f"directory: the feed now starts at {min(dates)}, after the last item seen ({newest});"
              " themes listed in between may have been missed")
     registry = read_json(REGISTRY_FILE, {"themes": {}})
     listed_repos = {
         r["repo"].lower() for t in registry["themes"].values() for r in t["repos"] if r.get("source") != "directory"
-    }
+    } | {k for k, d in state.get("list", {}).items() if not d.get("delisted")}
 
     # Oldest first, so first_listed is the entry's own date where possible.
     for item in sorted(items, key=lambda i: i["date"] or ""):
@@ -544,13 +606,54 @@ def build_registry(repo: Path) -> None:
             head_repos = listed_now
     reader.close()
 
-    # Themes the community directory lists but obsidian-releases doesn't.
-    # They count as listed alongside everything currently listed, so a
-    # same-named listed theme is never merged with them.
-    directory = read_json(DIRECTORY_FILE, {"themes": {}})["themes"]
+    # The community directory's canonical list says what's listed now, when
+    # this run could read it (obsidian-releases' last revision otherwise).
+    # Its entries also carry the listing on past obsidian-releases.
+    dstate = read_json(DIRECTORY_FILE, {})
     now_idx = (len(commits), "directory")
+    if dstate.get("list_ok") and dstate.get("list"):
+        head_repos = set()
+        feed_seen = {k: d.get("first_listed") for k, d in dstate.get("themes", {}).items()}
+        for key, d in dstate["list"].items():
+            rkey = "r:" + key
+            # The feed often sees a theme before the hourly list does.
+            if feed_seen.get(key) and feed_seen[key] < d["first_listed"]:
+                d = {**d, "first_listed": feed_seen[key]}
+            nkey = "n:" + d["name"].lower()
+            info = entries.get(rkey)
+            if info is None:
+                uf.find(rkey)
+                info = entries[rkey] = {
+                    "repo": d["repo"], "names": [], "authors": [], "branches": [],
+                    "first_listed": d["first_listed"], "last_listed": d["first_listed"],
+                    "modes": [], "source": "directory",
+                }
+                listed_at[rkey] = set()
+            info["repo"] = d["repo"]
+            if d["name"] not in info["names"]:
+                info["names"].append(d["name"])
+            if d.get("author") and d["author"] not in info["authors"]:
+                info["authors"].append(d["author"])
+            info["first_listed"] = min(info["first_listed"], d["first_listed"])
+            if rkey not in name_repos.setdefault(nkey, []):
+                name_repos[nkey].append(rkey)
+            names_seen[nkey] = d["name"]
+            if d.get("delisted"):
+                info["last_listed"] = max(info.get("last_listed") or "", d["delisted"])
+                if not listed_at[rkey]:
+                    listed_at[rkey] = {(len(commits), "directory-delisted:" + key)}
+                continue
+            info["modes"] = d.get("modes") or info.get("modes", [])
+            if d.get("screenshot"):
+                info["screenshot"] = d["screenshot"]
+            head_repos.add(rkey)
     for rkey in head_repos:
-        listed_at[rkey].add(now_idx)
+        listed_at.setdefault(rkey, set()).add(now_idx)
+
+    # Themes in the directory's feed but not (yet) on its list, which is
+    # regenerated hourly. They count as listed alongside everything listed,
+    # so a same-named listed theme is never merged with them.
+    directory = dstate.get("themes", {})
     for key, d in directory.items():
         rkey = "r:" + key
         if rkey in entries:
@@ -774,6 +877,7 @@ class Archive:
         self.removed: list[str] = []
         self.screenshots_added: list[str] = []
         self.screenshots_updated: list[str] = []
+        self.previews_updated: list[str] = []
         # Things a maintainer should know about, for the run summary.
         self.events: dict[str, list[str]] = {
             "error": [],
@@ -963,6 +1067,184 @@ def archive_directory_screenshot(
     if store_screenshot(archive, tid, repo, path, data, extra):
         log(f"  {tid}: screenshot updated from the community directory")
     st["screenshot"] = {"path": path, "sha256": sha256(data)}
+
+
+PREVIEW_KINDS = ("desktop", "mobile")
+PREVIEWS_FULL_PASS_HOURS = 24
+
+
+def store_previews(archive: "Archive", tid: str, page_id: str, previews: dict[str, list[int]]) -> bool:
+    """Keep the directory's current preview images for a theme in
+    themes/<id>/previews/<image id>.webp, listed in previews.json. The
+    directory gives each upload a new id, so an unchanged id is an unchanged
+    image and only new ids are downloaded. Images no longer on the page are
+    removed: like the screenshot, only the latest set is kept."""
+    theme_dir = THEMES_DIR / tid
+    meta_file = theme_dir / "previews.json"
+    current = read_json(meta_file, None) or {}
+    have = {e["id"]: e for k in PREVIEW_KINDS for e in current.get(k, [])}
+    if not previews:
+        return False  # the author removed them all, or the page is odd: keep what we have
+    meta = {"page": f"{DIRECTORY}/themes/{page_id}"}
+    for kind in PREVIEW_KINDS:
+        entries = []
+        for image_id in previews.get(kind, []):
+            e = have.get(image_id)
+            if not e:
+                url = f"{DIRECTORY}/api/images/{image_id}"
+                data = http_get(url)
+                ext = image_ext("", data)
+                if not ext or len(data) > SCREENSHOT_MAX_BYTES:
+                    continue
+                e = {"id": image_id, "file": f"previews/{image_id}{ext}", "url": url,
+                     "sha256": sha256(data), "bytes": len(data)}
+                if not archive.dry_run:
+                    (theme_dir / "previews").mkdir(parents=True, exist_ok=True)
+                    (theme_dir / e["file"]).write_bytes(data)
+            entries.append(e)
+        if entries:
+            meta[kind] = entries
+    if {k: v for k, v in meta.items() if k != "page"} == {k: v for k, v in current.items() if k in PREVIEW_KINDS} \
+            and current.get("page") == meta["page"]:
+        return False
+    keep = {e["file"] for k in PREVIEW_KINDS for e in meta.get(k, [])}
+    with archive.lock:
+        for e in have.values():
+            if e["file"] not in keep:
+                if not archive.dry_run:
+                    (theme_dir / e["file"]).unlink(missing_ok=True)
+                archive.removed.append(f"themes/{tid}/{e['file']}")
+        archive.previews_updated.append(tid)
+    if not archive.dry_run:
+        write_json(meta_file, meta)
+    return True
+
+
+def directory_api(path: str):
+    """GET /api/v1/<path> as JSON; None when the directory doesn't have it."""
+    try:
+        data = json.loads(http_get(f"{DIRECTORY}/api/v1/{path}"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return None if isinstance(data, dict) and data.get("error") else data
+
+
+def directory_theme_ids() -> list[str]:
+    """Every theme the directory currently lists (its list API, 50 a page)."""
+    ids, page = [], 1
+    while True:
+        data = directory_api(f"themes?page={page}&sort=alphabetical")
+        if not data:
+            break
+        ids += [e["id"] for e in data.get("entries", [])]
+        if not data.get("has_more"):
+            break
+        page += 1
+    return list(dict.fromkeys(ids))
+
+
+def directory_theme_repo(dir_id: str) -> str | None:
+    """A directory theme's GitHub repo: from its release asset URLs, else
+    (themes that predate releases) from its page."""
+    data = directory_api(f"themes/{urllib.parse.quote(dir_id)}/versions") or {}
+    for v in data.get("versions", []):
+        for asset in v.get("assets", {}).values():
+            m = re.match(r"https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+)/releases/", asset.get("url", ""))
+            if m:
+                return m.group(1)
+    page = directory_page(dir_id)
+    return page["repo"] if page else None
+
+
+def directory_previews(dir_id: str) -> dict[str, list[int]] | None:
+    """{"desktop": [image ids], "mobile": [...]} from the theme's detail API."""
+    data = directory_api(f"themes/{urllib.parse.quote(dir_id)}")
+    if not data:
+        return None
+    out = {}
+    for kind in PREVIEW_KINDS:
+        ids = [int(u.rsplit("/", 1)[1]) for u in (data.get("screenshots") or {}).get(kind, [])
+               if re.search(r"/api/images/\d+$", u)]
+        if ids:
+            out[kind] = ids
+    return out
+
+
+def archive_previews(selected: list, archive: "Archive", full: bool, partial: bool, jobs: int = 4) -> None:
+    """Directory preview images for the selected themes. Once a day, a full
+    pass covers every theme the directory lists; other runs only refresh
+    themes with new items in its feed (state/directory.json "recent").
+
+    Directory ids are matched to archive themes by repository, once per id
+    ("pages": {theme id: directory id}), since the two ids can differ.
+    """
+    dstate = read_json(DIRECTORY_FILE, {})
+    pages: dict[str, str] = dstate.get("pages", {})
+    last = dstate.get("previews_checked")
+    due = full or not last or (
+        datetime.now(timezone.utc) - datetime.fromisoformat(last.replace("Z", "+00:00"))
+    ).total_seconds() > PREVIEWS_FULL_PASS_HOURS * 3600
+    themes = dict(selected)
+    repo_tid = {r["repo"].lower(): tid for tid, t in selected for r in t["repos"]}
+    by_dir = {d: t for t, d in pages.items()}
+    feed_ids = dstate.get("ids", {})
+    for dir_id, repo in feed_ids.items():
+        if repo.lower() in repo_tid:
+            by_dir.setdefault(dir_id, repo_tid[repo.lower()])
+
+    if partial:  # --only / --limit: just these themes, under their known or own id
+        dir_ids = list(dict.fromkeys(pages.get(t) or t for t in themes))
+    else:
+        dir_ids = directory_theme_ids() if due else list(dstate.get("recent", []))
+    unknown = [d for d in dir_ids if d not in by_dir]
+
+    def resolve(dir_id):
+        repo = directory_theme_repo(dir_id)
+        return dir_id, repo_tid.get(repo.lower()) if repo else None
+
+    unmatched = []
+    with cf.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for dir_id, tid in pool.map(resolve, unknown):
+            if tid and tid not in pages:
+                by_dir[dir_id] = tid
+            else:
+                unmatched.append(dir_id)
+    todo = [(d, by_dir[d]) for d in dir_ids if d in by_dir and by_dir[d] in themes]
+
+    def work(item):
+        dir_id, tid = item
+        return dir_id, tid, directory_previews(dir_id)
+
+    found = 0
+    with cf.ThreadPoolExecutor(max_workers=jobs) as pool:
+        for fut in cf.as_completed([pool.submit(work, item) for item in todo]):
+            try:
+                dir_id, tid, previews = fut.result()
+            except Exception as e:  # noqa: BLE001
+                archive.event("error", f"directory previews: {str(e)[:300]}")
+                continue
+            if previews is None:
+                continue
+            pages[tid] = dir_id
+            found += 1
+            try:
+                if store_previews(archive, tid, dir_id, previews):
+                    log(f"  {tid}: previews updated from the community directory")
+            except Exception as e:  # noqa: BLE001
+                archive.event("error", f"{tid}: previews: {str(e)[:300]}")
+    log(f"previews: {found} themes checked" + (f" (full pass of {len(dir_ids)} directory themes)" if due else ""))
+    if unmatched and due and not partial:
+        log(f"previews: {len(unmatched)} directory themes not matched to the registry: {', '.join(unmatched[:20])}")
+    if archive.dry_run:
+        return
+    dstate = read_json(DIRECTORY_FILE, {})
+    dstate["pages"] = dict(sorted(pages.items()))
+    dstate["recent"] = []
+    if due and not partial:  # a pass over --only themes doesn't count
+        dstate["previews_checked"] = now_iso()
+    write_json(DIRECTORY_FILE, dstate)
 
 
 def manifest_version(data: bytes | None) -> str | None:
@@ -1316,18 +1598,25 @@ def cmd_fetch(args) -> None:
 
     if not args.dry_run:
         write_json(STATE_FILE, dict(sorted(state.items())))
+    if not args.no_previews and not (args.max_minutes and time.time() - started > args.max_minutes * 60):
+        try:
+            archive_previews(selected, archive, args.full, partial=bool(args.only or args.limit))
+        except Exception as e:  # noqa: BLE001 - previews are optional
+            archive.event("error", f"directory previews: {str(e)[:300]}")
     summary = {
         "added": sorted(archive.added),
         "updated": sorted(archive.updated),
         "removed_files": sorted(archive.removed),
         "screenshots_added": sorted(archive.screenshots_added),
         "screenshots_updated": sorted(archive.screenshots_updated),
+        "previews_updated": sorted(archive.previews_updated),
         "events": {k: sorted(v) for k, v in archive.events.items()},
     }
     write_step_summary(summary, state, len(selected))
     log(
         f"fetch: {len(archive.added)} versions added, {len(archive.updated)} updated; "
-        f"{len(archive.screenshots_added)} screenshots added, {len(archive.screenshots_updated)} updated"
+        f"{len(archive.screenshots_added)} screenshots added, {len(archive.screenshots_updated)} updated; "
+        f"previews updated for {len(archive.previews_updated)} themes"
     )
     if args.summary:
         Path(args.summary).write_text(json.dumps(summary, indent=2) + "\n")
@@ -1391,6 +1680,15 @@ def version_key(v: str):
     group = 0 if re.match(r"(legacy|quartz)-", v) else 1
     parts = re.split(r"[.\-+_]", re.sub(r"^[vV](?=\d)", "", v))
     return [group] + [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts]
+
+
+def theme_previews(tid: str) -> dict | None:
+    """{"desktop": [file, ...], "mobile": [...]} relative to themes/<id>/."""
+    meta = read_json(THEMES_DIR / tid / "previews.json", None)
+    if not meta:
+        return None
+    out = {k: [e["file"] for e in meta[k]] for k in PREVIEW_KINDS if meta.get(k)}
+    return out or None
 
 
 def theme_screenshot(tid: str) -> str | None:
@@ -1552,6 +1850,7 @@ def write_api_index(registry: dict, state: dict) -> None:
             "repo_gone": state.get(repo.lower(), {}).get("status") == "unavailable",
             "modes": latest_repo.get("modes") or [],
             "screenshot": theme_screenshot(tid),
+            "previews": theme_previews(tid),
             "first_listed": t.get("first_listed"),
             "last_listed": t.get("last_listed"),
             "versions": versions,
@@ -1645,6 +1944,7 @@ def main():
         sp.add_argument("--only", nargs="+", help="theme ids or owner/repo to process")
         sp.add_argument("--limit", type=int)
         sp.add_argument("--dry-run", action="store_true")
+        sp.add_argument("--no-previews", action="store_true", help="skip the community directory's preview images")
         sp.add_argument("--max-minutes", type=float, help="stop scheduling new work after this many minutes")
         sp.add_argument("--summary", help="write a JSON summary of changes to this file")
 

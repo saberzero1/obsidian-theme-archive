@@ -24,7 +24,7 @@ jobs:
     steps:
       # The archive is large. Check out only what the script needs to decide
       # what is new: metadata, each version's archive.json and manifest.json
-      # (for index.json) and each screenshot.json; no CSS or images.
+      # (for index.json) and each screenshot.json and previews.json; no CSS or images.
       - uses: actions/checkout@v4
         with:
           filter: blob:none
@@ -42,6 +42,7 @@ jobs:
             /themes/*/*/archive.json
             /themes/*/*/manifest.json
             /themes/*/screenshot.json
+            /themes/*/previews.json
 
       - name: Rebuild registry from obsidian-releases history
         run: python3 scripts/archive.py registry
@@ -81,10 +82,14 @@ jobs:
           title = f"archive: {len(added)} new, {len(updated)} updated versions"
           if shots:
               title += f", {len(shots)} screenshots"
+          previews = s.get("previews_updated", [])
+          if previews:
+              title += f", previews for {len(previews)} themes"
           lines = [title, ""]
           lines += [f"+ {v}" for v in added[:200]]
           lines += [f"~ {v}" for v in updated[:100]]
           lines += [f"* {t}/screenshot" for t in shots[:100]]
+          lines += [f"* {t}/previews" for t in previews[:100]]
           print("\n".join(lines))
           EOF
           )

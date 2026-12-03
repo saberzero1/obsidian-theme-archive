@@ -33,6 +33,8 @@ themes/<theme-id>/<version>/
   archive.json     # provenance: source repo, commit or release, sha256 of each file
 themes/<theme-id>/screenshot.<ext>   # latest preview image (not versioned)
 themes/<theme-id>/screenshot.json    # where it came from
+themes/<theme-id>/previews/<id>.webp # the community directory's preview images
+themes/<theme-id>/previews.json      # their order, desktop and mobile
 gallery/           # screenshot grids, one page per letter (generated)
 index.json         # machine-readable list of every theme and version (generated)
 registry.json      # every theme ever listed in obsidian-releases, with its names and repos
@@ -66,6 +68,10 @@ this one file describes everything; individual files are then fetched from
       "repo_gone": false,
       "modes": ["dark", "light"],
       "screenshot": "screenshot.png",  // in themes/<id>/, if any
+      "previews": {                    // the directory's preview images, if any
+        "desktop": ["previews/17300.webp", "…"],  // in themes/<id>/, author's order
+        "mobile": ["previews/17301.webp"]         // only when the author added some
+      },
       "first_listed": "…", "last_listed": "…",
       "versions": [                  // oldest first, same order as THEMES.md
         {
@@ -142,6 +148,27 @@ first one the author uploaded, as the directory serves it (WebP, at most
 `directory_images`, but only the cover is stored. Once obsidian-releases
 lists the theme, the repository's own screenshot replaces it.
 
+### Previews
+
+The community directory shows up to five desktop and five mobile preview
+images per theme, uploaded by the author. They're stored in
+`themes/<id>/previews/`, named by the directory's image id, with
+`previews.json` listing them in order as `desktop` and `mobile`. They're the
+directory's own re-encoded copies (WebP, at most 1600 pixels wide, usually
+10–150 KB), much lighter than the original screenshot, which is still kept
+as well. `index.json` lists them for tools like Wayback Themes.
+
+Like the screenshot, only the current set is kept. The directory gives every
+upload a new id, so only new ids are downloaded, and images the author
+removed are deleted. They're read from the directory's API (`/api/v1/themes/<id>`, whose
+`screenshots` lists the desktop and mobile images). Every listed theme is
+checked once a day; in between, only themes with new items in the feed are.
+Directory ids are matched to this archive's themes by repository (from the
+API's release asset URLs, or the theme page), since the two can differ
+(`ros-pine-moon` there is `rose-pine-moon` here). Previews of themes that
+have since left the directory are kept, which for a few lost themes is the
+only image left. `--no-previews` skips the step.
+
 ## How it works
 
 `scripts/archive.py` uses only the Python standard library and git.
@@ -149,9 +176,9 @@ lists the theme, the repository's own screenshot replaces it.
 - `registry`: clones [obsidian-releases](https://github.com/obsidianmd/obsidian-releases)
   and reads every revision of `community-themes.json`,
   `community-css-themes.json` and `community-css-themes-removed.json` to list
-  every theme that was ever available. It also reads the
-  [community directory](https://community.obsidian.md/themes)'s feed (see
-  below).
+  every theme that was ever available. What's listed *now* comes from the
+  [community directory](https://community.obsidian.md/themes)'s own list
+  (see below), with obsidian-releases as the fallback.
 - `fetch`: for each theme repository, runs `git ls-remote` and skips the repo
   if its refs are unchanged since the last run. Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
@@ -224,30 +251,42 @@ snapshots in the quartz-themes repository's history and theme cache.
 
 ### The community directory
 
-obsidian-releases is now a mirror of the community directory, updated every
-couple of hours, and the directory will eventually replace it. `registry`
-reads the directory's [themes feed](https://community.obsidian.md/themes/feed.xml),
-which lists new themes and releases from roughly the last two days. For a
-theme it hasn't seen, it reads the theme's directory page, which names its
-GitHub repository. Themes that obsidian-releases doesn't list yet are added
-to the registry (their repo entry has `"source": "directory"`), so they're
-archived within the hour instead of after the next mirror. A theme that is
-listed and removed again between two mirror runs is still archived.
+The [community directory](https://community.obsidian.md/themes) is now the
+canonical source of the theme list. obsidian-releases mirrors it every couple
+of hours, and will eventually be retired. `registry` reads from the directory
+first:
 
-Once obsidian-releases lists a theme, its entry there takes over. If the feed
-starts after the newest item the previous run saw, the run warns that themes
-listed in between may have been missed. That only happens if the workflow
-was down for about two days. `--no-directory` skips the feed.
+- **[community-themes.json](https://community.obsidian.md/assets/community-themes.json)**
+  is the directory's current theme list, in the same format as
+  obsidian-releases' `community-css-themes.json`, regenerated hourly. It
+  decides what's listed now, and supplies names, authors, modes and screenshot
+  paths. It has no history, so `state/directory.json` keeps every repository it
+  has ever listed, with the date it was first seen and the date it was
+  delisted; that's where the listing history continues once obsidian-releases
+  stops. If the file can't be read, the run warns and uses obsidian-releases'
+  latest revision instead.
+- **The [themes feed](https://community.obsidian.md/themes/feed.xml)** lists
+  new themes and releases from roughly the last two days, and is updated
+  sooner than the list. For a theme in neither list, the theme's directory page
+  names its GitHub repository, and the theme is added straight away (its repo
+  entry has `"source": "directory"`). A theme listed and removed again within
+  the hour is still archived. If the feed starts after the newest item the
+  previous run saw, the run warns that themes listed in between may have been
+  missed, which only happens if the workflow was down for about two days.
+- **obsidian-releases' git history** still provides everything before the
+  directory: every theme ever listed since 2020, renames, and removals.
+
+`--no-directory` skips the directory entirely.
 
 ### Automation
 
-`.github/workflows/archive.yml` runs daily (and on demand, optionally with
+`.github/workflows/archive.yml` runs hourly (and on demand, optionally with
 `full`). It checks out only metadata and `archive.json` files (a sparse,
 blobless checkout), so it stays fast however large the archive grows. It then
 commits whatever is new.
 
 The default `GITHUB_TOKEN` allows 1,000 API requests per hour. That is plenty
-for daily runs, which only touch repositories that changed. For full re-scans,
+for these runs, which only touch repositories that changed. For full re-scans,
 add a fine-grained personal access token with public read access as the
 `ARCHIVE_TOKEN` secret. Repositories skipped because of the rate limit are
 retried on the next run.
