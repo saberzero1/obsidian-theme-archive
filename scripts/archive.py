@@ -354,10 +354,12 @@ def parse_directory_feed(xml: bytes) -> list[dict]:
     return items
 
 
-def directory_repo(theme_id: str) -> str | None:
-    """The GitHub repo a directory theme page names, or None if the page is
-    gone (the site answers a missing theme with HTTP 200 and a "Theme Not
-    Found" page, so the status code alone says nothing)."""
+def directory_page(theme_id: str) -> dict | None:
+    """{repo, images} from a directory theme page, or None if the page is gone
+    (the site answers a missing theme with HTTP 200 and a "Theme Not Found"
+    page, so the status code alone says nothing). `images` are the ids of the
+    screenshots the author uploaded, cover first, served re-encoded as WebP
+    from /api/images/<id>."""
     try:
         html = http_get(f"{DIRECTORY}/themes/{urllib.parse.quote(theme_id)}").decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
@@ -365,7 +367,11 @@ def directory_repo(theme_id: str) -> str | None:
             return None
         raise
     m = re.search(r'repoUrl\\?":\\?"https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?\\?"', html)
-    return m.group(1) if m else None
+    if not m:
+        return None
+    imgs = re.search(r'imageIds\\?":\[([0-9,\s]*)\]', html)
+    images = [int(x) for x in imgs.group(1).split(",") if x.strip()] if imgs else []
+    return {"repo": m.group(1), "images": images}
 
 
 def update_directory() -> None:
@@ -375,7 +381,7 @@ def update_directory() -> None:
 
     state/directory.json: {"feed": {"newest": date}, "ids": {directory id:
     repo} for the ids in the current feed}, "themes": {repo key: {repo, id,
-    name, author, first_listed, gone?}}}. "ids" means each page is fetched
+    name, author, first_listed, images, gone?}}}. "ids" means each page is fetched
     once, not every hour.
     """
     state = read_json(DIRECTORY_FILE, {})
@@ -397,11 +403,11 @@ def update_directory() -> None:
     for item in sorted(items, key=lambda i: i["date"] or ""):
         if item["id"] in ids:
             continue
-        repo = directory_repo(item["id"])
-        if not repo:
+        page = directory_page(item["id"])
+        if not page:
             log(f"directory: no repository found for theme {item['id']} (retried next run)")
             continue
-        ids[item["id"]] = repo
+        repo = ids[item["id"]] = page["repo"]
         key = repo.lower()
         if key in listed_repos or key in state["themes"]:
             continue
@@ -411,16 +417,21 @@ def update_directory() -> None:
             "name": item["name"],
             "author": item["author"],
             "first_listed": item["date"],
+            "images": page["images"],
         }
         log(f"directory: new theme {item['name']} ({repo})")
 
-    # Themes only the directory knows: notice when they disappear again.
+    # Themes only the directory knows: notice when they disappear again, and
+    # keep their screenshots current.
     for key, t in state["themes"].items():
         if key in listed_repos or t.get("gone"):
             continue
-        if directory_repo(t["id"]) is None:
+        page = directory_page(t["id"])
+        if page is None:
             t["gone"] = now_iso()
             log(f"directory: {t['name']} ({t['repo']}) is no longer listed")
+        else:
+            t["images"] = page["images"]
     if dates:
         state["feed"]["newest"] = max([*dates, newest or ""])
     in_feed = {i["id"] for i in items}
@@ -560,6 +571,8 @@ def build_registry(repo: Path) -> None:
             "modes": [],
             "source": "directory",
         }
+        if d.get("images"):
+            info["directory_images"] = d["images"]
         entries[rkey] = info
         if not d.get("gone"):
             head_repos.add(rkey)
@@ -927,6 +940,31 @@ def archive_screenshot(tid: str, repo: str, path: str, st: dict, gh: "GitHub", a
     st["screenshot"] = {"path": path, "sha256": sha256(data)}
 
 
+def archive_directory_screenshot(
+    tid: str, repo: str, images: list[int], st: dict, archive: "Archive", full: bool
+) -> None:
+    """For themes only the community directory lists: its cover image (the
+    first one the author uploaded). The others are recorded, not stored; one
+    screenshot per theme. Images are only re-downloaded when the cover's id
+    changes (the directory gives a new id to a new upload)."""
+    path = f"api/images/{images[0]}"
+    if not full and st.get("screenshot", {}).get("path") == path:
+        return
+    url = f"{DIRECTORY}/{path}"
+    data = http_get(url)
+    if len(data) > SCREENSHOT_MAX_BYTES:
+        st["screenshot"] = {"path": path, "too_large": len(data)}
+        return
+    extra = {
+        "url": url,
+        "source": "directory",
+        "directory_images": [f"{DIRECTORY}/api/images/{i}" for i in images],
+    }
+    if store_screenshot(archive, tid, repo, path, data, extra):
+        log(f"  {tid}: screenshot updated from the community directory")
+    st["screenshot"] = {"path": path, "sha256": sha256(data)}
+
+
 def manifest_version(data: bytes | None) -> str | None:
     if data is None:
         return None
@@ -1213,7 +1251,16 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
     for r in sorted(theme["repos"], key=lambda r: r.get("last_listed", "9999"), reverse=True):
         key = r["repo"].lower()
         st = results.get(key)
-        if not st or st.get("status") != "ok" or st.get("alias_of") or not r.get("screenshot"):
+        if not st or st.get("status") != "ok" or st.get("alias_of"):
+            continue
+        if not r.get("screenshot"):
+            if r.get("directory_images"):
+                try:
+                    archive_directory_screenshot(tid, r["repo"], r["directory_images"], st, archive, full)
+                except Exception as e:  # noqa: BLE001
+                    log(f"  {tid}: directory screenshot failed: {e}")
+                    archive.event("error", f"{tid}: directory screenshot: {str(e)[:300]}")
+                break
             continue
         known = st.get("screenshot", {})
         if full or key in refreshed or known.get("path") != r["screenshot"]:

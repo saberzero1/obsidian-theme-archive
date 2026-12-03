@@ -135,6 +135,13 @@ theme browser shows. Only the latest one is kept, replaced when it changes.
 It's re-downloaded only when the repository changes or the registry points to a
 different file. Images over 25 MB are skipped.
 
+Themes that only the community directory lists so far have no screenshot path
+in the registry. For those, the screenshot is the directory's cover image: the
+first one the author uploaded, as the directory serves it (WebP, at most
+1600 pixels wide). If there are more, `screenshot.json` lists their URLs in
+`directory_images`, but only the cover is stored. Once obsidian-releases
+lists the theme, the repository's own screenshot replaces it.
+
 ## How it works
 
 `scripts/archive.py` uses only the Python standard library and git.
