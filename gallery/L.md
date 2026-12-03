@@ -75,7 +75,6 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lystaria-xo"><img src="../themes/lystaria-xo/screenshot.png" alt="Lystaria XO" width="100%" loading="lazy"></a><br><a href="../themes/lystaria-xo"><b>Lystaria XO</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/lyt-dracula"><img src="../themes/lyt-dracula/screenshot.jpg" alt="LYT Dracula" width="100%" loading="lazy"></a><br><a href="../themes/lyt-dracula"><b>LYT Dracula</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/lyt-mode"><img src="../themes/lyt-mode/screenshot.jpg" alt="LYT Mode" width="100%" loading="lazy"></a><br><a href="../themes/lyt-mode"><b>LYT Mode</b></a></td>
 </tr>
 </table>

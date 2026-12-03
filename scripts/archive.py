@@ -34,7 +34,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +46,10 @@ API_INDEX_FILE = ROOT / "index.json"
 # sha256 of a stylesheet -> remote hosts it loads from (only non-empty lists).
 # Lets CI fill index.json without checking out the CSS.
 REMOTE_HOSTS_FILE = ROOT / "state" / "remote_hosts.json"
+# GitHub's answer to "where does this repo live now?" for repos no longer
+# listed: {repo: {"to": "owner/name" or null, "checked": date}}.
+REDIRECTS_FILE = ROOT / "state" / "redirects.json"
+REDIRECTS_RECHECK_DAYS = 30
 GALLERY_DIR = ROOT / "gallery"
 EXCLUDE_FILE = ROOT / "excluded.txt"
 
@@ -712,6 +716,15 @@ def build_registry(repo: Path) -> None:
         }
         unlisted[rkey] = d
 
+    # A repo that GitHub redirects to another listed repo was renamed or
+    # transferred: the same theme, even when both its name and repo changed.
+    by_repo = {info["repo"].lower(): rkey for rkey, info in entries.items()}
+    stale = [info["repo"] for rkey, info in entries.items() if rkey not in head_repos]
+    for old, new in update_redirects(stale).items():
+        a, b = by_repo.get(new.lower()), by_repo.get(old.lower())
+        if a and b and a != b:
+            uf.union(a, b)
+
     # Group repos into themes; attach each name to the repo that held it last.
     groups: dict[str, dict] = {}
     for rkey, info in entries.items():
@@ -785,7 +798,8 @@ def build_registry(repo: Path) -> None:
         if theme["listed"]:
             del theme["last_listed"]
         tid = None
-        for r in repos:
+        # Newest repo first: when themes merge, the current one keeps its id.
+        for r in reversed(repos):
             tid = old_by_key.get("r:" + r["repo"].lower())
             if tid:
                 break
@@ -839,6 +853,94 @@ def build_registry(repo: Path) -> None:
     write_json(REGISTRY_FILE, registry)
     listed = sum(1 for t in themes.values() if t["listed"])
     log(f"registry: {len(themes)} themes ({listed} currently listed)")
+    move_merged_themes(old, themes)
+
+
+def update_redirects(repos: list[str]) -> dict[str, str]:
+    """{old repo: current owner/name} for the given repos that GitHub now
+    redirects elsewhere. Lookups are cached in state/redirects.json and
+    repeated every REDIRECTS_RECHECK_DAYS; without a token only the cache is
+    used, since GitHub's GraphQL API needs one."""
+    cache: dict[str, dict] = read_json(REDIRECTS_FILE, {})
+    today = datetime.now(timezone.utc).date()
+    def due(repo):
+        c = cache.get(repo.lower())
+        return not c or (today - date.fromisoformat(c["checked"])).days >= REDIRECTS_RECHECK_DAYS
+    todo = sorted({r for r in repos if due(r)}, key=str.lower)
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if todo and not token:
+        log(f"redirects: {len(todo)} repos not checked (set GITHUB_TOKEN)")
+        todo = []
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        fields = " ".join(
+            f"r{j}: repository(owner: {json.dumps(r.split('/')[0])}, name: {json.dumps(r.split('/')[1])}) {{ nameWithOwner }}"
+            for j, r in enumerate(chunk)
+        )
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": "{" + fields + "}"}).encode(),
+            headers={"User-Agent": USER_AGENT, "Authorization": f"Bearer {token}"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                body = json.loads(resp.read())
+        except Exception as e:  # noqa: BLE001 - the cache still answers
+            warn(f"redirects: lookup failed: {e}")
+            break
+        data = body.get("data")
+        if data is None:
+            warn(f"redirects: lookup failed: {str(body.get('errors'))[:300]}")
+            break
+        for j, r in enumerate(chunk):
+            found = data.get(f"r{j}")
+            to = found["nameWithOwner"] if found else None  # null: repo is gone
+            cache[r.lower()] = {"to": to if to and to.lower() != r.lower() else None, "checked": today.isoformat()}
+    if todo:
+        write_json(REDIRECTS_FILE, dict(sorted(cache.items())))
+    return {k: v["to"] for k, v in cache.items() if v.get("to")}
+
+
+def move_merged_themes(old: dict, themes: dict) -> None:
+    """Move the archived versions of themes that were merged into another
+    (their id is gone and all their repos now belong to one theme) to that
+    theme. Uses `git mv --sparse`, so it works in CI's sparse checkout too.
+    Where both have a version, the copy the archive ranks higher stays."""
+    by_repo = {r["repo"].lower(): tid for tid, t in themes.items() for r in t["repos"]}
+    for old_tid, t in sorted(old.items()):
+        if old_tid in themes or not (THEMES_DIR / old_tid).exists():
+            continue
+        targets = {by_repo.get(r["repo"].lower()) for r in t.get("repos", [])}
+        if len(targets) != 1 or None in targets:
+            continue
+        new_tid = targets.pop()
+        tracked = git("ls-files", "-z", f"themes/{old_tid}", cwd=ROOT).decode().split("\0")
+        versions = sorted({p.split("/")[2] for p in tracked if p.count("/") == 3 and p.endswith("/archive.json")})
+        moved = dropped = 0
+        for version in versions:
+            src, dst = THEMES_DIR / old_tid / version, THEMES_DIR / new_tid / version
+            mine = read_json(src / "archive.json", {})
+            theirs = read_json(dst / "archive.json", None)
+            if theirs is not None:
+                if not Archive().should_write(theirs, mine.get("source", {}), {}) or mine.get("files") == theirs.get("files"):
+                    git("rm", "-rq", "--sparse", f"themes/{old_tid}/{version}", cwd=ROOT)
+                    dropped += 1
+                    continue
+                git("rm", "-rq", "--sparse", f"themes/{new_tid}/{version}", cwd=ROOT)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            git("mv", "--sparse", f"themes/{old_tid}/{version}", f"themes/{new_tid}/{version}", cwd=ROOT)
+            mine["theme"] = new_tid
+            write_json(dst / "archive.json", mine)
+            moved += 1
+        # Its screenshot and previews belong to the old listing; the current
+        # theme has its own (the repo is the same).
+        if git("ls-files", f"themes/{old_tid}", cwd=ROOT).strip():
+            git("rm", "-rq", "--sparse", f"themes/{old_tid}", cwd=ROOT)
+        shutil.rmtree(THEMES_DIR / old_tid, ignore_errors=True)
+        dstate = read_json(DIRECTORY_FILE, None)
+        if dstate and dstate.get("pages", {}).pop(old_tid, None):
+            write_json(DIRECTORY_FILE, dstate)
+        log(f"registry: merged {old_tid} into {new_tid} ({moved} versions moved, {dropped} already there)")
 
 
 # --------------------------------------------------------------------------

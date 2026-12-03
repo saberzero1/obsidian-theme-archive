@@ -97,7 +97,8 @@ the sha256 of its files, for verifying downloads.
 
 A theme id is the slug of the theme's name, with accents folded and
 punctuation dropped (`Rosé Pine` → `rose-pine`). An id never changes once
-assigned, even when the theme is renamed.
+assigned, even when the theme is renamed, except when two themes turn out
+to be one (see redirects below).
 
 Registry entries with the same repository are one theme. Entries with
 different repositories but the same name are also treated as one theme (a
@@ -106,6 +107,14 @@ never listed at the same time. Two concurrently listed repositories are
 distinct themes, even if one later takes over the other's old name. If two
 themes would get the same slug, the later one gets the owner appended
 (`<slug>-<owner>`).
+
+A repository that is no longer listed but that GitHub redirects to another
+repository in the registry was renamed or transferred, so it joins that
+repository's theme even when the name changed too (`Roam` became
+`Obsidian Boom`). The lookups are cached in `state/redirects.json` and
+repeated monthly. When this merges two themes, the newer one keeps its id,
+the older one's versions move into it (an identical version is kept once),
+and the older id is dropped.
 
 ### Versions
 
