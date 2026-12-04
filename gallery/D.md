@@ -91,7 +91,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/drosmaztheme"><img src="../themes/drosmaztheme/screenshot.png" alt="DrosmazTheme" width="100%" loading="lazy"></a><br><a href="../themes/drosmaztheme"><b>DrosmazTheme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/duality"><img src="../themes/duality/screenshot.png" alt="Duality" width="100%" loading="lazy"></a><br><a href="../themes/duality"><b>Duality</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/dune"><img src="../themes/dune/screenshot.jpg" alt="Dune" width="100%" loading="lazy"></a><br><a href="../themes/dune"><b>Dune</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/dune"><img src="../themes/dune/screenshot.jpg" alt="Dune" width="100%" loading="lazy"></a><br><a href="../themes/dune"><b>Dune</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/dunite"><img src="../themes/dunite/screenshot.png" alt="Dunite" width="100%" loading="lazy"></a><br><a href="../themes/dunite"><b>Dunite</b></a></td>
