@@ -74,7 +74,7 @@
 <td width="33%" valign="top"><a href="../themes/minimal-red"><img src="../themes/minimal-red/screenshot.png" alt="Minimal Red" width="100%" loading="lazy"></a><br><a href="../themes/minimal-red"><b>Minimal Red</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/minimal-you"><img src="../themes/minimal-you/screenshot.webp" alt="Minimal You" width="100%" loading="lazy"></a><br><a href="../themes/minimal-you"><b>Minimal You</b></a></td>
+<td width="33%" valign="top"><a href="../themes/minimal-you"><img src="../themes/minimal-you/screenshot.png" alt="Minimal You" width="100%" loading="lazy"></a><br><a href="../themes/minimal-you"><b>Minimal You</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimal-dark-coder"><img src="../themes/minimal-dark-coder/screenshot.jpg" alt="Minimal-Dark-Coder" width="100%" loading="lazy"></a><br><a href="../themes/minimal-dark-coder"><b>Minimal-Dark-Coder</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimalist-studio"><img src="../themes/minimalist-studio/screenshot.jpg" alt="Minimalist Studio" width="100%" loading="lazy"></a><br><a href="../themes/minimalist-studio"><b>Minimalist Studio</b></a> <sub>(no longer listed)</sub></td>
 </tr>
