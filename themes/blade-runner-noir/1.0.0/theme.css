@@ -1,0 +1,1019 @@
+/* ==========================================================================
+   Blade Runner Noir for Obsidian
+   A midnight neon-noir dark theme with 5-tier selective neon glow and
+   Display P3 wide-gamut primaries.
+   Canonical palette: https://github.com/alibi85/blade-runner.nvim
+   License: MIT (c) 2026 Jonah Purinton
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Palette & Core Obsidian CSS Variables (.theme-dark)
+   ========================================================================== */
+
+.theme-dark {
+  color-scheme: dark;
+
+  /* --- Canonical Blade Runner Palette Tokens --- */
+  --br-bg: #141A28;
+  --br-bg-dark: #101520;
+  --br-bg-deep: #0C1018;
+  --br-bg-elevated: #1A2233;
+  --br-bg-highlight: #1B2335;
+  --br-bg-hover: #202A3D;
+  --br-bg-active: #27334A;
+  --br-border: #303840;
+  --br-border-subtle: #242C38;
+  --br-indent: #283242;
+
+  --br-fg: #E8EEF5;
+  --br-fg-muted: #8090A0;
+  --br-fg-dim: #606870;
+  --br-fg-disabled: #505860;
+  --br-gutter: #404850;
+  --br-white: #FFFFFF;
+
+  --br-teal: #72E7CC;
+  --br-pink: #FF83A8;
+  --br-coral: #FF876D;
+  --br-red: #FF5266;
+  --br-gold: #FFD088;
+  --br-cream: #FCEEA8;
+  --br-yellow: #FEF998;
+  --br-blue: #55A2FF;
+  --br-ice: #AEE6FC;
+
+  --br-cursor: #FF2870;
+  --br-selection: rgba(24, 88, 168, 0.40);
+  --br-selection-solid: #1858A8;
+  --br-accent: #20C8B0;
+  --br-accent-hover: #2ADDC3;
+  --br-link: #FF6090;
+  --br-amber: #F0B040;
+  --br-crimson: #EE0850;
+  --br-error: #FF0040;
+  --br-warning: #EB4614;
+  --br-info: #80A8D0;
+
+  --br-inline-code-bg: #152D37;
+  --br-heading-bg: #152632;
+  --br-regex-bg: #252A30;
+  --br-diff-add-bg: #16313A;
+  --br-diff-del-bg: #34172E;
+  --br-diff-change-bg: #302D2B;
+
+  /* --- 5-Tier Selective Neon Glow Tokens --- */
+  /* Surface-matched obsidian sharpening moat; overridden on code blocks, inline code, regex, and active lines. */
+  --br-moat: #141A28;
+
+  /* Tier 5 (Widest): functions, methods, defs, tags (#72E7CC -> #65FFBC) */
+  --br-glow-teal-outer:
+    0 0 0.85em rgb(101 255 188 / 0.78),
+    0 0 0.85em rgb(101 255 188 / 0.78);
+  /* Tier 5 (Widest): external URLs / accent links (#20C8B0 -> #1AFFB5) */
+  --br-glow-accent-outer:
+    0 0 0.85em rgb(26 255 181 / 0.78),
+    0 0 0.85em rgb(26 255 181 / 0.78);
+  /* Tier 4 (Strong): H3, keywords, control flow (#FF83A8 -> #FF627B) */
+  --br-glow-pink-outer:
+    0 0 0.84em rgb(255 98 123 / 0.66),
+    0 0 0.84em rgb(255 98 123 / 0.66);
+  /* Tier 4 (Strong): H5, builtin types (#FF876D -> #FF664A) */
+  --br-glow-coral-outer:
+    0 0 0.84em rgb(255 102 74 / 0.66),
+    0 0 0.84em rgb(255 102 74 / 0.66);
+  /* Tier 4 (Strong): H6, numbers (#FF5266 -> #FF3745) */
+  --br-glow-red-outer:
+    0 0 0.84em rgb(255 55 69 / 0.66),
+    0 0 0.84em rgb(255 55 69 / 0.66);
+  /* Tier 4 (Strong): upright builtins, booleans, constants, regex (#FEF998 -> #FFEB6D) */
+  --br-glow-yellow-strong-outer:
+    0 0 0.84em rgb(255 235 109 / 0.66),
+    0 0 0.84em rgb(255 235 109 / 0.66);
+  /* Tier 3 (Balanced): H4, types, classes, namespaces (#FFD088 -> #FFB85F) */
+  --br-glow-gold-outer:
+    0 0 0.76em rgb(255 184 95 / 0.92);
+  /* Tier 2 (Subtle): italic attributes, decorators, inline code (#FEF998 -> #FFEB6D) */
+  --br-glow-yellow-outer:
+    0 0 0.68em rgb(255 235 109 / 0.72);
+  /* Tier 1 (Shimmer): operators, brackets (#55A2FF -> #4299FF) */
+  --br-glow-blue-outer:
+    0 0 0.44em rgb(66 153 255 / 0.36);
+
+  /* Heading-scaled outer halos (restrained radius & gain for large display sizes) */
+  --br-glow-h-teal-outer:
+    0 0 0.55em rgb(101 255 188 / 0.50),
+    0 0 0.55em rgb(101 255 188 / 0.42);
+  --br-glow-h-pink-outer:
+    0 0 0.56em rgb(255 98 123 / 0.48),
+    0 0 0.56em rgb(255 98 123 / 0.40);
+  --br-glow-h-gold-outer:
+    0 0 0.58em rgb(255 184 95 / 0.68);
+  --br-glow-h-coral-outer:
+    0 0 0.62em rgb(255 102 74 / 0.52),
+    0 0 0.62em rgb(255 102 74 / 0.44);
+  --br-glow-h-red-outer:
+    0 0 0.64em rgb(255 55 69 / 0.54),
+    0 0 0.64em rgb(255 55 69 / 0.44);
+
+  /* --- Base Neutral Ramp (Midnight Navy) --- */
+  --mono-rgb-0: 16, 21, 32;
+  --mono-rgb-100: 232, 238, 245;
+
+  --color-base-00: #101520;
+  --color-base-05: #121724;
+  --color-base-10: #141A28;
+  --color-base-20: #1A2233;
+  --color-base-25: #1B2335;
+  --color-base-30: #242C38;
+  --color-base-35: #303840;
+  --color-base-40: #404850;
+  --color-base-50: #505860;
+  --color-base-60: #606870;
+  --color-base-70: #8090A0;
+  --color-base-100: #E8EEF5;
+
+  /* --- Extended Semantic Palette (Hex + RGB Triplets for 1.5–1.13+ compat) --- */
+  --color-red: #FF5266;
+  --color-red-rgb: 255, 82, 102;
+  --color-orange: #FF876D;
+  --color-orange-rgb: 255, 135, 109;
+  --color-yellow: #FFD088;
+  --color-yellow-rgb: 255, 208, 136;
+  --color-green: #20C8B0;
+  --color-green-rgb: 32, 200, 176;
+  --color-cyan: #72E7CC;
+  --color-cyan-rgb: 114, 231, 204;
+  --color-blue: #55A2FF;
+  --color-blue-rgb: 85, 162, 255;
+  --color-purple: #FF6090;
+  --color-purple-rgb: 255, 96, 144;
+  --color-pink: #FF83A8;
+  --color-pink-rgb: 255, 131, 168;
+
+  /* --- Interactive Accent (#20C8B0 = hsl(171.4, 72.4%, 45.5%)) --- */
+  --accent-h: 171.4;
+  --accent-s: 72.4%;
+  --accent-l: 45.5%;
+  --color-accent-rgb: 32, 200, 176;
+  --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(calc(var(--accent-h) - 3), calc(var(--accent-s) * 1.02), calc(var(--accent-l) * 1.15));
+  --color-accent-2: hsl(calc(var(--accent-h) - 5), calc(var(--accent-s) * 1.05), calc(var(--accent-l) * 1.29));
+
+  --interactive-normal: var(--br-bg-elevated);
+  --interactive-hover: var(--br-bg-hover);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-hover: var(--color-accent-1);
+
+  /* --- Surfaces & Modifiers --- */
+  --background-primary: var(--br-bg);
+  --background-primary-alt: var(--br-bg-dark);
+  --background-secondary: var(--br-bg-dark);
+  --background-secondary-alt: var(--br-bg-deep);
+
+  --background-modifier-hover: var(--br-bg-hover);
+  --background-modifier-active-hover: rgba(32, 200, 176, 0.14);
+  --background-modifier-border: var(--br-border-subtle);
+  --background-modifier-border-hover: var(--br-border);
+  --background-modifier-border-focus: var(--br-accent);
+  --background-modifier-form-field: var(--br-bg-elevated);
+  --background-modifier-form-field-hover: var(--br-bg-hover);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.45);
+  --background-modifier-cover: rgba(12, 16, 24, 0.72);
+  --background-modifier-message: var(--br-bg-elevated);
+  --background-modifier-error: var(--br-crimson);
+  --background-modifier-error-rgb: 238, 8, 80;
+  --background-modifier-error-hover: var(--br-cursor);
+  --background-modifier-success: var(--br-accent);
+  --background-modifier-success-rgb: 32, 200, 176;
+
+  /* --- Text & Selection --- */
+  --text-normal: var(--br-fg);
+  --text-muted: var(--br-fg-muted);
+  --text-faint: var(--br-fg-dim);
+  --text-on-accent: var(--br-bg-dark);
+  --text-on-accent-inverted: var(--br-bg-dark);
+  --text-accent: var(--br-accent);
+  --text-accent-hover: var(--br-teal);
+  --text-error: var(--br-error);
+  --text-warning: var(--br-warning);
+  --text-success: var(--br-accent);
+  --text-selection: var(--br-selection);
+  --text-highlight-bg: rgba(240, 176, 64, 0.27);
+  --text-highlight-bg-rgb: 240, 176, 64;
+  --text-highlight-bg-active: rgba(240, 176, 64, 0.47);
+  --caret-color: var(--br-cursor);
+
+  /* --- Markdown Typography & Headings --- */
+  --inline-title-color: var(--br-teal);
+  --h1-color: var(--br-teal);
+  --h2-color: var(--br-teal);
+  --h3-color: var(--br-pink);
+  --h4-color: var(--br-gold);
+  --h5-color: var(--br-coral);
+  --h6-color: var(--br-red);
+  --heading-formatting: var(--br-fg-dim);
+
+  --bold-color: var(--br-coral);
+  --italic-color: var(--br-red);
+  --hr-color: var(--br-border);
+
+  /* --- Links --- */
+  --link-color: var(--br-link);
+  --link-color-hover: var(--br-accent);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-color: var(--br-link);
+  --link-external-color-hover: var(--br-accent);
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--br-link);
+  --link-unresolved-opacity: 0.65;
+  --link-unresolved-decoration-color: rgba(255, 96, 144, 0.45);
+
+  /* --- Tags --- */
+  --tag-color: var(--br-teal);
+  --tag-color-hover: var(--br-yellow);
+  --tag-background: var(--br-inline-code-bg);
+  --tag-background-hover: rgba(32, 200, 176, 0.22);
+  --tag-border-color: rgba(32, 200, 176, 0.30);
+  --tag-border-color-hover: rgba(114, 231, 204, 0.55);
+  --tag-border-width: 1px;
+  --tag-radius: 999px;
+
+  /* --- Code Blocks & Syntax Variables --- */
+  --code-background: var(--br-bg-dark);
+  --code-normal: var(--br-fg);
+  --code-comment: var(--br-fg-dim);
+  --code-function: var(--br-teal);
+  --code-important: var(--br-yellow);
+  --code-keyword: var(--br-pink);
+  --code-operator: var(--br-blue);
+  --code-property: var(--br-ice);
+  --code-punctuation: var(--br-blue);
+  --code-string: var(--br-cream);
+  --code-tag: var(--br-teal);
+  --code-value: var(--br-red);
+
+  /* --- Blockquotes --- */
+  --blockquote-background-color: var(--br-bg-elevated);
+  --blockquote-border-color: var(--br-accent);
+  --blockquote-border-thickness: 3px;
+  --blockquote-color: var(--br-fg);
+
+  /* --- Callouts (R, G, B triplets for native Obsidian blending) --- */
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.28;
+  --callout-radius: 6px;
+  --callout-default: 85, 162, 255;     /* #55A2FF blue */
+  --callout-info: 128, 168, 208;       /* #80A8D0 info */
+  --callout-todo: 85, 162, 255;        /* #55A2FF blue */
+  --callout-tip: 114, 231, 204;        /* #72E7CC teal */
+  --callout-summary: 174, 230, 252;    /* #AEE6FC ice */
+  --callout-important: 32, 200, 176;   /* #20C8B0 accent */
+  --callout-success: 32, 200, 176;     /* #20C8B0 accent */
+  --callout-question: 255, 208, 136;   /* #FFD088 gold */
+  --callout-warning: 240, 176, 64;     /* #F0B040 amber */
+  --callout-fail: 255, 82, 102;        /* #FF5266 red */
+  --callout-error: 255, 82, 102;       /* #FF5266 red (AA contrast on dark tint) */
+  --callout-bug: 255, 82, 102;         /* #FF5266 red (AA contrast on dark tint) */
+  --callout-example: 255, 131, 168;    /* #FF83A8 pink */
+  --callout-quote: 128, 144, 160;      /* #8090A0 muted */
+
+  /* --- Lists, Indentation Guides & Checkboxes --- */
+  --list-marker-color: var(--br-teal);
+  --list-marker-color-hover: var(--br-accent);
+  --list-marker-color-collapsed: var(--br-amber);
+  --indentation-guide-color: var(--br-indent);
+  --indentation-guide-color-active: rgba(32, 200, 176, 0.45);
+
+  --checkbox-radius: 4px;
+  --checkbox-color: var(--br-accent);
+  --checkbox-color-hover: var(--br-teal);
+  --checkbox-marker-color: var(--br-bg-dark);
+  --checkbox-border-color: var(--br-gutter);
+  --checkbox-border-color-hover: var(--br-accent);
+  --checklist-done-color: var(--br-fg-dim);
+  --checklist-done-decoration: line-through;
+
+  /* --- Tables --- */
+  --table-background: transparent;
+  --table-border-color: var(--br-border-subtle);
+  --table-border-width: 1px;
+  --table-header-background: var(--br-bg-elevated);
+  --table-header-background-hover: var(--br-bg-hover);
+  --table-header-border-color: var(--br-border);
+  --table-header-color: var(--br-teal);
+  --table-row-alt-background: rgba(26, 34, 51, 0.42);
+  --table-row-background-hover: var(--br-bg-highlight);
+  --table-row-alt-background-hover: var(--br-bg-highlight);
+  --table-selection: rgba(24, 88, 168, 0.35);
+  --table-selection-border-color: var(--br-accent);
+
+  /* --- Graph View --- */
+  --graph-text: var(--br-fg);
+  --graph-line: var(--br-border);
+  --graph-node: var(--br-fg-muted);
+  --graph-node-unresolved: var(--br-fg-dim);
+  --graph-node-focused: var(--br-accent);
+  --graph-node-tag: var(--br-teal);
+  --graph-node-attachment: var(--br-gold);
+
+  /* --- Chrome, Sidebars, Tabs, Popups & Scrollbars --- */
+  --titlebar-background: var(--br-bg-dark);
+  --titlebar-background-focused: var(--br-bg-dark);
+  --ribbon-background: var(--br-bg-dark);
+  --ribbon-background-collapsed: var(--br-bg-dark);
+  --status-bar-background: var(--br-bg-dark);
+  --status-bar-border-color: var(--br-border-subtle);
+  --status-bar-text-color: var(--br-fg-muted);
+
+  --divider-color: var(--br-border-subtle);
+  --divider-color-hover: var(--br-accent);
+
+  --tab-container-background: var(--br-bg-dark);
+  --tab-background-active: var(--br-bg);
+  --tab-outline-color: var(--br-border-subtle);
+  --tab-divider-color: var(--br-border-subtle);
+  --tab-text-color: var(--br-fg-dim);
+  --tab-text-color-active: var(--br-fg-muted);
+  --tab-text-color-focused: var(--br-fg-muted);
+  --tab-text-color-focused-active: var(--br-fg);
+  --tab-text-color-focused-active-current: var(--br-teal);
+
+  --nav-item-color: var(--br-fg-muted);
+  --nav-item-color-hover: var(--br-fg);
+  --nav-item-color-active: var(--br-teal);
+  --nav-item-color-selected: var(--br-fg);
+  --nav-item-background-hover: var(--br-bg-elevated);
+  --nav-item-background-active: var(--br-inline-code-bg);
+  --nav-item-background-selected: rgba(24, 88, 168, 0.35);
+  --nav-indentation-guide-color: var(--br-border-subtle);
+  --nav-collapse-icon-color: var(--br-fg-dim);
+  --nav-collapse-icon-color-collapsed: var(--br-fg-dim);
+
+  --icon-color: var(--br-fg-muted);
+  --icon-color-hover: var(--br-fg);
+  --icon-color-active: var(--br-accent);
+  --icon-color-focused: var(--br-teal);
+
+  --modal-background: var(--br-bg-elevated);
+  --modal-border-color: var(--br-border);
+  --prompt-border-color: var(--br-border);
+  --popover-background: var(--br-bg-elevated);
+
+  --metadata-background: transparent;
+  --metadata-border-color: var(--br-border-subtle);
+  --metadata-label-text-color: var(--br-fg-muted);
+  --metadata-label-text-color-hover: var(--br-fg);
+  --metadata-input-text-color: var(--br-fg);
+  --metadata-input-background-hover: var(--br-bg-elevated);
+  --metadata-input-background-active: var(--br-bg-highlight);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(64, 72, 80, 0.50);
+  --scrollbar-active-thumb-bg: rgba(32, 200, 176, 0.67);
+}
+
+/* ==========================================================================
+   2. Elevated Surfaces, Workspace Chrome & Active Editor States
+   ========================================================================== */
+
+.theme-dark .menu,
+.theme-dark .suggestion-container,
+.theme-dark .modal,
+.theme-dark .prompt,
+.theme-dark .popover,
+.theme-dark .notice,
+.theme-dark .tooltip {
+  background-color: var(--br-bg-elevated);
+  border-color: var(--br-border);
+}
+
+.theme-dark .suggestion-item.is-selected {
+  background-color: var(--br-bg-active);
+  color: var(--br-fg);
+}
+
+.theme-dark .workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 0 var(--br-accent);
+}
+
+.theme-dark .cm-s-obsidian .cm-active.cm-line {
+  background-color: var(--br-bg-highlight);
+}
+
+.theme-dark .cm-s-obsidian .cm-gutters {
+  background-color: var(--br-bg);
+  color: var(--br-gutter);
+  border-right-color: var(--br-border-subtle);
+}
+
+.theme-dark .cm-s-obsidian .cm-activeLineGutter {
+  background-color: var(--br-bg-highlight);
+  color: var(--br-amber);
+}
+
+.theme-dark .cm-s-obsidian .cm-matchingBracket,
+.theme-dark .cm-s-obsidian .cm-nonmatchingBracket {
+  background-color: rgba(85, 162, 255, 0.22);
+  color: var(--br-blue);
+  border-radius: 2px;
+}
+
+.theme-dark .cm-s-obsidian .cm-selectionBackground,
+.theme-dark .cm-s-obsidian ::selection,
+.theme-dark .markdown-preview-view ::selection {
+  background-color: var(--br-selection);
+}
+
+.theme-dark .cm-s-obsidian .cm-cursor,
+.theme-dark .cm-s-obsidian .cm-dropCursor {
+  border-left-color: var(--br-cursor);
+}
+
+/* ==========================================================================
+   3. Markdown Elements (Inline Code, Blockquotes, Links, Emphasis, Code Blocks)
+   ========================================================================== */
+
+/* Inline code — bright neon yellow on #152D37 teal-tinted midnight pill */
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  color: var(--br-yellow);
+  background-color: var(--br-inline-code-bg);
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+.theme-dark .cm-s-obsidian span.cm-formatting-code {
+  color: var(--br-fg-dim);
+  background-color: var(--br-inline-code-bg);
+}
+
+/* Fenced code blocks */
+.theme-dark .markdown-rendered pre {
+  background-color: var(--br-bg-dark);
+  border: 1px solid var(--br-border-subtle);
+  border-radius: 6px;
+}
+
+.theme-dark .markdown-rendered pre > code {
+  background-color: transparent;
+  color: var(--br-fg);
+}
+
+.theme-dark .cm-s-obsidian .HyperMD-codeblock {
+  background-color: var(--br-bg-dark);
+}
+
+.theme-dark .cm-s-obsidian .HyperMD-codeblock-begin {
+  border-top: 1px solid var(--br-border-subtle);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.theme-dark .cm-s-obsidian .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--br-border-subtle);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Blockquotes */
+.theme-dark .markdown-rendered blockquote {
+  background-color: var(--blockquote-background-color);
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  border-radius: 0 6px 6px 0;
+  padding: 0.7em 1.1em;
+}
+
+/* Links & URLs in CodeMirror Source / Live Preview */
+.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
+.theme-dark .cm-s-obsidian .cm-link {
+  color: var(--br-link);
+}
+
+.theme-dark .cm-s-obsidian .cm-hmd-internal-link:hover,
+.theme-dark .cm-s-obsidian .cm-link:hover {
+  color: var(--br-accent);
+}
+
+.theme-dark .cm-s-obsidian .cm-url,
+.theme-dark .cm-s-obsidian .cm-string.cm-url {
+  color: var(--br-accent);
+}
+
+/* Bold, italic & strikethrough in Reading View and CodeMirror */
+.theme-dark .markdown-rendered strong,
+.theme-dark .cm-s-obsidian .cm-strong {
+  color: var(--br-coral);
+}
+
+.theme-dark .markdown-rendered em,
+.theme-dark .cm-s-obsidian .cm-em {
+  color: var(--br-red);
+}
+
+.theme-dark .markdown-rendered del,
+.theme-dark .cm-s-obsidian .cm-strikethrough {
+  color: var(--br-fg-dim);
+}
+
+/* Callouts */
+.theme-dark .callout {
+  background-color: rgba(var(--callout-color), 0.08);
+  border: var(--callout-border-width) solid rgba(var(--callout-color), var(--callout-border-opacity));
+  border-inline-start: 3px solid rgb(var(--callout-color));
+  border-radius: var(--callout-radius);
+}
+
+.theme-dark .callout-title {
+  color: rgb(var(--callout-color));
+}
+
+/* Tables */
+.theme-dark .markdown-rendered table {
+  border-collapse: collapse;
+}
+
+.theme-dark .markdown-rendered th {
+  background-color: var(--table-header-background);
+  color: var(--table-header-color);
+  border-color: var(--table-header-border-color);
+}
+
+.theme-dark .markdown-rendered tr:nth-child(even) td {
+  background-color: var(--table-row-alt-background);
+}
+
+.theme-dark .markdown-rendered tbody tr:hover td {
+  background-color: var(--table-row-background-hover);
+}
+
+/* ==========================================================================
+   4. CodeMirror 6 Syntax Highlighting (.cm-s-obsidian — Editing View)
+   ========================================================================== */
+
+.theme-dark .cm-s-obsidian span.cm-comment {
+  color: var(--br-fg-dim);
+  font-style: italic;
+}
+
+.theme-dark .cm-s-obsidian span.cm-keyword,
+.theme-dark .cm-s-obsidian span.cm-meta {
+  color: var(--br-pink);
+}
+
+.theme-dark .cm-s-obsidian span.cm-def,
+.theme-dark .cm-s-obsidian span.cm-tag,
+.theme-dark .cm-s-obsidian span.cm-qualifier {
+  color: var(--br-teal);
+}
+
+.theme-dark .cm-s-obsidian span.cm-builtin,
+.theme-dark .cm-s-obsidian span.cm-atom,
+.theme-dark .cm-s-obsidian span.cm-attribute {
+  color: var(--br-yellow);
+}
+
+.theme-dark .cm-s-obsidian span.cm-attribute {
+  font-style: italic;
+}
+
+.theme-dark .cm-s-obsidian span.cm-type,
+.theme-dark .cm-s-obsidian span.cm-variable-3 {
+  color: var(--br-gold);
+}
+
+.theme-dark .cm-s-obsidian span.cm-number {
+  color: var(--br-red);
+}
+
+.theme-dark .cm-s-obsidian span.cm-string,
+.theme-dark .cm-s-obsidian span.cm-string-2 {
+  color: var(--br-cream);
+}
+
+.theme-dark .cm-s-obsidian span.cm-property {
+  color: var(--br-ice);
+}
+
+.theme-dark .cm-s-obsidian span.cm-operator,
+.theme-dark .cm-s-obsidian span.cm-bracket {
+  color: var(--br-blue);
+}
+
+.theme-dark .cm-s-obsidian span.cm-punctuation {
+  color: var(--br-fg-muted);
+}
+
+.theme-dark .cm-s-obsidian span.cm-variable,
+.theme-dark .cm-s-obsidian span.cm-variable-2 {
+  color: var(--br-fg);
+}
+
+.theme-dark .cm-s-obsidian span.cm-error {
+  color: var(--br-error);
+}
+
+/* ==========================================================================
+   5. Reading View Syntax Highlighting (Prism.js & highlight.js)
+   ========================================================================== */
+
+.theme-dark pre code .token.comment,
+.theme-dark pre code .token.prolog,
+.theme-dark pre code .token.doctype,
+.theme-dark pre code .token.cdata,
+.theme-dark pre code .hljs-comment {
+  color: var(--br-fg-dim);
+  font-style: italic;
+}
+
+.theme-dark pre code .token.keyword,
+.theme-dark pre code .token.atrule,
+.theme-dark pre code .token.important,
+.theme-dark pre code .hljs-keyword,
+.theme-dark pre code .hljs-meta {
+  color: var(--br-pink);
+}
+
+.theme-dark pre code .token.function,
+.theme-dark pre code .token.function-name,
+.theme-dark pre code .token.tag,
+.theme-dark pre code .token.selector,
+.theme-dark pre code .hljs-title,
+.theme-dark pre code .hljs-title\.function_,
+.theme-dark pre code .hljs-selector-tag {
+  color: var(--br-teal);
+}
+
+.theme-dark pre code .token.class-name,
+.theme-dark pre code .token.namespace,
+.theme-dark pre code .token.maybe-class-name,
+.theme-dark pre code .hljs-type,
+.theme-dark pre code .hljs-title\.class_ {
+  color: var(--br-gold);
+}
+
+.theme-dark pre code .token.builtin,
+.theme-dark pre code .token.boolean,
+.theme-dark pre code .token.constant,
+.theme-dark pre code .token.symbol,
+.theme-dark pre code .token.char,
+.theme-dark pre code .token.regex,
+.theme-dark pre code .token.attr-name,
+.theme-dark pre code .hljs-built_in,
+.theme-dark pre code .hljs-literal,
+.theme-dark pre code .hljs-regexp,
+.theme-dark pre code .hljs-attr {
+  color: var(--br-yellow);
+}
+
+.theme-dark pre code .token.attr-name,
+.theme-dark pre code .hljs-attr {
+  font-style: italic;
+}
+
+.theme-dark pre code .token.regex,
+.theme-dark pre code .hljs-regexp {
+  background-color: var(--br-regex-bg);
+  border-radius: 3px;
+}
+
+.theme-dark pre code .token.number,
+.theme-dark pre code .hljs-number {
+  color: var(--br-red);
+}
+
+.theme-dark pre code .token.string,
+.theme-dark pre code .token.attr-value,
+.theme-dark pre code .token.template-string,
+.theme-dark pre code .hljs-string {
+  color: var(--br-cream);
+}
+
+.theme-dark pre code .token.property,
+.theme-dark pre code .hljs-property {
+  color: var(--br-ice);
+}
+
+.theme-dark pre code .token.operator,
+.theme-dark pre code .token.entity,
+.theme-dark pre code .token.punctuation.brace,
+.theme-dark pre code .hljs-operator {
+  color: var(--br-blue);
+}
+
+.theme-dark pre code .token.punctuation,
+.theme-dark pre code .hljs-punctuation {
+  color: var(--br-fg-muted);
+}
+
+.theme-dark pre code .token.variable,
+.theme-dark pre code .token.parameter,
+.theme-dark pre code .hljs-variable,
+.theme-dark pre code .hljs-params {
+  color: var(--br-fg);
+}
+
+.theme-dark pre code .token.inserted,
+.theme-dark pre code .hljs-addition {
+  color: var(--br-teal);
+  background-color: var(--br-diff-add-bg);
+}
+
+.theme-dark pre code .token.deleted,
+.theme-dark pre code .hljs-deletion {
+  color: var(--br-red);
+  background-color: var(--br-diff-del-bg);
+}
+
+.theme-dark pre code .token.changed {
+  color: var(--br-gold);
+  background-color: var(--br-diff-change-bg);
+}
+
+/* ==========================================================================
+   6. Selective Neon Glow (5-Tier Optical Halo + Surface-Matched Moat)
+      Zero glow on body text, strings, variables, properties, or comments.
+   ========================================================================== */
+
+/* Surface-matched sharpening moat overrides */
+.theme-dark .markdown-rendered pre,
+.theme-dark .cm-s-obsidian .HyperMD-codeblock {
+  --br-moat: #101520;
+}
+
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  --br-moat: #152D37;
+}
+
+.theme-dark pre code .token.regex,
+.theme-dark pre code .hljs-regexp {
+  --br-moat: #252A30;
+}
+
+.theme-dark .cm-s-obsidian .cm-active:not(.HyperMD-codeblock) {
+  --br-moat: #1B2335;
+}
+
+/* --- Headings (Reading View & Live Preview) --- */
+.theme-dark .inline-title,
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-rendered h2,
+.theme-dark .cm-s-obsidian .cm-header-1,
+.theme-dark .cm-s-obsidian .cm-header-2 {
+  text-shadow:
+    0 0 0.11em var(--br-moat),
+    0 0 0.11em var(--br-moat),
+    0 0 0.11em var(--br-moat),
+    0 0 0.11em var(--br-moat),
+    var(--br-glow-h-teal-outer);
+}
+
+.theme-dark .markdown-rendered h3,
+.theme-dark .cm-s-obsidian .cm-header-3 {
+  text-shadow:
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    var(--br-glow-h-pink-outer);
+}
+
+.theme-dark .markdown-rendered h4,
+.theme-dark .cm-s-obsidian .cm-header-4 {
+  text-shadow:
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    var(--br-glow-h-gold-outer);
+}
+
+.theme-dark .markdown-rendered h5,
+.theme-dark .cm-s-obsidian .cm-header-5 {
+  text-shadow:
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    var(--br-glow-h-coral-outer);
+}
+
+.theme-dark .markdown-rendered h6,
+.theme-dark .cm-s-obsidian .cm-header-6 {
+  text-shadow:
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    0 0 0.13em var(--br-moat),
+    var(--br-glow-h-red-outer);
+}
+
+/* --- External URLs in Source / Live Preview (Tier 5: Widest #20C8B0) --- */
+.theme-dark .cm-s-obsidian .cm-url:not(.cm-formatting),
+.theme-dark .cm-s-obsidian .cm-string.cm-url:not(.cm-formatting) {
+  text-shadow:
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    var(--br-glow-accent-outer);
+}
+
+/* --- Glowing Code Syntax Tokens (CodeMirror 6 + Prism.js + hljs) --- */
+
+/* Teal (Tier 5 - Widest): functions, methods, defs, tags */
+.theme-dark .cm-s-obsidian span.cm-def,
+.theme-dark .cm-s-obsidian span.cm-tag,
+.theme-dark .cm-s-obsidian span.cm-qualifier,
+.theme-dark pre code .token.function,
+.theme-dark pre code .token.function-name,
+.theme-dark pre code .token.tag,
+.theme-dark pre code .token.selector,
+.theme-dark pre code .hljs-title,
+.theme-dark pre code .hljs-title\.function_,
+.theme-dark pre code .hljs-selector-tag {
+  text-shadow:
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    0 0 0.14em var(--br-moat),
+    var(--br-glow-teal-outer);
+}
+
+/* Pink (Tier 4 - Strong): keywords, control flow, imports */
+.theme-dark .cm-s-obsidian span.cm-keyword,
+.theme-dark .cm-s-obsidian span.cm-meta,
+.theme-dark pre code .token.keyword,
+.theme-dark pre code .token.atrule,
+.theme-dark pre code .token.important,
+.theme-dark pre code .hljs-keyword,
+.theme-dark pre code .hljs-meta {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-pink-outer);
+}
+
+/* Red (Tier 4 - Strong): numeric literals */
+.theme-dark .cm-s-obsidian span.cm-number,
+.theme-dark pre code .token.number,
+.theme-dark pre code .hljs-number {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-red-outer);
+}
+
+/* Yellow (Tier 4 - Strong): upright builtins, booleans, constants, regex */
+.theme-dark .cm-s-obsidian span.cm-builtin,
+.theme-dark .cm-s-obsidian span.cm-atom,
+.theme-dark pre code .token.builtin,
+.theme-dark pre code .token.boolean,
+.theme-dark pre code .token.constant,
+.theme-dark pre code .token.symbol,
+.theme-dark pre code .token.char,
+.theme-dark pre code .token.regex,
+.theme-dark pre code .hljs-built_in,
+.theme-dark pre code .hljs-literal,
+.theme-dark pre code .hljs-regexp {
+  text-shadow:
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    0 0 0.15em var(--br-moat),
+    var(--br-glow-yellow-strong-outer);
+}
+
+/* Gold (Tier 3 - Balanced): types, classes, interfaces, namespaces */
+.theme-dark .cm-s-obsidian span.cm-type,
+.theme-dark .cm-s-obsidian span.cm-variable-3,
+.theme-dark pre code .token.class-name,
+.theme-dark pre code .token.namespace,
+.theme-dark pre code .token.maybe-class-name,
+.theme-dark pre code .hljs-type,
+.theme-dark pre code .hljs-title\.class_ {
+  text-shadow:
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    var(--br-glow-gold-outer);
+}
+
+/* Yellow (Tier 2 - Subtle): italic attributes, decorators, inline code */
+.theme-dark .cm-s-obsidian span.cm-attribute,
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-formatting),
+.theme-dark pre code .token.attr-name,
+.theme-dark pre code .hljs-attr {
+  text-shadow:
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    0 0 0.145em var(--br-moat),
+    var(--br-glow-yellow-outer);
+}
+
+/* Blue (Tier 1 - Shimmer): operators & brackets */
+.theme-dark .cm-s-obsidian span.cm-operator,
+.theme-dark .cm-s-obsidian span.cm-bracket,
+.theme-dark pre code .token.operator,
+.theme-dark pre code .token.punctuation.brace,
+.theme-dark pre code .hljs-operator {
+  text-shadow:
+    0 0 0.12em var(--br-moat),
+    0 0 0.12em var(--br-moat),
+    var(--br-glow-blue-outer);
+}
+
+/* Explicit zero-glow guard on heading formatting marks (#) */
+.theme-dark .cm-s-obsidian .cm-formatting-header {
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   7. Wide-Gamut Display P3 Primaries (Apple Retina / P3 OLED Displays)
+      Promotes vivid neon fills and glow halos directly to raw Display P3
+      coordinates while keeping sRGB backgrounds and sharpening moats matched.
+   ========================================================================== */
+
+@media (color-gamut: p3) {
+  .theme-dark {
+    --br-teal: color(display-p3 0.44706 0.90588 0.8);
+    --br-pink: color(display-p3 1 0.51373 0.65882);
+    --br-coral: color(display-p3 1 0.52941 0.42745);
+    --br-red: color(display-p3 1 0.32157 0.4);
+    --br-gold: color(display-p3 1 0.81569 0.53333);
+    --br-cream: color(display-p3 0.98824 0.93333 0.65882);
+    --br-yellow: color(display-p3 0.99608 0.97647 0.59608);
+    --br-blue: color(display-p3 0.33333 0.63529 1);
+    --br-ice: color(display-p3 0.68235 0.90196 0.98824);
+
+    --br-cursor: color(display-p3 1 0.15686 0.43922);
+    --br-accent: color(display-p3 0.12549 0.78431 0.6902);
+    --br-accent-hover: color(display-p3 0.16471 0.86667 0.76471);
+    --br-link: color(display-p3 1 0.37647 0.56471);
+    --br-amber: color(display-p3 0.94118 0.6902 0.25098);
+    --br-crimson: color(display-p3 0.93333 0.03137 0.31373);
+    --br-error: color(display-p3 1 0 0.25098);
+    --br-warning: color(display-p3 0.92157 0.27451 0.07843);
+
+    --color-red: var(--br-red);
+    --color-orange: var(--br-coral);
+    --color-yellow: var(--br-gold);
+    --color-green: var(--br-accent);
+    --color-cyan: var(--br-teal);
+    --color-blue: var(--br-blue);
+    --color-purple: var(--br-link);
+    --color-pink: var(--br-pink);
+
+    --br-glow-teal-outer:
+      0 0 0.85em color(display-p3 0.39608 1 0.73725 / 0.78),
+      0 0 0.85em color(display-p3 0.39608 1 0.73725 / 0.78);
+    --br-glow-accent-outer:
+      0 0 0.85em color(display-p3 0.10196 1 0.7098 / 0.78),
+      0 0 0.85em color(display-p3 0.10196 1 0.7098 / 0.78);
+    --br-glow-pink-outer:
+      0 0 0.84em color(display-p3 1 0.38431 0.48235 / 0.66),
+      0 0 0.84em color(display-p3 1 0.38431 0.48235 / 0.66);
+    --br-glow-coral-outer:
+      0 0 0.84em color(display-p3 1 0.4 0.2902 / 0.66),
+      0 0 0.84em color(display-p3 1 0.4 0.2902 / 0.66);
+    --br-glow-red-outer:
+      0 0 0.84em color(display-p3 1 0.21569 0.27059 / 0.66),
+      0 0 0.84em color(display-p3 1 0.21569 0.27059 / 0.66);
+    --br-glow-yellow-strong-outer:
+      0 0 0.84em color(display-p3 1 0.92157 0.42745 / 0.66),
+      0 0 0.84em color(display-p3 1 0.92157 0.42745 / 0.66);
+    --br-glow-gold-outer:
+      0 0 0.76em color(display-p3 1 0.72157 0.37255 / 0.92);
+    --br-glow-yellow-outer:
+      0 0 0.68em color(display-p3 1 0.92157 0.42745 / 0.72);
+    --br-glow-blue-outer:
+      0 0 0.44em color(display-p3 0.25882 0.6 1 / 0.36);
+
+    --br-glow-h-teal-outer:
+      0 0 0.55em color(display-p3 0.39608 1 0.73725 / 0.50),
+      0 0 0.55em color(display-p3 0.39608 1 0.73725 / 0.42);
+    --br-glow-h-pink-outer:
+      0 0 0.56em color(display-p3 1 0.38431 0.48235 / 0.48),
+      0 0 0.56em color(display-p3 1 0.38431 0.48235 / 0.40);
+    --br-glow-h-gold-outer:
+      0 0 0.58em color(display-p3 1 0.72157 0.37255 / 0.68);
+    --br-glow-h-coral-outer:
+      0 0 0.62em color(display-p3 1 0.4 0.2902 / 0.52),
+      0 0 0.62em color(display-p3 1 0.4 0.2902 / 0.44);
+    --br-glow-h-red-outer:
+      0 0 0.64em color(display-p3 1 0.21569 0.27059 / 0.54),
+      0 0 0.64em color(display-p3 1 0.21569 0.27059 / 0.44);
+  }
+}
