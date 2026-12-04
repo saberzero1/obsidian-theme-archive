@@ -1641,13 +1641,21 @@ def tag_version(tag: str) -> str | None:
     return safe_version(t) if re.fullmatch(r"\d+(\.\d+)+([-+][0-9A-Za-z.-]+)?", t) else None
 
 
+def refs_hash(ls_remote: bytes) -> str:
+    """Hash of a repository's refs, so unchanged repos can be skipped.
+    Pull request refs are left out: the archive never reads them, and they
+    change whenever someone opens or updates a PR."""
+    lines = [ln for ln in ls_remote.splitlines() if b"\trefs/pull/" not in ln]
+    return sha256(b"\n".join(sorted(lines)))
+
+
 def ls_remote_hash(url: str) -> str | None:
     res = subprocess.run(
         ["git", "ls-remote", url], capture_output=True, env=GIT_ENV, timeout=120
     )
     if res.returncode != 0:
         return None
-    return sha256(b"\n".join(sorted(res.stdout.splitlines())))
+    return refs_hash(res.stdout)
 
 
 def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archive, full: bool) -> dict:
@@ -1712,7 +1720,8 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
         st.pop("error", None)
         st["status"] = "ok"
         st["refs"] = refs
-        st["archived_at"] = now_iso()
+        st.pop("archived_at", None)  # the old name for checked_at
+        st["checked_at"] = now_iso()
         results[key] = st
         refreshed.add(key)
         if n_git or n_rel:
