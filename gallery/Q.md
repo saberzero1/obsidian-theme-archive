@@ -14,6 +14,6 @@
 <td width="33%" valign="top"><a href="../themes/quietus"><img src="../themes/quietus/screenshot.png" alt="Quietus" width="100%" loading="lazy"></a><br><a href="../themes/quietus"><b>Quietus</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/quillcode"><img src="../themes/quillcode/screenshot.png" alt="Quillcode" width="100%" loading="lazy"></a><br><a href="../themes/quillcode"><b>Quillcode</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/quillcode"><img src="../themes/quillcode/screenshot.png" alt="Quillcode" width="100%" loading="lazy"></a><br><a href="../themes/quillcode"><b>Quillcode</b></a></td>
 </tr>
 </table>

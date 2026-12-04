@@ -989,7 +989,7 @@
 | [Quiet Night](themes/quiet-night) | [unsone/Quiet-Night](https://github.com/unsone/Quiet-Night) | 4 | 1.1.7 | unlisted | [view](themes/quiet-night/screenshot.png) |
 | [Quiet Paper](themes/quiet-paper) | [tom2021-vice/obsidian-theme-quiet-paper](https://github.com/tom2021-vice/obsidian-theme-quiet-paper) | 8 | 0.1.8 | listed | [view](themes/quiet-paper/screenshot.png) |
 | [Quietus](themes/quietus) | [yuanzhixiang/obsidian-theme-quietus](https://github.com/yuanzhixiang/obsidian-theme-quietus) | 7 | 1.0.5 | listed | [view](themes/quietus/screenshot.png) |
-| [Quillcode](themes/quillcode) | [theaayushpatel/quillcode](https://github.com/theaayushpatel/quillcode) | 7 | 2.0.0 | delisted | [view](themes/quillcode/screenshot.png) |
+| [Quillcode](themes/quillcode) | [theaayushpatel/quillcode](https://github.com/theaayushpatel/quillcode) | 7 | 2.0.0 | listed | [view](themes/quillcode/screenshot.png) |
 | [Radiance](themes/radiance) | [jabarid/obsidian-radiance](https://github.com/jabarid/obsidian-radiance) | 5 | 1.2.0 | listed | [view](themes/radiance/screenshot.png) |
 | [RaggioProietto](themes/raggioproietto) | [martinopiaggi/raggioproietto](https://github.com/martinopiaggi/raggioproietto) | 4 | 1.0.4 | listed | [view](themes/raggioproietto/screenshot.png) |
 | [Rail](themes/rail) | [minos-chertsfield/rail-obsidian-theme](https://github.com/minos-chertsfield/rail-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/rail/screenshot.png) |
