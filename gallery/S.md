@@ -190,7 +190,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/synkk-sketch-book"><img src="../themes/synkk-sketch-book/screenshot.png" alt="Synkk Sketch Book" width="100%" loading="lazy"></a><br><a href="../themes/synkk-sketch-book"><b>Synkk Sketch Book</b></a></td>
-<td width="33%" valign="top"><a href="../themes/synthwave"><img src="../themes/synthwave/screenshot.jpg" alt="SynthWave" width="100%" loading="lazy"></a><br><a href="../themes/synthwave"><b>SynthWave</b></a></td>
+<td width="33%" valign="top"><a href="../themes/synthwave"><img src="../themes/synthwave/screenshot.jpg" alt="SynthWave" width="100%" loading="lazy"></a><br><a href="../themes/synthwave"><b>SynthWave</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/synthwave-84"><img src="../themes/synthwave-84/screenshot.png" alt="Synthwave '84" width="100%" loading="lazy"></a><br><a href="../themes/synthwave-84"><b>Synthwave '84</b></a></td>
 </tr>
 <tr>

@@ -889,7 +889,7 @@
 | [Oreo](themes/oreo) | [carols12352/Oreo-theme](https://github.com/carols12352/Oreo-theme) | 13 | 1.4.2 | listed | [view](themes/oreo/screenshot.png) |
 | [Origami](themes/origami) | [ble-ss/Origami](https://github.com/ble-ss/Origami) | 18 | 2.0.0.5 | listed | [view](themes/origami/screenshot.png) |
 | [Origin](themes/origin) | [bluemoondragon07/Obsidian-Origin](https://github.com/bluemoondragon07/Obsidian-Origin) | 3 | 1.0.2 | listed | [view](themes/origin/screenshot.png) |
-| [ORKA](themes/orka) | [the-damola/orka-obsidian-theme](https://github.com/the-damola/orka-obsidian-theme) | 14 | 1.3.3 | listed | [view](themes/orka/screenshot.png) |
+| [ORKA](themes/orka) | [dcolorofboom/orka-obsidian-theme](https://github.com/dcolorofboom/orka-obsidian-theme) | 14 | 1.3.3 | listed | [view](themes/orka/screenshot.png) |
 | [Osaka Jade](themes/osaka-jade) | [sspaeti/obsidian_osaka_jade](https://github.com/sspaeti/obsidian_osaka_jade) | 3 | 2.0.1 | listed | [view](themes/osaka-jade/screenshot.png) |
 | [Oscura](themes/oscura) | [vinitkumar/oscura-obsidian](https://github.com/vinitkumar/oscura-obsidian) | 1 | 1.0.0 | listed | [view](themes/oscura/screenshot.png) |
 | [Ouroboros](themes/ouroboros) | [lemon695/obsidian-theme-ouroboros](https://github.com/lemon695/obsidian-theme-ouroboros) | 4 | 1.0.4 | listed | [view](themes/ouroboros/screenshot.png) |
@@ -1152,7 +1152,7 @@
 | [Swak](themes/swak) | [swak-inc/obsidian-theme-swak](https://github.com/swak-inc/obsidian-theme-swak) | 10 | 1.1.5 | listed | [view](themes/swak/screenshot.png) |
 | [Synapse](themes/synapse) | [curioussynapse/obsidian-theme-synapse](https://github.com/curioussynapse/obsidian-theme-synapse) | 2 | 1.0.2 | listed | [view](themes/synapse/screenshot.png) |
 | [Synkk Sketch Book](themes/synkk-sketch-book) | [tawandajosephmutsena/synkk-sketch-book](https://github.com/tawandajosephmutsena/synkk-sketch-book) | 6 | 1.0.5 | listed | [view](themes/synkk-sketch-book/screenshot.png) |
-| [SynthWave](themes/synthwave) | [marcoluzi/obsidian-synthwave](https://github.com/marcoluzi/obsidian-synthwave) | 8 | 0.0.0 | listed | [view](themes/synthwave/screenshot.jpg) |
+| [SynthWave](themes/synthwave) | [marcoluzi/obsidian-synthwave](https://github.com/marcoluzi/obsidian-synthwave) | 8 | 0.0.0 | delisted | [view](themes/synthwave/screenshot.jpg) |
 | [Synthwave '84](themes/synthwave-84) | [g2jose/synthwave-84-obsidian-theme](https://github.com/g2jose/synthwave-84-obsidian-theme) | 1 | 0.0.1 | listed | [view](themes/synthwave-84/screenshot.png) |
 | [Synthwave Pro](themes/synthwave-pro) | [robertobissanti/obsidian-synthwave-pro](https://github.com/robertobissanti/obsidian-synthwave-pro) | 4 | 1.2.0 | listed | [view](themes/synthwave-pro/screenshot.png) |
 | [Tahoe](themes/tahoe) | [krishnanefx/obsidian-tahoe-theme](https://github.com/krishnanefx/obsidian-tahoe-theme) | 16 | 1.2.10 | listed | [view](themes/tahoe/screenshot.png) |
