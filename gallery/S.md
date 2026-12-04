@@ -86,7 +86,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/simplicity"><img src="../themes/simplicity/screenshot.png" alt="Simplicity" width="100%" loading="lazy"></a><br><a href="../themes/simplicity"><b>Simplicity</b></a></td>
 <td width="33%" valign="top"><a href="../themes/simply-colorful"><img src="../themes/simply-colorful/screenshot.png" alt="Simply Colorful" width="100%" loading="lazy"></a><br><a href="../themes/simply-colorful"><b>Simply Colorful</b></a></td>
-<td width="33%" valign="top"><a href="../themes/skyfall"><img src="../themes/skyfall/screenshot.webp" alt="Skyfall" width="100%" loading="lazy"></a><br><a href="../themes/skyfall"><b>Skyfall</b></a></td>
+<td width="33%" valign="top"><a href="../themes/skyfall"><img src="../themes/skyfall/screenshot.png" alt="Skyfall" width="100%" loading="lazy"></a><br><a href="../themes/skyfall"><b>Skyfall</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/slate"><img src="../themes/slate/screenshot.png" alt="Slate" width="100%" loading="lazy"></a><br><a href="../themes/slate"><b>Slate</b></a></td>
