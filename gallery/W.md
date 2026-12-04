@@ -56,9 +56,10 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/word-2019"><img src="../themes/word-2019/screenshot.png" alt="word_2019" width="100%" loading="lazy"></a><br><a href="../themes/word-2019"><b>word_2019</b></a></td>
 <td width="33%" valign="top"><a href="../themes/workbench"><img src="../themes/workbench/screenshot.png" alt="Workbench" width="100%" loading="lazy"></a><br><a href="../themes/workbench"><b>Workbench</b></a></td>
-<td width="33%" valign="top"><a href="../themes/writing-room"><img src="../themes/writing-room/screenshot.png" alt="Writing Room" width="100%" loading="lazy"></a><br><a href="../themes/writing-room"><b>Writing Room</b></a></td>
+<td width="33%" valign="top"><a href="../themes/worklife-dark"><img src="../themes/worklife-dark/screenshot.png" alt="WorkLife Dark" width="100%" loading="lazy"></a><br><a href="../themes/worklife-dark"><b>WorkLife Dark</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/writing-room"><img src="../themes/writing-room/screenshot.png" alt="Writing Room" width="100%" loading="lazy"></a><br><a href="../themes/writing-room"><b>Writing Room</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wy-console"><img src="../themes/wy-console/screenshot.png" alt="WY Console" width="100%" loading="lazy"></a><br><a href="../themes/wy-console"><b>WY Console</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/wyrd"><img src="../themes/wyrd/screenshot.png" alt="Wyrd" width="100%" loading="lazy"></a><br><a href="../themes/wyrd"><b>Wyrd</b></a> <sub>(no longer listed)</sub></td>
 </tr>

@@ -24,37 +24,42 @@
 <td width="33%" valign="top"><a href="../themes/neon-night"><img src="../themes/neon-night/screenshot.png" alt="Neon Night" width="100%" loading="lazy"></a><br><a href="../themes/neon-night"><b>Neon Night</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/neon-overdrive"><img src="../themes/neon-overdrive/screenshot.png" alt="Neon Overdrive" width="100%" loading="lazy"></a><br><a href="../themes/neon-overdrive"><b>Neon Overdrive</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/neon-synthwave"><img src="../themes/neon-synthwave/screenshot.jpg" alt="Neon Synthwave" width="100%" loading="lazy"></a><br><a href="../themes/neon-synthwave"><b>Neon Synthwave</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neon-work"><img src="../themes/neon-work/screenshot.png" alt="Neon Work" width="100%" loading="lazy"></a><br><a href="../themes/neon-work"><b>Neon Work</b></a></td>
-<td width="33%" valign="top"><a href="../themes/neonflux"><img src="../themes/neonflux/screenshot.png" alt="Neonflux" width="100%" loading="lazy"></a><br><a href="../themes/neonflux"><b>Neonflux</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/neonflux"><img src="../themes/neonflux/screenshot.png" alt="Neonflux" width="100%" loading="lazy"></a><br><a href="../themes/neonflux"><b>Neonflux</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neoppuccin"><img src="../themes/neoppuccin/screenshot.webp" alt="NeoPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/neoppuccin"><b>NeoPpuccin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neovim"><img src="../themes/neovim/screenshot.png" alt="Neovim" width="100%" loading="lazy"></a><br><a href="../themes/neovim"><b>Neovim</b></a></td>
-<td width="33%" valign="top"><a href="../themes/nerv"><img src="../themes/nerv/screenshot.png" alt="nerv" width="100%" loading="lazy"></a><br><a href="../themes/nerv"><b>nerv</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/nerv"><img src="../themes/nerv/screenshot.png" alt="nerv" width="100%" loading="lazy"></a><br><a href="../themes/nerv"><b>nerv</b></a></td>
 <td width="33%" valign="top"><a href="../themes/netrunner"><img src="../themes/netrunner/screenshot.png" alt="Netrunner" width="100%" loading="lazy"></a><br><a href="../themes/netrunner"><b>Netrunner</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neuborder"><img src="../themes/neuborder/screenshot.png" alt="NeuBorder" width="100%" loading="lazy"></a><br><a href="../themes/neuborder"><b>NeuBorder</b></a></td>
-<td width="33%" valign="top"><a href="../themes/neumorphism"><img src="../themes/neumorphism/screenshot.png" alt="Neumorphism" width="100%" loading="lazy"></a><br><a href="../themes/neumorphism"><b>Neumorphism</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/neumorphism"><img src="../themes/neumorphism/screenshot.png" alt="Neumorphism" width="100%" loading="lazy"></a><br><a href="../themes/neumorphism"><b>Neumorphism</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neutral-academia"><img src="../themes/neutral-academia/screenshot.jpg" alt="Neutral Academia" width="100%" loading="lazy"></a><br><a href="../themes/neutral-academia"><b>Neutral Academia</b></a></td>
+<td width="33%" valign="top"><a href="../themes/new-dark"><img src="../themes/new-dark/screenshot.png" alt="New Dark" width="100%" loading="lazy"></a><br><a href="../themes/new-dark"><b>New Dark</b></a> <sub>(no longer listed)</sub></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/newspaper"><img src="../themes/newspaper/screenshot.png" alt="Newspaper" width="100%" loading="lazy"></a><br><a href="../themes/newspaper"><b>Newspaper</b></a></td>
 <td width="33%" valign="top"><a href="../themes/newsprint"><img src="../themes/newsprint/screenshot.png" alt="Newsprint" width="100%" loading="lazy"></a><br><a href="../themes/newsprint"><b>Newsprint</b></a></td>
+<td width="33%" valign="top"><a href="../themes/newsprint-by-camus"><img src="../themes/newsprint-by-camus/screenshot.jpg" alt="Newsprint by Camus" width="100%" loading="lazy"></a><br><a href="../themes/newsprint-by-camus"><b>Newsprint by Camus</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/newsprint-by-camus"><img src="../themes/newsprint-by-camus/screenshot.jpg" alt="Newsprint by Camus" width="100%" loading="lazy"></a><br><a href="../themes/newsprint-by-camus"><b>Newsprint by Camus</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nibble"><img src="../themes/nibble/screenshot.png" alt="Nibble" width="100%" loading="lazy"></a><br><a href="../themes/nibble"><b>Nibble</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nichneumor"><img src="../themes/nichneumor/screenshot.jpg" alt="NichNeumor" width="100%" loading="lazy"></a><br><a href="../themes/nichneumor"><b>NichNeumor</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/nier"><img src="../themes/nier/screenshot.png" alt="Nier" width="100%" loading="lazy"></a><br><a href="../themes/nier"><b>Nier</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/nier"><img src="../themes/nier/screenshot.png" alt="Nier" width="100%" loading="lazy"></a><br><a href="../themes/nier"><b>Nier</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night-owl-classic"><img src="../themes/night-owl-classic/screenshot.png" alt="Night Owl Classic" width="100%" loading="lazy"></a><br><a href="../themes/night-owl-classic"><b>Night Owl Classic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night-ridge"><img src="../themes/night-ridge/screenshot.png" alt="Night Ridge" width="100%" loading="lazy"></a><br><a href="../themes/night-ridge"><b>Night Ridge</b></a></td>
+<td width="33%" valign="top"><a href="../themes/night404"><img src="../themes/night404/screenshot.png" alt="Night404" width="100%" loading="lazy"></a><br><a href="../themes/night404"><b>Night404</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/night404"><img src="../themes/night404/screenshot.png" alt="Night404" width="100%" loading="lazy"></a><br><a href="../themes/night404"><b>Night404</b></a></td>
+<td width="33%" valign="top"><a href="../themes/nightcity"><img src="../themes/nightcity/screenshot.png" alt="NightCity" width="100%" loading="lazy"></a><br><a href="../themes/nightcity"><b>NightCity</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/nightfox"><img src="../themes/nightfox/screenshot.png" alt="Nightfox" width="100%" loading="lazy"></a><br><a href="../themes/nightfox"><b>Nightfox</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nightingale"><img src="../themes/nightingale/screenshot.png" alt="Nightingale" width="100%" loading="lazy"></a><br><a href="../themes/nightingale"><b>Nightingale</b></a></td>
 </tr>
