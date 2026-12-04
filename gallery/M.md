@@ -74,88 +74,91 @@
 <td width="33%" valign="top"><a href="../themes/minimal-red"><img src="../themes/minimal-red/screenshot.png" alt="Minimal Red" width="100%" loading="lazy"></a><br><a href="../themes/minimal-red"><b>Minimal Red</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/minimal-you"><img src="../themes/minimal-you/screenshot.webp" alt="Minimal You" width="100%" loading="lazy"></a><br><a href="../themes/minimal-you"><b>Minimal You</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimal-dark-coder"><img src="../themes/minimal-dark-coder/screenshot.jpg" alt="Minimal-Dark-Coder" width="100%" loading="lazy"></a><br><a href="../themes/minimal-dark-coder"><b>Minimal-Dark-Coder</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimalist-studio"><img src="../themes/minimalist-studio/screenshot.jpg" alt="Minimalist Studio" width="100%" loading="lazy"></a><br><a href="../themes/minimalist-studio"><b>Minimalist Studio</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/minimalistk"><img src="../themes/minimalistk/screenshot.png" alt="MinimalistK" width="100%" loading="lazy"></a><br><a href="../themes/minimalistk"><b>MinimalistK</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/minimalistk"><img src="../themes/minimalistk/screenshot.png" alt="MinimalistK" width="100%" loading="lazy"></a><br><a href="../themes/minimalistk"><b>MinimalistK</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimalists-paradise"><img src="../themes/minimalists-paradise/screenshot.png" alt="Minimalists Paradise" width="100%" loading="lazy"></a><br><a href="../themes/minimalists-paradise"><b>Minimalists Paradise</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mint-breeze"><img src="../themes/mint-breeze/screenshot.png" alt="Mint-Breeze" width="100%" loading="lazy"></a><br><a href="../themes/mint-breeze"><b>Mint-Breeze</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mirrored-pages"><img src="../themes/mirrored-pages/screenshot.png" alt="Mirrored Pages" width="100%" loading="lazy"></a><br><a href="../themes/mirrored-pages"><b>Mirrored Pages</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/mirrored-pages"><img src="../themes/mirrored-pages/screenshot.png" alt="Mirrored Pages" width="100%" loading="lazy"></a><br><a href="../themes/mirrored-pages"><b>Mirrored Pages</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mistpine"><img src="../themes/mistpine/screenshot.png" alt="mistpine" width="100%" loading="lazy"></a><br><a href="../themes/mistpine"><b>mistpine</b></a></td>
 <td width="33%" valign="top"><a href="../themes/misty"><img src="../themes/misty/screenshot.png" alt="Misty" width="100%" loading="lazy"></a><br><a href="../themes/misty"><b>Misty</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mistymauve"><img src="../themes/mistymauve/screenshot.jpg" alt="MistyMauve" width="100%" loading="lazy"></a><br><a href="../themes/mistymauve"><b>MistyMauve</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/mistymauve"><img src="../themes/mistymauve/screenshot.jpg" alt="MistyMauve" width="100%" loading="lazy"></a><br><a href="../themes/mistymauve"><b>MistyMauve</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mit-dark"><img src="../themes/mit-dark/screenshot.png" alt="MIT Dark" width="100%" loading="lazy"></a><br><a href="../themes/mit-dark"><b>MIT Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mocha-latte-cafe-001"><img src="../themes/mocha-latte-cafe-001/screenshot.png" alt="Mocha Latte Cafe 001" width="100%" loading="lazy"></a><br><a href="../themes/mocha-latte-cafe-001"><b>Mocha Latte Cafe 001</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/mocha-latte-cafe-002"><img src="../themes/mocha-latte-cafe-002/screenshot.png" alt="Mocha Latte Cafe 002" width="100%" loading="lazy"></a><br><a href="../themes/mocha-latte-cafe-002"><b>Mocha Latte Cafe 002</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/mocha-latte-cafe-002"><img src="../themes/mocha-latte-cafe-002/screenshot.png" alt="Mocha Latte Cafe 002" width="100%" loading="lazy"></a><br><a href="../themes/mocha-latte-cafe-002"><b>Mocha Latte Cafe 002</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/mocha-latte-cafe-003"><img src="../themes/mocha-latte-cafe-003/screenshot.png" alt="Mocha Latte Cafe 003" width="100%" loading="lazy"></a><br><a href="../themes/mocha-latte-cafe-003"><b>Mocha Latte Cafe 003</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/modern-amiga-workbench-1-3-inspired"><img src="../themes/modern-amiga-workbench-1-3-inspired/screenshot.png" alt="Modern Amiga Workbench 1.3 inspired" width="100%" loading="lazy"></a><br><a href="../themes/modern-amiga-workbench-1-3-inspired"><b>Modern Amiga Workbench 1.3 inspired</b></a></td>
-<td width="33%" valign="top"><a href="../themes/modern-amiga-workbench-2-04-inspired"><img src="../themes/modern-amiga-workbench-2-04-inspired/screenshot.png" alt="Modern Amiga Workbench 2.04 inspired" width="100%" loading="lazy"></a><br><a href="../themes/modern-amiga-workbench-2-04-inspired"><b>Modern Amiga Workbench 2.04 inspired</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/modern-amiga-workbench-2-04-inspired"><img src="../themes/modern-amiga-workbench-2-04-inspired/screenshot.png" alt="Modern Amiga Workbench 2.04 inspired" width="100%" loading="lazy"></a><br><a href="../themes/modern-amiga-workbench-2-04-inspired"><b>Modern Amiga Workbench 2.04 inspired</b></a></td>
 <td width="33%" valign="top"><a href="../themes/modern-amiga-workbench-3-1-inspired"><img src="../themes/modern-amiga-workbench-3-1-inspired/screenshot.png" alt="Modern Amiga Workbench 3.1 inspired" width="100%" loading="lazy"></a><br><a href="../themes/modern-amiga-workbench-3-1-inspired"><b>Modern Amiga Workbench 3.1 inspired</b></a></td>
 <td width="33%" valign="top"><a href="../themes/modern-dark"><img src="../themes/modern-dark/screenshot.png" alt="Modern Dark" width="100%" loading="lazy"></a><br><a href="../themes/modern-dark"><b>Modern Dark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/modern-genz-vibedose"><img src="../themes/modern-genz-vibedose/screenshot.png" alt="Modern GenZ Vibedose" width="100%" loading="lazy"></a><br><a href="../themes/modern-genz-vibedose"><b>Modern GenZ Vibedose</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/modern-genz-vibedose"><img src="../themes/modern-genz-vibedose/screenshot.png" alt="Modern GenZ Vibedose" width="100%" loading="lazy"></a><br><a href="../themes/modern-genz-vibedose"><b>Modern GenZ Vibedose</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/mokume"><img src="../themes/mokume/screenshot.png" alt="Mokume" width="100%" loading="lazy"></a><br><a href="../themes/mokume"><b>Mokume</b></a></td>
 <td width="33%" valign="top"><a href="../themes/molan"><img src="../themes/molan/screenshot.png" alt="MoLan" width="100%" loading="lazy"></a><br><a href="../themes/molan"><b>MoLan</b></a></td>
-<td width="33%" valign="top"><a href="../themes/molecule"><img src="../themes/molecule/screenshot.png" alt="Molecule" width="100%" loading="lazy"></a><br><a href="../themes/molecule"><b>Molecule</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/molecule"><img src="../themes/molecule/screenshot.png" alt="Molecule" width="100%" loading="lazy"></a><br><a href="../themes/molecule"><b>Molecule</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/momiji-autumn"><img src="../themes/momiji-autumn/screenshot.png" alt="Momiji Autumn" width="100%" loading="lazy"></a><br><a href="../themes/momiji-autumn"><b>Momiji Autumn</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monkey-king"><img src="../themes/monkey-king/screenshot.jpg" alt="Monkey King" width="100%" loading="lazy"></a><br><a href="../themes/monkey-king"><b>Monkey King</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mono-black-monochrome-charcoal"><img src="../themes/mono-black-monochrome-charcoal/screenshot.png" alt="mono black (monochrome, charcoal)" width="100%" loading="lazy"></a><br><a href="../themes/mono-black-monochrome-charcoal"><b>mono black (monochrome, charcoal)</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/mono-black-monochrome-charcoal"><img src="../themes/mono-black-monochrome-charcoal/screenshot.png" alt="mono black (monochrome, charcoal)" width="100%" loading="lazy"></a><br><a href="../themes/mono-black-monochrome-charcoal"><b>mono black (monochrome, charcoal)</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mono-high-contrast"><img src="../themes/mono-high-contrast/screenshot.png" alt="Mono High Contrast" width="100%" loading="lazy"></a><br><a href="../themes/mono-high-contrast"><b>Mono High Contrast</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monochroyou"><img src="../themes/monochroyou/screenshot.png" alt="monochroYOU" width="100%" loading="lazy"></a><br><a href="../themes/monochroyou"><b>monochroYOU</b></a></td>
-<td width="33%" valign="top"><a href="../themes/monogray"><img src="../themes/monogray/screenshot.png" alt="MonoGray" width="100%" loading="lazy"></a><br><a href="../themes/monogray"><b>MonoGray</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/monogray"><img src="../themes/monogray/screenshot.png" alt="MonoGray" width="100%" loading="lazy"></a><br><a href="../themes/monogray"><b>MonoGray</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monokai"><img src="../themes/monokai/screenshot.png" alt="Monokai" width="100%" loading="lazy"></a><br><a href="../themes/monokai"><b>Monokai</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monokai-pro-octagon"><img src="../themes/monokai-pro-octagon/screenshot.png" alt="Monokai Pro Octagon" width="100%" loading="lazy"></a><br><a href="../themes/monokai-pro-octagon"><b>Monokai Pro Octagon</b></a></td>
-<td width="33%" valign="top"><a href="../themes/monokai-ristretto"><img src="../themes/monokai-ristretto/screenshot.png" alt="Monokai Ristretto" width="100%" loading="lazy"></a><br><a href="../themes/monokai-ristretto"><b>Monokai Ristretto</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/monokai-ristretto"><img src="../themes/monokai-ristretto/screenshot.png" alt="Monokai Ristretto" width="100%" loading="lazy"></a><br><a href="../themes/monokai-ristretto"><b>Monokai Ristretto</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monokai-spectrum"><img src="../themes/monokai-spectrum/screenshot.png" alt="Monokai Spectrum" width="100%" loading="lazy"></a><br><a href="../themes/monokai-spectrum"><b>Monokai Spectrum</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/monokai-syntax"><img src="../themes/monokai-syntax/screenshot.png" alt="Monokai Syntax" width="100%" loading="lazy"></a><br><a href="../themes/monokai-syntax"><b>Monokai Syntax</b></a></td>
-<td width="33%" valign="top"><a href="../themes/monokai-filtersun-spectrum"><img src="../themes/monokai-filtersun-spectrum/screenshot.png" alt="monokai-filtersun-spectrum" width="100%" loading="lazy"></a><br><a href="../themes/monokai-filtersun-spectrum"><b>monokai-filtersun-spectrum</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/monokai-filtersun-spectrum"><img src="../themes/monokai-filtersun-spectrum/screenshot.png" alt="monokai-filtersun-spectrum" width="100%" loading="lazy"></a><br><a href="../themes/monokai-filtersun-spectrum"><b>monokai-filtersun-spectrum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monolith"><img src="../themes/monolith/screenshot.png" alt="Monolith" width="100%" loading="lazy"></a><br><a href="../themes/monolith"><b>Monolith</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monolith-terminal"><img src="../themes/monolith-terminal/screenshot.png" alt="Monolith Terminal" width="100%" loading="lazy"></a><br><a href="../themes/monolith-terminal"><b>Monolith Terminal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/monospace-dark"><img src="../themes/monospace-dark/screenshot.png" alt="Monospace Dark" width="100%" loading="lazy"></a><br><a href="../themes/monospace-dark"><b>Monospace Dark</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/monospace-dark"><img src="../themes/monospace-dark/screenshot.png" alt="Monospace Dark" width="100%" loading="lazy"></a><br><a href="../themes/monospace-dark"><b>Monospace Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/moonlight"><img src="../themes/moonlight/screenshot.png" alt="Moonlight" width="100%" loading="lazy"></a><br><a href="../themes/moonlight"><b>Moonlight</b></a></td>
 <td width="33%" valign="top"><a href="../themes/moonpetal"><img src="../themes/moonpetal/screenshot.webp" alt="Moonpetal" width="100%" loading="lazy"></a><br><a href="../themes/moonpetal"><b>Moonpetal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/moonshade"><img src="../themes/moonshade/screenshot.png" alt="Moonshade" width="100%" loading="lazy"></a><br><a href="../themes/moonshade"><b>Moonshade</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/moonshade"><img src="../themes/moonshade/screenshot.png" alt="Moonshade" width="100%" loading="lazy"></a><br><a href="../themes/moonshade"><b>Moonshade</b></a></td>
 <td width="33%" valign="top"><a href="../themes/morandi"><img src="../themes/morandi/screenshot.png" alt="Morandi" width="100%" loading="lazy"></a><br><a href="../themes/morandi"><b>Morandi</b></a></td>
 <td width="33%" valign="top"><a href="../themes/moremonocolor"><img src="../themes/moremonocolor/screenshot.png" alt="MoreMonoColor" width="100%" loading="lazy"></a><br><a href="../themes/moremonocolor"><b>MoreMonoColor</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mounty"><img src="../themes/mounty/screenshot.png" alt="Mounty" width="100%" loading="lazy"></a><br><a href="../themes/mounty"><b>Mounty</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/mounty"><img src="../themes/mounty/screenshot.png" alt="Mounty" width="100%" loading="lazy"></a><br><a href="../themes/mounty"><b>Mounty</b></a></td>
 <td width="33%" valign="top"><a href="../themes/moyun"><img src="../themes/moyun/screenshot.png" alt="MoYun" width="100%" loading="lazy"></a><br><a href="../themes/moyun"><b>MoYun</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mulled-wine"><img src="../themes/mulled-wine/screenshot.jpg" alt="Mulled Wine" width="100%" loading="lazy"></a><br><a href="../themes/mulled-wine"><b>Mulled Wine</b></a></td>
-<td width="33%" valign="top"><a href="../themes/multimuse"><img src="../themes/multimuse/screenshot.png" alt="MultiMuse" width="100%" loading="lazy"></a><br><a href="../themes/multimuse"><b>MultiMuse</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/multimuse"><img src="../themes/multimuse/screenshot.png" alt="MultiMuse" width="100%" loading="lazy"></a><br><a href="../themes/multimuse"><b>MultiMuse</b></a></td>
 <td width="33%" valign="top"><a href="../themes/museifu-basic"><img src="../themes/museifu-basic/screenshot.png" alt="Museifu Basic" width="100%" loading="lazy"></a><br><a href="../themes/museifu-basic"><b>Museifu Basic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mushin"><img src="../themes/mushin/screenshot.jpg" alt="Mushin" width="100%" loading="lazy"></a><br><a href="../themes/mushin"><b>Mushin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/musnotes"><img src="../themes/musnotes/screenshot.png" alt="musnotes" width="100%" loading="lazy"></a><br><a href="../themes/musnotes"><b>musnotes</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/musnotes"><img src="../themes/musnotes/screenshot.png" alt="musnotes" width="100%" loading="lazy"></a><br><a href="../themes/musnotes"><b>musnotes</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/muted-blue"><img src="../themes/muted-blue/screenshot.png" alt="Muted-Blue" width="100%" loading="lazy"></a><br><a href="../themes/muted-blue"><b>Muted-Blue</b></a></td>
 <td width="33%" valign="top"><a href="../themes/muyun"><img src="../themes/muyun/screenshot.png" alt="MuYun" width="100%" loading="lazy"></a><br><a href="../themes/muyun"><b>MuYun</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/myst"><img src="../themes/myst/screenshot.png" alt="Myst" width="100%" loading="lazy"></a><br><a href="../themes/myst"><b>Myst</b></a></td>
 </tr>
 </table>
