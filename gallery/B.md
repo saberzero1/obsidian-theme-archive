@@ -39,7 +39,7 @@
 <td width="33%" valign="top"><a href="../themes/blade-runner"><img src="../themes/blade-runner/screenshot.png" alt="Blade Runner" width="100%" loading="lazy"></a><br><a href="../themes/blade-runner"><b>Blade Runner</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/blade-runner-noir"><img src="../themes/blade-runner-noir/screenshot.webp" alt="Blade Runner Noir" width="100%" loading="lazy"></a><br><a href="../themes/blade-runner-noir"><b>Blade Runner Noir</b></a></td>
+<td width="33%" valign="top"><a href="../themes/blade-runner-noir"><img src="../themes/blade-runner-noir/screenshot.png" alt="Blade Runner Noir" width="100%" loading="lazy"></a><br><a href="../themes/blade-runner-noir"><b>Blade Runner Noir</b></a></td>
 <td width="33%" valign="top"><a href="../themes/bliss"><img src="../themes/bliss/screenshot.png" alt="Bliss" width="100%" loading="lazy"></a><br><a href="../themes/bliss"><b>Bliss</b></a></td>
 <td width="33%" valign="top"><a href="../themes/blobob"><img src="../themes/blobob/screenshot.png" alt="blobob" width="100%" loading="lazy"></a><br><a href="../themes/blobob"><b>blobob</b></a> <sub>(no longer listed)</sub></td>
 </tr>
