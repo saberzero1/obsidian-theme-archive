@@ -288,7 +288,7 @@
 | [Clawdia](themes/clawdia) | [theshield2594/clawdia-obsidian-theme](https://github.com/theshield2594/clawdia-obsidian-theme) | 6 | 1.4.0 | listed | [view](themes/clawdia/screenshot.png) |
 | [clean](themes/clean) | [jrayas/obsidian-clean-theme](https://github.com/jrayas/obsidian-clean-theme) | 0 | — | delisted, repo gone |  |
 | [Clean theme](themes/clean-theme) | [kmaasrud/clean-theme-obsidian](https://github.com/kmaasrud/clean-theme-obsidian) | 12 | legacy-20201002 | delisted, repo gone | [view](themes/clean-theme/screenshot.jpg) |
-| [Clear Contrast Accessible](themes/clear-contrast-accessible) | [tutivsoft-com/obsidian-theme-clear-contrast-accessible](https://github.com/tutivsoft-com/obsidian-theme-clear-contrast-accessible) | 5 | 3.8.2 | delisted | [view](themes/clear-contrast-accessible/screenshot.png) |
+| [Clear Contrast Accessible](themes/clear-contrast-accessible) | [tutivsoft-com/obsidian-theme-clear-contrast-accessible](https://github.com/tutivsoft-com/obsidian-theme-clear-contrast-accessible) | 5 | 3.8.2 | listed | [view](themes/clear-contrast-accessible/screenshot.png) |
 | [Clear Contrast HC](themes/clear-contrast-hc) | [dariuszgal/clear-contrast-hc](https://github.com/dariuszgal/clear-contrast-hc) | 4 | 1.0.3 | listed | [view](themes/clear-contrast-hc/screenshot.png) |
 | [Cloud Dancer](themes/cloud-dancer) | [pierry/obsidian-cloud-dancer-theme](https://github.com/pierry/obsidian-cloud-dancer-theme) | 1 | 1.0.0 | delisted | [view](themes/cloud-dancer/screenshot.png) |
 | [Cloudy Moon](themes/cloudy-moon) | [landscronar/obsidian-cloudy-moon](https://github.com/landscronar/obsidian-cloudy-moon) | 1 | 1.0.0 | listed | [view](themes/cloudy-moon/screenshot.png) |
@@ -300,9 +300,9 @@
 | [CodeAzur](themes/codeazur) | [orvpagadua/Code-Azur](https://github.com/orvpagadua/Code-Azur) | 1 | 1.0.0 | listed | [view](themes/codeazur/screenshot.png) |
 | [Coding Agent](themes/coding-agent) | [brightwav3/Coding-Agent-Theme](https://github.com/brightwav3/Coding-Agent-Theme) | 3 | 1.2.1 | listed | [view](themes/coding-agent/screenshot.png) |
 | [Coffee](themes/coffee) | [regawaras/Coffee](https://github.com/regawaras/Coffee) | 3 | 1.0.2 | delisted | [view](themes/coffee/screenshot.png) |
-| [Coffee Gold](themes/coffee-gold) | [tutivsoft-com/obsidian-theme-coffee-gold](https://github.com/tutivsoft-com/obsidian-theme-coffee-gold) | 5 | 3.7.2 | delisted | [view](themes/coffee-gold/screenshot.png) |
+| [Coffee Gold](themes/coffee-gold) | [tutivsoft-com/obsidian-theme-coffee-gold](https://github.com/tutivsoft-com/obsidian-theme-coffee-gold) | 5 | 3.7.2 | listed | [view](themes/coffee-gold/screenshot.png) |
 | [Cognia Noir](themes/cognia-noir) | [randomusername21349/cognia-noir](https://github.com/randomusername21349/cognia-noir) | 30 | 1.10.41 | listed | [view](themes/cognia-noir/screenshot.png) |
-| [Color Notes](themes/color-notes) | [tutivsoft-com/obsidian-theme-color-notes](https://github.com/tutivsoft-com/obsidian-theme-color-notes) | 5 | 3.4.2 | delisted | [view](themes/color-notes/screenshot.png) |
+| [Color Notes](themes/color-notes) | [tutivsoft-com/obsidian-theme-color-notes](https://github.com/tutivsoft-com/obsidian-theme-color-notes) | 5 | 3.4.2 | listed | [view](themes/color-notes/screenshot.png) |
 | [Colored Candy](themes/colored-candy) | [erallie/colored-candy](https://github.com/erallie/colored-candy) | 2 | 1.1.0 | listed | [view](themes/colored-candy/screenshot.png) |
 | [COLOURS](themes/colours) | [wrongvibe/colours](https://github.com/wrongvibe/colours) | 13 | 1.0.11 | listed | [view](themes/colours/screenshot.png) |
 | [Comfort](themes/comfort) | [carrie999/comfort](https://github.com/carrie999/comfort) | 6 | 1.0.8 | listed | [view](themes/comfort/screenshot.png) |
@@ -409,7 +409,7 @@
 | [Duskstone](themes/duskstone) | [xwtaidev/obsidian-duskstone-theme](https://github.com/xwtaidev/obsidian-duskstone-theme) | 2 | 1.0.1 | listed | [view](themes/duskstone/screenshot.png) |
 | [Dynamic Color](themes/dynamic-color) | [rodydavis/obsidian-dynamic-color](https://github.com/rodydavis/obsidian-dynamic-color) | 1 | 1.0.0 | listed | [view](themes/dynamic-color/screenshot.png) |
 | [E-ink](themes/e-ink) | [matteoandradeboschi/e-ink](https://github.com/matteoandradeboschi/e-ink) | 3 | 1.1.1 | listed | [view](themes/e-ink/screenshot.png) |
-| [E Ink Reader](themes/e-ink-reader) | [tutivsoft-com/obsidian-theme-e-ink-reader](https://github.com/tutivsoft-com/obsidian-theme-e-ink-reader) | 5 | 3.2.2 | delisted | [view](themes/e-ink-reader/screenshot.png) |
+| [E Ink Reader](themes/e-ink-reader) | [tutivsoft-com/obsidian-theme-e-ink-reader](https://github.com/tutivsoft-com/obsidian-theme-e-ink-reader) | 5 | 3.2.2 | listed | [view](themes/e-ink-reader/screenshot.png) |
 | [Earthsong](themes/earthsong) | [urfv/earthsong-obsidian-theme](https://github.com/urfv/earthsong-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/earthsong/screenshot.png) |
 | [Ebullientworks](themes/ebullientworks) | [ebullient/obsidian-theme-ebullientworks](https://github.com/ebullient/obsidian-theme-ebullientworks) | 122 | 2.0.3 | listed | [view](themes/ebullientworks/screenshot.jpg) |
 | [Ecdysis](themes/ecdysis) | [kodamachameleon/Ecdysis](https://github.com/kodamachameleon/Ecdysis) | 3 | 1.0.2 | listed | [view](themes/ecdysis/screenshot.png) |
@@ -695,7 +695,7 @@
 | [Material Flat](themes/material-flat) | [threethan/obsidian-material-flat-theme](https://github.com/threethan/obsidian-material-flat-theme) | 44 | 1.4.4 | delisted | [view](themes/material-flat/screenshot.png) |
 | [Material Gruvbox](themes/material-gruvbox) | [alljavi/material_gruvbox_obsidian](https://github.com/alljavi/material_gruvbox_obsidian) | 3 | 1.1.0 | listed | [view](themes/material-gruvbox/screenshot.png) |
 | [Material Ocean](themes/material-ocean) | [dragonwocky/obsidian-material-ocean](https://github.com/dragonwocky/obsidian-material-ocean) | 8 | 0.4.2 | listed | [view](themes/material-ocean/screenshot.png) |
-| [Mathematical Typesetting System](themes/mathematical-typesetting-system) | [koltensaccount/obsidian-mathematical-typesetting-system](https://github.com/koltensaccount/obsidian-mathematical-typesetting-system) | 2 | 1.0.1 | listed | [view](themes/mathematical-typesetting-system/screenshot.webp) |
+| [Mathematical Typesetting System](themes/mathematical-typesetting-system) | [koltensaccount/obsidian-mathematical-typesetting-system](https://github.com/koltensaccount/obsidian-mathematical-typesetting-system) | 2 | 1.0.1 | listed | [view](themes/mathematical-typesetting-system/screenshot.png) |
 | [Matrix](themes/matrix) | [dubefab/Matrix](https://github.com/dubefab/Matrix) | 1 | 1.0 | listed | [view](themes/matrix/screenshot.png) |
 | [Matsuba](themes/matsuba) | [ishixi233/shittori-obsidian](https://github.com/ishixi233/shittori-obsidian) | 3 | 1.0.2 | listed | [view](themes/matsuba/screenshot.png) |
 | [Memphis](themes/memphis) | [dlsdgj/obsidian-Memphis-theme](https://github.com/dlsdgj/obsidian-Memphis-theme) | 6 | 0.1.5 | listed | [view](themes/memphis/screenshot.png) |
@@ -957,7 +957,7 @@
 | [Playground](themes/playground) | [benjaminezequiel/playground-theme](https://github.com/benjaminezequiel/playground-theme) | 25 | 1.0.0 | listed | [view](themes/playground/screenshot.png) |
 | [Pleiades](themes/pleiades) | [ibridd/pleiades](https://github.com/ibridd/pleiades) | 1 | 1.0.0 | listed | [view](themes/pleiades/screenshot.png) |
 | [PLN](themes/pln) | [pipeittodevnull/PLN](https://github.com/pipeittodevnull/PLN) | 32 | 1.19.2 | listed | [view](themes/pln/screenshot.png) |
-| [Pocket Mobile](themes/pocket-mobile) | [tutivsoft-com/obsidian-theme-pocket-mobile](https://github.com/tutivsoft-com/obsidian-theme-pocket-mobile) | 5 | 3.6.2 | delisted | [view](themes/pocket-mobile/screenshot.png) |
+| [Pocket Mobile](themes/pocket-mobile) | [tutivsoft-com/obsidian-theme-pocket-mobile](https://github.com/tutivsoft-com/obsidian-theme-pocket-mobile) | 5 | 3.6.2 | listed | [view](themes/pocket-mobile/screenshot.png) |
 | [Poimandres](themes/poimandres) | [yoghastly/poimandres-obsidian](https://github.com/yoghastly/poimandres-obsidian) | 17 | 1.0.16 | listed | [view](themes/poimandres/screenshot.png) |
 | [Poimandres Extended](themes/poimandres-extended) | [bastiangx/poimandres.obsidian](https://github.com/bastiangx/poimandres.obsidian) | 4 | 1.0.0 | listed | [view](themes/poimandres-extended/screenshot.webp) |
 | [Polar](themes/polar) | [paulvschaik/obsidian-polar](https://github.com/paulvschaik/obsidian-polar) | 5 | 1.1.2 | listed | [view](themes/polar/screenshot.png) |
@@ -983,8 +983,8 @@
 | [Prussian Blue](themes/prussian-blue) | [eddietheed/Prussian-Blue](https://github.com/eddietheed/Prussian-Blue) | 2 | 1.0.1 | listed | [view](themes/prussian-blue/screenshot.png) |
 | [Publisher](themes/publisher) | [aidanastridge/Publisher](https://github.com/aidanastridge/Publisher) | 1 | 1.0.0 | listed | [view](themes/publisher/screenshot.png) |
 | [Pure](themes/pure) | [lychileng/Obsidian-Theme-Pure](https://github.com/lychileng/Obsidian-Theme-Pure) | 8 | 0.1.7 | listed | [view](themes/pure/screenshot.png) |
-| [Pure OLED Black White](themes/pure-oled-black-white) | [tutivsoft-com/pure-oled-black-white](https://github.com/tutivsoft-com/pure-oled-black-white) | 5 | 3.5.1 | delisted | [view](themes/pure-oled-black-white/screenshot.png) |
-| [Pure OLED Rainbow](themes/pure-oled-rainbow) | [tutivsoft-com/obsidian-theme-pure-oled-rainbow](https://github.com/tutivsoft-com/obsidian-theme-pure-oled-rainbow) | 5 | 3.2.2 | delisted | [view](themes/pure-oled-rainbow/screenshot.png) |
+| [Pure OLED Black White](themes/pure-oled-black-white) | [tutivsoft-com/pure-oled-black-white](https://github.com/tutivsoft-com/pure-oled-black-white) | 5 | 3.5.1 | listed | [view](themes/pure-oled-black-white/screenshot.png) |
+| [Pure OLED Rainbow](themes/pure-oled-rainbow) | [tutivsoft-com/obsidian-theme-pure-oled-rainbow](https://github.com/tutivsoft-com/obsidian-theme-pure-oled-rainbow) | 5 | 3.2.2 | listed | [view](themes/pure-oled-rainbow/screenshot.png) |
 | [Purple Aurora](themes/purple-aurora) | [andreasstandar/Obsidian-Theme---Purple-Aurora](https://github.com/andreasstandar/Obsidian-Theme---Purple-Aurora) | 2 | 0.0.0 | listed | [view](themes/purple-aurora/screenshot.png) |
 | [Purple Haze](themes/purple-haze) | [antonabbac/obsidian-purple-haze](https://github.com/antonabbac/obsidian-purple-haze) | 0 | — | delisted, repo gone |  |
 | [Purple Mushroom Fantasy](themes/purple-mushroom-fantasy) | [breakthebull/pmf](https://github.com/breakthebull/pmf) | 3 | pmf3 | unlisted | [view](themes/purple-mushroom-fantasy/screenshot.png) |
@@ -1007,7 +1007,7 @@
 | [Ravenloft](themes/ravenloft) | [circkumflexx/obsidian-ravenloft-theme](https://github.com/circkumflexx/obsidian-ravenloft-theme) | 5 | 2.0.1 | listed | [view](themes/ravenloft/screenshot.png) |
 | [RBR](themes/rbr) | [amdhj22/rbr.obsidian](https://github.com/amdhj22/rbr.obsidian) | 1 | 0.1.0 | listed | [view](themes/rbr/screenshot.png) |
 | [rbWave](themes/rbwave) | [robertobissanti/rbWave](https://github.com/robertobissanti/rbWave) | 1 | 1.0.0 | unlisted | [view](themes/rbwave/screenshot.png) |
-| [Readable Typography](themes/readable-typography) | [tutivsoft-com/obsidian-theme-readable-typography](https://github.com/tutivsoft-com/obsidian-theme-readable-typography) | 5 | 3.6.2 | delisted | [view](themes/readable-typography/screenshot.png) |
+| [Readable Typography](themes/readable-typography) | [tutivsoft-com/obsidian-theme-readable-typography](https://github.com/tutivsoft-com/obsidian-theme-readable-typography) | 5 | 3.6.2 | listed | [view](themes/readable-typography/screenshot.png) |
 | [ReadyStack Warm Dark](themes/readystack-warm-dark) | [jmshinhwa/readystack-obsidian-warm-dark](https://github.com/jmshinhwa/readystack-obsidian-warm-dark) | 3 | 1.0.2 | listed | [view](themes/readystack-warm-dark/screenshot.png) |
 | [Red](themes/red) | [hat-im/obsidian-red-theme](https://github.com/hat-im/obsidian-red-theme) | 2 | 1.0.1 | listed | [view](themes/red/screenshot.png) |
 | [Red Graphite](themes/red-graphite) | [seanwcom/Red-Graphite-for-Obsidian](https://github.com/seanwcom/Red-Graphite-for-Obsidian) | 21 | 1.0.5 | listed | [view](themes/red-graphite/screenshot.png) |
@@ -1016,7 +1016,7 @@
 | [Refined Default](themes/refined-default) | [faisaltamanojr/Refined-Default](https://github.com/faisaltamanojr/Refined-Default) | 3 | 1.0.2 | listed | [view](themes/refined-default/screenshot.png) |
 | [Reitz LaTeX](themes/reitz-latex) | [kennethreitz/obsidian-reitz-latex](https://github.com/kennethreitz/obsidian-reitz-latex) | 2 | 1.3.3 | listed | [view](themes/reitz-latex/screenshot.png) |
 | [RelKis](themes/relkis) | [kissabmi/relkis-obsidian-theme](https://github.com/kissabmi/relkis-obsidian-theme) | 7 | 0.6.1 | listed | [view](themes/relkis/screenshot.png) |
-| [Report Print](themes/report-print) | [tutivsoft-com/obsidian-theme-report-print](https://github.com/tutivsoft-com/obsidian-theme-report-print) | 5 | 3.6.2 | delisted | [view](themes/report-print/screenshot.png) |
+| [Report Print](themes/report-print) | [tutivsoft-com/obsidian-theme-report-print](https://github.com/tutivsoft-com/obsidian-theme-report-print) | 5 | 3.6.2 | listed | [view](themes/report-print/screenshot.png) |
 | [Report Writer](themes/report-writer) | [crluehmann/report-writer](https://github.com/crluehmann/report-writer) | 5 | 0.8.2 | listed | [view](themes/report-writer/screenshot.png) |
 | [Reshi](themes/reshi) | [contrapasso3/Reshi](https://github.com/contrapasso3/Reshi) | 3 | 1.0.2 | delisted | [view](themes/reshi/screenshot.png) |
 | [retro-larper](themes/retro-larper) | [hatemecha/retro-larper](https://github.com/hatemecha/retro-larper) | 1 | 1.0.1 | delisted, repo gone |  |
@@ -1105,7 +1105,7 @@
 | [Snowy Eve](themes/snowy-eve) | [mack-yilman/obsidian-snowy-eve](https://github.com/mack-yilman/obsidian-snowy-eve) | 12 | 1.8.1 | listed | [view](themes/snowy-eve/screenshot.png) |
 | [Sodalite](themes/sodalite) | [tomzorz/Sodalite](https://github.com/tomzorz/Sodalite) | 15 | 0.10.0 | listed | [view](themes/sodalite/screenshot.png) |
 | [Soft Paper](themes/soft-paper) | [nickmilo/soft-paper](https://github.com/nickmilo/soft-paper) | 27 | 1.6.9 | listed | [view](themes/soft-paper/screenshot.png) |
-| [Soft Slate Dark](themes/soft-slate-dark) | [tutivsoft-com/obsidian-theme-soft-slate-dark](https://github.com/tutivsoft-com/obsidian-theme-soft-slate-dark) | 5 | 3.7.2 | delisted | [view](themes/soft-slate-dark/screenshot.png) |
+| [Soft Slate Dark](themes/soft-slate-dark) | [tutivsoft-com/obsidian-theme-soft-slate-dark](https://github.com/tutivsoft-com/obsidian-theme-soft-slate-dark) | 5 | 3.7.2 | listed | [view](themes/soft-slate-dark/screenshot.png) |
 | [Solace](themes/solace) | [bhavya-dang/solace-obsidian](https://github.com/bhavya-dang/solace-obsidian) | 3 | 1.2.0 | listed | [view](themes/solace/screenshot.png) |
 | [Solar Gradient](themes/solar-gradient) | [ramenofficialgovpatsy/Solar-Gradient](https://github.com/ramenofficialgovpatsy/Solar-Gradient) | 3 | 1.0.1 | listed | [view](themes/solar-gradient/screenshot.png) |
 | [Solarized](themes/solarized) | [harmtemolder/obsidian-solarized](https://github.com/harmtemolder/obsidian-solarized) | 26 | 1.1.5 | listed | [view](themes/solarized/screenshot.png) |
@@ -1147,7 +1147,7 @@
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
 | [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |
 | [Strict](themes/strict) | [nikolai2038/strict-obsidian-theme](https://github.com/nikolai2038/strict-obsidian-theme) | 18 | 1.0.17 | listed | [view](themes/strict/screenshot.png) |
-| [Study Outline](themes/study-outline) | [tutivsoft-com/obsidian-theme-study-outline](https://github.com/tutivsoft-com/obsidian-theme-study-outline) | 5 | 3.6.2 | delisted | [view](themes/study-outline/screenshot.png) |
+| [Study Outline](themes/study-outline) | [tutivsoft-com/obsidian-theme-study-outline](https://github.com/tutivsoft-com/obsidian-theme-study-outline) | 5 | 3.6.2 | listed | [view](themes/study-outline/screenshot.png) |
 | [Subtlegold](themes/subtlegold) | [kartik-karz/subtlegold-obsidian](https://github.com/kartik-karz/subtlegold-obsidian) | 5 | 0.0.0 | listed | [view](themes/subtlegold/screenshot.png) |
 | [Suddha](themes/suddha) | [dxcore35/Suddha-theme](https://github.com/dxcore35/Suddha-theme) | 8 | v.1.1 | listed | [view](themes/suddha/screenshot.jpg) |
 | [Sugar](themes/sugar) | [chooliu/obsidian-sugar-theme](https://github.com/chooliu/obsidian-sugar-theme) | 2 | 1.1.0 | listed | [view](themes/sugar/screenshot.png) |
@@ -1205,7 +1205,7 @@
 | [Transient](themes/transient) | [georgeazma/Transient](https://github.com/georgeazma/Transient) | 2 | 1.0.1 | listed | [view](themes/transient/screenshot.png) |
 | [Transparent](themes/transparent) | [oczko24/Obsidian-transparent](https://github.com/oczko24/Obsidian-transparent) | 184 | 2.5.188 | listed | [view](themes/transparent/screenshot.png) |
 | [transparentBlur](themes/transparentblur) | [ktonel475/TransparentBlur](https://github.com/ktonel475/TransparentBlur) | 2 | 1.0.1 | unlisted | [view](themes/transparentblur/screenshot.png) |
-| [Treatise](themes/treatise) | [koltensaccount/obsidian-treatise](https://github.com/koltensaccount/obsidian-treatise) | 2 | 1.0.1 | listed | [view](themes/treatise/screenshot.webp) |
+| [Treatise](themes/treatise) | [koltensaccount/obsidian-treatise](https://github.com/koltensaccount/obsidian-treatise) | 2 | 1.0.1 | listed | [view](themes/treatise/screenshot.png) |
 | [True Black](themes/true-black) | [kraasch/true-black](https://github.com/kraasch/true-black) | 1 | 1.0.0 | delisted | [view](themes/true-black/screenshot.png) |
 | [Tryworks](themes/tryworks) | [tiagojct/obsidian-tryworks-theme](https://github.com/tiagojct/obsidian-tryworks-theme) | 6 | 0.8.0 | listed | [view](themes/tryworks/screenshot.png) |
 | [Tsukuyomi](themes/tsukuyomi) | [kuguya-ai-app-develop/tsukuyomi-Obsidian-theme](https://github.com/kuguya-ai-app-develop/tsukuyomi-Obsidian-theme) | 17 | 1.2.0 | listed | [view](themes/tsukuyomi/screenshot.jpg) |
@@ -1281,7 +1281,7 @@
 | [Wake Up Samurai](themes/wake-up-samurai) | [cmdurham/wake_up_samurai](https://github.com/cmdurham/wake_up_samurai) | 4 | 1.2.3 | listed | [view](themes/wake-up-samurai/screenshot.png) |
 | [Warm Burnout](themes/warm-burnout) | [felipefdl/warm-burnout-obsidian](https://github.com/felipefdl/warm-burnout-obsidian) | 6 | 1.8.0 | delisted | [view](themes/warm-burnout/screenshot.png) |
 | [Warm Paper](themes/warm-paper) | [andymdh/warm-paper](https://github.com/andymdh/warm-paper) | 12 | 1.3.2 | listed | [view](themes/warm-paper/screenshot.png) |
-| [Warm Paper Light](themes/warm-paper-light) | [tutivsoft-com/obsidian-theme-warm-paper-light](https://github.com/tutivsoft-com/obsidian-theme-warm-paper-light) | 5 | 3.7.2 | delisted | [view](themes/warm-paper-light/screenshot.png) |
+| [Warm Paper Light](themes/warm-paper-light) | [tutivsoft-com/obsidian-theme-warm-paper-light](https://github.com/tutivsoft-com/obsidian-theme-warm-paper-light) | 5 | 3.7.2 | listed | [view](themes/warm-paper-light/screenshot.png) |
 | [Warm Press](themes/warm-press) | [markusjohansen/warmpress](https://github.com/markusjohansen/warmpress) | 1 | 1.0.0 | listed | [view](themes/warm-press/screenshot.png) |
 | [Warm Springs](themes/warm-springs) | [brtmax/obsidian-warm-springs](https://github.com/brtmax/obsidian-warm-springs) | 1 | 1.0.0 | listed | [view](themes/warm-springs/screenshot.png) |
 | [WarmRice](themes/warmrice) | [jmj-eo/obsidian-warmrice](https://github.com/jmj-eo/obsidian-warmrice) | 3 | 1.0.2 | listed | [view](themes/warmrice/screenshot.png) |

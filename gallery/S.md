@@ -100,7 +100,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/soft-paper"><img src="../themes/soft-paper/screenshot.png" alt="Soft Paper" width="100%" loading="lazy"></a><br><a href="../themes/soft-paper"><b>Soft Paper</b></a></td>
-<td width="33%" valign="top"><a href="../themes/soft-slate-dark"><img src="../themes/soft-slate-dark/screenshot.png" alt="Soft Slate Dark" width="100%" loading="lazy"></a><br><a href="../themes/soft-slate-dark"><b>Soft Slate Dark</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/soft-slate-dark"><img src="../themes/soft-slate-dark/screenshot.png" alt="Soft Slate Dark" width="100%" loading="lazy"></a><br><a href="../themes/soft-slate-dark"><b>Soft Slate Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/solace"><img src="../themes/solace/screenshot.png" alt="Solace" width="100%" loading="lazy"></a><br><a href="../themes/solace"><b>Solace</b></a></td>
 </tr>
 <tr>
@@ -169,7 +169,7 @@
 <td width="33%" valign="top"><a href="../themes/strict"><img src="../themes/strict/screenshot.png" alt="Strict" width="100%" loading="lazy"></a><br><a href="../themes/strict"><b>Strict</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/study-outline"><img src="../themes/study-outline/screenshot.png" alt="Study Outline" width="100%" loading="lazy"></a><br><a href="../themes/study-outline"><b>Study Outline</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/study-outline"><img src="../themes/study-outline/screenshot.png" alt="Study Outline" width="100%" loading="lazy"></a><br><a href="../themes/study-outline"><b>Study Outline</b></a></td>
 <td width="33%" valign="top"><a href="../themes/subtlegold"><img src="../themes/subtlegold/screenshot.png" alt="Subtlegold" width="100%" loading="lazy"></a><br><a href="../themes/subtlegold"><b>Subtlegold</b></a></td>
 <td width="33%" valign="top"><a href="../themes/suddha"><img src="../themes/suddha/screenshot.jpg" alt="Suddha" width="100%" loading="lazy"></a><br><a href="../themes/suddha"><b>Suddha</b></a></td>
 </tr>

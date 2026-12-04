@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/rbwave"><img src="../themes/rbwave/screenshot.png" alt="rbWave" width="100%" loading="lazy"></a><br><a href="../themes/rbwave"><b>rbWave</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/readable-typography"><img src="../themes/readable-typography/screenshot.png" alt="Readable Typography" width="100%" loading="lazy"></a><br><a href="../themes/readable-typography"><b>Readable Typography</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/readable-typography"><img src="../themes/readable-typography/screenshot.png" alt="Readable Typography" width="100%" loading="lazy"></a><br><a href="../themes/readable-typography"><b>Readable Typography</b></a></td>
 <td width="33%" valign="top"><a href="../themes/readystack-warm-dark"><img src="../themes/readystack-warm-dark/screenshot.png" alt="ReadyStack Warm Dark" width="100%" loading="lazy"></a><br><a href="../themes/readystack-warm-dark"><b>ReadyStack Warm Dark</b></a></td>
 </tr>
 <tr>
@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/relkis"><img src="../themes/relkis/screenshot.png" alt="RelKis" width="100%" loading="lazy"></a><br><a href="../themes/relkis"><b>RelKis</b></a></td>
-<td width="33%" valign="top"><a href="../themes/report-print"><img src="../themes/report-print/screenshot.png" alt="Report Print" width="100%" loading="lazy"></a><br><a href="../themes/report-print"><b>Report Print</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/report-print"><img src="../themes/report-print/screenshot.png" alt="Report Print" width="100%" loading="lazy"></a><br><a href="../themes/report-print"><b>Report Print</b></a></td>
 <td width="33%" valign="top"><a href="../themes/report-writer"><img src="../themes/report-writer/screenshot.png" alt="Report Writer" width="100%" loading="lazy"></a><br><a href="../themes/report-writer"><b>Report Writer</b></a></td>
 </tr>
 <tr>

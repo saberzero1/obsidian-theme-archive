@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/warm-paper"><img src="../themes/warm-paper/screenshot.png" alt="Warm Paper" width="100%" loading="lazy"></a><br><a href="../themes/warm-paper"><b>Warm Paper</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/warm-paper-light"><img src="../themes/warm-paper-light/screenshot.png" alt="Warm Paper Light" width="100%" loading="lazy"></a><br><a href="../themes/warm-paper-light"><b>Warm Paper Light</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/warm-paper-light"><img src="../themes/warm-paper-light/screenshot.png" alt="Warm Paper Light" width="100%" loading="lazy"></a><br><a href="../themes/warm-paper-light"><b>Warm Paper Light</b></a></td>
 <td width="33%" valign="top"><a href="../themes/warm-press"><img src="../themes/warm-press/screenshot.png" alt="Warm Press" width="100%" loading="lazy"></a><br><a href="../themes/warm-press"><b>Warm Press</b></a></td>
 <td width="33%" valign="top"><a href="../themes/warm-springs"><img src="../themes/warm-springs/screenshot.png" alt="Warm Springs" width="100%" loading="lazy"></a><br><a href="../themes/warm-springs"><b>Warm Springs</b></a></td>
 </tr>

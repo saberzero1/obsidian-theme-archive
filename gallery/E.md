@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/e-ink-reader"><img src="../themes/e-ink-reader/screenshot.png" alt="E Ink Reader" width="100%" loading="lazy"></a><br><a href="../themes/e-ink-reader"><b>E Ink Reader</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/e-ink-reader"><img src="../themes/e-ink-reader/screenshot.png" alt="E Ink Reader" width="100%" loading="lazy"></a><br><a href="../themes/e-ink-reader"><b>E Ink Reader</b></a></td>
 <td width="33%" valign="top"><a href="../themes/e-ink"><img src="../themes/e-ink/screenshot.png" alt="E-ink" width="100%" loading="lazy"></a><br><a href="../themes/e-ink"><b>E-ink</b></a></td>
 <td width="33%" valign="top"><a href="../themes/earthsong"><img src="../themes/earthsong/screenshot.png" alt="Earthsong" width="100%" loading="lazy"></a><br><a href="../themes/earthsong"><b>Earthsong</b></a></td>
 </tr>

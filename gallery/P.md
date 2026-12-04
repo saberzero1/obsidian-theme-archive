@@ -79,7 +79,7 @@
 <td width="33%" valign="top"><a href="../themes/pln"><img src="../themes/pln/screenshot.png" alt="PLN" width="100%" loading="lazy"></a><br><a href="../themes/pln"><b>PLN</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/pocket-mobile"><img src="../themes/pocket-mobile/screenshot.png" alt="Pocket Mobile" width="100%" loading="lazy"></a><br><a href="../themes/pocket-mobile"><b>Pocket Mobile</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/pocket-mobile"><img src="../themes/pocket-mobile/screenshot.png" alt="Pocket Mobile" width="100%" loading="lazy"></a><br><a href="../themes/pocket-mobile"><b>Pocket Mobile</b></a></td>
 <td width="33%" valign="top"><a href="../themes/poimandres"><img src="../themes/poimandres/screenshot.png" alt="Poimandres" width="100%" loading="lazy"></a><br><a href="../themes/poimandres"><b>Poimandres</b></a></td>
 <td width="33%" valign="top"><a href="../themes/poimandres-extended"><img src="../themes/poimandres-extended/screenshot.webp" alt="Poimandres Extended" width="100%" loading="lazy"></a><br><a href="../themes/poimandres-extended"><b>Poimandres Extended</b></a></td>
 </tr>
@@ -120,8 +120,8 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/pure"><img src="../themes/pure/screenshot.png" alt="Pure" width="100%" loading="lazy"></a><br><a href="../themes/pure"><b>Pure</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pure-oled-black-white"><img src="../themes/pure-oled-black-white/screenshot.png" alt="Pure OLED Black White" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-black-white"><b>Pure OLED Black White</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/pure-oled-rainbow"><img src="../themes/pure-oled-rainbow/screenshot.png" alt="Pure OLED Rainbow" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-rainbow"><b>Pure OLED Rainbow</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/pure-oled-black-white"><img src="../themes/pure-oled-black-white/screenshot.png" alt="Pure OLED Black White" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-black-white"><b>Pure OLED Black White</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pure-oled-rainbow"><img src="../themes/pure-oled-rainbow/screenshot.png" alt="Pure OLED Rainbow" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-rainbow"><b>Pure OLED Rainbow</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/purple-aurora"><img src="../themes/purple-aurora/screenshot.png" alt="Purple Aurora" width="100%" loading="lazy"></a><br><a href="../themes/purple-aurora"><b>Purple Aurora</b></a></td>

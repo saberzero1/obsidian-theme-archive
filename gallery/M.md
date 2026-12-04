@@ -36,7 +36,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/material-gruvbox"><img src="../themes/material-gruvbox/screenshot.png" alt="Material Gruvbox" width="100%" loading="lazy"></a><br><a href="../themes/material-gruvbox"><b>Material Gruvbox</b></a></td>
 <td width="33%" valign="top"><a href="../themes/material-ocean"><img src="../themes/material-ocean/screenshot.png" alt="Material Ocean" width="100%" loading="lazy"></a><br><a href="../themes/material-ocean"><b>Material Ocean</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mathematical-typesetting-system"><img src="../themes/mathematical-typesetting-system/screenshot.webp" alt="Mathematical Typesetting System" width="100%" loading="lazy"></a><br><a href="../themes/mathematical-typesetting-system"><b>Mathematical Typesetting System</b></a></td>
+<td width="33%" valign="top"><a href="../themes/mathematical-typesetting-system"><img src="../themes/mathematical-typesetting-system/screenshot.png" alt="Mathematical Typesetting System" width="100%" loading="lazy"></a><br><a href="../themes/mathematical-typesetting-system"><b>Mathematical Typesetting System</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/matrix"><img src="../themes/matrix/screenshot.png" alt="Matrix" width="100%" loading="lazy"></a><br><a href="../themes/matrix"><b>Matrix</b></a></td>

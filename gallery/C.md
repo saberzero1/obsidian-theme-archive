@@ -90,7 +90,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/clean-theme"><img src="../themes/clean-theme/screenshot.jpg" alt="Clean theme" width="100%" loading="lazy"></a><br><a href="../themes/clean-theme"><b>Clean theme</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/clear-contrast-accessible"><img src="../themes/clear-contrast-accessible/screenshot.png" alt="Clear Contrast Accessible" width="100%" loading="lazy"></a><br><a href="../themes/clear-contrast-accessible"><b>Clear Contrast Accessible</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/clear-contrast-accessible"><img src="../themes/clear-contrast-accessible/screenshot.png" alt="Clear Contrast Accessible" width="100%" loading="lazy"></a><br><a href="../themes/clear-contrast-accessible"><b>Clear Contrast Accessible</b></a></td>
 <td width="33%" valign="top"><a href="../themes/clear-contrast-hc"><img src="../themes/clear-contrast-hc/screenshot.png" alt="Clear Contrast HC" width="100%" loading="lazy"></a><br><a href="../themes/clear-contrast-hc"><b>Clear Contrast HC</b></a></td>
 </tr>
 <tr>
@@ -109,9 +109,9 @@
 <td width="33%" valign="top"><a href="../themes/coffee"><img src="../themes/coffee/screenshot.png" alt="Coffee" width="100%" loading="lazy"></a><br><a href="../themes/coffee"><b>Coffee</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/coffee-gold"><img src="../themes/coffee-gold/screenshot.png" alt="Coffee Gold" width="100%" loading="lazy"></a><br><a href="../themes/coffee-gold"><b>Coffee Gold</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/coffee-gold"><img src="../themes/coffee-gold/screenshot.png" alt="Coffee Gold" width="100%" loading="lazy"></a><br><a href="../themes/coffee-gold"><b>Coffee Gold</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cognia-noir"><img src="../themes/cognia-noir/screenshot.png" alt="Cognia Noir" width="100%" loading="lazy"></a><br><a href="../themes/cognia-noir"><b>Cognia Noir</b></a></td>
-<td width="33%" valign="top"><a href="../themes/color-notes"><img src="../themes/color-notes/screenshot.png" alt="Color Notes" width="100%" loading="lazy"></a><br><a href="../themes/color-notes"><b>Color Notes</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/color-notes"><img src="../themes/color-notes/screenshot.png" alt="Color Notes" width="100%" loading="lazy"></a><br><a href="../themes/color-notes"><b>Color Notes</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/colored-candy"><img src="../themes/colored-candy/screenshot.png" alt="Colored Candy" width="100%" loading="lazy"></a><br><a href="../themes/colored-candy"><b>Colored Candy</b></a></td>
