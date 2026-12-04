@@ -76,7 +76,7 @@
 | [Atom](themes/atom) | [kognise/obsidian-atom](https://github.com/kognise/obsidian-atom) | 18 | 0.0.0 | listed | [view](themes/atom/screenshot.png) |
 | [Atom-Darker](themes/atom-darker) | [henriquemanduca/atom-darker-theme](https://github.com/henriquemanduca/atom-darker-theme) | 2 | 1.0.0 | delisted | [view](themes/atom-darker/screenshot.png) |
 | [Atom One Pro](themes/atom-one-pro) | [devabdallahabdelrahim/atom-one-pro-obsidian](https://github.com/devabdallahabdelrahim/atom-one-pro-obsidian) | 4 | 2.0.1 | listed | [view](themes/atom-one-pro/screenshot.png) |
-| [Atomus](themes/atomus-ph17) | [ph17/Dust](https://github.com/ph17/Dust) | 27 | 1.3.1 | removed | [view](themes/atomus-ph17/screenshot.png) |
+| [Dust](themes/atomus-ph17) | [ph17/Dust](https://github.com/ph17/Dust) | 27 | 1.3.1 | removed | [view](themes/atomus-ph17/screenshot.png) |
 | [Aubade](themes/aubade) | [ducktapekiller/obsidian-aubade](https://github.com/ducktapekiller/obsidian-aubade) | 9 | 1.0.8 | listed | [view](themes/aubade/screenshot.png) |
 | [Auger](themes/auger) | [davidgolding/obsidian-auger](https://github.com/davidgolding/obsidian-auger) | 23 | 1.4.4 | delisted | [view](themes/auger/screenshot.png) |
 | [Aura](themes/aura) | [shadowash8/obsidian-aura](https://github.com/shadowash8/obsidian-aura) | 34 | 2.3.5 | listed | [view](themes/aura/screenshot.png) |
@@ -940,7 +940,7 @@
 | [Phosphor-Mono](themes/phosphor-mono) | [willn-dev/Phosphor-Mono](https://github.com/willn-dev/Phosphor-Mono) | 1 | 1.0.0 | listed | [view](themes/phosphor-mono/screenshot.png) |
 | [Phycat](themes/phycat) | [sumruler/obsidian-theme-phycat](https://github.com/sumruler/obsidian-theme-phycat) | 32 | 0.3.10 | listed | [view](themes/phycat/screenshot.png) |
 | [Pine Forest Berry](themes/pine-forest-berry) | [nilahn/pine_forest_berry](https://github.com/nilahn/pine_forest_berry) | 6 | 0.0.0 | listed | [view](themes/pine-forest-berry/screenshot.png) |
-| [Pine Rosé](themes/pine-rose) | [sspaeti/obsidian_rose_pine](https://github.com/sspaeti/obsidian_rose_pine) | 4 | 3.0.1 | listed | [view](themes/pine-rose/screenshot.jpg) |
+| [Rosé Pine](themes/pine-rose) | [sspaeti/obsidian_rose_pine](https://github.com/sspaeti/obsidian_rose_pine) | 4 | 3.0.1 | listed | [view](themes/pine-rose/screenshot.jpg) |
 | [Pink Muted Rose](themes/pink-muted-rose) | [50tech50style/pink-muted-rose-obsidian](https://github.com/50tech50style/pink-muted-rose-obsidian) | 1 | 1.0.0 | listed | [view](themes/pink-muted-rose/screenshot.png) |
 | [Pink Topaz](themes/pink-topaz) | [shaggyfeng/obsidian-Pink-topaz-theme](https://github.com/shaggyfeng/obsidian-Pink-topaz-theme) | 3 | 0.0.0 | listed | [view](themes/pink-topaz/screenshot.png) |
 | [Pink Violet Dream](themes/pink-violet-dream) | [dammitqueen/Pink-Violet-Dream](https://github.com/dammitqueen/Pink-Violet-Dream) | 3 | 1.0.2 | listed | [view](themes/pink-violet-dream/screenshot.png) |

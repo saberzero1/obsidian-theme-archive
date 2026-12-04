@@ -597,6 +597,7 @@ def build_registry(repo: Path) -> None:
                 info["last_listed"] = iso(ts)
                 if name not in info["names"]:
                     info["names"].append(name)
+                info["name"] = name  # the name on the latest list it is on
                 author = e.get("author")
                 if author and author not in info["authors"]:
                     info["authors"].append(author)
@@ -640,6 +641,7 @@ def build_registry(repo: Path) -> None:
             info["repo"] = d["repo"]
             if d["name"] not in info["names"]:
                 info["names"].append(d["name"])
+            info["name"] = d["name"]
             if d.get("author") and d["author"] not in info["authors"]:
                 info["authors"].append(d["author"])
             info["first_listed"] = min(info["first_listed"], d["first_listed"])
@@ -769,13 +771,15 @@ def build_registry(repo: Path) -> None:
             if "n:" + n.lower() in removed:
                 rem = removed["n:" + n.lower()]
         theme = {
-            "name": latest["names"][-1],
+            "name": latest.get("name") or latest["names"][-1],
             "names": names,
             "repos": repos,
             "listed": any("r:" + r["repo"].lower() in head_repos for r in repos),
             "first_listed": repos[0]["first_listed"],
             "last_listed": latest["last_listed"],
         }
+        for r in repos:
+            r.pop("name", None)  # only needed to pick the theme's name
         if rem and not theme["listed"]:
             theme["removed"] = rem
         if all("r:" + r["repo"].lower() in unlisted for r in repos):
@@ -1658,6 +1662,41 @@ def ls_remote_hash(url: str) -> str | None:
     return refs_hash(res.stdout)
 
 
+def head_ref(repo_dir, branches: list[str]) -> str:
+    """The branch Obsidian installs from: the listed branch if it exists, else HEAD."""
+    for b in reversed(branches or []):
+        if git("rev-parse", "--verify", "-q", f"refs/heads/{b}", cwd=repo_dir, check=False).strip():
+            return f"refs/heads/{b}"
+    return "HEAD"
+
+
+def head_files(repo_dir, branches: list[str]) -> dict | None:
+    """What the installed branch holds now: {"manifest_version", "css", "css_sha256"}.
+
+    Stored per repo in state/repos.json as "head", so `index` can name the
+    version Obsidian installs (`latest`) without another request, and keeps
+    naming it after the repository is gone.
+    """
+    blobs = root_blobs(repo_dir, [head_ref(repo_dir, branches)], TRACKED_FILES)[0]
+    css = next((f for f in CSS_FILES if blobs.get(f)), None)
+    wanted = [blobs.get("manifest.json"), blobs.get(css) if css else None]
+    prefetch_blobs(repo_dir, wanted)
+    reader = BlobReader(repo_dir)
+    try:
+        manifest = reader.read(blobs["manifest.json"]) if blobs.get("manifest.json") else None
+        css_data = reader.read(blobs[css]) if css else None
+    finally:
+        reader.close()
+    out: dict = {}
+    version = manifest_version(manifest)
+    if version:
+        out["manifest_version"] = version
+    if css_data is not None:
+        out["css"] = css
+        out["css_sha256"] = sha256(css_data)
+    return out or None
+
+
 def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archive, full: bool) -> dict:
     results = {}
     seen_refs: dict[str, str] = {}
@@ -1698,6 +1737,7 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
             repo_dir = Path(tmp) / "repo.git"
             try:
                 git("clone", "-q", "--bare", "--filter=blob:none", url, str(repo_dir), timeout=1800)
+                head = head_files(repo_dir, r.get("branches", []))
                 n_git = archive_repo_git(repo_dir, tid, repo, r.get("branches", []), archive)
                 n_rel = archive_repo_releases(repo_dir, tid, repo, gh, archive)
                 # After the releases, which set the newest released version.
@@ -1720,6 +1760,10 @@ def process_theme(tid: str, theme: dict, state: dict, gh: GitHub, archive: Archi
         st.pop("error", None)
         st["status"] = "ok"
         st["refs"] = refs
+        if head:
+            st["head"] = head
+        else:
+            st.pop("head", None)
         st.pop("archived_at", None)  # the old name for checked_at
         st["checked_at"] = now_iso()
         results[key] = st
@@ -2108,6 +2152,38 @@ def remote_hosts(css: bytes) -> list[str]:
     return sorted(hosts)
 
 
+def installed_version(d: Path, repo: str, head: dict | None) -> str | None:
+    """The version dir holding what Obsidian installs from `repo` right now.
+
+    Obsidian reads manifest.json on the installed branch, downloads the
+    release tagged with exactly that version, and falls back to the branch's
+    own files when there is no such release. `head` is that branch as the
+    last fetch saw it (state/repos.json).
+    """
+    if not head:
+        return None
+    version = head.get("manifest_version")
+    metas = [(p.parent.name, read_json(p, {})) for p in d.glob("*/archive.json")]
+    same_repo = lambda m: m.get("source", {}).get("repo", "").lower() == repo.lower()
+    if version:
+        for name, m in metas:
+            src = m.get("source", {})
+            if src.get("type") == "release" and same_repo(m) and src.get("tag") == version:
+                return name
+    css, sha = head.get("css"), head.get("css_sha256")
+    if sha:
+        matches = [(name, m) for name, m in metas if m.get("files", {}).get(css) == sha]
+        if matches:
+            def rank(item):
+                name, m = item
+                src = m.get("source", {})
+                return (name == version, same_repo(m), src.get("type") == "commit", src.get("date", ""))
+            return max(matches, key=rank)[0]
+    if version and any(name == version for name, _ in metas):
+        return version
+    return None
+
+
 def version_entry(vdir: Path, hosts_cache: dict | None = None) -> dict | None:
     """One version's row in index.json, from its archive.json and manifest.json.
 
@@ -2146,6 +2222,8 @@ def version_entry(vdir: Path, hosts_cache: dict | None = None) -> dict | None:
     source = meta.get("source", {})
     if source.get("type"):
         entry["source"] = source["type"]
+    if source.get("repo"):
+        entry["repo"] = source["repo"]
     if source.get("date"):
         entry["date"] = source["date"]
     return entry
@@ -2178,6 +2256,7 @@ def write_api_index(registry: dict, state: dict, counts: dict | None = None) -> 
         latest_repo = t["repos"][-1]
         repo = latest_repo["repo"]
         authors = latest_repo.get("authors") or []
+        latest = installed_version(d, repo, state.get(repo.lower(), {}).get("head"))
         theme = {
             "name": t["name"],
             "names": t["names"] if len(t["names"]) > 1 else None,
@@ -2192,6 +2271,7 @@ def write_api_index(registry: dict, state: dict, counts: dict | None = None) -> 
             "unlisted": {k: t["unlisted"][k] for k in ("submitted", "why")} if t.get("unlisted") else None,
             "first_listed": t.get("first_listed"),
             "last_listed": t.get("last_listed"),
+            "latest": latest if any(v["version"] == latest for v in versions) else None,
             "versions": versions,
         }
         themes[tid] = {k: v for k, v in theme.items() if v is not None}

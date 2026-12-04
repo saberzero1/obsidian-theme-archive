@@ -95,7 +95,8 @@ this one file describes everything; individual files are then fetched from
         "mobile": ["previews/17301.webp"]         // only when the author added some
       },
       "first_listed": "…", "last_listed": "…",
-      "versions": [                  // oldest first, same order as THEMES.md
+      "latest": "1.2.3",             // the version Obsidian installs from `repo` now (see below)
+      "versions": [                  // by version number (legacy-* snapshots first), same order as THEMES.md; not by date
         {
           "version": "1.2.3",
           "css": "theme.css",        // or obsidian.css (pre-0.16)
@@ -103,6 +104,7 @@ this one file describes everything; individual files are then fetched from
           "min_app_version": "1.0.0",
           "remote_hosts": ["…"],     // hosts the stylesheet loads files from (fonts, images), outside comments; only present when it does
           "source": "release",       // release | commit | branch | jsdelivr | quartz-themes | vault
+          "repo": "owner/name",      // the repository it came from; absent for quartz-themes and vault copies
           "date": "…"
         }
       ]
@@ -113,6 +115,19 @@ this one file describes everything; individual files are then fetched from
 
 Optional fields are omitted when unknown. Each version's `archive.json` has
 the sha256 of its files, for verifying downloads.
+
+`versions` is not in date order: a theme can move between repositories,
+authors sometimes go back to a lower version number, and a recovered copy
+keeps its original date. Don't take the last entry as the current one; use
+`latest`. It names the version Obsidian installs from `repo`: Obsidian
+reads `manifest.json` on the repository's branch and downloads the release
+tagged with exactly that version, or the branch's own files when there is no
+such release. `latest` is that release's version (which can differ from its
+tag, e.g. a `2.0.0` release whose manifest says `0.1.1` is stored as
+`0.1.1`), else the version holding the branch's current stylesheet. It's
+recorded on every fetch, so it keeps its value after the repository is gone.
+It's absent when the repository never had a theme Obsidian could install or
+the current one isn't archived yet.
 
 ### Theme ids
 
@@ -214,7 +229,9 @@ only image left. `--no-previews` skips the step.
   if its refs (pull request refs aside) are unchanged since the last run.
   Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
-  downloads release assets through the GitHub API.
+  downloads release assets through the GitHub API. It records the branch's
+  manifest version and stylesheet hash (`head` in `state/repos.json`), from
+  which `index` works out `latest`.
 - `index`: regenerates `THEMES.md`, `MISSING.md`, `index.json` and `gallery/`.
 - `all`: runs all three.
 

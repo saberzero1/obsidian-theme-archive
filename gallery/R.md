@@ -70,12 +70,15 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/rose-red"><img src="../themes/rose-red/screenshot.png" alt="Rose Red" width="100%" loading="lazy"></a><br><a href="../themes/rose-red"><b>Rose Red</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pine-rose"><img src="../themes/pine-rose/screenshot.jpg" alt="Rosé Pine" width="100%" loading="lazy"></a><br><a href="../themes/pine-rose"><b>Rosé Pine</b></a></td>
 <td width="33%" valign="top"><a href="../themes/rose-pine-moon"><img src="../themes/rose-pine-moon/screenshot.png" alt="Rosé Pine Moon" width="100%" loading="lazy"></a><br><a href="../themes/rose-pine-moon"><b>Rosé Pine Moon</b></a></td>
-<td width="33%" valign="top"><a href="../themes/royal-velvet"><img src="../themes/royal-velvet/screenshot.png" alt="Royal Velvet" width="100%" loading="lazy"></a><br><a href="../themes/royal-velvet"><b>Royal Velvet</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/royal-velvet"><img src="../themes/royal-velvet/screenshot.png" alt="Royal Velvet" width="100%" loading="lazy"></a><br><a href="../themes/royal-velvet"><b>Royal Velvet</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/rubber-hose"><img src="../themes/rubber-hose/screenshot.png" alt="Rubber Hose" width="100%" loading="lazy"></a><br><a href="../themes/rubber-hose"><b>Rubber Hose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ruby"><img src="../themes/ruby/screenshot.png" alt="Ruby" width="100%" loading="lazy"></a><br><a href="../themes/ruby"><b>Ruby</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/ruined-library"><img src="../themes/ruined-library/screenshot.png" alt="Ruined Library" width="100%" loading="lazy"></a><br><a href="../themes/ruined-library"><b>Ruined Library</b></a></td>
 </tr>
 </table>
