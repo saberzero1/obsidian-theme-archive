@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/whim"><img src="../themes/whim/screenshot.png" alt="Whim" width="100%" loading="lazy"></a><br><a href="../themes/whim"><b>Whim</b></a></td>
-<td width="33%" valign="top"><a href="../themes/whitefall"><img src="../themes/whitefall/screenshot.webp" alt="Whitefall" width="100%" loading="lazy"></a><br><a href="../themes/whitefall"><b>Whitefall</b></a></td>
+<td width="33%" valign="top"><a href="../themes/whitefall"><img src="../themes/whitefall/screenshot.png" alt="Whitefall" width="100%" loading="lazy"></a><br><a href="../themes/whitefall"><b>Whitefall</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wide-view"><img src="../themes/wide-view/screenshot.png" alt="Wide View" width="100%" loading="lazy"></a><br><a href="../themes/wide-view"><b>Wide View</b></a></td>
 </tr>
 <tr>

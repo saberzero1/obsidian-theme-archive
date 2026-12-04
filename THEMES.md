@@ -1282,7 +1282,7 @@
 | [Weird West](themes/weird-west) | [incantatem2/Obsidian-weird-west](https://github.com/incantatem2/Obsidian-weird-west) | 0 | — | unlisted, repo gone |  |
 | [WeiYa](themes/weiya) | [weiya9511/weiya-obsidian-theme](https://github.com/weiya9511/weiya-obsidian-theme) | 7 | 1.0.6 | listed | [view](themes/weiya/screenshot.png) |
 | [Whim](themes/whim) | [misoren/whim](https://github.com/misoren/whim) | 3 | 1.0.2 | listed | [view](themes/whim/screenshot.png) |
-| [Whitefall](themes/whitefall) | [jrayas/whitefall](https://github.com/jrayas/whitefall) | 1 | 1.0.0 | listed | [view](themes/whitefall/screenshot.webp) |
+| [Whitefall](themes/whitefall) | [jrayas/whitefall](https://github.com/jrayas/whitefall) | 1 | 1.0.0 | listed | [view](themes/whitefall/screenshot.png) |
 | [Wide View](themes/wide-view) | [jkraccoon/obsidian-wide-view](https://github.com/jkraccoon/obsidian-wide-view) | 2 | 1.0.1 | listed | [view](themes/wide-view/screenshot.png) |
 | [Wikibaum](themes/wikibaum) | [dhwan0112/obsidian-wikibaum](https://github.com/dhwan0112/obsidian-wikibaum) | 5 | 1.2.2 | listed | [view](themes/wikibaum/screenshot.png) |
 | [Wikidian](themes/wikidian) | [mz-wang/wikidian](https://github.com/mz-wang/wikidian) | 3 | 1.0.2 | listed | [view](themes/wikidian/screenshot.png) |
