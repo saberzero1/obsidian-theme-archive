@@ -211,7 +211,8 @@ only image left. `--no-previews` skips the step.
   [community directory](https://community.obsidian.md/themes)'s own list
   (see below), with obsidian-releases as the fallback.
 - `fetch`: for each theme repository, runs `git ls-remote` and skips the repo
-  if its refs are unchanged since the last run. Otherwise it makes a blobless
+  if its refs (pull request refs aside) are unchanged since the last run.
+  Otherwise it makes a blobless
   clone, fetches only the `manifest.json` and CSS blobs it needs in bulk, and
   downloads release assets through the GitHub API.
 - `index`: regenerates `THEMES.md`, `MISSING.md`, `index.json` and `gallery/`.
