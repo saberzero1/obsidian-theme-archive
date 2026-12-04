@@ -43,6 +43,9 @@ REGISTRY_FILE = ROOT / "registry.json"
 STATE_FILE = ROOT / "state" / "repos.json"
 INDEX_FILE = ROOT / "THEMES.md"
 API_INDEX_FILE = ROOT / "index.json"
+MISSING_DOC = ROOT / "MISSING.md"
+MISSING_RELEASES_FILE = ROOT / "state" / "missing-releases.json"
+ISSUES_URL = "https://github.com/saberzero1/obsidian-theme-archive/issues/new"
 # sha256 of a stylesheet -> remote hosts it loads from (only non-empty lists).
 # Lets CI fill index.json without checking out the CSS.
 REMOTE_HOSTS_FILE = ROOT / "state" / "remote_hosts.json"
@@ -1925,7 +1928,111 @@ def cmd_index(_args=None) -> None:
         c["total"] = sum(c.values())
     write_api_index(registry, state, counts)
     write_readme_counts(counts)
-    log(f"index: wrote {INDEX_FILE.name}, {API_INDEX_FILE.name}, {GALLERY_DIR.name}/ and the README counts")
+    write_missing(registry, state, excluded)
+    log(f"index: wrote {INDEX_FILE.name}, {API_INDEX_FILE.name}, {GALLERY_DIR.name}/, {MISSING_DOC.name} and the README counts")
+
+
+def write_missing(registry: dict, state: dict, excluded: set[str]) -> None:
+    """MISSING.md: themes with no archived version, and known releases that
+    no source has (state/missing-releases.json), for people who might have a
+    copy installed. Versions archived since drop out on the next run."""
+    known = read_json(MISSING_RELEASES_FILE, {}).get("themes", {})
+
+    def cell(text) -> str:
+        return str(text).replace("|", "\\|")
+
+    def archived(tid: str) -> tuple[set[str], set[str]]:
+        names, hashes = set(), set()
+        for meta in (THEMES_DIR / tid).glob("*/archive.json"):
+            names.add(meta.parent.name)
+            hashes.update(read_json(meta, {}).get("files", {}).values())
+        return names, hashes
+
+    def still_missing(tid: str) -> list[dict]:
+        names, hashes = archived(tid)
+        out = []
+        for r in known.get(tid, {}).get("releases", []):
+            v = safe_version(re.sub(r"^[vV]\.?(?=\d)", "", r["version"]))
+            css = [f["sha256"] for n, f in r.get("files", {}).items() if n in CSS_FILES and f.get("sha256")]
+            if v in names or any(h in hashes for h in css):
+                continue
+            out.append(r)
+        return out
+
+    def status(t: dict, repo: str) -> str:
+        if t.get("unlisted"):
+            text = "submitted, never listed"
+        elif t["listed"]:
+            text = "listed"
+        else:
+            text = f"listed {t['first_listed'][:7]} to {t['last_listed'][:7]}" if t.get("first_listed") else "delisted"
+        if state.get(repo.lower(), {}).get("status") == "unavailable":
+            text += ", repo gone"
+        return text
+
+    def versions_cell(rels: list[dict]) -> str:
+        return ", ".join(r["version"] for r in rels) if rels else "unknown"
+
+    empty, partial, release_rows = [], [], []
+    for tid, t in sorted(registry["themes"].items(), key=lambda kv: kv[1]["name"].lower()):
+        if is_excluded(tid, t, excluded):
+            continue
+        rels = still_missing(tid)
+        has_any = bool(archived(tid)[0])
+        repo = t["repos"][-1]["repo"]
+        # Nothing to look for: everything known is archived, or the theme never
+        # had a version anywhere and its repository is still there to check.
+        if not rels and (has_any or state.get(repo.lower(), {}).get("status") != "unavailable"):
+            continue
+        authors = ", ".join(t["repos"][-1].get("authors") or []) or "—"
+        row = f"| {cell(t['name'])} | {cell(authors)} | [{repo}](https://github.com/{repo}) | {status(t, repo)} | {cell(versions_cell(rels))} |"
+        (partial if has_any else empty).append(row)
+        for r in rels:
+            css = next(((n, f["sha256"]) for n, f in r.get("files", {}).items() if n in CSS_FILES and f.get("sha256")), None)
+            digest = f"`{css[1][:16]}`" if css else "—"
+            release_rows.append(f"| {cell(t['name'])} | {cell(r['version'])} | {r['published'][:10]} | {digest} |")
+
+    header = "| Theme | Author | Repository | Status | Missing versions |\n| --- | --- | --- | --- | --- |"
+    lines = [
+        "# Missing themes and versions",
+        "",
+        "These themes and versions once existed, but the archive has no copy of them: the repository",
+        "is gone, or the release was deleted. If you have one installed, you can help.",
+        "",
+        "## How to help",
+        "",
+        "1. Look in your vault for `.obsidian/themes/<theme name>/`. The folder is named after the theme.",
+        "2. Its `manifest.json` says which version you have. Any version is useful, not only the ones listed.",
+        f"3. [Open an issue]({ISSUES_URL}) naming the theme, and attach `theme.css` and `manifest.json`",
+        "   (zip the folder: GitHub doesn't accept `.css` attachments).",
+        "",
+        "The last table gives the start of each release's sha256, as GitHub recorded it, so a copy can be",
+        "checked: `sha256sum theme.css` (Linux), `shasum -a 256 theme.css` (macOS) or",
+        "`Get-FileHash theme.css` (Windows PowerShell). A copy that doesn't match is still worth sending.",
+        "",
+        f"## Themes with no copy at all ({len(empty)})",
+        "",
+        header,
+        *empty,
+        "",
+        f"## Archived themes with missing versions ({len(partial)})",
+        "",
+        header,
+        *partial,
+        "",
+        f"## Missing releases ({len(release_rows)})",
+        "",
+        "| Theme | Version | Released | theme.css sha256 starts with |",
+        "| --- | --- | --- | --- |",
+        *release_rows,
+        "",
+        "Generated by `scripts/archive.py index` from `registry.json` and",
+        "[`state/missing-releases.json`](state/missing-releases.json).",
+        "",
+    ]
+    text = "\n".join(lines)
+    if not MISSING_DOC.exists() or MISSING_DOC.read_text() != text:
+        MISSING_DOC.write_text(text)
 
 
 STATUSES = ("listed", "delisted", "removed", "unlisted")
