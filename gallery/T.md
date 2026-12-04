@@ -70,27 +70,30 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/transparentblur"><img src="../themes/transparentblur/screenshot.png" alt="transparentBlur" width="100%" loading="lazy"></a><br><a href="../themes/transparentblur"><b>transparentBlur</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/treatise"><img src="../themes/treatise/screenshot.webp" alt="Treatise" width="100%" loading="lazy"></a><br><a href="../themes/treatise"><b>Treatise</b></a></td>
 <td width="33%" valign="top"><a href="../themes/true-black"><img src="../themes/true-black/screenshot.png" alt="True Black" width="100%" loading="lazy"></a><br><a href="../themes/true-black"><b>True Black</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/tryworks"><img src="../themes/tryworks/screenshot.png" alt="Tryworks" width="100%" loading="lazy"></a><br><a href="../themes/tryworks"><b>Tryworks</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/tryworks"><img src="../themes/tryworks/screenshot.png" alt="Tryworks" width="100%" loading="lazy"></a><br><a href="../themes/tryworks"><b>Tryworks</b></a></td>
 <td width="33%" valign="top"><a href="../themes/tsukuyomi"><img src="../themes/tsukuyomi/screenshot.jpg" alt="Tsukuyomi" width="100%" loading="lazy"></a><br><a href="../themes/tsukuyomi"><b>Tsukuyomi</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ttrpg-rathgar-gold"><img src="../themes/ttrpg-rathgar-gold/screenshot.jpg" alt="TTRPG - Rathgar Gold" width="100%" loading="lazy"></a><br><a href="../themes/ttrpg-rathgar-gold"><b>TTRPG - Rathgar Gold</b></a></td>
-<td width="33%" valign="top"><a href="../themes/tufte"><img src="../themes/tufte/screenshot.png" alt="Tufte" width="100%" loading="lazy"></a><br><a href="../themes/tufte"><b>Tufte</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/tufte"><img src="../themes/tufte/screenshot.png" alt="Tufte" width="100%" loading="lazy"></a><br><a href="../themes/tufte"><b>Tufte</b></a></td>
 <td width="33%" valign="top"><a href="../themes/twilight-bento"><img src="../themes/twilight-bento/screenshot.png" alt="Twilight Bento" width="100%" loading="lazy"></a><br><a href="../themes/twilight-bento"><b>Twilight Bento</b></a></td>
 <td width="33%" valign="top"><a href="../themes/twoshadesofgrey"><img src="../themes/twoshadesofgrey/screenshot.png" alt="TwoShadesOfGrey" width="100%" loading="lazy"></a><br><a href="../themes/twoshadesofgrey"><b>TwoShadesOfGrey</b></a></td>
-<td width="33%" valign="top"><a href="../themes/typewriter"><img src="../themes/typewriter/screenshot.jpg" alt="Typewriter" width="100%" loading="lazy"></a><br><a href="../themes/typewriter"><b>Typewriter</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/typewriter"><img src="../themes/typewriter/screenshot.jpg" alt="Typewriter" width="100%" loading="lazy"></a><br><a href="../themes/typewriter"><b>Typewriter</b></a></td>
 <td width="33%" valign="top"><a href="../themes/typewriter-vin"><img src="../themes/typewriter-vin/screenshot.png" alt="Typewriter-Vin" width="100%" loading="lazy"></a><br><a href="../themes/typewriter-vin"><b>Typewriter-Vin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/typomagical"><img src="../themes/typomagical/screenshot.jpg" alt="Typomagical" width="100%" loading="lazy"></a><br><a href="../themes/typomagical"><b>Typomagical</b></a></td>
-<td width="33%" valign="top"><a href="../themes/typora-github"><img src="../themes/typora-github/screenshot.png" alt="Typora GitHub" width="100%" loading="lazy"></a><br><a href="../themes/typora-github"><b>Typora GitHub</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/typora-github"><img src="../themes/typora-github/screenshot.png" alt="Typora GitHub" width="100%" loading="lazy"></a><br><a href="../themes/typora-github"><b>Typora GitHub</b></a></td>
 <td width="33%" valign="top"><a href="../themes/typora-spring"><img src="../themes/typora-spring/screenshot.png" alt="Typora-Spring" width="100%" loading="lazy"></a><br><a href="../themes/typora-spring"><b>Typora-Spring</b></a></td>
 <td width="33%" valign="top"><a href="../themes/typora-vue"><img src="../themes/typora-vue/screenshot.png" alt="Typora-Vue" width="100%" loading="lazy"></a><br><a href="../themes/typora-vue"><b>Typora-Vue</b></a> <sub>(no longer listed)</sub></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/tyrone-neon"><img src="../themes/tyrone-neon/screenshot.png" alt="Tyrone Neon" width="100%" loading="lazy"></a><br><a href="../themes/tyrone-neon"><b>Tyrone Neon</b></a></td>
 </tr>
 </table>
