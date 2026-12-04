@@ -86,111 +86,114 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/simplicity"><img src="../themes/simplicity/screenshot.png" alt="Simplicity" width="100%" loading="lazy"></a><br><a href="../themes/simplicity"><b>Simplicity</b></a></td>
 <td width="33%" valign="top"><a href="../themes/simply-colorful"><img src="../themes/simply-colorful/screenshot.png" alt="Simply Colorful" width="100%" loading="lazy"></a><br><a href="../themes/simply-colorful"><b>Simply Colorful</b></a></td>
-<td width="33%" valign="top"><a href="../themes/slate"><img src="../themes/slate/screenshot.png" alt="Slate" width="100%" loading="lazy"></a><br><a href="../themes/slate"><b>Slate</b></a></td>
+<td width="33%" valign="top"><a href="../themes/skyfall"><img src="../themes/skyfall/screenshot.webp" alt="Skyfall" width="100%" loading="lazy"></a><br><a href="../themes/skyfall"><b>Skyfall</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/slate"><img src="../themes/slate/screenshot.png" alt="Slate" width="100%" loading="lazy"></a><br><a href="../themes/slate"><b>Slate</b></a></td>
 <td width="33%" valign="top"><a href="../themes/slatewave"><img src="../themes/slatewave/screenshot.png" alt="Slatewave" width="100%" loading="lazy"></a><br><a href="../themes/slatewave"><b>Slatewave</b></a></td>
 <td width="33%" valign="top"><a href="../themes/slytherin"><img src="../themes/slytherin/screenshot.png" alt="Slytherin" width="100%" loading="lazy"></a><br><a href="../themes/slytherin"><b>Slytherin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/snowy-eve"><img src="../themes/snowy-eve/screenshot.png" alt="Snowy Eve" width="100%" loading="lazy"></a><br><a href="../themes/snowy-eve"><b>Snowy Eve</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/snowy-eve"><img src="../themes/snowy-eve/screenshot.png" alt="Snowy Eve" width="100%" loading="lazy"></a><br><a href="../themes/snowy-eve"><b>Snowy Eve</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sodalite"><img src="../themes/sodalite/screenshot.png" alt="Sodalite" width="100%" loading="lazy"></a><br><a href="../themes/sodalite"><b>Sodalite</b></a></td>
 <td width="33%" valign="top"><a href="../themes/soft-paper"><img src="../themes/soft-paper/screenshot.png" alt="Soft Paper" width="100%" loading="lazy"></a><br><a href="../themes/soft-paper"><b>Soft Paper</b></a></td>
-<td width="33%" valign="top"><a href="../themes/soft-slate-dark"><img src="../themes/soft-slate-dark/screenshot.png" alt="Soft Slate Dark" width="100%" loading="lazy"></a><br><a href="../themes/soft-slate-dark"><b>Soft Slate Dark</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/soft-slate-dark"><img src="../themes/soft-slate-dark/screenshot.png" alt="Soft Slate Dark" width="100%" loading="lazy"></a><br><a href="../themes/soft-slate-dark"><b>Soft Slate Dark</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/solace"><img src="../themes/solace/screenshot.png" alt="Solace" width="100%" loading="lazy"></a><br><a href="../themes/solace"><b>Solace</b></a></td>
 <td width="33%" valign="top"><a href="../themes/solar-gradient"><img src="../themes/solar-gradient/screenshot.png" alt="Solar Gradient" width="100%" loading="lazy"></a><br><a href="../themes/solar-gradient"><b>Solar Gradient</b></a></td>
-<td width="33%" valign="top"><a href="../themes/solarized"><img src="../themes/solarized/screenshot.png" alt="Solarized" width="100%" loading="lazy"></a><br><a href="../themes/solarized"><b>Solarized</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/solarized"><img src="../themes/solarized/screenshot.png" alt="Solarized" width="100%" loading="lazy"></a><br><a href="../themes/solarized"><b>Solarized</b></a></td>
 <td width="33%" valign="top"><a href="../themes/solarized-osaka"><img src="../themes/solarized-osaka/screenshot.png" alt="Solarized Osaka" width="100%" loading="lazy"></a><br><a href="../themes/solarized-osaka"><b>Solarized Osaka</b></a></td>
 <td width="33%" valign="top"><a href="../themes/soli-deo-gloria"><img src="../themes/soli-deo-gloria/screenshot.png" alt="Soli Deo Gloria" width="100%" loading="lazy"></a><br><a href="../themes/soli-deo-gloria"><b>Soli Deo Gloria</b></a></td>
-<td width="33%" valign="top"><a href="../themes/solitude"><img src="../themes/solitude/screenshot.png" alt="Solitude" width="100%" loading="lazy"></a><br><a href="../themes/solitude"><b>Solitude</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/solitude"><img src="../themes/solitude/screenshot.png" alt="Solitude" width="100%" loading="lazy"></a><br><a href="../themes/solitude"><b>Solitude</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/soloing"><img src="../themes/soloing/screenshot.png" alt="Soloing" width="100%" loading="lazy"></a><br><a href="../themes/soloing"><b>Soloing</b></a></td>
 <td width="33%" valign="top"><a href="../themes/songyun-qinghe"><img src="../themes/songyun-qinghe/screenshot.png" alt="Songyun Qinghe" width="100%" loading="lazy"></a><br><a href="../themes/songyun-qinghe"><b>Songyun Qinghe</b></a></td>
-<td width="33%" valign="top"><a href="../themes/soothe"><img src="../themes/soothe/screenshot.png" alt="Soothe" width="100%" loading="lazy"></a><br><a href="../themes/soothe"><b>Soothe</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/soothe"><img src="../themes/soothe/screenshot.png" alt="Soothe" width="100%" loading="lazy"></a><br><a href="../themes/soothe"><b>Soothe</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sora"><img src="../themes/sora/screenshot.jpg" alt="Sora" width="100%" loading="lazy"></a><br><a href="../themes/sora"><b>Sora</b></a></td>
 <td width="33%" valign="top"><a href="../themes/space"><img src="../themes/space/screenshot.png" alt="Space" width="100%" loading="lazy"></a><br><a href="../themes/space"><b>Space</b></a></td>
-<td width="33%" valign="top"><a href="../themes/space-to-think"><img src="../themes/space-to-think/screenshot.png" alt="Space to think" width="100%" loading="lazy"></a><br><a href="../themes/space-to-think"><b>Space to think</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/space-to-think"><img src="../themes/space-to-think/screenshot.png" alt="Space to think" width="100%" loading="lazy"></a><br><a href="../themes/space-to-think"><b>Space to think</b></a></td>
 <td width="33%" valign="top"><a href="../themes/spacy"><img src="../themes/spacy/screenshot.png" alt="Spacy" width="100%" loading="lazy"></a><br><a href="../themes/spacy"><b>Spacy</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sparkling-day"><img src="../themes/sparkling-day/screenshot.png" alt="Sparkling Day" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-day"><b>Sparkling Day</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/sparkling-night"><img src="../themes/sparkling-night/screenshot.png" alt="Sparkling Night" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-night"><b>Sparkling Night</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/sparkling-night"><img src="../themes/sparkling-night/screenshot.png" alt="Sparkling Night" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-night"><b>Sparkling Night</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sparkling-wisdom"><img src="../themes/sparkling-wisdom/screenshot.png" alt="Sparkling Wisdom" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-wisdom"><b>Sparkling Wisdom</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/spectrum"><img src="../themes/spectrum/screenshot.png" alt="Spectrum" width="100%" loading="lazy"></a><br><a href="../themes/spectrum"><b>Spectrum</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/spectrum-blue"><img src="../themes/spectrum-blue/screenshot.png" alt="Spectrum Blue" width="100%" loading="lazy"></a><br><a href="../themes/spectrum-blue"><b>Spectrum Blue</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/spectrum-blue"><img src="../themes/spectrum-blue/screenshot.png" alt="Spectrum Blue" width="100%" loading="lazy"></a><br><a href="../themes/spectrum-blue"><b>Spectrum Blue</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/spectrumplus"><img src="../themes/spectrumplus/screenshot.png" alt="SpectrumPlus" width="100%" loading="lazy"></a><br><a href="../themes/spectrumplus"><b>SpectrumPlus</b></a></td>
 <td width="33%" valign="top"><a href="../themes/speedppuccin"><img src="../themes/speedppuccin/screenshot.png" alt="SpeedPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/speedppuccin"><b>SpeedPpuccin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/spring"><img src="../themes/spring/screenshot.png" alt="Spring" width="100%" loading="lazy"></a><br><a href="../themes/spring"><b>Spring</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/spring"><img src="../themes/spring/screenshot.png" alt="Spring" width="100%" loading="lazy"></a><br><a href="../themes/spring"><b>Spring</b></a></td>
 <td width="33%" valign="top"><a href="../themes/spring-blossom"><img src="../themes/spring-blossom/screenshot.png" alt="Spring Blossom" width="100%" loading="lazy"></a><br><a href="../themes/spring-blossom"><b>Spring Blossom</b></a></td>
 <td width="33%" valign="top"><a href="../themes/spy-terminal"><img src="../themes/spy-terminal/screenshot.png" alt="Spy Terminal" width="100%" loading="lazy"></a><br><a href="../themes/spy-terminal"><b>Spy Terminal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/sqdthone"><img src="../themes/sqdthone/screenshot.png" alt="sQdthOne" width="100%" loading="lazy"></a><br><a href="../themes/sqdthone"><b>sQdthOne</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/sqdthone"><img src="../themes/sqdthone/screenshot.png" alt="sQdthOne" width="100%" loading="lazy"></a><br><a href="../themes/sqdthone"><b>sQdthOne</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/srcery"><img src="../themes/srcery/screenshot.png" alt="Srcery" width="100%" loading="lazy"></a><br><a href="../themes/srcery"><b>Srcery</b></a></td>
 <td width="33%" valign="top"><a href="../themes/standard-plus"><img src="../themes/standard-plus/screenshot.png" alt="Standard Plus" width="100%" loading="lazy"></a><br><a href="../themes/standard-plus"><b>Standard Plus</b></a></td>
-<td width="33%" valign="top"><a href="../themes/starfield"><img src="../themes/starfield/screenshot.png" alt="Starfield" width="100%" loading="lazy"></a><br><a href="../themes/starfield"><b>Starfield</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/starfield"><img src="../themes/starfield/screenshot.png" alt="Starfield" width="100%" loading="lazy"></a><br><a href="../themes/starfield"><b>Starfield</b></a></td>
 <td width="33%" valign="top"><a href="../themes/starlit-abyss"><img src="../themes/starlit-abyss/screenshot.png" alt="Starlit Abyss" width="100%" loading="lazy"></a><br><a href="../themes/starlit-abyss"><b>Starlit Abyss</b></a></td>
 <td width="33%" valign="top"><a href="../themes/starship-helm-console"><img src="../themes/starship-helm-console/screenshot.png" alt="Starship Helm Console" width="100%" loading="lazy"></a><br><a href="../themes/starship-helm-console"><b>Starship Helm Console</b></a></td>
-<td width="33%" valign="top"><a href="../themes/static-aurora"><img src="../themes/static-aurora/screenshot.png" alt="Static Aurora" width="100%" loading="lazy"></a><br><a href="../themes/static-aurora"><b>Static Aurora</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/static-aurora"><img src="../themes/static-aurora/screenshot.png" alt="Static Aurora" width="100%" loading="lazy"></a><br><a href="../themes/static-aurora"><b>Static Aurora</b></a></td>
 <td width="33%" valign="top"><a href="../themes/steam"><img src="../themes/steam/screenshot.png" alt="steam" width="100%" loading="lazy"></a><br><a href="../themes/steam"><b>steam</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/steampunk-foundry"><img src="../themes/steampunk-foundry/screenshot.png" alt="Steampunk Foundry" width="100%" loading="lazy"></a><br><a href="../themes/steampunk-foundry"><b>Steampunk Foundry</b></a></td>
-<td width="33%" valign="top"><a href="../themes/still"><img src="../themes/still/screenshot.png" alt="Still" width="100%" loading="lazy"></a><br><a href="../themes/still"><b>Still</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/still"><img src="../themes/still/screenshot.png" alt="Still" width="100%" loading="lazy"></a><br><a href="../themes/still"><b>Still</b></a></td>
 <td width="33%" valign="top"><a href="../themes/stillhaven"><img src="../themes/stillhaven/screenshot.png" alt="Stillhaven" width="100%" loading="lazy"></a><br><a href="../themes/stillhaven"><b>Stillhaven</b></a></td>
 <td width="33%" valign="top"><a href="../themes/stillmark"><img src="../themes/stillmark/screenshot.png" alt="Stillmark" width="100%" loading="lazy"></a><br><a href="../themes/stillmark"><b>Stillmark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/stillwater"><img src="../themes/stillwater/screenshot.png" alt="Stillwater" width="100%" loading="lazy"></a><br><a href="../themes/stillwater"><b>Stillwater</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/stillwater"><img src="../themes/stillwater/screenshot.png" alt="Stillwater" width="100%" loading="lazy"></a><br><a href="../themes/stillwater"><b>Stillwater</b></a></td>
 <td width="33%" valign="top"><a href="../themes/storyboard-frames"><img src="../themes/storyboard-frames/screenshot.jpg" alt="Storyboard Frames" width="100%" loading="lazy"></a><br><a href="../themes/storyboard-frames"><b>Storyboard Frames</b></a></td>
 <td width="33%" valign="top"><a href="../themes/stratus"><img src="../themes/stratus/screenshot.png" alt="Stratus" width="100%" loading="lazy"></a><br><a href="../themes/stratus"><b>Stratus</b></a></td>
-<td width="33%" valign="top"><a href="../themes/strawberry-cloud"><img src="../themes/strawberry-cloud/screenshot.jpg" alt="Strawberry Cloud" width="100%" loading="lazy"></a><br><a href="../themes/strawberry-cloud"><b>Strawberry Cloud</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/strawberry-cloud"><img src="../themes/strawberry-cloud/screenshot.jpg" alt="Strawberry Cloud" width="100%" loading="lazy"></a><br><a href="../themes/strawberry-cloud"><b>Strawberry Cloud</b></a></td>
 <td width="33%" valign="top"><a href="../themes/strict"><img src="../themes/strict/screenshot.png" alt="Strict" width="100%" loading="lazy"></a><br><a href="../themes/strict"><b>Strict</b></a></td>
 <td width="33%" valign="top"><a href="../themes/study-outline"><img src="../themes/study-outline/screenshot.png" alt="Study Outline" width="100%" loading="lazy"></a><br><a href="../themes/study-outline"><b>Study Outline</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/subtlegold"><img src="../themes/subtlegold/screenshot.png" alt="Subtlegold" width="100%" loading="lazy"></a><br><a href="../themes/subtlegold"><b>Subtlegold</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/subtlegold"><img src="../themes/subtlegold/screenshot.png" alt="Subtlegold" width="100%" loading="lazy"></a><br><a href="../themes/subtlegold"><b>Subtlegold</b></a></td>
 <td width="33%" valign="top"><a href="../themes/suddha"><img src="../themes/suddha/screenshot.jpg" alt="Suddha" width="100%" loading="lazy"></a><br><a href="../themes/suddha"><b>Suddha</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sugar"><img src="../themes/sugar/screenshot.png" alt="Sugar" width="100%" loading="lazy"></a><br><a href="../themes/sugar"><b>Sugar</b></a></td>
-<td width="33%" valign="top"><a href="../themes/suliworld"><img src="../themes/suliworld/screenshot.png" alt="Suliworld" width="100%" loading="lazy"></a><br><a href="../themes/suliworld"><b>Suliworld</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/suliworld"><img src="../themes/suliworld/screenshot.png" alt="Suliworld" width="100%" loading="lazy"></a><br><a href="../themes/suliworld"><b>Suliworld</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sumi"><img src="../themes/sumi/screenshot.png" alt="Sumi" width="100%" loading="lazy"></a><br><a href="../themes/sumi"><b>Sumi</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sunbather"><img src="../themes/sunbather/screenshot.png" alt="Sunbather" width="100%" loading="lazy"></a><br><a href="../themes/sunbather"><b>Sunbather</b></a></td>
-<td width="33%" valign="top"><a href="../themes/sunflex"><img src="../themes/sunflex/screenshot.png" alt="Sunflex" width="100%" loading="lazy"></a><br><a href="../themes/sunflex"><b>Sunflex</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/sunflex"><img src="../themes/sunflex/screenshot.png" alt="Sunflex" width="100%" loading="lazy"></a><br><a href="../themes/sunflex"><b>Sunflex</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sunset-drive"><img src="../themes/sunset-drive/screenshot.png" alt="Sunset Drive" width="100%" loading="lazy"></a><br><a href="../themes/sunset-drive"><b>Sunset Drive</b></a></td>
 <td width="33%" valign="top"><a href="../themes/superflat"><img src="../themes/superflat/screenshot.png" alt="Superflat" width="100%" loading="lazy"></a><br><a href="../themes/superflat"><b>Superflat</b></a></td>
-<td width="33%" valign="top"><a href="../themes/suzuri"><img src="../themes/suzuri/screenshot.png" alt="Suzuri" width="100%" loading="lazy"></a><br><a href="../themes/suzuri"><b>Suzuri</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/suzuri"><img src="../themes/suzuri/screenshot.png" alt="Suzuri" width="100%" loading="lazy"></a><br><a href="../themes/suzuri"><b>Suzuri</b></a></td>
 <td width="33%" valign="top"><a href="../themes/swak"><img src="../themes/swak/screenshot.png" alt="Swak" width="100%" loading="lazy"></a><br><a href="../themes/swak"><b>Swak</b></a></td>
 <td width="33%" valign="top"><a href="../themes/synapse"><img src="../themes/synapse/screenshot.png" alt="Synapse" width="100%" loading="lazy"></a><br><a href="../themes/synapse"><b>Synapse</b></a></td>
-<td width="33%" valign="top"><a href="../themes/synkk-sketch-book"><img src="../themes/synkk-sketch-book/screenshot.png" alt="Synkk Sketch Book" width="100%" loading="lazy"></a><br><a href="../themes/synkk-sketch-book"><b>Synkk Sketch Book</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/synkk-sketch-book"><img src="../themes/synkk-sketch-book/screenshot.png" alt="Synkk Sketch Book" width="100%" loading="lazy"></a><br><a href="../themes/synkk-sketch-book"><b>Synkk Sketch Book</b></a></td>
 <td width="33%" valign="top"><a href="../themes/synthwave"><img src="../themes/synthwave/screenshot.jpg" alt="SynthWave" width="100%" loading="lazy"></a><br><a href="../themes/synthwave"><b>SynthWave</b></a></td>
 <td width="33%" valign="top"><a href="../themes/synthwave-84"><img src="../themes/synthwave-84/screenshot.png" alt="Synthwave '84" width="100%" loading="lazy"></a><br><a href="../themes/synthwave-84"><b>Synthwave '84</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/synthwave-pro"><img src="../themes/synthwave-pro/screenshot.png" alt="Synthwave Pro" width="100%" loading="lazy"></a><br><a href="../themes/synthwave-pro"><b>Synthwave Pro</b></a></td>
 </tr>
 </table>
