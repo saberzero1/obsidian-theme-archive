@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/hollow-knight-and-silksong"><img src="../themes/hollow-knight-and-silksong/screenshot.png" alt="Hollow Knight and Silksong" width="100%" loading="lazy"></a><br><a href="../themes/hollow-knight-and-silksong"><b>Hollow Knight and Silksong</b></a></td>
-<td width="33%" valign="top"><a href="../themes/homura"><img src="../themes/homura/screenshot.webp" alt="Homura" width="100%" loading="lazy"></a><br><a href="../themes/homura"><b>Homura</b></a></td>
+<td width="33%" valign="top"><a href="../themes/homura"><img src="../themes/homura/screenshot.png" alt="Homura" width="100%" loading="lazy"></a><br><a href="../themes/homura"><b>Homura</b></a></td>
 <td width="33%" valign="top"><a href="../themes/honey-sky"><img src="../themes/honey-sky/screenshot.png" alt="Honey Sky" width="100%" loading="lazy"></a><br><a href="../themes/honey-sky"><b>Honey Sky</b></a></td>
 </tr>
 <tr>
