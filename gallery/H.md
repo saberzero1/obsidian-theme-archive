@@ -45,20 +45,21 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/hollow-knight-and-silksong"><img src="../themes/hollow-knight-and-silksong/screenshot.png" alt="Hollow Knight and Silksong" width="100%" loading="lazy"></a><br><a href="../themes/hollow-knight-and-silksong"><b>Hollow Knight and Silksong</b></a></td>
+<td width="33%" valign="top"><a href="../themes/homura"><img src="../themes/homura/screenshot.webp" alt="Homura" width="100%" loading="lazy"></a><br><a href="../themes/homura"><b>Homura</b></a></td>
 <td width="33%" valign="top"><a href="../themes/honey-sky"><img src="../themes/honey-sky/screenshot.png" alt="Honey Sky" width="100%" loading="lazy"></a><br><a href="../themes/honey-sky"><b>Honey Sky</b></a></td>
-<td width="33%" valign="top"><a href="../themes/horizon"><img src="../themes/horizon/screenshot.png" alt="Horizon" width="100%" loading="lazy"></a><br><a href="../themes/horizon"><b>Horizon</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/horizon"><img src="../themes/horizon/screenshot.png" alt="Horizon" width="100%" loading="lazy"></a><br><a href="../themes/horizon"><b>Horizon</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/horo"><img src="../themes/horo/screenshot.png" alt="Horo" width="100%" loading="lazy"></a><br><a href="../themes/horo"><b>Horo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hoverpopup"><img src="../themes/hoverpopup/screenshot.png" alt="HoverPopup" width="100%" loading="lazy"></a><br><a href="../themes/hoverpopup"><b>HoverPopup</b></a></td>
-<td width="33%" valign="top"><a href="../themes/htb-hud"><img src="../themes/htb-hud/screenshot.png" alt="HTB HUD" width="100%" loading="lazy"></a><br><a href="../themes/htb-hud"><b>HTB HUD</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/htb-hud"><img src="../themes/htb-hud/screenshot.png" alt="HTB HUD" width="100%" loading="lazy"></a><br><a href="../themes/htb-hud"><b>HTB HUD</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hulk"><img src="../themes/hulk/screenshot.png" alt="Hulk" width="100%" loading="lazy"></a><br><a href="../themes/hulk"><b>Hulk</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hydra-pressure"><img src="../themes/hydra-pressure/screenshot.png" alt="Hydra Pressure" width="100%" loading="lazy"></a><br><a href="../themes/hydra-pressure"><b>Hydra Pressure</b></a></td>
-<td width="33%" valign="top"><a href="../themes/hyo"><img src="../themes/hyo/screenshot.png" alt="Hyo" width="100%" loading="lazy"></a><br><a href="../themes/hyo"><b>Hyo</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/hyo"><img src="../themes/hyo/screenshot.png" alt="Hyo" width="100%" loading="lazy"></a><br><a href="../themes/hyo"><b>Hyo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hyperion"><img src="../themes/hyperion/screenshot.png" alt="Hyperion" width="100%" loading="lazy"></a><br><a href="../themes/hyperion"><b>Hyperion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hyperspace"><img src="../themes/hyperspace/screenshot.png" alt="Hyperspace" width="100%" loading="lazy"></a><br><a href="../themes/hyperspace"><b>Hyperspace</b></a> <sub>(no longer listed)</sub></td>
 </tr>
