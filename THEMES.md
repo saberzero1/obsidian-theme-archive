@@ -949,7 +949,7 @@
 | [Pinkindle](themes/pinkindle) | [qunetol57/pinkindle](https://github.com/qunetol57/pinkindle) | 1 | 1.0.0 | listed | [view](themes/pinkindle/screenshot.png) |
 | [Pisum](themes/pisum) | [guangluwu/obsidian-pisum](https://github.com/guangluwu/obsidian-pisum) | 13 | 0.0.0 | listed | [view](themes/pisum/screenshot.png) |
 | [Pitch Black](themes/pitch-black) | [aterrylu/obsidian-pitch-black](https://github.com/aterrylu/obsidian-pitch-black) | 1 | 1.0.0 | listed | [view](themes/pitch-black/screenshot.png) |
-| [Pith](themes/pith) | [chennanwu/pith](https://github.com/chennanwu/pith) | 1 | 0.1.0 | listed | [view](themes/pith/screenshot.webp) |
+| [Pith](themes/pith) | [chennanwu/pith](https://github.com/chennanwu/pith) | 1 | 0.1.0 | listed | [view](themes/pith/screenshot.png) |
 | [Pixel](themes/pixel) | [coffeecheese/obsidian-pixel-theme](https://github.com/coffeecheese/obsidian-pixel-theme) | 14 | 1.0.2 | listed | [view](themes/pixel/screenshot.png) |
 | [pixel-blue](themes/pixel-blue) | [rinrinsu/pixel-blue-theme](https://github.com/rinrinsu/pixel-blue-theme) | 1 | 1.0.0 | listed | [view](themes/pixel-blue/screenshot.jpg) |
 | [Plagx Writer](themes/plagx-writer) | [plagiarismcheckerx/plagx-writer-obsidian](https://github.com/plagiarismcheckerx/plagx-writer-obsidian) | 1 | 0.1.0 | listed | [view](themes/plagx-writer/screenshot.png) |

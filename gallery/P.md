@@ -60,7 +60,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/pitch-black"><img src="../themes/pitch-black/screenshot.png" alt="Pitch Black" width="100%" loading="lazy"></a><br><a href="../themes/pitch-black"><b>Pitch Black</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pith"><img src="../themes/pith/screenshot.webp" alt="Pith" width="100%" loading="lazy"></a><br><a href="../themes/pith"><b>Pith</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pith"><img src="../themes/pith/screenshot.png" alt="Pith" width="100%" loading="lazy"></a><br><a href="../themes/pith"><b>Pith</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pixel"><img src="../themes/pixel/screenshot.png" alt="Pixel" width="100%" loading="lazy"></a><br><a href="../themes/pixel"><b>Pixel</b></a></td>
 </tr>
 <tr>
