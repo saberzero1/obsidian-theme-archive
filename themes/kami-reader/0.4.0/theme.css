@@ -1,0 +1,1910 @@
+/**
+ * Kami Reader — an Obsidian theme inspired by tw93/kami
+ *
+ * Visual language: warm parchment background, ink-blue accent, serif-led
+ * headings, readable body copy, and warm-gray undertones across all neutrals.
+ *
+ * Published theme, with a complete Workspace shell plus Reading + Editing views.
+ * Workspace styling is an unofficial Obsidian adaptation, reviewed against
+ * the upstream Kami design system.
+ *
+ * Source of design tokens: https://github.com/tw93/kami  (MIT)
+ * Fonts: Charter (macOS-native, OFL), LXGW WenKai Screen (OFL, user-installed),
+ * JetBrains Mono (OFL). System fallbacks provided for everything else.
+ *
+ * Author: Kenny Wu
+ */
+
+/* @settings
+name: Kami Reader
+id: kami-reader
+description: 微调字体、行距、加粗强调、强调色和阅读宽度，无需改 CSS。
+settings:
+  -
+    id: typography-heading
+    title: Typography · 字体与节奏
+    type: heading
+    level: 2
+  -
+    id: font-text-theme
+    title: 正文字体栈 · Body font family
+    description: 正文使用的字体栈；不影响标题。默认为现代 CJK + Latin 统一无衬线栈（Inter / SF Pro / Source Han Sans / PingFang 等）。标题保留独立的书卷气衬线/楷体栈；如偏好正文衬线，可填写如 "Charter", "Source Han Serif SC", serif。
+    type: variable-text
+    default: ""
+  -
+    id: line-height-normal
+    title: 正文行距 · Body line-height
+    description: kami 长文阅读默认 1.7。范围 1.35 (密排) 至 1.95 (宽松)。注意：CodeMirror 6 (Live Preview) 不响应 CSS line-height 动态变化，改完需要 toggle 阅读/编辑模式 (Cmd+E 切两次) 或重启 Obsidian 才能在编辑模式看到效果；Reading View 立即生效。看效果请测正文段落，不是标题（标题用独立 line-height 变量）。
+    type: variable-number-slider
+    min: 1.35
+    max: 1.95
+    step: 0.05
+    default: 1.7
+  -
+    id: file-line-width
+    title: 笔记最大宽度 · Note max width
+    description: kami 长文阅读默认 680px，避免中文长段落单行过长。更宽适合双栏。
+    type: variable-text
+    default: "680px"
+  -
+    id: bold-weight
+    title: 加粗强调强度 · Bold emphasis strength
+    description: 不同平台和字体对加粗字重的渲染差异很大。默认 600，用于修复 Charter 等标题字体在 500 落到 400 后的权重塌陷；仍偏重可降到 500，偏弱可升到 700。
+    type: variable-select
+    default: "600"
+    options:
+      -
+        label: 500 · Restrained
+        value: "500"
+      -
+        label: 600 · Stronger
+        value: "600"
+      -
+        label: 700 · High contrast
+        value: "700"
+  -
+    id: accent-heading
+    title: Accent · 强调色
+    type: heading
+    level: 2
+  -
+    id: text-accent
+    title: 强调色 · Accent color
+    description: "链接、强调标识和 CTA 按钮的统一色。默认 Light 油墨蓝 #1B365D，Dark 晨雾蓝 #6B9CC7。改色瞬间换主题气质，但破坏 kami 单色克制。"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#1B365D'
+    default-dark: '#6B9CC7'
+  -
+    id: text-on-accent
+    title: 强调色上的文字色 · Text on accent
+    description: "Primary 按钮、开关、复选框和通知上的文字色。默认 Light #FAF9F4，Dark #141311。"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#FAF9F4'
+    default-dark: '#141311'
+  -
+    id: surface-heading
+    title: Surface · 背景表面
+    type: heading
+    level: 2
+  -
+    id: background-primary
+    title: 主背景 · Primary background
+    description: "笔记主区域背景色。默认 Light parchment #F6F4EC，Dark 暖深炭 #1B1A18。可按显示器冷暖微调。"
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#F6F4EC'
+    default-dark: '#1B1A18'
+  -
+    id: info-heading
+    title: About · 关于
+    type: heading
+    level: 2
+  -
+    id: info-kami-credits
+    title: About this theme
+    description: "Kami Reader 是 tw93/kami 设计系统在 Obsidian 上的非官方 Workspace 适配。视觉 token 溯源至上游 Kami（MIT）。主题已于 2026-06-20 上线 Obsidian Theme Gallery。"
+    type: info-text
+*/
+
+/* =========================================================================
+   1. Design Tokens — Shared + Light
+   ========================================================================= */
+/* Shared tokens must be defined for both themes. Obsidian's built-in app.css
+   defines its variables under .theme-light / .theme-dark (specificity
+   0,1,0); this compound selector is 0,1,1 and wins without relying on one
+   theme inheriting values from the other. Palette tokens stay in the theme
+   blocks below. */
+body.theme-light,
+body.theme-dark {
+    /* --- Typography --- */
+    --font-text-theme: "Inter", -apple-system, BlinkMacSystemFont,
+                       "SF Pro Text", "Source Han Sans SC", "Noto Sans CJK SC",
+                       "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                       sans-serif;
+    --font-heading-theme: "Charter", "Georgia",
+                          "TsangerJinKai02",
+                          "LXGW WenKai Screen", "LXGW WenKai",
+                          "Source Han Serif SC", "Noto Serif CJK SC",
+                          "Songti SC", "STSong", "SimSun", serif;
+    --font-interface-theme: "Inter", -apple-system, BlinkMacSystemFont,
+                            "Segoe UI", "PingFang SC", "Microsoft YaHei",
+                            sans-serif;
+    --font-monospace-theme: "JetBrains Mono", "SF Mono", "Cascadia Code",
+                            Menlo, Consolas,
+                            "TsangerJinKai02", "LXGW WenKai Screen",
+                            "Source Han Serif SC", monospace;
+
+    --font-text-size: 16px;
+    --font-small:  0.933em;
+    --font-smaller: 0.875em;
+    --font-smallest: 0.8em;
+
+    --font-thin: 100;
+    --font-extralight: 200;
+    --font-light: 300;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    --bold-weight: 600;
+    --bold-color: inherit;
+    --italic-color: inherit;
+
+    --line-width: 52ch;
+    --line-width-wide: 72ch;
+    --max-width: 90%;
+    --file-line-width: 680px;
+    --file-margins: clamp(24px, 4.5%, 48px) clamp(20px, 5%, 56px);
+
+    --line-height-normal: 1.7;
+    --line-height-tight: 1.25;
+    --line-height-readonly: 1.55;
+
+    --inline-title-font: var(--font-heading-theme);
+    --inline-title-size: 1.95em;
+    --inline-title-weight: 600;
+    --inline-title-line-height: 1.2;
+    --inline-title-margin-bottom: 0.65em;
+    --h1-font: var(--font-heading-theme);
+    --h2-font: var(--font-heading-theme);
+    --h3-font: var(--font-heading-theme);
+    --h4-font: var(--font-heading-theme);
+    --h5-font: var(--font-heading-theme);
+    --h6-font: var(--font-heading-theme);
+    --h1-size: 1.85em;
+    --h2-size: 1.42em;
+    --h3-size: 1.18em;
+    --h4-size: 1.05em;
+    --h5-size: 0.96em;
+    --h6-size: 0.92em;
+    --h5-color: var(--text-muted);
+    --h6-color: var(--text-muted);
+    --h1-weight: 600;
+    --h2-weight: 600;
+    --h3-weight: 600;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 500;
+    --h1-line-height: 1.24;
+    --h2-line-height: 1.3;
+    --h3-line-height: 1.35;
+    --h4-line-height: 1.4;
+    --h5-line-height: 1.4;
+    --h6-line-height: 1.4;
+
+    --heading-spacing: 2em;
+    --p-spacing: 1.15em;
+
+    --list-indent: 1.55em;
+    --list-indent-nested: 1.35em;
+    --list-spacing: 0.25em;
+    --list-bullet-size: 0.3em;
+    --list-marker-color: var(--text-faint);
+
+    --tag-border-width: 0px;
+    --tag-border-color: transparent;
+
+    --checkbox-color: var(--interactive-accent);
+    --checkbox-color-hover: var(--interactive-accent-hover);
+    --checkbox-marker-color: var(--text-on-accent);
+    --checkbox-border-color: var(--background-modifier-border-focus);
+    --checkbox-border-color-hover: var(--interactive-accent);
+    --checkbox-radius: 4px;
+    --checklist-done-color: var(--text-muted);
+
+    --link-decoration: none;
+    --link-decoration-hover: underline;
+    --link-color: var(--text-accent);
+    --link-color-hover: var(--text-accent-hover);
+    --link-unresolved-color: #a09a8a;
+    --link-unresolved-opacity: 0.7;
+    --link-unresolved-filter: none;
+
+    /* --- Sizes & radii --- */
+    --radius-s: 3px;
+    --radius-m: 5px;
+    --radius-l: 10px;
+    --radius-xl: 16px;
+    --input-height: 30px;
+    --header-height: 40px;
+    --drag-height: 28px;
+
+    /* --- Workspace geometry --- */
+    --divider-width: 1px;
+    --divider-width-hover: 2px;
+    --titlebar-border-width: var(--divider-width);
+    --tab-outline-width: 0px;
+    --tab-radius: var(--radius-s);
+    --tab-radius-active: var(--radius-s) var(--radius-s) 0 0;
+    --nav-item-weight: var(--font-normal);
+    --nav-item-weight-active: var(--font-medium);
+    --status-bar-border-width: var(--divider-width) 0 0 var(--divider-width);
+    --status-bar-font-size: var(--font-smallest);
+    --status-bar-radius: var(--radius-s) 0 0 0;
+    --modal-border-width: var(--divider-width);
+    --modal-radius: var(--radius-l);
+    --file-header-font: var(--font-interface-theme);
+    --file-header-font-size: var(--font-small);
+    --file-header-font-weight: var(--font-medium);
+    --file-header-border: var(--divider-width) solid var(--divider-color);
+
+    /* --- Iconography --- */
+    --icon-color: var(--text-faint);
+    --icon-color-hover: var(--text-normal);
+    --icon-color-active: var(--text-accent);
+    --icon-opacity: 1;
+    --icon-opacity-hover: 1;
+
+    /* --- Code metrics --- */
+    --code-size: 0.875em;
+    --code-white-space: pre;
+
+    /* --- Misc --- */
+    --checkbox-size: 16px;
+    --toggle-width: 36px;
+    --toggle-thumb-radius: 18px;
+    --toggle-radius: 18px;
+}
+
+/* Use body.theme-light instead of :root for palette values. */
+body.theme-light {
+    /* --- Surfaces (warm parchment family) --- */
+    --background-primary: #F6F4EC;
+    --background-primary-alt: #EFECE3;
+    --background-secondary: #ECE9DF;
+    --background-secondary-alt: #E5E1D5;
+    --kami-surface-elevated: #FAF9F4;
+    --background-modifier-border: #E0DCD0;
+    --background-modifier-border-hover: #CFC9B8;
+    --background-modifier-border-focus: #B8B19E;
+    --background-modifier-form-field: #FAF9F4;
+    --background-modifier-cover: rgba(246, 244, 236, 0.84);
+    --background-modifier-hover: rgba(40, 39, 36, 0.055);
+    --background-modifier-active-hover: rgba(27, 54, 93, 0.085);
+    --background-modifier-success: rgba(82, 110, 54, 0.12);
+    --background-modifier-error:   rgba(140, 45, 45, 0.12);
+
+    /* --- Text (warm dark surfaces) --- */
+    --text-normal: #282724;
+    --text-muted: #5C5952;
+    --text-faint: #736F65;
+    --text-on-accent: #FAF9F4;
+    --text-error:                  #8c2d2d;
+    --text-success:                #526e36;
+    --text-accent: #1B365D;
+    --text-accent-hover: #2A4E82;
+    --text-highlight-bg:           #f3e3a8;  /* warm yellow highlight */
+    --text-highlight-bg-active:    #ead08a;
+    --text-selection:              rgba(27, 54, 93, 0.18);
+    --text-olive: #525048;
+
+    /* --- Interactive (ink-blue family, ≤5% surface coverage) --- */
+    --interactive-normal: #FAF9F4;
+    --interactive-hover: #EFECE3;
+    --interactive-accent:          var(--text-accent);
+    --interactive-accent-hover: var(--text-accent-hover);
+    --interactive-success:         #526e36;
+    --tag-color: var(--text-accent);
+    --tag-color-hover: var(--text-accent-hover);
+    --tag-background: #E3EBF3;
+    --tag-background-hover: #D5E2EE;
+
+    /* --- Workspace shell --- */
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary);
+    --titlebar-border-color:       var(--divider-color);
+    --tab-container-background: var(--background-secondary);
+    --tab-background-active:       var(--background-primary);
+    --tab-text-color: var(--text-faint);
+    --tab-text-color-active:       var(--text-normal);
+    --tab-text-color-focused: var(--text-faint);
+    --tab-text-color-focused-active: var(--text-normal);
+    --tab-text-color-focused-active-current: var(--text-normal);
+    --tab-divider-color:           var(--divider-color);
+    --tab-outline-color:           var(--background-modifier-border);
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-secondary);
+    --divider-color: #E3DFD3;
+    --indentation-guide-color: #E3DFD3;
+    --indentation-guide-color-active: #BDB6A4;
+    --divider-color-hover:         var(--background-modifier-border-hover);
+    --nav-item-color: var(--text-muted);
+    --nav-item-color-hover:        var(--text-normal);
+    --nav-item-color-active:       var(--text-normal);
+    --nav-item-color-selected:     var(--text-normal);
+    --nav-item-background-hover:   var(--background-modifier-hover);
+    --nav-item-background-active: var(--background-modifier-active-hover);
+    --nav-item-background-selected: var(--background-modifier-active-hover);
+    --status-bar-background: var(--background-secondary);
+    --status-bar-border-color:     var(--divider-color);
+    --status-bar-text-color: var(--text-faint);
+    --modal-background: var(--kami-surface-elevated);
+    --modal-border-color:          var(--background-modifier-border);
+
+    /* --- Syntax (for code blocks, warm-leaning) --- */
+    --syntax-bg: #FAF9F4;
+    --syntax-text: #282724;
+    --syntax-comment:              #8a8472;
+    --syntax-keyword:              #1B365D;  /* ink blue */
+    --syntax-string:               #504e49;  /* olive neutral */
+    --syntax-number:               #6b4a1f;  /* warm brown */
+    --syntax-tag:                  #3d3d3a;  /* dark warm neutral */
+    --syntax-atom:                 #1B365D;
+    --syntax-variable:             #4a463e;
+    --syntax-function:             #1B365D;
+    --syntax-property:             #504e49;
+    --syntax-punctuation:          #6b6a64;
+
+    --code-background: var(--kami-surface-elevated);
+    --code-normal:                 var(--syntax-text);
+    --inline-code-background: #EBE8DD;
+    --inline-code-normal: #3D3B36;
+    --code-comment:                var(--syntax-comment);
+    --code-function:               var(--syntax-function);
+    --code-important:              var(--syntax-keyword);
+    --code-keyword:                var(--syntax-keyword);
+    --code-operator:               var(--syntax-punctuation);
+    --code-property:               var(--syntax-property);
+    --code-punctuation:            var(--syntax-punctuation);
+    --code-string:                 var(--syntax-string);
+    --code-tag:                    var(--syntax-tag);
+    --code-value:                  var(--syntax-number);
+
+    /* --- Scrollbar --- */
+    --scrollbar-bg: transparent;
+    --scrollbar-thumb-bg: rgba(48, 48, 46, 0.15);
+    --scrollbar-active-thumb-bg: rgba(48, 48, 46, 0.3);
+
+    /* --- Depth (kami spec: ring shadow + whisper shadow, no hard drop shadow) --- */
+    --ring-warm: 0 0 0 1px var(--background-modifier-border-hover);
+    --whisper-shadow: 0 10px 28px rgba(24, 22, 18, 0.08), 0 1px 3px rgba(24, 22, 18, 0.04);
+    /* Aliases — small surfaces get ring (button/card hover), large get whisper (modal) */
+    --shadow-s: var(--ring-warm);
+    --shadow-m: var(--ring-warm);
+    --shadow-l: var(--whisper-shadow);
+
+    /* Keep aliases stable for plugin compatibility */
+    --background-modifier-box-shadow: rgba(0, 0, 0, 0.05);
+    --background-modifier-box-shadow-hover: rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================================
+   2. Base — body, scrollbars, inputs
+   ========================================================================= */
+body {
+    --font-default: var(--font-interface-theme);
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+}
+
+body {
+    font-family: var(--font-interface-theme);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Keep browser default glyph shaping for smoother long-note scrolling in Electron. */
+}
+
+::selection {
+    background-color: var(--text-selection);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb-bg);
+    border-radius: var(--radius-l);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-active-thumb-bg);
+}
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+input, textarea, button {
+    font-family: var(--font-interface-theme);
+}
+
+/* =========================================================================
+   3. App Frame — titlebar, workspace tabs, ribbon, sidebars
+   ========================================================================= */
+.titlebar {
+    background-color: var(--titlebar-background);
+    border-bottom: var(--titlebar-border-width) solid var(--titlebar-border-color);
+}
+
+.workspace {
+    background-color: var(--background-primary);
+}
+
+.workspace-ribbon {
+    background-color: var(--ribbon-background);
+    border-right: var(--divider-width) solid var(--divider-color);
+}
+.workspace-ribbon.mod-right {
+    border-right: none;
+    border-left: var(--divider-width) solid var(--divider-color);
+}
+
+/* Quiet Chrome: use semantic faint color without reducing hit-target opacity. */
+body:not(.is-mobile) .workspace-ribbon .clickable-icon,
+body:not(.is-mobile) .view-actions .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile) .nav-header .clickable-icon {
+    color: var(--text-faint);
+    opacity: 1;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+body:not(.is-mobile) .workspace-ribbon .clickable-icon:hover,
+body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active,
+body:not(.is-mobile) .workspace-ribbon .clickable-icon:focus-visible,
+body:not(.is-mobile) .workspace-ribbon:focus-within .clickable-icon,
+body:not(.is-mobile) .view-actions .clickable-icon:hover,
+body:not(.is-mobile) .view-actions .clickable-icon.is-active,
+body:not(.is-mobile) .view-actions .clickable-icon:focus-visible,
+body:not(.is-mobile) .view-actions:focus-within .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon:hover,
+body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon.is-active,
+body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon:focus-visible,
+body:not(.is-mobile) .workspace-tab-header-tab-list:focus-within .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon:hover,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon.is-active,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon:focus-visible,
+body:not(.is-mobile) .workspace-tab-header-new-tab:focus-within .clickable-icon,
+body:not(.is-mobile) .nav-header .clickable-icon:hover,
+body:not(.is-mobile) .nav-header .clickable-icon.is-active,
+body:not(.is-mobile) .nav-header .clickable-icon:focus-visible,
+body:not(.is-mobile) .nav-header:focus-within .clickable-icon {
+    color: var(--text-normal);
+}
+
+/* Keep Ribbon state inside Kami's ink-blue language. */
+body:not(.is-mobile) .workspace-ribbon .clickable-icon.is-active {
+    color: var(--text-accent);
+    background-color: var(--background-modifier-active-hover);
+}
+
+.workspace-split.mod-root > .workspace-leaf,
+.workspace-split.mod-root .workspace-tabs > .workspace-leaf {
+    background-color: var(--background-primary);
+}
+
+/* Sidebar planes stay continuous with the shell, including non-file leaves. */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container,
+.workspace-split.mod-left-split .workspace-leaf,
+.workspace-split.mod-right-split .workspace-leaf,
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content {
+    background-color: var(--background-secondary);
+}
+
+.workspace-sidedock-vault-profile {
+    background-color: var(--background-secondary);
+    border-top: var(--divider-width) solid var(--divider-color);
+}
+
+/* Root tabs use the canvas plus one stable current-tab edge, not browser chrome. */
+.workspace-split.mod-root .workspace-tab-header.is-active {
+    background-color: var(--tab-background-active);
+    color: var(--tab-text-color-focused-active-current);
+    box-shadow: inset 0 -2px 0 var(--text-accent);
+}
+.workspace-split.mod-root .workspace-tab-header.is-active::before,
+.workspace-split.mod-root .workspace-tab-header.is-active::after {
+    display: none;
+}
+.workspace-tab-header-new-tab .clickable-icon:hover,
+.workspace-tab-header-tab-list .clickable-icon:hover,
+.workspace-split.mod-root .workspace-tab-header-inner-close-button:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+/* Sidebar tabs keep the shell tint and use the same compact active edge. */
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header.is-active {
+    color: var(--tab-text-color-focused-active-current);
+    background-color: var(--nav-item-background-active);
+    box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+.workspace-split.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-split.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+    color: var(--tab-text-color-focused-active-current);
+}
+
+.workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button {
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+.workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner-close-button,
+.workspace-tab-header:not(.is-active):focus-within .workspace-tab-header-inner-close-button {
+    opacity: 1;
+}
+
+/* Semantic nav variables carry normal and hover states; these edges mark targets. */
+.workspace-split.mod-left-split .tree-item-self.is-active,
+.workspace-split.mod-right-split .tree-item-self.is-active,
+.workspace-split.mod-left-split .nav-file-title.is-active,
+.workspace-split.mod-right-split .nav-file-title.is-active,
+.workspace-split.mod-left-split .nav-folder-title.is-active,
+.workspace-split.mod-right-split .nav-folder-title.is-active {
+    color: var(--nav-item-color-active);
+    background-color: var(--nav-item-background-active);
+    font-weight: var(--nav-item-weight-active);
+    box-shadow: inset 2px 0 0 var(--text-accent);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.workspace-split.mod-left-split .tree-item-self.is-being-dragged-over,
+.workspace-split.mod-left-split .nav-file-title.is-being-dragged-over,
+.workspace-split.mod-left-split .nav-folder-title.is-being-dragged-over {
+    color: var(--nav-item-color-active);
+    background-color: var(--nav-item-background-active);
+    box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+
+/* View header (note title bar) */
+.view-header {
+    background-color: var(--background-primary);
+    border-bottom: var(--divider-width) solid var(--divider-color);
+}
+.view-header-title-container .view-header-title {
+    color: var(--text-normal);
+    font-weight: var(--font-medium);
+}
+
+/* =========================================================================
+   4. Markdown Source — shared by Live Preview and Reading View
+   ========================================================================= */
+.markdown-source-view,
+.markdown-preview-view,
+.cm-s-obsidian {
+    font-family: var(--font-text, var(--font-text-theme));
+    color: var(--text-normal);
+    font-size: var(--font-text-size);
+    line-height: var(--line-height-normal);
+}
+
+.markdown-source-view .inline-title,
+.markdown-preview-view .inline-title {
+    font-family: var(--inline-title-font);
+    font-size: var(--inline-title-size);
+    font-weight: var(--inline-title-weight);
+    line-height: var(--inline-title-line-height);
+    margin-bottom: var(--inline-title-margin-bottom);
+}
+
+.markdown-preview-view {
+    padding: clamp(24px, 4.5%, 48px) clamp(20px, 5%, 56px) 80px;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.markdown-preview-view .markdown-preview-sizer {
+    max-width: var(--file-line-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Wide rendered blocks scroll locally instead of widening the note pane. */
+.markdown-preview-view .markdown-preview-sizer > div,
+.markdown-preview-view .mermaid,
+.markdown-source-view .cm-embed-block .mermaid {
+    min-width: 0;
+    max-width: 100%;
+}
+.markdown-preview-view .el-table,
+.markdown-preview-view .mermaid,
+.markdown-source-view .cm-embed-block .mermaid {
+    overflow-x: auto;
+}
+.markdown-preview-view .mermaid > svg,
+.markdown-source-view .cm-embed-block .mermaid > svg {
+    display: block;
+    max-width: none;
+    height: auto;
+}
+
+/* Nested wide content scrolls inside its list/callout instead of the pane. */
+.markdown-preview-view :is(li, .callout-content) :is(table, pre, .mermaid, .internal-embed) {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.markdown-preview-view :is(li, .callout-content) table {
+    display: block;
+}
+
+/* Headings share one native variable contract across rendered Markdown,
+   source mode, Reading View, and Live Preview. Vertical margins and the
+   H1 rail stay scoped to Reading View to avoid changing CodeMirror layout. */
+h1, h2, h3, h4, h5, h6,
+.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6,
+.cm-header-1, .cm-header-2, .cm-header-3,
+.cm-header-4, .cm-header-5, .cm-header-6 {
+    font-family: var(--font-heading-theme);
+    color: var(--text-normal);
+    line-height: var(--line-height-tight);
+    letter-spacing: 0;
+}
+
+.markdown-preview-view h1,
+.cm-s-obsidian .cm-header-1 {
+    font-family: var(--h1-font);
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    line-height: var(--h1-line-height);
+}
+.markdown-preview-view h2,
+.cm-s-obsidian .cm-header-2 {
+    font-family: var(--h2-font);
+    font-size: var(--h2-size);
+    font-weight: var(--h2-weight);
+    line-height: var(--h2-line-height);
+}
+.markdown-preview-view h3,
+.cm-s-obsidian .cm-header-3 {
+    font-family: var(--h3-font);
+    font-size: var(--h3-size);
+    font-weight: var(--h3-weight);
+    line-height: var(--h3-line-height);
+}
+.markdown-preview-view h4,
+.cm-s-obsidian .cm-header-4 {
+    font-family: var(--h4-font);
+    font-size: var(--h4-size);
+    font-weight: var(--h4-weight);
+    line-height: var(--h4-line-height);
+}
+.markdown-preview-view h5,
+.cm-s-obsidian .cm-header-5 {
+    font-family: var(--h5-font);
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+    line-height: var(--h5-line-height);
+    color: var(--h5-color);
+}
+.markdown-preview-view h6,
+.cm-s-obsidian .cm-header-6 {
+    font-family: var(--h6-font);
+    font-size: var(--h6-size);
+    font-weight: var(--h6-weight);
+    line-height: var(--h6-line-height);
+    color: var(--h6-color);
+}
+
+@supports (container-type: inline-size) {
+    .workspace-leaf-content[data-type="markdown"] {
+        container-type: inline-size;
+    }
+    .workspace-leaf-content[data-type="markdown"] :is(h1, .inline-title) {
+        font-size: clamp(1.5em, 5cqi, 1.85em);
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Reading-View-only heading rhythm */
+.markdown-preview-view h1 {
+    margin-top: 1.65em;
+    margin-bottom: 0.65em;
+}
+.markdown-preview-view .markdown-preview-sizer > h1:first-child {
+    margin-top: 0;
+}
+.markdown-preview-view h1 {
+    border-left: 3px solid var(--text-accent);
+    border-radius: 1px;
+    padding-left: 0.55em;
+}
+.markdown-preview-view h2 {
+    margin-top: 1.85em;
+    margin-bottom: 0.55em;
+    color: var(--text-normal);
+}
+.markdown-preview-view h3 { margin-top: 1.6em; margin-bottom: 0.4em; }
+.markdown-preview-view h4 { margin-top: 1.25em; margin-bottom: 0.35em; }
+.markdown-preview-view h5 { margin-top: 1em; margin-bottom: 0.2em; }
+.markdown-preview-view h6 { margin-top: 1em; margin-bottom: 0.2em; text-transform: none; }
+
+/* Body copy */
+p,
+.HyperMD-line {
+    line-height: var(--line-height-normal);
+}
+.markdown-preview-view :is(ul, ol) {
+    margin-top: 0.35em;
+    margin-bottom: 1.15em;
+}
+.markdown-preview-view :is(p, ul, ol) + :is(h2, h3) {
+    margin-top: 2em;
+}
+
+/* Bold / Italic — keep readable weights, kami forbids synthetic bold */
+strong,
+.cm-strong {
+    color: var(--bold-color);
+    font-weight: var(--bold-weight);
+}
+em,
+.cm-em {
+    color: var(--italic-color);
+}
+
+/* Strikethrough — faint, not loud */
+del,
+.cm-strikethrough {
+    color: var(--text-faint);
+}
+
+/* Highlight (==text==) — warm yellow parchment mark */
+mark,
+.cm-highlight {
+    background-color: var(--text-highlight-bg);
+    color: var(--text-normal);
+    padding: 0.05em 0.2em;
+    border-radius: var(--radius-s);
+}
+
+/* Links — ink blue, quiet underline on hover */
+a,
+.cm-hmd-internal-link,
+.cm-link {
+    color: var(--link-color);
+    text-decoration: var(--link-decoration);
+    transition: color 120ms ease;
+}
+a:hover,
+.cm-hmd-internal-link:hover,
+.cm-link:hover {
+    color: var(--link-color-hover);
+    text-decoration: var(--link-decoration-hover);
+}
+.cm-url,
+.cm-hmd-barelink {
+    color: var(--text-faint);
+    font-size: 0.95em;
+    font-family: var(--font-interface-theme);
+}
+
+a.internal-link.is-unresolved,
+.cm-hmd-internal-link.is-unresolved {
+    color: var(--link-unresolved-color);
+    opacity: var(--link-unresolved-opacity);
+    filter: var(--link-unresolved-filter);
+}
+
+a.tag,
+.cm-hashtag {
+    color: var(--tag-color);
+    background-color: var(--tag-background);
+    padding: 0.08em 0.45em;
+    font-size: 0.88em;
+    border-radius: var(--radius-s);
+    font-family: var(--font-interface-theme);
+    text-decoration: none;
+}
+
+.cm-hashtag.cm-hashtag-begin {
+    padding-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.cm-hashtag.cm-hashtag-end {
+    padding-left: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+a.tag:hover,
+.cm-hashtag:hover {
+    color: var(--tag-color-hover);
+    background-color: var(--tag-background-hover);
+}
+
+/* External link — subtle indicator */
+a.external-link {
+    color: var(--link-color);
+    text-decoration: none;
+    background-position: center right;
+    background-repeat: no-repeat;
+    padding-right: 1.15em;
+    background-size: 0.85em;
+}
+
+/* Blockquote — kami spec: 2pt ink-blue solid rail + olive text, no bg, no italic.
+   Background was wrong: kami quote is about typographic restraint, not surface fill. */
+blockquote,
+.HyperMD-quote {
+    border-left: 2.5px solid var(--text-accent);
+    background-color: transparent;
+    padding: 0.35em 0 0.35em 1.1em;
+    margin: 1.15em 0 1.25em;
+    color: var(--text-olive);
+    font-style: normal;
+}
+.HyperMD-quote {
+    border-left: 2.5px solid var(--text-accent);
+    padding-left: 1em;
+}
+
+/* Inline code & code blocks — quiet ivory surface */
+code,
+.cm-inline-code,
+.cm-formatting-code,
+.cm-formatting-code-block {
+    font-family: var(--font-monospace-theme);
+    font-size: 0.9em;
+}
+code:not(pre > code),
+.cm-inline-code {
+    background-color: var(--inline-code-background);
+    color: var(--inline-code-normal);
+    padding: 0.03em 0.22em;
+    border: none;
+    border-radius: 2pt;
+}
+
+pre,
+.markdown-preview-view pre {
+    background-color: var(--code-background);
+    border: 0.5pt solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 0.9em 1.15em;
+    margin: 1.15em 0 1.4em;
+    overflow-x: auto;
+    line-height: var(--line-height-readonly);
+    font-variant-numeric: tabular-nums;  /* kami Metric: tabular-nums for code/numeric alignment */
+    white-space: var(--code-white-space);
+}
+pre code {
+    background-color: transparent;
+    padding: 0;
+    color: var(--code-normal);
+    font-size: var(--code-size);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal rule — thin warm sand */
+hr,
+.HyperMD-hr {
+    border: none;
+    border-top: 1px solid var(--background-modifier-border);
+    margin: 2em 0;
+}
+
+/* Lists — native markers kept across Reading and Live Preview.
+   Hierarchy comes from tuned indent and quiet marker color, not a marker
+   glyph that only works in Reading View. */
+ul, ol {
+    padding-left: var(--list-indent);
+}
+li > ul,
+li > ol {
+    padding-left: var(--list-indent-nested);
+}
+li {
+    margin: var(--list-spacing) 0;
+}
+ul li::marker {
+    color: var(--list-marker-color);
+    font-weight: var(--font-normal);
+}
+ol li::marker {
+    color: var(--list-marker-color);
+    font-family: var(--font-text, var(--font-text-theme));
+    font-size: var(--font-smaller);
+    font-weight: var(--font-medium);
+}
+
+input[type="checkbox"] {
+    cursor: pointer;
+    vertical-align: -2px;
+    margin-right: 0.5em;
+}
+
+/* Completed tasks — keep Reading View completion from striking through
+   nested child lists. Obsidian applies completion to the whole <li>. */
+.markdown-preview-view ul > li.task-list-item:is([data-task="x"], [data-task="X"], .is-checked) {
+    color: var(--text-normal);
+    text-decoration: none;
+}
+.markdown-preview-view ul > li.task-list-item:is([data-task="x"], [data-task="X"], .is-checked) > p:first-child {
+    color: var(--checklist-done-color);
+    text-decoration: var(--checklist-done-decoration);
+}
+.markdown-preview-view ul > li.task-list-item:is([data-task="x"], [data-task="X"], .is-checked) > :is(ul, ol) {
+    color: var(--text-normal);
+    text-decoration: none;
+}
+
+/* Tables — restrained document rows, no default Markdown grid */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table {
+    font-family: var(--font-text, var(--font-text-theme));
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.25em 0 1.65em;
+    font-size: 0.95em;
+    font-variant-numeric: lining-nums tabular-nums;
+    border: 0;
+    background-color: transparent;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) thead,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tr {
+    border: 0;
+    background-color: transparent;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) th {
+    font-family: var(--font-text, var(--font-text-theme));
+    font-weight: var(--font-medium);
+    text-align: left;
+    padding: 0.6em 0.8em;
+    border: 0;
+    border-bottom: 1pt solid var(--background-modifier-border-hover);
+    color: var(--text-normal);
+    background-color: transparent;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) td {
+    padding: 0.52em 0.8em;
+    border: 0;
+    border-bottom: 0.5px solid var(--background-modifier-border);
+    color: var(--text-normal);
+    vertical-align: top;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) tbody tr:hover {
+    background-color: var(--background-modifier-hover);
+}
+.cm-table-widget .table-cell-wrapper:focus-within {
+    background-color: var(--background-modifier-active-hover);
+    border-radius: var(--radius-s);
+}
+
+/* Images, figures, and Mermaid stay warm without boxing the document. */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer) {
+    border-radius: var(--radius-m);
+    border: 1px solid var(--background-modifier-border);
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer) {
+    filter: brightness(0.88) contrast(1.04);
+    transition: filter 160ms ease;
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img:not(.emoji):not(.cm-widgetBuffer):hover {
+    filter: brightness(1) contrast(1);
+}
+figcaption {
+    font-family: var(--font-interface-theme);
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 0.5em;
+}
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle,
+.mermaid .node ellipse,
+.mermaid .cluster rect {
+    fill: var(--kami-surface-elevated);
+    stroke: var(--background-modifier-border-hover);
+}
+.mermaid .edgePath .path,
+.mermaid .flowchart-link {
+    stroke: var(--text-faint);
+}
+.mermaid .marker,
+.mermaid .arrowheadPath {
+    fill: var(--text-faint);
+    stroke: var(--text-faint);
+}
+.mermaid .label,
+.mermaid .nodeLabel,
+.mermaid .edgeLabel,
+.mermaid text {
+    color: var(--text-normal);
+    fill: var(--text-normal);
+    font-family: var(--font-interface-theme);
+}
+.mermaid .edgeLabel rect,
+.mermaid .labelBkg {
+    fill: var(--background-primary);
+    background-color: var(--background-primary);
+}
+
+/* Footnotes read as a quiet appendix rather than a second article. */
+.markdown-preview-view .footnotes {
+    margin-top: 2.5em;
+    padding-top: 1em;
+    border-top: 1px solid var(--divider-color);
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+}
+.markdown-preview-view .footnotes hr {
+    display: none;
+}
+.markdown-preview-view .footnote-ref a,
+.markdown-preview-view .footnote-backref {
+    color: var(--text-accent);
+    text-decoration: none;
+}
+
+kbd {
+    font-family: var(--font-interface-theme);
+    font-size: 0.82em;
+    padding: 0.12em 0.45em;
+    border-radius: var(--radius-s);
+    background-color: var(--kami-surface-elevated);
+    border: 1px solid var(--background-modifier-border-hover);
+    box-shadow: inset 0 -1px 0 var(--background-modifier-border);
+    color: var(--text-normal);
+}
+
+/* =========================================================================
+   4a. Per-note cssclasses
+   ========================================================================= */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-wide {
+    --file-line-width: 1040px;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-serif {
+    --font-text: var(--font-heading-theme);
+    --font-text-theme: var(--font-heading-theme);
+    --line-height-normal: 1.78;
+    font-family: var(--font-heading-theme);
+    line-height: 1.78;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper {
+    --background-primary: #ffffff;
+    --background-primary-alt: #ffffff;
+    --kami-surface-elevated: #F6F4EC;
+    --background-modifier-border: #E0DCD0;
+    --background-modifier-border-hover: #CFC9B8;
+    --background-modifier-hover: rgba(40, 39, 36, 0.055);
+    --background-modifier-active-hover: rgba(27, 54, 93, 0.085);
+    --text-normal: #282724;
+    --text-muted: #5C5952;
+    --text-faint: #736F65;
+    --text-olive: #525048;
+    --text-accent: #1B365D;
+    --text-accent-hover: #2A4E82;
+    --tag-color: #1B365D;
+    --tag-color-hover: #2A4E82;
+    --tag-background: #E3EBF3;
+    --tag-background-hover: #D5E2EE;
+    --tag-border-color: transparent;
+    --link-color: #1B365D;
+    --link-color-hover: #2A4E82;
+    --blockquote-color: #525048;
+    --inline-title-color: #282724;
+    --h1-color: #282724;
+    --h2-color: #282724;
+    --h3-color: #282724;
+    --h4-color: #282724;
+    --h5-color: #5C5952;
+    --h6-color: #5C5952;
+    --table-header-color: #282724;
+    --table-text-color: #282724;
+    --metadata-label-text-color: #5C5952;
+    --metadata-input-text-color: #282724;
+    --pill-color: #282724;
+    --pill-color-hover: #1B365D;
+    --pill-background: #EFECE3;
+    --pill-background-hover: #E3DFD3;
+    --pill-border-color: #E0DCD0;
+    --callout-blend-mode: normal;
+    --divider-color: #E3DFD3;
+    --code-background: #F6F4EC;
+    --code-normal: #282724;
+    --inline-code-background: #EBE8DD;
+    --inline-code-normal: #3D3B36;
+    color-scheme: light;
+    background-color: #ffffff;
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .markdown-embed,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper pre,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper code,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .callout {
+    background-color: #F6F4EC;
+    color: #282724;
+    mix-blend-mode: normal;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .multi-select-pill {
+    background-color: #EFECE3;
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper .metadata-container :is(input, .metadata-property-value, .metadata-property-key-input) {
+    color: #282724;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr {
+    background-color: #ffffff;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr:nth-child(even) {
+    background-color: #F6F4EC;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper tbody tr:hover {
+    background-color: #F6F4EC;
+}
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper img:not(.emoji):not(.cm-widgetBuffer),
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6).kami-paper img:not(.emoji):not(.cm-widgetBuffer):hover {
+    filter: none;
+}
+
+.markdown-preview-view.kami-cards {
+    --file-line-width: 1040px;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table thead,
+.markdown-preview-view.kami-cards table.dataview thead {
+    display: none;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody,
+.markdown-preview-view.kami-cards table.dataview tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody tr,
+.markdown-preview-view.kami-cards table.dataview tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background-color: var(--kami-surface-elevated);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    transition: border-color 120ms ease;
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody tr:hover,
+.markdown-preview-view.kami-cards table.dataview tbody tr:hover {
+    background-color: var(--kami-surface-elevated);
+    border-color: var(--background-modifier-border-hover);
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody td,
+.markdown-preview-view.kami-cards table.dataview tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+}
+.markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody td:first-child,
+.markdown-preview-view.kami-cards table.dataview tbody td:first-child {
+    font-size: 1em;
+    font-weight: var(--font-semibold);
+    color: var(--text-normal);
+    margin-bottom: 4px;
+}
+
+/* Properties stay quiet in the document flow; editing affordances appear
+   only on hover and focus. */
+.metadata-container {
+    background-color: transparent;
+    border-block: 1px solid var(--divider-color);
+    padding: 8px 0 6px;
+    margin-bottom: 1.5em;
+    border-radius: 0;
+}
+.metadata-properties-heading {
+    font-size: var(--font-smallest);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container) {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):hover {
+    background-color: var(--background-modifier-hover);
+}
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):focus,
+.metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container):focus-within {
+    background-color: var(--background-modifier-form-field);
+    border-color: var(--background-modifier-border-hover);
+}
+.metadata-add-button {
+    color: var(--text-faint);
+    background-color: transparent;
+    box-shadow: none;
+}
+.metadata-add-button:hover {
+    color: var(--text-normal);
+}
+
+/* Frontmatter (YAML) — muted, monospaced */
+.frontmatter-container,
+.cm-hmd-frontmatter {
+    background-color: var(--background-primary-alt);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    padding: 0.6em 1em;
+    margin-bottom: 1.5em;
+    font-family: var(--font-monospace-theme);
+    font-size: var(--font-smaller);
+    color: var(--text-muted);
+}
+.frontmatter-container .frontmatter-section-label {
+    color: var(--text-faint);
+}
+
+/* Embeds — quiet document surface, not a floating card */
+.markdown-embed,
+.file-embed {
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    padding: 1em 1.2em;
+    margin: 1.2em 0;
+    background-color: var(--kami-surface-elevated);
+    box-shadow: none;
+}
+.markdown-embed-title,
+.file-embed-title {
+    color: var(--text-muted);
+    font-family: var(--font-interface-theme);
+    font-size: var(--font-smaller);
+    font-weight: var(--font-semibold);
+}
+
+/* Callout — kami monochrome document note.
+   Obsidian ships rainbow callouts by default; kami's single-accent rule
+   forbids that. Keep Obsidian's version-specific --callout-color contract,
+   and encode severity in border-left thickness instead. Lucide icons retain
+   their shape; only color is unified. */
+.callout {
+    background-color: var(--kami-surface-elevated);
+    border: 1px solid var(--background-modifier-border);
+    border-left: 3px solid var(--text-accent);
+    border-radius: 6px;
+    padding: 0.75em 1em;
+    margin: 1.2em 0;
+    box-shadow: none;
+}
+.callout-title,
+.callout-icon,
+.callout-icon .svg-icon,
+.callout-title-inner,
+.callout-fold {
+    color: var(--text-accent);
+}
+.callout-title {
+    background-color: transparent;  /* suppress Obsidian's callout-color tint */
+    font-family: var(--font-interface-theme);
+    font-size: 1em;
+    font-weight: var(--font-semibold);
+    letter-spacing: 0;
+}
+.callout-content {
+    color: var(--text-normal);
+}
+.callout-content > :first-child {
+    margin-top: 0.4em;
+}
+
+/* Severity escalation — gentle tip / success / question: 2.5pt */
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+    border-left-width: 3px;
+}
+/* Severity escalation — warning / caution / bug / attention: 3.5px */
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="bug"],
+.callout[data-callout="attention"] {
+    border-left-width: 3.5px;
+}
+/* Severity escalation — danger / error / failure: 3.5px + faint warm-red wash */
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="failure"] {
+    border-left-width: 3.5px;
+    background-color: rgba(140, 45, 45, 0.06);  /* barely-there warm-red, still monochrome-feeling */
+}
+
+/* =========================================================================
+   5. CodeMirror 6 — Live Preview & Source mode specifics
+   ========================================================================= */
+.cm-s-obsidian {
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+    line-height: var(--line-height-normal);
+}
+
+/* Active line — soft, not glowing */
+.cm-s-obsidian .cm-activeLine,
+.cm-s-obsidian .cm-active-line {
+    background-color: transparent;
+}
+.cm-s-obsidian .cm-gutterElement.cm-active {
+    background-color: transparent;
+    color: var(--text-muted);
+}
+
+/* Selection — ink-blue translucent with enough selector specificity for
+   CodeMirror's per-line selection backgrounds. */
+.cm-s-obsidian .cm-line .cm-selectionBackground,
+.cm-s-obsidian .cm-line .cm-selection,
+.cm-s-obsidian .cm-content .cm-selection,
+.cm-s-obsidian .cm-content ::selection,
+.cm-s-obsidian .cm-lines .cm-selection {
+    background-color: var(--text-selection);
+}
+
+/* Cursor — ink blue, soft blink */
+.cm-s-obsidian .cm-cursor,
+.cm-s-obsidian .cm-cursorLayer .cm-cursor {
+    border-left: 2px solid var(--interactive-accent);
+    color: var(--interactive-accent);
+}
+
+/* Formatting marks (#, *, -, etc.) — faint, like punctuation */
+.cm-s-obsidian .cm-formatting,
+.cm-s-obsidian .cm-formatting-header,
+.cm-s-obsidian .cm-formatting-list-ul,
+.cm-s-obsidian .cm-formatting-list-ol,
+.cm-s-obsidian .cm-formatting-quote,
+.cm-s-obsidian .cm-formatting-strong,
+.cm-s-obsidian .cm-formatting-em,
+.cm-s-obsidian .cm-formatting-highlight,
+.cm-s-obsidian .cm-formatting-strikethrough,
+.cm-s-obsidian .cm-formatting-link,
+.cm-s-obsidian .cm-formatting-code,
+.cm-s-obsidian .cm-formatting-code-block {
+    color: var(--text-faint);
+    opacity: 0.7;
+}
+.cm-s-obsidian .cm-formatting-header {
+    font-weight: var(--font-semibold);
+}
+
+/* Code block language labels & content */
+.cm-s-obsidian .HyperMD-codeblock,
+.cm-s-obsidian .cm-hmd-frontmatter {
+    background-color: var(--code-background);
+    font-family: var(--font-monospace-theme);
+    font-size: var(--code-size);
+    line-height: var(--line-height-readonly);
+    color: var(--code-normal);
+}
+.cm-s-obsidian .HyperMD-codeblock {
+    padding-left: 1em;
+    padding-right: 1em;
+}
+
+/* =========================================================================
+   6. UI Components — buttons, inputs, modals, menus, prompts
+   ========================================================================= */
+/* Button two-tier system — kami Decision Lookup:
+   - Primary (mod-cta): ink-blue fill + ivory text
+   - Default (Secondary): warm-sand bg + charcoal text + ring shadow
+   Ghost variant removed: no matching Obsidian modifier class exists;
+   re-add when a community plugin surfaces a real `.mod-ghost` selector. */
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)) {
+    background-color: var(--background-modifier-border);  /* warm-sand #e8e6dc */
+    color: var(--text-normal);  /* charcoal */
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    padding: 0.4em 0.9em;
+    font-size: var(--font-small);
+    font-family: var(--font-interface-theme);
+    cursor: pointer;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+    box-shadow: var(--ring-warm);  /* kami Button: ring shadow */
+}
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover {
+    background-color: var(--background-modifier-border-hover);
+    box-shadow: 0 0 0 1px var(--background-modifier-border-focus);
+}
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):active {
+    background-color: var(--background-modifier-border-focus);
+}
+
+/* Primary CTA — ink-blue fill + ivory text */
+button.mod-cta:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)),
+button.mod-primary:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)) {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    box-shadow: none;
+}
+button.mod-cta:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover,
+button.mod-primary:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)):hover {
+    background-color: var(--interactive-accent-hover);
+    box-shadow: none;
+}
+
+/* Text input, textarea, dropdown */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+.dropdown {
+    background-color: var(--background-modifier-form-field);
+    border: 1px solid var(--background-modifier-border);
+    color: var(--text-normal);
+    border-radius: var(--radius-s);
+    /* Do NOT override padding — Obsidian's default input padding reserves
+       space for the magnifier icon in search inputs (command palette,
+       Style Settings search, file explorer search). Overriding to a small
+       uniform value causes the icon to overlap the placeholder text. */
+    font-size: var(--font-small);
+    font-family: var(--font-interface-theme);
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+.dropdown:focus {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 2px var(--background-modifier-active-hover);
+    outline: none;
+}
+
+/* Modals & prompts (command palette, switcher, settings) */
+.modal-container .modal,
+.prompt,
+.suggestion-container {
+    background-color: var(--modal-background);
+    border: var(--modal-border-width) solid var(--modal-border-color);
+    border-radius: var(--modal-radius);
+    box-shadow: var(--whisper-shadow);
+}
+
+.popover {
+    background-color: var(--kami-surface-elevated);
+    border: var(--modal-border-width) solid var(--modal-border-color);
+    border-radius: var(--radius-m);
+    box-shadow: var(--whisper-shadow);
+}
+.popover.hover-popover .markdown-preview-view {
+    padding: 16px 20px 20px;
+    font-size: 0.92em;
+    line-height: 1.6;
+}
+.popover.hover-popover .markdown-embed {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+.modal .modal-title,
+.prompt .prompt-title {
+    color: var(--text-normal);
+    font-weight: var(--font-semibold);
+    font-family: var(--font-interface-theme);
+}
+
+.suggestion-item {
+    color: var(--text-normal);
+    border-radius: var(--radius-s);
+}
+.suggestion-item:hover,
+.suggestion-item.is-selected {
+    background-color: var(--background-modifier-active-hover);
+    color: var(--text-accent);
+}
+
+/* Right-click menu */
+.menu {
+    background-color: var(--modal-background);
+    border: var(--modal-border-width) solid var(--modal-border-color);
+    border-radius: var(--radius-m);
+    box-shadow: var(--whisper-shadow);
+    padding: 4px;
+}
+.menu-item {
+    color: var(--text-normal);
+    border-radius: var(--radius-s);
+    padding: 0.4em 0.8em;
+    font-size: var(--font-small);
+    font-family: var(--font-interface-theme);
+}
+.menu-item:hover,
+.menu-item.is-selected {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+.menu-item.is-label {
+    color: var(--text-faint);
+    font-size: var(--font-smallest);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Notice (top-right toast) */
+.notice {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+    font-family: var(--font-interface-theme);
+}
+
+/* Settings panel — vertical tabs */
+.vertical-tab-header {
+    background-color: var(--background-secondary);
+    border-right: var(--divider-width) solid var(--divider-color);
+}
+.vertical-tab-nav-item {
+    color: var(--nav-item-color);
+    padding: 0.5em 1em;
+    font-family: var(--font-interface-theme);
+    transition: background-color 120ms ease, color 120ms ease;
+}
+.vertical-tab-nav-item:hover {
+    background-color: var(--nav-item-background-hover);
+    color: var(--nav-item-color-hover);
+}
+.vertical-tab-nav-item.is-active {
+    color: var(--nav-item-color-active);
+    background-color: var(--nav-item-background-active);
+    box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+.vertical-tab-content-container {
+    background-color: var(--background-primary);
+}
+.setting-item {
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Toggle switch */
+.toggle {
+    width: var(--toggle-width);
+    height: calc(var(--toggle-thumb-radius) + 4px);
+    border: 1px solid var(--background-modifier-border-hover);
+    background-color: var(--background-primary-alt);
+    border-radius: var(--toggle-radius);
+}
+.toggle.is-enabled {
+    background-color: var(--interactive-accent);
+    border-color: var(--interactive-accent);
+}
+.toggle-thumb {
+    width: var(--toggle-thumb-radius);
+    height: var(--toggle-thumb-radius);
+    background-color: var(--kami-surface-elevated);
+    border-radius: 50%;
+    box-shadow: var(--shadow-s);
+}
+
+/* =========================================================================
+   7. Dark Variant — warm charcoal + mist blue
+   ========================================================================= */
+/* Dark mode keeps the warm charcoal family while lifting the accent enough to
+   remain readable on both the document and elevated planes. */
+body.theme-dark {
+    /* --- Surfaces --- */
+    --background-primary: #1B1A18;
+    --background-primary-alt: #22211E;
+    --background-secondary: #141311;
+    --background-secondary-alt: #1F1E1B;
+    --kami-surface-elevated: #242320;
+    --background-modifier-border: #32302B;
+    --background-modifier-border-hover: #44413A;
+    --background-modifier-border-focus: #58544B;
+    --background-modifier-form-field: #22211E;
+    --background-modifier-cover: rgba(20, 19, 17, 0.84);
+    --background-modifier-hover: rgba(219, 214, 198, 0.06);
+    --background-modifier-active-hover: rgba(107, 156, 199, 0.16);
+    --background-modifier-success: rgba(138, 166, 96, 0.16);
+    --background-modifier-error:   rgba(200, 100, 100, 0.16);
+
+    /* --- Text --- */
+    --text-normal: #DBD6C6;
+    --text-muted: #A49E90;
+    --text-faint: #847E70;
+    --text-olive: #B3AD9E;
+    --text-on-accent: #141311;
+    --text-error:                  #d68a8a;
+    --text-success:                #a3b878;
+    --text-accent: #6B9CC7;
+    --text-accent-hover: #84B1D9;
+    --text-highlight-bg:           #5a4a1f;
+    --text-highlight-bg-active:    #6e5c2a;
+    --text-selection: rgba(107, 156, 199, 0.28);
+
+    /* --- Interactive --- */
+    --interactive-normal: #22211E;
+    --interactive-hover: #2A2926;
+    --interactive-accent:          var(--text-accent);
+    --interactive-accent-hover: var(--text-accent-hover);
+    --interactive-success:         #a3b878;
+    --tag-color: #8AB7DF;
+    --tag-color-hover: #A7CBEB;
+    --tag-background: #212E3B;
+    --tag-background-hover: #293A4A;
+
+    /* --- Workspace shell --- */
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary);
+    --titlebar-border-color:       var(--divider-color);
+    --tab-container-background: var(--background-secondary);
+    --tab-background-active:       var(--background-primary);
+    --tab-text-color: var(--text-faint);
+    --tab-text-color-active:       var(--text-normal);
+    --tab-text-color-focused: var(--text-faint);
+    --tab-text-color-focused-active: var(--text-normal);
+    --tab-text-color-focused-active-current: var(--text-normal);
+    --tab-divider-color:           var(--divider-color);
+    --tab-outline-color:           var(--background-modifier-border);
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-secondary);
+    --divider-color: #2A2824;
+    --indentation-guide-color: #2B2925;
+    --indentation-guide-color-active: #575248;
+    --divider-color-hover:         var(--background-modifier-border-hover);
+    --nav-item-color: var(--text-muted);
+    --nav-item-color-hover:        var(--text-normal);
+    --nav-item-color-active:       var(--text-normal);
+    --nav-item-color-selected:     var(--text-normal);
+    --nav-item-background-hover:   var(--background-modifier-hover);
+    --nav-item-background-active: var(--background-modifier-active-hover);
+    --nav-item-background-selected: var(--background-modifier-active-hover);
+    --status-bar-background: var(--background-secondary);
+    --status-bar-border-color:     var(--divider-color);
+    --status-bar-text-color: var(--text-faint);
+    --modal-background: var(--kami-surface-elevated);
+    --modal-border-color:          var(--background-modifier-border);
+
+    /* --- Syntax --- */
+    --syntax-bg: #21201D;
+    --syntax-text: #DBD6C6;
+    --syntax-comment:              #7a7568;
+    --syntax-keyword:              #6b9cc7;  /* Ink Light, used sparingly */
+    --syntax-string:               #b4b09e;
+    --syntax-number:               #c9a76a;
+    --syntax-tag:                  #a8a294;
+    --syntax-atom:                 #6b9cc7;
+    --syntax-variable:             #e8e3d2;
+    --syntax-function:             #6b9cc7;
+    --syntax-property:             #b4b09e;
+    --syntax-punctuation:          #a8a294;
+
+    --code-background: #21201D;
+    --code-normal:                 var(--syntax-text);
+    --inline-code-background: #272522;
+    --inline-code-normal: #C9C3B3;
+    --code-comment:                var(--syntax-comment);
+    --code-function:               var(--syntax-function);
+    --code-important:              var(--syntax-keyword);
+    --code-keyword:                var(--syntax-keyword);
+    --code-operator:               var(--syntax-punctuation);
+    --code-property:               var(--syntax-property);
+    --code-punctuation:            var(--syntax-punctuation);
+    --code-string:                 var(--syntax-string);
+    --code-tag:                    var(--syntax-tag);
+    --code-value:                  var(--syntax-number);
+
+    /* --- Scrollbar --- */
+    --scrollbar-bg: transparent;
+    --scrollbar-thumb-bg: rgba(232, 227, 210, 0.10);
+    --scrollbar-active-thumb-bg: rgba(232, 227, 210, 0.20);
+
+    /* --- Depth: ring/whisper still, but darker ring tone --- */
+    --ring-warm: 0 0 0 1px var(--background-modifier-border-hover);
+    --whisper-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-s: var(--ring-warm);
+    --shadow-m: var(--ring-warm);
+    --shadow-l: var(--whisper-shadow);
+
+    --background-modifier-box-shadow: rgba(0, 0, 0, 0.32);
+    --background-modifier-box-shadow-hover: rgba(0, 0, 0, 0.48);
+}
+
+/* =========================================================================
+   8. Mobile & Tablet — reading and shell ergonomics
+   ========================================================================= */
+body.is-mobile {
+    --input-height: 38px;
+    --header-height: 44px;
+}
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-toolbar,
+body.is-mobile .workspace-drawer,
+body.is-mobile .workspace-drawer-header,
+body.is-mobile .workspace-drawer-active-tab-header {
+    background-color: var(--background-secondary);
+    border-color: var(--divider-color);
+}
+body.is-mobile .workspace-drawer .workspace-leaf-content {
+    background-color: var(--background-secondary);
+}
+body.is-mobile .view-header {
+    background-color: var(--background-primary);
+    border-bottom: var(--divider-width) solid var(--divider-color);
+}
+body.is-mobile .clickable-icon {
+    min-width: 40px;
+    min-height: 40px;
+}
+body.is-mobile .callout {
+    padding: 0.7em 0.9em;
+}
+body.is-mobile .markdown-preview-view pre {
+    padding: 0.75em 0.9em;
+    font-size: 0.85em;
+}
+body.is-mobile .modal-container .modal {
+    background-color: var(--kami-surface-elevated);
+}
+
+body.is-phone {
+    --file-margins: 18px 20px;
+    --inline-title-size: 1.65em;
+    --h1-size: 1.55em;
+    --h2-size: 1.3em;
+    --h3-size: 1.12em;
+}
+body.is-phone .markdown-preview-view {
+    padding: 18px 20px 72px;
+}
+body.is-phone .markdown-preview-view.kami-cards :is(.markdown-preview-sizer, .markdown-preview-section) > .el-table table tbody,
+body.is-phone .markdown-preview-view.kami-cards table.dataview tbody {
+    grid-template-columns: 1fr;
+}
+
+body.is-tablet {
+    --file-margins: 28px 36px;
+}
+body.is-tablet .markdown-preview-view {
+    padding: 28px 36px 80px;
+}
+
+/* =========================================================================
+   9. Print / PDF export — white paper with warm document surfaces
+   ========================================================================= */
+@media print {
+    @page {
+        background: #ffffff;
+    }
+
+    body.theme-light,
+    body.theme-dark {
+        --background-primary: #ffffff;
+        --background-primary-alt: #F6F4EC;
+        --background-secondary: #F6F4EC;
+        --background-secondary-alt: #EFECE3;
+        --kami-surface-elevated: #F6F4EC;
+        --background-modifier-border: #E0DCD0;
+        --background-modifier-border-hover: #CFC9B8;
+        --background-modifier-form-field: #F6F4EC;
+        --text-normal: #282724;
+        --text-muted: #5C5952;
+        --text-faint: #736F65;
+        --text-olive: #525048;
+        --text-accent: #1B365D;
+        --text-accent-hover: #2A4E82;
+        --interactive-accent: #1B365D;
+        --divider-color: #E3DFD3;
+        --code-background: #F6F4EC;
+        --code-normal: #282724;
+        --inline-code-background: #F6F4EC;
+        --inline-code-normal: #3D3B36;
+        color: #282724;
+        background: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body,
+    .print,
+    .print-container,
+    .markdown-preview-view,
+    .markdown-preview-view .markdown-preview-sizer,
+    .markdown-source-view,
+    .cm-s-obsidian {
+        color: #282724;
+        background-color: #ffffff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .callout,
+    .markdown-embed,
+    .file-embed,
+    .frontmatter-container,
+    .metadata-container,
+    pre,
+    .markdown-preview-view pre,
+    code:not(pre > code),
+    .cm-inline-code,
+    .cm-s-obsidian .HyperMD-codeblock,
+    .cm-s-obsidian .cm-hmd-frontmatter {
+        color: #282724;
+        background-color: #F6F4EC;
+        border-color: #E0DCD0;
+        box-shadow: none;
+    }
+
+    .markdown-preview-view tbody tr:nth-child(even) {
+        background-color: #F6F4EC;
+    }
+
+    .metadata-container,
+    .metadata-container :is(input[type="text"], .metadata-property-key-input, .metadata-property-value input, .metadata-input-longtext, .multi-select-container) {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    .markdown-preview-view :is(th, td),
+    blockquote,
+    .HyperMD-quote,
+    hr,
+    .HyperMD-hr {
+        border-color: #E0DCD0;
+    }
+}
+
+/* =========================================================================
+   10. Reduced motion — respect user OS preference
+   ========================================================================= */
+/* Scoped to elements where kami itself defines transitions. */
+@media (prefers-reduced-motion: reduce) {
+    button:where(:not(.clickable-icon):not(.copy-code-button):not(.view-action):not(.workspace-tab-header-inner-close-button):not(.search-input-clear-button):not(.modal-close-button):not(.metadata-add-button)),
+    input,
+    textarea,
+    .dropdown,
+    .callout,
+    .markdown-embed,
+    .file-embed,
+    .workspace-tab-header,
+    .nav-file-title,
+    .nav-folder-title,
+    .suggestion-item,
+    .vertical-tab-nav-item,
+    .menu-item,
+    body.theme-dark :is(.markdown-preview-view, .markdown-source-view.mod-cm6) img,
+    .markdown-preview-view.kami-cards tbody tr,
+    body:not(.is-mobile) .workspace-ribbon .clickable-icon,
+    body:not(.is-mobile) .view-actions .clickable-icon,
+    body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon,
+    body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon,
+    body:not(.is-mobile) .nav-header .clickable-icon,
+    a,
+    .cm-hmd-internal-link,
+    .cm-link {
+        transition-duration: 0.01ms;
+        animation-duration: 0.01ms;
+    }
+}
