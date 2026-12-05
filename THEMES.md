@@ -1172,7 +1172,7 @@
 | [tbdl](themes/tbdl) | [ledokter/obsidian-tbdl-theme](https://github.com/ledokter/obsidian-tbdl-theme) | 11 | 2.2.1 | listed | [view](themes/tbdl/screenshot.png) |
 | [Tea and Coffee](themes/tea-and-coffee) | [richardqnguyen/obsidian-tea-and-coffee](https://github.com/richardqnguyen/obsidian-tea-and-coffee) | 68 | 2.3.3 | listed | [view](themes/tea-and-coffee/screenshot.png) |
 | [Tech001](themes/tech001) | [volodinroman/obsidian-tech001-theme](https://github.com/volodinroman/obsidian-tech001-theme) | 5 | 1.0.4 | delisted | [view](themes/tech001/screenshot.png) |
-| [Techwear](themes/techwear) | [dlsdgj/Techwear](https://github.com/dlsdgj/Techwear) | 3 | 0.2.0 | listed | [view](themes/techwear/screenshot.png) |
+| [Techwear](themes/techwear) | [dlsdgj/Techwear](https://github.com/dlsdgj/Techwear) | 3 | 0.2.0 | delisted | [view](themes/techwear/screenshot.png) |
 | [Tela](themes/tela) | [rbartoli/obsidian-tela-theme](https://github.com/rbartoli/obsidian-tela-theme) | 7 | 1.2.2 | listed | [view](themes/tela/screenshot.png) |
 | [termina](themes/termina) | [xevrion/obsidian-termina](https://github.com/xevrion/obsidian-termina) | 3 | 1.0.2 | listed | [view](themes/termina/screenshot.png) |
 | [Terminal](themes/terminal) | [zcysxy/Obsidian-Terminal-Theme](https://github.com/zcysxy/Obsidian-Terminal-Theme) | 15 | 1.0.5 | listed | [view](themes/terminal/screenshot.png) |
