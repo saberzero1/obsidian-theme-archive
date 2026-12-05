@@ -70,7 +70,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/minimal"><img src="../themes/minimal/screenshot.png" alt="Minimal" width="100%" loading="lazy"></a><br><a href="../themes/minimal"><b>Minimal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/minimal-dracula"><img src="../themes/minimal-dracula/screenshot.png" alt="Minimal Dracula" width="100%" loading="lazy"></a><br><a href="../themes/minimal-dracula"><b>Minimal Dracula</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/minimal-dracula"><img src="../themes/minimal-dracula/screenshot.png" alt="Minimal Dracula" width="100%" loading="lazy"></a><br><a href="../themes/minimal-dracula"><b>Minimal Dracula</b></a></td>
 <td width="33%" valign="top"><a href="../themes/minimal-edge"><img src="../themes/minimal-edge/screenshot.png" alt="Minimal Edge" width="100%" loading="lazy"></a><br><a href="../themes/minimal-edge"><b>Minimal Edge</b></a></td>
 </tr>
 <tr>

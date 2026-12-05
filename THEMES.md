@@ -624,7 +624,7 @@
 | [Kioku](themes/kioku) | [hanagatacyouitirou-collab/obsidian-kioku-theme](https://github.com/hanagatacyouitirou-collab/obsidian-kioku-theme) | 1 | 1.0.0 | listed | [view](themes/kioku/screenshot.png) |
 | [Kirei](themes/kirei) | [rushi-cheulwar/Kirei](https://github.com/rushi-cheulwar/Kirei) | 1 | 1.0.0 | listed | [view](themes/kirei/screenshot.webp) |
 | [Kiwi Mono](themes/kiwi-mono) | [c-sooyoung/kiwi-mono-obsidian-theme](https://github.com/c-sooyoung/kiwi-mono-obsidian-theme) | 2 | 1.1.0 | listed | [view](themes/kiwi-mono/screenshot.png) |
-| [klob standard](themes/klob-standard) | [xklob/obsidian-klob-theme](https://github.com/xklob/obsidian-klob-theme) | 2 | 1.0.1 | listed | [view](themes/klob-standard/screenshot.webp) |
+| [klob standard](themes/klob-standard) | [xklob/obsidian-klob-theme](https://github.com/xklob/obsidian-klob-theme) | 2 | 1.0.1 | listed | [view](themes/klob-standard/screenshot.png) |
 | [Konban](themes/konban) | [ashotis/konban](https://github.com/ashotis/konban) | 2 | 1.0.1 | listed | [view](themes/konban/screenshot.png) |
 | [Kurokula](themes/kurokula) | [indyandie/kurokula-obsidian-theme](https://github.com/indyandie/kurokula-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/kurokula/screenshot.png) |
 | [KXC Cipher](themes/kxc-cipher) | [kxc-korthcore/obsidian-kxc-cipher](https://github.com/kxc-korthcore/obsidian-kxc-cipher) | 1 | 1.0.0 | listed | [view](themes/kxc-cipher/screenshot.png) |
@@ -718,7 +718,7 @@
 | [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed | [view](themes/minilite-flat/screenshot.png) |
 | [Minimal](themes/minimal) | [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) | 393 | 9.1.4 | listed | [view](themes/minimal/screenshot.png) |
 | [Minimal-Dark-Coder](themes/minimal-dark-coder) | [krishna-sen-programming-world/Minimal-Dark-Coder](https://github.com/krishna-sen-programming-world/Minimal-Dark-Coder) | 2 | 1.0.0 | listed | [view](themes/minimal-dark-coder/screenshot.jpg) |
-| [Minimal Dracula](themes/minimal-dracula) | [druxorey/minimal-dracula-for-obsidian](https://github.com/druxorey/minimal-dracula-for-obsidian) | 28 | 1.8.7 | delisted | [view](themes/minimal-dracula/screenshot.png) |
+| [Minimal Dracula](themes/minimal-dracula) | [druxorey/minimal-dracula-for-obsidian](https://github.com/druxorey/minimal-dracula-for-obsidian) | 28 | 1.8.7 | listed | [view](themes/minimal-dracula/screenshot.png) |
 | [Minimal Edge](themes/minimal-edge) | [hariiy-sys/Obsidian-Minimal-Edge](https://github.com/hariiy-sys/Obsidian-Minimal-Edge) | 16 | 1.9.6 | listed | [view](themes/minimal-edge/screenshot.png) |
 | [Minimal Red](themes/minimal-red) | [afonsomiranda02/MinimalRed-Obsidian-Theme](https://github.com/afonsomiranda02/MinimalRed-Obsidian-Theme) | 1 | 1.0.0 | listed | [view](themes/minimal-red/screenshot.png) |
 | [Minimal-Resources](themes/minimal-resources) | [jonsnow231/Minimal-Resources](https://github.com/jonsnow231/Minimal-Resources) | 1 | 0.1.0 | removed, repo gone |  |

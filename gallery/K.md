@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/kiwi-mono"><img src="../themes/kiwi-mono/screenshot.png" alt="Kiwi Mono" width="100%" loading="lazy"></a><br><a href="../themes/kiwi-mono"><b>Kiwi Mono</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/klob-standard"><img src="../themes/klob-standard/screenshot.webp" alt="klob standard" width="100%" loading="lazy"></a><br><a href="../themes/klob-standard"><b>klob standard</b></a></td>
+<td width="33%" valign="top"><a href="../themes/klob-standard"><img src="../themes/klob-standard/screenshot.png" alt="klob standard" width="100%" loading="lazy"></a><br><a href="../themes/klob-standard"><b>klob standard</b></a></td>
 <td width="33%" valign="top"><a href="../themes/konban"><img src="../themes/konban/screenshot.png" alt="Konban" width="100%" loading="lazy"></a><br><a href="../themes/konban"><b>Konban</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kurokula"><img src="../themes/kurokula/screenshot.png" alt="Kurokula" width="100%" loading="lazy"></a><br><a href="../themes/kurokula"><b>Kurokula</b></a></td>
 </tr>
