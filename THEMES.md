@@ -122,7 +122,7 @@
 | [Blackbird](themes/blackbird) | [vanadium23/obsidian-blackbird-theme](https://github.com/vanadium23/obsidian-blackbird-theme) | 5 | 0.0.0 | listed | [view](themes/blackbird/screenshot.png) |
 | [Blade Runner](themes/blade-runner) | [ducktapekiller/blade-runner](https://github.com/ducktapekiller/blade-runner) | 5 | 1.0.4 | listed | [view](themes/blade-runner/screenshot.png) |
 | [Blade Runner Noir](themes/blade-runner-noir) | [alibi85/blade-runner-obsidian](https://github.com/alibi85/blade-runner-obsidian) | 1 | 1.0.0 | listed | [view](themes/blade-runner-noir/screenshot.png) |
-| [Bliss](themes/bliss) | [itsjusthaif/obsidian-bliss](https://github.com/itsjusthaif/obsidian-bliss) | 5 | 1.3.0 | listed | [view](themes/bliss/screenshot.png) |
+| [Bliss](themes/bliss) | [itsjusthaif/obsidian-bliss](https://github.com/itsjusthaif/obsidian-bliss) | 5 | 1.3.0 | listed, repo gone | [view](themes/bliss/screenshot.png) |
 | [blobob](themes/blobob) | [kazi-aidah/blobob](https://github.com/kazi-aidah/blobob) | 3 | 0.2.1 | delisted | [view](themes/blobob/screenshot.png) |
 | [Bloc](themes/bloc) | [draivika/bloc](https://github.com/draivika/bloc) | 3 | 0.1.2 | listed | [view](themes/bloc/screenshot.png) |
 | [Blood Rush](themes/blood-rush) | [incantatem2/Obsidian-blood-rush](https://github.com/incantatem2/Obsidian-blood-rush) | 2 | 1.0.2 | listed | [view](themes/blood-rush/screenshot.jpg) |
