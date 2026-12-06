@@ -1249,7 +1249,7 @@
 | [Venom](themes/venom) | [fatiger92/obsidian_venom_theme](https://github.com/fatiger92/obsidian_venom_theme) | 3 | 0.0.3 | removed, repo gone | [view](themes/venom/screenshot.png) |
 | [Vercel Geist](themes/vercel-geist) | [en3sis/vercel-obsidian](https://github.com/en3sis/vercel-obsidian) | 1 | 1.0.0 | delisted | [view](themes/vercel-geist/screenshot.png) |
 | [Vermilion](themes/vermilion) | [vigor-13/vermilion-theme](https://github.com/vigor-13/vermilion-theme) | 1 | 1.0.0 | delisted | [view](themes/vermilion/screenshot.png) |
-| [Verso](themes/verso) | [linuz90/obsidian-verso](https://github.com/linuz90/obsidian-verso) | 10 | 1.0.9 | listed | [view](themes/verso/screenshot.png) |
+| [Verso](themes/verso) | [linuz90/obsidian-verso](https://github.com/linuz90/obsidian-verso) | 10 | 1.0.9 | listed, repo gone | [view](themes/verso/screenshot.png) |
 | [Vesnea Vibe](themes/vesnea-vibe) | [seavalanche/vesnea-obsidian-theme](https://github.com/seavalanche/vesnea-obsidian-theme) | 3 | 1.2.0 | delisted | [view](themes/vesnea-vibe/screenshot.png) |
 | [Vesper](themes/vesper) | [omarrashad/obsidian-vesper](https://github.com/omarrashad/obsidian-vesper) | 1 | 1.0.0 | listed | [view](themes/vesper/screenshot.png) |
 | [Vesper Golden](themes/vesper-golden) | [everydayapps/vesper-golden](https://github.com/everydayapps/vesper-golden) | 3 | 1.0.2 | listed | [view](themes/vesper-golden/screenshot.png) |
