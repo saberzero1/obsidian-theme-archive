@@ -196,5 +196,6 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/synthwave-84"><img src="../themes/synthwave-84/screenshot.png" alt="Synthwave '84" width="100%" loading="lazy"></a><br><a href="../themes/synthwave-84"><b>Synthwave '84</b></a></td>
 <td width="33%" valign="top"><a href="../themes/synthwave-pro"><img src="../themes/synthwave-pro/screenshot.png" alt="Synthwave Pro" width="100%" loading="lazy"></a><br><a href="../themes/synthwave-pro"><b>Synthwave Pro</b></a></td>
+<td width="33%" valign="top"><a href="../themes/system-6"><img src="../themes/system-6/screenshot.webp" alt="System 6" width="100%" loading="lazy"></a><br><a href="../themes/system-6"><b>System 6</b></a></td>
 </tr>
 </table>
