@@ -1,0 +1,2384 @@
+/* ============================================================
+   gogoga — an Obsidian theme replicating the design language of
+   Tolaria (https://github.com/refactoringhq/tolaria, AGPL-3.0)
+
+   Design tokens ported from Tolaria's src/index.css + src/theme.json:
+   Notion-flavored light palette, warm dark palette, #155DFF accent,
+   Inter typography, 15px/1.5 editor scale, blue list markers.
+   ============================================================ */
+
+/* Options for the Style Settings plugin. Every toggle below is opt-IN,
+   so the theme keeps its intended defaults when the plugin is absent. */
+
+/* @settings
+
+name: gogoga
+id: gogoga
+settings:
+    -
+        id: gg-colors
+        title: Colors
+        title.zh: 配色
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gg-accent
+        title: Accent color
+        title.zh: 强调色
+        description: Used by links, list markers, checkboxes, blockquote bars and more. Without a value here it follows Settings → Appearance → Accent color
+        description.zh: 链接、列表符号、复选框、引用块边栏等都跟随这个颜色。这里不设时跟随「设置 → 外观 → 强调色」
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#155DFF'
+        default-dark: '#78A4FF'
+    -
+        id: gg-accent-hover
+        title: Accent color (hover)
+        title.zh: 强调色（悬停态）
+        description: Links, buttons and tags while the mouse is over them. The hover line highlight has its own color under Features
+        description.zh: 鼠标停在链接、按钮、标签上时的颜色。悬停行强调的底色在「特性开关」里单独设置
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#0D4AD6'
+        default-dark: '#9BBEFF'
+    -
+        id: code-normal
+        title: Inline code text color
+        title.zh: 行内代码文字颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#8E2726'
+        default-dark: '#FFA6A3'
+    -
+        id: gg-heading-text-color
+        title: Heading color
+        title.zh: 标题颜色
+        description: Applies to H1–H6
+        description.zh: 对一到六级标题都生效
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-italic-color
+        title: Italic text color
+        title.zh: 斜体颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#E6E1D8'
+    -
+        id: gg-typography
+        title: Typography
+        title.zh: 排版
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gg-font-text
+        title: Body font
+        title.zh: 正文字体
+        description: Leave empty to use Inter. The system font stack is always added as a fallback.
+        description.zh: 留空则使用 Inter。系统字体栈会自动作为后备，无需填写。
+        type: variable-text
+        default: Inter
+        quotes: true
+    -
+        id: gg-text-weight
+        title: Body text weight
+        title.zh: 正文字重
+        description: 400 is regular. Raise it if the text looks too thin; bold text stays heavier than body text
+        description.zh: 400 为常规。觉得字太细可以调高，粗体会始终比正文粗一档
+        type: variable-number-slider
+        default: 400
+        min: 300
+        max: 600
+        step: 50
+    -
+        id: gogoga-bold-style
+        title: Bold text style
+        title.zh: 加粗样式
+        description: Classic keeps bold the same color as body text. Accent color tints it, highlighter adds a light marker stroke under it
+        description.zh: 「经典」是默认样子，加粗和正文同色；「强调色」给加粗上强调色；「荧光笔」在加粗文字下半部分加一道淡色底
+        type: class-select
+        allowEmpty: false
+        default: gogoga-bold-classic
+        options:
+            -
+                label: Classic
+                value: gogoga-bold-classic
+            -
+                label: Accent color
+                value: gogoga-bold-accent
+            -
+                label: Highlighter
+                value: gogoga-bold-marker
+    -
+        id: gg-bold-color
+        title: Bold text color
+        title.zh: 加粗颜色
+        description: Leave unset to follow the style above. Takes priority over it once set
+        description.zh: 不设时跟随上面的加粗样式；设了以后优先用这个颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: bold-modifier
+        title: How much heavier bold is
+        title.zh: 加粗比正文粗多少
+        description: Added to the body text weight; 200 turns 400 into 600. Chinese fonts on macOS (PingFang) stop at 600, so higher values only make Latin letters heavier; use the stroke below to thicken Chinese
+        description.zh: 在正文字重上加多少，200 就是 400 → 600。macOS 的中文字体（苹方）最粗只到 600，调得更高只有英文会变粗；中文想更粗请用下面的笔画加粗
+        type: variable-number-slider
+        default: 200
+        min: 100
+        max: 500
+        step: 100
+    -
+        id: gg-bold-stroke
+        title: Thicken bold strokes
+        title.zh: 加粗笔画加粗
+        description: Adds a hairline outline in the text color to bold text, which makes Chinese heavier too. 0 turns it off; 0.15–0.3 is usually enough
+        description.zh: 给加粗文字描一圈同色细边，中文也会跟着变粗。0 为关闭，一般 0.15–0.3 就够
+        type: variable-number-slider
+        default: 0
+        min: 0
+        max: 0.6
+        step: 0.05
+        format: px
+    -
+        id: file-line-width
+        title: Line width
+        title.zh: 正文行宽
+        description: Tolaria's editor measure is 740px
+        description.zh: Tolaria 的编辑区测量宽度是 740px
+        type: variable-number
+        default: 740
+        format: px
+    -
+        id: table-column-min-width
+        title: Minimum table column width
+        title.zh: 表格最小列宽
+        description: Raise it to give sparse tables more room; lower it so long content fills the line sooner
+        description.zh: 调大让稀疏表格更舒展，调小让长内容更早占满行宽
+        type: variable-number
+        default: 100
+        format: px
+    -
+        id: gg-properties-font-size
+        title: Properties text size
+        title.zh: 笔记属性字号
+        description: Names and values in the properties block at the top of a note. 12px follows Tolaria
+        description.zh: 笔记顶部属性区里属性名和值的字号。12px 和 Tolaria 一致
+        type: variable-number-slider
+        default: 12
+        min: 11
+        max: 24
+        step: 1
+        format: px
+    -
+        id: gg-features
+        title: Features
+        title.zh: 特性开关
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gogoga-hide-h1-divider
+        title: Hide the divider under H1
+        title.zh: 隐藏一级标题下方的分隔线
+        description: Tolaria draws a divider under every H1 and treats it as the note title
+        description.zh: Tolaria 在每个 H1 下画一条分隔线，把它当作笔记标题
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-uniform-bullets
+        title: Same bullet at every level
+        title.zh: 统一嵌套列表符号
+        description: By default nested levels use Tolaria's dot / circle / square; turn on to use dots everywhere
+        description.zh: 默认按 Tolaria 的实心点 / 空心圆 / 方块区分层级，开启后全部使用实心点
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-hover-highlight
+        title: Highlight the line under the mouse
+        title.zh: 悬停行强调
+        description: A light accent-tinted background on the line or paragraph under the mouse, in both editing and reading views
+        description.zh: 鼠标所在的行（段落）带一层淡淡的强调色底，编辑和阅读视图都生效
+        type: class-toggle
+        default: false
+    -
+        id: gg-line-hover
+        title: Hover highlight color
+        title.zh: 悬停行强调的底色
+        description: Leave unset to use a light tint of the accent color. Keep the opacity low so text stays readable
+        description.zh: 不设时用强调色的淡色。建议透明度调低一些，免得盖住文字
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#155DFF12'
+        default-dark: '#78A4FF1F'
+    -
+        id: gogoga-heading-level
+        title: Heading level markers
+        title.zh: 标题等级标记
+        description: A small H1–H6 label in the margin left of each heading
+        description.zh: 在每个标题左侧的空白处显示一个小小的 H1–H6 标记
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-focus-mode
+        title: Focus mode
+        title.zh: 聚焦模式
+        description: While typing, everything except the current line (paragraph) fades out; in reading view the block under the mouse stays bright
+        description.zh: 写作时只有光标所在的行（段落）保持清晰，其余内容变淡；阅读视图里跟随鼠标所在的段落
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-subpixel-text
+        title: Use the system's font rendering
+        title.zh: 使用系统字体渲染
+        description: By default text uses grayscale antialiasing (as in Tolaria, which looks lighter); turn on to use the system's subpixel rendering. macOS only — on Windows use Body text weight instead
+        description.zh: 默认使用灰度抗锯齿（与 Tolaria 一致，字重看起来更细），开启后回到系统默认的次像素渲染。仅 macOS 有效，Windows 上请用「正文字重」调粗
+        type: class-toggle
+        default: false
+    -
+        id: gg-heading-colors
+        title: Heading colors
+        title.zh: 标题配色
+        description: A palette colors each heading level differently. A color set for one level below wins over the palette
+        description.zh: 选一套配色，让每一级标题各用一种颜色。下面给某一级单独设了颜色时，以单独设的为准
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gogoga-heading-palette
+        title: Heading palette
+        title.zh: 标题配色方案
+        description: Default keeps every heading in the heading color under Colors
+        description.zh: 「默认」是所有标题都用「配色 → 标题颜色」
+        type: class-select
+        allowEmpty: false
+        default: gogoga-heading-palette-none
+        options:
+            -
+                label: Default
+                value: gogoga-heading-palette-none
+            -
+                label: Rainbow
+                value: gogoga-heading-palette-rainbow
+            -
+                label: Ocean
+                value: gogoga-heading-palette-ocean
+            -
+                label: Forest
+                value: gogoga-heading-palette-forest
+            -
+                label: Sunset
+                value: gogoga-heading-palette-sunset
+    -
+        id: gg-h1-color
+        title: H1 color
+        title.zh: 一级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-h2-color
+        title: H2 color
+        title.zh: 二级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-h3-color
+        title: H3 color
+        title.zh: 三级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-h4-color
+        title: H4 color
+        title.zh: 四级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-h5-color
+        title: H5 color
+        title.zh: 五级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-h6-color
+        title: H6 color
+        title.zh: 六级标题颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#37352F'
+        default-dark: '#F1ECE3'
+    -
+        id: gg-emphasis
+        title: Colorful emphasis
+        title.zh: 多彩强调
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gogoga-rich-emphasis
+        title: Colorful emphasis
+        title.zh: 多彩强调
+        description: Italic and bold italic text get their own colors, and highlights that are also italic, bold or both get their own backgrounds, so each kind of emphasis looks different
+        description.zh: 斜体、粗斜体各用一种文字颜色；高亮里再加斜体、加粗、粗斜体，各用一种底色，几种强调一眼能分开
+        type: class-toggle
+        default: false
+    -
+        id: gg-rich-italic
+        title: Italic text color
+        title.zh: 斜体颜色
+        description: Only with colorful emphasis on. The italic color under Colors wins when set
+        description.zh: 打开多彩强调时才生效。「配色 → 斜体颜色」设过的话以那个为准
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#0F9D74'
+        default-dark: '#5FD3AA'
+    -
+        id: gg-bold-italic-color
+        title: Bold italic text color
+        title.zh: 粗斜体颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#1C6FD6'
+        default-dark: '#6FB2FF'
+    -
+        id: gg-hl-italic
+        title: Italic highlight background
+        title.zh: 斜体高亮底色
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#FFD6D6'
+        default-dark: '#FF6B6B47'
+    -
+        id: gg-hl-bold
+        title: Bold highlight background
+        title.zh: 加粗高亮底色
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#CFF0D2'
+        default-dark: '#51CF6647'
+    -
+        id: gg-hl-bold-italic
+        title: Bold italic highlight background
+        title.zh: 粗斜体高亮底色
+        type: variable-themed-color
+        format: hex
+        opacity: true
+        default-light: '#D3E4FF'
+        default-dark: '#4DABF74D'
+    -
+        id: gg-lists
+        title: Tasks and lists
+        title.zh: 任务与列表
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gogoga-checkbox-shape
+        title: Checkbox shape
+        title.zh: 复选框形状
+        type: class-select
+        allowEmpty: false
+        default: gogoga-checkbox-square
+        options:
+            -
+                label: Square
+                value: gogoga-checkbox-square
+            -
+                label: Round
+                value: gogoga-checkbox-round
+    -
+        id: gogoga-alt-checkbox
+        title: More task states
+        title.zh: 扩展任务状态
+        description: '- [>] - [<] - [!] - [-] - [/] - [?] - [*] - ["] - [n] - [l] - [i] - [I] - [S] - [p] - [c] - [b] - [f] - [k] - [w] - [u] - [d] each get their own icon and color instead of a plain check. Only - [x] and - [-] are struck through'
+        description.zh: '- [>] - [<] - [!] - [-] - [/] - [?] - [*] - ["] - [n] - [l] - [i] - [I] - [S] - [p] - [c] - [b] - [f] - [k] - [w] - [u] - [d] 各显示成自己的图标和颜色，不再都是一个对勾。只有 - [x] 和 - [-] 带删除线'
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-rainbow-indent
+        title: Rainbow indent lines
+        title.zh: 彩虹缩进线
+        description: Nested lists get a vertical line per level, each level in its own color. Needs Settings → Editor → Indentation guides on
+        description.zh: 嵌套列表每一级显示一条竖线，每级一种颜色。需要打开「设置 → 编辑器 → 显示缩进参考线」
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-indent-path
+        title: Hover path for nested lists
+        title.zh: 悬停显示层级路径
+        description: Hovering a list item draws a stepped colored line from the top-level item down to it, so you can see which branch it belongs to
+        description.zh: 鼠标移到列表项上时，从最外层一路画出阶梯状的彩色线连到这一项，一眼看出它属于哪一支
+        type: class-toggle
+        default: false
+    -
+        id: gg-files
+        title: File explorer
+        title.zh: 文件列表
+        description: Only affects Obsidian's own file explorer, not Notebook Navigator
+        description.zh: 只对 Obsidian 自带的文件列表生效，Notebook Navigator 不受影响
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gogoga-file-icons
+        title: File type icons
+        title.zh: 文件类型图标
+        description: An icon before each file by type, such as notes, images, PDF, audio, video and canvas
+        description.zh: 每个文件前面按类型显示一个图标：笔记、图片、PDF、音频、视频、白板等
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-folder-color
+        title: Folder icon color
+        title.zh: 文件夹图标颜色
+        description: Rainbow gives each top-level folder its own color in turn, and its subfolders follow it
+        description.zh: 「彩虹」让顶层文件夹依次换颜色，子文件夹跟着上级
+        type: class-select
+        allowEmpty: false
+        default: gogoga-folder-gray
+        options:
+            -
+                label: Gray
+                value: gogoga-folder-gray
+            -
+                label: Accent color
+                value: gogoga-folder-accent
+            -
+                label: Rainbow
+                value: gogoga-folder-rainbow
+    -
+        id: gg-marker-style
+        title: Highlighter notes
+        title.zh: 荧光笔记
+        description: Headings and key points look like they were marked with a highlighter. Every item is off by default
+        description.zh: 标题和重点像用荧光笔划过。每一项默认都关着
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: gg-marker
+        title: Highlighter color
+        title.zh: 荧光笔颜色
+        description: Used by every item below
+        description.zh: 下面几项都用这个颜色
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#FFD60A'
+        default-dark: '#F5C800'
+    -
+        id: gogoga-marker-h1
+        title: H1 on a marker block
+        title.zh: 一级标题马克笔色块
+        description: The note title and H1 sit on a solid block of the highlighter color, as if colored in with a thick marker. Replaces the divider under H1
+        description.zh: 笔记标题和一级标题压在一块实心色块上，像用粗马克笔涂过。打开后不再显示一级标题下方的分隔线
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-marker-headings
+        title: Highlighter stroke on H2 and H3
+        title.zh: 二三级标题荧光笔
+        description: A highlighter stroke across the lower half of H2 and H3
+        description.zh: 二、三级标题的下半截刷一道荧光笔
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-marker-highlight
+        title: Highlights drawn with a highlighter
+        title.zh: 高亮像荧光笔划过
+        description: ==Highlights== get slanted ends like a real highlighter stroke. Colored highlights keep their own colors
+        description.zh: ==高亮== 两头斜着收尾，像真的荧光笔划出来。带颜色的高亮保持原来的颜色
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-marker-underline
+        title: Marker underline
+        title.zh: 下划线像记号笔
+        description: <u>Underlined</u> text gets a thick highlighter line across its lower part instead of a thin line
+        description.zh: <u>下划线</u> 换成压在文字下半部的一道粗记号笔线
+        type: class-toggle
+        default: false
+    -
+        id: gogoga-marker-strike
+        title: Red strikethrough
+        title.zh: 删除线红色划掉
+        description: Struck-through text turns gray with a red line through it
+        description.zh: 删除线的文字变灰，用一道红线划掉
+        type: class-toggle
+        default: false
+*/
+
+/* ------------------------------------------------------------
+   Shared (non-color) variables — typography, sizing, spacing
+   ------------------------------------------------------------ */
+body {
+  /* Tolaria renders text with grayscale antialiasing (index.css :root),
+     which reads noticeably lighter on macOS than the subpixel default
+     Obsidian ships with — this is what makes identical font weights
+     look thinner in Tolaria */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* Fonts */
+  --font-interface-theme: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  /* Style Settings can override the first family; the fallback stack
+     survives either way */
+  --font-text-theme: var(--gg-font-text, "Inter"), -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
+    sans-serif;
+  --font-monospace-theme: "SF Mono", ui-monospace, "IBM Plex Mono",
+    "Fira Code", "JetBrains Mono", Menlo, monospace;
+
+  /* Editor scale — Tolaria: 15px base / 1.5 line-height / 740px measure */
+  --line-height-normal: 1.5;
+  --file-line-width: 740px;
+  --p-spacing: 8px;
+
+  /* Headings — Tolaria px sizes expressed relative to a 15px base:
+     h1 32 / h2 27 / h3 20 / h4 17 */
+  --heading-spacing: 24px;
+  --h1-size: 2.1333em;
+  --h1-weight: 700;
+  --h1-line-height: 1.2;
+  --h2-size: 1.8em;
+  --h2-weight: 600;
+  --h2-line-height: 1.4;
+  --h3-size: 1.3333em;
+  --h3-weight: 600;
+  --h3-line-height: 1.4;
+  --h4-size: 1.1333em;
+  --h4-weight: 600;
+  --h4-line-height: 1.4;
+  --h5-size: 1em;
+  --h5-weight: 600;
+  --h5-line-height: 1.4;
+  --h6-size: 0.9333em;
+  --h6-weight: 600;
+  --h6-line-height: 1.4;
+
+  /* Inline title = Tolaria's note "Title" (H1 with divider underneath) */
+  --inline-title-size: 2.1333em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.2;
+  --inline-title-margin-bottom: 12px;
+
+  /* Emphasis */
+  /* 600, not Tolaria's 700: CJK faces (PingFang) top out at Semibold,
+     so 700 makes Latin heavier than the Chinese beside it */
+  --bold-weight: 600;
+
+  /* Lists — indent 24px @15px base, blue markers */
+  --list-indent: 1.6em;
+  --list-spacing: 4px;
+
+  /* Tolaria hides the vertical nesting guide lines in lists */
+  --indentation-guide-color: transparent;
+  --indentation-guide-color-active: transparent;
+
+  /* Checkboxes — 18px, 3px radius */
+  --checkbox-size: 18px;
+  --checkbox-radius: 3px;
+
+  /* Inline code — 14px @15px base, 3px radius */
+  --code-size: 0.9333em;
+  --code-radius: 3px;
+
+  /* Tables — column width floor: sparse tables stay airy, but kept
+     modest so a long-content column can still claim most of the
+     measure before wrapping (Tolaria's fixed columns always wrap;
+     this is a softer compromise) */
+  --table-column-min-width: 100px;
+
+  /* Blockquote — 3px accent rail */
+  --blockquote-border-thickness: 3px;
+
+  /* HR */
+  --hr-thickness: 1px;
+
+  /* Tags — rounded chips, medium weight */
+  --tag-size: 0.8667em;
+  --tag-weight: 500;
+  --tag-radius: 4px;
+  --tag-padding-x: 6px;
+  --tag-padding-y: 2px;
+  --tag-decoration: none;
+  --tag-decoration-hover: none;
+
+  /* Links — internal links use a dotted rail instead (see below) */
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: underline;
+
+  /* Sidebar / nav — 13px medium rows */
+  --nav-item-size: 13px;
+  --nav-item-weight: 500;
+  --nav-item-weight-hover: 500;
+  --nav-item-weight-active: 500;
+  --nav-item-padding: 6px 8px 6px 12px;
+
+  /* Tabs */
+  --tab-font-size: 13px;
+  --tab-font-weight: 500;
+
+  /* Status bar — 12px medium */
+  --status-bar-font-size: 12px;
+
+  /* Properties panel — Tolaria: 12px labels/values, compact rows */
+  --metadata-label-font-size: var(--gg-properties-font-size, 12px);
+  --metadata-label-font-weight: 400;
+  --metadata-input-font-size: var(--gg-properties-font-size, 12px);
+  --metadata-property-radius: 4px;
+  --metadata-property-padding: 2px 6px;
+  --metadata-input-height: 24px;
+  --metadata-gap: 2px;
+
+  /* Property chips — Tolaria: 24px tall, r6, 12px medium */
+  --pill-radius: 6px;
+  --pill-padding-x: 8px;
+  --pill-padding-y: 4px;
+  --pill-weight: 500;
+  --pill-border-width: 0px;
+  --pill-decoration: none;
+  --pill-decoration-hover: none;
+
+  /* Radii — Tolaria --radius: 0.5rem */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+
+  /* Vault name / titlebar */
+  --vault-name-font-size: 13px;
+  --vault-name-font-weight: 500;
+
+  /* Icons — Tolaria uses Phosphor (16px, fine strokes); thin Obsidian's
+     Lucide set to 1.5px strokes for a similarly refined look */
+  --icon-xs: 14px;
+  --icon-s: 16px;
+  --icon-m: 16px;
+  --icon-l: 16px;
+  --icon-xs-stroke-width: 1.5px;
+  --icon-s-stroke-width: 1.5px;
+  --icon-m-stroke-width: 1.5px;
+  --icon-l-stroke-width: 1.5px;
+  --icon-xl-stroke-width: 1.25px;
+}
+
+/* ------------------------------------------------------------
+   Light palette — Tolaria light tokens
+   ------------------------------------------------------------ */
+.theme-light {
+  color-scheme: light;
+
+  /* Accent: #155DFF. Obsidian writes the user's Settings → Appearance → Accent
+     color onto <body> as --accent-h/s/l, which beats these defaults, so the
+     theme follows that setting. Style Settings can still override --gg-accent. */
+  --accent-h: 222;
+  --accent-s: 100%;
+  --accent-l: 54%;
+
+  /* gogoga tokens */
+  --gg-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --gg-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 9%));
+  --gg-heading-color: #37352F;
+  --gg-code-block-bg: #F7F6F3;
+  --gg-code-block-border: #E9E9E7;
+  --gg-code-block-text: #37352F;
+  --gg-code-block-lang: #787774;
+  --gg-popover-bg: #FFFFFF;
+  --gg-popover-border: #E9E9E7;
+  --gg-dialog-bg: #FFFFFF;
+  --gg-dialog-shadow: rgba(0, 0, 0, 0.15);
+  --gg-accent-tint: color-mix(in srgb, var(--gg-accent) 8%, transparent);
+
+  /* Surfaces */
+  --background-primary: #FCFCFB;
+  --background-primary-alt: #F9F8F6;
+  --background-secondary: #F9F8F6;
+  --background-secondary-alt: #F0F0EF;
+  --background-modifier-hover: #EBEBEA;
+  --background-modifier-active-hover: #E8F4FE;
+  --background-modifier-border: #E9E9E7;
+  --background-modifier-border-hover: #D9D9D6;
+  --background-modifier-border-focus: var(--gg-accent);
+  --background-modifier-form-field: #FFFFFF;
+  --background-modifier-error: #E53E3E;
+  --background-modifier-error-hover: #C53030;
+  --background-modifier-error-rgb: 229, 62, 62;
+  --background-modifier-success: rgba(56, 161, 105, 0.1);
+  --background-modifier-cover: rgba(0, 0, 0, 0.3);
+
+  /* Text */
+  --text-normal: #37352F;
+  --text-muted: #787774;
+  --text-faint: #B4B4B4;
+  --text-on-accent: #FFFFFF;
+  --text-accent: var(--gg-accent);
+  --text-accent-hover: var(--gg-accent-hover);
+  --text-selection: #B1D4FB;
+  --text-highlight-bg: #FEF3C7;
+  --text-error: #E53E3E;
+  --text-success: #38A169;
+  --text-warning: #92400E;
+
+  /* Interactive */
+  --interactive-normal: #EBEBEA;
+  --interactive-hover: #E2E2E0;
+  --interactive-accent: var(--gg-accent);
+  --interactive-accent-hover: var(--gg-accent-hover);
+
+  /* Dividers / icons */
+  --divider-color: #E9E9E7;
+  --icon-color: #787774;
+  --icon-color-hover: #37352F;
+  --icon-color-active: #37352F;
+  --icon-color-focused: #37352F;
+
+  /* Emphasis colors */
+  --bold-color: var(--gg-bold-color, var(--gg-heading-color));
+  --italic-color: var(--gg-italic-color, #37352F);
+
+  /* Code — inline: dark red text on the subtle hover surface */
+  --code-normal: #8E2726;
+  --code-background: #F0F0EF;
+  --code-comment: #6A737D;
+  --code-keyword: #D73A49;
+  --code-tag: #D73A49;
+  --code-string: #032F62;
+  --code-value: #005CC5;
+  --code-property: #005CC5;
+  --code-function: #6F42C1;
+  --code-important: #E36209;
+  --code-punctuation: #636C76;
+
+  /* Links */
+  --link-color: var(--gg-accent);
+  --link-color-hover: var(--gg-accent-hover);
+  --link-external-color: var(--gg-accent);
+  --link-external-color-hover: var(--gg-accent-hover);
+  --link-unresolved-color: #787774;
+  --link-unresolved-opacity: 0.8;
+
+  /* Lists / checkboxes */
+  --list-marker-color: var(--gg-accent);
+  --checkbox-color: var(--gg-accent);
+  --checkbox-color-hover: var(--gg-accent-hover);
+  --checkbox-border-color: #B4B4B4;
+  --checkbox-border-color-hover: #787774;
+  --checkbox-marker-color: #FFFFFF;
+
+  /* Blockquote */
+  --blockquote-border-color: var(--gg-accent);
+
+  /* Tables — white header on light, per theme.json */
+  --table-border-color: #E9E9E7;
+  --table-header-background: #FFFFFF;
+  --table-header-background-hover: #F7F6F3;
+  --table-header-weight: 600;
+  --table-row-background-hover: #F0F0EF;
+  --table-row-alt-background: transparent;
+
+  /* HR / embeds */
+  --hr-color: #E9E9E7;
+  --embed-border-left: 2px solid var(--gg-accent);
+
+  /* Tags — blue chip on blue-tinted bg */
+  --tag-color: var(--gg-accent);
+  --tag-color-hover: var(--gg-accent-hover);
+  --tag-background: color-mix(in srgb, var(--gg-accent) 8%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--gg-accent) 14%, transparent);
+
+  /* Nav (file explorer) */
+  --nav-item-color: #37352F;
+  --nav-item-color-hover: #37352F;
+  --nav-item-color-active: #37352F;
+  --nav-item-background-hover: #EBEBEA;
+  --nav-item-background-active: #EBEBEA;
+  --nav-collapse-icon-color: #B4B4B4;
+  --nav-collapse-icon-color-collapsed: #B4B4B4;
+  --nav-indentation-guide-color: #E9E9E7;
+
+  /* Tabs */
+  --tab-background-active: #FCFCFB;
+  --tab-text-color: #787774;
+  --tab-text-color-active: #787774;
+  --tab-text-color-focused: #787774;
+  --tab-text-color-focused-active: #37352F;
+  --tab-text-color-focused-active-current: #37352F;
+  --tab-text-color-focused-highlighted: #37352F;
+  --tab-divider-color: #E9E9E7;
+  --tab-outline-color: transparent;
+  --tab-curve: 0px;
+
+  /* Titlebar / ribbon / status bar */
+  --titlebar-background: #F9F8F6;
+  --titlebar-background-focused: #F9F8F6;
+  --titlebar-text-color: #787774;
+  --titlebar-text-color-focused: #37352F;
+  --ribbon-background: #F9F8F6;
+  --ribbon-background-collapsed: #F9F8F6;
+  --status-bar-background: #FCFCFB;
+  --status-bar-border-color: #E9E9E7;
+  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-text-color: #787774;
+
+  /* Modals / prompts */
+  --modal-border-color: #E9E9E7;
+  --prompt-border-color: #E9E9E7;
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.12);
+  --scrollbar-active-thumb-bg: rgba(0, 0, 0, 0.22);
+
+  /* Shadows — Tolaria dialog shadow */
+  --shadow-s: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-l: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* Properties */
+  --metadata-label-text-color: #787774;
+  --metadata-label-text-color-hover: #787774;
+  --metadata-input-text-color: #37352F;
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: #F0F0EF;
+  --metadata-property-background-active: #EBEBEA;
+  --metadata-label-background-hover: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-input-background: transparent;
+  --metadata-input-background-hover: transparent;
+  --metadata-input-background-active: #F0F0EF;
+  --pill-color: #37352F;
+  --pill-color-hover: #37352F;
+  --pill-color-remove: #787774;
+  --pill-background: #F0F0EF;
+  --pill-background-hover: #EBEBEA;
+  --pill-border-color: transparent;
+  --pill-border-color-hover: transparent;
+}
+
+/* ------------------------------------------------------------
+   Dark palette — Tolaria dark tokens (warm charcoal)
+   ------------------------------------------------------------ */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Accent: #78A4FF. A user accent applies to both modes; on the dark
+     background it is lifted to at least 68% lightness so dark picks stay readable. */
+  --accent-h: 220;
+  --accent-s: 100%;
+  --accent-l: 74%;
+
+  /* gogoga tokens */
+  --gg-accent: hsl(var(--accent-h), var(--accent-s), max(var(--accent-l), 68%));
+  --gg-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(max(var(--accent-l), 68%) + 8%));
+  --gg-heading-color: #F1ECE3;
+  --gg-code-block-bg: #161616;
+  --gg-code-block-border: transparent;
+  --gg-code-block-text: #FFFFFF;
+  --gg-code-block-lang: rgba(255, 255, 255, 0.7);
+  --gg-popover-bg: #292823;
+  --gg-popover-border: #3A3832;
+  --gg-dialog-bg: #272622;
+  --gg-dialog-shadow: rgba(0, 0, 0, 0.42);
+  --gg-accent-tint: color-mix(in srgb, var(--gg-accent) 16%, transparent);
+
+  /* Surfaces */
+  --background-primary: #1F1E1B;
+  --background-primary-alt: #23221F;
+  --background-secondary: #191814;
+  --background-secondary-alt: #262520;
+  --background-modifier-hover: #2D2B27;
+  --background-modifier-active-hover: #1E344C;
+  --background-modifier-border: #34322D;
+  --background-modifier-border-hover: #46433B;
+  --background-modifier-border-focus: var(--gg-accent);
+  --background-modifier-form-field: #1F1E1B;
+  --background-modifier-error: #E53E3E;
+  --background-modifier-error-hover: #C53030;
+  --background-modifier-error-rgb: 255, 138, 134;
+  --background-modifier-success: rgba(121, 216, 157, 0.16);
+  --background-modifier-cover: rgba(8, 8, 7, 0.58);
+
+  /* Text */
+  --text-normal: #E6E1D8;
+  --text-muted: #B8B1A6;
+  --text-faint: #7F776D;
+  --text-on-accent: #151411;
+  --text-accent: var(--gg-accent);
+  --text-accent-hover: var(--gg-accent-hover);
+  --text-selection: #1E344C;
+  --text-highlight-bg: rgba(245, 195, 107, 0.16);
+  --text-error: #FF8A86;
+  --text-success: #79D89D;
+  --text-warning: #F5C36B;
+
+  /* Interactive */
+  --interactive-normal: #34322D;
+  --interactive-hover: #3D3B35;
+  --interactive-accent: var(--gg-accent);
+  --interactive-accent-hover: var(--gg-accent-hover);
+
+  /* Dividers / icons */
+  --divider-color: #34322D;
+  --icon-color: #B8B1A6;
+  --icon-color-hover: #E6E1D8;
+  --icon-color-active: #E6E1D8;
+  --icon-color-focused: #E6E1D8;
+
+  /* Emphasis colors */
+  --bold-color: var(--gg-bold-color, var(--gg-heading-color));
+  --italic-color: var(--gg-italic-color, #E6E1D8);
+
+  /* Code — inline: Tolaria's dark monospace red on the subtle surface */
+  --code-normal: #FFA6A3;
+  --code-background: #262520;
+  --code-comment: #8E877D;
+  --code-keyword: #FF9BA0;
+  --code-tag: #FF9BA0;
+  --code-string: #A9D6FF;
+  --code-value: #8BB7FF;
+  --code-property: #8BB7FF;
+  --code-function: #C2AAFF;
+  --code-important: #F3B175;
+  --code-punctuation: #9C9488;
+
+  /* Links */
+  --link-color: var(--gg-accent);
+  --link-color-hover: var(--gg-accent-hover);
+  --link-external-color: var(--gg-accent);
+  --link-external-color-hover: var(--gg-accent-hover);
+  --link-unresolved-color: #B8B1A6;
+  --link-unresolved-opacity: 0.8;
+
+  /* Lists / checkboxes */
+  --list-marker-color: var(--gg-accent);
+  --checkbox-color: var(--gg-accent);
+  --checkbox-color-hover: var(--gg-accent-hover);
+  --checkbox-border-color: #7F776D;
+  --checkbox-border-color-hover: #9C9488;
+  --checkbox-marker-color: #151411;
+
+  /* Blockquote */
+  --blockquote-border-color: var(--gg-accent);
+
+  /* Tables */
+  --table-border-color: #34322D;
+  --table-header-background: #23221F;
+  --table-header-background-hover: #2D2B27;
+  --table-header-weight: 600;
+  --table-row-background-hover: #262520;
+  --table-row-alt-background: transparent;
+
+  /* HR / embeds */
+  --hr-color: #34322D;
+  --embed-border-left: 2px solid var(--gg-accent);
+
+  /* Tags */
+  --tag-color: var(--gg-accent);
+  --tag-color-hover: var(--gg-accent-hover);
+  --tag-background: color-mix(in srgb, var(--gg-accent) 16%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--gg-accent) 24%, transparent);
+
+  /* Nav (file explorer) */
+  --nav-item-color: #E6E1D8;
+  --nav-item-color-hover: #E6E1D8;
+  --nav-item-color-active: #E6E1D8;
+  --nav-item-background-hover: #2D2B27;
+  --nav-item-background-active: #2D2B27;
+  --nav-collapse-icon-color: #7F776D;
+  --nav-collapse-icon-color-collapsed: #7F776D;
+  --nav-indentation-guide-color: #2A2925;
+
+  /* Tabs */
+  --tab-background-active: #1F1E1B;
+  --tab-text-color: #B8B1A6;
+  --tab-text-color-active: #B8B1A6;
+  --tab-text-color-focused: #B8B1A6;
+  --tab-text-color-focused-active: #E6E1D8;
+  --tab-text-color-focused-active-current: #E6E1D8;
+  --tab-text-color-focused-highlighted: #E6E1D8;
+  --tab-divider-color: #34322D;
+  --tab-outline-color: transparent;
+  --tab-curve: 0px;
+
+  /* Titlebar / ribbon / status bar */
+  --titlebar-background: #191814;
+  --titlebar-background-focused: #191814;
+  --titlebar-text-color: #B8B1A6;
+  --titlebar-text-color-focused: #E6E1D8;
+  --ribbon-background: #191814;
+  --ribbon-background-collapsed: #191814;
+  --status-bar-background: #1F1E1B;
+  --status-bar-border-color: #34322D;
+  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-text-color: #B8B1A6;
+
+  /* Modals / prompts */
+  --modal-border-color: #3A3832;
+  --prompt-border-color: #3A3832;
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.1);
+  --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.2);
+
+  /* Shadows */
+  --shadow-s: 0 1px 4px rgba(0, 0, 0, 0.22);
+  --shadow-l: 0 12px 26px rgba(0, 0, 0, 0.3);
+
+  /* Properties */
+  --metadata-label-text-color: #B8B1A6;
+  --metadata-label-text-color-hover: #B8B1A6;
+  --metadata-input-text-color: #E6E1D8;
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: #262520;
+  --metadata-property-background-active: #2D2B27;
+  --metadata-label-background-hover: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-input-background: transparent;
+  --metadata-input-background-hover: transparent;
+  --metadata-input-background-active: #262520;
+  --pill-color: #E6E1D8;
+  --pill-color-hover: #E6E1D8;
+  --pill-color-remove: #7F776D;
+  --pill-background: #2D2B27;
+  --pill-background-hover: #34322D;
+  --pill-border-color: transparent;
+  --pill-border-color-hover: transparent;
+}
+
+/* ------------------------------------------------------------
+   Headings — Tolaria margins, letter-spacing, and the H1 divider
+   ------------------------------------------------------------ */
+/* Each level resolves its color in this order: the level's own color
+   (Style Settings), the chosen heading palette, the single heading color,
+   then the theme default. Written into Obsidian's --hN-color so anything
+   that reads those (e.g. the outline plugin) follows along */
+body {
+  --gg-heading-base: var(--gg-heading-text-color, var(--gg-heading-color));
+  --h1-color: var(--gg-h1-color, var(--gg-hp-1, var(--gg-heading-base)));
+  --h2-color: var(--gg-h2-color, var(--gg-hp-2, var(--gg-heading-base)));
+  --h3-color: var(--gg-h3-color, var(--gg-hp-3, var(--gg-heading-base)));
+  --h4-color: var(--gg-h4-color, var(--gg-hp-4, var(--gg-heading-base)));
+  --h5-color: var(--gg-h5-color, var(--gg-hp-5, var(--gg-heading-base)));
+  --h6-color: var(--gg-h6-color, var(--gg-hp-6, var(--gg-heading-base)));
+}
+.markdown-rendered h1, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 { color: var(--h1-color); }
+.markdown-rendered h2, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { color: var(--h2-color); }
+.markdown-rendered h3, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 { color: var(--h3-color); }
+.markdown-rendered h4, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 { color: var(--h4-color); }
+.markdown-rendered h5, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 { color: var(--h5-color); }
+.markdown-rendered h6, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { color: var(--h6-color); }
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.inline-title {
+  letter-spacing: -0.5px;
+}
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .HyperMD-header-2,
+.markdown-source-view.mod-cm6 .HyperMD-header-3 {
+  letter-spacing: -0.5px;
+}
+
+/* Reading mode margins: h1 32/12, h2 28/10, h3 24/8, h4 20/6 */
+.markdown-rendered h1 { margin-top: 24px; margin-bottom: 12px; }
+.markdown-rendered h2 { margin-top: 28px; margin-bottom: 10px; }
+.markdown-rendered h3 { margin-top: 24px; margin-bottom: 8px; }
+.markdown-rendered h4 { margin-top: 20px; margin-bottom: 6px; }
+.markdown-rendered h5,
+.markdown-rendered h6 { margin-top: 20px; margin-bottom: 6px; }
+
+/* Live Preview: approximate block spacing with line padding.
+   Unlike reading mode, LP renders the blank source line above a
+   heading as a real ~22px line — so these values are Tolaria's
+   margins minus one blank line, keeping the VISUAL gap equal to
+   reading mode (32/28/24/20). */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 { --gg-heading-pad-top: 2px; }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 { --gg-heading-pad-top: 6px; }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 { --gg-heading-pad-top: 2px; }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { --gg-heading-pad-top: 0px; }
+.markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header-"] { padding-top: var(--gg-heading-pad-top); }
+
+/* An H1 at the very top of the note (right below the properties panel /
+   inline title) drops its block spacing — Tolaria's Title sits flush */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header-1:first-child {
+  --gg-heading-pad-top: 0px;
+}
+.markdown-preview-section > .mod-header + div h1,
+.markdown-preview-section > .metadata-container + div h1 {
+  margin-top: 0;
+}
+
+/* Tolaria draws a divider under every H1 block (its "Title" treatment) */
+.inline-title,
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--divider-color);
+}
+
+/* The first H1 is the note's Title — it hugs the top of the note
+   (or the properties block) instead of carrying the 32px gap that
+   body H1s get. */
+/* :nth-child(1 of .cm-line) = the first rendered line, regardless of
+   the properties widget and the .cm-widgetBuffer elements CodeMirror
+   inserts around it (those broke a plain adjacent-sibling selector) */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header-1:nth-child(1 of .cm-line) {
+  --gg-heading-pad-top: 4px;
+}
+.markdown-reading-view .markdown-preview-sizer > div:first-child > h1,
+.markdown-reading-view .markdown-preview-sizer > .metadata-container + div > h1,
+.markdown-reading-view .markdown-preview-sizer > .mod-header + div > h1 {
+  margin-top: 4px;
+}
+
+/* Properties block sits close to the content below it */
+.markdown-source-view.mod-cm6 .cm-content > .metadata-container,
+.markdown-rendered .metadata-container {
+  margin-bottom: 4px;
+}
+
+/* ------------------------------------------------------------
+   Lists — Obsidian already renders Live Preview bullets and
+   numbers with --list-marker-color; no extra drawing needed.
+
+   Nested marker shapes follow Tolaria's sequence: filled dot,
+   hollow circle, filled square (then square for deeper levels).
+   Obsidian draws every bullet as .list-bullet::after in BOTH
+   modes; depth comes from HyperMD-list-line-N classes in Live
+   Preview and <ul> nesting in reading mode.
+   ------------------------------------------------------------ */
+/* Level 2: hollow circle */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-2 .list-bullet::after,
+.markdown-rendered ul ul > li > .list-bullet::after {
+  background-color: transparent;
+  border: 1.5px solid var(--list-marker-color);
+}
+/* Level 3 and deeper: filled square */
+.markdown-source-view.mod-cm6 :is(.HyperMD-list-line-3, .HyperMD-list-line-4,
+    .HyperMD-list-line-5, .HyperMD-list-line-6) .list-bullet::after,
+.markdown-rendered ul ul ul > li > .list-bullet::after {
+  background-color: var(--list-marker-color);
+  border: none;
+  border-radius: 0;
+}
+
+/* Task checkboxes follow the note text size: 18px at the default 15px, bigger
+   or smaller with Settings → Appearance → Font size (#4). Checkboxes in
+   settings and dialogs keep 18px. */
+.markdown-source-view,
+.markdown-rendered {
+  --checkbox-size: calc(var(--font-text-size, 15px) * 1.2);
+}
+
+/* Rendered task items indent 3ch, but the checkbox hangs back 1.5× its size
+   (27px). At small sizes (side panes, ~13.5px) 3ch is narrower than that, so
+   the box pokes past the list's edge — and inside a live-preview embed
+   (a Tasks / Dataview query block, `contain: paint`) its left edge is cut off.
+   Give task items at least the room the checkbox needs. */
+.markdown-rendered ul > li.task-list-item:not(.ggt-content li) {
+  margin-inline-start: max(3ch, calc(var(--checkbox-size) * 1.5));
+}
+
+/* ------------------------------------------------------------
+   Inline code + code blocks
+   Tolaria: inline = subtle gray chip; block = sidebar-tinted panel
+   (light) / near-black #161616 panel (dark)
+   ------------------------------------------------------------ */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  color: var(--code-normal);
+  background-color: var(--code-background);
+  border-radius: var(--code-radius);
+  padding: 1px 4px;
+}
+
+.markdown-rendered pre {
+  background-color: var(--gg-code-block-bg);
+  border: 1px solid var(--gg-code-block-border);
+  border-radius: 6px;
+}
+.markdown-rendered pre code {
+  color: var(--gg-code-block-text);
+}
+.markdown-rendered .copy-code-button {
+  background-color: transparent;
+  color: var(--gg-code-block-lang);
+  box-shadow: none;
+}
+.markdown-rendered .copy-code-button:hover {
+  background-color: transparent;
+  color: var(--gg-code-block-text);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  background-color: var(--gg-code-block-bg);
+  color: var(--gg-code-block-text);
+  border-left: 1px solid var(--gg-code-block-border);
+  border-right: 1px solid var(--gg-code-block-border);
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: 1px solid var(--gg-code-block-border);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--gg-code-block-border);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.markdown-source-view.mod-cm6 .code-block-flair {
+  color: var(--gg-code-block-lang);
+}
+
+/* ------------------------------------------------------------
+   Links — external underlined, wikilinks with a dotted rail
+   ------------------------------------------------------------ */
+.markdown-rendered a.external-link,
+.cm-s-obsidian .cm-link .cm-underline {
+  text-decoration: underline;
+}
+
+.markdown-rendered a.internal-link,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
+  text-decoration: none;
+}
+.markdown-rendered a.internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link.is-unresolved {
+  color: var(--link-unresolved-color);
+  border-bottom-color: currentColor;
+}
+
+/* ------------------------------------------------------------
+   Blockquote — 3px accent rail, italic, secondary text
+   ------------------------------------------------------------ */
+.markdown-rendered blockquote {
+  padding-inline-start: 16px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------
+   Strikethrough, highlight, tables, hr
+   ------------------------------------------------------------ */
+.markdown-rendered del,
+.markdown-rendered s,
+.cm-s-obsidian .cm-strikethrough {
+  color: var(--text-muted);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian .cm-highlight {
+  border-radius: 2px;
+  padding: 0 0.12em;
+}
+
+.markdown-rendered table {
+  font-size: 0.9333em;
+}
+
+/* Tolaria-like adaptive tables: not forced full-width — each column
+   simply gets a generous minimum (BlockNote's default-column-width
+   feel), so sparse tables still breathe. The LP widget already
+   applies --table-column-min-width to its cells; mirror it in
+   reading mode. */
+.markdown-rendered th,
+.markdown-rendered td {
+  min-width: var(--table-column-min-width);
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: 8px 12px;
+}
+
+.markdown-rendered hr {
+  margin: 24px 0;
+}
+
+/* ------------------------------------------------------------
+   Workspace chrome
+   ------------------------------------------------------------ */
+.status-bar {
+  font-weight: 500;
+}
+
+.workspace-tab-header-container {
+  border-bottom: none;
+}
+
+.view-header-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Sidebar section headers — Tolaria's 11px medium labels */
+.nav-folder-title.mod-root > .nav-folder-title-content,
+.workspace-leaf-content .tree-item-self.is-clickable.mod-collapsible.is-root {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+/* Rounded nav rows like Tolaria's sidebar items */
+.nav-file-title,
+.nav-folder-title {
+  border-radius: var(--radius-s);
+}
+
+/* ------------------------------------------------------------
+   Menus, popovers, modals, command palette
+   ------------------------------------------------------------ */
+.menu {
+  background-color: var(--gg-popover-bg);
+  border: 1px solid var(--gg-popover-border);
+  border-radius: var(--radius-m);
+  box-shadow: 0 2px 8px var(--gg-dialog-shadow);
+  padding: 4px;
+}
+.menu-item {
+  font-size: 13px;
+  border-radius: var(--radius-s);
+  padding: 6px 10px;
+}
+
+.modal {
+  background-color: var(--gg-dialog-bg);
+  border: 1px solid var(--modal-border-color);
+  border-radius: var(--radius-l);
+  box-shadow: 0 8px 24px var(--gg-dialog-shadow);
+}
+
+.prompt {
+  background-color: var(--gg-dialog-bg);
+  border: 1px solid var(--prompt-border-color);
+  border-radius: var(--radius-l);
+  box-shadow: 0 8px 24px var(--gg-dialog-shadow);
+}
+/* Palette input is borderless with a bottom divider (Tolaria's cmdk
+   style) — the global focus ring would get clipped by the prompt's
+   rounded corners anyway */
+.prompt-input,
+.prompt-input:focus,
+.prompt-input:focus-visible {
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.prompt-input-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.suggestion-item {
+  font-size: 13px;
+  border-radius: var(--radius-s);
+}
+.suggestion-item.is-selected {
+  background-color: var(--background-modifier-hover);
+}
+
+/* Hover editor / page preview popover */
+.popover.hover-popover {
+  background-color: var(--gg-popover-bg);
+  border: 1px solid var(--gg-popover-border);
+  border-radius: var(--radius-m);
+  box-shadow: 0 8px 24px var(--gg-dialog-shadow);
+}
+
+/* ------------------------------------------------------------
+   Inputs — white field, #155DFF focus ring
+   ------------------------------------------------------------ */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+  background-color: var(--background-modifier-form-field);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  border-color: var(--background-modifier-border-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gg-accent) 15%, transparent);
+}
+
+/* ------------------------------------------------------------
+   Properties (frontmatter) panel — Tolaria property rows:
+   12px muted labels, borderless inputs, quiet row hover,
+   24px chips. See Tolaria's propertyPanelLayout.ts.
+   ------------------------------------------------------------ */
+/* Neutralize the global form-field styling inside the panel —
+   Tolaria's key/value fields are borderless text */
+.metadata-container input:not([type="checkbox"]),
+.metadata-container input:not([type="checkbox"]):focus {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* "Properties" heading — Tolaria's 11px medium section label */
+.metadata-properties-heading .metadata-properties-title {
+  font-size: calc(var(--gg-properties-font-size, 12px) - 1px);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.metadata-property-icon {
+  color: var(--text-muted);
+}
+
+/* Pills get Tolaria's fixed chip height: 24px tall with the 12px
+   text centered — otherwise height collapses to text + padding
+   and chips look squat */
+.multi-select-pill {
+  min-height: 24px;
+  align-items: center;
+}
+
+/* Tags pills in Properties: quiet gray chips (matching the note
+   list) instead of Obsidian's accent-colored tag treatment */
+.metadata-property[data-property-key="tags"] .multi-select-pill {
+  color: var(--text-muted);
+  background-color: var(--background-modifier-hover);
+}
+.metadata-property[data-property-key="tags"] .multi-select-pill:hover {
+  color: var(--text-normal);
+  background-color: var(--background-modifier-border-hover);
+}
+/* The remove "x" gets Obsidian's accent tag color — mute it too */
+.metadata-property[data-property-key="tags"] .multi-select-pill-remove-button {
+  color: var(--text-muted);
+}
+.metadata-property[data-property-key="tags"] .multi-select-pill-remove-button:hover {
+  color: var(--text-normal);
+}
+
+/* Add property — quiet 12px text button */
+.metadata-add-button {
+  font-size: var(--gg-properties-font-size, 12px);
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+  border-radius: var(--radius-s);
+}
+.metadata-add-button:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* ------------------------------------------------------------
+   Properties as a side panel — Tolaria keeps a note's properties
+   in a dedicated panel instead of stacking them above the text.
+   Obsidian does the same once Settings -> Editor -> "Properties
+   in document" is set to Hidden and the "File properties" core
+   view is docked in the right sidebar.
+
+   Obsidian's own sidebar defaults square off every row and draw
+   a 1px hairline under each one; Tolaria's panel is a plain list
+   of rows with a quiet hover fill. Undo the hairlines, give the
+   rows their radius and rhythm back.
+   ------------------------------------------------------------ */
+.workspace-leaf-content[data-type="file-properties"] .metadata-container,
+.workspace-leaf-content[data-type="all-properties"] .metadata-container {
+  --metadata-divider-width: 0;
+  --metadata-property-radius: var(--radius-s);
+  --metadata-property-radius-hover: var(--radius-s);
+  --metadata-property-radius-focus: var(--radius-s);
+  --metadata-property-padding: 0 6px;
+  --metadata-label-width: 6.5em;
+  --metadata-input-height: 26px;
+  margin-block-end: 0;
+}
+/* Rows sit shoulder to shoulder in Tolaria; 1px keeps them from
+   touching without reopening Obsidian's default 3px ladder */
+.workspace-leaf-content[data-type="file-properties"] .metadata-properties,
+.workspace-leaf-content[data-type="all-properties"] .metadata-properties {
+  --metadata-gap: 1px;
+}
+/* Panel gutter. Kept tight so that the 6px of row padding above
+   can carry the hover fill a little past the label text, the way
+   Tolaria's does, without pushing the text off the sidebar's
+   own left rhythm */
+.workspace-leaf-content[data-type="file-properties"] .view-content {
+  padding: var(--size-4-1) var(--size-4-2);
+}
+/* The value column is the note's actual content — full-strength
+   text against the muted labels */
+.workspace-leaf-content[data-type="file-properties"] .metadata-property-value {
+  color: var(--text-normal);
+}
+/* "Add property" spans the panel as a quiet full-width row */
+.workspace-leaf-content[data-type="file-properties"] .metadata-add-button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 6px;
+  height: 26px;
+}
+
+/* Frontmatter source colors — Tolaria raw editor */
+.theme-light .cm-s-obsidian .cm-hmd-frontmatter.cm-atom,
+.theme-light .cm-s-obsidian .cm-hmd-frontmatter.cm-meta { color: #C9383E; }
+.theme-light .cm-s-obsidian .cm-hmd-frontmatter.cm-string { color: #2A7E4F; }
+.theme-dark .cm-s-obsidian .cm-hmd-frontmatter.cm-atom,
+.theme-dark .cm-s-obsidian .cm-hmd-frontmatter.cm-meta { color: #FFA6A3; }
+.theme-dark .cm-s-obsidian .cm-hmd-frontmatter.cm-string { color: #8EDFAE; }
+
+/* ------------------------------------------------------------
+   Notebook Navigator adaptation — styles the plugin's note list
+   like Tolaria's middle column (specs from Tolaria NoteItem.tsx):
+   14x16 row padding, square full-width rows, 13px medium titles,
+   12px muted previews, accent-tinted selection with a 3px rail.
+   The plugin defines its --nn-theme-* API on body; the theme
+   loads later, so these overrides win.
+   ------------------------------------------------------------ */
+body {
+  /* Panes: gray folder tree, white note list (Tolaria's 3-column depth) */
+  --nn-theme-nav-bg: var(--background-secondary);
+  --nn-theme-list-bg: var(--background-primary);
+
+  /* Text ramp: solid Tolaria grays instead of alpha mixes */
+  --nn-theme-foreground-muted: var(--text-muted);
+  --nn-theme-foreground-faded: var(--text-faint);
+
+  /* File rows. NOTE: row heights are frozen constants in the plugin's
+     JS (basePadding:16 + section line heights, no gap terms), so CSS
+     can never ADD vertical space — it can only redistribute it. Here:
+     trim padding 8px -> 5px (frees 6px) and spend it as 2px gaps
+     between title/preview/tags/metadata (worst case 3 gaps = 6px). */
+  --nn-file-padding-vertical: 5px;
+  --nn-file-item-padding-horizontal: 16px;
+  --nn-theme-file-border-radius: 0px;
+  --nn-file-name-size: 13px;
+  --nn-file-small-size: 12px;
+  --nn-theme-file-name-font-weight: 500;
+  --nn-theme-file-preview-color: var(--text-muted);
+  --nn-theme-file-date-color: var(--text-muted);
+  --nn-theme-list-separator-color: var(--divider-color);
+
+  /* Selection: Tolaria's default (untyped) note = gray tint + gray rail
+     (typeColors.ts DEFAULT_COLOR/DEFAULT_LIGHT_COLOR); blue is reserved
+     for the nav pane */
+  --nn-theme-file-selected-bg: var(--background-secondary-alt);
+  --nn-theme-file-selected-inactive-bg: var(--background-secondary-alt);
+
+  /* Line rhythm: plugin defaults (20/19/18px) already equal Tolaria's
+     1.5 ratio at 13/12px — and they MUST stay px values, because the
+     plugin computes preview max-height as calc(line-height * rows). */
+
+  /* Tags in rows -> quiet neutral chips (muted text on subtle gray),
+     matching the selected-state tag look instead of accent blue */
+  --nn-theme-file-tag-color: var(--text-muted);
+  --nn-theme-file-tag-bg: var(--background-modifier-hover);
+  --nn-theme-file-selected-tag-color: var(--text-muted);
+  /* One step darker than the selected card bg so chips stay legible —
+     including the inactive (editor-focused) state, whose card bg
+     otherwise equals the chip gray exactly */
+  --nn-theme-file-selected-tag-bg: var(--background-modifier-border-hover);
+  --nn-theme-file-selected-inactive-tag-color: var(--text-muted);
+  --nn-theme-file-selected-inactive-tag-bg: var(--background-modifier-border-hover);
+  --nn-theme-file-tag-border-color: transparent;
+  --nn-theme-file-property-border-color: transparent;
+  --nn-theme-file-tag-border-radius: 6px;
+  --nn-theme-file-tag-font-weight: 500;
+
+  /* Date-group headers -> muted section labels */
+  --nn-theme-list-group-header-color: var(--text-muted);
+  --nn-theme-list-group-header-font-weight: 500;
+
+  /* Folder tree rows: 13px-medium look, muted icons */
+  --nn-theme-navitem-name-font-weight: 500;
+  --nn-theme-navitem-icon-color: var(--text-muted);
+  --nn-theme-navitem-hover-bg: var(--background-modifier-hover);
+  /* Focused selection matches the unfocused gray — no accent tint */
+  --nn-theme-navitem-selected-bg: var(--background-modifier-hover);
+
+  /* List pane header title — Tolaria: 14px semibold */
+  --nn-list-title-font-size: 14px;
+}
+
+/* Selected row: semibold title + 3px accent rail, like Tolaria */
+.nn-file.nn-selected .nn-file-name {
+  font-weight: 600;
+}
+.nn-file.nn-selected .nn-file-content {
+  /* Rail color = Tolaria's default type color (muted-foreground) */
+  box-shadow: inset 3px 0 0 var(--text-muted);
+}
+
+/* Row separators run edge to edge (Tolaria draws a full border-b) */
+.nn-virtual-file-item:not(.nn-last-file)::after {
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+}
+
+/* Date-group headers ("Today", …) as small muted labels */
+.nn-list-group-header {
+  font-size: 12px;
+}
+
+/* Tolaria has no leading icon column in the note list, so the 16px icon
+   slot (+6px gap) the plugin reserves at the start of every row is dropped.
+   Rows that do carry an icon (frontmatter `icon`, folder icons, …) keep it,
+   but it moves to the end of the row: every title then starts at the same
+   left edge, and the icon reads as a trailing badge instead of pushing a
+   handful of rows out of line. */
+.nn-file-icon-slot:empty {
+  display: none;
+}
+
+.nn-file-icon-slot:not(:empty) {
+  order: 9;
+  align-self: flex-start;
+  margin-inline-start: 8px;
+  /* the leading-column gap the plugin budgets for is not wanted here */
+  margin-inline-end: calc(-1 * var(--nn-file-icon-slot-gap, 0px));
+}
+
+/* .nn-quick-actions-panel is absolutely positioned in the same top-right
+   corner, so step out of its way while the row is hovered. */
+.nn-file:hover .nn-file-icon-slot:not(:empty) {
+  opacity: 0;
+}
+
+/* Section gaps inside a row, funded by the padding trim above —
+   see the budget note on --nn-file-padding-vertical. */
+.nn-file-text-content {
+  gap: 2px;
+}
+
+/* Full-bleed rows: remove the 10px white gutter around the list
+   scroller so selection backgrounds and separators reach the pane
+   edges (Tolaria rows are edge to edge). Scoped to the list pane
+   only — the nav pane keeps its default gutter. */
+.nn-list-pane {
+  --nn-scroller-padding: 0px;
+}
+/* ------------------------------------------------------------
+   Style Settings toggles — each rule below only applies when the
+   plugin adds the corresponding opt-in class to <body>, so the
+   theme's defaults hold without the plugin installed.
+   ------------------------------------------------------------ */
+body.gogoga-hide-h1-divider .inline-title,
+body.gogoga-hide-h1-divider .markdown-rendered h1,
+body.gogoga-hide-h1-divider .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+body.gogoga-uniform-bullets .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-list-line"] .list-bullet::after,
+body.gogoga-uniform-bullets .markdown-rendered ul ul > li > .list-bullet::after,
+body.gogoga-uniform-bullets .markdown-rendered ul ul ul > li > .list-bullet::after {
+  background-color: var(--list-marker-color);
+  border: none;
+  border-radius: 50%;
+}
+
+/* Bold text options (Style Settings → Typography). The default is the classic
+   look; a custom bold color wins over the style. The stroke is a hairline in
+   the text color: CJK faces on macOS stop at Semibold, so a bigger
+   --bold-modifier only changes Latin letters, while the stroke thickens both.
+   Headings are bold already and are left alone */
+body.gogoga-bold-accent.theme-light,
+body.gogoga-bold-accent.theme-dark {
+  --bold-color: var(--gg-bold-color, var(--gg-accent));
+}
+body.gogoga-bold-marker :is(.markdown-rendered strong, .markdown-rendered b, .cm-strong) {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--gg-accent) 22%, transparent) 62%);
+}
+:is(.markdown-rendered strong, .markdown-rendered b, .cm-strong) {
+  -webkit-text-stroke: var(--gg-bold-stroke, 0) currentColor;
+}
+:is(.markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, b), .cm-header.cm-strong) {
+  -webkit-text-stroke: 0;
+}
+
+body.gogoga-subpixel-text {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* Hover highlight and focus mode. Three ways to switch each one on,
+   none of which needs a plugin except the first:
+     - Style Settings toggles (body.gogoga-hover-highlight / body.gogoga-focus-mode)
+     - per note via the built-in `cssclasses` property (gogoga-hover / gogoga-focus /
+       gogoga-heading-level)
+     - globally via the CSS snippets in snippets/, which only set the variable
+   All three just set a custom property; the rules live once, behind a
+   container style query on it. */
+body.gogoga-hover-highlight,
+.gogoga-hover {
+  --gogoga-hover-highlight: on;
+}
+body.gogoga-heading-level,
+.gogoga-heading-level {
+  --gogoga-heading-level: on;
+}
+body.gogoga-focus-mode,
+.gogoga-focus {
+  --gogoga-focus-mode: on;
+}
+
+/* Editor rows are CodeMirror lines (a paragraph is one line); reading view
+   uses blocks. Only the innermost list item lights up, otherwise hovering a
+   child would light the whole list */
+@container style(--gogoga-hover-highlight: on) {
+  .cm-content > .cm-line:hover,
+  .markdown-rendered :is(p, h1, h2, h3, h4, h5, h6, tr):hover,
+  .markdown-rendered li:hover:not(:has(li:hover)) {
+    background-color: var(--gg-line-hover, color-mix(in srgb, var(--gg-accent) 7%, transparent));
+    border-radius: var(--radius-s);
+  }
+}
+
+/* While the editor has focus, everything but the cursor's line fades.
+   Reading view has no cursor, so the block under the mouse stays bright */
+@container style(--gogoga-focus-mode: on) {
+  .cm-content > *,
+  .markdown-preview-sizer > div {
+    transition: opacity 0.2s ease;
+  }
+  .cm-editor.cm-focused .cm-content > :not(.cm-active),
+  .markdown-preview-sizer:hover > div:not(:hover) {
+    opacity: 0.3;
+  }
+}
+
+/* Heading level markers (Maple-style): a small H1–H6 tag hanging in the
+   margin left of each heading, in the editor and in reading view.
+   The tag is centred on the heading's first line. `lh` inside the tag would
+   mean the tag's own small line height, so the heading's line height is
+   resolved to px on the heading through a registered <length> property */
+@property --gg-heading-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@container style(--gogoga-heading-level: on) {
+  .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header-"],
+  .markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+    position: relative;
+    --gg-heading-line: 1lh;
+  }
+  .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header-"]::before,
+  .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+    position: absolute;
+    /* clear of the heading fold arrow, which also lives in this margin */
+    inset-inline-end: calc(100% + 26px);
+    top: calc(var(--gg-heading-pad-top, 0px) + var(--gg-heading-line) / 2);
+    white-space: nowrap;
+    transform: translateY(-50%);
+    font-family: var(--font-interface);
+    font-size: 10px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--text-faint);
+    pointer-events: none;
+  }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1::before,
+  .markdown-rendered h1::before { content: "H1"; }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2::before,
+  .markdown-rendered h2::before { content: "H2"; }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before,
+  .markdown-rendered h3::before { content: "H3"; }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4::before,
+  .markdown-rendered h4::before { content: "H4"; }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5::before,
+  .markdown-rendered h5::before { content: "H5"; }
+  .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6::before,
+  .markdown-rendered h6::before { content: "H6"; }
+  /* With line numbers on, the margin above is where the numbers are. The
+     tag moves into the gap between the numbers and the text instead, and
+     gives way to the fold arrow, which shows up there on hover or while
+     the heading is folded */
+  .markdown-source-view.mod-cm6:has(.cm-lineNumbers) .cm-line[class*="HyperMD-header-"]::before {
+    inset-inline-end: calc(100% + 6px);
+  }
+  .markdown-source-view.mod-cm6:has(.cm-lineNumbers) .cm-line[class*="HyperMD-header-"]:is(:hover, :has(.is-collapsed))::before {
+    opacity: 0;
+  }
+}
+
+/* Body text weight (Style Settings). Body text uses --font-normal, so set
+   the weight on the note content directly. Obsidian computes bold as
+   --font-weight + --bold-modifier and headings set their own --font-weight,
+   so bold follows along and headings are untouched */
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-rendered {
+  --font-weight: var(--gg-text-weight, var(--font-normal));
+  font-weight: var(--font-weight);
+}
+
+/* ------------------------------------------------------------
+   Built-in file explorer — Tolaria's folder tree (folder-tree/*.tsx):
+   a 17px folder icon instead of a chevron (open folder when expanded),
+   13px medium rows with 6px vertical padding, 25px per level, and a 1px
+   connector under the parent folder's icon. Notebook Navigator users
+   never see this pane, so it only matters without that plugin.
+   ------------------------------------------------------------ */
+.nav-files-container {
+  --gg-folder-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath d=%22M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z%22/%3E%3C/svg%3E");
+  --gg-folder-open-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath d=%22M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z%22/%3E%3C/svg%3E");
+  /* 12px inset + half the 17px icon puts the guide under the icon's center;
+     margin + 1px guide + padding = Tolaria's 25px per level */
+  --nav-item-children-margin-start: 20px;
+  --nav-item-children-padding-start: 4px;
+}
+/* Obsidian hangs the chevron in the gutter (absolute, negative margin);
+   the folder icon sits in the row instead, before the name */
+.nav-files-container .nav-folder-title .collapse-icon {
+  position: static;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-inline-start: 0;
+  margin-inline-end: 8px;
+  padding: 0;
+  align-self: center;
+  /* Style Settings → Folder icon color */
+  color: var(--gg-folder-tint, inherit);
+}
+.nav-files-container .nav-folder-title .collapse-icon svg {
+  display: none;
+}
+.nav-files-container .nav-folder-title .collapse-icon::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  background-color: currentColor;
+  -webkit-mask: var(--gg-folder-icon) center / contain no-repeat;
+  mask: var(--gg-folder-icon) center / contain no-repeat;
+}
+.nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .collapse-icon::before {
+  -webkit-mask-image: var(--gg-folder-open-icon);
+  mask-image: var(--gg-folder-open-icon);
+}
+/* Files line their text up with folder names (icon + gap) */
+.nav-files-container .nav-file-title-content {
+  padding-inline-start: 25px;
+}
+.nav-files-container .nav-file-title.is-active,
+.nav-files-container .nav-folder-title.is-active {
+  background-color: color-mix(in srgb, var(--gg-accent) 10%, transparent);
+  color: var(--gg-accent);
+}
+.nav-files-container .nav-file-title.is-active .nav-file-tag {
+  color: var(--gg-accent);
+}
+
+/* ------------------------------------------------------------
+   荧光笔记 (Highlighter notes) — opt-in through Style Settings:
+   each item is a body class, all off by default. One color
+   (--gg-marker) drives every item; light and dark share the
+   same yellow, only the translucent strokes get lighter in dark.
+   ------------------------------------------------------------ */
+body {
+  --gg-marker: #FFD60A;
+  /* Translucent stroke for headings / underline: lets the text keep its own color */
+  --gg-marker-stroke: color-mix(in srgb, var(--gg-marker) 72%, transparent);
+  /* Text placed on the solid marker (H1 block, highlights) stays dark in both modes */
+  --gg-marker-ink: #1F1E1B;
+  --gg-strike-color: #E5484D;
+}
+.theme-dark {
+  --gg-marker: #F5C800;
+  --gg-marker-stroke: color-mix(in srgb, var(--gg-marker) 42%, transparent);
+}
+
+/* 1. H1 on a marker block — the note title, reading-view h1 and the
+      heading text in Live Preview (the "# " stays plain while editing) */
+body.gogoga-marker-h1 .inline-title,
+body.gogoga-marker-h1 .markdown-rendered h1 {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.04em 0.28em 0.08em;
+  border-bottom: none;
+  background-color: var(--gg-marker);
+  color: var(--gg-marker-ink);
+  /* Slightly uneven corners read as hand-colored rather than a UI badge */
+  border-radius: 2px 5px 3px 6px / 5px 2px 6px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+body.gogoga-marker-h1 .markdown-rendered h1 { margin-bottom: 16px; }
+body.gogoga-marker-h1 .inline-title { margin-bottom: 20px; }
+body.gogoga-marker-h1 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  padding-bottom: 8px;
+  border-bottom: none;
+}
+body.gogoga-marker-h1 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 .cm-header-1:not(.cm-formatting) {
+  padding: 0.04em 0.28em 0.08em;
+  background-color: var(--gg-marker);
+  color: var(--gg-marker-ink);
+  border-radius: 2px 5px 3px 6px / 5px 2px 6px 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 2. H2 / H3: a highlighter stroke across the lower half of the text */
+body.gogoga-marker-headings .markdown-rendered h2,
+body.gogoga-marker-headings .markdown-rendered h3 {
+  width: fit-content;
+  max-width: 100%;
+}
+body.gogoga-marker-headings .markdown-rendered h2,
+body.gogoga-marker-headings .markdown-rendered h3,
+body.gogoga-marker-headings .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-header-2:not(.cm-formatting),
+body.gogoga-marker-headings .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-header-3:not(.cm-formatting) {
+  padding: 0 0.18em;
+  margin-left: -0.18em;
+  background-image: linear-gradient(176deg, transparent 52%, var(--gg-marker-stroke) 52%, var(--gg-marker-stroke) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Live Preview spans sit next to each other (bold, links inside a heading):
+   only the first one shifts left, or the pieces would overlap */
+body.gogoga-marker-headings .markdown-source-view.mod-cm6 .cm-line[class*="HyperMD-header-"] .cm-header:not(.cm-formatting) + .cm-header:not(.cm-formatting) {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* 3. ==Highlight== with slanted ends, like a highlighter stroke.
+      Colored highlights (Obsidian's ==🔴…== / <mark style>) keep their colors.
+      Obsidian 1.15+ puts an empty data-highlight="" on plain highlights too */
+body.gogoga-marker-highlight .markdown-rendered mark:not([style]):is(:not([data-highlight]), [data-highlight=""]),
+body.gogoga-marker-highlight .cm-s-obsidian .cm-highlight {
+  padding: 0.02em 0.3em;
+  border-radius: 0;
+  color: var(--gg-marker-ink);
+  background-color: transparent;
+  background-image: linear-gradient(100deg, transparent 0.12em, var(--gg-marker) 0.28em, var(--gg-marker) calc(100% - 0.28em), transparent calc(100% - 0.12em));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 4. <u>Underline</u> as a thick marker line across the lower part */
+body.gogoga-marker-underline .markdown-rendered u,
+body.gogoga-marker-underline .markdown-source-view.mod-cm6 u,
+body.gogoga-marker-underline .markdown-source-view .mm-note-u,
+body.gogoga-marker-underline .mm-label u {
+  text-decoration: none;
+  padding: 0 0.06em;
+  background-image: linear-gradient(transparent 64%, var(--gg-marker-stroke) 64%, var(--gg-marker-stroke) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 5. Strikethrough: gray text, red line */
+body.gogoga-marker-strike .markdown-rendered del,
+body.gogoga-marker-strike .markdown-rendered s,
+body.gogoga-marker-strike .cm-s-obsidian .cm-strikethrough {
+  color: var(--text-muted);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--gg-strike-color);
+  text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------
+   Heading palettes (Style Settings → Heading colors). Each palette
+   only fills --gg-hp-N; a level's own color still wins (see Headings)
+   ------------------------------------------------------------ */
+body.gogoga-heading-palette-rainbow {
+  --gg-hp-1: #D9363E; --gg-hp-2: #D9730D; --gg-hp-3: #B98900;
+  --gg-hp-4: #2B8A3E; --gg-hp-5: #1C6FD6; --gg-hp-6: #7048E8;
+}
+body.gogoga-heading-palette-ocean {
+  --gg-hp-1: #0B4F8A; --gg-hp-2: #1565C0; --gg-hp-3: #1A7FA8;
+  --gg-hp-4: #10858A; --gg-hp-5: #3B7EA1; --gg-hp-6: #5A7891;
+}
+body.gogoga-heading-palette-forest {
+  --gg-hp-1: #1F5F35; --gg-hp-2: #2F7D46; --gg-hp-3: #4F8A2B;
+  --gg-hp-4: #6E7F24; --gg-hp-5: #5F7A55; --gg-hp-6: #74846A;
+}
+body.gogoga-heading-palette-sunset {
+  --gg-hp-1: #A12A6E; --gg-hp-2: #C23361; --gg-hp-3: #D2493F;
+  --gg-hp-4: #D06A1F; --gg-hp-5: #A87A0C; --gg-hp-6: #8A6D3B;
+}
+body.gogoga-heading-palette-rainbow.theme-dark {
+  --gg-hp-1: #FF7B80; --gg-hp-2: #FFA557; --gg-hp-3: #F2CC4F;
+  --gg-hp-4: #6FD68A; --gg-hp-5: #6FB2FF; --gg-hp-6: #B79CFF;
+}
+body.gogoga-heading-palette-ocean.theme-dark {
+  --gg-hp-1: #7DB8F0; --gg-hp-2: #8EC5FF; --gg-hp-3: #74CBE8;
+  --gg-hp-4: #6ED2D2; --gg-hp-5: #9CC3DA; --gg-hp-6: #A9BDCC;
+}
+body.gogoga-heading-palette-forest.theme-dark {
+  --gg-hp-1: #7FD49A; --gg-hp-2: #95D9A4; --gg-hp-3: #A8D27F;
+  --gg-hp-4: #C2CC78; --gg-hp-5: #A9C39F; --gg-hp-6: #B4C0AA;
+}
+body.gogoga-heading-palette-sunset.theme-dark {
+  --gg-hp-1: #F28BC4; --gg-hp-2: #FF8FAE; --gg-hp-3: #FF9A8F;
+  --gg-hp-4: #FFB070; --gg-hp-5: #E8C25A; --gg-hp-6: #D2B88A;
+}
+
+/* ------------------------------------------------------------
+   Colorful emphasis (Style Settings, off by default): italic and
+   bold italic get their own text colors; highlights that are also
+   italic / bold / both get their own backgrounds
+   ------------------------------------------------------------ */
+body.gogoga-rich-emphasis {
+  --gg-d-rich-italic: #0F9D74;
+  --gg-d-bold-italic-color: #1C6FD6;
+  --gg-d-hl-italic: #FFD6D6;
+  --gg-d-hl-bold: #CFF0D2;
+  --gg-d-hl-bold-italic: #D3E4FF;
+}
+body.gogoga-rich-emphasis.theme-dark {
+  --gg-d-rich-italic: #5FD3AA;
+  --gg-d-bold-italic-color: #6FB2FF;
+  --gg-d-hl-italic: #FF6B6B47;
+  --gg-d-hl-bold: #51CF6647;
+  --gg-d-hl-bold-italic: #4DABF74D;
+}
+body.gogoga-rich-emphasis.theme-light,
+body.gogoga-rich-emphasis.theme-dark {
+  --italic-color: var(--gg-italic-color, var(--gg-rich-italic, var(--gg-d-rich-italic)));
+}
+body.gogoga-rich-emphasis :is(.markdown-rendered :is(em, i) :is(strong, b), .markdown-rendered :is(strong, b) :is(em, i), .cm-em.cm-strong) {
+  color: var(--gg-bold-italic-color, var(--gg-d-bold-italic-color));
+}
+/* Highlight + italic / bold / both. In reading view the background goes on
+   the inner element, whichever way round the markers were nested */
+body.gogoga-rich-emphasis :is(.markdown-rendered mark :is(em, i), .markdown-rendered :is(em, i) mark, .cm-highlight.cm-em) {
+  background-color: var(--gg-hl-italic, var(--gg-d-hl-italic));
+  color: var(--text-normal);
+}
+body.gogoga-rich-emphasis :is(.markdown-rendered mark :is(strong, b), .markdown-rendered :is(strong, b) mark, .cm-highlight.cm-strong) {
+  background-color: var(--gg-hl-bold, var(--gg-d-hl-bold));
+  color: var(--text-normal);
+}
+body.gogoga-rich-emphasis :is(
+    .markdown-rendered mark :is(em, i) :is(strong, b),
+    .markdown-rendered mark :is(strong, b) :is(em, i),
+    .markdown-rendered :is(em, i) :is(strong, b) mark,
+    .markdown-rendered :is(strong, b) :is(em, i) mark,
+    .markdown-rendered :is(em, i) mark :is(strong, b),
+    .markdown-rendered :is(strong, b) mark :is(em, i),
+    .cm-highlight.cm-em.cm-strong) {
+  background-color: var(--gg-hl-bold-italic, var(--gg-d-hl-bold-italic));
+  color: var(--text-normal);
+}
+
+/* ------------------------------------------------------------
+   Tasks and lists (Style Settings)
+   ------------------------------------------------------------ */
+body.gogoga-checkbox-round {
+  --checkbox-radius: 50%;
+}
+
+/* More task states: - [>] - [!] … each get an icon (Phosphor, bold) on a
+   colored box instead of the check. The variables sit on the task line
+   (Live Preview) or list item (reading view); only that item's own
+   checkbox uses them, so nested tasks keep their own look */
+body {
+  --gg-cb-fwd: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z%22/%3E%3C/svg%3E");
+  --gg-cb-sched: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z%22/%3E%3C/svg%3E");
+  --gg-cb-imp: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M148,200a20,20,0,1,1-20-20A20,20,0,0,1,148,200Zm-20-40a12,12,0,0,0,12-12V48a12,12,0,0,0-24,0V148A12,12,0,0,0,128,160Z%22/%3E%3C/svg%3E");
+  --gg-cb-cancel: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z%22/%3E%3C/svg%3E");
+  --gg-cb-prog: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,24.87a83.53,83.53,0,0,1,24,7.25V203.88a83.53,83.53,0,0,1-24,7.25ZM44,128a84.12,84.12,0,0,1,72-83.13V211.13A84.12,84.12,0,0,1,44,128Zm144,58.71V69.29a83.81,83.81,0,0,1,0,117.42Z%22/%3E%3C/svg%3E");
+  --gg-cb-q: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M196,96c0,29.47-24.21,54.05-56,59.06V156a12,12,0,0,1-24,0V144a12,12,0,0,1,12-12c24.26,0,44-16.15,44-36s-19.74-36-44-36S84,76.15,84,96a12,12,0,0,1-24,0c0-33.08,30.5-60,68-60S196,62.92,196,96Zm-68,92a20,20,0,1,0,20,20A20,20,0,0,0,128,188Z%22/%3E%3C/svg%3E");
+  --gg-cb-star: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M243,96a20.33,20.33,0,0,0-17.74-14l-56.59-4.57L146.83,24.62a20.36,20.36,0,0,0-37.66,0L87.35,77.44,30.76,82A20.45,20.45,0,0,0,19.1,117.88l43.18,37.24-13.2,55.7A20.37,20.37,0,0,0,79.57,233L128,203.19,176.43,233a20.39,20.39,0,0,0,30.49-22.15l-13.2-55.7,43.18-37.24A20.43,20.43,0,0,0,243,96ZM172.53,141.7a12,12,0,0,0-3.84,11.86L181.58,208l-47.29-29.08a12,12,0,0,0-12.58,0L74.42,208l12.89-54.4a12,12,0,0,0-3.84-11.86L41.2,105.24l55.4-4.47a12,12,0,0,0,10.13-7.38L128,41.89l21.27,51.5a12,12,0,0,0,10.13,7.38l55.4,4.47Z%22/%3E%3C/svg%3E");
+  --gg-cb-quote: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M100,52H40A20,20,0,0,0,20,72v64a20,20,0,0,0,20,20H96v4a28,28,0,0,1-28,28,12,12,0,0,0,0,24,52.06,52.06,0,0,0,52-52V72A20,20,0,0,0,100,52Zm-4,80H44V76H96ZM216,52H156a20,20,0,0,0-20,20v64a20,20,0,0,0,20,20h56v4a28,28,0,0,1-28,28,12,12,0,0,0,0,24,52.06,52.06,0,0,0,52-52V72A20,20,0,0,0,216,52Zm-4,80H160V76h52Z%22/%3E%3C/svg%3E");
+  --gg-cb-note: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z%22/%3E%3C/svg%3E");
+  --gg-cb-loc: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z%22/%3E%3C/svg%3E");
+  --gg-cb-info: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M108,84a16,16,0,1,1,16,16A16,16,0,0,1,108,84Zm128,44A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Zm-72,36.68V132a20,20,0,0,0-20-20,12,12,0,0,0-4,23.32V168a20,20,0,0,0,20,20,12,12,0,0,0,4-23.32Z%22/%3E%3C/svg%3E");
+  --gg-cb-idea: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M180,232a12,12,0,0,1-12,12H88a12,12,0,0,1,0-24h80A12,12,0,0,1,180,232Zm40-128a91.51,91.51,0,0,1-35.17,72.35A12.26,12.26,0,0,0,180,186v2a20,20,0,0,1-20,20H96a20,20,0,0,1-20-20v-2a12,12,0,0,0-4.7-9.51A91.57,91.57,0,0,1,36,104.52C35.73,54.69,76,13.2,125.79,12A92,92,0,0,1,220,104Zm-24,0a68,68,0,0,0-69.65-68C89.56,36.88,59.8,67.55,60,104.38a67.71,67.71,0,0,0,26.1,53.19A35.87,35.87,0,0,1,100,184h56.1A36.13,36.13,0,0,1,170,157.49,67.68,67.68,0,0,0,196,104Zm-20.07-5.32a48.5,48.5,0,0,0-31.91-40,12,12,0,0,0-8,22.62,24.31,24.31,0,0,1,16.09,20,12,12,0,0,0,23.86-2.64Z%22/%3E%3C/svg%3E");
+  --gg-cb-amount: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M152,116H140V60h4a28,28,0,0,1,28,28,12,12,0,0,0,24,0,52.06,52.06,0,0,0-52-52h-4V24a12,12,0,0,0-24,0V36h-4a52,52,0,0,0,0,104h4v56H104a28,28,0,0,1-28-28,12,12,0,0,0-24,0,52.06,52.06,0,0,0,52,52h12v12a12,12,0,0,0,24,0V220h12a52,52,0,0,0,0-104Zm-40,0a28,28,0,0,1,0-56h4v56Zm40,80H140V140h12a28,28,0,0,1,0,56Z%22/%3E%3C/svg%3E");
+  --gg-cb-pro: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M237,77.47A28,28,0,0,0,216,68H164V56a44.05,44.05,0,0,0-44-44,12,12,0,0,0-10.73,6.63L72.58,92H32a20,20,0,0,0-20,20v88a20,20,0,0,0,20,20H204a28,28,0,0,0,27.78-24.53l12-96A28,28,0,0,0,237,77.47ZM36,116H68v80H36ZM220,96.5l-12,96a4,4,0,0,1-4,3.5H92V106.83L126.82,37.2A20,20,0,0,1,140,56V80a12,12,0,0,0,12,12h64a4,4,0,0,1,4,4.5Z%22/%3E%3C/svg%3E");
+  --gg-cb-con: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M243.78,156.53l-12-96A28,28,0,0,0,204,36H32A20,20,0,0,0,12,56v88a20,20,0,0,0,20,20H72.58l36.69,73.37A12,12,0,0,0,120,244a44.05,44.05,0,0,0,44-44V188h52a28,28,0,0,0,27.78-31.47ZM68,140H36V60H68Zm151,22.65a4,4,0,0,1-3,1.35H152a12,12,0,0,0-12,12v24a20,20,0,0,1-13.18,18.8L92,149.17V60H204a4,4,0,0,1,4,3.5l12,96A4,4,0,0,1,219,162.65Z%22/%3E%3C/svg%3E");
+  --gg-cb-bookmark: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M184,28H72A20,20,0,0,0,52,48V224a12,12,0,0,0,18.36,10.18l57.63-36,57.65,36A12,12,0,0,0,204,224V48A20,20,0,0,0,184,28Zm-4,174.35-45.65-28.53a12,12,0,0,0-12.72,0L76,202.35V52H180Z%22/%3E%3C/svg%3E");
+  --gg-cb-fire: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M177.62,159.6a52,52,0,0,1-34,34,12.2,12.2,0,0,1-3.6.55,12,12,0,0,1-3.6-23.45,28,28,0,0,0,18.32-18.32,12,12,0,0,1,22.9,7.2ZM220,144a92,92,0,0,1-184,0c0-28.81,11.27-58.18,33.48-87.28a12,12,0,0,1,17.9-1.33L107.07,74.5,127,19.89a12,12,0,0,1,18.94-5.12C168.2,33.25,220,82.85,220,144Zm-24,0c0-41.71-30.61-78.39-52.52-99.29l-20.21,55.4a12,12,0,0,1-19.63,4.5L80.71,82.36C67,103.38,60,124.06,60,144a68,68,0,0,0,136,0Z%22/%3E%3C/svg%3E");
+  --gg-cb-key: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Zm48,22.74A84.3,84.3,0,0,1,160.11,180H160a83.52,83.52,0,0,1-23.65-3.38l-7.86,7.87A12,12,0,0,1,120,188H108v12a12,12,0,0,1-12,12H84v12a12,12,0,0,1-12,12H40a20,20,0,0,1-20-20V187.31a19.86,19.86,0,0,1,5.86-14.14l53.52-53.52A84,84,0,1,1,244,98.74ZM202.43,53.57A59.48,59.48,0,0,0,158,36c-32,1-58,27.89-58,59.89a59.69,59.69,0,0,0,4.2,22.19,12,12,0,0,1-2.55,13.21L44,189v23H60V200a12,12,0,0,1,12-12H84V176a12,12,0,0,1,12-12h19l9.65-9.65a12,12,0,0,1,13.22-2.55A59.58,59.58,0,0,0,160,156h.08c32,0,58.87-26.07,59.89-58A59.55,59.55,0,0,0,202.43,53.57Z%22/%3E%3C/svg%3E");
+  --gg-cb-win: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M232,60H212V48a12,12,0,0,0-12-12H56A12,12,0,0,0,44,48V60H24A20,20,0,0,0,4,80V96a44.05,44.05,0,0,0,44,44h.77A84.18,84.18,0,0,0,116,195.15V212H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V195.11c30.94-4.51,56.53-26.2,67-55.11h1a44.05,44.05,0,0,0,44-44V80A20,20,0,0,0,232,60ZM28,96V84H44v28c0,1.21,0,2.41.09,3.61A20,20,0,0,1,28,96Zm160,15.1c0,33.33-26.71,60.65-59.54,60.9A60,60,0,0,1,68,112V60H188ZM228,96a20,20,0,0,1-16.12,19.62c.08-1.5.12-3,.12-4.52V84h16Z%22/%3E%3C/svg%3E");
+  --gg-cb-up: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M244,56v64a12,12,0,0,1-24,0V85l-75.51,75.52a12,12,0,0,1-17,0L96,129,32.49,192.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0L136,135l67-67H168a12,12,0,0,1,0-24h64A12,12,0,0,1,244,56Z%22/%3E%3C/svg%3E");
+  --gg-cb-down: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M244,128v64a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h35l-67-67-31.51,31.52a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L96,119l31.51-31.52a12,12,0,0,1,17,0L220,163V128a12,12,0,0,1,24,0Z%22/%3E%3C/svg%3E");
+}
+:is(li, .cm-line)[data-task=">"] { --gg-task-icon: var(--gg-cb-fwd); --gg-task-color: #C98A04; }
+:is(li, .cm-line)[data-task="<"] { --gg-task-icon: var(--gg-cb-sched); --gg-task-color: #2F9E44; }
+:is(li, .cm-line)[data-task="!"] { --gg-task-icon: var(--gg-cb-imp); --gg-task-color: #E8590C; }
+:is(li, .cm-line)[data-task="-"] { --gg-task-icon: var(--gg-cb-cancel); --gg-task-color: #868E96; }
+:is(li, .cm-line)[data-task="/"] { --gg-task-icon: var(--gg-cb-prog); --gg-task-color: #5C7CFA; }
+:is(li, .cm-line)[data-task="?"] { --gg-task-icon: var(--gg-cb-q); --gg-task-color: #E03131; }
+:is(li, .cm-line)[data-task="*"] { --gg-task-icon: var(--gg-cb-star); --gg-task-color: #F59F00; }
+:is(li, .cm-line)[data-task='"'] { --gg-task-icon: var(--gg-cb-quote); --gg-task-color: #74B816; }
+:is(li, .cm-line)[data-task="n"] { --gg-task-icon: var(--gg-cb-note); --gg-task-color: #4C6EF5; }
+:is(li, .cm-line)[data-task="l"] { --gg-task-icon: var(--gg-cb-loc); --gg-task-color: #C2255C; }
+:is(li, .cm-line)[data-task="i"] { --gg-task-icon: var(--gg-cb-info); --gg-task-color: #1C7ED6; }
+:is(li, .cm-line)[data-task="I"] { --gg-task-icon: var(--gg-cb-idea); --gg-task-color: #F0A000; }
+:is(li, .cm-line)[data-task="S"] { --gg-task-icon: var(--gg-cb-amount); --gg-task-color: #2B8A3E; }
+:is(li, .cm-line)[data-task="p"] { --gg-task-icon: var(--gg-cb-pro); --gg-task-color: #37B24D; }
+:is(li, .cm-line)[data-task="c"] { --gg-task-icon: var(--gg-cb-con); --gg-task-color: #F03E3E; }
+:is(li, .cm-line)[data-task="b"] { --gg-task-icon: var(--gg-cb-bookmark); --gg-task-color: #1C7ED6; }
+:is(li, .cm-line)[data-task="f"] { --gg-task-icon: var(--gg-cb-fire); --gg-task-color: #F76707; }
+:is(li, .cm-line)[data-task="k"] { --gg-task-icon: var(--gg-cb-key); --gg-task-color: #AE3EC9; }
+:is(li, .cm-line)[data-task="w"] { --gg-task-icon: var(--gg-cb-win); --gg-task-color: #E67700; }
+:is(li, .cm-line)[data-task="u"] { --gg-task-icon: var(--gg-cb-up); --gg-task-color: #37B24D; }
+:is(li, .cm-line)[data-task="d"] { --gg-task-icon: var(--gg-cb-down); --gg-task-color: #F03E3E; }
+
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > input.task-list-item-checkbox:checked,
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > p > input.task-list-item-checkbox:checked,
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > .task-list-label > input.task-list-item-checkbox:checked {
+  background-color: var(--gg-task-color);
+  border-color: var(--gg-task-color);
+}
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > input.task-list-item-checkbox:checked::after,
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > p > input.task-list-item-checkbox:checked::after,
+body.gogoga-alt-checkbox :is(li, .cm-line):is([data-task=">"], [data-task="<"], [data-task="!"], [data-task="-"], [data-task="/"], [data-task="?"], [data-task="*"], [data-task='"'], [data-task="n"], [data-task="l"], [data-task="i"], [data-task="I"], [data-task="S"], [data-task="p"], [data-task="c"], [data-task="b"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]) > .task-list-label > input.task-list-item-checkbox:checked::after {
+  background-color: #FFFFFF;
+  -webkit-mask-image: var(--gg-task-icon);
+  mask-image: var(--gg-task-icon);
+  -webkit-mask-size: 68%;
+  mask-size: 68%;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+/* Obsidian only strikes through done (x) items; cancelled (-) gets the
+   same done look, every other state stays plain text */
+body.gogoga-alt-checkbox .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
+body.gogoga-alt-checkbox .markdown-rendered li.task-list-item[data-task="-"] {
+  text-decoration: var(--checklist-done-decoration);
+  color: var(--checklist-done-color);
+}
+
+/* Rainbow indent lines: each nesting level of a list draws its guide in
+   its own color. Live Preview draws one .cm-indent per level on every
+   line (so nth-child cycles), reading view draws the guide on the nested
+   list (so it goes by depth; levels past six keep the sixth color) */
+body.gogoga-rainbow-indent {
+  --indentation-guide-width-active: 2px;
+}
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+1) { --indentation-guide-color: var(--gg-rb-1); }
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+2) { --indentation-guide-color: var(--gg-rb-2); }
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+3) { --indentation-guide-color: var(--gg-rb-3); }
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+4) { --indentation-guide-color: var(--gg-rb-4); }
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+5) { --indentation-guide-color: var(--gg-rb-5); }
+body.gogoga-rainbow-indent .cm-hmd-list-indent > .cm-indent:nth-child(6n+6) { --indentation-guide-color: var(--gg-rb-6); }
+body.gogoga-rainbow-indent .markdown-rendered li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-1); }
+body.gogoga-rainbow-indent .markdown-rendered li li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-2); }
+body.gogoga-rainbow-indent .markdown-rendered li li li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-3); }
+body.gogoga-rainbow-indent .markdown-rendered li li li li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-4); }
+body.gogoga-rainbow-indent .markdown-rendered li li li li li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-5); }
+body.gogoga-rainbow-indent .markdown-rendered li li li li li li > :is(ul, ol) { --indentation-guide-color: var(--gg-rb-6); }
+body.gogoga-rainbow-indent :is(.cm-hmd-list-indent > .cm-indent, .markdown-rendered li > :is(ul, ol)) {
+  --indentation-guide-color-active: var(--indentation-guide-color);
+}
+
+/* Hover path for nested lists (#3): hovering a list item draws the stepped
+   line from the top-level item down to it, each level in its rainbow color.
+   Live Preview: every list line is a sibling .cm-line with one .cm-indent
+   per level, so for each line before the hovered one the column to draw is
+   decided by the lowest level between it and the hovered line (:has(~ … ~
+   :hover)); the hovered item and its ancestors get the elbow into their
+   bullet. A line that isn't a list line ends the path. Reading view nests
+   the list, so the hovered item and its earlier siblings carry the path */
+body:is(.gogoga-rainbow-indent, .gogoga-indent-path) {
+  --gg-rb-1: #F08C8C; --gg-rb-2: #F5B971; --gg-rb-3: #E3C95A;
+  --gg-rb-4: #86C98E; --gg-rb-5: #86B2F2; --gg-rb-6: #BFA2F2;
+}
+body.gogoga-indent-path {
+  --gg-ip-width: 2px;
+  --gg-ip-mid: calc(0.5lh + var(--list-spacing, 4px));
+  /* segments reach up into the line above so the path starts at the parent's bullet */
+  --gg-ip-lift: calc(var(--gg-ip-mid) - 3px);
+}
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+1) { --gg-ip-c: var(--gg-rb-1); }
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+2) { --gg-ip-c: var(--gg-rb-2); }
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+3) { --gg-ip-c: var(--gg-rb-3); }
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+4) { --gg-ip-c: var(--gg-rb-4); }
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+5) { --gg-ip-c: var(--gg-rb-5); }
+body.gogoga-indent-path .cm-hmd-list-indent > .cm-indent:nth-child(6n+6) { --gg-ip-c: var(--gg-rb-6); }
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2):hover):not(:has(~ :is(.HyperMD-list-line-1, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(1),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(2),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(3),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(4),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(5),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(6),
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(7) {
+  --indentation-guide-color: var(--gg-ip-c);
+  --indentation-guide-color-active: var(--gg-ip-c);
+  --indentation-guide-width: var(--gg-ip-width);
+  --indentation-guide-width-active: var(--gg-ip-width);
+}
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2):hover):not(:has(~ :is(.HyperMD-list-line-1, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(1)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(2)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(3)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(4)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(5)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(6)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8):hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(7)::before {
+  top: calc(-1 * var(--gg-ip-lift));
+}
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-2:hover > .cm-hmd-list-indent > .cm-indent:nth-child(1)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-2:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(1)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-3:hover > .cm-hmd-list-indent > .cm-indent:nth-child(2)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-3:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(2)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-4:hover > .cm-hmd-list-indent > .cm-indent:nth-child(3)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-4:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(3)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-5:hover > .cm-hmd-list-indent > .cm-indent:nth-child(4)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-5:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(4)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-6:hover > .cm-hmd-list-indent > .cm-indent:nth-child(5)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-6:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(5)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-7:hover > .cm-hmd-list-indent > .cm-indent:nth-child(6)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-7:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(6)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-8:hover > .cm-hmd-list-indent > .cm-indent:nth-child(7)::before,
+body.gogoga-indent-path .cm-content > .HyperMD-list-line-8:has(~ .HyperMD-list-line:hover):not(:has(~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8, :not(.HyperMD-list-line)) ~ .HyperMD-list-line:hover, ~ :is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8):hover)) > .cm-hmd-list-indent > .cm-indent:nth-child(7)::before {
+  top: calc(-1 * var(--gg-ip-lift));
+  bottom: auto;
+  /* the plain guide is a 1px box with its border on the end side; start the
+     elbow's border where that line is so the path doesn't kink */
+  margin-inline-start: calc(var(--indentation-guide-editing-indent, 0px) + 1px);
+  width: calc(var(--list-indent) - 4px);
+  height: calc(var(--gg-ip-mid) + var(--gg-ip-lift));
+  border-inline-end: none;
+  border-inline-start: var(--gg-ip-width) solid var(--gg-ip-c);
+  border-block-end: var(--gg-ip-width) solid var(--gg-ip-c);
+  border-end-start-radius: 4px;
+  box-sizing: border-box;
+}
+body.gogoga-indent-path .markdown-rendered li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-1); }
+body.gogoga-indent-path .markdown-rendered li li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-2); }
+body.gogoga-indent-path .markdown-rendered li li li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-3); }
+body.gogoga-indent-path .markdown-rendered li li li li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-4); }
+body.gogoga-indent-path .markdown-rendered li li li li li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-5); }
+body.gogoga-indent-path .markdown-rendered li li li li li li > :is(ul, ol) { --gg-ip-c: var(--gg-rb-6); }
+body.gogoga-indent-path .markdown-rendered li > :is(ul, ol) > li:is(:hover, :has(~ li:hover)) { position: relative; }
+body.gogoga-indent-path .markdown-rendered li > :is(ul, ol) > li:is(:hover, :has(~ li:hover))::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--indentation-guide-reading-indent) - var(--list-indent));
+  top: calc(5px - var(--gg-ip-lift));
+  bottom: 0;
+  border-inline-start: var(--gg-ip-width) solid var(--gg-ip-c);
+  pointer-events: none;
+}
+body.gogoga-indent-path .markdown-rendered li > :is(ul, ol) > li:hover::before {
+  bottom: auto;
+  width: calc(var(--list-indent) + var(--indentation-guide-reading-indent) + 6px);
+  height: calc(var(--gg-ip-mid) + var(--gg-ip-lift) - 5px);
+  border-block-end: var(--gg-ip-width) solid var(--gg-ip-c);
+  border-end-start-radius: 4px;
+}
+
+/* ------------------------------------------------------------
+   File explorer options (Style Settings)
+   ------------------------------------------------------------ */
+/* File type icons (Phosphor, regular — same family as the folder icon),
+   drawn in the 25px slot that lines file names up with folder names */
+.nav-files-container {
+  --gg-fi-file: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z%22/%3E%3C/svg%3E");
+  --gg-fi-file-text: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z%22/%3E%3C/svg%3E");
+  --gg-fi-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z%22/%3E%3C/svg%3E");
+  --gg-fi-file-pdf: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z%22/%3E%3C/svg%3E");
+  --gg-fi-audio: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z%22/%3E%3C/svg%3E");
+  --gg-fi-video: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z%22/%3E%3C/svg%3E");
+  --gg-fi-canvas: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z%22/%3E%3C/svg%3E");
+  --gg-fi-base: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z%22/%3E%3C/svg%3E");
+  --gg-fi-draw: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.69,147.32,64l24-24L216,84.69Z%22/%3E%3C/svg%3E");
+  --gg-fi-code: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M181.66,146.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L164.69,152l-18.35-18.34a8,8,0,0,1,11.32-11.32Zm-72-24a8,8,0,0,0-11.32,0l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L91.31,152l18.35-18.34A8,8,0,0,0,109.66,122.34ZM216,88V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm40,136V96H152a8,8,0,0,1-8-8V40H56V216H200Z%22/%3E%3C/svg%3E");
+  --gg-fi-archive: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 %3E%3Cpath d=%22M184,144H168a8,8,0,0,0-8,8v56a8,8,0,0,0,16,0v-8h8a28,28,0,0,0,0-56Zm0,40h-8V160h8a12,12,0,0,1,0,24Zm-48-32v56a8,8,0,0,1-16,0V152a8,8,0,0,1,16,0ZM96,208a8,8,0,0,1-8,8H56a8,8,0,0,1-7-12l25.16-44H56a8,8,0,0,1,0-16H88a8,8,0,0,1,7,12L69.79,200H88A8,8,0,0,1,96,208ZM213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40v72a8,8,0,0,0,16,0V40h88V88a8,8,0,0,0,8,8h48v16a8,8,0,0,0,16,0V88A8,8,0,0,0,213.66,82.34ZM160,80V51.31L188.69,80Z%22/%3E%3C/svg%3E");
+}
+.nav-files-container .nav-file-title { --gg-file-icon: var(--gg-fi-file); }
+.nav-files-container .nav-file-title:is([data-path$=".md" i], [data-path$=".txt" i]) { --gg-file-icon: var(--gg-fi-file-text); }
+.nav-files-container .nav-file-title:is([data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i], [data-path$=".gif" i], [data-path$=".webp" i], [data-path$=".svg" i], [data-path$=".bmp" i], [data-path$=".avif" i], [data-path$=".heic" i]) { --gg-file-icon: var(--gg-fi-image); }
+.nav-files-container .nav-file-title[data-path$=".pdf" i] { --gg-file-icon: var(--gg-fi-file-pdf); }
+.nav-files-container .nav-file-title:is([data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i], [data-path$=".ogg" i], [data-path$=".flac" i], [data-path$=".webm" i][data-path*="audio" i], [data-path$=".3gp" i]) { --gg-file-icon: var(--gg-fi-audio); }
+.nav-files-container .nav-file-title:is([data-path$=".mp4" i], [data-path$=".mov" i], [data-path$=".mkv" i], [data-path$=".webm" i], [data-path$=".ogv" i]) { --gg-file-icon: var(--gg-fi-video); }
+.nav-files-container .nav-file-title[data-path$=".canvas" i] { --gg-file-icon: var(--gg-fi-canvas); }
+.nav-files-container .nav-file-title[data-path$=".base" i] { --gg-file-icon: var(--gg-fi-base); }
+.nav-files-container .nav-file-title:is([data-path$=".excalidraw" i], [data-path$=".excalidraw.md" i]) { --gg-file-icon: var(--gg-fi-draw); }
+.nav-files-container .nav-file-title:is([data-path$=".js" i], [data-path$=".ts" i], [data-path$=".css" i], [data-path$=".json" i], [data-path$=".html" i], [data-path$=".py" i], [data-path$=".sh" i]) { --gg-file-icon: var(--gg-fi-code); }
+.nav-files-container .nav-file-title:is([data-path$=".zip" i], [data-path$=".7z" i], [data-path$=".rar" i], [data-path$=".gz" i]) { --gg-file-icon: var(--gg-fi-archive); }
+body.gogoga-file-icons .nav-files-container .nav-file-title-content {
+  position: relative;
+}
+body.gogoga-file-icons .nav-files-container .nav-file-title-content::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.5px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  background-color: currentColor;
+  -webkit-mask: var(--gg-file-icon) center / contain no-repeat;
+  mask: var(--gg-file-icon) center / contain no-repeat;
+}
+
+/* Folder icon color: accent, or a rainbow that steps through the top-level
+   folders; subfolders inherit their top folder's color */
+body.gogoga-folder-accent .nav-files-container {
+  --gg-folder-tint: var(--gg-accent);
+}
+body.gogoga-folder-rainbow .nav-files-container {
+  --gg-fr-1: #E5484D; --gg-fr-2: #F76B15; --gg-fr-3: #D9A400;
+  --gg-fr-4: #30A46C; --gg-fr-5: #0090FF; --gg-fr-6: #8E4EC6;
+}
+body.gogoga-folder-rainbow.theme-dark .nav-files-container {
+  --gg-fr-1: #FF6369; --gg-fr-2: #FF8B3E; --gg-fr-3: #F5C542;
+  --gg-fr-4: #3DD68C; --gg-fr-5: #52A9FF; --gg-fr-6: #BF7AF0;
+}
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+1 of .nav-folder) { --gg-folder-tint: var(--gg-fr-1); }
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+2 of .nav-folder) { --gg-folder-tint: var(--gg-fr-2); }
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+3 of .nav-folder) { --gg-folder-tint: var(--gg-fr-3); }
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+4 of .nav-folder) { --gg-folder-tint: var(--gg-fr-4); }
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+5 of .nav-folder) { --gg-folder-tint: var(--gg-fr-5); }
+body.gogoga-folder-rainbow :is(.nav-files-container > div, .nav-folder.mod-root > .nav-folder-children) > .nav-folder:nth-child(6n+6 of .nav-folder) { --gg-folder-tint: var(--gg-fr-6); }
