@@ -705,7 +705,7 @@
 | [Meridian](themes/meridian) | [mvahaste/meridian](https://github.com/mvahaste/meridian) | 31 | 1.19.1 | delisted | [view](themes/meridian/screenshot.png) |
 | [Merry Christmas](themes/merry-christmas) | [mack-yilman/obsidian-merry-christmas](https://github.com/mack-yilman/obsidian-merry-christmas) | 2 | 1.0.1 | listed | [view](themes/merry-christmas/screenshot.png) |
 | [Mia](themes/mia) | [playerofgames/obsidian-mia-theme](https://github.com/playerofgames/obsidian-mia-theme) | 13 | 1.1.6 | listed | [view](themes/mia/screenshot.png) |
-| [Miami Sunset (Inspired by GTA VI)](themes/miami-sunset-inspired-by-gta-vi) | [nikitakozin/obsidian-miami-sunset](https://github.com/nikitakozin/obsidian-miami-sunset) | 1 | 1.0.0 | listed | [view](themes/miami-sunset-inspired-by-gta-vi/screenshot.webp) |
+| [Miami Sunset (Inspired by GTA VI)](themes/miami-sunset-inspired-by-gta-vi) | [nikitakozin/obsidian-miami-sunset](https://github.com/nikitakozin/obsidian-miami-sunset) | 1 | 1.0.0 | listed | [view](themes/miami-sunset-inspired-by-gta-vi/screenshot.png) |
 | [Miami Wind](themes/miami-wind) | [hanakin/miami-wind-obsidian-theme](https://github.com/hanakin/miami-wind-obsidian-theme) | 6 | 1.3.0 | listed | [view](themes/miami-wind/screenshot.png) |
 | [Miasma](themes/miasma) | [n4p1x/obsidian-miasma](https://github.com/n4p1x/obsidian-miasma) | 6 | 1.4.1 | listed | [view](themes/miasma/screenshot.png) |
 | [Micro Mike](themes/micro-mike) | [thisthethe/MicroMike](https://github.com/thisthethe/MicroMike) | 64 | 3.3.4 | delisted | [view](themes/micro-mike/screenshot.png) |

@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/mia"><img src="../themes/mia/screenshot.png" alt="Mia" width="100%" loading="lazy"></a><br><a href="../themes/mia"><b>Mia</b></a></td>
-<td width="33%" valign="top"><a href="../themes/miami-sunset-inspired-by-gta-vi"><img src="../themes/miami-sunset-inspired-by-gta-vi/screenshot.webp" alt="Miami Sunset (Inspired by GTA VI)" width="100%" loading="lazy"></a><br><a href="../themes/miami-sunset-inspired-by-gta-vi"><b>Miami Sunset (Inspired by GTA VI)</b></a></td>
+<td width="33%" valign="top"><a href="../themes/miami-sunset-inspired-by-gta-vi"><img src="../themes/miami-sunset-inspired-by-gta-vi/screenshot.png" alt="Miami Sunset (Inspired by GTA VI)" width="100%" loading="lazy"></a><br><a href="../themes/miami-sunset-inspired-by-gta-vi"><b>Miami Sunset (Inspired by GTA VI)</b></a></td>
 <td width="33%" valign="top"><a href="../themes/miami-wind"><img src="../themes/miami-wind/screenshot.png" alt="Miami Wind" width="100%" loading="lazy"></a><br><a href="../themes/miami-wind"><b>Miami Wind</b></a></td>
 </tr>
 <tr>
