@@ -985,7 +985,7 @@
 | [Prose](themes/prose) | [zojer-studio/prose-obsidian](https://github.com/zojer-studio/prose-obsidian) | 1 | 0.1.0 | listed | [view](themes/prose/screenshot.png) |
 | [ProtocolBlue](themes/protocolblue) | [prettyboycosmo/ProtocolBlue](https://github.com/prettyboycosmo/ProtocolBlue) | 1 | 0.1.0 | listed | [view](themes/protocolblue/screenshot.png) |
 | [Prussian Blue](themes/prussian-blue) | [eddietheed/Prussian-Blue](https://github.com/eddietheed/Prussian-Blue) | 2 | 1.0.1 | listed | [view](themes/prussian-blue/screenshot.png) |
-| [Publisher](themes/publisher) | [aidanastridge/Publisher](https://github.com/aidanastridge/Publisher) | 1 | 1.0.0 | listed | [view](themes/publisher/screenshot.png) |
+| [Publisher](themes/publisher) | [aidanastridge/Publisher](https://github.com/aidanastridge/Publisher) | 1 | 1.0.0 | listed, repo gone | [view](themes/publisher/screenshot.png) |
 | [Pure](themes/pure) | [lychileng/Obsidian-Theme-Pure](https://github.com/lychileng/Obsidian-Theme-Pure) | 8 | 0.1.7 | listed | [view](themes/pure/screenshot.png) |
 | [Pure OLED Black White](themes/pure-oled-black-white) | [tutivsoft-com/pure-oled-black-white](https://github.com/tutivsoft-com/pure-oled-black-white) | 5 | 3.5.1 | listed | [view](themes/pure-oled-black-white/screenshot.png) |
 | [Pure OLED Rainbow](themes/pure-oled-rainbow) | [tutivsoft-com/obsidian-theme-pure-oled-rainbow](https://github.com/tutivsoft-com/obsidian-theme-pure-oled-rainbow) | 5 | 3.2.2 | listed | [view](themes/pure-oled-rainbow/screenshot.png) |
