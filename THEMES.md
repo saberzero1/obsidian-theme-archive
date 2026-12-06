@@ -743,7 +743,7 @@
 | [Modern Dark](themes/modern-dark) | [roberts-code/obsidian-theme-modern-dark](https://github.com/roberts-code/obsidian-theme-modern-dark) | 1 | legacy-20220512 | listed | [view](themes/modern-dark/screenshot.png) |
 | [Modern GenZ Vibedose](themes/modern-genz-vibedose) | [omkar-4/Modern-GenZ-Vibedose](https://github.com/omkar-4/Modern-GenZ-Vibedose) | 8 | 1.0.6 | delisted | [view](themes/modern-genz-vibedose/screenshot.png) |
 | [Mokume](themes/mokume) | [kluesn/obsidian-mokume](https://github.com/kluesn/obsidian-mokume) | 5 | 1.1.2 | listed | [view](themes/mokume/screenshot.png) |
-| [MoLan](themes/molan) | [czunique/obsidian-molan](https://github.com/czunique/obsidian-molan) | 3 | 1.4.2 | listed, repo gone | [view](themes/molan/screenshot.png) |
+| [MoLan](themes/molan) | [czunique/obsidian-molan](https://github.com/czunique/obsidian-molan) | 3 | 1.4.2 | listed | [view](themes/molan/screenshot.png) |
 | [Molecule](themes/molecule) | [manassadasivuni/obsidian-molecule](https://github.com/manassadasivuni/obsidian-molecule) | 14 | 1.0.0 | removed | [view](themes/molecule/screenshot.png) |
 | [Momiji Autumn](themes/momiji-autumn) | [na7kaaaa/japanese-autumn-obsidian-theme](https://github.com/na7kaaaa/japanese-autumn-obsidian-theme) | 2 | 1.0.0 | listed | [view](themes/momiji-autumn/screenshot.png) |
 | [Monkey King](themes/monkey-king) | [leapsurge/Monkey-King](https://github.com/leapsurge/Monkey-King) | 6 | 1.2.0 | listed | [view](themes/monkey-king/screenshot.jpg) |
