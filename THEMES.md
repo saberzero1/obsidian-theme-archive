@@ -1167,7 +1167,7 @@
 | [SynthWave](themes/synthwave) | [marcoluzi/obsidian-synthwave](https://github.com/marcoluzi/obsidian-synthwave) | 8 | 0.0.0 | delisted | [view](themes/synthwave/screenshot.jpg) |
 | [Synthwave '84](themes/synthwave-84) | [g2jose/synthwave-84-obsidian-theme](https://github.com/g2jose/synthwave-84-obsidian-theme) | 1 | 0.0.1 | listed | [view](themes/synthwave-84/screenshot.png) |
 | [Synthwave Pro](themes/synthwave-pro) | [robertobissanti/obsidian-synthwave-pro](https://github.com/robertobissanti/obsidian-synthwave-pro) | 4 | 1.2.0 | listed | [view](themes/synthwave-pro/screenshot.png) |
-| [System 6](themes/system-6) | [elmer-t/obsidian-system-6](https://github.com/elmer-t/obsidian-system-6) | 2 | 0.1.1 | listed | [view](themes/system-6/screenshot.webp) |
+| [System 6](themes/system-6) | [elmer-t/obsidian-system-6](https://github.com/elmer-t/obsidian-system-6) | 2 | 0.1.1 | listed | [view](themes/system-6/screenshot.png) |
 | [Tahoe](themes/tahoe) | [krishnanefx/obsidian-tahoe-theme](https://github.com/krishnanefx/obsidian-tahoe-theme) | 17 | 1.2.11 | listed | [view](themes/tahoe/screenshot.png) |
 | [Tahoe Math](themes/tahoe-math) | [krishnanefx/obsidian-tahoe-math](https://github.com/krishnanefx/obsidian-tahoe-math) | 0 | — | unlisted |  |
 | [Tangerine Neue](themes/tangerine-neue) | [mattbirchler/tangerine-neue-obsidian](https://github.com/mattbirchler/tangerine-neue-obsidian) | 3 | 1.0.0 | listed | [view](themes/tangerine-neue/screenshot.png) |
