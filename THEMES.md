@@ -436,7 +436,7 @@
 | [EncorePpuccin](themes/encoreppuccin) | [jaskaran-sethy/obsidian-encoreppuccin](https://github.com/jaskaran-sethy/obsidian-encoreppuccin) | 2 | 1.0.1 | listed | [view](themes/encoreppuccin/screenshot.png) |
 | [Energetic Matcha](themes/energetic-matcha) | [ramenofficialgovpatsy/Energetic-Matcha](https://github.com/ramenofficialgovpatsy/Energetic-Matcha) | 2 | 1.0.0 | listed | [view](themes/energetic-matcha/screenshot.png) |
 | [Engineering](themes/engineering) | [cosmicseafox/Engineering](https://github.com/cosmicseafox/Engineering) | 2 | 1.0.1 | listed | [view](themes/engineering/screenshot.png) |
-| [Engineering Notebook](themes/engineering-notebook) | [theluckystrike/notemods-theme-engineering-notebook](https://github.com/theluckystrike/notemods-theme-engineering-notebook) | 4 | 1.0.3 | listed | [view](themes/engineering-notebook/screenshot.jpg) |
+| [Engineering Notebook](themes/engineering-notebook) | [theluckystrike/notemods-theme-engineering-notebook](https://github.com/theluckystrike/notemods-theme-engineering-notebook) | 4 | 1.0.3 | listed, repo gone | [view](themes/engineering-notebook/screenshot.jpg) |
 | [Enhanced Canvas](themes/enhanced-canvas) | [jimcsuen/Enhanced-Canvas-Theme-for-Obsidian](https://github.com/jimcsuen/Enhanced-Canvas-Theme-for-Obsidian) | 2 | 1.0.0 | listed | [view](themes/enhanced-canvas/screenshot.png) |
 | [Enhanced file explorer tree](themes/enhanced-file-explorer-tree) | [lennzone/enhanced-file-explorer-tree](https://github.com/lennzone/enhanced-file-explorer-tree) | 9 | 1.1.0 | listed | [view](themes/enhanced-file-explorer-tree/screenshot.png) |
 | [Enough Light](themes/enough-light) | [godlen4332/obsidian-enough-light](https://github.com/godlen4332/obsidian-enough-light) | 20 | 0.05 | listed | [view](themes/enough-light/screenshot.png) |
@@ -464,7 +464,7 @@
 | [Fantasy](themes/fantasy) | [especialkim/obsidian-theme-fantasy](https://github.com/especialkim/obsidian-theme-fantasy) | 3 | 1.0.2 | listed | [view](themes/fantasy/screenshot.png) |
 | [FastPpuccin](themes/fastppuccin) | [lostviking09/obsidian-fastppuccin](https://github.com/lostviking09/obsidian-fastppuccin) | 7 | 1.1.4 | listed | [view](themes/fastppuccin/screenshot.png) |
 | [Feather](themes/feather) | [zfmohammed/obsidian-feather](https://github.com/zfmohammed/obsidian-feather) | 2 | 0.1.0 | delisted | [view](themes/feather/screenshot.png) |
-| [Finding Aid](themes/finding-aid) | [theluckystrike/notemods-theme-finding-aid](https://github.com/theluckystrike/notemods-theme-finding-aid) | 5 | 1.0.4 | listed | [view](themes/finding-aid/screenshot.jpg) |
+| [Finding Aid](themes/finding-aid) | [theluckystrike/notemods-theme-finding-aid](https://github.com/theluckystrike/notemods-theme-finding-aid) | 5 | 1.0.4 | listed, repo gone | [view](themes/finding-aid/screenshot.jpg) |
 | [Firefly](themes/firefly) | [lazercaveman/obsidian-firefly-theme](https://github.com/lazercaveman/obsidian-firefly-theme) | 18 | 0.0.0 | listed | [view](themes/firefly/screenshot.png) |
 | [Firelight](themes/firelight) | [ridusaini/obsidian-firelight](https://github.com/ridusaini/obsidian-firelight) | 3 | 1.1.1 | listed | [view](themes/firelight/screenshot.png) |
 | [Fireplace](themes/fireplace) | [sspaeti/obsidian_fireplace](https://github.com/sspaeti/obsidian_fireplace) | 1 | 1.0.0 | listed | [view](themes/fireplace/screenshot.png) |
@@ -501,7 +501,7 @@
 | [Frutiger](themes/frutiger) | [gelogonza/frutiger-obsidian-theme](https://github.com/gelogonza/frutiger-obsidian-theme) | 6 | 0.2.4 | listed | [view](themes/frutiger/screenshot.jpg) |
 | [Fusion](themes/fusion) | [zamsyt/obsidian-fusion](https://github.com/zamsyt/obsidian-fusion) | 8 | 0.3.0 | delisted | [view](themes/fusion/screenshot.png) |
 | [Future](themes/future) | [bluemoondragon07/obsidian-future](https://github.com/bluemoondragon07/obsidian-future) | 2 | 0.0.1 | listed | [view](themes/future/screenshot.jpg) |
-| [Gallery Marginalia](themes/gallery-marginalia) | [theluckystrike/notemods-theme-gallery-marginalia](https://github.com/theluckystrike/notemods-theme-gallery-marginalia) | 3 | 1.0.2 | listed | [view](themes/gallery-marginalia/screenshot.jpg) |
+| [Gallery Marginalia](themes/gallery-marginalia) | [theluckystrike/notemods-theme-gallery-marginalia](https://github.com/theluckystrike/notemods-theme-gallery-marginalia) | 3 | 1.0.2 | listed, repo gone | [view](themes/gallery-marginalia/screenshot.jpg) |
 | [Garden Gnome (Adwaita, GTK)](themes/garden-gnome-adwaita-gtk) | [oqipodev/garden-gnome-obsidian](https://github.com/oqipodev/garden-gnome-obsidian) | 6 | 1.0.0 | listed | [view](themes/garden-gnome-adwaita-gtk/screenshot.png) |
 | [Gastown](themes/gastown) | [dogwaddle/obsidian-gastown-theme.md](https://github.com/dogwaddle/obsidian-gastown-theme.md) | 6 | 0.0.0 | listed | [view](themes/gastown/screenshot.png) |
 | [GDCT](themes/gdct) | [bcdavasconcelos/Obsidian-GDCT](https://github.com/bcdavasconcelos/Obsidian-GDCT) | 3 | 0.0.0 | listed | [view](themes/gdct/screenshot.png) |
@@ -591,7 +591,7 @@
 | [Illusion](themes/illusion) | [ZaherAlMajed/Illusion-Theme.md](https://github.com/ZaherAlMajed/Illusion-Theme.md) | 2 | legacy-20210716 | delisted, repo gone | [view](themes/illusion/screenshot.png) |
 | [Imperium](themes/imperium) | [leolloydc/obsidian-imperium-theme](https://github.com/leolloydc/obsidian-imperium-theme) | 4 | 1.2.0 | listed | [view](themes/imperium/screenshot.png) |
 | [Improved Potato](themes/improved-potato) | [dmeurer/improved-potato](https://github.com/dmeurer/improved-potato) | 11 | 1.2.0 | listed | [view](themes/improved-potato/screenshot.png) |
-| [Incident Review](themes/incident-review) | [theluckystrike/notemods-theme-incident-review](https://github.com/theluckystrike/notemods-theme-incident-review) | 4 | 1.0.3 | listed | [view](themes/incident-review/screenshot.jpg) |
+| [Incident Review](themes/incident-review) | [theluckystrike/notemods-theme-incident-review](https://github.com/theluckystrike/notemods-theme-incident-review) | 4 | 1.0.3 | listed, repo gone | [view](themes/incident-review/screenshot.jpg) |
 | [Infosecwarrior UI](themes/infosecwarrior-ui) | [infosecwarrior/Infosecwarrior-UI](https://github.com/infosecwarrior/Infosecwarrior-UI) | 1 | 1.0.0 | listed | [view](themes/infosecwarrior-ui/screenshot.png) |
 | [Ink](themes/ink) | [harmtemolder/obsidian-ink](https://github.com/harmtemolder/obsidian-ink) | 3 | 0.1.2 | delisted | [view](themes/ink/screenshot.png) |
 | [Ink Journal](themes/ink-journal) | [xyndox/obsidian-ink-journal](https://github.com/xyndox/obsidian-ink-journal) | 3 | 1.0.2 | listed | [view](themes/ink-journal/screenshot.png) |
@@ -1149,7 +1149,7 @@
 | [Stillhaven](themes/stillhaven) | [im3sk/stillhaven-obsidian-theme](https://github.com/im3sk/stillhaven-obsidian-theme) | 14 | 2.1.0 | listed | [view](themes/stillhaven/screenshot.png) |
 | [Stillmark](themes/stillmark) | [yunforge/obsidian-theme-stillmark](https://github.com/yunforge/obsidian-theme-stillmark) | 2 | 1.1.0 | listed | [view](themes/stillmark/screenshot.png) |
 | [Stillwater](themes/stillwater) | [zolotarevalexandr/stillwater-obsidian-theme](https://github.com/zolotarevalexandr/stillwater-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/stillwater/screenshot.png) |
-| [Storyboard Frames](themes/storyboard-frames) | [theluckystrike/notemods-theme-storyboard-frames](https://github.com/theluckystrike/notemods-theme-storyboard-frames) | 5 | 1.0.4 | listed | [view](themes/storyboard-frames/screenshot.jpg) |
+| [Storyboard Frames](themes/storyboard-frames) | [theluckystrike/notemods-theme-storyboard-frames](https://github.com/theluckystrike/notemods-theme-storyboard-frames) | 5 | 1.0.4 | listed, repo gone | [view](themes/storyboard-frames/screenshot.jpg) |
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
 | [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |
 | [Strict](themes/strict) | [nikolai2038/strict-obsidian-theme](https://github.com/nikolai2038/strict-obsidian-theme) | 18 | 1.0.17 | listed | [view](themes/strict/screenshot.png) |
@@ -1183,7 +1183,7 @@
 | [Tela](themes/tela) | [rbartoli/obsidian-tela-theme](https://github.com/rbartoli/obsidian-tela-theme) | 7 | 1.2.2 | listed | [view](themes/tela/screenshot.png) |
 | [termina](themes/termina) | [xevrion/obsidian-termina](https://github.com/xevrion/obsidian-termina) | 3 | 1.0.2 | listed | [view](themes/termina/screenshot.png) |
 | [Terminal](themes/terminal) | [zcysxy/Obsidian-Terminal-Theme](https://github.com/zcysxy/Obsidian-Terminal-Theme) | 15 | 1.0.5 | listed | [view](themes/terminal/screenshot.png) |
-| [Terminal Notes](themes/terminal-notes) | [theluckystrike/notemods-theme-terminal-notes](https://github.com/theluckystrike/notemods-theme-terminal-notes) | 4 | 1.0.3 | listed | [view](themes/terminal-notes/screenshot.jpg) |
+| [Terminal Notes](themes/terminal-notes) | [theluckystrike/notemods-theme-terminal-notes](https://github.com/theluckystrike/notemods-theme-terminal-notes) | 4 | 1.0.3 | listed, repo gone | [view](themes/terminal-notes/screenshot.jpg) |
 | [Terminal Workbench](themes/terminal-workbench) | [real-fruit-snacks/terminal-workbench](https://github.com/real-fruit-snacks/terminal-workbench) | 1 | 1.3.0 | delisted, repo gone | [view](themes/terminal-workbench/screenshot.png) |
 | [Terminal2K](themes/terminal2k) | [isax785/Terminal2K](https://github.com/isax785/Terminal2K) | 3 | 1.0.2 | listed | [view](themes/terminal2k/screenshot.png) |
 | [TerraFlow](themes/terraflow) | [dubefab/obsidian-TerraFlow](https://github.com/dubefab/obsidian-TerraFlow) | 170 | 4.29.1 | listed | [view](themes/terraflow/screenshot.png) |
@@ -1294,7 +1294,7 @@
 | [WarmRice](themes/warmrice) | [jmj-eo/obsidian-warmrice](https://github.com/jmj-eo/obsidian-warmrice) | 3 | 1.0.2 | listed | [view](themes/warmrice/screenshot.png) |
 | [Warmth](themes/warmth) | [chad-bennett/warmth-obsidian-theme](https://github.com/chad-bennett/warmth-obsidian-theme) | 3 | legacy-20200615 | delisted | [view](themes/warmth/screenshot.jpg) |
 | [Wasp](themes/wasp) | [santiyounger/Wasp-Obsidian-Theme](https://github.com/santiyounger/Wasp-Obsidian-Theme) | 16 | 1.0.9 | listed | [view](themes/wasp/screenshot.png) |
-| [Waypoint Atlas](themes/waypoint-atlas) | [theluckystrike/notemods-theme-waypoint-atlas](https://github.com/theluckystrike/notemods-theme-waypoint-atlas) | 3 | 1.0.2 | listed | [view](themes/waypoint-atlas/screenshot.jpg) |
+| [Waypoint Atlas](themes/waypoint-atlas) | [theluckystrike/notemods-theme-waypoint-atlas](https://github.com/theluckystrike/notemods-theme-waypoint-atlas) | 3 | 1.0.2 | listed, repo gone | [view](themes/waypoint-atlas/screenshot.jpg) |
 | [Weave Surface](themes/weave-surface) | [zhuzhige123/obsidian-weave-surface](https://github.com/zhuzhige123/obsidian-weave-surface) | 11 | 1.3.0 | listed | [view](themes/weave-surface/screenshot.png) |
 | [Weird West](themes/weird-west) | [incantatem2/Obsidian-weird-west](https://github.com/incantatem2/Obsidian-weird-west) | 0 | — | unlisted, repo gone |  |
 | [WeiYa](themes/weiya) | [weiya9511/weiya-obsidian-theme](https://github.com/weiya9511/weiya-obsidian-theme) | 7 | 1.0.6 | listed | [view](themes/weiya/screenshot.png) |
