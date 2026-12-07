@@ -1,0 +1,1084 @@
+/* ============================================================
+   Keli365 Paper — Clean, Print-Ready CSS Theme for Obsidian & Typora
+   MIT License | https://github.com/Keli365/keli365-paper-css
+
+   Obsidian edition (theme.css) · v1.0.0
+
+   · 正文西文 Consolas + 中文微软雅黑，正文行距 1.9；标题黑体 700
+   · 亮点：橙色 H2 短划、卡内近上沿「备注」页签、五类 Callout 色板、
+     浅暖表头 + 奶油斑马纹、纯平代码块 + 经典 CodeMirror 高亮
+
+   结构
+     1. 日间色板 --kp-*（:root 唯一真源）
+     2. 夜间色板 + 夜间界面色阶（@media screen { .theme-dark }，打印自动回落日间）
+     3. 日间界面色阶（.theme-light）
+     4. 字体 / 字号 / 行距 / 版心
+     5. 内容变量映射（链接 / 代码 / 引用 / Callout / 表格 / 列表 / 图片）
+     6. 阅读模式
+     7. Live Preview
+     8. 插件适配：code-block-numbers 行号
+     9. 长尾元素（mark / kbd / del / details / 脚注 / 属性面板）
+    10. 打印 / 导出 PDF（所见即所得 + 夜间回落白纸浅色）
+
+   三态统一原则
+     · 普通引用（无标签）在阅读 / Live Preview / PDF 均呈现纯净浅蓝色块，无默认页签；
+     · 五类 Callout 在阅读 / Live Preview 渲染态 / PDF 共用同一套卡片 + 胶囊标题。
+     ============================================================ */
+
+
+/* ============================================================
+   1. 日间色板（:root 唯一真源；屏幕 / 导出 PDF 共用）
+   ============================================================ */
+
+:root {
+  /* --- 纸面与文字 --- */
+  --kp-paper: #ffffff;          /* 纸面 */
+  --kp-ink: #33323d;            /* 正文墨色 */
+  --kp-strong: #211f2a;         /* 强调 / 标题 */
+  --kp-muted: #6e636a;          /* 次要文字（白底 ≥ 5.7:1） */
+  --kp-hairline: #f0e3da;       /* 细线 */
+  --kp-accent: #e0623a;         /* 装饰强调（H2 短划 / 复选框） */
+  --kp-accent-hover: #c9532e;   /* 装饰交互悬停 */
+  --kp-link: #b94827;           /* 链接与文字/按钮强调（白底 ≥ 5.2:1，Caution 卡 ≥ 4.5:1） */
+  --kp-link-hover: #96371b;     /* 链接与按钮悬停（白底 ≥ 7.1:1，Caution 卡 ≥ 6.1:1） */
+  --kp-selection: #f6d9cc;      /* 选区 */
+  --kp-soft-bg: #faf6f2;        /* 浅卡（Front Matter / TOC / 属性面板） */
+  --kp-soft-line: #ede1d6;      /* 浅卡描边 */
+  --kp-mark-bg: #ffefc2;        /* <mark> 柔和暖黄 */
+  --kp-fn-ink: #b94827;         /* 脚注上标 */
+
+  /* --- 行内代码 --- */
+  --kp-inline-bg: #f3f4f4;
+  --kp-inline-ink: #333333;
+
+  /* --- 代码块：github.css 浅底 + 内置 cm-s-inner 经典配色（纯平单色，无条纹） --- */
+  --kp-code-bg: #f8f8f8;
+  --kp-code-ink: #000000;
+  --kp-code-border: #e7eaed;
+  --kp-code-bracket: rgba(224, 98, 58, .18);
+  --kp-cm-comment: #a50;
+  --kp-cm-keyword: #708;
+  --kp-cm-string: #a11;
+  --kp-cm-string2: #b40;
+  --kp-cm-number: #164;
+  --kp-cm-atom: #219;
+  --kp-cm-func: #00f;
+  --kp-cm-builtin: #30a;
+  --kp-cm-type: #075;
+  --kp-cm-variable: #05a;
+  --kp-cm-tag: #170;
+  --kp-cm-attr: #00c;
+  --kp-cm-prop: #000;
+  --kp-cm-meta: #555;
+  --kp-cm-op: #981a1a;
+  --kp-cm-error: #c00;
+
+  /* --- 表格 --- */
+  --kp-tbl-head: #fdf0e7;
+  --kp-tbl-head-ink: #7a4a3a;
+  --kp-tbl-stripe: #fefaf7;
+
+  /* --- 代码语言标签（白底 ≥ 5.5:1） --- */
+  --kp-lang: #9e4e36;
+
+  /* --- 卡片（引用 / Callout）：五类明快艳丽色板 + 页签白字 --- */
+  --kp-note-card: #eff6ff;
+  --kp-note-line: #bfdbfe;
+  --kp-note-tab: #2563eb;       /* 晴空鲜蓝 */
+  --kp-tip-card: #ecfdf5;
+  --kp-tip-line: #a7f3d0;
+  --kp-tip-tab: #059669;        /* 翡翠鲜绿 */
+  --kp-important-card: #f5f3ff;
+  --kp-important-line: #ddd6fe;
+  --kp-important-tab: #7c3aed;  /* 炫彩紫罗兰 */
+  --kp-warning-card: #fff7ed;
+  --kp-warning-line: #fed7aa;
+  --kp-warning-tab: #ea580c;    /* 活力明橙 */
+  --kp-caution-card: #fff1f2;
+  --kp-caution-line: #fecdd3;
+  --kp-caution-tab: #e11d48;    /* 鲜艳玫红 */
+  --kp-tab-ink: #ffffff;
+
+  /* 普通引用复用 Note 浅蓝色块（无默认页签） */
+  --kp-quote-card: var(--kp-note-card);
+  --kp-quote-line: var(--kp-note-line);
+
+  /* --- 字体 --- */
+  --kp-mono: Consolas, "Cascadia Code", "Source Code Pro", "Courier New", monospace;
+  --kp-font-body: Consolas, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --kp-font-head: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+
+/* ============================================================
+   2. 夜间色板与夜间界面色阶
+   ------------------------------------------------------------
+   全部收进 @media screen：打印时夜间变量整体失效，自动回落到
+   :root 的日间浅色；@media print 里再对基色做一次硬回落兜底。
+   ============================================================ */
+
+@media screen {
+  .theme-dark {
+    /* 纸面与文字 */
+    --kp-paper: #201d26;
+    --kp-ink: #cfcad6;
+    --kp-strong: #f0f2f5;
+    --kp-muted: #8d939e;
+    --kp-hairline: #332e3c;
+    --kp-accent: #f08a5e;
+    --kp-accent-hover: #f59d78;
+    --kp-link: #f08a5e;
+    --kp-link-hover: #f7ab89;
+    --kp-selection: #4a3a45;
+    --kp-soft-bg: #262231;
+    --kp-soft-line: #3a3345;
+    --kp-mark-bg: rgba(240, 190, 90, .30);
+    --kp-fn-ink: #f6ab87;
+
+    /* 行内代码 */
+    --kp-inline-bg: rgba(110, 118, 129, .4);
+    --kp-inline-ink: #e6edf3;
+
+    /* 代码块：GitHub Dark（纯平单色，无条纹） */
+    --kp-code-bg: #151b23;
+    --kp-code-ink: #e6edf3;
+    --kp-code-border: #3d444d;
+    --kp-code-bracket: rgba(87, 171, 255, .25);
+    --kp-cm-comment: #8b949e;
+    --kp-cm-keyword: #ff7b72;
+    --kp-cm-string: #a5d6ff;
+    --kp-cm-string2: #a5d6ff;
+    --kp-cm-number: #79c0ff;
+    --kp-cm-atom: #79c0ff;
+    --kp-cm-func: #d2a8ff;
+    --kp-cm-builtin: #d2a8ff;
+    --kp-cm-type: #79c0ff;
+    --kp-cm-variable: #ffa657;
+    --kp-cm-tag: #7ee787;
+    --kp-cm-attr: #79c0ff;
+    --kp-cm-prop: #79c0ff;
+    --kp-cm-meta: #ffa657;
+    --kp-cm-op: #e6edf3;
+    --kp-cm-error: #ff7b72;
+
+    /* 表格 */
+    --kp-tbl-head: #2a2634;
+    --kp-tbl-head-ink: #c9c3ce;
+    --kp-tbl-stripe: #252130;
+
+    --kp-lang: #e39a82;
+
+    /* 五类 Callout 夜间明艳色板 */
+    --kp-note-card: #172554;
+    --kp-note-line: #1e40af;
+    --kp-note-tab: #3b82f6;
+    --kp-tip-card: #064e3b;
+    --kp-tip-line: #047857;
+    --kp-tip-tab: #10b981;
+    --kp-important-card: #2e1065;
+    --kp-important-line: #5b21b6;
+    --kp-important-tab: #8b5cf6;
+    --kp-warning-card: #431407;
+    --kp-warning-line: #9a3412;
+    --kp-warning-tab: #f97316;
+    --kp-caution-card: #4c0519;
+    --kp-caution-line: #9f1239;
+    --kp-caution-tab: #f43f5e;
+    --kp-tab-ink: #ffffff;
+
+    /* 引用卡别名必须在 .theme-dark 上重新解析：
+       :root 里的 var() 别名会先在根元素解析成日间值再继承，夜间不会自动跟随。 */
+    --kp-quote-card: var(--kp-note-card);
+    --kp-quote-line: var(--kp-note-line);
+
+    /* 夜间界面色阶 */
+    --color-base-00: var(--kp-paper);
+    --color-base-05: #1b1821;
+    --color-base-10: #27232e;
+    --color-base-20: #17141d;
+    --color-base-25: #2f2b37;
+    --color-base-30: #363140;
+    --color-base-35: #413c4a;
+    --color-base-40: #524c5c;
+    --color-base-50: #767082;
+    --color-base-60: #837d90;
+    --color-base-70: var(--kp-muted);
+    --color-base-100: var(--kp-ink);
+
+    --accent-h: 18;               /* #f08a5e */
+    --accent-s: 83%;
+    --accent-l: 65%;
+    --text-accent: var(--kp-accent);
+    --text-accent-hover: var(--kp-accent-hover);
+    --interactive-accent: var(--kp-accent);
+    --interactive-accent-hover: var(--kp-accent-hover);
+    --text-on-accent: #1b1620;    /* 橙底上深字比白字清楚 */
+  }
+}
+
+
+/* ============================================================
+   3. 日间界面色阶
+   ============================================================ */
+
+.theme-light {
+  --color-base-00: var(--kp-paper);
+  --color-base-05: #fdfbfa;
+  --color-base-10: #faf7f5;
+  --color-base-20: #f4f0ed;     /* 侧栏 / 标签栏 / 状态栏 */
+  --color-base-25: #efe9e4;
+  --color-base-30: #e6ddd7;     /* 界面边框 */
+  --color-base-35: #d9cfc9;
+  --color-base-40: #c0b2ac;
+  --color-base-50: #9c8f96;
+  --color-base-60: #8a7d85;
+  --color-base-70: var(--kp-muted);
+  --color-base-100: var(--kp-ink);
+
+  --accent-h: 14.5;             /* 装饰主色参考 */
+  --accent-s: 73%;
+  --accent-l: 44%;
+  --text-accent: var(--kp-link);
+  --text-accent-hover: var(--kp-link-hover);
+  --interactive-accent: var(--kp-link);
+  --interactive-accent-hover: var(--kp-link-hover);
+}
+
+
+/* ============================================================
+   4. 字体 / 字号 / 行距 / 版心
+   ============================================================ */
+
+body {
+  --font-text-theme: var(--kp-font-body);
+  --font-monospace-theme: var(--kp-mono);
+
+  --h1-font: var(--kp-font-head);
+  --h2-font: var(--kp-font-head);
+  --h3-font: var(--kp-font-head);
+  --h4-font: var(--kp-font-head);
+  --h5-font: var(--kp-font-head);
+  --h6-font: var(--kp-font-head);
+
+  --h1-size: 1.62em;
+  --h2-size: 1.30em;
+  --h3-size: 1.12em;
+  --h4-size: 1.05em;
+  --h5-size: 1.00em;
+  --h6-size: 0.94em;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+
+  --h1-line-height: 1.4;
+  --h2-line-height: 1.4;
+  --h3-line-height: 1.4;
+  --h4-line-height: 1.4;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+
+  --h1-color: var(--kp-strong);
+  --h2-color: var(--kp-strong);
+  --h3-color: var(--kp-strong);
+  --h4-color: var(--kp-strong);
+  --h5-color: var(--kp-strong);
+  --h6-color: var(--kp-muted);
+
+  --inline-title-font: var(--kp-font-head);
+  --inline-title-color: var(--kp-strong);
+  --inline-title-line-height: 1.4;
+
+  --bold-color: var(--kp-strong);
+  --bold-modifier: 300;         /* 400 + 300 = 700 */
+
+  --file-line-width: 780px;
+}
+
+/* 行距 1.9 只作用于正文三容器；绝不放到 body，避免拉高菜单/设置等 UI 行高 */
+.markdown-source-view,
+.markdown-preview-view,
+.markdown-rendered {
+  --line-height-normal: 1.9;
+}
+
+/* 隐藏正文顶部的内联文件名标题（避免与文档一级标题 H1 重复；
+   编辑 / 阅读 / 打印 PDF 统一隐藏，顶部标签页与侧栏文件树仍保留文件名） */
+.markdown-source-view .inline-title,
+.markdown-preview-view .inline-title,
+.markdown-rendered .inline-title,
+.print .inline-title {
+  display: none;
+}
+
+
+/* ============================================================
+   5. 内容变量映射
+   ============================================================ */
+
+body {
+  --text-selection: var(--kp-selection);
+
+  /* 链接 */
+  --link-color: var(--kp-link);
+  --link-color-hover: var(--kp-link-hover);
+  --link-external-color: var(--kp-link);
+  --link-external-color-hover: var(--kp-link-hover);
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--kp-muted);
+  --link-unresolved-decoration-color: var(--kp-muted);
+  --link-unresolved-opacity: 1;
+
+  /* 代码块 */
+  --code-normal: var(--kp-code-ink);
+  --code-background: var(--kp-code-bg);
+  --code-border-color: var(--kp-code-border);
+  --code-border-width: 1px;
+  --code-radius: 8px;
+  --code-size: .9em;
+  --code-comment: var(--kp-cm-comment);
+  --code-keyword: var(--kp-cm-keyword);
+  --code-function: var(--kp-cm-func);
+  --code-property: var(--kp-cm-prop);
+  --code-operator: var(--kp-cm-op);
+  --code-string: var(--kp-cm-string);
+  --code-tag: var(--kp-cm-tag);
+  --code-value: var(--kp-cm-number);
+  --code-punctuation: var(--kp-cm-comment);
+  --code-important: var(--kp-cm-error);
+  --code-bracket-background: var(--kp-code-bracket);
+
+  /* 引用与 Callout：同一种圆角卡片语言 */
+  --blockquote-color: var(--kp-ink);
+  --blockquote-background-color: var(--kp-quote-card);
+  --blockquote-border-color: var(--kp-quote-line);
+  --blockquote-border-thickness: 0px;      /* 卡片自带整圈描边，去掉默认左竖线 */
+  --callout-radius: 11px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 1;
+  /* 必须是完整颜色值：Obsidian 用 color-mix(var(--callout-color)) 调色 */
+  --callout-default: var(--kp-note-tab);
+  --callout-info: var(--kp-note-tab);
+  --callout-todo: var(--kp-note-tab);
+  --callout-summary: var(--kp-note-tab);
+  --callout-tip: var(--kp-tip-tab);
+  --callout-success: var(--kp-tip-tab);
+  --callout-important: var(--kp-important-tab);
+  --callout-warning: var(--kp-warning-tab);
+  --callout-question: var(--kp-warning-tab);
+  --callout-error: var(--kp-caution-tab);
+  --callout-fail: var(--kp-caution-tab);
+  --callout-bug: var(--kp-caution-tab);
+  --callout-example: var(--kp-important-tab);
+  --callout-quote: var(--kp-note-tab);
+
+  /* 表格 */
+  --table-header-background: var(--kp-tbl-head);
+  --table-header-background-hover: var(--kp-tbl-head);
+  --table-header-color: var(--kp-tbl-head-ink);
+  --table-header-weight: 600;
+  --table-header-font: var(--kp-font-head);
+  --table-border-color: var(--kp-hairline);
+  --table-header-border-color: var(--kp-hairline);
+  --table-text-size: .94em;
+  --table-line-height: 1.75;
+  --table-row-alt-background: transparent;   /* 斑马纹改画在偶数行，见第 6 节 */
+
+  /* 列表 / 任务 / 分割线 / 图片 */
+  --list-spacing: .15em;
+  --checkbox-color: var(--kp-accent);
+  --checkbox-color-hover: var(--kp-accent-hover);
+  --checkbox-border-color: var(--kp-muted);
+  --checkbox-border-color-hover: var(--kp-accent);
+  --hr-color: var(--kp-hairline);
+  --hr-thickness: 1px;
+  --image-radius: 12px;
+  --kp-img-max: 480px;          /* 图片默认限宽；配合 ctrl-scroll-zoom 的 --csz-zoom 放大 */
+
+  /* 属性面板浅卡 */
+  --metadata-background: var(--kp-soft-bg);
+  --metadata-border-color: var(--kp-soft-line);
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 10px;
+  --metadata-padding: 6px 12px;
+
+  /* 默认高亮（==text==）用主题暖黄；data-highlight 彩色变体仍由 Obsidian 自带变量覆盖 */
+  --text-highlight-bg: var(--kp-mark-bg);
+}
+
+/* 图片限宽 + 居中；上限乘 --csz-zoom，与 ctrl-scroll-zoom 的 zoomFigures 兼容。
+   插件规则特异性高，故用 !important 保住缩放倍率。 */
+.markdown-rendered img,
+.markdown-source-view.mod-cm6 .cm-content .image-wrapper img {
+  max-width: calc(min(100%, var(--kp-img-max)) * var(--csz-zoom, 1)) !important;
+  height: auto;
+}
+.markdown-rendered img {
+  display: block;
+  margin-inline: auto;
+}
+
+
+/* ============================================================
+   6. 阅读模式
+   ============================================================ */
+
+/* --- 标题 --- */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 1.5em;
+  margin-block-end: .6em;
+}
+/* 与默认样式的 --heading-spacing 规则同特异性、靠后覆盖 */
+.markdown-rendered :is(p, pre, table, ul, ol) + :is(h1, h2, h3, h4, h5, h6),
+.markdown-rendered div:is(.el-blockquote, .el-p, .el-pre, .el-table, .el-ul, .el-ol) + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 1.5em;
+}
+.markdown-rendered :is(p, pre, table, ul, ol, blockquote) + h2,
+.markdown-rendered div:is(.el-blockquote, .el-p, .el-pre, .el-table, .el-ul, .el-ol) + div > h2 {
+  margin-top: 1.9em;
+}
+.markdown-rendered h1 {
+  margin-block-end: 12px;
+}
+.markdown-rendered h2 {
+  margin-block-start: 1.9em;
+  margin-block-end: .7em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--kp-hairline);
+}
+.markdown-rendered :not(.inline-title) > h2::after {
+  content: "";
+  display: block;
+  width: 2.3em;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--kp-accent);
+  margin-top: 6px;
+  opacity: .85;
+}
+.markdown-rendered h3 {
+  margin-block-start: 1.5em;
+  margin-block-end: .6em;
+}
+
+/* --- 行内代码：细描边小圆角 --- */
+.markdown-rendered :not(pre) > code {
+  color: var(--kp-inline-ink);
+  background-color: var(--kp-inline-bg);
+  border: 1px solid var(--kp-code-border);
+  border-radius: 3px;
+  padding: .08em .2em;
+}
+
+/* --- 代码块：纯平单色底 + 14px 18px 内边距、行高 1.75、全部展开无滚动条 --- */
+.markdown-rendered pre {
+  padding: 14px 18px;
+  line-height: 1.75;
+  background-color: var(--kp-code-bg);
+  border: 1px solid var(--kp-code-border);
+  border-radius: 8px;
+  max-height: none;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.markdown-rendered pre > code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+/* Obsidian 把若干 Prism token 并进了同一个变量，这里拆开 */
+.markdown-rendered pre .token.builtin {
+  color: var(--kp-cm-builtin);
+}
+.markdown-rendered pre :is(.token.atrule, .token.attr-value, .token.attr-name) {
+  color: var(--kp-cm-attr);
+}
+.markdown-rendered pre :is(.token.constant, .token.symbol, .token.boolean) {
+  color: var(--kp-cm-atom);
+}
+.markdown-rendered pre :is(.token.variable, .token.parameter) {
+  color: var(--kp-cm-prop);
+}
+.markdown-rendered pre :is(.token.entity, .token.url) {
+  color: var(--kp-cm-attr);
+}
+.markdown-rendered pre :is(.token.selector, .token.class-name) {
+  color: var(--kp-cm-type);
+}
+
+/* --- 普通引用：纯净圆角色块（无默认页签，仅带 [!TYPE] 标签的 Callout 显示提示胶囊） --- */
+.markdown-rendered blockquote:not(.callout) {
+  margin: 20px 0 18px;
+  padding: 14px clamp(14px, 2.6vw, 22px);
+  color: var(--kp-ink);
+  font-style: normal;
+  background-color: var(--kp-quote-card);
+  border: 1px solid var(--kp-quote-line);
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.markdown-rendered blockquote:not(.callout)::before {
+  content: none;
+}
+/* 清理直系首尾子元素的额外间距 */
+.markdown-rendered blockquote:not(.callout) > :first-child {
+  margin-block-start: 0;
+}
+.markdown-rendered blockquote:not(.callout) > :last-child {
+  margin-block-end: 0;
+}
+
+/* 嵌套引用：重设 Note 色板、收紧内距、隐去重复页签 */
+.markdown-rendered blockquote:not(.callout) blockquote:not(.callout) {
+  --kp-quote-card: var(--kp-note-card);
+  --kp-quote-line: var(--kp-note-line);
+  margin: 14px 0 4px;
+  padding: 12px clamp(10px, 2.2vw, 16px);
+}
+.markdown-rendered blockquote:not(.callout) blockquote:not(.callout)::before {
+  content: none;
+}
+
+/* Callout 内嵌引用：同样重设 Note 色板、收紧内距、隐去重复页签 */
+.markdown-rendered .callout blockquote:not(.callout) {
+  --kp-quote-card: var(--kp-note-card);
+  --kp-quote-line: var(--kp-note-line);
+  margin: 14px 0 4px;
+  padding: 12px clamp(10px, 2.2vw, 16px);
+}
+.markdown-rendered .callout blockquote:not(.callout)::before {
+  content: none;
+}
+
+/* --- 五类 Callout：阅读态 / LP 渲染态 / PDF 统一卡片 --- */
+.callout {
+  --kp-card: var(--kp-note-card);
+  --kp-card-line: var(--kp-note-line);
+  --kp-tab: var(--kp-note-tab);
+  --callout-color: var(--kp-note-tab);
+  background-color: var(--kp-card);
+  border: 1px solid var(--kp-card-line);
+  border-radius: 11px;
+  mix-blend-mode: normal;
+  padding: 15px clamp(14px, 2.6vw, 22px) 16px;
+  color: var(--kp-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Note */
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="todo"] {
+  --kp-card: var(--kp-note-card);
+  --kp-card-line: var(--kp-note-line);
+  --kp-tab: var(--kp-note-tab);
+  --callout-color: var(--kp-note-tab);
+}
+/* Tip */
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --kp-card: var(--kp-tip-card);
+  --kp-card-line: var(--kp-tip-line);
+  --kp-tab: var(--kp-tip-tab);
+  --callout-color: var(--kp-tip-tab);
+}
+/* Important */
+.callout[data-callout="important"] {
+  --kp-card: var(--kp-important-card);
+  --kp-card-line: var(--kp-important-line);
+  --kp-tab: var(--kp-important-tab);
+  --callout-color: var(--kp-important-tab);
+}
+/* Warning */
+.callout[data-callout="warning"],
+.callout[data-callout="attention"] {
+  --kp-card: var(--kp-warning-card);
+  --kp-card-line: var(--kp-warning-line);
+  --kp-tab: var(--kp-warning-tab);
+  --callout-color: var(--kp-warning-tab);
+}
+/* Caution */
+.callout[data-callout="caution"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"] {
+  --kp-card: var(--kp-caution-card);
+  --kp-card-line: var(--kp-caution-line);
+  --kp-tab: var(--kp-caution-tab);
+  --callout-color: var(--kp-caution-tab);
+}
+/* 其余类型（question / bug / example / quote 等）继续用 Note 卡片，页签同 Note */
+
+/* 标题胶囊：保留原生 flex 子结构与折叠点击能力 */
+.callout > .callout-title {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 0 0 8px;
+  padding: .13em .9em;
+  border-radius: 999px;
+  background: var(--kp-tab);
+  color: var(--kp-tab-ink);
+  font: 700 12.5px/1.5 var(--kp-font-head);
+}
+.callout > .callout-title .callout-icon,
+.callout > .callout-title .callout-fold {
+  display: flex;
+  align-items: center;
+  color: var(--kp-tab-ink);
+}
+.callout > .callout-title .callout-icon .svg-icon,
+.callout > .callout-title .callout-fold .svg-icon {
+  color: var(--kp-tab-ink);
+}
+.callout > .callout-title .callout-title-inner {
+  color: var(--kp-tab-ink);
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.callout.is-collapsed > .callout-title {
+  margin-bottom: 0;
+}
+.callout > .callout-content > :first-child {
+  margin-block-start: 0;
+}
+.callout > .callout-content > :last-child {
+  margin-block-end: 0;
+}
+
+/* --- 表格：保留左/中/右对齐，9px 14px 内距，偶数行斑马纹 --- */
+.markdown-rendered :is(th, td) {
+  padding: 9px 14px;
+}
+.markdown-rendered tbody tr:nth-child(2n) > td {
+  background-color: var(--kp-tbl-stripe);
+}
+
+/* --- 分割线 --- */
+.markdown-rendered hr {
+  margin: 2.2em 0;
+}
+
+
+/* ============================================================
+   7. Live Preview
+   ------------------------------------------------------------
+   默认样式把 .cm-content > * 的 margin 清零（!important），行距只能用
+   padding；引用每行是独立 .cm-line，卡片靠「首行 / 中间行 / 末行」拼成。
+   ============================================================ */
+
+/* --- 标题：h2 = 细线 + 橙色短划 --- */
+.cm-s-obsidian .cm-line.HyperMD-header-1 {
+  padding-bottom: 12px;
+}
+.cm-s-obsidian .cm-line.HyperMD-header-2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--kp-hairline);
+}
+.cm-s-obsidian .cm-line.HyperMD-header-2::after {
+  content: "";
+  display: block;
+  width: 2.3em;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--kp-accent);
+  margin-top: 6px;
+  opacity: .85;
+}
+.cm-s-obsidian .cm-line.HyperMD-header-3 {
+  padding-bottom: 6px;
+}
+
+/* --- 行内代码（代码块行内的不动） --- */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) span.cm-inline-code,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock) span.cm-inline-code span.cm-inline-code:not(.cm-formatting) {
+  color: var(--kp-inline-ink);
+  background-color: var(--kp-inline-bg);
+}
+
+/* --- 代码块：行高 1.75、左内边距 18px、语言标签用 Typora 版 .md-lang 色 --- */
+.cm-s-obsidian .HyperMD-codeblock {
+  line-height: 1.75;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
+  padding-inline-start: 18px;
+}
+.markdown-source-view.mod-cm6 .code-block-flair {
+  color: var(--kp-lang);
+}
+/* 拆开 Obsidian 合并的 CodeMirror token 变量 */
+.cm-s-obsidian .HyperMD-codeblock .cm-variable {
+  color: var(--kp-code-ink);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-variable-2 {
+  color: var(--kp-cm-variable);
+}
+.cm-s-obsidian .HyperMD-codeblock :is(.cm-variable-3, .cm-type) {
+  color: var(--kp-cm-type);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-builtin {
+  color: var(--kp-cm-builtin);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-def {
+  color: var(--kp-cm-func);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-atom {
+  color: var(--kp-cm-atom);
+}
+.cm-s-obsidian .HyperMD-codeblock :is(.cm-meta, .cm-qualifier) {
+  color: var(--kp-cm-meta);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-attribute {
+  color: var(--kp-cm-attr);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-string-2 {
+  color: var(--kp-cm-string2);
+}
+.cm-s-obsidian .HyperMD-codeblock .cm-bracket {
+  color: var(--kp-cm-comment);
+}
+
+/* --- 引用卡片（仅 Live Preview；源码模式保持纯文本） ---
+   · 引用行：卡片底色 + 左右 12px 同色粗边框充当水平内边距（避开行内联 padding）
+   · 首行：顶部留白 14px + 顶部圆角（普通引用不显示默认页签）
+   · 中间行：只续卡身
+   · 末行：底部 16px + 底部圆角；用 :has 识别末行，排除虚拟化断口 .cm-gap
+   注意：复合 :not() 之间不能加空格，否则会变成后代选择器。 */
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  padding-inline-end: 24px;
+  border-inline: 12px solid var(--kp-quote-card);
+}
+
+/* 清除 Obsidian 默认左竖线伪元素；避开代码块行号与标题行（插件要给它们画 ::before） */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.cbn-lp-numbered):not(.cbn-lp-title)::before {
+  content: none;
+  border: 0;
+}
+
+/* 首行：顶部留白 + 顶部圆角（普通引用不显示「备注」页签，只保留纯净色块） */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote, .cm-gap + .HyperMD-quote):not(.HyperMD-callout, .HyperMD-codeblock, .cbn-lp-numbered, .cbn-lp-title) {
+  padding-block-start: 14px;
+  border-start-start-radius: 11px;
+  border-start-end-radius: 11px;
+}
+
+/* 末行收口：底部 16px + 底部圆角（cm-gap 是虚拟化断口，排除） */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(:has(+ .cm-line.HyperMD-quote)):not(:has(+ .cm-gap)) {
+  padding-bottom: 16px;
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+/* callout 在 Live Preview 里是内嵌块，保留 Obsidian 自己的 0 外边距 */
+.markdown-source-view.mod-cm6 .callout {
+  margin: 0;
+}
+
+
+/* ============================================================
+   8. 插件适配：code-block-numbers 行号
+   ============================================================ */
+
+.markdown-reading-view .cbn-gutter,
+.markdown-preview-view .cbn-gutter,
+.markdown-source-view.mod-cm6 .cbn-gutter {
+  background: transparent;
+  border-right: 1px solid var(--kp-code-border);
+}
+.markdown-reading-view .cbn-number,
+.markdown-preview-view .cbn-number,
+.markdown-source-view.mod-cm6 .cbn-number {
+  color: var(--kp-cm-comment);
+  font-family: var(--kp-mono);
+  user-select: none;
+}
+/* LP 线类 + ::before(data-cbn-n)；双写类名提升特异性（插件样式晚于主题加载） */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.cbn-lp-numbered.cbn-lp-numbered::before {
+  color: var(--kp-cm-comment);
+}
+.markdown-reading-view .cbn-title,
+.markdown-preview-view .cbn-title,
+.markdown-source-view.mod-cm6 .cbn-title {
+  color: var(--kp-muted);
+  font-family: var(--kp-font-head);
+  font-size: .85em;
+}
+/* 抵消 ctrl-scroll-zoom 在阅读视图中施加的 CSS zoom：
+   code-block-numbers 用 getBoundingClientRect() 测得的 --cbn-top / --cbn-height
+   已包含 zoom 因子，直接写回被 zoom 缩放的容器内会被二次放大，导致行号下移并撑出多余空行/滚动条 */
+body.csz-content-zoom .markdown-preview-view .cbn-gutter {
+  height: 100%;
+}
+body.csz-content-zoom .markdown-preview-view .cbn-number {
+  top: calc(var(--cbn-top, 0px) / var(--csz-zoom, 1));
+}
+body.csz-content-zoom .markdown-preview-view .cbn-mark {
+  top: calc(var(--cbn-top, 0px) / var(--csz-zoom, 1));
+  height: calc(var(--cbn-height, 0px) / var(--csz-zoom, 1));
+}
+/* 嵌套预览已被 ctrl-scroll-zoom 重置为 zoom: 1，恢复原值避免误除 */
+body.csz-content-zoom .markdown-preview-view .markdown-preview-view .cbn-number {
+  top: var(--cbn-top, 0px);
+}
+body.csz-content-zoom .markdown-preview-view .markdown-preview-view .cbn-mark {
+  top: var(--cbn-top, 0px);
+  height: var(--cbn-height, 0px);
+}
+/* 打印态同步着色（PDF 中行号 / 标题不丢色） */
+.print .cbn-gutter {
+  border-right-color: var(--kp-code-border);
+}
+.print .cbn-number {
+  color: var(--kp-cm-comment);
+}
+.print .cbn-title {
+  color: var(--kp-muted);
+}
+
+
+/* ============================================================
+   9. 长尾元素
+   ============================================================ */
+
+/* 高亮：保留 data-highlight 彩色变体与搜索命中 */
+.markdown-rendered mark:not([data-highlight]) {
+  background-color: var(--kp-mark-bg);
+  color: var(--kp-strong);
+  padding: 0 .15em;
+  border-radius: 3px;
+}
+.markdown-source-view.mod-cm6 .cm-line .cm-highlight:not([class*="cm-highlight-"]):not(.obsidian-search-match-highlight) {
+  background-color: var(--kp-mark-bg);
+  color: var(--kp-strong);
+}
+
+/* 键盘键 */
+.markdown-rendered kbd {
+  font-family: var(--kp-mono);
+  font-size: .82em;
+  padding: .12em .5em;
+  color: var(--kp-strong);
+  background: var(--kp-paper);
+  border: 1px solid var(--kp-hairline);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 var(--kp-hairline);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 删除线 */
+.markdown-rendered :is(del, s),
+.markdown-source-view.mod-cm6 .cm-strikethrough {
+  color: var(--kp-muted);
+  text-decoration-color: var(--kp-link);
+}
+
+/* 折叠块 */
+.markdown-rendered details,
+.markdown-source-view.mod-cm6 details {
+  margin: 1.2em 0;
+  padding: .7em 1em;
+  background: var(--kp-soft-bg);
+  border: 1px solid var(--kp-soft-line);
+  border-radius: 10px;
+}
+.markdown-rendered summary,
+.markdown-source-view.mod-cm6 summary {
+  cursor: pointer;
+  font-family: var(--kp-font-head);
+  font-weight: 700;
+  color: var(--kp-strong);
+}
+.markdown-rendered summary:focus-visible,
+.markdown-source-view.mod-cm6 summary:focus-visible {
+  outline: 2px solid var(--kp-link);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 脚注 */
+.markdown-rendered sup.footnote-ref,
+.markdown-rendered .footnote-ref {
+  background: var(--kp-inline-bg);
+  color: var(--kp-fn-ink);
+  border-radius: 4px;
+  padding: 0 .25em;
+}
+.markdown-rendered a.footnote-link {
+  color: var(--kp-fn-ink);
+  text-decoration: none;
+}
+.markdown-rendered .footnotes {
+  opacity: 1;
+  color: var(--kp-muted);
+  font-size: .88em;
+  margin-top: 1.2em;
+}
+.markdown-rendered .footnotes h2 {
+  font-size: 1em;
+  border-bottom: 0;
+}
+.markdown-rendered .footnotes h2::after {
+  display: none;
+}
+.markdown-rendered .footnote-backref {
+  color: var(--kp-link);
+  font-family: var(--kp-mono);
+  text-decoration: none;
+}
+.markdown-source-view.mod-cm6 .cm-footref {
+  color: var(--kp-fn-ink);
+}
+.markdown-source-view.mod-cm6 .HyperMD-footnote {
+  color: var(--kp-muted);
+  font-size: .88em;
+}
+
+/* 属性面板浅卡（metadata 变量已在第 5 节映射） */
+.markdown-rendered .metadata-container,
+.markdown-source-view.mod-cm6 .metadata-container {
+  color: var(--kp-muted);
+}
+
+
+/* ============================================================
+   10. 打印 / 导出 PDF
+   ------------------------------------------------------------
+   · 夜间变量只在 @media screen 生效 → 打印自动回落 :root 日间色板；
+   · 这里再对 Obsidian 自带的 .theme-dark 基色做一次硬回落，确保
+     「夜间模式直接导出 PDF」也是 100% 白纸浅色；
+   · 放开长代码 / 长引用 / 长表格的跨页与裁切，标题不落页底。
+   ============================================================ */
+
+@media print {
+  /* 10.1 夜间 → 白纸浅色硬回落 */
+  :is(:root, body, body.theme-dark, body > .print, .print .theme-dark) {
+    color-scheme: light;
+    --color-base-00: #ffffff;
+    --color-base-05: #fdfbfa;
+    --color-base-10: #faf7f5;
+    --color-base-20: #f4f0ed;
+    --color-base-25: #efe9e4;
+    --color-base-30: #e6ddd7;
+    --color-base-35: #d9cfc9;
+    --color-base-40: #c0b2ac;
+    --color-base-50: #9c8f96;
+    --color-base-60: #8a7d85;
+    --color-base-70: #6e636a;
+    --color-base-100: #33323d;
+    --background-primary: #ffffff;
+    --background-primary-alt: #ffffff;
+    --background-secondary: #ffffff;
+    --background-secondary-alt: #fdfbfa;
+    --background-modifier-border: #e6ddd7;
+    --text-normal: #33323d;
+    --text-muted: #6e636a;
+    --text-faint: #9c8f96;
+    --text-accent: #b94827;
+    --text-accent-hover: #96371b;
+    --interactive-accent: #b94827;
+    --interactive-accent-hover: #96371b;
+    --tag-background: rgba(185, 72, 39, .10);
+    --tag-color: #b94827;
+    --link-color: #b94827;
+    --link-external-color: #b94827;
+    --highlight-mix-blend-mode: darken;
+    --mono-0: #ffffff;
+    --mono-100: #000000;
+    --mono-rgb-0: 255, 255, 255;
+    --mono-rgb-100: 0, 0, 0;
+    /* 彩色高亮（mark[data-highlight]）也回落到日间取色 */
+    --color-red: #e93147;
+    --color-orange: #ec7500;
+    --color-yellow: #e0ac00;
+    --color-green: #08b94e;
+    --color-blue: #086ddd;
+    --color-purple: #7852ee;
+  }
+  :is(html, body, body > .print, .print .markdown-preview-view.markdown-rendered) {
+    background: #fff;
+    color: var(--kp-ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* PDF 内图片固定 1 倍，不随屏幕缩放残留 */
+  .print {
+    --csz-zoom: 1;
+  }
+
+  /* 10.2 放开容器裁切：长代码 / 长引用 / 长表格可跨页，不再整块甩页或裁切 */
+  .print .markdown-preview-view.markdown-rendered,
+  .print .markdown-rendered :is(pre, blockquote, .callout, .callout-content) {
+    overflow: visible;
+    max-height: none;
+    page-break-inside: auto;
+    break-inside: auto;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+  }
+
+  /* 10.3 代码横向防裁切：按纸宽换行，超长 token 可断 */
+  .print .markdown-rendered :is(pre, pre > code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* 10.4 防孤立：标题 / Callout 标题 / 行号标题 / 摘要不落页底 */
+  .print .markdown-rendered :is(h1, h2, h3, h4, h5, h6, .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .callout-title, .cbn-title, summary),
+  .print .markdown-rendered > div:has(> :is(h1, h2, h3, h4, h5, h6)),
+  .print .markdown-rendered blockquote:not(.callout)::before {
+    page-break-after: avoid;
+    break-after: avoid-page;
+  }
+  .print .markdown-rendered p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* 10.5 表格：表头跨页重复、行不拆断、长词可断 */
+  .print .markdown-rendered thead {
+    display: table-header-group;
+  }
+  .print .markdown-rendered :is(tr, img) {
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+  }
+  .print .markdown-rendered :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  /* 10.6 公式：放开滚动；带 viewBox 的块级 SVG 等比限宽 */
+  .print .markdown-rendered :is(.math-block, mjx-container[display="true"]) {
+    overflow: visible;
+    max-height: none;
+  }
+  .print .markdown-rendered :is(.math-block, .math) mjx-container[display="true"] > svg[viewBox]:not([width="100%"]) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  .print .markdown-rendered mjx-container[display="true"][width="full"] {
+    font-size: .88em;
+  }
+}
