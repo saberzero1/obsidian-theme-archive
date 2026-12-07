@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/karadigm"><img src="../themes/karadigm/screenshot.png" alt="Karadigm" width="100%" loading="lazy"></a><br><a href="../themes/karadigm"><b>Karadigm</b></a></td>
-<td width="33%" valign="top"><a href="../themes/keli365-paper"><img src="../themes/keli365-paper/screenshot.webp" alt="Keli365 Paper" width="100%" loading="lazy"></a><br><a href="../themes/keli365-paper"><b>Keli365 Paper</b></a></td>
+<td width="33%" valign="top"><a href="../themes/keli365-paper"><img src="../themes/keli365-paper/screenshot.png" alt="Keli365 Paper" width="100%" loading="lazy"></a><br><a href="../themes/keli365-paper"><b>Keli365 Paper</b></a></td>
 <td width="33%" valign="top"><a href="../themes/keyline"><img src="../themes/keyline/screenshot.png" alt="Keyline" width="100%" loading="lazy"></a><br><a href="../themes/keyline"><b>Keyline</b></a></td>
 </tr>
 <tr>
