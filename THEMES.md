@@ -613,7 +613,7 @@
 | [Jolly Holly](themes/jolly-holly) | [incantatem2/Obsidian-jolly-holly](https://github.com/incantatem2/Obsidian-jolly-holly) | 1 | 1.0.0 | listed | [view](themes/jolly-holly/screenshot.jpg) |
 | [Jotter](themes/jotter) | [lnbgc/obsidian-jotter](https://github.com/lnbgc/obsidian-jotter) | 12 | 2.1.1 | delisted | [view](themes/jotter/screenshot.png) |
 | [Kage](themes/kage) | [workingyuanyuan/obsidian-kage-theme](https://github.com/workingyuanyuan/obsidian-kage-theme) | 6 | 1.0.4 | listed | [view](themes/kage/screenshot.png) |
-| [Kagetsu](themes/kagetsu) | [thebreakingpanda/obsidian-kagetsu](https://github.com/thebreakingpanda/obsidian-kagetsu) | 1 | 2.0.0 | listed | [view](themes/kagetsu/screenshot.webp) |
+| [Kagetsu](themes/kagetsu) | [thebreakingpanda/obsidian-kagetsu](https://github.com/thebreakingpanda/obsidian-kagetsu) | 1 | 2.0.0 | listed | [view](themes/kagetsu/screenshot.png) |
 | [Kakano](themes/kakano) | [isaacfreeman/kakano-obsidian-theme](https://github.com/isaacfreeman/kakano-obsidian-theme) | 168 | 8.2.7 | listed | [view](themes/kakano/screenshot.png) |
 | [Kami Reader](themes/kami-reader) | [kkenny0/obsidian-kami](https://github.com/kkenny0/obsidian-kami) | 15 | 0.4.0 | listed | [view](themes/kami-reader/screenshot.png) |
 | [Kanagawa](themes/kanagawa) | [sspaeti/obsidian_kanagawa](https://github.com/sspaeti/obsidian_kanagawa) | 11 | 4.0.1 | listed | [view](themes/kanagawa/screenshot.png) |
