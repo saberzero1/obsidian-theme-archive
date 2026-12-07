@@ -155,7 +155,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/steampunk-foundry"><img src="../themes/steampunk-foundry/screenshot.png" alt="Steampunk Foundry" width="100%" loading="lazy"></a><br><a href="../themes/steampunk-foundry"><b>Steampunk Foundry</b></a></td>
-<td width="33%" valign="top"><a href="../themes/steins"><img src="../themes/steins/screenshot.webp" alt="Steins" width="100%" loading="lazy"></a><br><a href="../themes/steins"><b>Steins</b></a></td>
+<td width="33%" valign="top"><a href="../themes/steins"><img src="../themes/steins/screenshot.png" alt="Steins" width="100%" loading="lazy"></a><br><a href="../themes/steins"><b>Steins</b></a></td>
 <td width="33%" valign="top"><a href="../themes/still"><img src="../themes/still/screenshot.png" alt="Still" width="100%" loading="lazy"></a><br><a href="../themes/still"><b>Still</b></a></td>
 </tr>
 <tr>

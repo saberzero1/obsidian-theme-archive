@@ -1146,7 +1146,7 @@
 | [Stealth Dark](themes/stealth-dark) | [cyno-benzene/stealth-dark](https://github.com/cyno-benzene/stealth-dark) | 1 | 1.0.0 | listed |  |
 | [steam](themes/steam) | [artin0r/steam-theme-obsidian](https://github.com/artin0r/steam-theme-obsidian) | 3 | 1.0.2 | delisted, repo gone | [view](themes/steam/screenshot.png) |
 | [Steampunk Foundry](themes/steampunk-foundry) | [yuri55448/Steampunk-Foundry](https://github.com/yuri55448/Steampunk-Foundry) | 1 | 1.0.0 | listed | [view](themes/steampunk-foundry/screenshot.png) |
-| [Steins](themes/steins) | [sinnerbr/Steins-choice](https://github.com/sinnerbr/Steins-choice) | 2 | 1.15.1 | listed | [view](themes/steins/screenshot.webp) |
+| [Steins](themes/steins) | [sinnerbr/Steins-choice](https://github.com/sinnerbr/Steins-choice) | 2 | 1.15.1 | listed | [view](themes/steins/screenshot.png) |
 | [Still](themes/still) | [letschips/obsidian-still](https://github.com/letschips/obsidian-still) | 71 | 0.24.3 | listed | [view](themes/still/screenshot.png) |
 | [Stillhaven](themes/stillhaven) | [im3sk/stillhaven-obsidian-theme](https://github.com/im3sk/stillhaven-obsidian-theme) | 14 | 2.1.0 | listed | [view](themes/stillhaven/screenshot.png) |
 | [Stillmark](themes/stillmark) | [yunforge/obsidian-theme-stillmark](https://github.com/yunforge/obsidian-theme-stillmark) | 2 | 1.1.0 | listed | [view](themes/stillmark/screenshot.png) |
