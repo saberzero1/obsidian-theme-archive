@@ -26,7 +26,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/darkcatto"><img src="../themes/darkcatto/screenshot.png" alt="DarkCatto" width="100%" loading="lazy"></a><br><a href="../themes/darkcatto"><b>DarkCatto</b></a></td>
 <td width="33%" valign="top"><a href="../themes/darkember"><img src="../themes/darkember/screenshot.png" alt="DarkEmber" width="100%" loading="lazy"></a><br><a href="../themes/darkember"><b>DarkEmber</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/darkmatter"><img src="../themes/darkmatter/screenshot.webp" alt="DarkMatter" width="100%" loading="lazy"></a><br><a href="../themes/darkmatter"><b>DarkMatter</b></a></td>
+<td width="33%" valign="top"><a href="../themes/darkmatter"><img src="../themes/darkmatter/screenshot.png" alt="DarkMatter" width="100%" loading="lazy"></a><br><a href="../themes/darkmatter"><b>DarkMatter</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/darkrune"><img src="../themes/darkrune/screenshot.png" alt="Darkrune" width="100%" loading="lazy"></a><br><a href="../themes/darkrune"><b>Darkrune</b></a></td>
