@@ -297,7 +297,7 @@
 | [cocoa](themes/cocoa) | [incantatem2/Obsidian-cocoa](https://github.com/incantatem2/Obsidian-cocoa) | 2 | 1.0.1 | removed, repo gone |  |
 | [Cocoa Nook](themes/cocoa-nook) | [tttt-k/obsidian-cocoa-nook](https://github.com/tttt-k/obsidian-cocoa-nook) | 4 | 0.1.3 | listed | [view](themes/cocoa-nook/screenshot.png) |
 | [Cocoo](themes/cocoo) | [ineocode/cocoo-obsidian](https://github.com/ineocode/cocoo-obsidian) | 1 | 0.1.0 | listed | [view](themes/cocoo/screenshot.png) |
-| [CodeAzur](themes/codeazur) | [orvpagadua/Code-Azur](https://github.com/orvpagadua/Code-Azur) | 1 | 1.0.0 | listed | [view](themes/codeazur/screenshot.png) |
+| [CodeAzur](themes/codeazur) | [orvpagadua/Code-Azur](https://github.com/orvpagadua/Code-Azur) | 1 | 1.0.0 | listed, repo gone | [view](themes/codeazur/screenshot.png) |
 | [Coding Agent](themes/coding-agent) | [brightwav3/Coding-Agent-Theme](https://github.com/brightwav3/Coding-Agent-Theme) | 3 | 1.2.1 | listed | [view](themes/coding-agent/screenshot.png) |
 | [Coffee](themes/coffee) | [regawaras/Coffee](https://github.com/regawaras/Coffee) | 3 | 1.0.2 | delisted | [view](themes/coffee/screenshot.png) |
 | [Coffee Gold](themes/coffee-gold) | [tutivsoft-com/obsidian-theme-coffee-gold](https://github.com/tutivsoft-com/obsidian-theme-coffee-gold) | 5 | 3.7.2 | listed | [view](themes/coffee-gold/screenshot.png) |
