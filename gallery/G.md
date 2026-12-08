@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/github-dark-dimmed"><img src="../themes/github-dark-dimmed/screenshot.png" alt="GitHub Dark Dimmed" width="100%" loading="lazy"></a><br><a href="../themes/github-dark-dimmed"><b>GitHub Dark Dimmed</b></a></td>
-<td width="33%" valign="top"><a href="../themes/github-default"><img src="../themes/github-default/screenshot.webp" alt="GitHub Default" width="100%" loading="lazy"></a><br><a href="../themes/github-default"><b>GitHub Default</b></a></td>
+<td width="33%" valign="top"><a href="../themes/github-default"><img src="../themes/github-default/screenshot.png" alt="GitHub Default" width="100%" loading="lazy"></a><br><a href="../themes/github-default"><b>GitHub Default</b></a></td>
 <td width="33%" valign="top"><a href="../themes/github-flavored-markdown"><img src="../themes/github-flavored-markdown/screenshot.png" alt="GitHub Flavored Markdown" width="100%" loading="lazy"></a><br><a href="../themes/github-flavored-markdown"><b>GitHub Flavored Markdown</b></a></td>
 </tr>
 <tr>
