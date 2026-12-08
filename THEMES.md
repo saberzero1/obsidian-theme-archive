@@ -551,7 +551,7 @@
 | [halcyon](themes/halcyon) | [dbarenholz/halcyon-obsidian](https://github.com/dbarenholz/halcyon-obsidian) | 4 | 1.0.0 | listed | [view](themes/halcyon/screenshot.png) |
 | [Half-Life](themes/half-life) | [saucy/obsidian-half-life-theme](https://github.com/saucy/obsidian-half-life-theme) | 2 | 1.0.0 | listed | [view](themes/half-life/screenshot.png) |
 | [Halftone](themes/halftone) | [ducktapekiller/halftone](https://github.com/ducktapekiller/halftone) | 6 | 1.0.5 | listed | [view](themes/halftone/screenshot.png) |
-| [Hanabi](themes/hanabi) | [hanabi-works/hanabi-theme](https://github.com/hanabi-works/hanabi-theme) | 1 | 0.1.0 | listed, repo gone | [view](themes/hanabi/screenshot.png) |
+| [Hanabi](themes/hanabi) | [hanabi-works/hanabi-theme](https://github.com/hanabi-works/hanabi-theme) | 1 | 0.1.0 | listed | [view](themes/hanabi/screenshot.png) |
 | [Handbook Research](themes/handbook-research) | [chenhan12306/handbook-research](https://github.com/chenhan12306/handbook-research) | 3 | 1.0.2 | listed | [view](themes/handbook-research/screenshot.png) |
 | [Handwriting (Kalam)](themes/handwriting-kalam) | [kmranrg/obsidian-handwriting-theme](https://github.com/kmranrg/obsidian-handwriting-theme) | 2 | 1.0.1 | listed | [view](themes/handwriting-kalam/screenshot.png) |
 | [Hanko](themes/hanko) | [mdoroszewski/obsidian-hanko](https://github.com/mdoroszewski/obsidian-hanko) | 5 | 1.1.2 | listed | [view](themes/hanko/screenshot.png) |
