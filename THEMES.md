@@ -1152,7 +1152,7 @@
 | [Stillhaven](themes/stillhaven) | [im3sk/stillhaven-obsidian-theme](https://github.com/im3sk/stillhaven-obsidian-theme) | 14 | 2.1.0 | listed | [view](themes/stillhaven/screenshot.png) |
 | [Stillmark](themes/stillmark) | [yunforge/obsidian-theme-stillmark](https://github.com/yunforge/obsidian-theme-stillmark) | 2 | 1.1.0 | listed | [view](themes/stillmark/screenshot.png) |
 | [Stillwater](themes/stillwater) | [zolotarevalexandr/stillwater-obsidian-theme](https://github.com/zolotarevalexandr/stillwater-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/stillwater/screenshot.png) |
-| [Stoa](themes/stoa) | [victorgschneider/stoa-obsidian](https://github.com/victorgschneider/stoa-obsidian) | 1 | 2.1.0 | listed | [view](themes/stoa/screenshot.webp) |
+| [Stoa](themes/stoa) | [victorgschneider/stoa-obsidian](https://github.com/victorgschneider/stoa-obsidian) | 1 | 2.1.0 | listed | [view](themes/stoa/screenshot.png) |
 | [Storyboard Frames](themes/storyboard-frames) | [theluckystrike/notemods-theme-storyboard-frames](https://github.com/theluckystrike/notemods-theme-storyboard-frames) | 5 | 1.0.4 | listed, repo gone | [view](themes/storyboard-frames/screenshot.jpg) |
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
 | [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |

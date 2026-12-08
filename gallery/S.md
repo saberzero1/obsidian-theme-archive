@@ -164,7 +164,7 @@
 <td width="33%" valign="top"><a href="../themes/stillwater"><img src="../themes/stillwater/screenshot.png" alt="Stillwater" width="100%" loading="lazy"></a><br><a href="../themes/stillwater"><b>Stillwater</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/stoa"><img src="../themes/stoa/screenshot.webp" alt="Stoa" width="100%" loading="lazy"></a><br><a href="../themes/stoa"><b>Stoa</b></a></td>
+<td width="33%" valign="top"><a href="../themes/stoa"><img src="../themes/stoa/screenshot.png" alt="Stoa" width="100%" loading="lazy"></a><br><a href="../themes/stoa"><b>Stoa</b></a></td>
 <td width="33%" valign="top"><a href="../themes/storyboard-frames"><img src="../themes/storyboard-frames/screenshot.jpg" alt="Storyboard Frames" width="100%" loading="lazy"></a><br><a href="../themes/storyboard-frames"><b>Storyboard Frames</b></a></td>
 <td width="33%" valign="top"><a href="../themes/stratus"><img src="../themes/stratus/screenshot.png" alt="Stratus" width="100%" loading="lazy"></a><br><a href="../themes/stratus"><b>Stratus</b></a></td>
 </tr>
