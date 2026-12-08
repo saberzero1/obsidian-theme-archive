@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/o-ink"><img src="../themes/o-ink/screenshot.png" alt="O-Ink" width="100%" loading="lazy"></a><br><a href="../themes/o-ink"><b>O-Ink</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/oak-phosphor"><img src="../themes/oak-phosphor/screenshot.webp" alt="Oak Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/oak-phosphor"><b>Oak Phosphor</b></a></td>
+<td width="33%" valign="top"><a href="../themes/oak-phosphor"><img src="../themes/oak-phosphor/screenshot.png" alt="Oak Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/oak-phosphor"><b>Oak Phosphor</b></a></td>
 <td width="33%" valign="top"><a href="../themes/oat-latte"><img src="../themes/oat-latte/screenshot.png" alt="Oat Latte" width="100%" loading="lazy"></a><br><a href="../themes/oat-latte"><b>Oat Latte</b></a></td>
 </tr>
 <tr>
