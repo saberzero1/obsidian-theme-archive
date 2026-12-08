@@ -49,7 +49,7 @@
 <td width="33%" valign="top"><a href="../themes/engineering"><img src="../themes/engineering/screenshot.png" alt="Engineering" width="100%" loading="lazy"></a><br><a href="../themes/engineering"><b>Engineering</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/engineering-notebook"><img src="../themes/engineering-notebook/screenshot.jpg" alt="Engineering Notebook" width="100%" loading="lazy"></a><br><a href="../themes/engineering-notebook"><b>Engineering Notebook</b></a></td>
+<td width="33%" valign="top"><a href="../themes/engineering-notebook"><img src="../themes/engineering-notebook/screenshot.jpg" alt="Engineering Notebook" width="100%" loading="lazy"></a><br><a href="../themes/engineering-notebook"><b>Engineering Notebook</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/enhanced-canvas"><img src="../themes/enhanced-canvas/screenshot.png" alt="Enhanced Canvas" width="100%" loading="lazy"></a><br><a href="../themes/enhanced-canvas"><b>Enhanced Canvas</b></a></td>
 <td width="33%" valign="top"><a href="../themes/enhanced-file-explorer-tree"><img src="../themes/enhanced-file-explorer-tree/screenshot.png" alt="Enhanced file explorer tree" width="100%" loading="lazy"></a><br><a href="../themes/enhanced-file-explorer-tree"><b>Enhanced file explorer tree</b></a></td>
 </tr>
