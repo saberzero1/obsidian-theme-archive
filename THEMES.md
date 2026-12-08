@@ -918,7 +918,7 @@
 | [Oxygen](themes/oxygen) | [davidvkimball/obsidian-oxygen](https://github.com/davidvkimball/obsidian-oxygen) | 31 | 1.0.0 | listed | [view](themes/oxygen/screenshot.png) |
 | [Oyaishi](themes/oyaishi) | [atmiaobo/obsidian-oyaishi](https://github.com/atmiaobo/obsidian-oyaishi) | 6 | 1.6.0 | listed | [view](themes/oyaishi/screenshot.png) |
 | [Palatinate](themes/palatinate) | [eleanorkonik/-palatinate](https://github.com/eleanorkonik/-palatinate) | 4 | legacy-20210630 | delisted | [view](themes/palatinate/screenshot.png) |
-| [Pale](themes/pale) | [hariiy-sys/obsidian-Pale](https://github.com/hariiy-sys/obsidian-Pale) | 10 | 1.3.0 | delisted | [view](themes/pale/screenshot.png) |
+| [Pale](themes/pale) | [hariiy-sys/obsidian-Pale](https://github.com/hariiy-sys/obsidian-Pale) | 10 | 1.3.0 | delisted, repo gone | [view](themes/pale/screenshot.png) |
 | [Palenight](themes/palenight) | [nnniv/palenight.obsidian](https://github.com/nnniv/palenight.obsidian) | 3 | 1.0.2 | listed | [view](themes/palenight/screenshot.png) |
 | [Panda Syntax](themes/panda-syntax) | [linyanna/panda-syntax-obsidian](https://github.com/linyanna/panda-syntax-obsidian) | 3 | 2.0.0 | listed | [view](themes/panda-syntax/screenshot.png) |
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
