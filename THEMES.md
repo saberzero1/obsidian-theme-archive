@@ -246,7 +246,7 @@
 | [Canvas And Cargo](themes/canvas-and-cargo) | [relks-00/Canvas-And-Cargo](https://github.com/relks-00/Canvas-And-Cargo) | 2 | 1.0.1 | listed | [view](themes/canvas-and-cargo/screenshot.png) |
 | [Carbon](themes/carbon) | [vhbelvadi/obsidian-carbon](https://github.com/vhbelvadi/obsidian-carbon) | 14 | 1.0.0 | listed | [view](themes/carbon/screenshot.png) |
 | [Cardinal](themes/cardinal) | [jaysan0/cardinal](https://github.com/jaysan0/cardinal) | 2 | 1.0.0 | listed | [view](themes/cardinal/screenshot.png) |
-| [Cardstock](themes/cardstock) | [cassidoo/cardstock](https://github.com/cassidoo/cardstock) | 20 | 2.0.8 | delisted | [view](themes/cardstock/screenshot.png) |
+| [Cardstock](themes/cardstock) | [cassidoo/cardstock](https://github.com/cassidoo/cardstock) | 20 | 2.0.8 | listed | [view](themes/cardstock/screenshot.png) |
 | [Carnelian](themes/carnelian) | [gracejoseph1236/obsidian-carnelian](https://github.com/gracejoseph1236/obsidian-carnelian) | 1 | legacy-20211027 | listed | [view](themes/carnelian/screenshot.png) |
 | [Carpe Noctem](themes/carpe-noctem) | [operator-axel/obsdian_theme--Carpe_Noctem](https://github.com/operator-axel/obsdian_theme--Carpe_Noctem) | 7 | 0.0.0 | listed | [view](themes/carpe-noctem/screenshot.png) |
 | [Cascadian](themes/cascadian) | [m2tthewk/cascadian-obsidian-theme](https://github.com/m2tthewk/cascadian-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/cascadian/screenshot.png) |
