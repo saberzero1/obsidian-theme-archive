@@ -103,7 +103,7 @@
 | [Base16](themes/base16) | [snelling-a/obsidian-base16](https://github.com/snelling-a/obsidian-base16) | 23 | 0.2.9 | listed | [view](themes/base16/screenshot.png) |
 | [Base16 Default Dark](themes/base16-default-dark) | [flowing-abyss/obsidian-base16-default-dark](https://github.com/flowing-abyss/obsidian-base16-default-dark) | 89 | 4.4.9 | listed | [view](themes/base16-default-dark/screenshot.png) |
 | [Base2Tone](themes/base2tone) | [deathau/Base2Tone-For-Obsidian.md](https://github.com/deathau/Base2Tone-For-Obsidian.md) | 4 | 0.0.0 | listed | [view](themes/base2tone/screenshot.gif) |
-| [Baseline](themes/baseline) | [svnaxis/obsidian-baseline](https://github.com/svnaxis/obsidian-baseline) | 63 | 4.1.2 | listed, repo gone | [view](themes/baseline/screenshot.png) |
+| [Baseline](themes/baseline) | [svnaxis/obsidian-baseline](https://github.com/svnaxis/obsidian-baseline) | 63 | 4.1.2 | listed | [view](themes/baseline/screenshot.png) |
 | [Baseline Chad](themes/baseline-chad) | [baichuu/obsidian-baseline-chad](https://github.com/baichuu/obsidian-baseline-chad) | 0 | — | unlisted, repo gone |  |
 | [Bauhaus](themes/bauhaus) | [mr8lu/obsidian-bauhaus](https://github.com/mr8lu/obsidian-bauhaus) | 2 | 1.0.1 | unlisted | [view](themes/bauhaus/screenshot.png) |
 | [Bear Style](themes/bear-style) | [cherishh/obsidian-bear-style](https://github.com/cherishh/obsidian-bear-style) | 7 | 1.2.1 | listed | [view](themes/bear-style/screenshot.png) |
