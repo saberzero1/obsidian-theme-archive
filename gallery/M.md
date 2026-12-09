@@ -140,7 +140,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/moonlight"><img src="../themes/moonlight/screenshot.png" alt="Moonlight" width="100%" loading="lazy"></a><br><a href="../themes/moonlight"><b>Moonlight</b></a></td>
-<td width="33%" valign="top"><a href="../themes/moonpetal"><img src="../themes/moonpetal/screenshot.webp" alt="Moonpetal" width="100%" loading="lazy"></a><br><a href="../themes/moonpetal"><b>Moonpetal</b></a></td>
+<td width="33%" valign="top"><a href="../themes/moonpetal"><img src="../themes/moonpetal/screenshot.webp" alt="Moonpetal" width="100%" loading="lazy"></a><br><a href="../themes/moonpetal"><b>Moonpetal</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/moonshade"><img src="../themes/moonshade/screenshot.png" alt="Moonshade" width="100%" loading="lazy"></a><br><a href="../themes/moonshade"><b>Moonshade</b></a></td>
 </tr>
 <tr>
