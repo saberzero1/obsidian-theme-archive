@@ -632,7 +632,7 @@
 | [Kiwi Mono](themes/kiwi-mono) | [c-sooyoung/kiwi-mono-obsidian-theme](https://github.com/c-sooyoung/kiwi-mono-obsidian-theme) | 2 | 1.1.0 | listed | [view](themes/kiwi-mono/screenshot.png) |
 | [klob standard](themes/klob-standard) | [xklob/obsidian-klob-theme](https://github.com/xklob/obsidian-klob-theme) | 2 | 1.0.1 | listed | [view](themes/klob-standard/screenshot.png) |
 | [Konban](themes/konban) | [ashotis/konban](https://github.com/ashotis/konban) | 2 | 1.0.1 | listed | [view](themes/konban/screenshot.png) |
-| [KuangJing](themes/kuangjing) | [mrluckstar/KuangJing](https://github.com/mrluckstar/KuangJing) | 3 | 1.0.2 | listed | [view](themes/kuangjing/screenshot.webp) |
+| [KuangJing](themes/kuangjing) | [mrluckstar/KuangJing](https://github.com/mrluckstar/KuangJing) | 3 | 1.0.2 | listed | [view](themes/kuangjing/screenshot.jpg) |
 | [Kurokula](themes/kurokula) | [indyandie/kurokula-obsidian-theme](https://github.com/indyandie/kurokula-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/kurokula/screenshot.png) |
 | [KXC Cipher](themes/kxc-cipher) | [kxc-korthcore/obsidian-kxc-cipher](https://github.com/kxc-korthcore/obsidian-kxc-cipher) | 1 | 1.0.0 | listed | [view](themes/kxc-cipher/screenshot.png) |
 | [Lagom](themes/lagom) | [leslyecream/Lagom-Obsidian-Theme](https://github.com/leslyecream/Lagom-Obsidian-Theme) | 24 | 1.7.6 | listed | [view](themes/lagom/screenshot.jpg) |
