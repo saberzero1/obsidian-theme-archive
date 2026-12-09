@@ -637,7 +637,7 @@
 | [Kurokula](themes/kurokula) | [indyandie/kurokula-obsidian-theme](https://github.com/indyandie/kurokula-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/kurokula/screenshot.png) |
 | [KXC Cipher](themes/kxc-cipher) | [kxc-korthcore/obsidian-kxc-cipher](https://github.com/kxc-korthcore/obsidian-kxc-cipher) | 1 | 1.0.0 | listed | [view](themes/kxc-cipher/screenshot.png) |
 | [Lagom](themes/lagom) | [leslyecream/Lagom-Obsidian-Theme](https://github.com/leslyecream/Lagom-Obsidian-Theme) | 24 | 1.7.6 | listed | [view](themes/lagom/screenshot.jpg) |
-| [Lamplit](themes/lamplit) | [agiledolphin/lamplit](https://github.com/agiledolphin/lamplit) | 23 | 1.13.2 | listed | [view](themes/lamplit/screenshot.png) |
+| [Lamplit](themes/lamplit) | [agiledolphin/lamplit](https://github.com/agiledolphin/lamplit) | 23 | 1.13.2 | delisted | [view](themes/lamplit/screenshot.png) |
 | [Lancer-OS](themes/lancer-os) | [shaktoth/LancerOS-Obsidian-Theme](https://github.com/shaktoth/LancerOS-Obsidian-Theme) | 2 | 1.0.1 | listed | [view](themes/lancer-os/screenshot.png) |
 | [Lanternwood](themes/lanternwood) | [davidhurtadoai/lanternwood](https://github.com/davidhurtadoai/lanternwood) | 11 | 0.4.4 | listed | [view](themes/lanternwood/screenshot.png) |
 | [Lapfly](themes/lapfly) | [johncattrall/obsidian-lapfly](https://github.com/johncattrall/obsidian-lapfly) | 5 | 1.0.4 | listed | [view](themes/lapfly/screenshot.png) |

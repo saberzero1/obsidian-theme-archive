@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lagom"><img src="../themes/lagom/screenshot.jpg" alt="Lagom" width="100%" loading="lazy"></a><br><a href="../themes/lagom"><b>Lagom</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lamplit"><img src="../themes/lamplit/screenshot.png" alt="Lamplit" width="100%" loading="lazy"></a><br><a href="../themes/lamplit"><b>Lamplit</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lamplit"><img src="../themes/lamplit/screenshot.png" alt="Lamplit" width="100%" loading="lazy"></a><br><a href="../themes/lamplit"><b>Lamplit</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/lancer-os"><img src="../themes/lancer-os/screenshot.png" alt="Lancer-OS" width="100%" loading="lazy"></a><br><a href="../themes/lancer-os"><b>Lancer-OS</b></a></td>
 </tr>
 <tr>
