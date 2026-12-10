@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/glass-shelf"><img src="../themes/glass-shelf/screenshot.png" alt="Glass Shelf" width="100%" loading="lazy"></a><br><a href="../themes/glass-shelf"><b>Glass Shelf</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glassfelt"><img src="../themes/glassfelt/screenshot.png" alt="Glassfelt" width="100%" loading="lazy"></a><br><a href="../themes/glassfelt"><b>Glassfelt</b></a></td>
-<td width="33%" valign="top"><a href="../themes/glassive"><img src="../themes/glassive/screenshot.png" alt="Glassive" width="100%" loading="lazy"></a><br><a href="../themes/glassive"><b>Glassive</b></a></td>
+<td width="33%" valign="top"><a href="../themes/glassive"><img src="../themes/glassive/screenshot.png" alt="Glassive" width="100%" loading="lazy"></a><br><a href="../themes/glassive"><b>Glassive</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/gneiss"><img src="../themes/gneiss/screenshot.png" alt="Gneiss" width="100%" loading="lazy"></a><br><a href="../themes/gneiss"><b>Gneiss</b></a></td>
