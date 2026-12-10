@@ -19,7 +19,7 @@
 <td width="33%" valign="top"><a href="../themes/ginnungagap"><img src="../themes/ginnungagap/screenshot.png" alt="Ginnungagap" width="100%" loading="lazy"></a><br><a href="../themes/ginnungagap"><b>Ginnungagap</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/ginra"><img src="../themes/ginra/screenshot.webp" alt="Ginra" width="100%" loading="lazy"></a><br><a href="../themes/ginra"><b>Ginra</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ginra"><img src="../themes/ginra/screenshot.png" alt="Ginra" width="100%" loading="lazy"></a><br><a href="../themes/ginra"><b>Ginra</b></a></td>
 <td width="33%" valign="top"><a href="../themes/github-dark-dimmed"><img src="../themes/github-dark-dimmed/screenshot.png" alt="GitHub Dark Dimmed" width="100%" loading="lazy"></a><br><a href="../themes/github-dark-dimmed"><b>GitHub Dark Dimmed</b></a></td>
 <td width="33%" valign="top"><a href="../themes/github-default"><img src="../themes/github-default/screenshot.png" alt="GitHub Default" width="100%" loading="lazy"></a><br><a href="../themes/github-default"><b>GitHub Default</b></a></td>
 </tr>
