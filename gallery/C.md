@@ -151,7 +151,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/covert"><img src="../themes/covert/screenshot.jpg" alt="Covert" width="100%" loading="lazy"></a><br><a href="../themes/covert"><b>Covert</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cozy-journal"><img src="../themes/cozy-journal/screenshot.png" alt="Cozy Journal" width="100%" loading="lazy"></a><br><a href="../themes/cozy-journal"><b>Cozy Journal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/craft-style"><img src="../themes/craft-style/screenshot.webp" alt="Craft Style" width="100%" loading="lazy"></a><br><a href="../themes/craft-style"><b>Craft Style</b></a></td>
+<td width="33%" valign="top"><a href="../themes/craft-style"><img src="../themes/craft-style/screenshot.png" alt="Craft Style" width="100%" loading="lazy"></a><br><a href="../themes/craft-style"><b>Craft Style</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cranky-goblin"><img src="../themes/cranky-goblin/screenshot.jpg" alt="cranky goblin" width="100%" loading="lazy"></a><br><a href="../themes/cranky-goblin"><b>cranky goblin</b></a></td>
