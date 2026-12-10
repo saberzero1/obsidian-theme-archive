@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/rabbithole"><img src="../themes/rabbithole/screenshot.png" alt="RabbitHole" width="100%" loading="lazy"></a><br><a href="../themes/rabbithole"><b>RabbitHole</b></a></td>
+<td width="33%" valign="top"><a href="../themes/kuniklo-truo"><img src="../themes/kuniklo-truo/screenshot.png" alt="RabbitHole" width="100%" loading="lazy"></a><br><a href="../themes/kuniklo-truo"><b>RabbitHole</b></a></td>
 <td width="33%" valign="top"><a href="../themes/radiance"><img src="../themes/radiance/screenshot.png" alt="Radiance" width="100%" loading="lazy"></a><br><a href="../themes/radiance"><b>Radiance</b></a></td>
 <td width="33%" valign="top"><a href="../themes/raggioproietto"><img src="../themes/raggioproietto/screenshot.png" alt="RaggioProietto" width="100%" loading="lazy"></a><br><a href="../themes/raggioproietto"><b>RaggioProietto</b></a></td>
 </tr>

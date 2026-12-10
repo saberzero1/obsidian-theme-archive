@@ -84,7 +84,7 @@
 <td width="33%" valign="top"><a href="../themes/anuppuccin"><img src="../themes/anuppuccin/screenshot.png" alt="AnuPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/anuppuccin"><b>AnuPpuccin</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/aoyaki"><img src="../themes/aoyaki/screenshot.webp" alt="Aoyaki" width="100%" loading="lazy"></a><br><a href="../themes/aoyaki"><b>Aoyaki</b></a></td>
+<td width="33%" valign="top"><a href="../themes/aoyaki"><img src="../themes/aoyaki/screenshot.png" alt="Aoyaki" width="100%" loading="lazy"></a><br><a href="../themes/aoyaki"><b>Aoyaki</b></a></td>
 <td width="33%" valign="top"><a href="../themes/apatheia"><img src="../themes/apatheia/screenshot.png" alt="Apatheia" width="100%" loading="lazy"></a><br><a href="../themes/apatheia"><b>Apatheia</b></a></td>
 <td width="33%" valign="top"><a href="../themes/apathy"><img src="../themes/apathy/screenshot.png" alt="Apathy" width="100%" loading="lazy"></a><br><a href="../themes/apathy"><b>Apathy</b></a></td>
 </tr>

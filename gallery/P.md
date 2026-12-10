@@ -25,7 +25,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/paperline"><img src="../themes/paperline/screenshot.png" alt="Paperline" width="100%" loading="lazy"></a><br><a href="../themes/paperline"><b>Paperline</b></a></td>
-<td width="33%" valign="top"><a href="../themes/paperlive"><img src="../themes/paperlive/screenshot.webp" alt="Paperlive" width="100%" loading="lazy"></a><br><a href="../themes/paperlive"><b>Paperlive</b></a></td>
+<td width="33%" valign="top"><a href="../themes/paperlive"><img src="../themes/paperlive/screenshot.png" alt="Paperlive" width="100%" loading="lazy"></a><br><a href="../themes/paperlive"><b>Paperlive</b></a></td>
 <td width="33%" valign="top"><a href="../themes/papyrus-nox"><img src="../themes/papyrus-nox/screenshot.png" alt="Papyrus Nox" width="100%" loading="lazy"></a><br><a href="../themes/papyrus-nox"><b>Papyrus Nox</b></a></td>
 </tr>
 <tr>
