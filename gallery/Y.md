@@ -6,6 +6,9 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/yin-and-yang"><img src="../themes/yin-and-yang/screenshot.png" alt="Yin and Yang" width="100%" loading="lazy"></a><br><a href="../themes/yin-and-yang"><b>Yin and Yang</b></a></td>
 <td width="33%" valign="top"><a href="../themes/yosuke-glass"><img src="../themes/yosuke-glass/screenshot.png" alt="Yosuke Glass" width="100%" loading="lazy"></a><br><a href="../themes/yosuke-glass"><b>Yosuke Glass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/yozakura"><img src="../themes/yozakura/screenshot.webp" alt="Yozakura" width="100%" loading="lazy"></a><br><a href="../themes/yozakura"><b>Yozakura</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/yue"><img src="../themes/yue/screenshot.png" alt="Yue" width="100%" loading="lazy"></a><br><a href="../themes/yue"><b>Yue</b></a></td>
 </tr>
 </table>
