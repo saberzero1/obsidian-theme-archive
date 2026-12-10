@@ -1,0 +1,907 @@
+/* Icons: Lucide (https://lucide.dev), ISC License */
+
+/* @settings
+
+name: Ginra
+id: ginra
+settings:
+  -
+    id: ginra-heading-frame
+    title: Frame
+    type: heading
+    level: 2
+    collapsed: false
+  -
+    id: ginra-no-frame
+    title: Turn off the accent frame
+    description: Neutral frame around the workspace instead of the accent colour (desktop).
+    type: class-toggle
+    default: false
+  -
+    id: ginra-frame-strength
+    title: Accent strength of the frame
+    description: How much of the accent colour is mixed into the frame.
+    type: variable-number-slider
+    default: 24
+    min: 0
+    max: 70
+    step: 2
+    format: '%'
+  -
+    id: ginra-frame-custom
+    title: Use a custom frame colour
+    description: Ignore the accent colour and use the colour below.
+    type: class-toggle
+    default: false
+  -
+    id: ginra-frame-custom-color
+    title: Custom frame colour
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#cfcbea'
+    default-dark: '#342a36'
+  -
+    id: ginra-heading-files
+    title: File explorer
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: ginra-no-file-icons
+    title: Turn off file and folder icons
+    description: Useful if you use an icon plugin such as Iconize.
+    type: class-toggle
+    default: false
+  -
+    id: ginra-heading-editor
+    title: Editor
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: file-line-width
+    title: Readable line width
+    type: variable-number-slider
+    default: 1000
+    min: 600
+    max: 1800
+    step: 20
+    format: px
+  -
+    id: ginra-bold-plain
+    title: Do not colour bold text
+    description: By default bold text uses the accent colour.
+    type: class-toggle
+    default: false
+  -
+    id: ginra-no-code-colors
+    title: Turn off the code colours
+    description: Use Obsidian's code colours instead of the IntelliJ-like palette.
+    type: class-toggle
+    default: false
+
+*/
+
+/* =========================================================
+   0. ICONS (Lucide, ISC License)
+   ========================================================= */
+body {
+  --ginra-icon-folder: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z' /> </svg>");
+  --ginra-icon-folder-open: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2' /> </svg>");
+  --ginra-icon-file: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> </svg>");
+  --ginra-icon-file-text: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> <path d='M10 9H8' /> <path d='M16 13H8' /> <path d='M16 17H8' /> </svg>");
+  --ginra-icon-file-type: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> <path d='M11 18h2' /> <path d='M12 12v6' /> <path d='M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5' /> </svg>");
+  --ginra-icon-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <rect width='18' height='18' x='3' y='3' rx='2' ry='2' /> <circle cx='9' cy='9' r='2' /> <path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21' /> </svg>");
+  --ginra-icon-film: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <rect width='18' height='18' x='3' y='3' rx='2' /> <path d='M7 3v18' /> <path d='M3 7.5h4' /> <path d='M3 12h18' /> <path d='M3 16.5h4' /> <path d='M17 3v18' /> <path d='M17 7.5h4' /> <path d='M17 16.5h4' /> </svg>");
+  --ginra-icon-music: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19' /> <circle cx='18' cy='16' r='3' /> <circle cx='6' cy='19' r='3' /> </svg>");
+  --ginra-icon-archive: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> <path d='M8 12v-1' /> <path d='M8 18v-2' /> <path d='M8 7V6' /> <circle cx='8' cy='20' r='2' /> </svg>");
+  --ginra-icon-canvas: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <rect width='7' height='9' x='3' y='3' rx='1' /> <rect width='7' height='5' x='14' y='3' rx='1' /> <rect width='7' height='9' x='14' y='12' rx='1' /> <rect width='7' height='5' x='3' y='16' rx='1' /> </svg>");
+  --ginra-icon-base: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M3 9h18' /> <path d='M9 3v18' /> <rect x='3' y='3' width='18' height='18' rx='2' /> </svg>");
+  --ginra-icon-excalidraw: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18' /> <path d='M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z' /> <path d='m3 3 6.586 6.586' /> <circle cx='11' cy='11' r='2' /> </svg>");
+  --ginra-icon-code: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> <path d='M10 12.5 8 15l2 2.5' /> <path d='m14 12.5 2 2.5-2 2.5' /> </svg>");
+  --ginra-icon-sheet: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' /> <path d='M14 2v5a1 1 0 0 0 1 1h5' /> <path d='M8 13h2' /> <path d='M14 13h2' /> <path d='M8 17h2' /> <path d='M14 17h2' /> </svg>");
+  --ginra-icon-slides: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M2 3h20' /> <path d='M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3' /> <path d='m7 21 5-5 5 5' /> </svg>");
+}
+
+/* =========================================================
+   1. COLOURS
+   ========================================================= */
+
+body {
+  /* frame */
+  --ginra-frame-strength: 24%;
+  --ginra-radius: 10px;
+  --ginra-gap: 12px;          /* space between the card and the window edge */
+  --ginra-gap-bottom: 26px;   /* room for the status bar */
+
+  /* readable line width */
+  --file-line-width: 1000px;
+
+  /* monospace font like IntelliJ, if installed */
+  --font-monospace-theme: "JetBrains Mono";
+}
+
+.theme-dark {
+  /* neutral dark surfaces */
+  --background-primary: #1f1f22;
+  --background-primary-alt: #1a1a1d;
+  --background-secondary: #1a1a1d;
+  --background-secondary-alt: #161619;
+
+  /* frame: a light, greyish surface with a soft hint of the accent –
+     lighter than the panes, like a translucent layer */
+  --ginra-frame-base: #252528;
+  --ginra-frame: color-mix(in srgb, var(--interactive-accent) calc(var(--ginra-frame-strength) * 0.375), var(--ginra-frame-base));
+  --ginra-frame-text: color-mix(in srgb, var(--interactive-accent) 45%, #9a949c);
+  --ginra-frame-hover: color-mix(in srgb, var(--interactive-accent) 10%, var(--ginra-frame));
+
+  /* soft, pastel accent for frame and navigation – the full accent is kept for bold text */
+  --ginra-soft: color-mix(in srgb, var(--interactive-accent) 45%, #dcdce4);
+
+  /* file explorer & outline */
+  --ginra-folder: var(--ginra-soft);
+  /* light accent line: outline of the card, dividers and indentation guides */
+  --ginra-line: color-mix(in srgb, var(--interactive-accent) 16%, var(--ginra-frame));
+  --ginra-guide: var(--ginra-line);
+  --ginra-item-hover: color-mix(in srgb, var(--interactive-accent) 9%, transparent);
+  --ginra-item-active: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  --ginra-icon: var(--text-muted);
+}
+
+.theme-light {
+  /* slightly grey surfaces, never pure white */
+  --background-primary: #f5f5f7;
+  --background-primary-alt: #ececf0;
+  --background-secondary: #eeeef1;
+  --background-secondary-alt: #e6e6ea;
+
+  --ginra-frame-base: #e2e2e9;
+  --ginra-frame: color-mix(in srgb, var(--interactive-accent) var(--ginra-frame-strength), var(--ginra-frame-base));
+  --ginra-frame-text: color-mix(in srgb, var(--interactive-accent) 55%, #34343c);
+  --ginra-frame-hover: color-mix(in srgb, var(--ginra-frame) 88%, #000000);
+
+  --ginra-soft: color-mix(in srgb, var(--text-accent) 85%, #000000);
+  --ginra-folder: var(--ginra-soft);
+  /* light accent line: outline of the card, dividers and indentation guides */
+  --ginra-line: color-mix(in srgb, var(--interactive-accent) 28%, var(--ginra-frame-base));
+  --ginra-guide: var(--ginra-line);
+  --ginra-item-hover: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  --ginra-item-active: color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+  --ginra-icon: var(--text-muted);
+}
+
+/* Style Settings: custom frame colour / no accent frame */
+body.ginra-frame-custom {
+  --ginra-frame: var(--ginra-frame-custom-color);
+}
+
+.theme-dark.ginra-frame-custom {
+  --ginra-frame-custom-color: #342a36;
+}
+
+.theme-light.ginra-frame-custom {
+  --ginra-frame-custom-color: #cfcbea;
+}
+
+body.ginra-no-frame {
+  --ginra-frame: var(--background-secondary-alt);
+  --ginra-frame-text: var(--text-muted);
+}
+
+.theme-dark.ginra-no-frame {
+  --ginra-frame-hover: color-mix(in srgb, var(--ginra-frame) 88%, #ffffff);
+}
+
+.theme-light.ginra-no-frame {
+  --ginra-frame-hover: color-mix(in srgb, var(--ginra-frame) 92%, #000000);
+}
+
+/* Hover and active states in the accent colour (menus, search, bookmarks …) */
+body {
+  --background-modifier-hover: var(--ginra-item-hover);
+  --nav-item-background-hover: var(--ginra-item-hover);
+  --nav-item-background-active: var(--ginra-item-active);
+  --nav-item-color-active: var(--ginra-soft);
+}
+
+/* Bold text in the accent colour */
+body:not(.ginra-bold-plain) {
+  --bold-color: var(--text-accent);
+}
+
+/* =========================================================
+   2. FRAME (DESKTOP)
+   The window background, ribbon, title bar, tab bars and status bar
+   sit on the frame colour. The panes form one rounded card inside it.
+   ========================================================= */
+
+body:not(.is-mobile) {
+  --titlebar-background: var(--ginra-frame);
+  --titlebar-background-focused: var(--ginra-frame);
+  --titlebar-border-width: 0;
+  --ribbon-background: var(--ginra-frame);
+  --ribbon-background-collapsed: var(--ginra-frame);
+  --tab-container-background: var(--ginra-frame);
+  --status-bar-background: transparent;
+  --status-bar-border-width: 0;
+  --status-bar-radius: 0;
+  --status-bar-text-color: var(--ginra-frame-text);
+}
+
+body:not(.is-mobile) .app-container,
+body:not(.is-mobile) .horizontal-main-container,
+body:not(.is-mobile) .workspace {
+  background-color: var(--ginra-frame);
+}
+
+/* ribbon and everything else on the frame: frame text colour, no divider */
+body:not(.is-mobile) .workspace-ribbon {
+  border-inline-end-color: transparent !important;
+}
+
+body:not(.is-mobile) .workspace-ribbon,
+body:not(.is-mobile) .titlebar,
+body:not(.is-mobile) .status-bar,
+body:not(.is-mobile) .workspace-tab-header-container,
+body:not(.is-mobile) .sidebar-toggle-button {
+  --icon-color: var(--ginra-frame-text);
+  --icon-color-hover: var(--text-normal);
+  --icon-opacity: 1;
+  --text-muted: var(--ginra-frame-text);
+  --text-faint: var(--ginra-frame-text);
+  --background-modifier-hover: var(--ginra-frame-hover);
+}
+
+/* the card: space to the right and below, rounded outer corners
+   (the space below is padding on the container, because the workspace
+   is always 100% high and a margin would be cut off) */
+body:not(.is-mobile) .horizontal-main-container {
+  padding-bottom: var(--ginra-gap-bottom);
+}
+
+body:not(.is-mobile) .workspace {
+  margin-inline-end: var(--ginra-gap);
+  border-radius: 0 0 var(--ginra-radius) var(--ginra-radius);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-container {
+  background-color: var(--background-primary);
+}
+
+body:not(.is-mobile) .workspace-split.mod-sidedock .workspace-tab-container {
+  background-color: var(--background-secondary);
+}
+
+/* the tab bars belong to the frame, not to the card */
+body:not(.is-mobile) .workspace-split.mod-root,
+body:not(.is-mobile) .workspace-split.mod-sidedock {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-tabs.mod-top-left-space > .workspace-tab-container {
+  border-top-left-radius: var(--ginra-radius);
+}
+
+body:not(.is-mobile) .workspace-tabs.mod-top-right-space > .workspace-tab-container {
+  border-top-right-radius: var(--ginra-radius);
+}
+
+/* status bar: no box, sits in the frame below the card */
+body:not(.is-mobile) .status-bar {
+  padding-inline-end: var(--ginra-gap);
+}
+
+/* ---------------------------------------------------------
+   Card: rounded corners on all four sides and a thin line
+   in a light accent colour around it and between the panes
+   --------------------------------------------------------- */
+body:not(.is-mobile) .workspace {
+  position: relative;
+  --divider-color: var(--ginra-line);
+}
+
+body:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: var(--ginra-line);
+}
+
+body:not(.is-mobile) .workspace::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--header-height) 0;
+  inset-inline: var(--ribbon-width) 0;
+  border: 1px solid var(--ginra-line);
+  border-radius: var(--ginra-radius);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* bottom corners: the panes are clipped along the rounded line
+   (the clip is widened on the inner side so the resize handles stay usable) */
+body:not(.is-mobile) .workspace-split.mod-left-split {
+  clip-path: inset(0 -20px 0 0 round 0 0 0 var(--ginra-radius));
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split {
+  clip-path: inset(0 0 0 -20px round 0 0 var(--ginra-radius) 0);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root {
+  --ginra-root-bl: 0px;
+  --ginra-root-br: 0px;
+  clip-path: inset(0 round 0 0 var(--ginra-root-br) var(--ginra-root-bl));
+}
+
+body:not(.is-mobile) .workspace:has(> .mod-left-split.is-sidedock-collapsed) > .workspace-split.mod-root {
+  --ginra-root-bl: var(--ginra-radius);
+}
+
+body:not(.is-mobile) .workspace:has(> .mod-right-split.is-sidedock-collapsed) > .workspace-split.mod-root {
+  --ginra-root-br: var(--ginra-radius);
+}
+
+/* =========================================================
+   3. TABS
+   Tabs sit directly on the frame, separated by short divider lines.
+   The active tab is a small rounded card:
+   - light mode: raised (note colour, thin ring, soft shadow)
+   - dark mode: pressed in (light accent tint, inner shadow)
+   Inactive tabs are plain text in the frame colour.
+   ========================================================= */
+
+body {
+  --ginra-tab-radius: 6px;
+
+  --tab-curve: 0px;
+  --tab-radius: var(--ginra-tab-radius);
+  --tab-radius-active: var(--ginra-tab-radius);
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+  --tab-background-hover: transparent;
+  --tab-inner-border-width: 0px;
+  --tab-inner-background-hover: var(--ginra-frame-hover);
+  --tab-inner-background-active: var(--ginra-tab-active-bg);
+  --tab-divider-color: color-mix(in srgb, var(--ginra-frame-text) 30%, transparent);
+
+  --tab-text-color: var(--ginra-frame-text);
+  --tab-text-color-focused: var(--ginra-frame-text);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+}
+
+.theme-light {
+  --ginra-tab-active-bg: var(--background-primary);
+  --ginra-tab-active-shadow:
+    0 0 0 1px color-mix(in srgb, #000000 9%, transparent),
+    0 1px 3px color-mix(in srgb, #000000 10%, transparent),
+    0 2px 6px -3px color-mix(in srgb, #000000 14%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, #000000 5%, transparent);
+}
+
+.theme-dark {
+  --ginra-tab-active-bg: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+  --ginra-tab-active-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--interactive-accent) 28%, transparent),
+    inset 0 2px 4px color-mix(in srgb, #000000 12%, transparent);
+}
+
+/* ---------- desktop tab bar of the notes ---------- */
+
+body:not(.is-mobile) .workspace-tab-header::before,
+body:not(.is-mobile) .workspace-tab-header::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 6px 8px 4px 6px;
+  height: calc(var(--header-height) + 4px);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header {
+  padding: 0 3px 2px;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header:first-child {
+  padding-inline-start: 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-inner {
+  padding-inline: 8px 6px;
+}
+
+/* the active tab: card with shadow */
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  background-color: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: var(--ginra-tab-active-bg);
+  box-shadow: var(--ginra-tab-active-shadow);
+  border-radius: var(--ginra-tab-radius);
+}
+
+/* hide the divider next to the active tab and next to the hovered tab */
+body:not(.is-mobile) .mod-root .workspace-tab-header:hover .workspace-tab-header-inner::after,
+body:not(.is-mobile) .mod-root .workspace-tab-header:has(+ .workspace-tab-header.is-active) .workspace-tab-header-inner::after,
+body:not(.is-mobile) .mod-root .workspace-tab-header:has(+ .workspace-tab-header:hover) .workspace-tab-header-inner::after {
+  opacity: 0;
+}
+
+/* active tab: text and icon in the normal text colour */
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--text-normal);
+  --icon-color: var(--text-normal);
+  --icon-opacity: 1;
+}
+
+/* ---------- desktop sidebar tab bars (icons) ---------- */
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 6px;
+  gap: 2px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow-y: visible;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header .workspace-tab-header-inner {
+  width: fit-content;
+  gap: var(--size-2-2);
+}
+
+/* ---------- buttons: square 32px, same rounding as the tabs ---------- */
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header .workspace-tab-header-inner,
+body:not(.is-mobile) .clickable-icon.nav-action-button,
+body:not(.is-mobile) .clickable-icon.side-dock-ribbon-action,
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-new-tab .clickable-icon,
+body:not(.is-mobile) .workspace-tab-header-tab-list .clickable-icon,
+body:not(.is-mobile) .view-header .clickable-icon,
+body:not(.is-mobile) .document-search-button,
+body:not(.is-mobile) .document-search-close-button {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: var(--ginra-tab-radius);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header .workspace-tab-header-inner {
+  width: fit-content;
+  min-width: 32px;
+}
+
+/* buttons above the file explorer, search, outline … start on the left */
+body:not(.is-mobile) .nav-buttons-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+body:not(.is-mobile) .nav-header {
+  padding: var(--size-2-3) var(--size-2-3) var(--size-2-1);
+}
+
+body:not(.is-mobile) .sidebar-toggle-button {
+  padding-top: 6px;
+}
+
+/* ---------- mobile ---------- */
+
+.is-mobile .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: var(--background-modifier-hover);
+  box-shadow: none;
+}
+
+/* =========================================================
+   4. FILE EXPLORER & OUTLINE
+   ========================================================= */
+
+body {
+  --ginra-pill-start: 26px; /* how far the highlight reaches left of the text */
+  --ginra-icon-size: 15px;
+}
+
+/* indentation guides: always the same light accent line, no hover effect */
+.nav-files-container,
+.workspace-leaf-content[data-type="outline"] {
+  --nav-indentation-guide-color: var(--ginra-guide);
+}
+
+.nav-files-container .tree-item-children,
+.workspace-leaf-content[data-type="outline"] .tree-item-children {
+  border-inline-start-color: var(--ginra-guide) !important;
+  transition: none !important;
+}
+
+/* folders and outline arrows in a lighter accent colour */
+.nav-files-container .nav-folder-title,
+.nav-files-container .nav-folder-title .tree-item-icon,
+.workspace-leaf-content[data-type="outline"] .tree-item-icon {
+  color: var(--ginra-folder);
+}
+
+/* ---------------------------------------------------------
+   Highlight behind the text
+   Obsidian pulls every row to the very left edge, so a row
+   background would cover the guides. The highlight sits on the
+   text element instead and starts just left of the icon/arrow.
+   --------------------------------------------------------- */
+.nav-files-container .tree-item-self,
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+  background-color: transparent !important;
+}
+
+.nav-files-container .tree-item-inner,
+.workspace-leaf-content[data-type="outline"] .tree-item-inner {
+  position: relative;
+  flex-grow: 1;
+  margin-block: calc(-1 * var(--size-4-1));
+  margin-inline: calc(-1 * var(--ginra-pill-start)) calc(-1 * var(--size-4-1));
+  padding-block: var(--size-4-1);
+  padding-inline: var(--ginra-pill-start) var(--size-4-1);
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.nav-files-container .tree-item-self:hover > .tree-item-inner,
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover > .tree-item-inner {
+  background-color: var(--ginra-item-hover);
+}
+
+.nav-files-container .tree-item-self:is(.is-active, .is-selected) > .tree-item-inner,
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active > .tree-item-inner {
+  background-color: var(--ginra-item-active);
+  color: var(--ginra-soft);
+}
+
+/* context menu, keyboard focus, renaming, drag & drop:
+   shown on the highlight, never across the guides */
+.nav-files-container .tree-item-self:is(.has-active-menu, .has-focus, .is-being-renamed, .is-being-dragged, .is-being-dragged-over),
+.workspace-leaf-content[data-type="outline"] .tree-item-self:is(.has-active-menu, .has-focus) {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.nav-files-container .tree-item-self.has-active-menu > .tree-item-inner,
+.workspace-leaf-content[data-type="outline"] .tree-item-self.has-active-menu > .tree-item-inner,
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus > .tree-item-inner {
+  background-color: var(--ginra-item-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ginra-soft) 60%, transparent);
+}
+
+.nav-files-container .tree-item-self.is-being-renamed > .tree-item-inner {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ginra-soft) 60%, transparent);
+}
+
+.nav-files-container .tree-item-self.is-being-dragged-over > .tree-item-inner {
+  background-color: var(--ginra-item-active);
+}
+
+.nav-files-container .tree-item-self.is-being-dragged > .tree-item-inner {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  --ginra-icon: var(--text-on-accent);
+}
+
+/* arrows stay above the highlight */
+.nav-files-container .tree-item-icon,
+.workspace-leaf-content[data-type="outline"] .tree-item-icon {
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------
+   File and folder icons (Lucide)
+   --------------------------------------------------------- */
+body:not(.ginra-no-file-icons) .nav-files-container .nav-folder-title .collapse-icon {
+  display: none; /* the folder icon replaces the arrow */
+}
+
+body:not(.ginra-no-file-icons) .nav-files-container :is(.nav-file-title, .nav-folder-title) > .tree-item-inner::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--ginra-pill-start) - var(--ginra-icon-size) - 6px);
+  top: 50%;
+  width: var(--ginra-icon-size);
+  height: var(--ginra-icon-size);
+  transform: translateY(-50%);
+  background-color: var(--ginra-icon);
+  -webkit-mask: var(--ginra-file-icon) center / contain no-repeat;
+  mask: var(--ginra-file-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.nav-files-container .nav-folder-title {
+  --ginra-file-icon: var(--ginra-icon-folder-open);
+  --ginra-icon: var(--ginra-folder);
+}
+
+.nav-files-container .nav-folder.is-collapsed > .nav-folder-title {
+  --ginra-file-icon: var(--ginra-icon-folder);
+}
+
+.nav-files-container .nav-file-title.is-active {
+  --ginra-icon: var(--ginra-soft);
+}
+
+/* file types */
+.nav-files-container .nav-file-title { --ginra-file-icon: var(--ginra-icon-file); }
+.nav-files-container .nav-file-title[data-path$=".md" i] { --ginra-file-icon: var(--ginra-icon-file-text); }
+.nav-files-container .nav-file-title[data-path$=".pdf" i] { --ginra-file-icon: var(--ginra-icon-file-type); }
+.nav-files-container .nav-file-title[data-path$=".canvas" i] { --ginra-file-icon: var(--ginra-icon-canvas); }
+.nav-files-container .nav-file-title[data-path$=".base" i] { --ginra-file-icon: var(--ginra-icon-base); }
+.nav-files-container .nav-file-title:is([data-path$=".excalidraw.md" i], [data-path$=".excalidraw" i]) { --ginra-file-icon: var(--ginra-icon-excalidraw); }
+
+.nav-files-container .nav-file-title:is(
+  [data-path$=".png" i], [data-path$=".jpg" i], [data-path$=".jpeg" i], [data-path$=".gif" i],
+  [data-path$=".webp" i], [data-path$=".svg" i], [data-path$=".bmp" i], [data-path$=".avif" i]
+) { --ginra-file-icon: var(--ginra-icon-image); }
+
+.nav-files-container .nav-file-title:is(
+  [data-path$=".mp4" i], [data-path$=".webm" i], [data-path$=".mov" i], [data-path$=".mkv" i], [data-path$=".ogv" i]
+) { --ginra-file-icon: var(--ginra-icon-film); }
+
+.nav-files-container .nav-file-title:is(
+  [data-path$=".mp3" i], [data-path$=".wav" i], [data-path$=".m4a" i], [data-path$=".ogg" i],
+  [data-path$=".flac" i], [data-path$=".3gp" i]
+) { --ginra-file-icon: var(--ginra-icon-music); }
+
+.nav-files-container .nav-file-title:is(
+  [data-path$=".zip" i], [data-path$=".rar" i], [data-path$=".7z" i], [data-path$=".tar" i], [data-path$=".gz" i]
+) { --ginra-file-icon: var(--ginra-icon-archive); }
+
+.nav-files-container .nav-file-title:is(
+  [data-path$=".js" i], [data-path$=".ts" i], [data-path$=".py" i], [data-path$=".java" i],
+  [data-path$=".c" i], [data-path$=".cpp" i], [data-path$=".cs" i], [data-path$=".css" i],
+  [data-path$=".json" i], [data-path$=".html" i], [data-path$=".sh" i], [data-path$=".sql" i]
+) { --ginra-file-icon: var(--ginra-icon-code); }
+
+.nav-files-container .nav-file-title:is([data-path$=".csv" i], [data-path$=".xlsx" i], [data-path$=".xls" i]) {
+  --ginra-file-icon: var(--ginra-icon-sheet);
+}
+
+.nav-files-container .nav-file-title:is([data-path$=".pptx" i], [data-path$=".ppt" i], [data-path$=".key" i]) {
+  --ginra-file-icon: var(--ginra-icon-slides);
+}
+
+/* ---------------------------------------------------------
+   Only the highlight fades; text, icons and guides change at once
+   --------------------------------------------------------- */
+.nav-files-container .tree-item-self,
+.nav-files-container .tree-item-self *:not(.tree-item-inner),
+.nav-files-container .tree-item-children,
+.workspace-leaf-content[data-type="outline"] .tree-item-self,
+.workspace-leaf-content[data-type="outline"] .tree-item-self *:not(.tree-item-inner),
+.workspace-leaf-content[data-type="outline"] .tree-item-children {
+  transition: none !important;
+}
+
+/* =========================================================
+   5. NOTES: TITLE, CALLOUTS, CODE
+   ========================================================= */
+
+/* line between the note title and the content */
+.inline-title {
+  padding-bottom: 0.35em;
+  margin-bottom: 0.6em;
+  border-bottom: var(--border-width, 1px) solid var(--background-modifier-border);
+}
+
+/* ---------------------------------------------------------
+   Callouts: flat, softly rounded, light pastel colours.
+   The palette only applies inside callouts, so tags, graph
+   and coloured text keep Obsidian's colours.
+   --------------------------------------------------------- */
+body {
+  --callout-border-width: 0px;
+  --callout-radius: 8px;
+}
+
+.theme-dark .callout {
+  --ginra-red: rgb(248, 128, 128);
+  --ginra-orange: rgb(250, 168, 105);
+  --ginra-yellow: rgb(245, 214, 110);
+  --ginra-green: rgb(120, 214, 150);
+  --ginra-cyan: rgb(100, 210, 225);
+  --ginra-blue: rgb(125, 175, 250);
+  --ginra-purple: rgb(190, 150, 250);
+  --ginra-pink: rgb(240, 140, 195);
+}
+
+.theme-light .callout {
+  --ginra-red: rgb(205, 50, 55);
+  --ginra-orange: rgb(205, 105, 25);
+  --ginra-yellow: rgb(170, 130, 10);
+  --ginra-green: rgb(30, 145, 75);
+  --ginra-cyan: rgb(15, 135, 160);
+  --ginra-blue: rgb(40, 100, 215);
+  --ginra-purple: rgb(125, 70, 210);
+  --ginra-pink: rgb(200, 50, 130);
+}
+
+.callout {
+  --callout-default: var(--ginra-blue);
+  --callout-info: var(--ginra-blue);
+  --callout-todo: var(--ginra-blue);
+  --callout-summary: var(--ginra-cyan);
+  --callout-tip: var(--ginra-cyan);
+  --callout-important: var(--ginra-cyan);
+  --callout-success: var(--ginra-green);
+  --callout-question: var(--ginra-orange);
+  --callout-warning: var(--ginra-orange);
+  --callout-fail: var(--ginra-red);
+  --callout-error: var(--ginra-red);
+  --callout-bug: var(--ginra-red);
+  --callout-example: var(--ginra-purple);
+}
+
+/* ---------------------------------------------------------
+   Code colours in an IntelliJ-like style
+   --------------------------------------------------------- */
+.theme-dark:not(.ginra-no-code-colors) {
+  --code-background: #1e1f22;
+  --code-normal: #bcbec4;
+  --code-keyword: #cf8e6d;
+  --code-string: #6aab73;
+  --code-comment: #7a7e85;
+  --code-function: #56a8f5;
+  --code-value: #2aacb8;
+  --code-property: #c77dbb;
+  --code-tag: #d5b778;
+  --code-important: #b3ae60;
+  --code-operator: #bcbec4;
+  --code-punctuation: #bcbec4;
+}
+
+.theme-light:not(.ginra-no-code-colors) {
+  --code-background: #f7f8fa;
+  --code-normal: #080808;
+  --code-keyword: #0033b3;
+  --code-string: #067d17;
+  --code-comment: #8c8c8c;
+  --code-function: #00627a;
+  --code-value: #1750eb;
+  --code-property: #871094;
+  --code-tag: #0033b3;
+  --code-important: #9e880d;
+  --code-operator: #080808;
+  --code-punctuation: #080808;
+}
+
+/* =========================================================
+   6. TABLET & PHONE
+   ========================================================= */
+
+/* darker backdrop while a sidebar is open */
+body.is-mobile {
+  --background-modifier-cover: rgba(0, 0, 0, 0.65);
+  --ginra-pill-start: 28px;
+}
+
+body.is-mobile .workspace-drawer-backdrop {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+}
+
+/* a thin line under the tab bar, matching the sidebar header */
+body.is-mobile .workspace-tab-header-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ---------------------------------------------------------
+   Sidebars flush with the screen edge: full height, square
+   --------------------------------------------------------- */
+body.is-mobile .workspace-drawer {
+  --mobile-sidebar-radius: 0;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+body.is-mobile .workspace-drawer.mod-primary {
+  border-inline-end: 1px solid var(--background-modifier-border) !important;
+}
+
+body.is-mobile .workspace-drawer.mod-secondary {
+  border-inline-start: 1px solid var(--background-modifier-border) !important;
+}
+
+body.is-mobile .workspace-drawer-inner,
+body.is-mobile .workspace-drawer .workspace-drawer-active-tab-container,
+body.is-mobile .workspace-drawer .workspace-leaf,
+body.is-mobile .workspace-drawer .workspace-leaf-content {
+  border-radius: 0 !important;
+}
+
+/* no round Android tap highlight */
+body.is-mobile .workspace-drawer,
+body.is-mobile .workspace-drawer * {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* ---------------------------------------------------------
+   Tablet: sidebar header at the same height as the tab bar,
+   so the lines below both line up
+   --------------------------------------------------------- */
+body.is-tablet .workspace-drawer-inner {
+  padding-top: var(--safe-area-inset-top) !important;
+}
+
+body.is-tablet .workspace-drawer-tab-options {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--header-height);
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--background-modifier-border) !important;
+}
+
+body.is-tablet .workspace-drawer-tab-select {
+  height: 100% !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.is-tablet .workspace-drawer-tab-select .workspace-tab-header-inner {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--size-4-4) !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+body.is-tablet .workspace-drawer-tab-select:active .workspace-tab-header-inner {
+  background-color: var(--ginra-item-hover) !important;
+}
+
+body.is-tablet .workspace-drawer-tab-options-list {
+  padding: var(--header-height) 0 var(--size-4-2) !important;
+}
+
+/* ---------------------------------------------------------
+   Opened view list: flat, full width, accent stripe on the
+   active entry (the entries are tabs, so the tab pills are
+   switched off here)
+   --------------------------------------------------------- */
+body.is-mobile .workspace-drawer-tab-options-list {
+  border-radius: 0 !important;
+  background-color: var(--background-secondary) !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.is-mobile .workspace-drawer .workspace-tab-header {
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.is-mobile .workspace-drawer .workspace-tab-header .workspace-tab-header-inner {
+  margin: 0 !important;
+  padding: var(--size-4-2) var(--size-4-4) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+body.is-mobile .workspace-drawer-tab-options-list .workspace-tab-header.is-active:not(.workspace-drawer-tab-select) {
+  background-color: var(--ginra-item-active) !important;
+  box-shadow: inset 3px 0 0 var(--interactive-accent) !important;
+}
+
+/* ---------------------------------------------------------
+   Icon plugins (e.g. Iconize): keep their icon close to the
+   text and inside the highlight
+   --------------------------------------------------------- */
+body.is-mobile .nav-files-container .tree-item-self > :is(.iconize-icon, .iconic-icon):not(.tree-item-inner) {
+  margin-inline-end: 6px !important;
+  position: relative;
+  z-index: 1;
+}
