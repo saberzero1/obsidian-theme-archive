@@ -624,7 +624,7 @@
 | [Kami Reader](themes/kami-reader) | [kkenny0/obsidian-kami](https://github.com/kkenny0/obsidian-kami) | 15 | 0.4.0 | listed | [view](themes/kami-reader/screenshot.png) |
 | [Kanagawa](themes/kanagawa) | [sspaeti/obsidian_kanagawa](https://github.com/sspaeti/obsidian_kanagawa) | 11 | 4.0.1 | listed | [view](themes/kanagawa/screenshot.png) |
 | [Kanagawa Hokusai](themes/kanagawa-hokusai) | [k3-2o/kanagawa-hokusai](https://github.com/k3-2o/kanagawa-hokusai) | 3 | 1.0.0 | listed | [view](themes/kanagawa-hokusai/screenshot.png) |
-| [Kanagawa Nvim](themes/kanagawa-nvim) | [alcx224/Kanagawa-Nvim-for-Obsidian](https://github.com/alcx224/Kanagawa-Nvim-for-Obsidian) | 2 | 1.0.2 | listed | [view](themes/kanagawa-nvim/screenshot.webp) |
+| [Kanagawa Nvim](themes/kanagawa-nvim) | [alcx224/Kanagawa-Nvim-for-Obsidian](https://github.com/alcx224/Kanagawa-Nvim-for-Obsidian) | 2 | 1.0.2 | listed | [view](themes/kanagawa-nvim/screenshot.png) |
 | [Kanagawa Palette](themes/kanagawa-palette) | [kmkkiii/obsidian-kanagawa-theme](https://github.com/kmkkiii/obsidian-kanagawa-theme) | 1 | 1.0.0 | listed | [view](themes/kanagawa-palette/screenshot.png) |
 | [Kanagawa Paper](themes/kanagawa-paper) | [sspaeti/obsidian_kanagawa_paper](https://github.com/sspaeti/obsidian_kanagawa_paper) | 2 | 2.0.0 | listed | [view](themes/kanagawa-paper/screenshot.jpg) |
 | [Kanagawa Tide](themes/kanagawa-tide) | [inovector/obsidian-kanagawa-tide](https://github.com/inovector/obsidian-kanagawa-tide) | 2 | 1.0.1 | listed | [view](themes/kanagawa-tide/screenshot.webp) |

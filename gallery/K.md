@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/kanagawa-hokusai"><img src="../themes/kanagawa-hokusai/screenshot.png" alt="Kanagawa Hokusai" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-hokusai"><b>Kanagawa Hokusai</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/kanagawa-nvim"><img src="../themes/kanagawa-nvim/screenshot.webp" alt="Kanagawa Nvim" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-nvim"><b>Kanagawa Nvim</b></a></td>
+<td width="33%" valign="top"><a href="../themes/kanagawa-nvim"><img src="../themes/kanagawa-nvim/screenshot.png" alt="Kanagawa Nvim" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-nvim"><b>Kanagawa Nvim</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kanagawa-palette"><img src="../themes/kanagawa-palette/screenshot.png" alt="Kanagawa Palette" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-palette"><b>Kanagawa Palette</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kanagawa-paper"><img src="../themes/kanagawa-paper/screenshot.jpg" alt="Kanagawa Paper" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa-paper"><b>Kanagawa Paper</b></a></td>
 </tr>
