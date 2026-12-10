@@ -865,7 +865,7 @@
 | [OB Everforest](themes/ob-everforest) | [smoosex/ob-everforest](https://github.com/smoosex/ob-everforest) | 62 | 3.2.11 | listed | [view](themes/ob-everforest/screenshot.png) |
 | [ObOrange](themes/oborange) | [kkdove2011/ObOrange](https://github.com/kkdove2011/ObOrange) | 22 | 1.3.0 | listed | [view](themes/oborange/screenshot.png) |
 | [Oboro](themes/oboro) | [player-muteki/oboro](https://github.com/player-muteki/oboro) | 9 | 0.3.2 | listed | [view](themes/oboro/screenshot.png) |
-| [OBRA](themes/obra) | [switchblade34/Oxford-Brookes-Racing-Autonomous-Obsidian-Theme](https://github.com/switchblade34/Oxford-Brookes-Racing-Autonomous-Obsidian-Theme) | 1 | 1.0.0 | listed | [view](themes/obra/screenshot.webp) |
+| [OBRA](themes/obra) | [switchblade34/Oxford-Brookes-Racing-Autonomous-Obsidian-Theme](https://github.com/switchblade34/Oxford-Brookes-Racing-Autonomous-Obsidian-Theme) | 1 | 1.0.0 | listed | [view](themes/obra/screenshot.png) |
 | [Obsdn-Dark-Rmx](themes/obsdn-dark-rmx) | [cannibalox/Obsdn-dark-rmx](https://github.com/cannibalox/Obsdn-dark-rmx) | 19 | v202008071640 | listed | [view](themes/obsdn-dark-rmx/screenshot.png) |
 | [Obsiddy-In Terminal](themes/obsiddy-in-terminal) | [leonjacobs-collab/obsidian-terminal-theme](https://github.com/leonjacobs-collab/obsidian-terminal-theme) | 1 | 1.0.0 | listed | [view](themes/obsiddy-in-terminal/screenshot.png) |
 | [Obsidian Boom](themes/obsidian-boom) | [sainadhx/obsidian-boom](https://github.com/sainadhx/obsidian-boom) | 4 | 0.0.0 | listed | [view](themes/obsidian-boom/screenshot.png) |

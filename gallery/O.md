@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/oboro"><img src="../themes/oboro/screenshot.png" alt="Oboro" width="100%" loading="lazy"></a><br><a href="../themes/oboro"><b>Oboro</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/obra"><img src="../themes/obra/screenshot.webp" alt="OBRA" width="100%" loading="lazy"></a><br><a href="../themes/obra"><b>OBRA</b></a></td>
+<td width="33%" valign="top"><a href="../themes/obra"><img src="../themes/obra/screenshot.png" alt="OBRA" width="100%" loading="lazy"></a><br><a href="../themes/obra"><b>OBRA</b></a></td>
 <td width="33%" valign="top"><a href="../themes/obsdn-dark-rmx"><img src="../themes/obsdn-dark-rmx/screenshot.png" alt="Obsdn-Dark-Rmx" width="100%" loading="lazy"></a><br><a href="../themes/obsdn-dark-rmx"><b>Obsdn-Dark-Rmx</b></a></td>
 <td width="33%" valign="top"><a href="../themes/obsiddy-in-terminal"><img src="../themes/obsiddy-in-terminal/screenshot.png" alt="Obsiddy-In Terminal" width="100%" loading="lazy"></a><br><a href="../themes/obsiddy-in-terminal"><b>Obsiddy-In Terminal</b></a></td>
 </tr>
