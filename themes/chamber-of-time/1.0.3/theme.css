@@ -1,0 +1,1269 @@
+/* ============================================================================
+   NEXUS 0.5.2 — AMOLED ARCHIVE TEMPLE
+   Original Obsidian theme stylesheet.
+   Design synthesis: configurable CRT/terminal atmosphere + Greek architectural
+   framing + a restrained industrial archive interface.
+   ============================================================================ */
+
+/* ------------------------------ CORE PALETTE ------------------------------- */
+:where(body) {
+  color-scheme: dark;
+  --nexus-black: #000000;
+  --nexus-panel: #050609;
+  --nexus-panel-2: #090c12;
+  --nexus-panel-3: #0d1119;
+  --nexus-raised: #111722;
+  --nexus-line: #202735;
+  --nexus-line-soft: #151b25;
+  --nexus-text: #e2e7f1;
+  --nexus-muted: #939cad;
+  --nexus-faint: #596477;
+  --nexus-violet: #b6a0ff;
+  --nexus-cyan: #80e5f2;
+  --nexus-amber: #e5bd79;
+  --nexus-ice: #d6e5ef;
+  --nexus-accent: var(--nexus-violet);
+  --nexus-accent-rgb: 182, 160, 255;
+  --nexus-accent-soft: rgba(var(--nexus-accent-rgb), .12);
+  --nexus-accent-wash: rgba(var(--nexus-accent-rgb), .055);
+  --nexus-on-accent: #080711;
+  --nexus-font-ui: Inter, "Segoe UI", system-ui, sans-serif;
+  --nexus-font-text: Inter, "Segoe UI", system-ui, sans-serif;
+  --nexus-font-code: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  --nexus-column-width: 58;
+  --nexus-column-opacity: .78;
+  --nexus-column-detail: 1;
+  --nexus-column-gap: 34;
+  /* Unit-bearing values avoid CSS calc() multiplication in the critical scan path. */
+  --nexus-radar-speed: 13s;
+  --nexus-radar-intensity: .62;
+  --nexus-radar-trail: 144px;
+  --nexus-radar-glitch-interval: 9s;
+  --nexus-radar-glitch-dip: .12;
+  --nexus-radar-color: var(--nexus-cyan);
+  --nexus-radar-fade-72: rgba(128, 229, 242, .58);
+  --nexus-radar-fade-16: rgba(128, 229, 242, .15);
+  --nexus-radar-glow: rgba(128, 229, 242, .32);
+  --nexus-focus-dim: .34;
+  --nexus-line-height: 1.68;
+  --nexus-reading-width: 920;
+  --nexus-panel-radius: 5;
+  --nexus-motion-speed: 220ms;
+  --nexus-motion-ease: cubic-bezier(.2, .72, .2, 1);
+}
+
+@supports (color: color-mix(in srgb, white 50%, transparent)) {
+  :where(body) {
+    --nexus-radar-fade-72: color-mix(in srgb, var(--nexus-radar-color) 72%, transparent);
+    --nexus-radar-fade-16: color-mix(in srgb, var(--nexus-radar-color) 16%, transparent);
+    --nexus-radar-glow: color-mix(in srgb, var(--nexus-radar-color) 62%, transparent);
+  }
+}
+
+body.theme-dark,
+body.theme-light {
+  --color-base-00: #000000;
+  --color-base-05: #030406;
+  --color-base-10: #07090d;
+  --color-base-20: #0a0d13;
+  --color-base-25: #10151e;
+  --color-base-30: #161d29;
+  --color-base-35: #202938;
+  --color-base-40: #344052;
+  --color-base-50: #596477;
+  --color-base-60: #7b879b;
+  --color-base-70: #aeb8c8;
+  --color-base-100: #e2e7f1;
+
+  --background-primary: var(--nexus-black);
+  --background-primary-alt: var(--nexus-panel);
+  --background-secondary: var(--nexus-panel-2);
+  --background-secondary-alt: var(--nexus-panel-3);
+  --background-modifier-hover: rgba(182, 160, 255, .075);
+  --background-modifier-active-hover: rgba(182, 160, 255, .12);
+  --background-modifier-border: var(--nexus-line);
+  --background-modifier-border-hover: #39465b;
+  --background-modifier-form-field: #080b11;
+  --background-modifier-form-field-highlighted: #111827;
+  --background-modifier-box-shadow: rgba(0, 0, 0, .75);
+
+  --text-normal: var(--nexus-text);
+  --text-muted: var(--nexus-muted);
+  --text-faint: var(--nexus-faint);
+  --text-on-accent: var(--nexus-on-accent);
+  --text-accent: var(--nexus-accent);
+  --text-accent-hover: #d9ceff;
+  --text-selection: rgba(var(--nexus-accent-rgb), .26);
+  --text-highlight-bg: rgba(128, 229, 242, .18);
+
+  --interactive-normal: #0d121b;
+  --interactive-hover: #151d2a;
+  --interactive-accent: var(--nexus-accent);
+  --interactive-accent-hover: #d0c2ff;
+  --interactive-success: #8bd8bd;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(147, 156, 173, .2);
+  --scrollbar-active-thumb-bg: var(--nexus-accent);
+
+  --titlebar-background: #000000;
+  --titlebar-background-focused: #000000;
+  --tab-text-color: #818da2;
+  --tab-text-color-focused: #c3cada;
+  --tab-text-color-focused-active: var(--nexus-accent);
+  --tab-text-color-focused-active-current: var(--nexus-text);
+  --nav-item-color: #9aa5b7;
+  --nav-item-color-hover: #f0f3fa;
+  --nav-item-color-active: var(--nexus-accent);
+  --nav-item-background-active: rgba(var(--nexus-accent-rgb), .1);
+
+  --graph-line: #283244;
+  --graph-node: #8290a8;
+  --graph-node-focused: var(--nexus-accent);
+  --graph-node-tag: var(--nexus-cyan);
+  --graph-node-attachment: #b0b9cb;
+  --graph-node-unresolved: #4b566a;
+
+  --hr-color: #303949;
+  --blockquote-border-color: var(--nexus-accent);
+  --blockquote-color: #aab4c5;
+  --list-marker-color: var(--nexus-cyan);
+  --checkbox-color: var(--nexus-accent);
+  --checkbox-color-hover: var(--nexus-cyan);
+  --checkbox-marker-color: #000000;
+  --tag-color: #c7cde0;
+  --tag-color-hover: #ffffff;
+  --tag-background: rgba(var(--nexus-accent-rgb), .11);
+  --tag-background-hover: rgba(var(--nexus-accent-rgb), .2);
+  --tag-border-color: rgba(var(--nexus-accent-rgb), .25);
+
+  --h1-color: #f0ecff;
+  --h2-color: #d8d0ff;
+  --h3-color: var(--nexus-accent);
+  --h4-color: var(--nexus-cyan);
+  --h5-color: #b6c3d6;
+  --h6-color: var(--nexus-muted);
+  --inline-title-color: #f0ecff;
+  --bold-color: #f1f3f8;
+  --italic-color: #c9c1e7;
+
+  --code-background: #080b11;
+  --code-normal: #d7e0ed;
+  --code-comment: #758198;
+  --code-function: #a8c6ff;
+  --code-keyword: var(--nexus-accent);
+  --code-operator: #a9b3c5;
+  --code-property: var(--nexus-cyan);
+  --code-punctuation: #8a96aa;
+  --code-string: #a5d7c5;
+  --code-tag: #f0a7bd;
+  --code-value: #e6c58d;
+  --code-important: #ff9eaf;
+
+  --callout-default: var(--nexus-accent);
+  --callout-info: var(--nexus-cyan);
+  --callout-todo: var(--nexus-cyan);
+  --callout-tip: #9fdbbd;
+  --callout-success: #8bd8bd;
+  --callout-question: #c6b5ff;
+  --callout-warning: #e5bd79;
+  --callout-fail: #ee9aab;
+  --callout-error: #ee9aab;
+  --callout-bug: #ee9aab;
+  --callout-example: #b9a5e9;
+  --callout-quote: #95a2b7;
+
+  --font-interface-theme: var(--nexus-font-ui);
+  --font-text-theme: var(--nexus-font-text);
+  --font-monospace-theme: var(--nexus-font-code);
+  --line-height-normal: var(--nexus-line-height);
+  --line-height-tight: 1.35;
+  --radius-s: 3px;
+  --radius-m: calc(var(--nexus-panel-radius) * 1px);
+  --radius-l: 8px;
+  --input-radius: 3px;
+  --button-radius: 3px;
+  --checkbox-radius: 2px;
+  --tab-radius: 4px;
+  --divider-color: var(--nexus-line);
+  --divider-width: 1px;
+  --icon-color: #8f9bb0;
+  --icon-color-hover: var(--nexus-text);
+  --icon-color-active: var(--nexus-accent);
+}
+
+/* Accent presets exposed through Style Settings. */
+body.nexus-accent-cyan { --nexus-accent: var(--nexus-cyan); --nexus-accent-rgb: 128, 229, 242; --nexus-on-accent: #031013; }
+body.nexus-accent-violet { --nexus-accent: var(--nexus-violet); --nexus-accent-rgb: 182, 160, 255; --nexus-on-accent: #080711; }
+body.nexus-accent-amber { --nexus-accent: var(--nexus-amber); --nexus-accent-rgb: 229, 189, 121; --nexus-on-accent: #120d04; }
+body.nexus-accent-ice { --nexus-accent: var(--nexus-ice); --nexus-accent-rgb: 214, 229, 239; --nexus-on-accent: #080b0d; }
+body.nexus-radar-violet { --nexus-radar-color: var(--nexus-violet); }
+body.nexus-radar-cyan { --nexus-radar-color: var(--nexus-cyan); }
+body.nexus-radar-white { --nexus-radar-color: #eef6ff; }
+
+/* -------------------------- WORKSPACE / PANELS ----------------------------- */
+.workspace,
+.workspace-split,
+.workspace-leaf,
+.workspace-leaf-content,
+.workspace-tabs,
+.workspace-tab-container,
+.workspace-sidedock-vault-profile,
+.workspace-ribbon,
+.workspace-drawer,
+.workspace-drawer-inner,
+.horizontal-main-container,
+.vertical-tab-content,
+.modal,
+.prompt,
+.menu {
+  background-color: var(--nexus-black);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background: linear-gradient(180deg, #05070b 0%, #020305 100%);
+}
+
+.workspace-ribbon {
+  border-right: 1px solid var(--nexus-line-soft);
+  box-shadow: 1px 0 18px rgba(0, 0, 0, .45);
+}
+.workspace-ribbon.mod-left .side-dock-ribbon-action,
+.workspace-ribbon.mod-right .side-dock-ribbon-action {
+  color: #737f94;
+  transition: color var(--nexus-motion-speed) var(--nexus-motion-ease), transform var(--nexus-motion-speed) var(--nexus-motion-ease);
+}
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  color: var(--nexus-accent);
+  transform: translateY(-1px);
+}
+
+.workspace-split.mod-root {
+  background: #000;
+  border-left: 1px solid #0c1018;
+}
+.workspace-leaf,
+.workspace-leaf-content {
+  min-width: 0;
+}
+.workspace-leaf-content {
+  background-color: #000;
+}
+.workspace-leaf-resize-handle,
+.workspace-split .workspace-leaf-resize-handle {
+  background: #171d28;
+}
+
+.titlebar,
+.titlebar-inner,
+.titlebar-text,
+.view-header,
+.nav-header {
+  background: #000;
+  color: var(--nexus-muted);
+}
+.titlebar {
+  border-bottom: 1px solid #141a24;
+}
+.view-header {
+  min-height: 38px;
+  border-bottom: 1px solid var(--nexus-line-soft);
+  position: relative;
+}
+.workspace-split.mod-root .view-header::after,
+.nav-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  pointer-events: none;
+  opacity: .48;
+  background: repeating-linear-gradient(90deg,
+    var(--nexus-accent) 0 7px, transparent 7px 10px,
+    var(--nexus-cyan) 10px 12px, transparent 12px 18px);
+}
+
+.workspace-tab-header-container {
+  background: #000;
+  border-bottom: 1px solid var(--nexus-line);
+}
+.workspace-tab-header {
+  position: relative;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  color: #7d899d;
+  transition: transform 190ms cubic-bezier(.34, 1.3, .64, 1), color 180ms ease,
+    background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.workspace-tab-header:not(.is-active):hover {
+  color: var(--nexus-text);
+  background: #090d14;
+  transform: translateY(-2px);
+}
+.workspace-tab-header.is-active {
+  color: var(--nexus-text);
+  background: linear-gradient(180deg, #12101d 0%, #06070c 100%);
+  border-color: rgba(var(--nexus-accent-rgb), .36);
+  box-shadow: inset 0 2px 0 var(--nexus-accent), 0 -5px 18px rgba(var(--nexus-accent-rgb), .045);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--nexus-accent);
+}
+.workspace-tab-header-inner-title,
+.view-header-title,
+.nav-folder-title-content {
+  letter-spacing: .045em;
+}
+.workspace-tab-header-inner-close-button,
+.workspace-tab-header-status-icon {
+  color: #758198;
+}
+
+.status-bar {
+  border: 1px solid var(--nexus-line);
+  border-bottom: 0;
+  border-right: 0;
+  background: rgba(4, 6, 10, .96);
+  color: #8a96aa;
+  font-family: var(--nexus-font-code);
+  font-size: 10px;
+  letter-spacing: .035em;
+}
+.status-bar-item:hover { color: var(--nexus-accent); }
+
+/* ------------------------------ CONTROLS ----------------------------------- */
+.clickable-icon,
+button,
+input,
+textarea,
+select,
+.dropdown {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+.clickable-icon { color: #8793a7; }
+.clickable-icon:hover,
+.clickable-icon.is-active { color: var(--nexus-accent); background: var(--nexus-accent-wash); }
+button,
+.button,
+.mod-cta {
+  border: 1px solid rgba(var(--nexus-accent-rgb), .36);
+  border-radius: 3px;
+  background: rgba(var(--nexus-accent-rgb), .1);
+  color: var(--nexus-text);
+}
+button:hover,
+.button:hover,
+.mod-cta:hover {
+  border-color: var(--nexus-accent);
+  background: rgba(var(--nexus-accent-rgb), .18);
+  color: #fff;
+}
+input,
+textarea,
+select,
+.dropdown {
+  border: 1px solid #252e3d;
+  border-radius: 3px;
+  background: #05080d;
+  color: var(--nexus-text);
+}
+input:focus,
+textarea:focus,
+select:focus,
+.dropdown:focus,
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--nexus-accent);
+  box-shadow: 0 0 0 2px rgba(var(--nexus-accent-rgb), .12);
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder { color: #586477; }
+
+.checkbox-container input[type="checkbox"],
+input[type="checkbox"] {
+  accent-color: var(--nexus-accent);
+}
+.checkbox-container.is-enabled,
+input[type="checkbox"]:checked { color: var(--nexus-accent); }
+
+/* ---------------------------- REGISTRY EXPLORER ---------------------------- */
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-file-title-content,
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title-content {
+  text-transform: uppercase;
+  letter-spacing: .065em;
+  font-family: var(--nexus-font-code);
+  font-size: .83em;
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-file-title,
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title {
+  min-height: 2em;
+  align-items: center;
+  border-radius: 2px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  transition: transform 180ms cubic-bezier(.34, 1.3, .64, 1), background-color 150ms ease,
+    color 150ms ease, box-shadow 180ms ease;
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title {
+  background: #0b1018;
+  border: 1px solid #182131;
+  margin-block: 3px;
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title-content {
+  color: #bbc5d5;
+  font-weight: 700;
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active {
+  background: linear-gradient(90deg, rgba(var(--nexus-accent-rgb), .16), rgba(var(--nexus-accent-rgb), .035));
+  background-image: linear-gradient(to right, var(--nexus-accent) 0 2px, transparent 2px),
+    linear-gradient(90deg, rgba(var(--nexus-accent-rgb), .16), rgba(var(--nexus-accent-rgb), .035));
+  color: #fff;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(var(--nexus-accent-rgb), .16);
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline: 5px 8px;
+  border-radius: 50%;
+  background: var(--nexus-accent);
+  box-shadow: 0 0 7px rgba(var(--nexus-accent-rgb), .8);
+  vertical-align: middle;
+}
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-file-title:not(.is-active):hover,
+body.nexus-registry .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title:hover {
+  background-color: rgba(var(--nexus-accent-rgb), .1);
+  color: #fff;
+}
+body.nexus-registry:not(.is-mobile) .workspace-leaf-content[data-type="file-explorer"] :is(.nav-file-title, .nav-folder-title):hover {
+  transform: translateX(2px);
+}
+
+.nav-folder-collapse-indicator,
+.tree-item-flair { color: #718097; }
+.nav-indentation-guide { border-color: rgba(var(--nexus-accent-rgb), .14); }
+.nav-file-tag { color: var(--nexus-cyan); font-family: var(--nexus-font-code); font-size: 9px; }
+
+/* -------------------------------- SEARCH ----------------------------------- */
+.search-result-file-title,
+.search-result-file-title .tree-item-inner {
+  color: var(--nexus-accent);
+  font-family: var(--nexus-font-code);
+  font-size: .86em;
+  letter-spacing: .035em;
+}
+.search-result-count,
+.search-results-info { color: var(--nexus-muted); font-family: var(--nexus-font-code); font-size: .82em; }
+.search-result-file-match {
+  margin-block: 5px;
+  padding: 7px 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: #070a10;
+  color: #9ca8bb;
+}
+.search-result-file-match:hover {
+  border-left-color: var(--nexus-accent);
+  background: #0d121b;
+  color: var(--nexus-text);
+}
+.search-result-file-matched-text {
+  background: rgba(var(--nexus-accent-rgb), .25);
+  color: #fff;
+  border-radius: 2px;
+}
+
+/* ------------------------------- EDITOR ------------------------------------- */
+.workspace-leaf-content[data-type="markdown"] {
+  container: nexus-pane / inline-size;
+}
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  background: #000;
+}
+body.theme-dark .markdown-source-view,
+body.theme-dark .markdown-reading-view,
+body.theme-dark .markdown-preview-view,
+body.theme-dark .markdown-source-view.mod-cm6,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-editor,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-scroller {
+  background: transparent;
+}
+.markdown-source-view.mod-cm6,
+.markdown-preview-view {
+  color: var(--nexus-text);
+  position: relative;
+  z-index: 1;
+}
+.markdown-source-view.mod-cm6 .cm-editor {
+  color: var(--nexus-text);
+  font-family: var(--nexus-font-text);
+  line-height: var(--nexus-line-height);
+}
+.markdown-source-view.mod-cm6 .cm-scroller { line-height: var(--nexus-line-height); }
+.markdown-source-view.mod-cm6 .cm-gutters {
+  background: transparent;
+  border-right: 1px solid #141b27;
+  color: #556176;
+}
+.markdown-source-view.mod-cm6 .cm-activeLineGutter {
+  color: var(--nexus-accent);
+  background: rgba(var(--nexus-accent-rgb), .055);
+}
+.markdown-source-view.mod-cm6 .cm-activeLine {
+  background: rgba(var(--nexus-accent-rgb), .035);
+}
+.markdown-source-view.mod-cm6 .cm-cursor,
+.markdown-source-view.mod-cm6 .cm-cursor-primary {
+  border-left-color: var(--nexus-accent);
+}
+body.theme-dark .markdown-source-view.mod-cm6 .cm-selectionBackground,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content ::selection {
+  background: rgba(var(--nexus-accent-rgb), .25);
+}
+
+/* Optional readable-width rail for the rendered editor surface. */
+body.nexus-readable-width .markdown-preview-sizer {
+  max-width: calc(var(--nexus-reading-width) * 1px);
+  margin-inline: auto;
+}
+body.nexus-readable-width .markdown-source-view.mod-cm6 .cm-contentContainer {
+  max-width: calc(var(--nexus-reading-width) * 1px);
+  margin-inline: auto;
+}
+
+/* --------------------------- STOA-STYLE COLUMNS ---------------------------- */
+/* Independent pseudo-elements keep pillar opacity separate from note text.
+   Cap + base are custom SVGs; the shaft is layered CSS fluting. */
+body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content {
+  padding-inline: calc(var(--nexus-column-width) * 1px + var(--nexus-column-gap) * 1px);
+}
+body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: calc(var(--nexus-column-width) * 1px);
+  z-index: 0;
+  opacity: var(--nexus-column-opacity);
+  pointer-events: none;
+  background-image:
+    var(--nexus-column-capital),
+    var(--nexus-column-base),
+    linear-gradient(90deg, #080b12 0%, #34394d 14%, #171c2b 31%, #596076 48%, #171c2b 66%, #30364a 84%, #070a10 100%),
+    repeating-linear-gradient(90deg,
+      rgba(4, 6, 11, .95) 0 2px,
+      rgba(165, 173, 202, .52) 3px,
+      rgba(45, 51, 72, .82) 5px,
+      rgba(5, 7, 12, .96) 7px,
+      rgba(140, 148, 177, .35) 8px,
+      rgba(6, 8, 14, .94) 11px);
+  background-position: center top, center bottom, center, center 52px;
+  background-size: 100% 52px, 100% 38px, 82% calc(100% - 90px), 72% calc(100% - 100px);
+  background-repeat: no-repeat;
+  filter: saturate(.7) drop-shadow(0 0 8px rgba(128, 229, 242, .055));
+  transition: opacity 180ms ease, width 180ms ease;
+}
+body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::before { left: 8px; }
+body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::after { right: 8px; }
+body.nexus-columns.nexus-column-plain .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+body.nexus-columns.nexus-column-plain .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+  background-image:
+    var(--nexus-column-capital), var(--nexus-column-base),
+    linear-gradient(90deg, #080b12, #30364a 20%, #151a28 50%, #30364a 80%, #080b12);
+  background-size: 100% 52px, 100% 38px, 82% calc(100% - 90px);
+}
+
+/* The ornament is encoded locally, so columns work offline and need no image files. */
+body {
+  --nexus-column-capital: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23bbc5df'/%3E%3Cstop offset='.42' stop-color='%235d647f'/%3E%3Cstop offset='1' stop-color='%23131622'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 2H62V8H2Z' fill='url(%23c)' stroke='%237f88a4'/%3E%3Cpath d='M5 9H59V14H5Z' fill='url(%23c)' stroke='%233c4359'/%3E%3Cpath d='M9 15H55V21H9Z' fill='url(%23c)' stroke='%23828aa6'/%3E%3Cpath d='M12 21H52V43H12Z' fill='url(%23c)' stroke='%233c4359'/%3E%3Cpath d='M12 22C3 22 3 39 12 39M52 22C61 22 61 39 52 39' fill='none' stroke='%23b0bad4' stroke-width='3'/%3E%3Ccircle cx='12' cy='30' r='5' fill='none' stroke='%2399a4c0' stroke-width='1.5'/%3E%3Ccircle cx='52' cy='30' r='5' fill='none' stroke='%2399a4c0' stroke-width='1.5'/%3E%3Cpath d='M8 43H56V48H8Z' fill='url(%23c)' stroke='%234b536b'/%3E%3Cpath d='M3 49H61V52H3Z' fill='%23262c40' stroke='%23828ba6'/%3E%3C/svg%3E");
+  --nexus-column-base: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 38'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%234a5068'/%3E%3Cstop offset='.45' stop-color='%239aa4c0'/%3E%3Cstop offset='1' stop-color='%23131723'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 1H51V7H13Z' fill='url(%23b)' stroke='%239aa4c0'/%3E%3Cpath d='M8 8H56V16H8Z' fill='url(%23b)' stroke='%235c647f'/%3E%3Cpath d='M4 17H60V25H4Z' fill='url(%23b)' stroke='%238d97b4'/%3E%3Cpath d='M1 26H63V35H1Z' fill='%23252b3e' stroke='%23828ba6'/%3E%3Cpath d='M5 28H59M5 32H59' stroke='%23bbc5df' opacity='.45'/%3E%3C/svg%3E");
+}
+
+@container nexus-pane (max-width: 760px) {
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content { padding-inline: 12px; }
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::after { display: none; }
+}
+@media (max-width: 760px) {
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content { padding-inline: 12px; }
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+  body.nexus-columns .workspace-leaf-content[data-type="markdown"] > .view-content::after { display: none; }
+}
+
+/* -------------------------- RADAR / CRT EFFECTS ---------------------------- */
+@keyframes nexus-radar-sweep {
+  from { top: -300px; }
+  to { top: 100%; }
+}
+@keyframes nexus-radar-flicker {
+  0%, 58%, 73%, 100% { opacity: var(--nexus-radar-intensity); }
+  59%, 61%, 64%, 67%, 70% { opacity: var(--nexus-radar-glitch-dip); }
+  60%, 63%, 66%, 69%, 72% { opacity: var(--nexus-radar-intensity); }
+}
+@keyframes nexus-note-poweron {
+  0% { opacity: .08; filter: brightness(2.1) contrast(1.25); transform: scaleY(.012); transform-origin: center; }
+  13% { opacity: 1; transform: scaleY(.025); }
+  47% { filter: brightness(1.28); transform: scaleY(1.012); }
+  68% { filter: brightness(.94); transform: scaleY(.999); }
+  100% { opacity: 1; filter: none; transform: scaleY(1); }
+}
+@keyframes nexus-boot-flash {
+  0% { opacity: 0; transform: scaleY(.02); filter: blur(0); }
+  7% { opacity: .9; transform: scaleY(.08); filter: blur(1px); }
+  23% { opacity: .55; transform: scaleY(32); filter: blur(8px); }
+  56% { opacity: .15; transform: scaleY(90); filter: blur(20px); }
+  100% { opacity: 0; transform: scaleY(150); filter: blur(30px); }
+}
+@keyframes nexus-glow-breathe {
+  0%, 100% { opacity: .48; }
+  50% { opacity: .9; }
+}
+@keyframes nexus-caret-blink {
+  0%, 48% { opacity: .92; }
+  50%, 100% { opacity: .2; }
+}
+@keyframes nexus-active-sweep {
+  from { background-position: 190% 0; }
+  to { background-position: -190% 0; }
+}
+
+/* Single horizontal radar beam, clipped to the actual editor surface.
+   The former overlay was attached to .markdown-source-view.mod-cm6; CodeMirror paints
+   its own editor/scroller layers above that wrapper on some Obsidian builds. Putting
+   the overlay on .cm-editor makes it a sibling above the text layer, while the preview
+   gets the same treatment in reading mode. No sidebar, tab or settings pane is targeted. */
+body.nexus-radar .markdown-source-view.mod-cm6 .cm-editor,
+body.nexus-radar .markdown-preview-view {
+  position: relative;
+  isolation: isolate;
+}
+body.nexus-radar .markdown-source-view.mod-cm6 .cm-editor::after,
+body.nexus-radar .markdown-preview-view::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -300px; /* clears the largest configurable trail (280px) without calc() multiplication */
+  height: var(--nexus-radar-trail);
+  z-index: 999;
+  display: block;
+  pointer-events: none;
+  opacity: var(--nexus-radar-intensity);
+  background: linear-gradient(180deg,
+    rgba(255,255,255,.96) 0,
+    var(--nexus-radar-fade-72) 1px,
+    var(--nexus-radar-fade-16) 3px,
+    transparent 100%);
+  box-shadow: 0 -1px 8px var(--nexus-radar-glow);
+  mix-blend-mode: screen;
+  animation: nexus-radar-sweep var(--nexus-radar-speed) linear infinite,
+    nexus-radar-flicker var(--nexus-radar-glitch-interval) steps(1, end) infinite;
+  will-change: top, opacity;
+}
+
+/* Fixed phosphor texture is separate from the moving beam. */
+body.theme-dark.nexus-crt-lines:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-scroller,
+body.theme-dark.nexus-crt-lines:not(.is-mobile) .markdown-preview-view {
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px);
+  background-attachment: local;
+}
+body.nexus-vignette:not(.is-mobile) .markdown-source-view.mod-cm6,
+body.nexus-vignette:not(.is-mobile) .markdown-preview-view {
+  box-shadow: inset 0 0 90px rgba(0,0,0,.42);
+}
+body.nexus-phosphor .markdown-source-view.mod-cm6 .cm-content,
+body.nexus-phosphor .markdown-preview-view {
+  text-shadow: 0 0 7px rgba(var(--nexus-accent-rgb), .13);
+}
+body.nexus-note-poweron:not(.is-mobile) .markdown-source-view.mod-cm6,
+body.nexus-note-poweron:not(.is-mobile) .markdown-preview-view {
+  animation: nexus-note-poweron 760ms cubic-bezier(.18,.72,.16,1) both;
+}
+body.nexus-boot-sequence:not(.is-mobile) .horizontal-main-container::after {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 50%;
+  height: 2px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  background: #f1f6ff;
+  box-shadow: 0 0 18px 3px rgba(255,255,255,.55), 0 0 70px 18px rgba(var(--nexus-accent-rgb), .5);
+  transform-origin: center;
+  animation: nexus-boot-flash 920ms cubic-bezier(.16,.78,.18,1) both;
+}
+body.nexus-glow-pulse:not(.is-mobile)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  border: 1px solid rgba(var(--nexus-accent-rgb), .13);
+  box-shadow: inset 0 0 34px rgba(var(--nexus-accent-rgb), .035), 0 0 28px rgba(var(--nexus-accent-rgb), .035);
+  animation: nexus-glow-breathe 7s ease-in-out infinite;
+}
+body.nexus-active-sweep .markdown-source-view.mod-cm6 .cm-line.cm-active {
+  background-image: linear-gradient(90deg, transparent 12%, rgba(var(--nexus-accent-rgb), .09) 50%, transparent 88%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: nexus-active-sweep 3.8s linear infinite;
+}
+body.nexus-focus-line .markdown-source-view.mod-cm6 .cm-line {
+  opacity: var(--nexus-focus-dim);
+  transition: opacity 180ms ease;
+}
+body.nexus-focus-line .markdown-source-view.mod-cm6 .cm-line.cm-active {
+  opacity: 1;
+  position: relative;
+}
+body.nexus-focus-line .markdown-source-view.mod-cm6 .cm-line.cm-active::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--nexus-accent);
+  box-shadow: 0 0 8px rgba(var(--nexus-accent-rgb), .48);
+}
+body.nexus-block-caret .markdown-source-view.mod-cm6 .cm-cursor,
+body.nexus-block-caret .markdown-source-view.mod-cm6 .cm-cursor-primary {
+  width: .72em;
+  border: 0;
+  background: var(--nexus-accent);
+  opacity: .72;
+  animation: nexus-caret-blink 1.05s steps(1,end) infinite;
+}
+body.nexus-block-caret .markdown-source-view.mod-cm6 .cm-content { caret-shape: block; }
+
+/* ----------------------------- TYPOGRAPHY ---------------------------------- */
+.inline-title,
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  color: var(--nexus-text);
+  font-weight: 650;
+  letter-spacing: .065em;
+}
+.inline-title,
+.markdown-rendered h1 {
+  text-align: center;
+  text-transform: uppercase;
+  font-variant: small-caps;
+}
+.inline-title::after {
+  content: "";
+  display: block;
+  width: 108px;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, var(--nexus-accent), var(--nexus-cyan), transparent);
+  box-shadow: 0 0 10px rgba(var(--nexus-accent-rgb), .28);
+}
+.markdown-rendered h1 {
+  padding-bottom: .38em;
+  border-bottom: 1px solid #2d3445;
+  box-shadow: 0 1px 0 rgba(var(--nexus-accent-rgb), .08);
+}
+.markdown-rendered h2 {
+  color: var(--nexus-accent);
+  font-variant: small-caps;
+  letter-spacing: .045em;
+  border-bottom: 1px solid #222a38;
+  padding-bottom: .18em;
+}
+.markdown-rendered h2::before { content: "// "; color: var(--nexus-cyan); font-family: var(--nexus-font-code); font-size: .72em; }
+.markdown-rendered h3 { color: var(--nexus-cyan); }
+.markdown-rendered h3::before { content: "§ "; color: var(--nexus-accent); }
+.markdown-rendered h4,
+.markdown-rendered h5 { color: #c6d0e1; }
+.markdown-rendered h6 { color: var(--nexus-muted); text-transform: uppercase; letter-spacing: .09em; }
+
+.markdown-rendered a,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url { color: var(--nexus-cyan); }
+.markdown-rendered a:hover { color: #d3f8ff; text-shadow: 0 0 8px rgba(128,229,242,.2); }
+.markdown-rendered strong { color: #f0f2fa; }
+.markdown-rendered em { color: #c8c0e8; }
+.markdown-rendered mark { background: rgba(var(--nexus-accent-rgb), .22); }
+
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #394255 18%, var(--nexus-accent) 50%, #394255 82%, transparent);
+  opacity: .75;
+}
+.markdown-rendered blockquote {
+  position: relative;
+  padding: .7em 1.25em;
+  border: 1px solid rgba(var(--nexus-accent-rgb), .26);
+  border-left: 3px solid var(--nexus-accent);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(var(--nexus-accent-rgb), .075), transparent 78%);
+  color: #aeb8ca;
+}
+.markdown-rendered blockquote p { margin-block: .35em; }
+
+/* ------------------------- MARKDOWN COMPONENTS ----------------------------- */
+.markdown-rendered ul > li::marker,
+.markdown-rendered ol > li::marker { color: var(--nexus-cyan); }
+.markdown-rendered input[type="checkbox"] {
+  accent-color: var(--nexus-accent);
+  border-radius: 2px;
+}
+.markdown-rendered input[type="checkbox"]:checked { filter: drop-shadow(0 0 4px rgba(var(--nexus-accent-rgb), .35)); }
+.markdown-rendered .task-list-item.is-checked { color: #79869a; }
+
+.markdown-rendered a.tag,
+a.tag {
+  padding: .12em .48em;
+  border: 1px solid rgba(var(--nexus-accent-rgb), .24);
+  border-radius: 2px;
+  background: rgba(var(--nexus-accent-rgb), .085);
+  color: #c9c0f0;
+  font-family: var(--nexus-font-code);
+  font-size: .82em;
+  text-decoration: none;
+}
+.markdown-rendered a.tag:hover,
+a.tag:hover {
+  border-color: var(--nexus-accent);
+  background: rgba(var(--nexus-accent-rgb), .15);
+  color: #fff;
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  border: 1px solid #232c3a;
+  border-left: 2px solid rgba(var(--nexus-accent-rgb), .62);
+  border-radius: 3px;
+  background: #05080d;
+}
+.markdown-rendered pre {
+  padding: 14px 16px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,.35);
+}
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: #d5c9ff;
+  background: rgba(var(--nexus-accent-rgb), .09);
+  border: 1px solid rgba(var(--nexus-accent-rgb), .12);
+  border-radius: 2px;
+}
+.markdown-rendered pre code { color: var(--code-normal); background: transparent; border: 0; }
+
+.markdown-rendered table {
+  border: 1px solid #2a3343;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.markdown-rendered th {
+  color: var(--nexus-accent);
+  background: #0b1018;
+  font-family: var(--nexus-font-code);
+  font-size: .86em;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.markdown-rendered td,
+.markdown-rendered th { border-color: #1d2532; }
+.markdown-rendered tr:nth-child(even) td { background: rgba(255,255,255,.012); }
+
+.callout {
+  border: 1px solid color-mix(in srgb, var(--callout-color) 44%, #10151f);
+  border-left: 3px solid var(--callout-color);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--callout-color) 5%, #05070b);
+}
+.callout-title {
+  color: var(--callout-color);
+  font-family: var(--nexus-font-code);
+  font-size: .86em;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.callout-icon { color: var(--callout-color); }
+
+/* ------------------------------- PROPERTIES -------------------------------- */
+.metadata-container {
+  border: 1px solid #1b2330;
+  border-radius: 3px;
+  background: #040609;
+}
+.metadata-properties-heading,
+.metadata-property-key { color: #8e9bb0; font-family: var(--nexus-font-code); font-size: .85em; }
+.metadata-property { border-bottom-color: #151c28; }
+.metadata-property-value { color: var(--nexus-text); }
+.metadata-property:hover { background: rgba(var(--nexus-accent-rgb), .035); }
+
+/* -------------------------------- GRAPH ------------------------------------ */
+.graph-controls {
+  border: 1px solid #283143;
+  border-radius: 4px;
+  background: rgba(5, 8, 13, .94);
+  box-shadow: 0 12px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter: blur(14px);
+}
+.graph-view.color-fill-focused { color: var(--nexus-accent); }
+.graph-view.color-fill-tag { color: var(--nexus-cyan); }
+.graph-view.color-line-highlight { color: #d6d2eb; }
+
+/* -------------------------------- CANVAS ----------------------------------- */
+.canvas-node {
+  border: 1px solid #273144;
+  border-radius: 4px;
+  background: #070a10;
+  box-shadow: 0 8px 24px rgba(0,0,0,.32);
+}
+.canvas-node.is-focused { border-color: var(--nexus-accent); box-shadow: 0 0 0 1px rgba(var(--nexus-accent-rgb), .22), 0 8px 28px rgba(0,0,0,.45); }
+.canvas-node-container.is-selected .canvas-node { border-color: var(--nexus-cyan); }
+body.theme-dark .canvas-node .markdown-preview-view { background: transparent; }
+
+/* --------------------------- MENUS / MODALS -------------------------------- */
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover.hover-popover {
+  border: 1px solid #2a3446;
+  border-radius: 5px;
+  background: rgba(5, 8, 13, .97);
+  box-shadow: 0 18px 55px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter: blur(14px);
+}
+.modal-title { color: var(--nexus-accent); letter-spacing: .04em; }
+.menu-item,
+.suggestion-item { color: #b7c1d1; border-radius: 2px; }
+.menu-item:hover,
+.suggestion-item.is-selected,
+.suggestion-item:hover {
+  background: rgba(var(--nexus-accent-rgb), .12);
+  color: #fff;
+}
+.tooltip {
+  border: 1px solid #354157;
+  border-radius: 2px;
+  background: #080c13;
+  color: #e7ebf4;
+  font-family: var(--nexus-font-code);
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+
+/* ---------------------------- SCROLLBARS ----------------------------------- */
+body:not(.is-mobile) ::-webkit-scrollbar { width: 8px; height: 8px; }
+body:not(.is-mobile) ::-webkit-scrollbar-track { background: transparent; }
+body:not(.is-mobile) ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(113, 128, 151, .25);
+  background-clip: padding-box;
+}
+body:not(.is-mobile) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--nexus-accent-rgb), .52);
+  background-clip: padding-box;
+}
+
+/* --------------------------- AMBIENT DETAILS ------------------------------- */
+.workspace-leaf-content[data-type="markdown"] .view-header-title-container::before {
+  content: "NEXUS /";
+  margin-right: 7px;
+  color: var(--nexus-cyan);
+  font-family: var(--nexus-font-code);
+  font-size: 9px;
+  letter-spacing: .12em;
+  opacity: .72;
+}
+.workspace-leaf-content[data-type="file-explorer"] .nav-header::before {
+  content: "ARCHIVE INDEX";
+  display: block;
+  margin: 1px 0 8px 3px;
+  color: var(--nexus-cyan);
+  font-family: var(--nexus-font-code);
+  font-size: 9px;
+  letter-spacing: .16em;
+  opacity: .65;
+}
+.workspace-leaf-content[data-type="file-explorer"] .nav-header { padding-bottom: 14px; }
+
+/* Reduced-motion and mobile safeguards: no global animation kill, so Obsidian's own list rendering
+   hooks remain untouched. Decorative heavyweight effects are individually disabled. */
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the explicitly enabled radar visible, but slow its sweep considerably. */
+  body.theme-dark.nexus-radar .markdown-source-view.mod-cm6 .cm-editor::after {
+    animation-duration: 48s, 48s;
+  }
+  body.theme-dark.nexus-glow-pulse::after,
+  body.theme-dark.nexus-note-poweron .markdown-source-view.mod-cm6,
+  body.theme-dark.nexus-note-poweron .markdown-preview-view,
+  body.theme-dark.nexus-boot-sequence .horizontal-main-container::after,
+  body.theme-dark.nexus-active-sweep .cm-line.cm-active,
+  body.theme-dark.nexus-block-caret .cm-cursor,
+  body.theme-dark.nexus-block-caret .cm-cursor-primary {
+    animation: none;
+  }
+  html body.theme-dark * { scroll-behavior: auto; }
+}
+@media (max-width: 760px) {
+  body.nexus-glow-pulse::after,
+  body.nexus-boot-sequence .horizontal-main-container::after { display: none; }
+  .status-bar { font-size: 9px; }
+  .workspace-tab-header { margin-inline-end: 2px; }
+  .markdown-rendered blockquote { padding-inline: .8em; }
+}
+
+/* ============================================================================
+   STYLE SETTINGS — install the Style Settings community plugin to edit these.
+   Class toggles intentionally keep expensive/strong effects independent.
+   ============================================================================ */
+/* @settings
+name: NEXUS
+id: nexus
+settings:
+  - id: nexus-identity-heading
+    title: Identity
+    description: Accent palette and the general character of the interface.
+    type: heading
+    level: 2
+    collapsed: false
+  - id: nexus-accent
+    title: Accent colour
+    description: Main interface and selection accent.
+    type: class-select
+    default: nexus-accent-violet
+    allowEmpty: false
+    options:
+      - label: Violet signal
+        value: nexus-accent-violet
+      - label: Cyan signal
+        value: nexus-accent-cyan
+      - label: Amber phosphor
+        value: nexus-accent-amber
+      - label: Cold white
+        value: nexus-accent-ice
+  - id: nexus-typography-heading
+    title: Typography & layout
+    type: heading
+    level: 2
+    collapsed: true
+  - id: nexus-readable-width
+    title: Restrict reading width
+    description: Keep rendered notes and the live editor column comfortably readable.
+    type: class-toggle
+    default: false
+  - id: nexus-reading-width
+    title: ↳ Maximum note width
+    type: variable-number-slider
+    default: 920
+    min: 620
+    max: 1400
+    step: 20
+  - id: nexus-line-height
+    title: Editor line height
+    type: variable-number-slider
+    default: 1.68
+    min: 1.2
+    max: 2.1
+    step: 0.04
+  - id: nexus-panel-radius
+    title: Panel corner radius
+    type: variable-number-slider
+    default: 5
+    min: 0
+    max: 12
+    step: 1
+
+  - id: nexus-architecture-heading
+    title: Architecture — Greek columns
+    description: Independent columns around markdown notes, separate from the text layer.
+    type: heading
+    level: 2
+    collapsed: false
+  - id: nexus-columns
+    title: Show Greek columns
+    description: Display the paired capital, fluted shaft and base around the note area.
+    type: class-toggle
+    default: true
+  - id: nexus-column-width
+    title: ↳ Column width
+    type: variable-number-slider
+    default: 58
+    min: 34
+    max: 76
+    step: 2
+  - id: nexus-column-opacity
+    title: ↳ Column visibility
+    type: variable-number-slider
+    default: 0.78
+    min: 0.2
+    max: 1
+    step: 0.04
+  - id: nexus-column-gap
+    title: ↳ Column-to-text spacing
+    type: variable-number-slider
+    default: 34
+    min: 14
+    max: 64
+    step: 2
+  - id: nexus-column-plain
+    title: Simplified column detailing
+    description: Retain the silhouette but reduce the fluting and ornament.
+    type: class-toggle
+    default: false
+
+  - id: nexus-atmosphere-heading
+    title: Atmosphere — CRT & radar
+    description: The scanning beam is a single horizontal line that travels vertically across the note surface.
+    type: heading
+    level: 2
+    collapsed: false
+  - id: nexus-radar
+    title: Radar scan
+    description: Enable the moving beam and fading trail in the editor and reading view only.
+    type: class-toggle
+    default: true
+  - id: nexus-radar-speed
+    title: ↳ Scan duration (seconds)
+    type: variable-number-slider
+    default: 13
+    min: 4
+    max: 32
+    step: 1
+    format: s
+  - id: nexus-radar-intensity
+    title: ↳ Beam intensity
+    type: variable-number-slider
+    default: 0.62
+    min: 0.1
+    max: 1
+    step: 0.05
+  - id: nexus-radar-trail
+    title: ↳ Trail length (px)
+    type: variable-number-slider
+    default: 144
+    min: 24
+    max: 280
+    step: 8
+    format: px
+  - id: nexus-radar-color
+    title: ↳ Beam colour
+    type: class-select
+    default: nexus-radar-cyan
+    allowEmpty: false
+    options:
+      - label: Cyan
+        value: nexus-radar-cyan
+      - label: Violet
+        value: nexus-radar-violet
+      - label: Cold white
+        value: nexus-radar-white
+  - id: nexus-radar-glitch-interval
+    title: ↳ Glitch interval (seconds)
+    type: variable-number-slider
+    default: 9
+    min: 2
+    max: 24
+    step: 1
+    format: s
+  - id: nexus-radar-glitch-dip
+    title: ↳ Glitch depth
+    description: Lower values make the beam briefly fade further during a glitch.
+    type: variable-number-slider
+    default: 0.12
+    min: 0
+    max: 0.7
+    step: 0.05
+  - id: nexus-crt-lines
+    title: Static CRT scanlines
+    description: Very faint, stationary horizontal lines; independent from the moving radar beam.
+    type: class-toggle
+    default: false
+  - id: nexus-vignette
+    title: CRT glass vignette
+    type: class-toggle
+    default: true
+  - id: nexus-phosphor
+    title: Phosphor text glow
+    type: class-toggle
+    default: false
+  - id: nexus-glow-pulse
+    title: Ambient edge pulse
+    type: class-toggle
+    default: false
+  - id: nexus-note-poweron
+    title: Note power-on animation
+    description: A short beam-to-screen bloom when a note surface is mounted. CSS cannot reliably detect every note switch in all Obsidian layouts.
+    type: class-toggle
+    default: false
+  - id: nexus-boot-sequence
+    title: Workspace boot flash
+    description: A brief full-window CRT flash when the theme/workspace is first painted; disable if it is too intrusive.
+    type: class-toggle
+    default: false
+
+  - id: nexus-focus-heading
+    title: Focus & editor controls
+    type: heading
+    level: 2
+    collapsed: true
+  - id: nexus-active-sweep
+    title: Active-line sweep
+    description: A soft accent sweep across the currently edited line.
+    type: class-toggle
+    default: false
+  - id: nexus-focus-line
+    title: Focus line
+    description: Dim inactive editor lines and mark the active line with an accent rail.
+    type: class-toggle
+    default: false
+  - id: nexus-focus-dim
+    title: ↳ Inactive line opacity
+    type: variable-number-slider
+    default: 0.34
+    min: 0.1
+    max: 0.8
+    step: 0.05
+  - id: nexus-block-caret
+    title: Terminal block caret
+    description: Replace the thin editor caret with a blinking accent block.
+    type: class-toggle
+    default: false
+
+  - id: nexus-interface-heading
+    title: Interface — archive registry
+    description: A file index treatment inspired by physical archive labels.
+    type: heading
+    level: 2
+    collapsed: true
+  - id: nexus-registry
+    title: Registry file explorer
+    description: Uppercase folder labels, stamped active file, and a small status marker.
+    type: class-toggle
+    default: true
+
+  - id: nexus-motion-heading
+    title: Motion & performance
+    type: heading
+    level: 2
+    collapsed: true
+  - id: nexus-motion-note
+    title: Motion behaviour
+    description: Effects respect the operating system reduced-motion preference. Heavy screen effects are automatically suppressed on narrow/mobile layouts.
+    type: info-text
+    markdown: true
+*/
