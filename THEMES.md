@@ -260,7 +260,7 @@
 | [Celestial Night](themes/celestial-night) | [bluemoondragon07/Obsidian-Celestial-Night-Theme](https://github.com/bluemoondragon07/Obsidian-Celestial-Night-Theme) | 2 | 1.0.0 | listed | [view](themes/celestial-night/screenshot.png) |
 | [cendre](themes/cendre) | [aejkatappaja/cendre-obsidian](https://github.com/aejkatappaja/cendre-obsidian) | 18 | 1.18.0 | listed | [view](themes/cendre/screenshot.jpg) |
 | [Cephi](themes/cephi) | [saykig/cephi](https://github.com/saykig/cephi) | 2 | 0.1.1 | listed | [view](themes/cephi/screenshot.png) |
-| [Chamber of Time](themes/chamber-of-time) | [usser33/Chamber-of-Time](https://github.com/usser33/Chamber-of-Time) | 4 | 1.0.3 | listed | [view](themes/chamber-of-time/screenshot.webp) |
+| [Chamber of Time](themes/chamber-of-time) | [usser33/Chamber-of-Time](https://github.com/usser33/Chamber-of-Time) | 4 | 1.0.3 | listed | [view](themes/chamber-of-time/screenshot.png) |
 | [Charcoal](themes/charcoal) | [bcdavasconcelos/Obsidian-Charcoal](https://github.com/bcdavasconcelos/Obsidian-Charcoal) | 3 | 0.0.0 | listed | [view](themes/charcoal/screenshot.png) |
 | [cheers](themes/cheers) | [jdjshhc/cheers](https://github.com/jdjshhc/cheers) | 9 | 1.1.0 | listed | [view](themes/cheers/screenshot.png) |
 | [chiaroscuroflow](themes/chiaroscuroflow) | [quinta0/chiaroscuroflow](https://github.com/quinta0/chiaroscuroflow) | 1 | 1.0.0 | listed | [view](themes/chiaroscuroflow/screenshot.png) |

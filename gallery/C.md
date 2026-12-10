@@ -44,7 +44,7 @@
 <td width="33%" valign="top"><a href="../themes/cephi"><img src="../themes/cephi/screenshot.png" alt="Cephi" width="100%" loading="lazy"></a><br><a href="../themes/cephi"><b>Cephi</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/chamber-of-time"><img src="../themes/chamber-of-time/screenshot.webp" alt="Chamber of Time" width="100%" loading="lazy"></a><br><a href="../themes/chamber-of-time"><b>Chamber of Time</b></a></td>
+<td width="33%" valign="top"><a href="../themes/chamber-of-time"><img src="../themes/chamber-of-time/screenshot.png" alt="Chamber of Time" width="100%" loading="lazy"></a><br><a href="../themes/chamber-of-time"><b>Chamber of Time</b></a></td>
 <td width="33%" valign="top"><a href="../themes/charcoal"><img src="../themes/charcoal/screenshot.png" alt="Charcoal" width="100%" loading="lazy"></a><br><a href="../themes/charcoal"><b>Charcoal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cheers"><img src="../themes/cheers/screenshot.png" alt="cheers" width="100%" loading="lazy"></a><br><a href="../themes/cheers"><b>cheers</b></a></td>
 </tr>
