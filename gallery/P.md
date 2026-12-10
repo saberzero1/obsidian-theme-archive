@@ -34,7 +34,7 @@
 <td width="33%" valign="top"><a href="../themes/pensea"><img src="../themes/pensea/screenshot.png" alt="Pensea" width="100%" loading="lazy"></a><br><a href="../themes/pensea"><b>Pensea</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/penumbra"><img src="../themes/penumbra/screenshot.png" alt="Penumbra" width="100%" loading="lazy"></a><br><a href="../themes/penumbra"><b>Penumbra</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/penumbra"><img src="../themes/penumbra/screenshot.png" alt="Penumbra" width="100%" loading="lazy"></a><br><a href="../themes/penumbra"><b>Penumbra</b></a></td>
 <td width="33%" valign="top"><a href="../themes/perch"><img src="../themes/perch/screenshot.png" alt="Perch" width="100%" loading="lazy"></a><br><a href="../themes/perch"><b>Perch</b></a></td>
 <td width="33%" valign="top"><a href="../themes/perso"><img src="../themes/perso/screenshot.png" alt="Perso" width="100%" loading="lazy"></a><br><a href="../themes/perso"><b>Perso</b></a></td>
 </tr>

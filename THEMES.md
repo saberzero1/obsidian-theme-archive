@@ -940,7 +940,7 @@
 | [Pastel-Yumekawa](themes/pastel-yumekawa) | [noi8282/obsidian-Pastel-Yumekawa-Theme](https://github.com/noi8282/obsidian-Pastel-Yumekawa-Theme) | 1 | 1.0.0 | listed | [view](themes/pastel-yumekawa/screenshot.png) |
 | [Pastello](themes/pastello) | [raccoon-overlord-dev/obsidian-pastello-theme](https://github.com/raccoon-overlord-dev/obsidian-pastello-theme) | 5 | 1.1.1 | listed | [view](themes/pastello/screenshot.png) |
 | [Pensea](themes/pensea) | [y15865708228-pixel/pensea-theme](https://github.com/y15865708228-pixel/pensea-theme) | 13 | 1.1.7 | listed | [view](themes/pensea/screenshot.png) |
-| [Penumbra](themes/penumbra) | [jbisits/penumbra-obsidian-theme](https://github.com/jbisits/penumbra-obsidian-theme) | 19 | 1.0.0 | delisted | [view](themes/penumbra/screenshot.png) |
+| [Penumbra](themes/penumbra) | [jbisits/penumbra-obsidian-theme](https://github.com/jbisits/penumbra-obsidian-theme) | 19 | 1.0.0 | listed | [view](themes/penumbra/screenshot.png) |
 | [Perch](themes/perch) | [bewater8066/obsidian-theme-perch](https://github.com/bewater8066/obsidian-theme-perch) | 4 | 1.3.0 | listed | [view](themes/perch/screenshot.png) |
 | [Perso](themes/perso) | [behrouze/obsidian-theme](https://github.com/behrouze/obsidian-theme) | 6 | 1.0.4 | listed | [view](themes/perso/screenshot.png) |
 | [Petalo](themes/petalo) | [maspkds/petalo-obsidian-theme](https://github.com/maspkds/petalo-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/petalo/screenshot.png) |
