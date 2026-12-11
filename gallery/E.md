@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/emrald"><img src="../themes/emrald/screenshot.png" alt="EMRALD" width="100%" loading="lazy"></a><br><a href="../themes/emrald"><b>EMRALD</b></a></td>
 <td width="33%" valign="top"><a href="../themes/enchanted"><img src="../themes/enchanted/screenshot.jpg" alt="Enchanted" width="100%" loading="lazy"></a><br><a href="../themes/enchanted"><b>Enchanted</b></a></td>
-<td width="33%" valign="top"><a href="../themes/encore"><img src="../themes/encore/screenshot.png" alt="Encore" width="100%" loading="lazy"></a><br><a href="../themes/encore"><b>Encore</b></a></td>
+<td width="33%" valign="top"><a href="../themes/encore"><img src="../themes/encore/screenshot.png" alt="Encore" width="100%" loading="lazy"></a><br><a href="../themes/encore"><b>Encore</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/encoreppuccin"><img src="../themes/encoreppuccin/screenshot.png" alt="EncorePpuccin" width="100%" loading="lazy"></a><br><a href="../themes/encoreppuccin"><b>EncorePpuccin</b></a></td>
