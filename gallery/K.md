@@ -9,7 +9,7 @@
 <td width="33%" valign="top"><a href="../themes/kakano"><img src="../themes/kakano/screenshot.png" alt="Kakano" width="100%" loading="lazy"></a><br><a href="../themes/kakano"><b>Kakano</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/kami"><img src="../themes/kami/screenshot.webp" alt="Kami" width="100%" loading="lazy"></a><br><a href="../themes/kami"><b>Kami</b></a></td>
+<td width="33%" valign="top"><a href="../themes/kami"><img src="../themes/kami/screenshot.png" alt="Kami" width="100%" loading="lazy"></a><br><a href="../themes/kami"><b>Kami</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kami-reader"><img src="../themes/kami-reader/screenshot.png" alt="Kami Reader" width="100%" loading="lazy"></a><br><a href="../themes/kami-reader"><b>Kami Reader</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kanagawa"><img src="../themes/kanagawa/screenshot.png" alt="Kanagawa" width="100%" loading="lazy"></a><br><a href="../themes/kanagawa"><b>Kanagawa</b></a></td>
 </tr>

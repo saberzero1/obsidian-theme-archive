@@ -31,7 +31,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/hearthcode"><img src="../themes/hearthcode/screenshot.png" alt="HearthCode" width="100%" loading="lazy"></a><br><a href="../themes/hearthcode"><b>HearthCode</b></a></td>
 <td width="33%" valign="top"><a href="../themes/heboric"><img src="../themes/heboric/screenshot.png" alt="Heboric" width="100%" loading="lazy"></a><br><a href="../themes/heboric"><b>Heboric</b></a></td>
-<td width="33%" valign="top"><a href="../themes/helix"><img src="../themes/helix/screenshot.webp" alt="Helix" width="100%" loading="lazy"></a><br><a href="../themes/helix"><b>Helix</b></a></td>
+<td width="33%" valign="top"><a href="../themes/helix"><img src="../themes/helix/screenshot.png" alt="Helix" width="100%" loading="lazy"></a><br><a href="../themes/helix"><b>Helix</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/hermes-crystal"><img src="../themes/hermes-crystal/screenshot.png" alt="Hermes Crystal" width="100%" loading="lazy"></a><br><a href="../themes/hermes-crystal"><b>Hermes Crystal</b></a></td>
