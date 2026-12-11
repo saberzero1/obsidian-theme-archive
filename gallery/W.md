@@ -49,18 +49,21 @@
 <td width="33%" valign="top"><a href="../themes/wiselight"><img src="../themes/wiselight/screenshot.png" alt="WiseLight" width="100%" loading="lazy"></a><br><a href="../themes/wiselight"><b>WiseLight</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/wisp"><img src="../themes/wisp/screenshot.webp" alt="Wisp" width="100%" loading="lazy"></a><br><a href="../themes/wisp"><b>Wisp</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wolai"><img src="../themes/wolai/screenshot.png" alt="Wolai" width="100%" loading="lazy"></a><br><a href="../themes/wolai"><b>Wolai</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wombat"><img src="../themes/wombat/screenshot.png" alt="Wombat" width="100%" loading="lazy"></a><br><a href="../themes/wombat"><b>Wombat</b></a></td>
-<td width="33%" valign="top"><a href="../themes/woodtype"><img src="../themes/woodtype/screenshot.png" alt="Woodtype" width="100%" loading="lazy"></a><br><a href="../themes/woodtype"><b>Woodtype</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/woodtype"><img src="../themes/woodtype/screenshot.png" alt="Woodtype" width="100%" loading="lazy"></a><br><a href="../themes/woodtype"><b>Woodtype</b></a></td>
 <td width="33%" valign="top"><a href="../themes/word-2019"><img src="../themes/word-2019/screenshot.png" alt="word_2019" width="100%" loading="lazy"></a><br><a href="../themes/word-2019"><b>word_2019</b></a></td>
 <td width="33%" valign="top"><a href="../themes/workbench"><img src="../themes/workbench/screenshot.png" alt="Workbench" width="100%" loading="lazy"></a><br><a href="../themes/workbench"><b>Workbench</b></a></td>
-<td width="33%" valign="top"><a href="../themes/worklife-dark"><img src="../themes/worklife-dark/screenshot.png" alt="WorkLife Dark" width="100%" loading="lazy"></a><br><a href="../themes/worklife-dark"><b>WorkLife Dark</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/worklife-dark"><img src="../themes/worklife-dark/screenshot.png" alt="WorkLife Dark" width="100%" loading="lazy"></a><br><a href="../themes/worklife-dark"><b>WorkLife Dark</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/writing-room"><img src="../themes/writing-room/screenshot.png" alt="Writing Room" width="100%" loading="lazy"></a><br><a href="../themes/writing-room"><b>Writing Room</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wy-console"><img src="../themes/wy-console/screenshot.png" alt="WY Console" width="100%" loading="lazy"></a><br><a href="../themes/wy-console"><b>WY Console</b></a> <sub>(no longer listed)</sub></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/wyrd"><img src="../themes/wyrd/screenshot.png" alt="Wyrd" width="100%" loading="lazy"></a><br><a href="../themes/wyrd"><b>Wyrd</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>
