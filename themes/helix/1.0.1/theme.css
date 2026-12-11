@@ -1,0 +1,989 @@
+/* =====================================================================
+ *
+ *                          H E L I X  ·  v1.0
+ *     Copyright (c) 2026 Eryk J.        SPDX-License-Identifier: MIT
+ *     Based in part on Vortex v2.1 by Abhiman Sundararajan (MIT)
+ *     (https://github.com/abhimangs/Obsidian-Vortex).
+ *
+ *   Light and dark theme, adjustable by changing three variables at the
+ *   top of the palette block (and the dark overrides below it):
+ *   --hx-primary, --hx-accent, --hx-background. Every other colour derives
+ *   from them, except text, danger red and the eight --color-*-rgb
+ *   triplets (CSS can't derive those; update them by hand). With the Style
+ *   Settings plugin, the @settings block at the end offers the same
+ *   controls, plus a toggle for a plain horizontal rule.
+ *
+ *   1. Palette      Helix colours: light, then dark; primary ramp, accent,
+ *                   greys, named hues, fonts
+ *   2. Foundation   Obsidian colour variables, shared by both modes
+ *   3. Components   Obsidian component variables
+ *   4. Inline       links, inline code, highlights
+ *   5. Blocks       horizontal rule, code blocks, callouts, tasks
+ *   6. Chrome       the few workspace details variables can't reach
+ *   7. Print
+ *
+ * ===================================================================== */
+
+
+/* =====================================================================
+   1. PALETTE
+   Every colour in the theme comes from this block.
+   ===================================================================== */
+
+body {
+  /* ---- The three base colours: change these and everything else follows ---- */
+  --hx-primary: #1b7cc4;     /* headings, links, selection, icons */
+  --hx-accent: #e86f00;      /* italics, accent details, checkboxes */
+  --hx-background: #fafafa;  /* page background; all greys derive from it */
+
+  /* ---- The three fonts (Settings → Appearance → Font overrides the
+     text and monospace ones) ---- */
+  --hx-font-primary: 'Inter', sans-serif;  /* sans: default text */
+  --hx-font-secondary: Georgia, "Times New Roman", serif;  /* serif: properties section, file-type labels */
+  --hx-font-mono: 'Source Code Pro', monospace;  /* code, frontmatter, status bar  */
+
+  /* ---- Per mode: text, danger red ---- */
+  --hx-ink: #0e0e0e;
+  --hx-red: #c62828;
+
+  /* ---- Horizontal rule glyph (the plain-line toggle hides it) ---- */
+  --hx-hr-glyph: "∞";
+
+  /* ---- Mode switches (the dark palette flips these) ---- */
+  --hx-color-scheme: light;
+  --hx-mono-0: white;
+  --hx-mono-100: black;
+  --hx-mono-rgb-0: 255, 255, 255;
+  --hx-mono-rgb-100: 0, 0, 0;
+  --hx-blend: darken;
+  --hx-shadow: 1;
+
+  /* ---- Primary tones: H1 is the primary itself, H2–H6 step darker ---- */
+  --hx-primary-2: oklch(from var(--hx-primary) calc(l * 0.9082) calc(c * 0.9154) calc(h + 0.73));
+  --hx-primary-3: oklch(from var(--hx-primary) calc(l * 0.8179) calc(c * 0.823) calc(h + 0.83));
+  --hx-primary-4: oklch(from var(--hx-primary) calc(l * 0.7223) calc(c * 0.7434) calc(h + 2.4));
+  --hx-primary-5: oklch(from var(--hx-primary) calc(l * 0.6263) calc(c * 0.6456) calc(h + 2.89));
+  --hx-primary-6: oklch(from var(--hx-primary) calc(l * 0.5224) calc(c * 0.5503) calc(h + 5.1));
+  --hx-highlight: color-mix(in srgb, var(--hx-primary) 20%, white);
+
+  /* ---- Background tones: lightness steps below the background ---- */
+  --hx-surface: color-mix(in srgb, var(--hx-background) 98.5%, var(--hx-primary));  /* menus, prompts, tables, callouts */
+  --hx-code-bg: var(--hx-surface);  /* code wells; change to decouple from surfaces */
+  --hx-bg-10: oklch(from var(--hx-background) calc(l - 0.03) c h);
+  --hx-bg-20: oklch(from var(--hx-background) calc(l - 0.0602) c h);
+  --hx-bg-25: oklch(from var(--hx-background) calc(l - 0.0723) c h);
+  --hx-bg-30: oklch(from var(--hx-background) calc(l - 0.109) c h);
+  --hx-bg-35: oklch(from var(--hx-background) calc(l - 0.1399) c h);
+  --hx-bg-40: oklch(from var(--hx-background) calc(l - 0.1648) c h);
+  --hx-bg-50: oklch(from var(--hx-background) calc(l - 0.2989) c h);
+  --hx-bg-60: oklch(from var(--hx-background) calc(l - 0.4056) c h);
+  --hx-bg-70: oklch(from var(--hx-background) calc(l - 0.4573) c h);
+
+  /* ---- Named hues: the primary's lightness and chroma, other hues ---- */
+  --hx-green: oklch(from var(--hx-primary) l c 145);
+  --hx-yellow: oklch(from var(--hx-primary) l calc(c * 0.83) 95);
+  --hx-purple: oklch(from var(--hx-primary) l c 305);
+  --hx-pink: oklch(from var(--hx-primary) l c 350);
+}
+
+/* The eight colour triplets Obsidian needs as bare r, g, b numbers. They sit
+   on .theme-light so they beat Obsidian's own values; the dark set follows
+   the dark palette below. */
+.theme-light,
+.is-mobile.theme-light {
+  /* CSS can't derive these from the base colours. They match --hx-red, --hx-accent, the named hues and
+     --hx-primary / --hx-primary-3 at their current values. */
+  --color-red-rgb: 198, 40, 40;
+  --color-orange-rgb: 232, 111, 0;
+  --color-yellow-rgb: 141, 118, 6;
+  --color-green-rgb: 56, 140, 63;
+  --color-cyan-rgb: 20, 93, 150;
+  --color-blue-rgb: 27, 124, 196;
+  --color-purple-rgb: 139, 95, 184;
+  --color-pink-rgb: 177, 80, 131;
+}
+
+
+/* ---- Dark palette: the same three base colours, the primary lightened,
+   and everything that stepped darker now stepping lighter ---- */
+
+body.theme-dark {
+  /* Base colours (--hx-accent is shared with light mode) */
+  --hx-background: #1e1e1e;
+  --hx-primary: #6cb1ef;
+
+  /* Per mode */
+  --hx-ink: #e8e8e8;
+  --hx-red: #ef5350;
+
+  /* Mode switches */
+  --hx-color-scheme: dark;
+  --hx-mono-0: black;
+  --hx-mono-100: white;
+  --hx-mono-rgb-0: 0, 0, 0;
+  --hx-mono-rgb-100: 255, 255, 255;
+  --hx-blend: lighten;
+  --hx-shadow: 3;
+
+  /* Primary tones: H1 is the primary, H2–H6 step lighter, losing chroma,
+     toward the text colour (lightness 0.93 at H6) */
+  --hx-primary-2: oklch(from var(--hx-primary) calc(l + (0.93 - l) * 0.2) calc(c * 0.86) h);
+  --hx-primary-3: oklch(from var(--hx-primary) calc(l + (0.93 - l) * 0.4) calc(c * 0.72) h);
+  --hx-primary-4: oklch(from var(--hx-primary) calc(l + (0.93 - l) * 0.6) calc(c * 0.58) h);
+  --hx-primary-5: oklch(from var(--hx-primary) calc(l + (0.93 - l) * 0.8) calc(c * 0.44) h);
+  --hx-primary-6: oklch(from var(--hx-primary) calc(l + (0.93 - l) * 1) calc(c * 0.30) h);
+  --hx-highlight: color-mix(in srgb, var(--hx-background) 70%, var(--hx-primary));
+
+  /* Background tones: the light mode's lightness steps, upward */
+  --hx-bg-10: oklch(from var(--hx-background) calc(l + 0.03) c h);
+  --hx-bg-20: oklch(from var(--hx-background) calc(l + 0.0602) c h);
+  --hx-bg-25: oklch(from var(--hx-background) calc(l + 0.0723) c h);
+  --hx-bg-30: oklch(from var(--hx-background) calc(l + 0.109) c h);
+  --hx-bg-35: oklch(from var(--hx-background) calc(l + 0.1399) c h);
+  --hx-bg-40: oklch(from var(--hx-background) calc(l + 0.1648) c h);
+  --hx-bg-50: oklch(from var(--hx-background) calc(l + 0.2989) c h);
+  --hx-bg-60: oklch(from var(--hx-background) calc(l + 0.4056) c h);
+  --hx-bg-70: oklch(from var(--hx-background) calc(l + 0.4573) c h);
+
+  /* Surfaces and code start at tone 25: tone 10 is too close to the
+     background to see */
+  --hx-surface: var(--hx-bg-25);
+  --hx-code-bg: var(--hx-surface);
+
+  /* Property names: a tad lighter than the muted-text tone 70 */
+  --hx-bg-label: oklch(from var(--hx-background) calc(l + 0.52) c h);
+  --metadata-label-text-color: var(--hx-bg-label);
+
+  /* Window frames (dialogs). One tunable tone: raise the 0.25 to lighten */
+  --hx-bg-frame: oklch(from var(--hx-background) calc(l + 0.25) c h);
+  --modal-border-color: var(--hx-bg-frame);
+  --prompt-border-color: var(--hx-bg-frame);
+
+  /* Text selection */
+  --text-selection: var(--hx-bg-40);
+}
+
+body.theme-dark .metadata-property-key-input {
+  color: var(--hx-bg-label);
+}
+
+/* The eight colour triplets for the dark primary and red. */
+.theme-dark,
+.is-mobile.theme-dark {
+  --color-red-rgb: 239, 83, 80;
+  --color-orange-rgb: 232, 111, 0;
+  --color-yellow-rgb: 190, 170, 98;
+  --color-green-rgb: 123, 190, 125;
+  --color-cyan-rgb: 151, 200, 246;
+  --color-blue-rgb: 108, 177, 239;
+  --color-purple-rgb: 188, 152, 229;
+  --color-pink-rgb: 225, 140, 181;
+}
+
+
+/* =====================================================================
+   2. FOUNDATION
+   Obsidian sets its colour variables on .theme-light, which beats a body
+   rule, so they're all set here. The .is-mobile selector matches the
+   specificity of Obsidian's own mobile overrides.
+   ===================================================================== */
+
+/* Clean plane, black text in light mode, light text in dark mode. */
+.theme-light,
+.is-mobile.theme-light,
+.theme-dark,
+.is-mobile.theme-dark {
+  color-scheme: var(--hx-color-scheme);
+
+  /* The accent comes from --hx-accent (palette block). Settings →
+     Appearance → Accent color no longer applies. */
+  --color-accent: var(--hx-accent);
+
+  --mono-0: var(--hx-mono-0);
+  --mono-100: var(--hx-mono-100);
+  --mono-rgb-0: var(--hx-mono-rgb-0);
+  --mono-rgb-100: var(--hx-mono-rgb-100);
+  --highlight-mix-blend-mode: var(--hx-blend);
+
+  /* Neutral ramp: off-white at the bottom, neutral greys for hairlines
+     and muted text, Helix ink on top. 05/10 are used for code blocks and
+     floating surfaces. */
+  --color-base-00: var(--hx-background);
+  --color-base-05: var(--hx-surface);
+  --color-base-10: var(--hx-bg-10);
+  --color-base-20: var(--hx-bg-20);
+  --color-base-25: var(--hx-bg-25);
+  --color-base-30: var(--hx-bg-30);
+  --color-base-35: var(--hx-bg-35);
+  --color-base-40: var(--hx-bg-40);
+  --color-base-50: var(--hx-bg-50);
+  --color-base-60: var(--hx-bg-60);
+  --color-base-70: var(--hx-bg-70);
+  --color-base-100: var(--hx-ink);
+
+  --text-accent: var(--color-accent);
+
+  --background-modifier-cover: color-mix(in oklch, var(--hx-bg-25) 55%, transparent);
+  --background-modifier-box-shadow: rgba(0, 0, 0, calc(0.1 * var(--hx-shadow)));
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, calc(0.06 * var(--hx-shadow))), 0 6px 16px rgba(0, 0, 0, calc(0.08 * var(--hx-shadow)));
+  --shadow-l: 0 2px 8px rgba(0, 0, 0, calc(0.08 * var(--hx-shadow))), 0 24px 64px rgba(0, 0, 0, calc(0.16 * var(--hx-shadow)));
+}
+
+/* Everything else derives from the ramp and the palette. */
+.theme-light,
+.is-mobile.theme-light,
+.theme-dark,
+.is-mobile.theme-dark {
+  /* Obsidian's semantic colours, remapped. These feed callouts, graph,
+     canvas cards, highlights, Mermaid, sync avatars and syntax colours.
+     The -rgb triplets can't be derived, so they live in the mode blocks. */
+  --color-red: var(--hx-red);
+  --color-orange: var(--hx-accent);
+  --color-yellow: var(--hx-yellow);
+  --color-green: var(--hx-green);
+  --color-cyan: var(--hx-primary-3);
+  --color-blue: var(--hx-primary);
+  --color-purple: var(--hx-purple);
+  --color-pink: var(--hx-pink);
+
+  /* Accent ladder. Obsidian's defaults brighten by multiplying lightness,
+     which pushes a pastel accent to white; mix toward the text colour
+     instead (lighter in dark mode, deeper in light mode). */
+  --color-accent-1: color-mix(in oklab, var(--color-accent) 80%, var(--color-base-100));
+  --color-accent-2: color-mix(in oklab, var(--color-accent) 60%, var(--color-base-100));
+  --text-accent-hover: color-mix(in oklab, var(--text-accent) 80%, var(--color-base-100));
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  /* Black on light accents, white on dark ones (black on Helix accent). */
+  --text-on-accent: oklch(from var(--interactive-accent) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+  --text-on-accent-inverted: oklch(from var(--interactive-accent) clamp(0, (l - 0.62) * 1000, 1) 0 0);
+  --text-selection: var(--hx-bg-25);
+
+  /* Text */
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-50);
+  --text-error: var(--color-red);
+  --text-warning: var(--color-orange);
+  --text-success: var(--color-green);
+
+  /* Surfaces: one plane (black or white), separated by hairlines rather
+     than shades. */
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-05);
+  --background-secondary: var(--color-base-00);
+  --background-secondary-alt: var(--color-base-05);
+  --background-modifier-hover: color-mix(in oklch, var(--color-base-100) 7%, transparent);
+  --background-modifier-active-hover: color-mix(in oklch, var(--interactive-accent) 14%, transparent);
+  --background-modifier-border: var(--color-base-20);
+  --background-modifier-border-hover: var(--color-base-30);
+  --background-modifier-border-focus: var(--hx-primary);
+  --background-modifier-form-field: var(--color-base-05);
+  --background-modifier-form-field-hover: var(--color-base-05);
+  --background-modifier-message: var(--color-base-10);
+  --background-modifier-error: var(--color-red);
+  --background-modifier-error-hover: var(--color-red);
+  --background-modifier-warning: var(--color-orange);
+  --background-modifier-warning-hover: var(--color-orange);
+  --background-modifier-success: var(--color-green);
+  --color-secondary-2: color-mix(in srgb, var(--background-secondary) 96%, var(--color-base-100));
+  --color-secondary-3: color-mix(in srgb, var(--background-secondary) 92%, var(--color-base-100));
+  --color-secondary-4: color-mix(in srgb, var(--background-secondary) 90%, var(--color-base-100));
+  --color-secondary-5: color-mix(in srgb, var(--background-secondary) 84%, var(--color-base-100));
+  --color-secondary-6: color-mix(in srgb, var(--background-secondary) 76%, var(--color-base-100));
+
+  /* Controls: hairline outlines instead of Obsidian's lit-edge shadows. */
+  --interactive-normal: var(--color-base-10);
+  --interactive-hover: var(--color-base-20);
+  --input-shadow: inset 0 0 0 1px var(--background-modifier-border);
+  --input-shadow-hover: inset 0 0 0 1px var(--background-modifier-border-hover);
+  --blur-background: color-mix(in srgb, var(--color-base-05) 88%, transparent);
+  --raised-mask-background: transparent;
+  --pdf-shadow: 0 0 0 1px var(--background-modifier-border);
+  --pdf-thumbnail-shadow: 0 0 0 1px var(--background-modifier-border);
+
+  /* Workspace chrome sits on the same plane as the page. */
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --titlebar-border-color: var(--background-modifier-border);
+  --ribbon-background: var(--background-primary);
+  --ribbon-background-collapsed: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+  --tab-background-active: var(--background-primary);
+  --status-bar-background: var(--background-primary);
+  --file-header-background: var(--background-primary);
+  --file-header-background-focused: var(--background-primary);
+  --mobile-sidebar-background: var(--background-primary);
+  --search-result-background: var(--background-primary);
+  --canvas-background: var(--background-primary);
+
+  /* Floating surfaces lift one step off the plane and carry a border. */
+  --modal-background: var(--background-primary);
+  --modal-border-color: var(--color-base-25);
+  --settings-background: var(--background-primary);
+  --setting-items-background: var(--color-base-05);
+  --setting-items-border-color: var(--color-base-20);
+  --setting-items-divider-color: var(--color-base-20);
+  --menu-background: var(--color-base-05);
+  --menu-border-color: var(--color-base-25);
+  --menu-divider-color: var(--color-base-20);
+  --prompt-background: var(--color-base-05);
+  --prompt-border-color: var(--color-base-25);
+  --suggestion-background: var(--color-base-05);
+  --tooltip-background: var(--color-base-10);
+  --tooltip-color: var(--text-normal);
+  --notice-background: var(--color-base-10);
+  --notice-color: var(--text-normal);
+  --drag-ghost-background: color-mix(in srgb, var(--color-base-10) 92%, transparent);
+  --drag-ghost-text-color: var(--text-normal);
+
+  /* Tags and property pills: H3 primary on light grey, with an accent
+     remove "x" (here rather than in body so Obsidian's mobile override
+     loses) */
+  --tag-color: var(--hx-primary-3);
+  --tag-color-hover: var(--hx-primary-4);
+  --tag-background: var(--hx-bg-10);
+  --tag-background-hover: var(--hx-bg-25);
+  --tag-border-color: var(--hx-bg-10);
+  --tag-border-color-hover: var(--hx-bg-25);
+  --pill-color: var(--hx-primary-3);
+  --pill-color-hover: var(--hx-primary-4);
+  --pill-background: var(--hx-bg-10);
+  --pill-background-hover: var(--hx-bg-25);
+  --pill-border-width: 1px;
+  --pill-border-color: var(--hx-bg-25);
+  --pill-border-color-hover: var(--hx-bg-30);
+}
+
+/* Obsidian sets this one at body.theme-light / body.theme-dark specificity. */
+body.theme-light,
+body.theme-dark {
+  --canvas-color: var(--hx-bg-60);
+}
+
+
+/* =====================================================================
+   3. COMPONENTS
+   ===================================================================== */
+
+body {
+  /* Fonts: set at the top of the palette block */
+  --font-text-theme: var(--hx-font-primary);
+  --font-monospace-theme: var(--hx-font-mono);
+
+  /* Headings: primary, lightest at H1, darkest at H6 */
+  --h1-color: var(--hx-primary);
+  --h2-color: var(--hx-primary-2);
+  --h3-color: var(--hx-primary-3);
+  --h4-color: var(--hx-primary-4);
+  --h5-color: var(--hx-primary-5);
+  --h6-color: var(--hx-primary-6);
+  --h1-size: 2em;
+  --h2-size: 1.6em;
+  --h3-size: 1.35em;
+  --h4-size: 1.2em;
+  --h5-size: 1.1em;
+  --h6-size: 1em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 650;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --heading-formatting: var(--text-faint);
+  --inline-title-margin-bottom: 0.6em;
+
+  /* Bold: H5 primary, heavier. Italics: the accent colour. */
+  --bold-color: var(--hx-primary-5);
+  --bold-weight: 800;
+  --italic-color: var(--text-accent);
+
+  /* Links (internal and external alike): semibold H4 primary with an
+     accent underline; a light primary bar rises to fill the word on
+     hover (see section 4). Unresolved links are faded. */
+  --link-weight: var(--font-semibold);
+  --link-color: var(--hx-primary-4);
+  --link-color-hover: var(--hx-primary-5);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--hx-primary-4);
+  --link-external-color-hover: var(--hx-primary-5);
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--hx-primary-4);
+  --link-unresolved-opacity: 0.7;
+  --hx-link-bar: var(--hx-highlight);
+
+  /* Icons */
+  --icon-color: var(--hx-primary-5);
+  --icon-color-hover: var(--hx-primary-6);
+  --icon-color-active: var(--text-accent);
+  --icon-color-focused: var(--hx-primary-6);
+
+  /* File explorer, outline, settings nav */
+  --nav-item-color: var(--hx-primary-3);
+  --nav-item-color-hover: var(--hx-primary-4);
+  --nav-item-color-active: var(--hx-background);
+  --nav-item-color-selected: var(--hx-background);
+  --nav-item-color-highlighted: var(--text-accent);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: var(--hx-primary);
+  --nav-item-background-selected: var(--hx-primary);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--text-faint);
+  --nav-indentation-guide-color: var(--color-base-20);
+  --collapse-icon-color: var(--text-faint);
+  --collapse-icon-color-collapsed: var(--text-accent);
+
+  /* Tabs */
+  --tab-text-color: var(--hx-bg-70);
+  --tab-text-color-focused: var(--hx-bg-70);
+  --tab-text-color-active: var(--hx-primary-5);
+  --tab-text-color-focused-active: var(--hx-primary-5);
+  --tab-text-color-focused-active-current: var(--hx-primary-5);
+  --tab-text-color-focused-highlighted: var(--text-accent);
+  --tab-outline-color: var(--divider-color);
+  --tab-divider-color: var(--color-base-25);
+  --tab-inner-background-hover: var(--background-modifier-hover);
+
+  /* Dividers, status bar, scrollbars */
+  --divider-color: var(--background-modifier-border);
+  --divider-color-hover: var(--interactive-accent);
+  --status-bar-border-color: var(--divider-color);
+  --status-bar-text-color: var(--text-muted);
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--interactive-accent) 45%, transparent);
+  --indentation-guide-color: color-mix(in oklch, var(--color-base-100) 10%, transparent);
+  --indentation-guide-color-active: color-mix(in oklch, var(--interactive-accent) 45%, transparent);
+
+  /* Inputs and controls */
+  --input-radius: 6px;
+  --slider-track-background: var(--color-base-25);
+  --slider-thumb-background: var(--color-base-00);
+  --slider-thumb-background-hover: var(--color-base-00);
+  --toggle-thumb-color: var(--color-base-00);
+  --hotkey-background: var(--color-base-10);
+  --flair-background: var(--color-base-10);
+  --flair-color: var(--text-muted);
+  --vault-profile-color: var(--text-normal);
+  --vault-profile-color-hover: var(--text-accent);
+  --setting-items-border-width: 1px;
+
+  /* Lists and tasks */
+  --list-marker-color: color-mix(in oklch, var(--text-accent) 70%, transparent);
+  --list-marker-color-hover: var(--text-accent);
+  --list-marker-color-collapsed: var(--text-accent);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: var(--hx-accent);
+  --checkbox-border-color-hover: var(--text-accent-hover);
+  --checkbox-marker-color: var(--background-primary);
+  --checklist-done-color: var(--hx-bg-70);
+  --checklist-done-decoration: line-through;
+
+  /* Blockquotes, embeds, rules */
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color: color-mix(in oklch, var(--interactive-accent) 60%, transparent);
+  --blockquote-color: var(--hx-primary-3);
+  --embed-border-start: 2px solid color-mix(in oklch, var(--interactive-accent) 50%, transparent);
+  --hr-color: var(--hx-bg-40);
+
+  /* Code: H1, H4, accent, black and grey on a very light grey well */
+  --code-background: var(--hx-code-bg);
+  --code-border-width: 1px;
+  --code-border-color: var(--color-base-20);
+  --code-radius: 6px;
+  --code-normal: var(--text-normal);
+  --code-comment: var(--hx-bg-60);
+  --code-function: var(--hx-primary-4);
+  --code-important: var(--hx-accent);
+  --code-keyword: var(--hx-primary);
+  --code-operator: var(--hx-bg-60);
+  --code-property: var(--text-normal);
+  --code-punctuation: var(--hx-bg-60);
+  --code-string: var(--hx-accent);
+  --code-tag: var(--hx-primary);
+  --code-value: var(--hx-primary-4);
+  --hx-inline-code-color: var(--hx-primary-3);
+
+  /* Highlights: light primary */
+  --text-highlight-bg: var(--hx-highlight);
+
+  /* Tables */
+  --table-border-color: var(--color-base-25);
+  --table-header-background: var(--color-base-05);
+  --table-header-color: var(--text-normal);
+  --table-row-background-hover: var(--color-base-05);
+
+  /* Callouts: very light grey, grey hairline; only the title is coloured
+     (see section 5). */
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.25;
+  --callout-radius: 8px;
+
+  /* Graph and canvas */
+  --graph-line: var(--color-base-30);
+  --graph-node: color-mix(in oklab, var(--text-accent) 55%, var(--text-muted));
+  --graph-node-unresolved: var(--text-faint);
+  --graph-node-focused: var(--text-accent);
+  --graph-node-tag: var(--hx-primary-3);
+  --graph-node-attachment: var(--hx-accent);
+  --graph-text: var(--text-normal);
+  --canvas-dot-pattern: var(--color-base-25);
+}
+
+
+/* =====================================================================
+   4. INLINE
+   ===================================================================== */
+
+/* Links: a light primary bar, zero height at rest, rises to fill the
+   word on hover. The underline comes from --link-decoration above. */
+.markdown-rendered :is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+  font-weight: var(--link-weight);
+  background-image: linear-gradient(var(--hx-link-bar), var(--hx-link-bar));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0;
+  padding-inline-end: 0;
+  border-radius: 2px;
+  transition:
+    background-size var(--anim-duration-moderate) var(--anim-motion-smooth),
+    color var(--anim-duration-fast) ease;
+}
+
+.markdown-rendered :is(.internal-link, .external-link):hover,
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline:hover {
+  background-size: 100% 100%;
+}
+
+/* All links: accent underline. */
+.markdown-rendered :is(.internal-link, .external-link),
+.markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link, .cm-url) .cm-underline {
+  text-decoration-color: var(--hx-accent);
+}
+
+/* Reading view keeps Obsidian's external-link icon as a second layer. */
+.markdown-rendered .external-link {
+  background-image: linear-gradient(var(--hx-link-bar), var(--hx-link-bar)), url("./public/external-link.svg");
+  background-size: 100% 0, 0.825em;
+  background-position: 0 100%, right 0.25em;
+  padding-inline-end: 0.9em;
+}
+
+.markdown-rendered .external-link:hover {
+  background-size: 100% 100%, 0.825em;
+}
+
+/* Secondary (serif) font: file-type labels, the Properties heading and
+   property names, and the "Add property" button. */
+.nav-file-tag,
+.metadata-properties-title,
+.metadata-property-key,
+.metadata-property-key-input,
+.metadata-add-button,
+.metadata-add-button .text-button-label {
+  font-family: var(--hx-font-secondary);
+}
+
+/* Mono font beyond code: property values, raw math source, the whole
+   status bar and keyboard-shortcut labels. */
+.metadata-property-value :is(.metadata-input-longtext, input, .multi-select-pill-content),
+.cm-s-obsidian span.cm-math,
+.status-bar,
+.status-bar .status-bar-item,
+kbd,
+.setting-hotkey,
+.suggestion-hotkey {
+  font-family: var(--font-monospace);
+}
+
+/* Strikethrough: H5 primary. */
+.markdown-rendered :is(del, s),
+.cm-s-obsidian span.cm-strikethrough {
+  color: var(--hx-primary-5);
+}
+
+/* Math, inline and block: H4 primary (MathJax inherits the colour). */
+.math {
+  color: var(--hx-primary-4);
+}
+
+/* Property pills (tags and list values alike): same height and a grey
+   frame drawn as an inset shadow, so the pill doesn't change size. Text
+   colour is left to Obsidian: tag text is blue, list-value text black. */
+.multi-select-pill {
+  color: var(--pill-color);
+  height: 1.5em;
+  padding-block: 3.5px;
+  line-height: 14px;
+  box-shadow: inset 0 0 0 1px var(--hx-bg-25);
+}
+
+.multi-select-pill:hover {
+  color: var(--pill-color-hover);
+  box-shadow: inset 0 0 0 1px var(--hx-bg-30);
+}
+
+/* List-value pills have bare text in the content box and no horizontal
+   padding; tag pills wrap their text in a span, which already has it. */
+.multi-select-pill-content:not(:has(> span)) {
+  padding-inline: 0.65em;
+}
+
+.multi-select-pill:not(:has(> .multi-select-pill-content > span)) .multi-select-pill-remove-button {
+  margin-inline-end: 0.45em;
+}
+
+/* Property pills: accent remove "x". */
+.multi-select-pill .multi-select-pill-remove-button {
+  color: var(--hx-accent);
+}
+
+.multi-select-pill .multi-select-pill-remove-button:hover {
+  color: var(--text-accent-hover);
+}
+
+/* Footnotes: references and the notes themselves in H3 primary. */
+.markdown-rendered :is(.footnote-link, .footnote-ref, .footnote-ref a, .footnotes, .footnotes li),
+.cm-s-obsidian :is(span.cm-footref, span.cm-hmd-footnote) {
+  color: var(--hx-primary-3);
+}
+
+/* Inline code: H3 primary on a very light grey pill. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  color: var(--hx-inline-code-color);
+}
+
+.cm-s-obsidian span.cm-inline-code {
+  border-width: var(--code-border-width);
+  border-radius: var(--code-radius);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  border-radius: 3px;
+  padding-inline: 0.1em;
+}
+
+
+/* =====================================================================
+   5. BLOCKS
+   ===================================================================== */
+
+/* Horizontal rule: light grey line with a stretched ∞ glyph. The glyph is
+   --hx-hr-glyph; the plain-line toggle (Style Settings) hides it. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  position: relative;
+  overflow: visible;
+  height: 0;
+  margin-block: 2.5em;
+  border: none;
+  border-top: 1px solid var(--hr-color);
+}
+
+.markdown-rendered hr::after,
+.markdown-source-view.mod-cm6 .hr hr::after {
+  content: var(--hx-hr-glyph);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, calc(-50% - 1pt)) scaleX(1.6);
+  padding: 0 0.35em;
+  line-height: 1;
+  color: var(--hr-color);
+  background-color: var(--background-primary);
+}
+
+body.hx-plain-hr .markdown-rendered hr::after,
+body.hx-plain-hr .markdown-source-view.mod-cm6 .hr hr::after {
+  content: none;
+}
+
+/* Footnotes get a plain hairline without the glyph. */
+.markdown-rendered .footnotes hr {
+  margin-block: 2em 1em;
+}
+
+.markdown-rendered .footnotes hr::after {
+  content: none;
+}
+
+/* Code blocks */
+.markdown-rendered pre {
+  border: var(--code-border-width) solid var(--code-border-color);
+}
+
+.cm-s-obsidian span.code-block-flair {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Callouts: very light grey background and a grey hairline for every type;
+   the title, icon and fold arrow take --callout-color, which is H3 primary
+   except for the danger and warning families. */
+.callout[data-callout] {
+  --callout-color: var(--hx-primary-3);
+  background-color: var(--hx-surface);
+  border-color: var(--hx-bg-70);
+}
+
+.callout:is([data-callout="danger"], [data-callout="error"], [data-callout="failure"],
+  [data-callout="fail"], [data-callout="missing"], [data-callout="bug"]) {
+  --callout-color: var(--hx-red);
+}
+
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --callout-color: var(--hx-accent);
+}
+
+/* Custom callout icons */
+.callout[data-callout="success"] { --callout-icon: lucide-trophy; }
+.callout[data-callout="warning"] { --callout-icon: lucide-octagon-alert; }
+.callout[data-callout="error"] { --callout-icon: lucide-triangle-alert; }
+.callout[data-callout="info"] { --callout-icon: lucide-info; }
+.callout[data-callout="quote"] { --callout-icon: lucide-quote; }
+.callout[data-callout="note"] { --callout-icon: lucide-notebook-pen; }
+.callout[data-callout="highlight"] { --callout-icon: lucide-highlighter; }
+.callout[data-callout="idea"] { --callout-icon: lucide-lightbulb; }
+.callout[data-callout="task"] { --callout-icon: lucide-circle-check-big; }
+.callout[data-callout="reminder"] { --callout-icon: lucide-bell-ring; }
+.callout[data-callout="analysis"] { --callout-icon: lucide-chart-pie; }
+.callout[data-callout="inspiration"] { --callout-icon: lucide-sunrise; }
+.callout[data-callout="faq"] { --callout-icon: lucide-message-circle-question; }
+.callout[data-callout="code"] { --callout-icon: lucide-code; }
+.callout[data-callout="goal"] { --callout-icon: lucide-target; }
+.callout[data-callout="celebration"] { --callout-icon: lucide-party-popper; }
+.callout[data-callout="bug"] { --callout-icon: lucide-bug; }
+.callout[data-callout="gift"] { --callout-icon: lucide-gift; }
+.callout[data-callout="puzzle"] { --callout-icon: lucide-puzzle; }
+.callout[data-callout="bookmark"] { --callout-icon: lucide-bookmark; }
+.callout[data-callout="calendar"] { --callout-icon: lucide-calendar; }
+.callout[data-callout="team"] { --callout-icon: lucide-users; }
+
+/* In-progress task "- [/]": half-filled checkbox. */
+input[data-task="/"]:checked,
+li[data-task="/"] > input:checked,
+li[data-task="/"] > p > input:checked {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  border-color: var(--checkbox-color);
+}
+
+input[data-task="/"]:checked::after,
+li[data-task="/"] > input:checked::after,
+li[data-task="/"] > p > input:checked::after {
+  width: calc(var(--checkbox-size) / 2);
+  background-color: var(--checkbox-color);
+  -webkit-mask-image: none;
+}
+
+/* Cancelled task "- [-]": hollow box with a dash, struck through and faded. */
+body:not(.tasks) li[data-task="-"].task-list-item.is-checked,
+body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--hx-bg-70);
+  text-decoration: line-through;
+  text-decoration-color: var(--hx-bg-60);
+}
+
+input[data-task="-"]:checked,
+li[data-task="-"] > input:checked,
+li[data-task="-"] > p > input:checked {
+  position: relative;
+  background-color: transparent;
+  border-color: var(--hx-bg-50);
+}
+
+input[data-task="-"]:checked::after,
+li[data-task="-"] > input:checked::after,
+li[data-task="-"] > p > input:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-color: var(--hx-bg-50);
+  -webkit-mask-image: none;
+}
+
+/* Important task "- [!]": bold warning glyph, box unfilled, text unstruck. */
+input[data-task="!"]:checked,
+li[data-task="!"] > input:checked,
+li[data-task="!"] > p > input:checked {
+  position: relative;
+  background-color: transparent;
+  border-color: var(--hx-red);
+}
+
+input[data-task="!"]:checked::after,
+li[data-task="!"] > input:checked::after,
+li[data-task="!"] > p > input:checked::after {
+  content: "!";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: calc(var(--checkbox-size) * 0.85);
+  line-height: 1;
+  color: var(--hx-red);
+  -webkit-mask-image: none;
+}
+
+
+/* =====================================================================
+   6. CHROME
+   ===================================================================== */
+
+/* Active tab: an accent cap along the top edge, in every tab group.
+   (The header's own ::before/::after draw the curved tab feet, so the
+   cap hangs off the inner element.) */
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: var(--size-4-3);
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background-color: var(--hx-accent);
+}
+
+/* The active tab's title is a little larger than the others. */
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-size: calc(var(--tab-font-size, var(--font-ui-small)) * 1.15);
+}
+
+/* Tab close button: icon colour at rest, accent on hover. */
+.workspace-tab-header .workspace-tab-header-inner-close-button:hover {
+  color: var(--hx-accent);
+}
+
+/* Tooltips: a thin border in the selected-item colour. */
+.tooltip {
+  border: 1px solid var(--hx-primary);
+}
+
+/* Search boxes (settings, file search, …): a grey hairline at rest and an
+   H1 primary frame while focused, set directly so the "raised" variant
+   gets one too. Inset shadow, so the box doesn't change size. */
+body .search-input-container input[type="search"] {
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover);
+}
+
+body .search-input-container input[type="search"]:focus,
+body .search-input-container input[type="search"]:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--hx-primary);
+}
+
+/* File explorer: an open folder's arrow takes the accent; collapsed
+   folders keep the faint arrow. */
+.nav-folder-title .collapse-icon:not(.is-collapsed) {
+  --nav-collapse-icon-color: var(--text-accent);
+}
+
+/* Settings sidebar: match the file explorer's active item. */
+body:not(.is-phone) :is(.vertical-tab-nav-item, .horizontal-tab-nav-item).is-active {
+  color: var(--nav-item-color-active);
+  background-color: var(--nav-item-background-active);
+}
+
+/* Command palette / quick switcher: solid primary selection. */
+.suggestion-item.is-selected {
+  color: var(--nav-item-color-selected);
+  background-color: var(--hx-primary);
+}
+
+/* Every piece of text in a selected suggestion (title, path, explanation,
+   highlighted match, hotkey) takes the item's colour, not its usual grey
+   or accent. A catch-all because the search hints' class names are unknown. */
+.suggestion-item.is-selected * {
+  color: inherit;
+}
+
+/* Icons on a selected item take the item's text colour instead of the
+   grey icon colour. */
+body:not(.is-phone) :is(.vertical-tab-nav-item, .horizontal-tab-nav-item).is-active :is(.vertical-tab-nav-item-icon, .vertical-tab-nav-item-chevron, .svg-icon),
+.tree-item-self.is-active .svg-icon,
+.suggestion-item.is-selected .svg-icon {
+  color: inherit;
+}
+
+/* =====================================================================
+   7. PRINT
+   When exporting to PDF from dark mode, the dark highlight blend (lighten)
+   would vanish against white paper. Light mode is unaffected.
+   ===================================================================== */
+
+@media print {
+  .theme-dark,
+  .is-mobile.theme-dark {
+    --highlight-mix-blend-mode: darken;
+  }
+}
+
+/* @settings
+
+name: Helix
+id: helix
+settings:
+    -
+        id: hx-colors
+        title: Colours
+        description: Three base colours; every other shade derives from them
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: hx-primary
+        title: Primary
+        description: Headings, links, icons, selection (H2–H6 and the named hues derive from it)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#1b7cc4'
+        default-dark: '#6cb1ef'
+    -
+        id: hx-accent
+        title: Accent
+        description: Italics, underlines, checkbox frames, tab cap
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#e86f00'
+        default-dark: '#e86f00'
+    -
+        id: hx-background
+        title: Background
+        description: Page background (all greys derive from it)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#fafafa'
+        default-dark: '#1e1e1e'
+    -
+        id: hx-options
+        title: Options
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: hx-plain-hr
+        title: Plain horizontal rule
+        description: Draw a simple line instead of the ∞ glyph
+        type: class-toggle
+        default: false
+
+*/
