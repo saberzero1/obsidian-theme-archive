@@ -106,7 +106,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/primary-simplified"><img src="../themes/primary-simplified/screenshot.png" alt="Primary Simplified" width="100%" loading="lazy"></a><br><a href="../themes/primary-simplified"><b>Primary Simplified</b></a></td>
 <td width="33%" valign="top"><a href="../themes/prime"><img src="../themes/prime/screenshot.png" alt="Prime" width="100%" loading="lazy"></a><br><a href="../themes/prime"><b>Prime</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/primidian"><img src="../themes/primidian/screenshot.png" alt="Primidian" width="100%" loading="lazy"></a><br><a href="../themes/primidian"><b>Primidian</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/primidian"><img src="../themes/primidian/screenshot.png" alt="Primidian" width="100%" loading="lazy"></a><br><a href="../themes/primidian"><b>Primidian</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/prism"><img src="../themes/prism/screenshot.png" alt="Prism" width="100%" loading="lazy"></a><br><a href="../themes/prism"><b>Prism</b></a></td>

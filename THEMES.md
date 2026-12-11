@@ -992,7 +992,7 @@
 | [Primary](themes/primary) | [primary-theme/obsidian](https://github.com/primary-theme/obsidian) | 49 | 2.10.0 | delisted | [view](themes/primary/screenshot.png) |
 | [Primary Simplified](themes/primary-simplified) | [voi-tech/obsidian-primary-simplified](https://github.com/voi-tech/obsidian-primary-simplified) | 14 | 26.12.1 | listed | [view](themes/primary-simplified/screenshot.png) |
 | [Prime](themes/prime) | [rivea0/obsidian-prime](https://github.com/rivea0/obsidian-prime) | 9 | 1.1.4 | delisted | [view](themes/prime/screenshot.png) |
-| [Primidian](themes/primidian) | [shivu516/Primidian](https://github.com/shivu516/Primidian) | 2 | 1.1.0 | delisted | [view](themes/primidian/screenshot.png) |
+| [Primidian](themes/primidian) | [shivu516/Primidian](https://github.com/shivu516/Primidian) | 2 | 1.1.0 | listed | [view](themes/primidian/screenshot.png) |
 | [Prism](themes/prism) | [damiankorcz/Prism-Theme](https://github.com/damiankorcz/Prism-Theme) | 115 | 3.8.0 | listed | [view](themes/prism/screenshot.png) |
 | [Prism Glass](themes/prism-glass) | [norman-lawyer/prism-glass](https://github.com/norman-lawyer/prism-glass) | 2 | 1.0.1 | listed | [view](themes/prism-glass/screenshot.png) |
 | [Prismatica](themes/prismatica) | [br1ghtburn/prismatica](https://github.com/br1ghtburn/prismatica) | 3 | 2.1.2 | listed | [view](themes/prismatica/screenshot.png) |
