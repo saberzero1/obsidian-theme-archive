@@ -21,7 +21,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/termina"><img src="../themes/termina/screenshot.png" alt="termina" width="100%" loading="lazy"></a><br><a href="../themes/termina"><b>termina</b></a></td>
 <td width="33%" valign="top"><a href="../themes/terminal"><img src="../themes/terminal/screenshot.png" alt="Terminal" width="100%" loading="lazy"></a><br><a href="../themes/terminal"><b>Terminal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/terminal-notes"><img src="../themes/terminal-notes/screenshot.jpg" alt="Terminal Notes" width="100%" loading="lazy"></a><br><a href="../themes/terminal-notes"><b>Terminal Notes</b></a></td>
+<td width="33%" valign="top"><a href="../themes/terminal-notes"><img src="../themes/terminal-notes/screenshot.jpg" alt="Terminal Notes" width="100%" loading="lazy"></a><br><a href="../themes/terminal-notes"><b>Terminal Notes</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/terminal-workbench"><img src="../themes/terminal-workbench/screenshot.png" alt="Terminal Workbench" width="100%" loading="lazy"></a><br><a href="../themes/terminal-workbench"><b>Terminal Workbench</b></a> <sub>(no longer listed)</sub></td>

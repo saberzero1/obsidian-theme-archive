@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/improved-potato"><img src="../themes/improved-potato/screenshot.png" alt="Improved Potato" width="100%" loading="lazy"></a><br><a href="../themes/improved-potato"><b>Improved Potato</b></a></td>
-<td width="33%" valign="top"><a href="../themes/incident-review"><img src="../themes/incident-review/screenshot.jpg" alt="Incident Review" width="100%" loading="lazy"></a><br><a href="../themes/incident-review"><b>Incident Review</b></a></td>
+<td width="33%" valign="top"><a href="../themes/incident-review"><img src="../themes/incident-review/screenshot.jpg" alt="Incident Review" width="100%" loading="lazy"></a><br><a href="../themes/incident-review"><b>Incident Review</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/infosecwarrior-ui"><img src="../themes/infosecwarrior-ui/screenshot.png" alt="Infosecwarrior UI" width="100%" loading="lazy"></a><br><a href="../themes/infosecwarrior-ui"><b>Infosecwarrior UI</b></a></td>
 </tr>
 <tr>
