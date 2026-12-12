@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/markedit-github"><img src="../themes/markedit-github/screenshot.png" alt="MarkEdit GitHub" width="100%" loading="lazy"></a><br><a href="../themes/markedit-github"><b>MarkEdit GitHub</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/materia-ui"><img src="../themes/materia-ui/screenshot.webp" alt="Materia UI" width="100%" loading="lazy"></a><br><a href="../themes/materia-ui"><b>Materia UI</b></a></td>
+<td width="33%" valign="top"><a href="../themes/materia-ui"><img src="../themes/materia-ui/screenshot.png" alt="Materia UI" width="100%" loading="lazy"></a><br><a href="../themes/materia-ui"><b>Materia UI</b></a></td>
 <td width="33%" valign="top"><a href="../themes/material-3"><img src="../themes/material-3/screenshot.png" alt="Material 3" width="100%" loading="lazy"></a><br><a href="../themes/material-3"><b>Material 3</b></a></td>
 <td width="33%" valign="top"><a href="../themes/material-3-expressive"><img src="../themes/material-3-expressive/screenshot.png" alt="Material 3 Expressive" width="100%" loading="lazy"></a><br><a href="../themes/material-3-expressive"><b>Material 3 Expressive</b></a></td>
 </tr>
@@ -125,7 +125,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/monochroyou"><img src="../themes/monochroyou/screenshot.png" alt="monochroYOU" width="100%" loading="lazy"></a><br><a href="../themes/monochroyou"><b>monochroYOU</b></a></td>
-<td width="33%" valign="top"><a href="../themes/monograph"><img src="../themes/monograph/screenshot.webp" alt="Monograph" width="100%" loading="lazy"></a><br><a href="../themes/monograph"><b>Monograph</b></a></td>
+<td width="33%" valign="top"><a href="../themes/monograph"><img src="../themes/monograph/screenshot.png" alt="Monograph" width="100%" loading="lazy"></a><br><a href="../themes/monograph"><b>Monograph</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monogray"><img src="../themes/monogray/screenshot.png" alt="MonoGray" width="100%" loading="lazy"></a><br><a href="../themes/monogray"><b>MonoGray</b></a></td>
 </tr>
 <tr>

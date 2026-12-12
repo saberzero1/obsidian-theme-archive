@@ -16,7 +16,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/fastppuccin"><img src="../themes/fastppuccin/screenshot.png" alt="FastPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/fastppuccin"><b>FastPpuccin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/feather"><img src="../themes/feather/screenshot.png" alt="Feather" width="100%" loading="lazy"></a><br><a href="../themes/feather"><b>Feather</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/finding-aid"><img src="../themes/finding-aid/screenshot.jpg" alt="Finding Aid" width="100%" loading="lazy"></a><br><a href="../themes/finding-aid"><b>Finding Aid</b></a></td>
+<td width="33%" valign="top"><a href="../themes/finding-aid"><img src="../themes/finding-aid/screenshot.jpg" alt="Finding Aid" width="100%" loading="lazy"></a><br><a href="../themes/finding-aid"><b>Finding Aid</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/firefly"><img src="../themes/firefly/screenshot.png" alt="Firefly" width="100%" loading="lazy"></a><br><a href="../themes/firefly"><b>Firefly</b></a></td>

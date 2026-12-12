@@ -469,7 +469,7 @@
 | [Fantasy](themes/fantasy) | [especialkim/obsidian-theme-fantasy](https://github.com/especialkim/obsidian-theme-fantasy) | 3 | 1.0.2 | listed | [view](themes/fantasy/screenshot.png) |
 | [FastPpuccin](themes/fastppuccin) | [lostviking09/obsidian-fastppuccin](https://github.com/lostviking09/obsidian-fastppuccin) | 7 | 1.1.4 | listed | [view](themes/fastppuccin/screenshot.png) |
 | [Feather](themes/feather) | [zfmohammed/obsidian-feather](https://github.com/zfmohammed/obsidian-feather) | 2 | 0.1.0 | delisted | [view](themes/feather/screenshot.png) |
-| [Finding Aid](themes/finding-aid) | [theluckystrike/notemods-theme-finding-aid](https://github.com/theluckystrike/notemods-theme-finding-aid) | 5 | 1.0.4 | listed, repo gone | [view](themes/finding-aid/screenshot.jpg) |
+| [Finding Aid](themes/finding-aid) | [theluckystrike/notemods-theme-finding-aid](https://github.com/theluckystrike/notemods-theme-finding-aid) | 5 | 1.0.4 | delisted, repo gone | [view](themes/finding-aid/screenshot.jpg) |
 | [Firefly](themes/firefly) | [lazercaveman/obsidian-firefly-theme](https://github.com/lazercaveman/obsidian-firefly-theme) | 18 | 0.0.0 | listed | [view](themes/firefly/screenshot.png) |
 | [Firelight](themes/firelight) | [ridusaini/obsidian-firelight](https://github.com/ridusaini/obsidian-firelight) | 3 | 1.1.1 | listed | [view](themes/firelight/screenshot.png) |
 | [Fireplace](themes/fireplace) | [sspaeti/obsidian_fireplace](https://github.com/sspaeti/obsidian_fireplace) | 1 | 1.0.0 | listed | [view](themes/fireplace/screenshot.png) |
@@ -710,7 +710,7 @@
 | [March](themes/march) | [sakurastral/obsidian-march-theme](https://github.com/sakurastral/obsidian-march-theme) | 24 | 1.6.7 | listed | [view](themes/march/screenshot.png) |
 | [Margin](themes/margin) | [yeechak/obsidian-margin](https://github.com/yeechak/obsidian-margin) | 5 | 0.1.4 | listed | [view](themes/margin/screenshot.png) |
 | [MarkEdit GitHub](themes/markedit-github) | [egaojing/obsidian-markedit-github](https://github.com/egaojing/obsidian-markedit-github) | 2 | 1.0.1 | listed | [view](themes/markedit-github/screenshot.png) |
-| [Materia UI](themes/materia-ui) | [specblades/obsidian-materia-ui](https://github.com/specblades/obsidian-materia-ui) | 2 | 1.4.1 | listed | [view](themes/materia-ui/screenshot.webp) |
+| [Materia UI](themes/materia-ui) | [specblades/obsidian-materia-ui](https://github.com/specblades/obsidian-materia-ui) | 2 | 1.4.1 | listed | [view](themes/materia-ui/screenshot.png) |
 | [Material 3](themes/material-3) | [harmfulbreeze/obsidian-material-3-theme](https://github.com/harmfulbreeze/obsidian-material-3-theme) | 19 | 1.9.1 | listed | [view](themes/material-3/screenshot.png) |
 | [Material 3 Expressive](themes/material-3-expressive) | [joangen/Obsidian-Material-3-Expressive](https://github.com/joangen/Obsidian-Material-3-Expressive) | 16 | 1.3.1 | listed | [view](themes/material-3-expressive/screenshot.png) |
 | [Material Flat](themes/material-flat) | [threethan/obsidian-material-flat-theme](https://github.com/threethan/obsidian-material-flat-theme) | 44 | 1.4.4 | delisted | [view](themes/material-flat/screenshot.png) |
@@ -771,7 +771,7 @@
 | [mono black (monochrome, charcoal)](themes/mono-black-monochrome-charcoal) | [zechartiahsaher/obsidian-mono-black](https://github.com/zechartiahsaher/obsidian-mono-black) | 1 | 1.0.0 | listed | [view](themes/mono-black-monochrome-charcoal/screenshot.png) |
 | [Mono High Contrast](themes/mono-high-contrast) | [manuelcoca/obsidian-mono-high-contrast-theme](https://github.com/manuelcoca/obsidian-mono-high-contrast-theme) | 2 | 1.0.1 | listed | [view](themes/mono-high-contrast/screenshot.png) |
 | [monochroYOU](themes/monochroyou) | [guimar10/monochroYou](https://github.com/guimar10/monochroYou) | 5 | 1.0.5 | listed | [view](themes/monochroyou/screenshot.png) |
-| [Monograph](themes/monograph) | [baguma03/obsidian-theme-monograph](https://github.com/baguma03/obsidian-theme-monograph) | 6 | 2.0.0.0 | listed | [view](themes/monograph/screenshot.webp) |
+| [Monograph](themes/monograph) | [baguma03/obsidian-theme-monograph](https://github.com/baguma03/obsidian-theme-monograph) | 6 | 2.0.0.0 | listed | [view](themes/monograph/screenshot.png) |
 | [MonoGray](themes/monogray) | [jmj-eo/obsidian-monogray](https://github.com/jmj-eo/obsidian-monogray) | 3 | 1.0.2 | listed | [view](themes/monogray/screenshot.png) |
 | [Monokai](themes/monokai) | [bitschleuder/obsidian-monokai-theme](https://github.com/bitschleuder/obsidian-monokai-theme) | 2 | 1.0.1 | listed | [view](themes/monokai/screenshot.png) |
 | [monokai-filtersun-spectrum](themes/monokai-filtersun-spectrum) | [soldni/monokai-filtersun-spectrum](https://github.com/soldni/monokai-filtersun-spectrum) | 1 | 1.0.0 | listed | [view](themes/monokai-filtersun-spectrum/screenshot.png) |
