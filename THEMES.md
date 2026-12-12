@@ -939,7 +939,7 @@
 | [Panda Syntax](themes/panda-syntax) | [linyanna/panda-syntax-obsidian](https://github.com/linyanna/panda-syntax-obsidian) | 3 | 2.0.0 | listed | [view](themes/panda-syntax/screenshot.png) |
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
 | [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed | [view](themes/panorama/screenshot.png) |
-| [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed | [view](themes/paper-blue/screenshot.jpg) |
+| [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed, repo gone | [view](themes/paper-blue/screenshot.jpg) |
 | [Paper Ember](themes/paper-ember) | [yeechak/paper-ember](https://github.com/yeechak/paper-ember) | 2 | 0.2.3 | delisted, repo gone |  |
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
 | [paper-lite](themes/paper-lite) | [jrayas/paper-lite](https://github.com/jrayas/paper-lite) | 13 | 1.0.0 | listed | [view](themes/paper-lite/screenshot.png) |
