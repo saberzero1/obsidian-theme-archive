@@ -31,7 +31,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/lesswrong"><img src="../themes/lesswrong/screenshot.png" alt="LessWrong" width="100%" loading="lazy"></a><br><a href="../themes/lesswrong"><b>LessWrong</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lesswrong-inspired"><img src="../themes/lesswrong-inspired/screenshot.png" alt="LessWrong Inspired" width="100%" loading="lazy"></a><br><a href="../themes/lesswrong-inspired"><b>LessWrong Inspired</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lets-sail"><img src="../themes/lets-sail/screenshot.webp" alt="Lets Sail" width="100%" loading="lazy"></a><br><a href="../themes/lets-sail"><b>Lets Sail</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lets-sail"><img src="../themes/lets-sail/screenshot.png" alt="Lets Sail" width="100%" loading="lazy"></a><br><a href="../themes/lets-sail"><b>Lets Sail</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lexmechanic"><img src="../themes/lexmechanic/screenshot.png" alt="Lexmechanic" width="100%" loading="lazy"></a><br><a href="../themes/lexmechanic"><b>Lexmechanic</b></a></td>
