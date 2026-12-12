@@ -80,6 +80,6 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/exotic"><img src="../themes/exotic/screenshot.png" alt="Exotic" width="100%" loading="lazy"></a><br><a href="../themes/exotic"><b>Exotic</b></a></td>
-<td width="33%" valign="top"><a href="../themes/eye-safe-writer"><img src="../themes/eye-safe-writer/screenshot.png" alt="Eye Safe Writer" width="100%" loading="lazy"></a><br><a href="../themes/eye-safe-writer"><b>Eye Safe Writer</b></a></td>
+<td width="33%" valign="top"><a href="../themes/eye-safe-writer"><img src="../themes/eye-safe-writer/screenshot.png" alt="Eye Safe Writer" width="100%" loading="lazy"></a><br><a href="../themes/eye-safe-writer"><b>Eye Safe Writer</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>

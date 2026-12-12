@@ -61,7 +61,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/lomes"><img src="../themes/lomes/screenshot.png" alt="Lomes" width="100%" loading="lazy"></a><br><a href="../themes/lomes"><b>Lomes</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lorens"><img src="../themes/lorens/screenshot.png" alt="Lorens" width="100%" loading="lazy"></a><br><a href="../themes/lorens"><b>Lorens</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lotus-pond"><img src="../themes/lotus-pond/screenshot.webp" alt="Lotus Pond" width="100%" loading="lazy"></a><br><a href="../themes/lotus-pond"><b>Lotus Pond</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lotus-pond"><img src="../themes/lotus-pond/screenshot.png" alt="Lotus Pond" width="100%" loading="lazy"></a><br><a href="../themes/lotus-pond"><b>Lotus Pond</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/love"><img src="../themes/love/screenshot.png" alt="Love" width="100%" loading="lazy"></a><br><a href="../themes/love"><b>Love</b></a></td>

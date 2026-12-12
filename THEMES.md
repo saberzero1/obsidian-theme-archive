@@ -460,7 +460,7 @@
 | [Evernote-Like](themes/evernote-like) | [diogobsfsilva-glitch/obsidian-evernote-like-theme](https://github.com/diogobsfsilva-glitch/obsidian-evernote-like-theme) | 2 | 1.0.1 | listed | [view](themes/evernote-like/screenshot.png) |
 | [EvilRed](themes/evilred) | [tu2-atmanand/EvilRed-ObsidianTheme](https://github.com/tu2-atmanand/EvilRed-ObsidianTheme) | 4 | 1.0.4 | listed | [view](themes/evilred/screenshot.png) |
 | [Exotic](themes/exotic) | [jzcurious/obsidian-theme-exotic-original](https://github.com/jzcurious/obsidian-theme-exotic-original) | 2 | 1.0.0 | listed | [view](themes/exotic/screenshot.png) |
-| [Eye Safe Writer](themes/eye-safe-writer) | [nicolamoscufo/eye-safe-writer](https://github.com/nicolamoscufo/eye-safe-writer) | 12 | 1.8.4 | listed | [view](themes/eye-safe-writer/screenshot.png) |
+| [Eye Safe Writer](themes/eye-safe-writer) | [nicolamoscufo/eye-safe-writer](https://github.com/nicolamoscufo/eye-safe-writer) | 12 | 1.8.4 | delisted | [view](themes/eye-safe-writer/screenshot.png) |
 | [Faceless HUD](themes/faceless-hud) | [precieuxfassinou/faceless-hud](https://github.com/precieuxfassinou/faceless-hud) | 2 | 1.0.1 | listed | [view](themes/faceless-hud/screenshot.png) |
 | [Factory](themes/factory) | [eemery/obs-factory](https://github.com/eemery/obs-factory) | 1 | 0.1.0 | listed | [view](themes/factory/screenshot.png) |
 | [Faded](themes/faded) | [joshkasap/Obsidian-Faded-Theme](https://github.com/joshkasap/Obsidian-Faded-Theme) | 28 | 2.0.29 | listed | [view](themes/faded/screenshot.png) |
@@ -681,7 +681,7 @@
 | [Locus](themes/locus) | [jeff1995/Locus](https://github.com/jeff1995/Locus) | 5 | 1.0.0 | listed | [view](themes/locus/screenshot.png) |
 | [Lomes](themes/lomes) | [r529/lomes](https://github.com/r529/lomes) | 2 | 1.0.1 | listed | [view](themes/lomes/screenshot.png) |
 | [Lorens](themes/lorens) | [lorens-osman-dev/Lorens-Obsidian-Theme](https://github.com/lorens-osman-dev/Lorens-Obsidian-Theme) | 7 | 1.0.6 | listed | [view](themes/lorens/screenshot.png) |
-| [Lotus Pond](themes/lotus-pond) | [iiamchloechloe-pixel/obsidian-lotus-pond](https://github.com/iiamchloechloe-pixel/obsidian-lotus-pond) | 2 | 1.0.1 | listed | [view](themes/lotus-pond/screenshot.webp) |
+| [Lotus Pond](themes/lotus-pond) | [iiamchloechloe-pixel/obsidian-lotus-pond](https://github.com/iiamchloechloe-pixel/obsidian-lotus-pond) | 2 | 1.0.1 | listed | [view](themes/lotus-pond/screenshot.png) |
 | [Love](themes/love) | [wulflo/obsidian-Amor](https://github.com/wulflo/obsidian-Amor) | 2 | 1.0.6 | listed | [view](themes/love/screenshot.png) |
 | [Lucid](themes/lucid) | [bsbbera/lucid-obsidian](https://github.com/bsbbera/lucid-obsidian) | 7 | 2.0.0 | delisted | [view](themes/lucid/screenshot.png) |
 | [Lucy](themes/lucy) | [gabrielbacha/Obsidian-Lucy](https://github.com/gabrielbacha/Obsidian-Lucy) | 15 | 1.0.14 | listed | [view](themes/lucy/screenshot.png) |
