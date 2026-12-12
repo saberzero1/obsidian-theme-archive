@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/nightly-wolf"><img src="../themes/nightly-wolf/screenshot.png" alt="Nightly Wolf" width="100%" loading="lazy"></a><br><a href="../themes/nightly-wolf"><b>Nightly Wolf</b></a></td>
-<td width="33%" valign="top"><a href="../themes/niltavi"><img src="../themes/niltavi/screenshot.webp" alt="Niltavi" width="100%" loading="lazy"></a><br><a href="../themes/niltavi"><b>Niltavi</b></a></td>
+<td width="33%" valign="top"><a href="../themes/niltavi"><img src="../themes/niltavi/screenshot.png" alt="Niltavi" width="100%" loading="lazy"></a><br><a href="../themes/niltavi"><b>Niltavi</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nobb"><img src="../themes/nobb/screenshot.jpg" alt="nobb" width="100%" loading="lazy"></a><br><a href="../themes/nobb"><b>nobb</b></a></td>
 </tr>
 <tr>

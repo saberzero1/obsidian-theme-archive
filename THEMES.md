@@ -836,7 +836,7 @@
 | [Nightfox](themes/nightfox) | [markmacode/obsidian-nightfox](https://github.com/markmacode/obsidian-nightfox) | 2 | 1.0.1 | listed | [view](themes/nightfox/screenshot.png) |
 | [Nightingale](themes/nightingale) | [frank0713/nightingale-obsidian](https://github.com/frank0713/nightingale-obsidian) | 3 | 0.1.1 | listed | [view](themes/nightingale/screenshot.png) |
 | [Nightly Wolf](themes/nightly-wolf) | [codejota/NightlyWolf_ObsidianTheme](https://github.com/codejota/NightlyWolf_ObsidianTheme) | 2 | 1.0.0 | listed | [view](themes/nightly-wolf/screenshot.png) |
-| [Niltavi](themes/niltavi) | [niltavi/niltavi-obsidian-theme](https://github.com/niltavi/niltavi-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/niltavi/screenshot.webp) |
+| [Niltavi](themes/niltavi) | [niltavi/niltavi-obsidian-theme](https://github.com/niltavi/niltavi-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/niltavi/screenshot.png) |
 | [No Mans Sky - Atlas](themes/no-mans-sky-atlas) | [elegra1965-source/obsidian-nms-atlas](https://github.com/elegra1965-source/obsidian-nms-atlas) | 6 | 1.3.1 | listed |  |
 | [nobb](themes/nobb) | [buluw/nobb-obsidian](https://github.com/buluw/nobb-obsidian) | 1 | 1.0.0 | listed | [view](themes/nobb/screenshot.jpg) |
 | [Noctilux](themes/noctilux) | [rqxsts/obsidian-Noctilux](https://github.com/rqxsts/obsidian-Noctilux) | 2 | 1.0.1 | delisted | [view](themes/noctilux/screenshot.png) |
