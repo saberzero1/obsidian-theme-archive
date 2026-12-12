@@ -7,7 +7,7 @@
 | [80s Neon](themes/80s-neon) | [deathau/80s-Neon-for-Obsidian.md](https://github.com/deathau/80s-Neon-for-Obsidian.md) | 12 | 1.0.0 | delisted | [view](themes/80s-neon/screenshot.jpg) |
 | [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed | [view](themes/aaaa/screenshot.png) |
 | [Abate](themes/abate) | [kai-h1/Abate-theme](https://github.com/kai-h1/Abate-theme) | 2 | 1.0.1 | delisted | [view](themes/abate/screenshot.png) |
-| [Abecedarium](themes/abecedarium) | [zalenza/Abecedarium-theme](https://github.com/zalenza/Abecedarium-theme) | 22 | 1.0.22 | listed, repo gone | [view](themes/abecedarium/screenshot.png) |
+| [Abecedarium](themes/abecedarium) | [zalenza/Abecedarium-theme](https://github.com/zalenza/Abecedarium-theme) | 22 | 1.0.22 | listed | [view](themes/abecedarium/screenshot.png) |
 | [AbsoluteGruv](themes/absolutegruv) | [kkyrusobad/AbsoluteGruv](https://github.com/kkyrusobad/AbsoluteGruv) | 8 | 2.0.3 | listed | [view](themes/absolutegruv/screenshot.png) |
 | [AbsolutelyBaseline](themes/absolutelybaseline) | [dingye0604/AbsolutelyBaseline](https://github.com/dingye0604/AbsolutelyBaseline) | 3 | 1.0.2 | listed | [view](themes/absolutelybaseline/screenshot.jpg) |
 | [AbsolutelyGlass](themes/absolutelyglass) | [dingye0604/AbsolutelyGlass](https://github.com/dingye0604/AbsolutelyGlass) | 8 | 1.0.11 | listed | [view](themes/absolutelyglass/screenshot.jpg) |
