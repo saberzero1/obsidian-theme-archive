@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vitela"><img src="../themes/vitela/screenshot.png" alt="Vitela" width="100%" loading="lazy"></a><br><a href="../themes/vitela"><b>Vitela</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vitrine"><img src="../themes/vitrine/screenshot.png" alt="Vitrine" width="100%" loading="lazy"></a><br><a href="../themes/vitrine"><b>Vitrine</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vitrine"><img src="../themes/vitrine/screenshot.png" alt="Vitrine" width="100%" loading="lazy"></a><br><a href="../themes/vitrine"><b>Vitrine</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/void"><img src="../themes/void/screenshot.png" alt="Void" width="100%" loading="lazy"></a><br><a href="../themes/void"><b>Void</b></a></td>
 </tr>
 <tr>

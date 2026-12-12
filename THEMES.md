@@ -667,7 +667,7 @@
 | [Lifein](themes/lifein) | [ichris007/Lifein-theme](https://github.com/ichris007/Lifein-theme) | 4 | 1.2.0 | listed | [view](themes/lifein/screenshot.jpg) |
 | [Light & Bright](themes/light-bright) | [bluemoondragon07/obsidian-light-and-bright-theme](https://github.com/bluemoondragon07/obsidian-light-and-bright-theme) | 2 | 2.0.0 | listed | [view](themes/light-bright/screenshot.png) |
 | [LikeXP](themes/likexp) | [usero2/obsidian-themes-LikeXP](https://github.com/usero2/obsidian-themes-LikeXP) | 7 | 1.0.6 | listed | [view](themes/likexp/screenshot.png) |
-| [Limitless](themes/limitless) | [limitdev-ai/Limitless-Obsidian-Theme](https://github.com/limitdev-ai/Limitless-Obsidian-Theme) | 2 | 1.0.1 | listed | [view](themes/limitless/screenshot.webp) |
+| [Limitless](themes/limitless) | [limitdev-ai/Limitless-Obsidian-Theme](https://github.com/limitdev-ai/Limitless-Obsidian-Theme) | 2 | 1.0.1 | listed | [view](themes/limitless/screenshot.png) |
 | [Linen](themes/linen) | [dhikon/Linen](https://github.com/dhikon/Linen) | 5 | 1.2.0 | listed | [view](themes/linen/screenshot.webp) |
 | [Liquid](themes/liquid) | [bimbi-dev/liquid](https://github.com/bimbi-dev/liquid) | 2 | 1.1.1 | unlisted | [view](themes/liquid/screenshot.png) |
 | [Liquid Glass](themes/liquid-glass) | [xumintian/obsidian-liquid-glass](https://github.com/xumintian/obsidian-liquid-glass) | 2 | 0.1.1 | listed | [view](themes/liquid-glass/screenshot.png) |
@@ -1289,7 +1289,7 @@
 | [Viridian](themes/viridian) | [mulfok/obsidian-viridian](https://github.com/mulfok/obsidian-viridian) | 7 | 2.3.0 | listed | [view](themes/viridian/screenshot.png) |
 | [Vision](themes/vision) | [mukhil-g/obsidian-vision](https://github.com/mukhil-g/obsidian-vision) | 1 | 1.0.0 | listed | [view](themes/vision/screenshot.png) |
 | [Vitela](themes/vitela) | [nicolascereijo/obsidian-vitela](https://github.com/nicolascereijo/obsidian-vitela) | 12 | 1.3.0 | listed | [view](themes/vitela/screenshot.png) |
-| [Vitrine](themes/vitrine) | [invictus2076/Vitrine-theme](https://github.com/invictus2076/Vitrine-theme) | 3 | 1.2.0 | listed | [view](themes/vitrine/screenshot.png) |
+| [Vitrine](themes/vitrine) | [invictus2076/Vitrine-theme](https://github.com/invictus2076/Vitrine-theme) | 3 | 1.2.0 | delisted | [view](themes/vitrine/screenshot.png) |
 | [Void](themes/void) | [0crazy-0/obsidian-void](https://github.com/0crazy-0/obsidian-void) | 14 | 1.0.13 | listed | [view](themes/void/screenshot.png) |
 | [Void Ink](themes/void-ink) | [phones/void-ink-theme](https://github.com/phones/void-ink-theme) | 2 | 1.1.0 | listed | [view](themes/void-ink/screenshot.png) |
 | [Void Teal](themes/void-teal) | [arhamakhtaralam/obsidian-void-teal](https://github.com/arhamakhtaralam/obsidian-void-teal) | 1 | 1.0.0 | listed | [view](themes/void-teal/screenshot.png) |

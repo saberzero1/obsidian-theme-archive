@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/likexp"><img src="../themes/likexp/screenshot.png" alt="LikeXP" width="100%" loading="lazy"></a><br><a href="../themes/likexp"><b>LikeXP</b></a></td>
-<td width="33%" valign="top"><a href="../themes/limitless"><img src="../themes/limitless/screenshot.webp" alt="Limitless" width="100%" loading="lazy"></a><br><a href="../themes/limitless"><b>Limitless</b></a></td>
+<td width="33%" valign="top"><a href="../themes/limitless"><img src="../themes/limitless/screenshot.png" alt="Limitless" width="100%" loading="lazy"></a><br><a href="../themes/limitless"><b>Limitless</b></a></td>
 <td width="33%" valign="top"><a href="../themes/linen"><img src="../themes/linen/screenshot.webp" alt="Linen" width="100%" loading="lazy"></a><br><a href="../themes/linen"><b>Linen</b></a></td>
 </tr>
 <tr>
