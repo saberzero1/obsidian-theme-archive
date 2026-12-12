@@ -707,6 +707,66 @@ body:is(.theme-light, .theme-dark) ::-webkit-scrollbar-thumb:active {
     background-image: linear-gradient(var(--mex-b5), var(--mex-b7));
 }
 
+/* 每个面板单独读取直属滚动区的进度。仅传给滑块，不让正文逐行继承。
+   未知滚动容器、旧内核和强制颜色模式沿用原生可见性。 */
+@property --mex-scroll-pos { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --mex-scroll-lag { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --mex-scroll-start { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --mex-scroll-alpha { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+@keyframes mex-scroll-progress {
+    from { --mex-scroll-pos: 0; }
+    to   { --mex-scroll-pos: 1; }
+}
+
+@supports (timeline-scope: --mex-y) and (opacity: calc(1s / 1s)) and (color: rgb(from currentColor r g b / abs(-1))) {
+    @media screen and (forced-colors: none) {
+        body:is(.theme-light, .theme-dark):not(.is-mobile) :is(
+            .markdown-source-view > .cm-editor, .markdown-reading-view,
+            .mod-settings .vertical-tab-header, .mod-settings .vertical-tab-content-container,
+            .workspace-leaf-content:is([data-type="file-explorer"], [data-type="search"],
+                [data-type="tag"], [data-type="outline"], [data-type="bookmarks"],
+                [data-type="backlink"], [data-type="outgoing-link"], [data-type="all-properties"]),
+            .view-content:has(> .backlink-pane), .claudian-messages-wrapper
+        ) {
+            timeline-scope: --mex-y;
+            animation: mex-scroll-progress linear both;
+            animation-timeline: --mex-y;
+
+            & > :is(.cm-scroller, .markdown-preview-view, .vertical-tab-header-group-container,
+                .vertical-tab-content, .nav-files-container, .search-result-container,
+                .tag-container, .view-content, .backlink-pane, .claudian-messages) {
+                scroll-timeline: --mex-y block;
+                --mex-scroll-pos: inherit;
+                --mex-scroll-lag: var(--mex-scroll-pos);
+                --mex-scroll-start: var(--mex-scroll-pos);
+
+                /* 两个值先走完 99%，快速滚回起点时仍保留位移差。
+                   停留 800ms 后只让 lag 先到终点。减少动画时二者同步到达。 */
+                --mex-scroll-rest: 800ms;
+                --mex-scroll-time: calc(var(--mex-scroll-rest) + var(--mex-dur-base));
+                --mex-scroll-hold: calc(100% * (var(--mex-scroll-rest) / var(--mex-scroll-time)));
+                transition: --mex-scroll-lag var(--mex-scroll-time) linear(.99 0% var(--mex-scroll-hold), 1),
+                    --mex-scroll-start var(--mex-scroll-time) linear(.99 0% 100%, 1);
+                --mex-scroll-alpha: clamp(0,
+                    abs(var(--mex-scroll-pos) - var(--mex-scroll-lag)) /
+                    max(1e-12, abs(var(--mex-scroll-pos) - var(--mex-scroll-start))), 1);
+
+                /* 仅改变绘制颜色。保留原来的宽度、热区、悬停和按下样式。 */
+                &::-webkit-scrollbar-thumb:vertical:not(:hover):not(:active) {
+                    --mex-scroll-alpha: inherit;
+                    background-color: transparent;
+                    background-image: linear-gradient(
+                        rgb(from var(--mex-b4) r g b / var(--mex-scroll-alpha)),
+                        rgb(from var(--mex-b6) r g b / var(--mex-scroll-alpha)));
+                    box-shadow: inset 0 1px rgb(from var(--mex-sel-line-color, var(--mex-b5))
+                        r g b / var(--mex-scroll-alpha));
+                }
+            }
+        }
+    }
+}
+
 
 /* =====================================================================
    Mex 2 · 编辑区：链接、双括号、标签、勾选框、大纲、高亮、属性
@@ -1112,6 +1172,12 @@ body:is(.theme-light, .theme-dark) .clickable-icon:hover {
 }
 
 /* ---------- 标签栏：标签就是一排按钮，当前标签凸起 ---------- */
+/* 与两侧开关共用中心线。标签容器多出的 1px 由原生轮廓占用。 */
+body:is(.theme-light, .theme-dark):not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked)
+.workspace-tab-header-container :is(.workspace-tab-header, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+    padding-block-end: calc(var(--size-4-2) - var(--tab-outline-width));
+}
+
 body:is(.theme-light, .theme-dark):not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner {
     height: var(--mex-tool-h);
     margin: auto 0;
