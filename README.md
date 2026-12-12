@@ -16,10 +16,10 @@ them; if you have one installed, it explains how to send it in.
 | | Themes | Versions |
 | --- | ---: | ---: |
 | Listed in Obsidian | 1,078 | 12,625 |
-| Delisted | 213 | 2,163 |
+| Delisted | 213 | 2,164 |
 | Removed (with an official reason) | 21 | 221 |
 | Submitted, never listed | 48 | 69 |
-| **Total** | **1,360** | **15,078** |
+| **Total** | **1,360** | **15,079** |
 <!-- /counts -->
 
 Delisted themes were once listed and later dropped; removed themes were
