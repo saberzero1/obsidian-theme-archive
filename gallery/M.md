@@ -49,7 +49,7 @@
 <td width="33%" valign="top"><a href="../themes/merry-christmas"><img src="../themes/merry-christmas/screenshot.png" alt="Merry Christmas" width="100%" loading="lazy"></a><br><a href="../themes/merry-christmas"><b>Merry Christmas</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/mex"><img src="../themes/mex/screenshot.webp" alt="Mex" width="100%" loading="lazy"></a><br><a href="../themes/mex"><b>Mex</b></a></td>
+<td width="33%" valign="top"><a href="../themes/mex"><img src="../themes/mex/screenshot.png" alt="Mex" width="100%" loading="lazy"></a><br><a href="../themes/mex"><b>Mex</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mia"><img src="../themes/mia/screenshot.png" alt="Mia" width="100%" loading="lazy"></a><br><a href="../themes/mia"><b>Mia</b></a></td>
 <td width="33%" valign="top"><a href="../themes/miami-sunset-inspired-by-gta-vi"><img src="../themes/miami-sunset-inspired-by-gta-vi/screenshot.png" alt="Miami Sunset (Inspired by GTA VI)" width="100%" loading="lazy"></a><br><a href="../themes/miami-sunset-inspired-by-gta-vi"><b>Miami Sunset (Inspired by GTA VI)</b></a></td>
 </tr>
