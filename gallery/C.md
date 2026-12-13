@@ -24,7 +24,7 @@
 <td width="33%" valign="top"><a href="../themes/cardinal"><img src="../themes/cardinal/screenshot.png" alt="Cardinal" width="100%" loading="lazy"></a><br><a href="../themes/cardinal"><b>Cardinal</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cardstock"><img src="../themes/cardstock/screenshot.png" alt="Cardstock" width="100%" loading="lazy"></a><br><a href="../themes/cardstock"><b>Cardstock</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/cardstock"><img src="../themes/cardstock/screenshot.png" alt="Cardstock" width="100%" loading="lazy"></a><br><a href="../themes/cardstock"><b>Cardstock</b></a></td>
 <td width="33%" valign="top"><a href="../themes/carnelian"><img src="../themes/carnelian/screenshot.png" alt="Carnelian" width="100%" loading="lazy"></a><br><a href="../themes/carnelian"><b>Carnelian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/carpe-noctem"><img src="../themes/carpe-noctem/screenshot.png" alt="Carpe Noctem" width="100%" loading="lazy"></a><br><a href="../themes/carpe-noctem"><b>Carpe Noctem</b></a></td>
 </tr>
