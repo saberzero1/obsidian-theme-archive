@@ -345,7 +345,7 @@
 | [CyberDynalSynth](themes/cyberdynalsynth) | [nickmilo/CyberDynalSynth](https://github.com/nickmilo/CyberDynalSynth) | 1 | legacy-20200523 | delisted | [view](themes/cyberdynalsynth/screenshot.png) |
 | [CyberGlow](themes/cyberglow) | [devm0nk3y/CyberGlow](https://github.com/devm0nk3y/CyberGlow) | 5 | 2.0.0 | listed | [view](themes/cyberglow/screenshot.png) |
 | [Cyberpunk](themes/cyberpunk) | [nxxxsooo/obsidian-cyberpunk-theme](https://github.com/nxxxsooo/obsidian-cyberpunk-theme) | 2 | 1.1.0 | unlisted | [view](themes/cyberpunk/screenshot.png) |
-| [CyberRust](themes/cyberrust) | [michalspirko/cyberrust-obsidian-theme](https://github.com/michalspirko/cyberrust-obsidian-theme) | 2 | 0.2.0 | listed | [view](themes/cyberrust/screenshot.webp) |
+| [CyberRust](themes/cyberrust) | [michalspirko/cyberrust-obsidian-theme](https://github.com/michalspirko/cyberrust-obsidian-theme) | 2 | 0.2.0 | listed | [view](themes/cyberrust/screenshot.png) |
 | [Cybertron](themes/cybertron) | [nickmilo/Cybertron](https://github.com/nickmilo/Cybertron) | 49 | 2.3.0 | listed | [view](themes/cybertron/screenshot.png) |
 | [Cybertron 3](themes/cybertron-3) | [igor2c/cybertron-3](https://github.com/igor2c/cybertron-3) | 5 | 1.0.4 | delisted | [view](themes/cybertron-3/screenshot.png) |
 | [Cybertron Shifted](themes/cybertron-shifted) | [jorgedmundo/cybertron-shifted](https://github.com/jorgedmundo/cybertron-shifted) | 4 | 0.0.3 | listed | [view](themes/cybertron-shifted/screenshot.png) |
@@ -522,7 +522,7 @@
 | [GitHub Dark Dimmed](themes/github-dark-dimmed) | [rgormley/obsidian-github-dark-dimmed](https://github.com/rgormley/obsidian-github-dark-dimmed) | 18 | 1.1.6 | listed | [view](themes/github-dark-dimmed/screenshot.png) |
 | [GitHub Default](themes/github-default) | [galeasandres/obsidian-github-default](https://github.com/galeasandres/obsidian-github-default) | 2 | 1.1.0 | listed | [view](themes/github-default/screenshot.png) |
 | [GitHub Flavored Markdown](themes/github-flavored-markdown) | [tofrankie/obsidian-theme-gfm](https://github.com/tofrankie/obsidian-theme-gfm) | 27 | 1.1.6 | listed | [view](themes/github-flavored-markdown/screenshot.png) |
-| [GitHub Soft Dark](themes/github-soft-dark) | [s-varenia/obsidian-theme-github-soft-dark](https://github.com/s-varenia/obsidian-theme-github-soft-dark) | 1 | 1.0.0 | listed | [view](themes/github-soft-dark/screenshot.webp) |
+| [GitHub Soft Dark](themes/github-soft-dark) | [s-varenia/obsidian-theme-github-soft-dark](https://github.com/s-varenia/obsidian-theme-github-soft-dark) | 1 | 1.0.0 | listed | [view](themes/github-soft-dark/screenshot.png) |
 | [GitHub Style](themes/github-style) | [wshibin/obsidian-typora-github-theme](https://github.com/wshibin/obsidian-typora-github-theme) | 2 | 1.1.0 | unlisted | [view](themes/github-style/screenshot.png) |
 | [GitHub Theme](themes/github-theme) | [krios2146/obsidian-theme-github](https://github.com/krios2146/obsidian-theme-github) | 13 | 1.1.7 | listed | [view](themes/github-theme/screenshot.png) |
 | [GitHubDHC](themes/githubdhc) | [scottkirvan/GitHubDHC](https://github.com/scottkirvan/GitHubDHC) | 22 | 2.3.3 | listed | [view](themes/githubdhc/screenshot.png) |

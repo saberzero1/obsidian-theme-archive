@@ -26,7 +26,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/github-default"><img src="../themes/github-default/screenshot.png" alt="GitHub Default" width="100%" loading="lazy"></a><br><a href="../themes/github-default"><b>GitHub Default</b></a></td>
 <td width="33%" valign="top"><a href="../themes/github-flavored-markdown"><img src="../themes/github-flavored-markdown/screenshot.png" alt="GitHub Flavored Markdown" width="100%" loading="lazy"></a><br><a href="../themes/github-flavored-markdown"><b>GitHub Flavored Markdown</b></a></td>
-<td width="33%" valign="top"><a href="../themes/github-soft-dark"><img src="../themes/github-soft-dark/screenshot.webp" alt="GitHub Soft Dark" width="100%" loading="lazy"></a><br><a href="../themes/github-soft-dark"><b>GitHub Soft Dark</b></a></td>
+<td width="33%" valign="top"><a href="../themes/github-soft-dark"><img src="../themes/github-soft-dark/screenshot.png" alt="GitHub Soft Dark" width="100%" loading="lazy"></a><br><a href="../themes/github-soft-dark"><b>GitHub Soft Dark</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/github-style"><img src="../themes/github-style/screenshot.png" alt="GitHub Style" width="100%" loading="lazy"></a><br><a href="../themes/github-style"><b>GitHub Style</b></a> <sub>(no longer listed)</sub></td>

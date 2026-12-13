@@ -176,7 +176,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/cyberglow"><img src="../themes/cyberglow/screenshot.png" alt="CyberGlow" width="100%" loading="lazy"></a><br><a href="../themes/cyberglow"><b>CyberGlow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.webp" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.png" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cybertron"><img src="../themes/cybertron/screenshot.png" alt="Cybertron" width="100%" loading="lazy"></a><br><a href="../themes/cybertron"><b>Cybertron</b></a></td>
