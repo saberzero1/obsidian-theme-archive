@@ -393,8 +393,8 @@
 | [Diagrammo Slate](themes/diagrammo-slate) | [demian0311/obsidian-slate](https://github.com/demian0311/obsidian-slate) | 9 | 1.1.3 | listed | [view](themes/diagrammo-slate/screenshot.png) |
 | [DIDADI](themes/didadi) | [fyaic/DIDADI-obsidian-theme](https://github.com/fyaic/DIDADI-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/didadi/screenshot.png) |
 | [Digital Rust](themes/digital-rust) | [katsuricata/Obsidian-Digital-Rust](https://github.com/katsuricata/Obsidian-Digital-Rust) | 2 | 1.0.1 | listed | [view](themes/digital-rust/screenshot.png) |
-| [DigitVaultLoot-PLERUC](themes/digitvaultloot-pleruc) | [digitalsorceress/obsidian-DigitVaultLoot-PLERUC](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLERUC) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-pleruc/screenshot.webp) |
-| [DigitVaultLoot-PLSERU](themes/digitvaultloot-plseru) | [digitalsorceress/obsidian-DigitVaultLoot-PLSERU](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLSERU) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-plseru/screenshot.webp) |
+| [DigitVaultLoot-PLERUC](themes/digitvaultloot-pleruc) | [digitalsorceress/obsidian-DigitVaultLoot-PLERUC](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLERUC) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-pleruc/screenshot.png) |
+| [DigitVaultLoot-PLSERU](themes/digitvaultloot-plseru) | [digitalsorceress/obsidian-DigitVaultLoot-PLSERU](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLSERU) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-plseru/screenshot.png) |
 | [Discordian](themes/discordian) | [radekkozak/discordian](https://github.com/radekkozak/discordian) | 47 | 0.8.6 | listed | [view](themes/discordian/screenshot.png) |
 | [Dishonored - Dunwall](themes/dishonored-dunwall) | [abdullahhasan42/dishonored-dunwall-theme](https://github.com/abdullahhasan42/dishonored-dunwall-theme) | 1 | 0.1.0 | listed | [view](themes/dishonored-dunwall/screenshot.png) |
 | [Dissertation](themes/dissertation) | [josetheodoro/dissertation](https://github.com/josetheodoro/dissertation) | 4 | 1.2.0 | listed | [view](themes/dissertation/screenshot.png) |
@@ -581,7 +581,7 @@
 | [Higlighter](themes/higlighter) | [lukauskas/obsidian-highlighter-theme](https://github.com/lukauskas/obsidian-highlighter-theme) | 19 | 2.0.2 | listed | [view](themes/higlighter/screenshot.png) |
 | [Hipstersmoothie](themes/hipstersmoothie) | [hipstersmoothie/hipstersmoothie-obsidian-theme](https://github.com/hipstersmoothie/hipstersmoothie-obsidian-theme) | 5 | 0.0.0 | listed | [view](themes/hipstersmoothie/screenshot.png) |
 | [Hive](themes/hive) | [ptxmac/Hive-Obsidian-Theme](https://github.com/ptxmac/Hive-Obsidian-Theme) | 16 | 1.0.9 | listed | [view](themes/hive/screenshot.png) |
-| [Hogwarts Library](themes/hogwarts-library) | [kaveeshagimw/hogwarts-library-inspired-obsidian-theme](https://github.com/kaveeshagimw/hogwarts-library-inspired-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/hogwarts-library/screenshot.webp) |
+| [Hogwarts Library](themes/hogwarts-library) | [kaveeshagimw/hogwarts-library-inspired-obsidian-theme](https://github.com/kaveeshagimw/hogwarts-library-inspired-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/hogwarts-library/screenshot.png) |
 | [Hojicha](themes/hojicha) | [pr0methevs/Hojicha](https://github.com/pr0methevs/Hojicha) | 3 | 1.0.3 | listed | [view](themes/hojicha/screenshot.png) |
 | [Hollow Knight and Silksong](themes/hollow-knight-and-silksong) | [abdullahhasan42/hollow-knight-and-silksong-theme](https://github.com/abdullahhasan42/hollow-knight-and-silksong-theme) | 2 | 1.0.1 | listed | [view](themes/hollow-knight-and-silksong/screenshot.png) |
 | [Holstrom](themes/holstrom) | [apokalypsis89/holstrom](https://github.com/apokalypsis89/holstrom) | 0 | — | delisted, repo gone |  |

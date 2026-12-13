@@ -70,8 +70,8 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/digital-rust"><img src="../themes/digital-rust/screenshot.png" alt="Digital Rust" width="100%" loading="lazy"></a><br><a href="../themes/digital-rust"><b>Digital Rust</b></a></td>
-<td width="33%" valign="top"><a href="../themes/digitvaultloot-pleruc"><img src="../themes/digitvaultloot-pleruc/screenshot.webp" alt="DigitVaultLoot-PLERUC" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-pleruc"><b>DigitVaultLoot-PLERUC</b></a></td>
-<td width="33%" valign="top"><a href="../themes/digitvaultloot-plseru"><img src="../themes/digitvaultloot-plseru/screenshot.webp" alt="DigitVaultLoot-PLSERU" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-plseru"><b>DigitVaultLoot-PLSERU</b></a></td>
+<td width="33%" valign="top"><a href="../themes/digitvaultloot-pleruc"><img src="../themes/digitvaultloot-pleruc/screenshot.png" alt="DigitVaultLoot-PLERUC" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-pleruc"><b>DigitVaultLoot-PLERUC</b></a></td>
+<td width="33%" valign="top"><a href="../themes/digitvaultloot-plseru"><img src="../themes/digitvaultloot-plseru/screenshot.png" alt="DigitVaultLoot-PLSERU" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-plseru"><b>DigitVaultLoot-PLSERU</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/discordian"><img src="../themes/discordian/screenshot.png" alt="Discordian" width="100%" loading="lazy"></a><br><a href="../themes/discordian"><b>Discordian</b></a></td>

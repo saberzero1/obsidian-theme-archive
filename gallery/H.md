@@ -44,7 +44,7 @@
 <td width="33%" valign="top"><a href="../themes/hive"><img src="../themes/hive/screenshot.png" alt="Hive" width="100%" loading="lazy"></a><br><a href="../themes/hive"><b>Hive</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/hogwarts-library"><img src="../themes/hogwarts-library/screenshot.webp" alt="Hogwarts Library" width="100%" loading="lazy"></a><br><a href="../themes/hogwarts-library"><b>Hogwarts Library</b></a></td>
+<td width="33%" valign="top"><a href="../themes/hogwarts-library"><img src="../themes/hogwarts-library/screenshot.png" alt="Hogwarts Library" width="100%" loading="lazy"></a><br><a href="../themes/hogwarts-library"><b>Hogwarts Library</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hojicha"><img src="../themes/hojicha/screenshot.png" alt="Hojicha" width="100%" loading="lazy"></a><br><a href="../themes/hojicha"><b>Hojicha</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hollow-knight-and-silksong"><img src="../themes/hollow-knight-and-silksong/screenshot.png" alt="Hollow Knight and Silksong" width="100%" loading="lazy"></a><br><a href="../themes/hollow-knight-and-silksong"><b>Hollow Knight and Silksong</b></a></td>
 </tr>
