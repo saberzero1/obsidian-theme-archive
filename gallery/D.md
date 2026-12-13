@@ -74,7 +74,7 @@
 <td width="33%" valign="top"><a href="../themes/dishonored-dunwall"><img src="../themes/dishonored-dunwall/screenshot.png" alt="Dishonored - Dunwall" width="100%" loading="lazy"></a><br><a href="../themes/dishonored-dunwall"><b>Dishonored - Dunwall</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/dissertation"><img src="../themes/dissertation/screenshot.webp" alt="Dissertation" width="100%" loading="lazy"></a><br><a href="../themes/dissertation"><b>Dissertation</b></a></td>
+<td width="33%" valign="top"><a href="../themes/dissertation"><img src="../themes/dissertation/screenshot.png" alt="Dissertation" width="100%" loading="lazy"></a><br><a href="../themes/dissertation"><b>Dissertation</b></a></td>
 <td width="33%" valign="top"><a href="../themes/docgen"><img src="../themes/docgen/screenshot.png" alt="Docgen" width="100%" loading="lazy"></a><br><a href="../themes/docgen"><b>Docgen</b></a></td>
 <td width="33%" valign="top"><a href="../themes/doctorfree"><img src="../themes/doctorfree/screenshot.png" alt="Doctorfree" width="100%" loading="lazy"></a><br><a href="../themes/doctorfree"><b>Doctorfree</b></a> <sub>(no longer listed)</sub></td>
 </tr>
