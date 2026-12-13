@@ -176,14 +176,15 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/cyberglow"><img src="../themes/cyberglow/screenshot.png" alt="CyberGlow" width="100%" loading="lazy"></a><br><a href="../themes/cyberglow"><b>CyberGlow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/cybertron"><img src="../themes/cybertron/screenshot.png" alt="Cybertron" width="100%" loading="lazy"></a><br><a href="../themes/cybertron"><b>Cybertron</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.webp" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/cybertron"><img src="../themes/cybertron/screenshot.png" alt="Cybertron" width="100%" loading="lazy"></a><br><a href="../themes/cybertron"><b>Cybertron</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cybertron-3"><img src="../themes/cybertron-3/screenshot.png" alt="Cybertron 3" width="100%" loading="lazy"></a><br><a href="../themes/cybertron-3"><b>Cybertron 3</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/cybertron-shifted"><img src="../themes/cybertron-shifted/screenshot.png" alt="Cybertron Shifted" width="100%" loading="lazy"></a><br><a href="../themes/cybertron-shifted"><b>Cybertron Shifted</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cybrcore"><img src="../themes/cybrcore/screenshot.png" alt="cybrcore" width="100%" loading="lazy"></a><br><a href="../themes/cybrcore"><b>cybrcore</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/cybrcore"><img src="../themes/cybrcore/screenshot.png" alt="cybrcore" width="100%" loading="lazy"></a><br><a href="../themes/cybrcore"><b>cybrcore</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyriform"><img src="../themes/cyriform/screenshot.png" alt="Cyriform" width="100%" loading="lazy"></a><br><a href="../themes/cyriform"><b>Cyriform</b></a></td>
 </tr>
 </table>
