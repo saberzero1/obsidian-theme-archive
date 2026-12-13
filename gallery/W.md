@@ -24,7 +24,7 @@
 <td width="33%" valign="top"><a href="../themes/wasp"><img src="../themes/wasp/screenshot.png" alt="Wasp" width="100%" loading="lazy"></a><br><a href="../themes/wasp"><b>Wasp</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/waypoint-atlas"><img src="../themes/waypoint-atlas/screenshot.jpg" alt="Waypoint Atlas" width="100%" loading="lazy"></a><br><a href="../themes/waypoint-atlas"><b>Waypoint Atlas</b></a></td>
+<td width="33%" valign="top"><a href="../themes/waypoint-atlas"><img src="../themes/waypoint-atlas/screenshot.jpg" alt="Waypoint Atlas" width="100%" loading="lazy"></a><br><a href="../themes/waypoint-atlas"><b>Waypoint Atlas</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/weave-surface"><img src="../themes/weave-surface/screenshot.png" alt="Weave Surface" width="100%" loading="lazy"></a><br><a href="../themes/weave-surface"><b>Weave Surface</b></a></td>
 <td width="33%" valign="top"><a href="../themes/weiya"><img src="../themes/weiya/screenshot.png" alt="WeiYa" width="100%" loading="lazy"></a><br><a href="../themes/weiya"><b>WeiYa</b></a></td>
 </tr>

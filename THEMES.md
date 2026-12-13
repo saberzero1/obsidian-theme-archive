@@ -1326,7 +1326,7 @@
 | [WarmRice](themes/warmrice) | [jmj-eo/obsidian-warmrice](https://github.com/jmj-eo/obsidian-warmrice) | 3 | 1.0.2 | listed | [view](themes/warmrice/screenshot.png) |
 | [Warmth](themes/warmth) | [chad-bennett/warmth-obsidian-theme](https://github.com/chad-bennett/warmth-obsidian-theme) | 3 | legacy-20200615 | delisted | [view](themes/warmth/screenshot.jpg) |
 | [Wasp](themes/wasp) | [santiyounger/Wasp-Obsidian-Theme](https://github.com/santiyounger/Wasp-Obsidian-Theme) | 16 | 1.0.9 | listed | [view](themes/wasp/screenshot.png) |
-| [Waypoint Atlas](themes/waypoint-atlas) | [theluckystrike/notemods-theme-waypoint-atlas](https://github.com/theluckystrike/notemods-theme-waypoint-atlas) | 3 | 1.0.2 | listed, repo gone | [view](themes/waypoint-atlas/screenshot.jpg) |
+| [Waypoint Atlas](themes/waypoint-atlas) | [theluckystrike/notemods-theme-waypoint-atlas](https://github.com/theluckystrike/notemods-theme-waypoint-atlas) | 3 | 1.0.2 | delisted, repo gone | [view](themes/waypoint-atlas/screenshot.jpg) |
 | [Weave Surface](themes/weave-surface) | [zhuzhige123/obsidian-weave-surface](https://github.com/zhuzhige123/obsidian-weave-surface) | 11 | 1.3.0 | listed | [view](themes/weave-surface/screenshot.png) |
 | [Weird West](themes/weird-west) | [incantatem2/Obsidian-weird-west](https://github.com/incantatem2/Obsidian-weird-west) | 0 | — | unlisted, repo gone |  |
 | [WeiYa](themes/weiya) | [weiya9511/weiya-obsidian-theme](https://github.com/weiya9511/weiya-obsidian-theme) | 7 | 1.0.6 | listed | [view](themes/weiya/screenshot.png) |
