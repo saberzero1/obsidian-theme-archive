@@ -515,7 +515,7 @@
 | [GeoCities 98](themes/geocities-98) | [b1rdmania/obsidian-geocities-98](https://github.com/b1rdmania/obsidian-geocities-98) | 5 | 1.3.0 | listed | [view](themes/geocities-98/screenshot.png) |
 | [Geode Black Opal](themes/geode-black-opal) | [cosmicseafox/Geode-Black-Opal](https://github.com/cosmicseafox/Geode-Black-Opal) | 2 | 1.0.1 | listed | [view](themes/geode-black-opal/screenshot.png) |
 | [Ghasaq](themes/ghasaq) | [isltanx/Obsidian-Ghasaq](https://github.com/isltanx/Obsidian-Ghasaq) | 1 | 1.0.0 | listed | [view](themes/ghasaq/screenshot.png) |
-| [Gilt](themes/gilt) | [bengutteridge1/obsidian-gilt](https://github.com/bengutteridge1/obsidian-gilt) | 3 | 1.0.2 | listed | [view](themes/gilt/screenshot.webp) |
+| [Gilt](themes/gilt) | [bengutteridge1/obsidian-gilt](https://github.com/bengutteridge1/obsidian-gilt) | 3 | 1.0.2 | listed | [view](themes/gilt/screenshot.png) |
 | [Ginnungagap](themes/ginnungagap) | [shaktoth/Ginnungagap-Obsidian-Theme](https://github.com/shaktoth/Ginnungagap-Obsidian-Theme) | 4 | 2.0.1 | listed | [view](themes/ginnungagap/screenshot.png) |
 | [Ginra](themes/ginra) | [snitsky1910/obsidian-ginra](https://github.com/snitsky1910/obsidian-ginra) | 4 | 1.0.3 | listed | [view](themes/ginra/screenshot.png) |
 | [GitHub Dark Dimmed](themes/github-dark-dimmed) | [rgormley/obsidian-github-dark-dimmed](https://github.com/rgormley/obsidian-github-dark-dimmed) | 18 | 1.1.6 | listed | [view](themes/github-dark-dimmed/screenshot.png) |

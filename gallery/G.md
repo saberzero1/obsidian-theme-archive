@@ -16,7 +16,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/geode-black-opal"><img src="../themes/geode-black-opal/screenshot.png" alt="Geode Black Opal" width="100%" loading="lazy"></a><br><a href="../themes/geode-black-opal"><b>Geode Black Opal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ghasaq"><img src="../themes/ghasaq/screenshot.png" alt="Ghasaq" width="100%" loading="lazy"></a><br><a href="../themes/ghasaq"><b>Ghasaq</b></a></td>
-<td width="33%" valign="top"><a href="../themes/gilt"><img src="../themes/gilt/screenshot.webp" alt="Gilt" width="100%" loading="lazy"></a><br><a href="../themes/gilt"><b>Gilt</b></a></td>
+<td width="33%" valign="top"><a href="../themes/gilt"><img src="../themes/gilt/screenshot.png" alt="Gilt" width="100%" loading="lazy"></a><br><a href="../themes/gilt"><b>Gilt</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ginnungagap"><img src="../themes/ginnungagap/screenshot.png" alt="Ginnungagap" width="100%" loading="lazy"></a><br><a href="../themes/ginnungagap"><b>Ginnungagap</b></a></td>
