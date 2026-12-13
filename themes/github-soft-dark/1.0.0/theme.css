@@ -1,0 +1,1088 @@
+/* ==========================================================================
+   GitHub Soft Dark — Obsidian Theme
+   --------------------------------------------------------------------------
+   A dark theme with reduced contrast for comfortable viewing in low-light
+   environments, crafted from GitHub's official Primer "Soft dark"
+   (dark_dimmed) design system tokens.
+
+   Palette Highlights (Primer dark_dimmed):
+     Canvas Default : #212830    Primary Text : #d1d7e0
+     Canvas Muted   : #262c36    Muted Text   : #9198a1
+     Canvas Inset   : #151b23    Faint Text   : #656c76
+     Overlay        : #2a313c    Border       : #3d444d
+     Default Accent : #478be6    (customizable via Obsidian Accent color)
+   ========================================================================== */
+
+/* @settings
+name: GitHub Soft Dark
+id: github-soft-dark
+settings:
+  - id: gsd-heading-palette
+    title: Palette & Surfaces
+    type: heading
+    level: 2
+    collapsed: false
+  - id: gsd-classic-dimmed
+    title: Classic Dark Dimmed Palette
+    description: Switch from GitHub's modern Soft Dark (#212830) to the classic Primer Dark Dimmed palette (#22272e / #1c2128 / #adbac7).
+    type: class-toggle
+    default: false
+  - id: gsd-no-tab-underline
+    title: Hide Active Tab Accent Bar
+    description: Hide the top accent bar on the active tab.
+    type: class-toggle
+    default: false
+  - id: gsd-heading-markdown
+    title: Markdown & Typography
+    type: heading
+    level: 2
+    collapsed: false
+  - id: gsd-no-heading-dividers
+    title: Hide Heading Bottom Borders
+    description: Remove the GitHub-style horizontal dividers beneath H1 and H2 headings.
+    type: class-toggle
+    default: false
+  - id: gsd-colorful-headings
+    title: Colorful Headings
+    description: Tint H1–H6 headings with Primer Soft Dark accent colors instead of neutral soft white.
+    type: class-toggle
+    default: false
+  - id: gsd-no-callout-github-alerts
+    title: Use Default Obsidian Callouts
+    description: Disable the GitHub Markdown alerts left-accent border style on callouts.
+    type: class-toggle
+    default: false
+  - id: gsd-no-code-border
+    title: Hide Code Block Borders
+    description: Remove the subtle Primer border around fenced code blocks.
+    type: class-toggle
+    default: false
+*/
+
+/* ==========================================================================
+   1. PRIMER DESIGN TOKENS — GITHUB SOFT DARK (.theme-dark)
+   ========================================================================== */
+
+/* Default GitHub Soft Dark accent (#478be6).
+   Scoped to body so Obsidian's Settings -> Appearance -> Accent color cleanly
+   overrides it, and clicking Reset restores the original GitHub blue. */
+body {
+  --accent-h: 214;
+  --accent-s: 76%;
+  --accent-l: 59%;
+}
+
+.theme-dark {
+  color-scheme: dark;
+
+  /* --- Official GitHub Primer Soft Dark (dark_dimmed) Primitives --- */
+  --gsd-bg-inset: #151b23;
+  --gsd-bg-deep: #0d1117;
+  --gsd-bg-canvas: #212830;
+  --gsd-bg-muted: #262c36;
+  --gsd-bg-overlay: #2a313c;
+  --gsd-bg-hover: #2f3742;
+  --gsd-bg-emphasis: #3d444d;
+
+  --gsd-fg-default: #d1d7e0;
+  --gsd-fg-bright: #f0f6fc;
+  --gsd-fg-muted: #9198a1;
+  --gsd-fg-subtle: #656c76;
+
+  --gsd-border-default: #3d444d;
+  --gsd-border-muted: rgba(61, 68, 77, 0.7);
+  --gsd-border-subtle: rgba(205, 217, 229, 0.12);
+  --gsd-border-emphasis: #656c76;
+
+  /* --- Dynamic Accent Scale (Driven by Obsidian's Accent Color) --- */
+  --gsd-accent-fg: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --gsd-accent-fg-hover: hsl(
+    var(--accent-h),
+    min(calc(var(--accent-s) * 1.1), 100%),
+    min(calc(var(--accent-l) + 11%), 82%)
+  );
+  --gsd-accent-emphasis: hsl(
+    var(--accent-h),
+    calc(var(--accent-s) * 0.86),
+    max(calc(var(--accent-l) - 10%), 32%)
+  );
+  --gsd-accent-emphasis-hover: hsl(
+    var(--accent-h),
+    calc(var(--accent-s) * 0.90),
+    max(calc(var(--accent-l) - 6%), 36%)
+  );
+  --gsd-accent-emphasis-active: hsl(
+    var(--accent-h),
+    calc(var(--accent-s) * 0.94),
+    max(calc(var(--accent-l) - 3%), 39%)
+  );
+  --gsd-accent-muted: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+  --gsd-accent-muted-strong: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.24);
+  --gsd-accent-border: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.30);
+  --gsd-accent-border-hover: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.52);
+  --gsd-accent-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28);
+  --gsd-accent-focus-ring: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.28);
+
+  --gsd-success-fg: #57ab5a;
+  --gsd-success-emphasis: #347d39;
+  --gsd-success-muted: rgba(70, 149, 74, 0.16);
+
+  --gsd-attention-fg: #c69026;
+  --gsd-attention-bright: #daaa3f;
+  --gsd-attention-emphasis: #966600;
+  --gsd-attention-muted: rgba(174, 124, 20, 0.18);
+
+  --gsd-severe-fg: #cc6b2c;
+  --gsd-severe-bright: #f69d50;
+  --gsd-severe-muted: rgba(204, 107, 44, 0.15);
+
+  --gsd-danger-fg: #e5534b;
+  --gsd-danger-bright: #f47067;
+  --gsd-danger-emphasis: #c93c37;
+  --gsd-danger-emphasis-hover: #ad2e2c;
+  --gsd-danger-muted: rgba(229, 83, 75, 0.15);
+
+  --gsd-done-fg: #986ee2;
+  --gsd-done-bright: #dcbdfb;
+  --gsd-done-emphasis: #8256d0;
+  --gsd-done-muted: rgba(152, 110, 226, 0.16);
+
+  --gsd-cyan-fg: #39c5cf;
+  --gsd-cyan-bright: #56d4dd;
+  --gsd-sponsors-fg: #c96198;
+
+  /* --- Syntax Highlighting (Primer Prettylights / CodeMirror) --- */
+  --gsd-syntax-comment: #9198a1;
+  --gsd-syntax-constant: #6cb6ff;
+  --gsd-syntax-entity: #dcbdfb;
+  --gsd-syntax-tag: #8ddb8c;
+  --gsd-syntax-keyword: #f47067;
+  --gsd-syntax-string: #96d0ff;
+  --gsd-syntax-variable: #f69d50;
+  --gsd-syntax-list: #eac55f;
+  --gsd-syntax-heading: #6cb6ff;
+  --gsd-syntax-diff-add-fg: #b4f1b4;
+  --gsd-syntax-diff-add-bg: #1b4721;
+  --gsd-syntax-diff-del-fg: #ffd8d3;
+  --gsd-syntax-diff-del-bg: #78191b;
+
+  /* --- Obsidian Neutral Base Ramp (00 = Darkest, 100 = Lightest) --- */
+  --color-base-00: var(--gsd-bg-canvas);
+  --color-base-05: #1b222a;
+  --color-base-10: var(--gsd-bg-inset);
+  --color-base-20: var(--gsd-bg-muted);
+  --color-base-25: var(--gsd-bg-overlay);
+  --color-base-30: var(--gsd-bg-hover);
+  --color-base-35: var(--gsd-border-default);
+  --color-base-40: #4c5560;
+  --color-base-50: var(--gsd-fg-subtle);
+  --color-base-60: #7c848f;
+  --color-base-70: var(--gsd-fg-muted);
+  --color-base-100: var(--gsd-fg-default);
+
+  /* --- Obsidian Extended Color Palette + RGB Triplets --- */
+  --color-red-rgb: 229, 83, 75;
+  --color-red: var(--gsd-danger-fg);
+
+  --color-orange-rgb: 246, 157, 80;
+  --color-orange: var(--gsd-severe-bright);
+
+  --color-yellow-rgb: 198, 144, 38;
+  --color-yellow: var(--gsd-attention-fg);
+
+  --color-green-rgb: 87, 171, 90;
+  --color-green: var(--gsd-success-fg);
+
+  --color-cyan-rgb: 57, 197, 207;
+  --color-cyan: var(--gsd-cyan-fg);
+
+  --color-blue-rgb: 71, 139, 230;
+  --color-blue: #478be6;
+
+  --color-purple-rgb: 152, 110, 226;
+  --color-purple: var(--gsd-done-fg);
+
+  --color-pink-rgb: 201, 97, 152;
+  --color-pink: var(--gsd-sponsors-fg);
+
+  /* --- Accent & Interactive Tokens --- */
+  --color-accent: var(--gsd-accent-fg);
+  --color-accent-1: var(--gsd-accent-fg);
+  --color-accent-2: var(--gsd-accent-fg-hover);
+
+  --interactive-normal: var(--gsd-bg-overlay);
+  --interactive-hover: var(--gsd-bg-hover);
+  --interactive-accent: var(--gsd-accent-emphasis);
+  --interactive-accent-hover: var(--gsd-accent-emphasis-hover);
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+
+  /* --- Surface Backgrounds --- */
+  --background-primary: var(--gsd-bg-canvas);
+  --background-primary-alt: var(--gsd-bg-muted);
+  --background-secondary: var(--gsd-bg-inset);
+  --background-secondary-alt: #181f27;
+
+  --background-modifier-hover: rgba(101, 108, 118, 0.16);
+  --background-modifier-active-hover: var(--gsd-accent-muted);
+  --background-modifier-border: var(--gsd-border-default);
+  --background-modifier-border-hover: #525a64;
+  --background-modifier-border-focus: var(--gsd-accent-fg);
+  --background-modifier-error-rgb: var(--color-red-rgb);
+  --background-modifier-error: var(--gsd-danger-emphasis);
+  --background-modifier-error-hover: var(--gsd-danger-emphasis-hover);
+  --background-modifier-success-rgb: var(--color-green-rgb);
+  --background-modifier-success: var(--gsd-success-emphasis);
+  --background-modifier-message: rgba(13, 17, 23, 0.92);
+  --background-modifier-form-field: var(--gsd-bg-inset);
+  --background-modifier-form-field-hover: var(--gsd-bg-deep);
+  --background-modifier-cover: rgba(13, 17, 23, 0.65);
+
+  /* --- Text Colors (Reduced Glare, WCAG AA/AAA Compliant) --- */
+  --text-normal: var(--gsd-fg-default);
+  --text-muted: var(--gsd-fg-muted);
+  --text-faint: var(--gsd-fg-subtle);
+  --text-on-accent: var(--gsd-fg-bright);
+  --text-on-accent-inverted: var(--gsd-bg-inset);
+  --text-error: var(--gsd-danger-bright);
+  --text-warning: var(--gsd-attention-bright);
+  --text-success: var(--gsd-success-fg);
+  --text-accent: var(--gsd-accent-fg);
+  --text-accent-hover: var(--gsd-accent-fg-hover);
+  --text-selection: var(--gsd-accent-selection);
+  --text-highlight-bg: rgba(198, 144, 38, 0.32);
+  --text-highlight-bg-rgb: 198, 144, 38;
+  --text-highlight-bg-active: rgba(218, 170, 63, 0.45);
+
+  /* --- Icons --- */
+  --icon-color: var(--gsd-fg-muted);
+  --icon-color-hover: var(--gsd-fg-default);
+  --icon-color-active: var(--gsd-accent-fg);
+  --icon-color-focused: var(--gsd-fg-default);
+  --icon-opacity: 0.85;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+
+  /* --- Typography Defaults (Overrideable in Obsidian Appearance Settings) --- */
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-monospace-theme: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --line-height-normal: 1.6;
+  --line-height-tight: 1.35;
+
+  /* --- Geometry & Shadows (Primer Elevation) --- */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 10px;
+  --radius-xl: 12px;
+  --input-radius: 6px;
+  --button-radius: 6px;
+  --tab-radius: 6px;
+  --tab-radius-active: 6px 6px 0 0;
+
+  --shadow-s: 0px 1px 2px rgba(1, 4, 9, 0.35), 0px 0px 0px 1px rgba(61, 68, 77, 0.4);
+  --shadow-l: 0px 8px 24px rgba(1, 4, 9, 0.55), 0px 0px 0px 1px var(--gsd-border-default);
+  --input-shadow: inset 0 1px 0 rgba(1, 4, 9, 0.15);
+  --input-shadow-hover: inset 0 1px 0 rgba(1, 4, 9, 0.2);
+
+  /* --- Dividers & Window Chrome --- */
+  --divider-color: var(--gsd-border-muted);
+  --divider-color-hover: var(--gsd-accent-fg);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+
+  --titlebar-background: var(--gsd-bg-inset);
+  --titlebar-background-focused: var(--gsd-bg-inset);
+  --titlebar-text-color: var(--gsd-fg-muted);
+  --titlebar-text-color-focused: var(--gsd-fg-default);
+  --ribbon-background: var(--gsd-bg-inset);
+  --ribbon-background-collapsed: var(--gsd-bg-inset);
+
+  /* --- Tabs --- */
+  --tab-container-background: var(--gsd-bg-inset);
+  --tab-background-active: var(--gsd-bg-canvas);
+  --tab-text-color: var(--gsd-fg-muted);
+  --tab-text-color-active: var(--gsd-fg-muted);
+  --tab-text-color-focused: var(--gsd-fg-default);
+  --tab-text-color-focused-active: var(--gsd-fg-default);
+  --tab-text-color-focused-highlighted: var(--gsd-accent-fg);
+  --tab-text-color-focused-active-current: var(--gsd-fg-bright);
+  --tab-divider-color: rgba(61, 68, 77, 0.45);
+  --tab-outline-color: var(--gsd-border-muted);
+
+  /* --- Navigation & File Explorer --- */
+  --nav-item-color: var(--gsd-fg-muted);
+  --nav-item-color-hover: var(--gsd-fg-default);
+  --nav-item-color-active: var(--gsd-fg-bright);
+  --nav-item-color-selected: var(--gsd-fg-bright);
+  --nav-item-color-highlighted: var(--gsd-accent-fg);
+  --nav-item-background-hover: rgba(101, 108, 118, 0.14);
+  --nav-item-background-active: var(--gsd-accent-muted);
+  --nav-item-background-selected: var(--gsd-accent-muted-strong);
+  --nav-indentation-guide-color: rgba(61, 68, 77, 0.55);
+  --nav-collapse-icon-color: var(--gsd-fg-subtle);
+  --nav-collapse-icon-color-collapsed: var(--gsd-fg-subtle);
+
+  /* --- Modals, Prompts & Status Bar --- */
+  --modal-background: var(--gsd-bg-muted);
+  --modal-border-color: var(--gsd-border-default);
+  --modal-radius: 10px;
+  --prompt-border-color: var(--gsd-border-default);
+  --status-bar-background: var(--gsd-bg-inset);
+  --status-bar-border-color: var(--gsd-border-muted);
+  --status-bar-text-color: var(--gsd-fg-muted);
+
+  /* --- Scrollbars --- */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(101, 108, 118, 0.32);
+  --scrollbar-active-thumb-bg: rgba(145, 152, 161, 0.52);
+
+  /* --- Headings (GitHub Soft Dark Neutral Hierarchy) --- */
+  --inline-title-color: var(--gsd-fg-bright);
+  --inline-title-weight: 600;
+  --inline-title-size: 1.9em;
+  --inline-title-line-height: 1.25;
+
+  --h1-color: var(--gsd-fg-bright);
+  --h2-color: var(--gsd-fg-default);
+  --h3-color: var(--gsd-fg-default);
+  --h4-color: var(--gsd-fg-default);
+  --h5-color: var(--gsd-fg-muted);
+  --h6-color: var(--gsd-fg-muted);
+
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-size: 1.85em;
+  --h2-size: 1.45em;
+  --h3-size: 1.22em;
+  --h4-size: 1.06em;
+  --h5-size: 0.94em;
+  --h6-size: 0.88em;
+
+  --bold-color: var(--gsd-fg-bright);
+  --bold-weight: 600;
+  --italic-color: inherit;
+
+  /* --- Links --- */
+  --link-color: var(--gsd-accent-fg);
+  --link-color-hover: var(--gsd-accent-fg-hover);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--gsd-accent-fg);
+  --link-external-color-hover: var(--gsd-accent-fg-hover);
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--gsd-fg-muted);
+  --link-unresolved-opacity: 0.78;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--gsd-fg-subtle);
+
+  /* --- Tags (GitHub Topic Pills) --- */
+  --tag-color: var(--gsd-accent-fg);
+  --tag-color-hover: var(--gsd-accent-fg-hover);
+  --tag-background: var(--gsd-accent-muted);
+  --tag-background-hover: var(--gsd-accent-muted-strong);
+  --tag-border-color: var(--gsd-accent-border);
+  --tag-border-color-hover: var(--gsd-accent-border-hover);
+  --tag-border-width: 1px;
+  --tag-radius: 2em;
+  --tag-padding-x: 0.65em;
+  --tag-padding-y: 0.15em;
+  --tag-size: 0.85em;
+  --tag-weight: 500;
+
+  /* --- Code Blocks & Syntax Highlighting --- */
+  --code-normal: var(--gsd-fg-default);
+  --code-background: var(--gsd-bg-muted);
+  --code-radius: 6px;
+  --code-size: 0.88em;
+  --code-comment: var(--gsd-syntax-comment);
+  --code-function: var(--gsd-syntax-entity);
+  --code-important: var(--gsd-syntax-keyword);
+  --code-keyword: var(--gsd-syntax-keyword);
+  --code-operator: var(--gsd-syntax-keyword);
+  --code-property: var(--gsd-syntax-constant);
+  --code-punctuation: var(--gsd-fg-muted);
+  --code-string: var(--gsd-syntax-string);
+  --code-tag: var(--gsd-syntax-tag);
+  --code-value: var(--gsd-syntax-constant);
+
+  /* --- Blockquotes, Lists, Checkboxes, HR, Tables --- */
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--gsd-border-default);
+  --blockquote-color: var(--gsd-fg-muted);
+  --blockquote-background-color: transparent;
+
+  --list-marker-color: var(--gsd-fg-subtle);
+  --list-marker-color-hover: var(--gsd-fg-muted);
+  --list-marker-color-collapsed: var(--gsd-accent-fg);
+  --indentation-guide-color: rgba(61, 68, 77, 0.55);
+  --indentation-guide-color-active: rgba(145, 152, 161, 0.55);
+
+  --checkbox-radius: 4px;
+  --checkbox-color: var(--gsd-accent-emphasis);
+  --checkbox-color-hover: var(--gsd-accent-emphasis-hover);
+  --checkbox-border-color: var(--gsd-border-emphasis);
+  --checkbox-border-color-hover: var(--gsd-accent-fg);
+  --checkbox-marker-color: var(--gsd-fg-bright);
+  --checklist-done-color: var(--gsd-fg-muted);
+  --checklist-done-decoration: line-through;
+
+  --hr-color: var(--gsd-border-default);
+  --hr-thickness: 2px;
+
+  --table-background: var(--gsd-bg-canvas);
+  --table-border-color: var(--gsd-border-default);
+  --table-border-width: 1px;
+  --table-header-background: var(--gsd-bg-canvas);
+  --table-header-background-hover: var(--gsd-bg-muted);
+  --table-header-border-color: var(--gsd-border-default);
+  --table-header-color: var(--gsd-fg-bright);
+  --table-header-weight: 600;
+  --table-row-background-hover: rgba(101, 108, 118, 0.14);
+  --table-row-alt-background: var(--gsd-bg-muted);
+  --table-row-alt-background-hover: var(--gsd-bg-overlay);
+  --table-selection: var(--gsd-accent-muted-strong);
+  --table-selection-border-color: var(--gsd-accent-fg);
+
+  /* --- Frontmatter / Properties --- */
+  --metadata-background: var(--gsd-bg-muted);
+  --metadata-border-color: var(--gsd-border-muted);
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 6px;
+  --metadata-label-text-color: var(--gsd-fg-muted);
+  --metadata-input-text-color: var(--gsd-fg-default);
+  --metadata-property-background-hover: rgba(101, 108, 118, 0.14);
+  --metadata-property-background-active: var(--gsd-accent-muted);
+  --pill-background: var(--gsd-bg-overlay);
+  --pill-background-hover: var(--gsd-bg-hover);
+  --pill-border-color: var(--gsd-border-default);
+  --pill-color: var(--gsd-fg-default);
+
+  /* --- Callouts (Mapped to GitHub Primer Semantic Alert Colors) --- */
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.32;
+  --callout-padding: 12px 16px;
+  --callout-radius: 6px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 600;
+
+  --callout-default: var(--color-blue-rgb);
+  --callout-info: var(--color-blue-rgb);
+  --callout-todo: var(--color-blue-rgb);
+  --callout-summary: var(--color-cyan-rgb);
+  --callout-tip: var(--color-green-rgb);
+  --callout-success: var(--color-green-rgb);
+  --callout-important: var(--color-purple-rgb);
+  --callout-example: var(--color-purple-rgb);
+  --callout-warning: var(--color-yellow-rgb);
+  --callout-question: var(--color-orange-rgb);
+  --callout-fail: var(--color-red-rgb);
+  --callout-error: var(--color-red-rgb);
+  --callout-bug: var(--color-red-rgb);
+  --callout-quote: 145, 152, 161;
+
+  /* --- Graph View --- */
+  --graph-text: var(--gsd-fg-muted);
+  --graph-line: rgba(61, 68, 77, 0.78);
+  --graph-node: var(--gsd-fg-muted);
+  --graph-node-unresolved: var(--gsd-fg-subtle);
+  --graph-node-focused: var(--gsd-accent-fg);
+  --graph-node-tag: var(--gsd-success-fg);
+  --graph-node-attachment: var(--gsd-done-fg);
+
+  /* --- Canvas --- */
+  --canvas-background: var(--gsd-bg-canvas);
+  --canvas-card-label-color: var(--gsd-fg-muted);
+  --canvas-dot-pattern: #343c46;
+  --canvas-color: 61, 68, 77;
+  --canvas-color-1: var(--color-red-rgb);
+  --canvas-color-2: var(--color-orange-rgb);
+  --canvas-color-3: var(--color-yellow-rgb);
+  --canvas-color-4: var(--color-green-rgb);
+  --canvas-color-5: var(--color-cyan-rgb);
+  --canvas-color-6: var(--color-purple-rgb);
+
+  /* --- Embeds --- */
+  --embed-background: var(--gsd-bg-muted);
+  --embed-border-start: 3px solid var(--gsd-border-default);
+  --embed-padding: 12px 16px;
+}
+
+/* ==========================================================================
+   2. OPTIONAL CLASSIC PRIMER DARK DIMMED PALETTE (Style Settings Toggle)
+   ========================================================================== */
+
+body.theme-dark.gsd-classic-dimmed {
+  --gsd-bg-inset: #1c2128;
+  --gsd-bg-deep: #181c22;
+  --gsd-bg-canvas: #22272e;
+  --gsd-bg-muted: #2d333b;
+  --gsd-bg-overlay: #323942;
+  --gsd-bg-hover: #373e47;
+  --gsd-bg-emphasis: #444c56;
+
+  --gsd-fg-default: #adbac7;
+  --gsd-fg-bright: #cdd9e5;
+  --gsd-fg-muted: #768390;
+  --gsd-fg-subtle: #545d68;
+
+  --gsd-border-default: #444c56;
+  --gsd-border-muted: rgba(68, 76, 86, 0.72);
+
+  --background-secondary-alt: #1e232a;
+  --color-base-05: #1f242b;
+  --canvas-dot-pattern: #373e47;
+}
+
+/* ==========================================================================
+   3. CLEAN FALLBACK FOR LIGHT MODE (.theme-light)
+      Keeps light mode readable if Obsidian switches color scheme.
+   ========================================================================== */
+
+.theme-light {
+  --background-primary: #ffffff;
+  --background-primary-alt: #f6f8fa;
+  --background-secondary: #f6f8fa;
+  --background-secondary-alt: #eaeef2;
+  --background-modifier-border: #d1d9e0;
+  --text-normal: #1f2328;
+  --text-muted: #59636e;
+  --text-faint: #818b98;
+  --text-accent: #0969da;
+  --text-accent-hover: #0550ae;
+  --interactive-accent: #0969da;
+  --interactive-accent-hover: #0860ca;
+  --link-color: #0969da;
+  --link-color-hover: #0550ae;
+}
+
+/* ==========================================================================
+   4. WORKSPACE CHROME — TABS, SIDEBARS, BUTTONS & INPUTS
+   ========================================================================== */
+
+/* Active Tab — Accent Bar (follows Obsidian Accent Color, on by default) */
+body.theme-dark:not(.gsd-no-tab-underline) .workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 0 var(--gsd-accent-fg);
+}
+
+.theme-dark .workspace-tab-header.is-active {
+  background-color: var(--gsd-bg-canvas);
+  border-color: var(--gsd-border-muted);
+}
+
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--gsd-fg-bright);
+  font-weight: 500;
+}
+
+.theme-dark .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background-color: rgba(101, 108, 118, 0.14);
+}
+
+/* Sidebar Navigation Active Item (GitHub SideNav Left Accent Pill) */
+.theme-dark .nav-file-title.is-active,
+.theme-dark .nav-folder-title.is-active {
+  position: relative;
+  font-weight: 500;
+}
+
+.theme-dark .nav-file-title.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--gsd-accent-fg);
+}
+
+/* Sidebar & Ribbon Borders */
+.theme-dark .workspace-ribbon.mod-left {
+  border-right: 1px solid var(--gsd-border-muted);
+}
+
+.theme-dark .status-bar {
+  border-top: 1px solid var(--gsd-border-muted);
+  border-left: 1px solid var(--gsd-border-muted);
+}
+
+/* GitHub Primer Buttons */
+.theme-dark button:not(.clickable-icon):not(.mod-cta):not(.mod-warning) {
+  background-color: var(--gsd-bg-overlay);
+  border: 1px solid var(--gsd-border-default);
+  color: var(--gsd-fg-default);
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.theme-dark button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):hover {
+  background-color: var(--gsd-bg-hover);
+  border-color: var(--gsd-border-emphasis);
+}
+
+.theme-dark button.mod-cta {
+  background-color: var(--gsd-accent-emphasis);
+  border: 1px solid rgba(205, 217, 229, 0.14);
+  color: var(--gsd-fg-bright);
+  font-weight: 500;
+}
+
+.theme-dark button.mod-cta:hover {
+  background-color: var(--gsd-accent-emphasis-hover);
+}
+
+.theme-dark button.mod-warning {
+  background-color: var(--gsd-danger-emphasis);
+  border: 1px solid rgba(205, 217, 229, 0.14);
+  color: var(--gsd-fg-bright);
+  font-weight: 500;
+}
+
+.theme-dark button.mod-warning:hover {
+  background-color: var(--gsd-danger-emphasis-hover);
+}
+
+/* Inputs, Selects & Focus Ring */
+.theme-dark input[type="text"],
+.theme-dark input[type="search"],
+.theme-dark input[type="email"],
+.theme-dark input[type="password"],
+.theme-dark input[type="number"],
+.theme-dark textarea,
+.theme-dark select.dropdown {
+  background-color: var(--gsd-bg-inset);
+  border: 1px solid var(--gsd-border-default);
+  color: var(--gsd-fg-default);
+}
+
+.theme-dark input[type="text"]:focus,
+.theme-dark input[type="search"]:focus,
+.theme-dark input[type="email"]:focus,
+.theme-dark input[type="password"]:focus,
+.theme-dark input[type="number"]:focus,
+.theme-dark textarea:focus,
+.theme-dark select.dropdown:focus {
+  border-color: var(--gsd-accent-fg);
+  box-shadow: 0 0 0 2px var(--gsd-accent-focus-ring);
+}
+
+/* Toggles */
+.theme-dark .checkbox-container {
+  background-color: var(--gsd-bg-inset);
+  border: 1px solid var(--gsd-border-default);
+  box-shadow: none;
+}
+
+.theme-dark .checkbox-container.is-enabled {
+  background-color: var(--gsd-accent-emphasis);
+  border-color: var(--gsd-accent-fg);
+}
+
+.theme-dark .checkbox-container::after {
+  background-color: var(--gsd-fg-default);
+}
+
+/* Modals, Popovers, Command Palette, Quick Switcher & Menus */
+.theme-dark .modal,
+.theme-dark .prompt,
+.theme-dark .menu,
+.theme-dark .suggestion-container,
+.theme-dark .popover.hover-popover {
+  background-color: var(--gsd-bg-overlay);
+  border: 1px solid var(--gsd-border-default);
+  box-shadow: var(--shadow-l);
+}
+
+.theme-dark .prompt-input {
+  background-color: var(--gsd-bg-inset);
+  border-bottom: 1px solid var(--gsd-border-default);
+}
+
+.theme-dark .suggestion-item.is-selected,
+.theme-dark .menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--gsd-accent-muted);
+  color: var(--gsd-fg-bright);
+}
+
+.theme-dark .modal.mod-settings .vertical-tab-header {
+  background-color: var(--gsd-bg-inset);
+  border-right: 1px solid var(--gsd-border-muted);
+}
+
+.theme-dark .modal.mod-settings .vertical-tab-content {
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .vertical-tab-nav-item.is-active {
+  background-color: var(--gsd-accent-muted);
+  color: var(--gsd-fg-bright);
+  border-left: 3px solid var(--gsd-accent-fg);
+}
+
+/* Notices */
+.theme-dark .notice {
+  background-color: var(--gsd-bg-overlay);
+  border: 1px solid var(--gsd-border-default);
+  color: var(--gsd-fg-default);
+  box-shadow: var(--shadow-l);
+}
+
+/* ==========================================================================
+   5. MARKDOWN HEADINGS & TYPOGRAPHY
+   ========================================================================== */
+
+/* GitHub-style Bottom Borders on H1 and H2 (enabled by default) */
+body.theme-dark:not(.gsd-no-heading-dividers) .markdown-rendered h1,
+body.theme-dark:not(.gsd-no-heading-dividers) .markdown-rendered h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--gsd-border-muted);
+}
+
+body.theme-dark:not(.gsd-no-heading-dividers) .HyperMD-header-1,
+body.theme-dark:not(.gsd-no-heading-dividers) .HyperMD-header-2 {
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--gsd-border-muted);
+}
+
+/* Optional Colorful Headings (Style Settings Toggle) */
+body.theme-dark.gsd-colorful-headings {
+  --h1-color: #6cb6ff;
+  --h2-color: #8ddb8c;
+  --h3-color: #dcbdfb;
+  --h4-color: #f69d50;
+  --h5-color: #56d4dd;
+  --h6-color: #9198a1;
+}
+
+/* Live Preview Markdown Formatting Symbols */
+.theme-dark .cm-formatting-header,
+.theme-dark .cm-formatting-strong,
+.theme-dark .cm-formatting-em,
+.theme-dark .cm-formatting-code,
+.theme-dark .cm-formatting-link,
+.theme-dark .cm-formatting-quote {
+  color: var(--gsd-fg-subtle);
+}
+
+/* Active Line Subtle Highlight in Editor */
+.theme-dark .cm-active {
+  background-color: rgba(101, 108, 118, 0.08);
+}
+
+.theme-dark .cm-gutters {
+  background-color: var(--gsd-bg-canvas);
+  color: var(--gsd-fg-subtle);
+  border-right: none;
+}
+
+.theme-dark .cm-activeLineGutter {
+  background-color: transparent;
+  color: var(--gsd-fg-muted);
+}
+
+/* ==========================================================================
+   6. INLINE CODE, CODE BLOCKS & GITHUB PRETTYLIGHTS SYNTAX HIGHLIGHTING
+   ========================================================================== */
+
+/* Inline Code — GitHub Primer Soft Pill */
+.theme-dark .markdown-rendered :not(pre) > code,
+.theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  background-color: rgba(101, 108, 118, 0.24);
+  color: var(--gsd-fg-default);
+  border-radius: 5px;
+  padding: 0.14em 0.38em;
+  font-size: 0.88em;
+}
+
+.theme-dark .cm-s-obsidian span.cm-inline-code.cm-formatting {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Fenced Code Blocks (Reading View & Live Preview) */
+.theme-dark .markdown-rendered pre {
+  background-color: var(--gsd-bg-muted);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+body.theme-dark:not(.gsd-no-code-border) .markdown-rendered pre {
+  border: 1px solid var(--gsd-border-muted);
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background-color: var(--gsd-bg-muted);
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.theme-dark .markdown-rendered button.copy-code-button {
+  background-color: var(--gsd-bg-overlay);
+  border: 1px solid var(--gsd-border-default);
+  color: var(--gsd-fg-muted);
+  border-radius: 6px;
+}
+
+.theme-dark .markdown-rendered button.copy-code-button:hover {
+  background-color: var(--gsd-bg-hover);
+  color: var(--gsd-fg-default);
+}
+
+/* CodeMirror 6 Live Preview Syntax Tokens (Primer Prettylights) */
+.theme-dark .cm-s-obsidian .cm-comment {
+  color: var(--gsd-syntax-comment);
+  font-style: italic;
+}
+.theme-dark .cm-s-obsidian .cm-keyword,
+.theme-dark .cm-s-obsidian .cm-operator {
+  color: var(--gsd-syntax-keyword);
+}
+.theme-dark .cm-s-obsidian .cm-string,
+.theme-dark .cm-s-obsidian .cm-string-2 {
+  color: var(--gsd-syntax-string);
+}
+.theme-dark .cm-s-obsidian .cm-number,
+.theme-dark .cm-s-obsidian .cm-atom,
+.theme-dark .cm-s-obsidian .cm-property,
+.theme-dark .cm-s-obsidian .cm-attribute,
+.theme-dark .cm-s-obsidian .cm-builtin {
+  color: var(--gsd-syntax-constant);
+}
+.theme-dark .cm-s-obsidian .cm-def,
+.theme-dark .cm-s-obsidian .cm-qualifier,
+.theme-dark .cm-s-obsidian .cm-type {
+  color: var(--gsd-syntax-entity);
+}
+.theme-dark .cm-s-obsidian .cm-variable,
+.theme-dark .cm-s-obsidian .cm-variable-2,
+.theme-dark .cm-s-obsidian .cm-variable-3 {
+  color: var(--gsd-syntax-variable);
+}
+.theme-dark .cm-s-obsidian .cm-tag {
+  color: var(--gsd-syntax-tag);
+}
+.theme-dark .cm-s-obsidian .cm-meta {
+  color: var(--gsd-fg-muted);
+}
+
+/* Prism Reading View Syntax Tokens (Primer Prettylights) */
+.theme-dark .token.comment,
+.theme-dark .token.prolog,
+.theme-dark .token.doctype,
+.theme-dark .token.cdata {
+  color: var(--gsd-syntax-comment);
+  font-style: italic;
+}
+.theme-dark .token.punctuation {
+  color: var(--gsd-fg-muted);
+}
+.theme-dark .token.keyword,
+.theme-dark .token.operator,
+.theme-dark .token.important,
+.theme-dark .token.atrule {
+  color: var(--gsd-syntax-keyword);
+}
+.theme-dark .token.string,
+.theme-dark .token.char,
+.theme-dark .token.attr-value {
+  color: var(--gsd-syntax-string);
+}
+.theme-dark .token.regex {
+  color: var(--gsd-syntax-tag);
+}
+.theme-dark .token.function,
+.theme-dark .token.class-name,
+.theme-dark .token.selector {
+  color: var(--gsd-syntax-entity);
+}
+.theme-dark .token.number,
+.theme-dark .token.boolean,
+.theme-dark .token.constant,
+.theme-dark .token.symbol,
+.theme-dark .token.property,
+.theme-dark .token.attr-name,
+.theme-dark .token.builtin {
+  color: var(--gsd-syntax-constant);
+}
+.theme-dark .token.variable,
+.theme-dark .token.parameter {
+  color: var(--gsd-syntax-variable);
+}
+.theme-dark .token.tag {
+  color: var(--gsd-syntax-tag);
+}
+.theme-dark .token.inserted {
+  color: var(--gsd-syntax-diff-add-fg);
+  background-color: var(--gsd-syntax-diff-add-bg);
+}
+.theme-dark .token.deleted {
+  color: var(--gsd-syntax-diff-del-fg);
+  background-color: var(--gsd-syntax-diff-del-bg);
+}
+
+/* ==========================================================================
+   7. CALLOUTS (GITHUB MARKDOWN ALERTS AESTHETIC)
+   ========================================================================== */
+
+body.theme-dark:not(.gsd-no-callout-github-alerts) .callout {
+  background-color: rgba(var(--callout-color), 0.08);
+  border: 1px solid rgba(var(--callout-color), 0.24);
+  border-left: 3px solid rgb(var(--callout-color));
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+.theme-dark .callout-title {
+  gap: 8px;
+  color: rgb(var(--callout-color));
+  font-weight: 600;
+}
+
+.theme-dark .callout-content {
+  color: var(--gsd-fg-default);
+}
+
+.theme-dark .callout-content > :first-child {
+  margin-top: 6px;
+}
+
+.theme-dark .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   8. BLOCKQUOTES, TABLES, CHECKBOXES, FRONTMATTER & CANVAS
+   ========================================================================== */
+
+/* Blockquotes */
+.theme-dark .markdown-rendered blockquote {
+  border-left: 3px solid var(--gsd-border-default);
+  padding: 2px 16px;
+  color: var(--gsd-fg-muted);
+}
+
+/* Tables (GitHub Soft Dark Alternating Rows — Reading View & Live Preview) */
+.theme-dark .markdown-rendered table,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
+  border-collapse: collapse;
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .markdown-rendered thead tr,
+.theme-dark .markdown-rendered thead th,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget thead tr,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget thead th:not(.is-selected) {
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .markdown-rendered tbody tr:nth-child(2n + 1),
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n + 1) {
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .markdown-rendered tbody tr:nth-child(2n),
+.theme-dark .markdown-rendered tbody tr:nth-child(2n) > td,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n),
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n) > td:not(.is-selected) {
+  background-color: var(--gsd-bg-muted);
+}
+
+.theme-dark .markdown-rendered th,
+.theme-dark .markdown-rendered td,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget th,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget td {
+  border: 1px solid var(--gsd-border-default);
+  padding: 7px 13px;
+}
+
+/* Checkboxes */
+.theme-dark input[type="checkbox"] {
+  border: 1px solid var(--gsd-border-emphasis);
+  background-color: var(--gsd-bg-inset);
+  border-radius: 4px;
+}
+
+.theme-dark input[type="checkbox"]:hover {
+  border-color: var(--gsd-accent-fg);
+}
+
+.theme-dark input[type="checkbox"]:checked {
+  background-color: var(--gsd-accent-emphasis);
+  border-color: var(--gsd-accent-fg);
+}
+
+/* Frontmatter / Properties Container */
+.theme-dark .metadata-container {
+  background-color: var(--gsd-bg-muted);
+  border: 1px solid var(--gsd-border-muted);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 1.25em;
+}
+
+.theme-dark .metadata-properties-heading {
+  color: var(--gsd-fg-muted);
+  font-weight: 600;
+}
+
+/* Embeds */
+.theme-dark .markdown-embed {
+  background-color: var(--gsd-bg-muted);
+  border: 1px solid var(--gsd-border-muted);
+  border-left: 3px solid var(--gsd-accent-fg);
+  border-radius: 6px;
+}
+
+/* Canvas Nodes */
+.theme-dark .canvas-node-container {
+  background-color: var(--gsd-bg-muted);
+  border-color: var(--gsd-border-default);
+  border-radius: 8px;
+}
+
+.theme-dark .canvas-node.is-focused .canvas-node-container {
+  border-color: var(--gsd-accent-fg);
+  box-shadow: 0 0 0 2px var(--gsd-accent-focus-ring);
+}
+
+/* Keyboard Shortcuts (kbd) — GitHub Keycap Style */
+.theme-dark kbd,
+.theme-dark .setting-hotkey {
+  background-color: var(--gsd-bg-overlay);
+  color: var(--gsd-fg-default);
+  border: 1px solid var(--gsd-border-default);
+  border-bottom-color: var(--gsd-border-emphasis);
+  border-radius: 5px;
+  box-shadow: inset 0 -1px 0 var(--gsd-border-emphasis);
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+  padding: 2px 6px;
+}
+
+/* Search Match Highlights */
+.theme-dark .search-result-file-matched-text,
+.theme-dark .cm-searchMatch {
+  background-color: rgba(198, 144, 38, 0.34);
+  color: var(--gsd-fg-bright);
+  border-radius: 3px;
+}
+
+.theme-dark .cm-searchMatch-selected {
+  background-color: rgba(246, 157, 80, 0.45);
+  outline: 1px solid var(--gsd-severe-bright);
+}
