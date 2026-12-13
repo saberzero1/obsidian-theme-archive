@@ -1,0 +1,377 @@
+/* Tokens */
+
+.theme-light {
+  --diss-canvas: #ffffff;
+  --diss-sidebar: #f7f7f7;
+  --diss-surface: #f2f2f2;
+  --diss-ink: #222222;
+  --diss-muted: #666666;
+  --diss-border: #dddddd;
+  --diss-control-border: #767676;
+  --diss-chapter-number: #737373;
+  --diss-selection: #e2e2e2;
+  --diss-focus-ring: #555555;
+
+  /* #333333, expressed as HSL so the native accent picker still overrides it. */
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 20%;
+}
+
+.theme-dark {
+  --diss-canvas: #191919;
+  --diss-sidebar: #141414;
+  --diss-surface: #242424;
+  --diss-ink: #e5e5e5;
+  --diss-muted: #a3a3a3;
+  --diss-border: #383838;
+  --diss-control-border: #858585;
+  --diss-chapter-number: #a3a3a3;
+  --diss-selection: #414141;
+  --diss-focus-ring: #bdbdbd;
+
+  /* #d0d0d0 */
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 81.57%;
+
+  /* #191919 on the default accent, white when the user picks a dark accent:
+     Obsidian only sets this variable itself for light custom accents. */
+  --text-on-accent: hsl(0 0% clamp(9.8%, (75% - var(--accent-l)) * 100, 100%));
+}
+
+/* Workspace */
+
+.theme-light,
+.theme-dark {
+  --background-primary: var(--diss-canvas);
+  --background-primary-alt: var(--diss-surface);
+  --background-secondary: var(--diss-sidebar);
+  --background-secondary-alt: var(--diss-surface);
+  --background-modifier-border: var(--diss-border);
+  --background-modifier-border-hover: var(--diss-control-border);
+  --background-modifier-border-focus: var(--diss-focus-ring);
+  --background-modifier-form-field: var(--diss-canvas);
+
+  --text-normal: var(--diss-ink);
+  --text-muted: var(--diss-muted);
+  --text-faint: var(--diss-muted);
+  --text-selection: var(--diss-selection);
+  --text-accent: var(--color-accent);
+
+  --interactive-normal: var(--diss-surface);
+  --interactive-hover: var(--diss-border);
+  --interactive-accent: var(--color-accent);
+
+  --checkbox-border-color: var(--diss-control-border);
+  --nav-item-weight-active: 600;
+  --tab-divider-color: var(--diss-border);
+
+  --blockquote-border-color: var(--diss-control-border);
+  --callout-title-color: var(--diss-ink);
+
+  /* Several native syntax colors are unreadable on the code surface. */
+  --code-function: var(--diss-ink);
+  --code-important: var(--diss-ink);
+  --code-keyword: var(--diss-ink);
+  --code-operator: var(--diss-ink);
+  --code-property: var(--diss-ink);
+  --code-tag: var(--diss-ink);
+  --code-value: var(--diss-ink);
+  --code-string: var(--diss-muted);
+
+  --link-unresolved-color: var(--diss-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--diss-control-border);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea {
+  border-color: var(--diss-control-border);
+}
+
+/* The native thumb is always white, which disappears on the Graphite accent. */
+.theme-dark .checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--text-on-accent);
+}
+
+/* Obsidian resets :focus outlines and restores none for links or scrollable blocks. */
+a:focus-visible,
+.markdown-rendered :is(pre, mjx-container, .el-table, .callout-content):focus-visible {
+  outline: 2px solid var(--diss-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Muted text falls below 4.5:1 on the selection color. Kept off a global
+   ::selection because that would reveal the invisible text layer of PDFs. */
+.cm-line ::selection,
+.internal-link::selection {
+  color: var(--diss-ink);
+}
+
+/* Typography */
+
+body {
+  --font-text-theme: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --font-interface-theme: "Inter", system-ui, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --file-line-width: 72ch;
+  /* Percentages resolve against the pane, so split panes adapt too. */
+  --file-margins-x: clamp(16px, 2.6%, 48px);
+
+  /* rem follows the native font size setting; em would scale with each heading. */
+  --p-spacing: 0.8rem;
+
+  --code-size: 0.88em;
+  --footnote-size: 0.82rem;
+  --table-header-weight: 600;
+
+  --h1-size: 2.12em;
+  --h2-size: 1.47em;
+  --h3-size: 1.18em;
+  --h4-size: 1em;
+  --h5-size: 0.94em;
+  --h6-size: 0.94em;
+
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+
+  --h1-line-height: 1.15;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.3;
+  --h5-line-height: 1.3;
+  --h6-line-height: 1.3;
+}
+
+.markdown-preview-view,
+.markdown-source-view {
+  --line-height-normal: 1.65;
+}
+
+/* ch depends on the font, so code and footnote lines would get a narrower
+   column than prose. The editor column already limits the width. */
+.cm-line {
+  --file-line-width: 100%;
+}
+
+/* Document layouts
+   Child selectors in Reading View keep embedded notes out of the layout. */
+
+.dissertation-wide {
+  --file-line-width: 100%;
+}
+
+.dissertation-chapter .callout[data-callout="chapter-number"] {
+  --callout-title-color: var(--diss-chapter-number);
+  --callout-title-size: 4.24em;
+  --callout-title-weight: 300;
+  container-type: inline-size;
+  margin-block: 0;
+  padding: 2rem 0 0;
+  background: none;
+}
+
+.dissertation-chapter .callout[data-callout="chapter-number"] > .callout-title {
+  /* Obsidian on macOS renders weight 300 of the variable Source Sans 3 as 200. */
+  font-variation-settings: "wght" 300;
+  line-height: 1;
+}
+
+.dissertation-chapter .callout[data-callout="chapter-number"] .callout-icon {
+  display: none;
+}
+
+.dissertation-chapter .callout[data-callout="chapter-number"] .callout-title-inner {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+/* Matches a pane of about 600px at the default 17px. */
+@container (max-width: 33em) {
+  .dissertation-chapter .callout[data-callout="chapter-number"] > .callout-title {
+    --callout-title-size: 3em;
+  }
+}
+
+:is(.dissertation-chapter, .dissertation-appendix) > .markdown-preview-sizer > .el-h1 > h1 {
+  margin-block-end: 1.65rem;
+  padding-block-end: 0.35em;
+  border-block-end: 1px solid var(--diss-border);
+}
+
+.is-live-preview:is(.dissertation-chapter, .dissertation-appendix) .cm-line.HyperMD-header-1 {
+  padding-block-end: 0.35em;
+  border-block-end: 1px solid var(--diss-border);
+}
+
+.dissertation-part {
+  --h1-size: 2.8em;
+}
+
+.dissertation-paper {
+  --h1-size: 1.76em;
+}
+
+.dissertation-abstract {
+  --h1-size: 1.47em;
+}
+
+:is(.dissertation-cover, .dissertation-part) > .markdown-preview-sizer > .el-h1 > h1 {
+  /* Obsidian removes the top margin of the first heading. */
+  margin-block-end: 2rem;
+  padding-block-start: 4rem;
+}
+
+.is-live-preview:is(.dissertation-cover, .dissertation-part) .cm-line.HyperMD-header-1 {
+  padding-block: 4rem 1rem;
+}
+
+:is(.dissertation-cover, .dissertation-dedication) > .markdown-preview-sizer > [class^="el-"],
+.is-live-preview:is(.dissertation-cover, .dissertation-dedication) .cm-line,
+.dissertation-paper > .markdown-preview-sizer > .el-h1,
+.is-live-preview.dissertation-paper .cm-line.HyperMD-header-1 {
+  text-align: center;
+}
+
+.dissertation-bibliography {
+  --line-height-normal: 1.5;
+  --p-spacing: 0.5rem;
+}
+
+.dissertation-bibliography > .markdown-preview-sizer > .el-p > p {
+  padding-inline-start: 1.5em;
+  text-indent: -1.5em;
+}
+
+/* Scientific blocks */
+
+.callout:is(
+  [data-callout="definition"], [data-callout="axiom"], [data-callout="theorem"],
+  [data-callout="lemma"], [data-callout="proposition"], [data-callout="corollary"],
+  [data-callout="conjecture"], [data-callout="proof"], [data-callout="hypothesis"],
+  [data-callout="research-question"], [data-callout="limitation"],
+  [data-callout="contribution"], [data-callout="example"], [data-callout="remark"],
+  [data-callout="algorithm"], [data-callout="caption"]
+) {
+  --callout-color: var(--diss-muted);
+  --callout-title-weight: 600;
+  --callout-blend-mode: normal;
+  --callout-padding: 0;
+  --callout-radius: 0;
+  background: none;
+
+  /* Foldable blocks keep their icon and fold control. */
+  &[data-callout-fold=""] > .callout-title > .callout-icon {
+    display: none;
+  }
+
+  /* Inline math overhangs its line slightly, which would add a vertical scrollbar. */
+  > .callout-content {
+    overflow-y: hidden;
+    padding-block-end: 0.25em;
+  }
+
+  > .callout-content > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+/* Obsidian widens the gap above a heading after every block except callouts. */
+.markdown-preview-sizer > .el-div + div > :is(h2, h3, h4, h5, h6) {
+  margin-block-start: var(--heading-spacing);
+}
+
+.callout:is(
+  [data-callout="definition"], [data-callout="axiom"], [data-callout="theorem"],
+  [data-callout="lemma"], [data-callout="proposition"], [data-callout="corollary"],
+  [data-callout="conjecture"], [data-callout="hypothesis"],
+  [data-callout="research-question"], [data-callout="limitation"],
+  [data-callout="contribution"]
+) {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--diss-border);
+}
+
+.callout:is(
+  [data-callout="hypothesis"], [data-callout="research-question"],
+  [data-callout="limitation"], [data-callout="contribution"]
+) {
+  border-inline-start-color: var(--diss-control-border);
+}
+
+.callout:is([data-callout="example"], [data-callout="remark"], [data-callout="algorithm"]) {
+  --callout-padding: 0.75rem 1rem;
+  background: var(--diss-surface);
+}
+
+.callout[data-callout="algorithm"] pre {
+  --code-background: transparent;
+  padding: 0;
+}
+
+.callout[data-callout="caption"] {
+  --callout-title-color: var(--diss-muted);
+  --callout-title-weight: 400;
+  color: var(--diss-muted);
+  font-size: 0.82em;
+}
+
+/* Tables, code and math */
+
+.markdown-rendered table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reading View only: Live Preview keeps its grid for cell editing. */
+.markdown-preview-view {
+  --table-border-width: 0;
+  --table-header-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
+}
+
+.markdown-preview-view table {
+  border-block: 1px solid var(--diss-muted);
+}
+
+.markdown-preview-view thead {
+  border-block-end: 1px solid var(--diss-muted);
+}
+
+.markdown-rendered pre,
+.cm-line.HyperMD-codeblock {
+  --line-height-normal: 1.5;
+  line-height: 1.5;
+}
+
+.markdown-rendered pre {
+  font-size: var(--code-size);
+}
+
+.markdown-rendered pre > code {
+  --code-size: 1em;
+}
+
+.token.keyword,
+.HyperMD-codeblock .cm-keyword {
+  font-weight: 600;
+}
+
+/* Live Preview already scrolls long equations. In Reading View they would
+   make the whole note scroll sideways. */
+.markdown-preview-view .math-block > mjx-container {
+  overflow: auto hidden;
+  padding-block: 0.25em;
+}
