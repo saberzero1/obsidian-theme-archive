@@ -880,7 +880,7 @@
 | [Obsdn-Dark-Rmx](themes/obsdn-dark-rmx) | [cannibalox/Obsdn-dark-rmx](https://github.com/cannibalox/Obsdn-dark-rmx) | 19 | v202008071640 | listed | [view](themes/obsdn-dark-rmx/screenshot.png) |
 | [Obsiddy-In Terminal](themes/obsiddy-in-terminal) | [leonjacobs-collab/obsidian-terminal-theme](https://github.com/leonjacobs-collab/obsidian-terminal-theme) | 1 | 1.0.0 | listed | [view](themes/obsiddy-in-terminal/screenshot.png) |
 | [Obsidian Boom](themes/obsidian-boom) | [sainadhx/obsidian-boom](https://github.com/sainadhx/obsidian-boom) | 4 | 0.0.0 | listed | [view](themes/obsidian-boom/screenshot.png) |
-| [Obsidian gruvbox](themes/obsidian-gruvbox) | [insanum/obsidian_gruvbox](https://github.com/insanum/obsidian_gruvbox) | 38 | 0.2.1 | listed | [view](themes/obsidian-gruvbox/screenshot.png) |
+| [Obsidian gruvbox](themes/obsidian-gruvbox) | [insanum/obsidian_gruvbox](https://github.com/insanum/obsidian_gruvbox) | 38 | 0.2.1 | listed, repo gone | [view](themes/obsidian-gruvbox/screenshot.png) |
 | [obsidian_ia](themes/obsidian-ia) | [rcvd/obsidian_ia](https://github.com/rcvd/obsidian_ia) | 21 | 0.0.0 | listed | [view](themes/obsidian-ia/screenshot.png) |
 | [Obsidian Nord](themes/obsidian-nord) | [insanum/obsidian_nord](https://github.com/insanum/obsidian_nord) | 37 | 0.2.0 | listed | [view](themes/obsidian-nord/screenshot.png) |
 | [Obsidian Nord Enhanced](themes/obsidian-nord-enhanced) | [aidanglickman/obsidian-nord-enhanced](https://github.com/aidanglickman/obsidian-nord-enhanced) | 2 | legacy-20220118 | delisted | [view](themes/obsidian-nord-enhanced/screenshot.png) |
