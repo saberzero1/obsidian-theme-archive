@@ -54,7 +54,7 @@
 <td width="33%" valign="top"><a href="../themes/vision"><img src="../themes/vision/screenshot.png" alt="Vision" width="100%" loading="lazy"></a><br><a href="../themes/vision"><b>Vision</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/vision-by-daniel"><img src="../themes/vision-by-daniel/screenshot.webp" alt="Vision by daniel" width="100%" loading="lazy"></a><br><a href="../themes/vision-by-daniel"><b>Vision by daniel</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vision-by-daniel"><img src="../themes/vision-by-daniel/screenshot.png" alt="Vision by daniel" width="100%" loading="lazy"></a><br><a href="../themes/vision-by-daniel"><b>Vision by daniel</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vitela"><img src="../themes/vitela/screenshot.png" alt="Vitela" width="100%" loading="lazy"></a><br><a href="../themes/vitela"><b>Vitela</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vitrine"><img src="../themes/vitrine/screenshot.png" alt="Vitrine" width="100%" loading="lazy"></a><br><a href="../themes/vitrine"><b>Vitrine</b></a></td>
 </tr>

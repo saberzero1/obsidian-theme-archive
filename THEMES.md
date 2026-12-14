@@ -1302,7 +1302,7 @@
 | [Virgo](themes/virgo) | [loveminimal/obsidian-theme-virgo](https://github.com/loveminimal/obsidian-theme-virgo) | 2 | 2.0.0.0 | listed | [view](themes/virgo/screenshot.png) |
 | [Viridian](themes/viridian) | [mulfok/obsidian-viridian](https://github.com/mulfok/obsidian-viridian) | 7 | 2.3.0 | listed | [view](themes/viridian/screenshot.png) |
 | [Vision](themes/vision) | [mukhil-g/obsidian-vision](https://github.com/mukhil-g/obsidian-vision) | 1 | 1.0.0 | listed | [view](themes/vision/screenshot.png) |
-| [Vision by daniel](themes/vision-by-daniel) | [dansodumb/vision-theme](https://github.com/dansodumb/vision-theme) | 1 | 1.0.0 | listed | [view](themes/vision-by-daniel/screenshot.webp) |
+| [Vision by daniel](themes/vision-by-daniel) | [dansodumb/vision-theme](https://github.com/dansodumb/vision-theme) | 1 | 1.0.0 | listed | [view](themes/vision-by-daniel/screenshot.png) |
 | [Vitela](themes/vitela) | [nicolascereijo/obsidian-vitela](https://github.com/nicolascereijo/obsidian-vitela) | 12 | 1.3.0 | listed | [view](themes/vitela/screenshot.png) |
 | [Vitrine](themes/vitrine) | [invictus2076/Vitrine-theme](https://github.com/invictus2076/Vitrine-theme) | 3 | 1.2.0 | listed | [view](themes/vitrine/screenshot.png) |
 | [Void](themes/void) | [0crazy-0/obsidian-void](https://github.com/0crazy-0/obsidian-void) | 14 | 1.0.13 | listed | [view](themes/void/screenshot.png) |
