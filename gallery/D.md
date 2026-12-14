@@ -70,7 +70,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/digital-rust"><img src="../themes/digital-rust/screenshot.png" alt="Digital Rust" width="100%" loading="lazy"></a><br><a href="../themes/digital-rust"><b>Digital Rust</b></a></td>
-<td width="33%" valign="top"><a href="../themes/digitvaultloot-hleruc"><img src="../themes/digitvaultloot-hleruc/screenshot.webp" alt="DigitVaultLoot-HLERUC" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-hleruc"><b>DigitVaultLoot-HLERUC</b></a></td>
+<td width="33%" valign="top"><a href="../themes/digitvaultloot-hleruc"><img src="../themes/digitvaultloot-hleruc/screenshot.png" alt="DigitVaultLoot-HLERUC" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-hleruc"><b>DigitVaultLoot-HLERUC</b></a></td>
 <td width="33%" valign="top"><a href="../themes/digitvaultloot-pleruc"><img src="../themes/digitvaultloot-pleruc/screenshot.png" alt="DigitVaultLoot-PLERUC" width="100%" loading="lazy"></a><br><a href="../themes/digitvaultloot-pleruc"><b>DigitVaultLoot-PLERUC</b></a></td>
 </tr>
 <tr>

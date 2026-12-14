@@ -397,7 +397,7 @@
 | [Diagrammo Slate](themes/diagrammo-slate) | [demian0311/obsidian-slate](https://github.com/demian0311/obsidian-slate) | 9 | 1.1.3 | listed | [view](themes/diagrammo-slate/screenshot.png) |
 | [DIDADI](themes/didadi) | [fyaic/DIDADI-obsidian-theme](https://github.com/fyaic/DIDADI-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/didadi/screenshot.png) |
 | [Digital Rust](themes/digital-rust) | [katsuricata/Obsidian-Digital-Rust](https://github.com/katsuricata/Obsidian-Digital-Rust) | 2 | 1.0.1 | listed | [view](themes/digital-rust/screenshot.png) |
-| [DigitVaultLoot-HLERUC](themes/digitvaultloot-hleruc) | [digitalsorceress/obsidian-DigitVaultLoot-HLERUC](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-HLERUC) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-hleruc/screenshot.webp) |
+| [DigitVaultLoot-HLERUC](themes/digitvaultloot-hleruc) | [digitalsorceress/obsidian-DigitVaultLoot-HLERUC](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-HLERUC) | 1 | 0.1.0 | listed | [view](themes/digitvaultloot-hleruc/screenshot.png) |
 | [DigitVaultLoot-PLERUC](themes/digitvaultloot-pleruc) | [digitalsorceress/obsidian-DigitVaultLoot-PLERUC](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLERUC) | 2 | 0.1.1 | listed | [view](themes/digitvaultloot-pleruc/screenshot.png) |
 | [DigitVaultLoot-PLSERU](themes/digitvaultloot-plseru) | [digitalsorceress/obsidian-DigitVaultLoot-PLSERU](https://github.com/digitalsorceress/obsidian-DigitVaultLoot-PLSERU) | 2 | 0.1.1 | listed | [view](themes/digitvaultloot-plseru/screenshot.png) |
 | [Discordian](themes/discordian) | [radekkozak/discordian](https://github.com/radekkozak/discordian) | 47 | 0.8.6 | listed | [view](themes/discordian/screenshot.png) |
