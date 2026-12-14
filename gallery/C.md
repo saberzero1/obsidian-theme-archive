@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/carpe-noctem"><img src="../themes/carpe-noctem/screenshot.png" alt="Carpe Noctem" width="100%" loading="lazy"></a><br><a href="../themes/carpe-noctem"><b>Carpe Noctem</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/carta-calda"><img src="../themes/carta-calda/screenshot.webp" alt="Carta Calda" width="100%" loading="lazy"></a><br><a href="../themes/carta-calda"><b>Carta Calda</b></a></td>
+<td width="33%" valign="top"><a href="../themes/carta-calda"><img src="../themes/carta-calda/screenshot.png" alt="Carta Calda" width="100%" loading="lazy"></a><br><a href="../themes/carta-calda"><b>Carta Calda</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cascadian"><img src="../themes/cascadian/screenshot.png" alt="Cascadian" width="100%" loading="lazy"></a><br><a href="../themes/cascadian"><b>Cascadian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cassette-futurism"><img src="../themes/cassette-futurism/screenshot.png" alt="Cassette Futurism" width="100%" loading="lazy"></a><br><a href="../themes/cassette-futurism"><b>Cassette Futurism</b></a></td>
 </tr>

@@ -124,7 +124,7 @@
 <td width="33%" valign="top"><a href="../themes/spacy"><img src="../themes/spacy/screenshot.png" alt="Spacy" width="100%" loading="lazy"></a><br><a href="../themes/spacy"><b>Spacy</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/sparkling-day"><img src="../themes/sparkling-day/screenshot.png" alt="Sparkling Day" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-day"><b>Sparkling Day</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/sparkling-day"><img src="../themes/sparkling-day/screenshot.png" alt="Sparkling Day" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-day"><b>Sparkling Day</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sparkling-night"><img src="../themes/sparkling-night/screenshot.png" alt="Sparkling Night" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-night"><b>Sparkling Night</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sparkling-wisdom"><img src="../themes/sparkling-wisdom/screenshot.png" alt="Sparkling Wisdom" width="100%" loading="lazy"></a><br><a href="../themes/sparkling-wisdom"><b>Sparkling Wisdom</b></a> <sub>(no longer listed)</sub></td>
 </tr>
