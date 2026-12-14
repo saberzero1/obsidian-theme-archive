@@ -625,7 +625,7 @@
 | [ITS Theme](themes/its-theme) | [slrvb/Obsidian--ITS-Theme](https://github.com/slrvb/Obsidian--ITS-Theme) | 520 | 1.4.35 | listed | [view](themes/its-theme/screenshot.png) |
 | [Ivory Garden](themes/ivory-garden) | [w-o-debian/ivory-garden](https://github.com/w-o-debian/ivory-garden) | 5 | 1.3.0 | listed | [view](themes/ivory-garden/screenshot.png) |
 | [Jade Horse](themes/jade-horse) | [0xgani/obsidian-jade-horse](https://github.com/0xgani/obsidian-jade-horse) | 3 | 1.0.2 | listed | [view](themes/jade-horse/screenshot.png) |
-| [Japanese Paper (Torinoko)](themes/japanese-paper-torinoko) | [matthew-pot/obsidian-japanese-paper](https://github.com/matthew-pot/obsidian-japanese-paper) | 3 | 1.1.2 | listed | [view](themes/japanese-paper-torinoko/screenshot.webp) |
+| [Japanese Paper (Torinoko)](themes/japanese-paper-torinoko) | [matthew-pot/obsidian-japanese-paper](https://github.com/matthew-pot/obsidian-japanese-paper) | 3 | 1.1.2 | listed | [view](themes/japanese-paper-torinoko/screenshot.png) |
 | [JetBrains ThinkRail](themes/jetbrains-thinkrail) | [khaister/obsidian-jetbrains-thinkrail](https://github.com/khaister/obsidian-jetbrains-thinkrail) | 10 | 2026.1129.2 | listed | [view](themes/jetbrains-thinkrail/screenshot.png) |
 | [Jolly Holly](themes/jolly-holly) | [incantatem2/Obsidian-jolly-holly](https://github.com/incantatem2/Obsidian-jolly-holly) | 1 | 1.0.0 | listed | [view](themes/jolly-holly/screenshot.jpg) |
 | [Jotter](themes/jotter) | [lnbgc/obsidian-jotter](https://github.com/lnbgc/obsidian-jotter) | 12 | 2.1.1 | delisted | [view](themes/jotter/screenshot.png) |
