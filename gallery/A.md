@@ -109,7 +109,7 @@
 <td width="33%" valign="top"><a href="../themes/arkfield"><img src="../themes/arkfield/screenshot.png" alt="Arkfield" width="100%" loading="lazy"></a><br><a href="../themes/arkfield"><b>Arkfield</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/armarius"><img src="../themes/armarius/screenshot.webp" alt="Armarius" width="100%" loading="lazy"></a><br><a href="../themes/armarius"><b>Armarius</b></a></td>
+<td width="33%" valign="top"><a href="../themes/armarius"><img src="../themes/armarius/screenshot.png" alt="Armarius" width="100%" loading="lazy"></a><br><a href="../themes/armarius"><b>Armarius</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ars-magna"><img src="../themes/ars-magna/screenshot.png" alt="Ars Magna" width="100%" loading="lazy"></a><br><a href="../themes/ars-magna"><b>Ars Magna</b></a></td>
 <td width="33%" valign="top"><a href="../themes/arzaba"><img src="../themes/arzaba/screenshot.png" alt="Arzaba" width="100%" loading="lazy"></a><br><a href="../themes/arzaba"><b>Arzaba</b></a></td>
 </tr>
