@@ -76,7 +76,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/claude-code-orange"><img src="../themes/claude-code-orange/screenshot.png" alt="Claude Code Orange" width="100%" loading="lazy"></a><br><a href="../themes/claude-code-orange"><b>Claude Code Orange</b></a></td>
 <td width="33%" valign="top"><a href="../themes/claude-cream"><img src="../themes/claude-cream/screenshot.png" alt="Claude Cream" width="100%" loading="lazy"></a><br><a href="../themes/claude-cream"><b>Claude Cream</b></a></td>
-<td width="33%" valign="top"><a href="../themes/claude-essence"><img src="../themes/claude-essence/screenshot.webp" alt="Claude Essence" width="100%" loading="lazy"></a><br><a href="../themes/claude-essence"><b>Claude Essence</b></a></td>
+<td width="33%" valign="top"><a href="../themes/claude-essence"><img src="../themes/claude-essence/screenshot.png" alt="Claude Essence" width="100%" loading="lazy"></a><br><a href="../themes/claude-essence"><b>Claude Essence</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/claude-notes"><img src="../themes/claude-notes/screenshot.png" alt="Claude Notes" width="100%" loading="lazy"></a><br><a href="../themes/claude-notes"><b>Claude Notes</b></a></td>

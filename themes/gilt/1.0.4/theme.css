@@ -1,0 +1,1738 @@
+/* ==========================================================================
+   Gilt — an Obsidian theme
+   Floating panels, hairline edges, soft light from above, one gold accent.
+
+   Compatibility rules this file follows:
+   - Fonts: only the *-theme font variables are set, so fonts picked in
+     Settings → Appearance always win.
+   - Iconic, Typify and other colour plugins: no colours are forced onto
+     tags, pills, properties or their icons; anything carrying an Iconic
+     icon keeps it, and the theme's own icon steps aside.
+   - CSS snippets: rules keep ordinary specificity and never use
+     !important, so snippets (loaded after the theme) still win.
+   - Obsidian 1.16: no selector depends on the old file-explorer nesting,
+     the mobile navbar is never moved with transform/translate, and the
+     navbar sizes itself to however many buttons it is given.
+   ========================================================================== */
+
+/* @settings
+
+name: Gilt
+id: gilt
+settings:
+    -
+        id: af-accent-heading
+        title: Accent
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: af-accent
+        title: Accent colour
+        description: Used for links, active items, toggles and buttons.
+        type: variable-color
+        format: hsl-split
+        default: '#D7A322'
+    -
+        id: af-follow-obsidian-accent
+        title: Follow Obsidian accent colour
+        description: Use the colour picked in Settings → Appearance instead.
+        type: class-toggle
+        default: false
+    -
+        id: af-layout-heading
+        title: Layout
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: af-flat
+        title: Joined panels
+        description: Turn off the floating look and join panels edge to edge.
+        type: class-toggle
+        default: false
+    -
+        id: af-gap
+        title: Panel gap
+        type: variable-number-slider
+        default: 6
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
+        id: af-radius
+        title: Corner radius
+        type: variable-number-slider
+        default: 14
+        min: 0
+        max: 24
+        step: 1
+        format: px
+    -
+        id: af-contrast
+        title: Panel contrast
+        description: "Strong: near-black window background with clear panel edges. Soft: a background close to the panels, with faint edges and shadows. Applies in light and dark mode."
+        type: class-select
+        allowEmpty: false
+        default: af-contrast-strong
+        options:
+            -
+                label: Strong
+                value: af-contrast-strong
+            -
+                label: Soft
+                value: af-contrast-soft
+    -
+        id: af-dark-background
+        title: Dark mode background
+        description: The colour behind the floating panels in dark mode. Panels pick up a faint hint of it.
+        type: class-select
+        allowEmpty: false
+        default: af-dark-bg-black
+        options:
+            -
+                label: Black
+                value: af-dark-bg-black
+            -
+                label: Graphite
+                value: af-dark-bg-graphite
+            -
+                label: Espresso (warm brown, pairs with the gold)
+                value: af-dark-bg-espresso
+            -
+                label: Midnight blue
+                value: af-dark-bg-midnight
+            -
+                label: Forest
+                value: af-dark-bg-forest
+            -
+                label: Plum
+                value: af-dark-bg-plum
+            -
+                label: Custom (pick below)
+                value: af-dark-bg-custom
+    -
+        id: af-dark-bg-colour
+        title: Custom dark background
+        description: Used when Dark mode background is set to Custom. Very dark colours work best.
+        type: variable-color
+        format: hex
+        default: '#1a140c'
+    -
+        id: af-density
+        title: Density
+        description: Row height in lists, tabs and menus.
+        type: class-select
+        allowEmpty: false
+        default: af-density-compact
+        options:
+            -
+                label: Compact
+                value: af-density-compact
+            -
+                label: Comfortable
+                value: af-density-comfortable
+    -
+        id: af-hover-heading
+        title: Show on hover
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: af-autohide-ribbon
+        title: Show the ribbon on hover
+        description: The ribbon folds to a thin strip until the pointer reaches it.
+        type: class-toggle
+        default: true
+    -
+        id: af-autohide-nav-header
+        title: Show sidebar buttons on hover
+        description: New note, new folder, sort and collapse appear when the pointer is over the top of the panel.
+        type: class-toggle
+        default: true
+    -
+        id: af-autohide-view-header
+        title: Show the note header on hover
+        description: Back and forward, the title and the view buttons appear when the pointer reaches the top of a note.
+        type: class-toggle
+        default: true
+    -
+        id: af-autohide-status-bar
+        title: Show the status bar on hover
+        type: class-toggle
+        default: false
+    -
+        id: af-line-hover
+        title: Line marker on hover
+        description: A gold bar beside the line or paragraph under the pointer.
+        type: class-toggle
+        default: true
+    -
+        id: af-hide-heading
+        title: Show and hide
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: af-hide-ribbon-actions
+        title: Hide ribbon buttons
+        description: Keeps the sidebar toggle. To remove the ribbon entirely use Settings → Appearance → Show ribbon.
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-tab-bar
+        title: Hide the tab bar
+        description: Main area only. Sidebar toggles move into the note header.
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-nav-arrows
+        title: Hide back and forward arrows
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-mode-toggle
+        title: Hide the edit / reading toggle
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-more-options
+        title: Hide the more options button
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-sidebar-toggles
+        title: Hide sidebar toggles
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-view-title
+        title: Hide the note title in the header
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-vault-switcher
+        title: Hide the vault switcher
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-new-tab-logo
+        title: Hide the logo on new tabs
+        description: The Obsidian logo above the actions on an empty tab.
+        type: class-toggle
+        default: false
+    -
+        id: af-hide-cmdr-adders
+        title: Hide Commander's add buttons
+        description: The hidden "add command" buttons Commander places in the status bar, note header and ribbon.
+        type: class-toggle
+        default: true
+    -
+        id: af-status-bar
+        title: Status bar
+        type: class-select
+        allowEmpty: false
+        default: af-status-floating
+        options:
+            -
+                label: Floating pill
+                value: af-status-floating
+            -
+                label: Docked
+                value: af-status-docked
+            -
+                label: Hidden
+                value: af-status-hidden
+    -
+        id: af-icons-heading
+        title: File and folder icons
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: af-icons-info
+        title: Iconic comes first
+        description: Any icon or colour set in Iconic, for one item or by rule, replaces the theme icon for that item and keeps its own colour.
+        type: info-text
+        markdown: false
+    -
+        id: af-folder-icons
+        title: Folder icons
+        type: class-select
+        allowEmpty: false
+        default: af-folders-gilt
+        options:
+            -
+                label: Gilt folders
+                value: af-folders-gilt
+            -
+                label: Obsidian default (arrows)
+                value: af-folders-obsidian
+            -
+                label: None
+                value: af-folders-none
+    -
+        id: af-folder-colours
+        title: Folder colours
+        description: Colours for the Gilt folder icons. Folders with an icon from Iconic keep their own colour.
+        type: class-select
+        allowEmpty: false
+        default: af-folder-colours-rainbow
+        options:
+            -
+                label: Colourful (one of eight colours in turn)
+                value: af-folder-colours-rainbow
+            -
+                label: Gold
+                value: af-folder-colours-gold
+            -
+                label: Grey
+                value: af-folder-colours-muted
+    -
+        id: af-plain-open-folders
+        title: Plain open folders
+        description: Show open folders in grey instead of their colour.
+        type: class-toggle
+        default: false
+    -
+        id: af-file-icons
+        title: File icons
+        description: Icons by file type for notes, PDFs, canvases, bases, images, drawings and media.
+        type: class-select
+        allowEmpty: false
+        default: af-files-gilt
+        options:
+            -
+                label: Gilt file icons
+                value: af-files-gilt
+            -
+                label: None
+                value: af-files-none
+    -
+        id: af-hide-file-badges
+        title: Hide file extension badges
+        description: The small PDF / CANVAS / BASE labels after names.
+        type: class-toggle
+        default: false
+    -
+        id: af-editor-heading
+        title: Editor and reading
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: file-line-width
+        title: Readable line length
+        type: variable-number-slider
+        default: 700
+        min: 480
+        max: 1200
+        step: 10
+        format: px
+    -
+        id: af-accent-headings
+        title: Gold headings
+        type: class-toggle
+        default: false
+    -
+        id: af-mobile-heading
+        title: Mobile
+        type: heading
+        level: 2
+        collapsed: true
+    -
+        id: af-mobile-docked-nav
+        title: Docked navigation bar
+        description: Join the bottom bar to the screen edge instead of floating it.
+        type: class-toggle
+        default: false
+    -
+        id: af-mobile-plain-drawers
+        title: Edge-to-edge sidebars
+        description: Sidebars fill the screen edge instead of floating as sheets.
+        type: class-toggle
+        default: false
+*/
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+
+body {
+  /* Accent defaults (Style Settings writes over these). */
+  --af-accent-h: 43;
+  --af-accent-s: 73%;
+  --af-accent-l: 49%;
+
+  --af-gap: 6px;
+  --af-radius: 14px;
+  --af-radius-s: 7px;
+  --af-radius-m: 10px;
+  --af-on-accent: #1a1300;
+
+  /* Theme fonts only: Appearance settings still override these. */
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Icon masks */
+  --af-i-folder: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><path d='M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z'/></svg>");
+  --af-i-folder-fill: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z'/></svg>");
+  --af-i-folder-open: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><path d='M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v1H8.4a2 2 0 0 0-1.9 1.4L4.4 19.2A2.5 2.5 0 0 1 3 16.5z'/><path d='M6.5 11.9A2 2 0 0 1 8.4 10.5h12.1a1 1 0 0 1 1 1.3l-1.9 5.9A2 2 0 0 1 17.7 19H4.4z'/></svg>");
+  --af-i-folder-open-fill: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M6.5 11.9A2 2 0 0 1 8.4 10.5h12.1a1 1 0 0 1 1 1.3l-1.9 5.9A2 2 0 0 1 17.7 19H4.4z'/></svg>");
+  --af-i-panel: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'><rect x='3' y='4' width='18' height='16' rx='3'/><path d='M9 4v16'/></svg>");
+  --af-i-sliders: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'><path d='M4 7h10M18 7h2M4 17h4M12 17h8'/><circle cx='16' cy='7' r='2'/><circle cx='10' cy='17' r='2'/></svg>");
+  --af-i-vault-badge: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1300' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/><path d='M9 7h6M9 11h4'/></svg>");
+  --af-i-note: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5'/></svg>");
+  --af-i-file: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/></svg>");
+  --af-i-pdf: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M8 18v-5h1.5a1.5 1.5 0 0 1 0 3H8M13 13v5h1a2.5 2.5 0 0 0 0-5h-1'/></svg>");
+  --af-i-canvas: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><rect x='3' y='3' width='7' height='9' rx='1.5'/><rect x='14' y='3' width='7' height='5' rx='1.5'/><rect x='14' y='12' width='7' height='9' rx='1.5'/><rect x='3' y='16' width='7' height='5' rx='1.5'/></svg>");
+  --af-i-base: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='M3 9h18M3 15h18M9 3v18'/></svg>");
+  --af-i-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='3'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/></svg>");
+  --af-i-drawing: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 19l7-7 3 3-7 7z'/><path d='m18 13-1.5-7.5L2 2l3.5 14.5L13 18z'/><path d='m2 2 7.6 7.6'/><circle cx='11' cy='11' r='2'/></svg>");
+  --af-i-audio: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>");
+  --af-i-video: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='13' height='14' rx='2.5'/><path d='m16 10 5-3v10l-5-3'/></svg>");
+}
+
+/* Gold accent everywhere, unless the person chose to follow Obsidian's own.
+   Obsidian writes the Appearance accent inline on <body> as --accent-h/s/l,
+   and builds its accent colours from those in plain .theme-dark and
+   .theme-light rules. Setting the finished colours here takes over without
+   !important. --af-h/s/l carry whichever accent is in use for this file. */
+body {
+  --af-h: var(--af-accent-h);
+  --af-s: var(--af-accent-s);
+  --af-l: var(--af-accent-l);
+}
+
+body.af-follow-obsidian-accent {
+  --af-h: var(--accent-h);
+  --af-s: var(--accent-s);
+  --af-l: var(--accent-l);
+}
+
+body.theme-dark:not(.af-follow-obsidian-accent) {
+  --color-accent-hsl: var(--af-h), var(--af-s), var(--af-l);
+  --color-accent: hsl(var(--af-h), var(--af-s), var(--af-l));
+  --color-accent-1: hsl(calc(var(--af-h) - 3), calc(var(--af-s) * 1.02), calc(var(--af-l) * 1.15));
+  --color-accent-2: hsl(calc(var(--af-h) - 5), calc(var(--af-s) * 1.05), calc(var(--af-l) * 1.29));
+}
+
+body.theme-light:not(.af-follow-obsidian-accent) {
+  --color-accent-hsl: var(--af-h), var(--af-s), var(--af-l);
+  --color-accent: hsl(var(--af-h), var(--af-s), var(--af-l));
+  --color-accent-1: hsl(calc(var(--af-h) - 1), calc(var(--af-s) * 1.01), calc(var(--af-l) * 1.075));
+  --color-accent-2: hsl(calc(var(--af-h) - 3), calc(var(--af-s) * 1.02), calc(var(--af-l) * 1.15));
+}
+
+/* Dark text on gold. For a light accent Obsidian points --text-on-accent
+   at --text-on-accent-inverted inline, so both are set. */
+body:not(.af-follow-obsidian-accent) {
+  --text-on-accent: var(--af-on-accent);
+  --text-on-accent-inverted: var(--af-on-accent);
+}
+
+.theme-dark {
+  --af-backdrop: #000000;
+  --af-panel: #1e1e22;
+  --af-editor: #1a1a1d;
+  --af-raised: #2d2d33;
+  --af-inset: #121214;
+  --af-line: rgba(255, 255, 255, 0.12);
+  /* Kept tight: the gap between cards is only a few pixels, and a wide
+     shadow would fall across the neighbouring card and blur its edge. */
+  --af-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --af-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--af-shadow);
+  --af-shadow-s: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --af-shadow-l: 0 30px 70px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.5);
+  --af-soft: hsla(var(--af-h), var(--af-s), var(--af-l), 0.16);
+  --af-folder-fill: rgba(255, 255, 255, 0.06);
+
+  --color-base-00: #1a1a1d;
+  --color-base-05: #1c1c1f;
+  --color-base-10: #121214;
+  --color-base-20: #1e1e22;
+  --color-base-25: #222226;
+  --color-base-30: #2c2c31;
+  --color-base-35: #34343a;
+  --color-base-40: #46464d;
+  --color-base-50: #6f6f77;
+  --color-base-60: #8e8e96;
+  --color-base-70: #a1a1a8;
+  --color-base-100: #f2f2f4;
+
+  --background-primary: var(--af-editor);
+  --background-primary-alt: var(--af-inset);
+  --background-secondary: var(--af-panel);
+  --background-secondary-alt: var(--af-raised);
+  --background-modifier-border: var(--af-line);
+  --background-modifier-border-hover: rgba(255, 255, 255, 0.12);
+  --background-modifier-border-focus: rgba(255, 255, 255, 0.18);
+  --background-modifier-hover: rgba(255, 255, 255, 0.06);
+  --background-modifier-form-field: var(--af-inset);
+  --background-modifier-cover: rgba(5, 5, 7, 0.55);
+  --text-normal: #f2f2f4;
+  --text-muted: #a1a1a8;
+  --text-faint: #6f6f77;
+  --interactive-normal: #2a2a2f;
+  --interactive-hover: #323238;
+}
+
+.theme-light {
+  --af-backdrop: #dcdce3;
+  --af-panel: #f9f9fb;
+  --af-editor: #ffffff;
+  --af-raised: #efeff2;
+  --af-inset: #f4f4f6;
+  --af-line: rgba(0, 0, 0, 0.08);
+  --af-shadow: 0 2px 8px rgba(28, 28, 40, 0.08), 0 1px 2px rgba(28, 28, 40, 0.06);
+  --af-card-shadow: var(--af-shadow);
+  --af-shadow-s: 0 6px 16px rgba(28, 28, 40, 0.12);
+  --af-shadow-l: 0 30px 70px rgba(28, 28, 40, 0.2), 0 4px 12px rgba(28, 28, 40, 0.08);
+  --af-soft: hsla(var(--af-h), var(--af-s), var(--af-l), 0.15);
+  --af-folder-fill: rgba(0, 0, 0, 0.04);
+
+  --color-base-00: #ffffff;
+  --color-base-05: #fcfcfd;
+  --color-base-10: #f4f4f6;
+  --color-base-20: #f9f9fb;
+  --color-base-25: #f1f1f4;
+  --color-base-30: #e6e6ea;
+  --color-base-35: #dadadf;
+  --color-base-40: #bdbdc3;
+  --color-base-50: #9a9aa0;
+  --color-base-60: #75757b;
+  --color-base-70: #66666c;
+  --color-base-100: #1d1d1f;
+
+  --background-primary: var(--af-editor);
+  --background-primary-alt: var(--af-inset);
+  --background-secondary: var(--af-panel);
+  --background-secondary-alt: var(--af-raised);
+  --background-modifier-border: var(--af-line);
+  --background-modifier-border-hover: rgba(0, 0, 0, 0.12);
+  --background-modifier-border-focus: rgba(0, 0, 0, 0.2);
+  --background-modifier-hover: rgba(0, 0, 0, 0.05);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-cover: rgba(200, 200, 210, 0.45);
+  --text-normal: #1d1d1f;
+  --text-muted: #66666c;
+  --text-faint: #8e8e94;
+  --interactive-normal: #efeff2;
+  --interactive-hover: #e6e6ea;
+}
+
+/* Soft contrast: the window background moves close to the panels, edges and
+   shadows fade, so the cards sit gently rather than standing out. */
+body.theme-dark.af-contrast-soft {
+  --af-backdrop: #141417;
+  --af-panel: #1c1c1f;
+  --af-editor: #19191c;
+  --af-line: rgba(255, 255, 255, 0.05);
+  --af-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  --af-card-shadow: var(--af-shadow);
+}
+
+body.theme-light.af-contrast-soft {
+  --af-backdrop: #eeeef2;
+  --af-line: rgba(0, 0, 0, 0.045);
+  --af-shadow: 0 1px 4px rgba(28, 28, 40, 0.05);
+  --af-card-shadow: var(--af-shadow);
+}
+
+/* Dark mode background colours. Each sets a tint: the window background is
+   a dark shade of it and the panels take a faint hint, so they still read
+   as neutral dark grey. */
+body.theme-dark.af-dark-bg-graphite { --af-dark-tint: #50505c; }
+body.theme-dark.af-dark-bg-espresso { --af-dark-tint: #7a5426; }
+body.theme-dark.af-dark-bg-midnight { --af-dark-tint: #2d4f8f; }
+body.theme-dark.af-dark-bg-forest { --af-dark-tint: #2f6a4a; }
+body.theme-dark.af-dark-bg-plum { --af-dark-tint: #6a3a78; }
+body.theme-dark.af-dark-bg-custom { --af-dark-tint: var(--af-dark-bg-colour, #1a140c); }
+
+body.theme-dark:is(.af-dark-bg-graphite, .af-dark-bg-espresso, .af-dark-bg-midnight, .af-dark-bg-forest, .af-dark-bg-plum) {
+  --af-backdrop: color-mix(in oklab, var(--af-dark-tint) 26%, #000000);
+}
+
+body.theme-dark.af-contrast-soft:is(.af-dark-bg-graphite, .af-dark-bg-espresso, .af-dark-bg-midnight, .af-dark-bg-forest, .af-dark-bg-plum) {
+  --af-backdrop: color-mix(in oklab, var(--af-dark-tint) 34%, #0c0c0e);
+}
+
+body.theme-dark.af-dark-bg-custom {
+  --af-backdrop: var(--af-dark-bg-colour, #1a140c);
+}
+
+body.theme-dark:is(.af-dark-bg-graphite, .af-dark-bg-espresso, .af-dark-bg-midnight, .af-dark-bg-forest, .af-dark-bg-plum, .af-dark-bg-custom) {
+  --af-panel: color-mix(in oklab, var(--af-dark-tint) 7%, #1e1e22);
+  --af-editor: color-mix(in oklab, var(--af-dark-tint) 5%, #1a1a1d);
+  --af-raised: color-mix(in oklab, var(--af-dark-tint) 8%, #2d2d33);
+  --af-inset: color-mix(in oklab, var(--af-dark-tint) 6%, #121214);
+  --color-base-00: var(--af-editor);
+  --color-base-10: var(--af-inset);
+  --color-base-20: var(--af-panel);
+  --interactive-normal: var(--af-raised);
+}
+
+/* Gold text needs to be darker on white to stay readable. */
+body.theme-light:not(.af-follow-obsidian-accent) {
+  --text-accent: hsl(var(--af-h), var(--af-s), calc(var(--af-l) * 0.64));
+  --text-accent-hover: hsl(var(--af-h), var(--af-s), calc(var(--af-l) * 0.56));
+}
+
+/* Shared component tokens (all Obsidian variables, so snippets can override) */
+body {
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --clickable-icon-radius: var(--af-radius-s);
+  --button-radius: var(--radius-m);
+  --input-radius: var(--radius-m);
+  --checkbox-radius: 5px;
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-marker-color: var(--text-on-accent);
+  --toggle-radius: 999px;
+  --toggle-thumb-radius: 999px;
+  --toggle-thumb-color: #ffffff;
+  --slider-track-height: 4px;
+  --slider-thumb-radius: 999px;
+  --slider-thumb-background: #ffffff;
+  --menu-radius: 12px;
+  --menu-background: var(--af-raised);
+  --menu-border-color: var(--af-line);
+  --menu-shadow: var(--af-shadow-s);
+  --modal-radius: 18px;
+  --modal-background: var(--af-panel);
+  --modal-border-color: var(--af-line);
+  --modal-shadow: var(--af-shadow-l);
+  --prompt-background: var(--af-raised);
+  --prompt-border-color: var(--af-line);
+  --nav-item-radius: var(--af-radius-s);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: var(--af-soft);
+  --nav-item-color-active: var(--text-accent);
+  --nav-item-weight-active: 600;
+  --nav-tag-radius: 4px;
+  --nav-tag-background: var(--af-raised);
+  --tab-radius: var(--af-radius-s);
+  --tab-radius-active: var(--af-radius-s);
+  --tag-radius: 999px;
+  --tag-background: var(--af-soft);
+  --tag-background-hover: hsla(var(--af-h), var(--af-s), var(--af-l), 0.24);
+  --tag-padding-x: 0.6em;
+  --tag-padding-y: 0.1em;
+  --callout-radius: 12px;
+  --code-radius: 10px;
+  --code-inline-radius: 5px;
+  --code-inline-padding-x: 0.35em;
+  --code-inline-padding-y: 0.1em;
+  --code-background: var(--af-inset);
+  --code-inline-background: var(--af-inset);
+  --metadata-border-radius: 10px;
+  --metadata-background: var(--af-inset);
+  --metadata-padding: 6px 8px;
+  --blockquote-border-color: var(--af-soft);
+  --blockquote-border-thickness: 3px;
+  --hr-color: var(--af-line);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-weight: 500;
+  --link-external-decoration: none;
+  --footnote-ref-radius: 4px;
+  --swatch-radius: 7px;
+  --scrollbar-radius: 999px;
+  --setting-items-radius: 12px;
+  --tab-switcher-preview-radius: 18px;
+  --bases-cards-radius: 12px;
+  --bases-table-container-border-radius: 10px;
+}
+
+/* Compact density (default). Comfortable keeps Obsidian's own spacing. */
+body:not(.af-density-comfortable):not(.is-mobile) {
+  --nav-item-size: 13px;
+  --nav-item-padding: 4px 8px 4px 24px;
+  --nav-item-parent-padding: 4px 8px 4px 24px;
+  --nav-item-margin-bottom: 1px;
+  --input-height: 28px;
+  --tab-font-size: 12.5px;
+  --tab-max-width: 220px;
+  --checkbox-size: 15px;
+  --toggle-width: 36px;
+  --toggle-thumb-width: 16px;
+  --toggle-thumb-height: 16px;
+  --slider-thumb-width: 18px;
+  --slider-thumb-height: 18px;
+  --menu-padding: 4px;
+  --callout-padding: 10px 14px;
+  --metadata-gap: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Floating layout (desktop)
+   The window background runs behind everything and every tab group floats on
+   it as a card with its own header inside: the sidebar card holds the window
+   buttons and its segmented tabs, the note card holds the tab strip. Headers
+   are centred on the window buttons.
+   -------------------------------------------------------------------------- */
+
+body:not(.is-mobile) {
+  /* Obsidian centres the window buttons on --header-height; card headers are
+     shorter and sit inside the card so they share that centre line. */
+  --header-height: 46px;
+  --af-card-header: calc(var(--header-height) - var(--af-gap) - 2px);
+  --file-header-justify: center;
+  --af-view-header: 34px;
+}
+
+body:not(.is-mobile):not(.af-flat) {
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --sidebar-tab-container-background: transparent;
+  --ribbon-background: var(--af-panel);
+  --ribbon-background-collapsed: var(--af-panel);
+  --tab-container-background: transparent;
+  --divider-color: transparent;
+  --divider-color-hover: var(--af-soft);
+  --tab-outline-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-background-active: var(--af-raised);
+  --tab-inner-background-active: transparent;
+  --status-bar-background: var(--af-raised);
+  --status-bar-border-color: var(--af-line);
+  --file-header-border: 0;
+}
+
+body:not(.is-mobile):not(.af-flat) :is(.app-container, .horizontal-main-container, .workspace, .workspace-split) {
+  background-color: var(--af-backdrop);
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace {
+  padding: 0 calc(var(--af-gap) / 2) calc(var(--af-gap) / 2);
+}
+
+/* Cards: every tab group, header and all, in the sidebars and the main area */
+body:not(.is-mobile):not(.af-flat) .workspace-split .workspace-tabs {
+  margin: calc(var(--af-gap) / 2);
+  border: 1px solid var(--af-line);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-card-shadow);
+  background-color: var(--af-panel);
+  overflow: hidden;
+}
+
+/* Sidebars give their tab groups full width; with the card's margin that
+   would push its right edge out of view, so let it size to fit instead. */
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-sidedock .workspace-tabs {
+  width: auto;
+  min-width: 0;
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-sidedock .workspace-tab-container,
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-sidedock .view-content {
+  background-color: var(--af-panel);
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-root .workspace-tabs,
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-root .workspace-tab-container {
+  background-color: var(--af-editor);
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+
+body.theme-light:not(.is-mobile):not(.af-flat) {
+  --tab-background-active: var(--af-editor);
+}
+
+/* Translucent window (Settings > Appearance). Obsidian then clears the
+   background colour of every tab group, sidebar tab strip, the ribbon and
+   the vault switcher with !important, and the window backdrop shows through
+   their headers. A background image is drawn over the background colour and
+   that rule leaves it alone, so the cards keep their colour without
+   !important. */
+body.is-translucent:not(.is-fullscreen):not(.is-mobile):not(.af-flat) .workspace-split .workspace-tabs,
+body.is-translucent:not(.is-fullscreen):not(.is-mobile):not(.af-flat) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
+body.is-translucent:not(.is-fullscreen):not(.is-mobile):not(.af-flat):not(.af-autohide-ribbon) .workspace-ribbon.mod-primary:not(.is-collapsed) {
+  background-image: linear-gradient(var(--af-panel), var(--af-panel));
+}
+
+body.is-translucent:not(.is-fullscreen):not(.is-mobile):not(.af-flat) .workspace-split.mod-root .workspace-tabs {
+  background-image: linear-gradient(var(--af-editor), var(--af-editor));
+}
+
+/* --- Card headers, centred on the window buttons ------------------------ */
+
+body:not(.is-mobile) .workspace-tab-header-container {
+  align-items: center;
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-tab-header-container {
+  height: var(--af-card-header);
+  border-bottom: 0;
+  background-color: transparent;
+}
+
+/* The note card's tab strip is divided from the note, as in the design */
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  border-bottom: 1px solid var(--af-line);
+}
+
+/* The right toggle is pinned to the window corner; line it up with the card */
+body.mod-macos.is-hidden-frameless:not(.is-popout-window):not(.is-mobile):not(.af-flat) .sidebar-toggle-button.mod-secondary {
+  top: calc(var(--af-gap) / 2 + 1px);
+  inset-inline-end: calc(var(--frame-right-space) + var(--af-gap) / 2 + 1px);
+  background-color: transparent;
+}
+
+/* Note tabs: compact pills with their icon, no browser-style curves */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 0 10px 0 10px;
+  height: 100%;
+  align-items: center;
+  gap: 4px;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  height: 26px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner {
+  padding: 0 6px 0 12px;
+  gap: 7px;
+  border-radius: 8px;
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header::before,
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header::after {
+  display: none;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+  background-color: var(--background-modifier-hover);
+}
+
+body:not(.is-mobile):not(.af-flat) .mod-root .workspace-tab-header.is-active {
+  background-color: var(--tab-background-active);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Every note tab keeps an icon. Obsidian hides note tab icons; the theme
+   shows them. Iconic hides a tab's icon with an inline style when the note
+   has no icon of its own, so a file icon is drawn before the title instead;
+   an icon set in Iconic still shows as normal. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header[data-type] .workspace-tab-header-inner-icon {
+  display: flex;
+  padding-inline-end: 0;
+  color: var(--text-muted);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-inner-icon[style*="display: none"] + .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 7px;
+  vertical-align: -2px;
+  background-color: var(--text-muted);
+  -webkit-mask: var(--af-i-file) center / contain no-repeat;
+  mask: var(--af-i-file) center / contain no-repeat;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-icon[style*="display: none"] + .workspace-tab-header-inner-title::before {
+  background-color: var(--text-accent);
+}
+
+body:not(.is-mobile) .workspace .workspace-split .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--text-accent);
+  opacity: 1;
+}
+
+/* New tab and tab list buttons */
+body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  padding: 0;
+  margin-block: 0;
+  align-self: center;
+}
+
+body:not(.is-mobile) .mod-root :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) .clickable-icon {
+  padding: 6px;
+  border-radius: 8px;
+}
+
+/* Sidebar tabs: a segmented control that shrinks to fit, never scrolls */
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container {
+  padding-inline-end: 6px;
+  gap: 4px;
+}
+
+/* Tabs that don't fit wrap onto a hidden second line, so a narrow sidebar
+   shows whole icons only, never a sliver of one. (The extra .workspace keeps
+   this row's height in step with the window buttons, even when a snippet
+   written for another theme sets a different header height.) */
+body:not(.is-mobile) .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header-container-inner {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 28px;
+  overflow: hidden;
+  margin: 0;
+  padding: 2px;
+  height: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 20px 2px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container-inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 30px;
+  transform: translateY(-50%);
+  border-radius: 9px;
+  background-color: var(--af-inset);
+  box-shadow: inset 0 0 0 1px var(--af-line), inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 28px;
+  min-width: 28px;
+  max-width: none;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  border-radius: 7px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  justify-content: center;
+  padding: 0;
+  border-radius: 8px;
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  background-color: var(--background-modifier-hover);
+}
+
+body:not(.is-mobile) .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--af-raised);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 0 0 1px var(--af-line);
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-spacer {
+  flex: 0 0 0;
+}
+
+/* Sidebar toggles: the design's plain panel icon, centred on the top row.
+   An emoji chosen in Iconic stays. */
+body:not(.is-mobile) .sidebar-toggle-button {
+  height: var(--af-card-header);
+  padding-block: 0;
+  align-items: center;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon > svg {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--af-i-panel) center / contain no-repeat;
+  mask: var(--af-i-panel) center / contain no-repeat;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon > svg > * {
+  display: none;
+}
+
+body:not(.is-mobile) .sidebar-toggle-button .clickable-icon:hover {
+  background-color: var(--af-soft);
+  color: var(--text-accent);
+}
+
+/* Closed right sidebar: the opener is lit in gold, as in the design */
+body:not(.is-mobile) .workspace:not(.is-right-sidedock-open) .sidebar-toggle-button.mod-right .clickable-icon {
+  background-color: var(--af-soft);
+  color: var(--text-accent);
+}
+
+/* --- Ribbon -------------------------------------------------------------- */
+
+body:not(.is-mobile).show-ribbon {
+  --ribbon-width: 40px;
+}
+
+body:not(.is-mobile) {
+  --af-motion-in: 110ms 0ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --af-motion-out: 120ms 180ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-ribbon.mod-primary:not(.is-collapsed) {
+  margin: var(--header-height) calc(var(--af-gap) / 2) calc(var(--af-gap) / 2);
+  border: 1px solid var(--af-line);
+  border-radius: var(--af-radius);
+  box-shadow: var(--af-card-shadow);
+  background-color: var(--af-panel);
+}
+
+body:not(.is-mobile):not(.af-flat) .workspace-ribbon.mod-primary::before {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace-ribbon .side-dock-actions {
+  padding-top: 6px;
+}
+
+body:not(.is-mobile) .workspace-ribbon .side-dock-settings {
+  padding-bottom: 6px;
+}
+
+body:not(.is-mobile) .workspace-ribbon .side-dock-ribbon-action {
+  padding: 7px;
+  border-radius: 8px;
+  --icon-size: 16px;
+}
+
+/* Show the ribbon on hover. At rest it takes no room: a 12px invisible strip
+   along the window's left edge, below the window buttons. Reaching it slides
+   the ribbon card out over the edge of the sidebar; nothing else moves, so
+   the window buttons stay inside the sidebar card and there is no layout
+   jump. It opens and closes quickly, with a short pause before closing. */
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon {
+  --ribbon-width: 0px;
+}
+
+body:not(.is-mobile):not(.af-flat).af-autohide-ribbon.show-ribbon .workspace {
+  padding-inline-start: 0;
+}
+
+/* The ribbon itself always starts at the window edge, so a pointer resting
+   there stays over it once it opens; the floating card is drawn 10px in. */
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary.mod-primary {
+  position: fixed;
+  top: calc(var(--header-height) + 6px);
+  bottom: calc(var(--af-gap) + 6px);
+  inset-inline-start: 0;
+  width: 12px;
+  flex: none;
+  margin: 0;
+  padding-inline: 0;
+  z-index: calc(var(--layer-status-bar) + 1);
+  overflow: visible;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transition: width var(--af-motion-out), padding var(--af-motion-out);
+}
+
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary.mod-primary:hover {
+  width: 50px;
+  padding-inline-start: 10px;
+  transition: width var(--af-motion-in), padding var(--af-motion-in);
+}
+
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary.mod-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 10px;
+  inset-inline-end: 0;
+  z-index: -1;
+  border: 1px solid var(--af-line);
+  border-radius: var(--af-radius);
+  background-color: var(--af-panel);
+  box-shadow: var(--af-card-shadow), 0 10px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--af-motion-out);
+}
+
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary.mod-primary:hover::after {
+  opacity: 1;
+  transition: opacity var(--af-motion-in);
+}
+
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary > * {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms 120ms ease;
+}
+
+body:not(.is-mobile).af-autohide-ribbon.show-ribbon .workspace-ribbon.mod-primary:hover > * {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 100ms 40ms ease;
+}
+
+/* --- File list header (new note, new folder, sort, collapse) ------------- */
+
+body:not(.is-mobile) .nav-header {
+  padding: 6px 8px 4px;
+}
+
+body:not(.is-mobile) .nav-buttons-container {
+  gap: 2px;
+}
+
+body:not(.is-mobile) .nav-buttons-container .nav-action-button {
+  padding: 5px 6px;
+  border-radius: 7px;
+}
+
+/* Show the buttons on hover */
+body:not(.is-mobile).af-autohide-nav-header .nav-header .nav-buttons-container {
+  height: 6px;
+  opacity: 0;
+  overflow: hidden;
+  transition: height 160ms ease, opacity 120ms ease;
+}
+
+body:not(.is-mobile).af-autohide-nav-header .nav-header:hover .nav-buttons-container,
+body:not(.is-mobile).af-autohide-nav-header .nav-header:focus-within .nav-buttons-container,
+body:not(.is-mobile).af-autohide-nav-header .workspace-tab-header-container:hover ~ .workspace-tab-container .nav-header .nav-buttons-container {
+  height: 28px;
+  opacity: 1;
+}
+
+body:not(.is-mobile).af-autohide-nav-header .nav-header .search-input-container {
+  height: 0;
+  margin-block: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: height 160ms ease, opacity 120ms ease, margin 160ms ease;
+}
+
+body:not(.is-mobile).af-autohide-nav-header .nav-header:hover .search-input-container,
+body:not(.is-mobile).af-autohide-nav-header .nav-header:focus-within .search-input-container,
+body:not(.is-mobile).af-autohide-nav-header .workspace-tab-header-container:hover ~ .workspace-tab-container .nav-header .search-input-container {
+  height: 30px;
+  margin-block: 6px 4px;
+  opacity: 1;
+}
+
+/* --- Note header (back/forward, title, view toggle, more) ---------------- */
+
+body:not(.is-mobile) .mod-root .view-header {
+  height: var(--af-view-header);
+  padding: 0 6px;
+  gap: 4px;
+}
+
+body:not(.is-mobile) .view-header :is(.view-action, .view-header-nav-buttons button, .view-header-nav-buttons .clickable-icon) {
+  padding: 5px 6px;
+  border-radius: 7px;
+}
+
+body:not(.is-mobile) .view-header-title {
+  color: var(--text-normal);
+}
+
+body:not(.is-mobile) .view-header-breadcrumb {
+  color: var(--text-muted);
+}
+
+/* Show the header on hover. The header keeps a thin invisible hover zone
+   (its ::after) at the top of the note while it is folded away. */
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header {
+  height: 0;
+  transition: height 160ms ease;
+}
+
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  z-index: -1;
+}
+
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header > * {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header:hover,
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header:focus-within,
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-tab-header-container:hover ~ .workspace-tab-container .view-header {
+  height: var(--af-view-header);
+}
+
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-leaf .view-header:is(:hover, :focus-within) > *,
+body:not(.is-mobile).af-autohide-view-header .mod-root .workspace-tab-header-container:hover ~ .workspace-tab-container .view-header > * {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --- New tab: a faint Obsidian logo above the actions -------------------- */
+
+.workspace-leaf-content[data-type="empty"] .empty-state::before {
+  content: "";
+  flex: none;
+  width: 100%;
+  height: min(28%, 150px);
+  background-color: var(--text-faint);
+  opacity: 0.35;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='18 14 44 52'><path fill='black' fill-rule='evenodd' d='M41.025 44.046c-1.565-4.198-2.066-7.455-1.95-10.13.126-2.9.975-5.058 1.89-6.923.243-.495.485-.96.717-1.406.66-1.27 1.243-2.393 1.57-3.657.398-1.537.4-3.279-.519-5.633a3.197 3.197 0 0 0-3.486.523l-9.875 8.884a3.197 3.197 0 0 0-1.023 1.9c-.118.78-.259 1.752-.404 2.757-.25 1.72-.512 3.537-.7 4.67 2.313 1.47 5.437 3.94 7.093 7.98.226.553.424 1.132.589 1.74 2.033-.46 4.085-.765 6.098-.705Zm1.587.128c.957.129 1.901.355 2.827.701 3.307 1.238 6.25 3.964 8.665 8.966l.08-.12a139.935 139.935 0 0 0 4.196-6.627 1.618 1.618 0 0 0-.122-1.797c-1.03-1.364-3-4.138-4.074-6.706-1.104-2.64-1.269-6.74-1.278-8.736a3.406 3.406 0 0 0-.714-2.097l-7.383-9.38a9.237 9.237 0 0 1-.165 3.912c-.371 1.437-1.062 2.763-1.744 4.075a60.2 60.2 0 0 0-.644 1.26c-.87 1.771-1.631 3.728-1.745 6.353-.111 2.562.393 5.815 2.101 10.196Zm4.66 19.708c2.13.59 4.273-1.12 4.567-3.31.218-1.618.633-3.462 1.408-5.16-2.394-5.402-5.261-8.05-8.312-9.19-2.97-1.112-6.244-.85-9.698-.068.666 3.863.018 8.748-3 14.906.158.036.32.06.483.072l4.844.367c2.362.182 4.92.956 7.328 1.684.816.246 1.613.488 2.38.7Zm-16.329-3.449c3.777-7.702 3.612-13.101 2.065-16.876-1.404-3.426-3.996-5.637-6.134-7.054-.91 2.125-5.19 11.535-5.19 11.535a3.196 3.196 0 0 0 .622 3.535l8.348 8.597c.091.094.188.182.29.263Z'/></svg>") center / contain no-repeat;
+}
+
+/* --- Vault switcher: a small card with a gold badge --------------------- */
+
+body:not(.is-mobile):not(.af-flat) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  /* Sized to fit, so the sidebar doesn't clip its right edge */
+  width: auto;
+  min-width: 0;
+  margin: 0 calc(var(--af-gap) / 2) calc(var(--af-gap) / 2);
+  padding: 4px;
+  border: 1px solid var(--af-line);
+  border-radius: 12px;
+  background-color: var(--af-panel);
+  box-shadow: var(--af-card-shadow);
+}
+
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher::before {
+  content: "";
+  order: -1;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--af-i-vault-badge) center / 14px no-repeat, var(--interactive-accent);
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-weight: 600;
+}
+
+/* Settings: the design's slider icon in place of the gear */
+body:not(.is-mobile) :is(.workspace-sidedock-vault-profile, .side-dock-settings) .clickable-icon > svg.lucide-settings > * {
+  display: none;
+}
+
+body:not(.is-mobile) :is(.workspace-sidedock-vault-profile, .side-dock-settings) .clickable-icon > svg.lucide-settings {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--af-i-sliders) center / contain no-repeat;
+  mask: var(--af-i-sliders) center / contain no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   3. Status bar
+   -------------------------------------------------------------------------- */
+
+body:not(.is-mobile):not(.af-status-docked):not(.af-status-hidden) {
+  --status-bar-radius: 999px;
+  --status-bar-border-width: 1px;
+}
+
+body:not(.is-mobile):not(.af-status-docked):not(.af-status-hidden) .status-bar {
+  bottom: calc(var(--af-gap) + 8px);
+  inset-inline-end: calc(var(--af-gap) + 14px);
+  padding: 2px 10px;
+  box-shadow: var(--af-shadow-s);
+  font-size: 11.5px;
+}
+
+body.af-status-hidden .status-bar {
+  display: none;
+}
+
+body:not(.is-mobile).af-autohide-status-bar .status-bar {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+body:not(.is-mobile).af-autohide-status-bar .status-bar:hover {
+  opacity: 1;
+}
+
+/* Commander's invisible "add command" buttons */
+body.af-hide-cmdr-adders :is(.status-bar, .view-actions, .side-dock-actions, .titlebar) .cmdr-adder {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Line marker on hover (editor and reading)
+   -------------------------------------------------------------------------- */
+
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer > div:not([class]) {
+  position: relative;
+}
+
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-source-view .cm-content > div:not(.image-embed, .HyperMD-header)::after,
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer > div:is(.el-ul, .el-ol)::after,
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer > div:not([class])::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 3px;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background-color: var(--interactive-accent);
+  transition: height 120ms ease;
+  pointer-events: none;
+}
+
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-source-view .cm-content > div:not(.image-embed, .HyperMD-header):hover::after,
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer > div:is(.el-ul, .el-ol):hover::after,
+body.af-line-hover .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer > div:not([class]):hover::after {
+  height: calc(100% - 6px);
+}
+
+/* --------------------------------------------------------------------------
+   Design details: properties, links, callouts, controls, side panels
+   -------------------------------------------------------------------------- */
+
+body {
+  --metadata-label-width: 7.5em;
+  --callout-tip: var(--color-accent);
+  --callout-border-width: 0px;
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+}
+
+.markdown-rendered :is(.internal-link, .external-link),
+.markdown-source-view .cm-hmd-internal-link .cm-underline {
+  text-underline-offset: 3px;
+}
+
+button.mod-cta {
+  font-weight: 600;
+  box-shadow: 0 4px 12px var(--af-soft);
+}
+
+.search-result-file-matches {
+  background-color: var(--af-inset);
+  border: 0;
+  border-radius: 8px;
+}
+
+.tree-item-self.is-active,
+.outline .tree-item-self.is-active {
+  border-radius: 7px;
+}
+
+.prompt-instructions {
+  border-top: 1px solid var(--af-line);
+  padding: 8px 14px;
+}
+
+/* --------------------------------------------------------------------------
+   4. File explorer: folder and file icons
+   Iconic adds .iconic-icon to anything it draws; the theme icon steps aside.
+   -------------------------------------------------------------------------- */
+
+/* Folder colours. Colourful (the default) gives each folder one of eight
+   colours in turn, as Border's colourful folders did; open folders keep it. */
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+2) { --af-folder-colour: var(--color-red); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+3) { --af-folder-colour: var(--color-orange); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+4) { --af-folder-colour: var(--color-yellow); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+5) { --af-folder-colour: var(--color-green); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+6) { --af-folder-colour: var(--color-cyan); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+7) { --af-folder-colour: var(--color-blue); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+8) { --af-folder-colour: var(--color-purple); }
+body:not(.af-folder-colours-gold):not(.af-folder-colours-muted) .nav-folder:nth-child(8n+9) { --af-folder-colour: var(--color-pink); }
+
+body.af-folder-colours-gold .nav-folder {
+  --af-folder-colour: var(--text-accent);
+}
+
+body .nav-folder {
+  --af-folder-stroke: var(--af-folder-colour, var(--text-accent));
+  --af-folder-tint: color-mix(in srgb, var(--af-folder-colour, var(--text-accent)) 24%, transparent);
+  --af-folder-tint-open: color-mix(in srgb, var(--af-folder-colour, var(--text-accent)) 32%, transparent);
+}
+
+body.af-folder-colours-muted .nav-folder {
+  --af-folder-stroke: var(--text-muted);
+  --af-folder-tint: var(--af-folder-fill);
+}
+
+/* Folders: replace the arrow with a folder glyph */
+body:not(.af-folders-obsidian) .nav-folder > .nav-folder-title > .collapse-icon:not(.iconic-icon) > svg {
+  display: none;
+}
+
+body:not(.af-folders-obsidian):not(.af-folders-none) .nav-folder > .nav-folder-title > .collapse-icon:not(.iconic-icon)::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background-color: var(--af-folder-stroke);
+  -webkit-mask: var(--af-i-folder) center / contain no-repeat;
+  mask: var(--af-i-folder) center / contain no-repeat;
+}
+
+body:not(.af-folders-obsidian):not(.af-folders-none) .nav-folder > .nav-folder-title > .collapse-icon:not(.iconic-icon)::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--af-folder-tint);
+  -webkit-mask: var(--af-i-folder-fill) center / contain no-repeat;
+  mask: var(--af-i-folder-fill) center / contain no-repeat;
+  pointer-events: none;
+}
+
+body:not(.af-folders-obsidian):not(.af-folders-none) .nav-folder:not(.is-collapsed) > .nav-folder-title > .collapse-icon:not(.iconic-icon)::before {
+  background-color: var(--af-folder-stroke);
+  -webkit-mask-image: var(--af-i-folder-open);
+  mask-image: var(--af-i-folder-open);
+}
+
+body:not(.af-folders-obsidian):not(.af-folders-none) .nav-folder:not(.is-collapsed) > .nav-folder-title > .collapse-icon:not(.iconic-icon)::after {
+  background-color: var(--af-folder-tint-open, var(--af-soft));
+  -webkit-mask-image: var(--af-i-folder-open-fill);
+  mask-image: var(--af-i-folder-open-fill);
+}
+
+body.af-plain-open-folders .nav-folder:not(.is-collapsed) > .nav-folder-title > .collapse-icon:not(.iconic-icon)::before {
+  background-color: var(--text-muted);
+}
+
+body.af-plain-open-folders .nav-folder:not(.is-collapsed) > .nav-folder-title > .collapse-icon:not(.iconic-icon)::after {
+  background-color: var(--af-folder-fill);
+}
+
+/* "None": keep the click target but show nothing */
+body.af-folders-none .nav-folder > .nav-folder-title > .collapse-icon:not(.iconic-icon) {
+  opacity: 0;
+}
+
+/* Files: an icon by file type, placed where folder icons sit. Iconic puts
+   its icon right before the name, so a visible Iconic icon hides this one. */
+body .nav-file > .nav-file-title > .tree-item-icon.iconic-icon:not([style*="display: none"]) + .nav-file-title-content::before {
+  display: none;
+}
+
+body:not(.af-files-none) .nav-file > .nav-file-title > .nav-file-title-content::before {
+  content: "";
+  position: absolute;
+  margin-inline-start: calc(-1 * var(--size-4-5) + 1px);
+  margin-top: 1px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--text-faint);
+  -webkit-mask: var(--af-file-icon, var(--af-i-file)) center / contain no-repeat;
+  mask: var(--af-file-icon, var(--af-i-file)) center / contain no-repeat;
+}
+
+body:not(.af-files-none) .nav-file > .nav-file-title:is([data-path$=".md"], [data-path$=".MD"]) {
+  --af-file-icon: var(--af-i-note);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title[data-path$=".pdf"] {
+  --af-file-icon: var(--af-i-pdf);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title[data-path$=".canvas"] {
+  --af-file-icon: var(--af-i-canvas);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title[data-path$=".base"] {
+  --af-file-icon: var(--af-i-base);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title:is([data-path$=".png"], [data-path$=".jpg"], [data-path$=".jpeg"], [data-path$=".gif"], [data-path$=".webp"], [data-path$=".avif"], [data-path$=".bmp"], [data-path$=".svg"], [data-path$=".heic"]) {
+  --af-file-icon: var(--af-i-image);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title:is([data-path$=".excalidraw"], [data-path$=".excalidraw.md"], [data-path$=".excalidraw.svg"]) {
+  --af-file-icon: var(--af-i-drawing);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title:is([data-path$=".mp3"], [data-path$=".m4a"], [data-path$=".wav"], [data-path$=".ogg"], [data-path$=".flac"], [data-path$=".webm"][data-path*="audio"]) {
+  --af-file-icon: var(--af-i-audio);
+}
+body:not(.af-files-none) .nav-file > .nav-file-title:is([data-path$=".mp4"], [data-path$=".mov"], [data-path$=".mkv"], [data-path$=".webm"], [data-path$=".ogv"]) {
+  --af-file-icon: var(--af-i-video);
+}
+
+body:not(.af-files-none) .nav-file > .nav-file-title.is-active > .nav-file-title-content::before {
+  background-color: var(--text-accent);
+}
+
+body.af-hide-file-badges .nav-file-tag {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Editor and reading
+   -------------------------------------------------------------------------- */
+
+body {
+  --h1-size: 1.75em;
+  --h2-size: 1.35em;
+  --h3-size: 1.15em;
+  --h4-size: 1.05em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 650;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.01em;
+  --inline-title-size: 1.75em;
+  --inline-title-weight: 700;
+  --inline-title-letter-spacing: -0.02em;
+}
+
+body.af-accent-headings {
+  --h1-color: var(--text-accent);
+  --h2-color: var(--text-accent);
+  --h3-color: var(--text-accent);
+  --inline-title-color: var(--text-accent);
+}
+
+/* --------------------------------------------------------------------------
+   6. Menus, modals, settings and the command palette
+   -------------------------------------------------------------------------- */
+
+body:not(.is-phone) .modal.mod-settings {
+  border-radius: var(--modal-radius);
+}
+
+.vertical-tab-header {
+  background-color: var(--af-inset);
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--af-radius-s);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--af-soft);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Command palette and quick switchers (Obsidian's and plugin ones) */
+body:not(.is-phone) {
+  --prompt-width: 580px;
+  --prompt-input-height: 38px;
+  --prompt-max-height: 60vh;
+}
+
+body:not(.is-phone) .prompt {
+  border-radius: 14px;
+}
+
+body:not(.is-phone) .prompt-input {
+  padding: 0 40px 0 14px;
+  font-size: 14px;
+  border-bottom-color: var(--af-line);
+}
+
+body:not(.is-phone) .prompt-results {
+  padding: 4px;
+}
+
+body:not(.is-phone) .prompt .suggestion-item {
+  padding: 4px 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  border-radius: 7px;
+}
+
+body:not(.is-phone) .prompt .suggestion-item.mod-complex .suggestion-note {
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+body:not(.is-phone) .prompt .suggestion-hotkey {
+  padding: 1px 5px;
+  font-size: 11px;
+}
+
+body:not(.is-phone) .prompt .suggestion-flair .svg-icon {
+  --icon-size: 14px;
+}
+
+body:not(.is-phone) .prompt-instructions {
+  padding: 5px 10px;
+  gap: 10px;
+  font-size: 11px;
+}
+
+/* Advanced New File plugin: a gold folder icon in its folder picker and a
+   new-note icon in its filename box, which the plugin builds without the
+   usual input wrapper (so it has no clear button to leave room for). */
+body:not(.is-phone) .prompt-input[placeholder="Type folder name to fuzzy find."],
+body:not(.is-phone) .prompt > .prompt-input {
+  padding-inline-start: 38px;
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 16px 16px;
+}
+
+body:not(.is-phone) .prompt-input[placeholder="Type folder name to fuzzy find."] {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7A322' stroke-width='1.8' stroke-linejoin='round'><path d='M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z'/></svg>");
+}
+
+body:not(.is-phone) .prompt > .prompt-input {
+  height: var(--prompt-input-height);
+  padding-inline-end: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--af-line);
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7A322' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M12 11v6M9 14h6'/></svg>");
+  box-shadow: none;
+}
+
+body:not(.is-phone) .prompt > .prompt-input + .prompt-instructions {
+  border-top: 0;
+}
+
+/* Its "create folder" hint, shown when no folder matches */
+body:not(.is-phone) .prompt .suggestion-item > kbd.suggestion-hotkey {
+  margin-inline-start: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background-color: var(--af-soft);
+  color: var(--text-accent);
+  font-family: inherit;
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--af-soft);
+  border-radius: 7px;
+}
+
+.suggestion-item.is-selected .suggestion-highlight,
+.suggestion-highlight {
+  color: var(--text-accent);
+}
+
+.menu-item {
+  border-radius: 7px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Show and hide (Style Settings)
+   -------------------------------------------------------------------------- */
+
+body.af-hide-ribbon-actions .workspace-ribbon :is(.side-dock-actions, .side-dock-settings) {
+  display: none;
+}
+
+body.af-hide-tab-bar .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  display: none;
+}
+
+body.af-hide-nav-arrows .view-header-nav-buttons {
+  display: none;
+}
+
+/* Obsidian adds header buttons at the front, so in a note "More options" is
+   always the last button and the edit/reading toggle the one before it. */
+body.af-hide-mode-toggle .workspace-leaf-content[data-type="markdown"] .view-actions > .view-action:nth-last-child(2) {
+  display: none;
+}
+
+body.af-hide-more-options .view-actions > .view-action:last-child {
+  display: none;
+}
+
+body.af-hide-sidebar-toggles .sidebar-toggle-button {
+  display: none;
+}
+
+body.af-hide-view-title .view-header-title-container {
+  visibility: hidden;
+}
+
+body.af-hide-vault-switcher .workspace-sidedock-vault-profile {
+  display: none;
+}
+
+body.af-hide-new-tab-logo .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Mobile and tablet
+   1.15.1+: sidebars stay put and the note is dimmed by a backdrop.
+   1.16: the bottom bar holds a user-chosen set of buttons and swipes between
+   tabs; it hides by moving with `translate`, so nothing here touches
+   transform, translate or the navbar's position.
+   -------------------------------------------------------------------------- */
+
+body.is-mobile {
+  --af-gap: 8px;
+  --mobile-sidebar-background: var(--af-panel);
+}
+
+/* Sidebars float as sheets with rounded inner corners */
+body.is-phone:not(.af-mobile-plain-drawers) {
+  --mobile-sidebar-radius: 22px;
+}
+
+body.is-mobile:not(.af-mobile-plain-drawers) .workspace-drawer {
+  box-shadow: var(--af-shadow-l);
+}
+
+/* Floating, opaque navigation bar that grows with its buttons */
+body.is-phone:not(.af-mobile-docked-nav) {
+  --navbar-radius: 999px;
+  --navbar-width: fit-content;
+  --navbar-max-width: calc(100vw - 32px);
+}
+
+body.is-phone:not(.af-mobile-docked-nav) .mobile-navbar {
+  background-color: var(--af-panel);
+  border: 1px solid var(--af-line);
+  box-shadow: var(--af-shadow-s);
+}
+
+/* Editing toolbar: opaque, rounded, floating above the keyboard */
+body.is-mobile .mobile-toolbar {
+  background-color: var(--af-raised);
+}
+
+body.is-mobile.is-floating-nav .mobile-toolbar {
+  background-color: transparent;
+}
+
+body.is-mobile.is-floating-nav .mobile-toolbar-options-container {
+  background-color: var(--af-raised);
+  border: 1px solid var(--af-line);
+  border-radius: 14px;
+  box-shadow: var(--af-shadow-s);
+}
+
+/* View header on phones: a compact floating capsule */
+body.is-phone .view-header {
+  --view-header-action-radius: 12px;
+}
+
+/* Settings pages on phones (1.16: each screen has its own title bar) */
+body.is-phone :is(.setting-page-titlebar, .setting-screen-title) {
+  font-weight: 650;
+}
+
+body.is-mobile .vertical-tab-nav-item.is-active {
+  background-color: transparent;
+}
