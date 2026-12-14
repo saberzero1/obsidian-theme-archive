@@ -54,23 +54,26 @@
 <td width="33%" valign="top"><a href="../themes/vision"><img src="../themes/vision/screenshot.png" alt="Vision" width="100%" loading="lazy"></a><br><a href="../themes/vision"><b>Vision</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/vision-by-daniel"><img src="../themes/vision-by-daniel/screenshot.webp" alt="Vision by daniel" width="100%" loading="lazy"></a><br><a href="../themes/vision-by-daniel"><b>Vision by daniel</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vitela"><img src="../themes/vitela/screenshot.png" alt="Vitela" width="100%" loading="lazy"></a><br><a href="../themes/vitela"><b>Vitela</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vitrine"><img src="../themes/vitrine/screenshot.png" alt="Vitrine" width="100%" loading="lazy"></a><br><a href="../themes/vitrine"><b>Vitrine</b></a></td>
-<td width="33%" valign="top"><a href="../themes/void"><img src="../themes/void/screenshot.png" alt="Void" width="100%" loading="lazy"></a><br><a href="../themes/void"><b>Void</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/void"><img src="../themes/void/screenshot.png" alt="Void" width="100%" loading="lazy"></a><br><a href="../themes/void"><b>Void</b></a></td>
 <td width="33%" valign="top"><a href="../themes/void-ink"><img src="../themes/void-ink/screenshot.png" alt="Void Ink" width="100%" loading="lazy"></a><br><a href="../themes/void-ink"><b>Void Ink</b></a></td>
 <td width="33%" valign="top"><a href="../themes/void-teal"><img src="../themes/void-teal/screenshot.png" alt="Void Teal" width="100%" loading="lazy"></a><br><a href="../themes/void-teal"><b>Void Teal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/volcanic-glass"><img src="../themes/volcanic-glass/screenshot.png" alt="Volcanic Glass" width="100%" loading="lazy"></a><br><a href="../themes/volcanic-glass"><b>Volcanic Glass</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/volcanic-glass"><img src="../themes/volcanic-glass/screenshot.png" alt="Volcanic Glass" width="100%" loading="lazy"></a><br><a href="../themes/volcanic-glass"><b>Volcanic Glass</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/volcanic-vein-lava"><img src="../themes/volcanic-vein-lava/screenshot.png" alt="Volcanic Vein Lava" width="100%" loading="lazy"></a><br><a href="../themes/volcanic-vein-lava"><b>Volcanic Vein Lava</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vortex"><img src="../themes/vortex/screenshot.png" alt="Vortex" width="100%" loading="lazy"></a><br><a href="../themes/vortex"><b>Vortex</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vs-code"><img src="../themes/vs-code/screenshot.png" alt="VS Code" width="100%" loading="lazy"></a><br><a href="../themes/vs-code"><b>VS Code</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/vs-code"><img src="../themes/vs-code/screenshot.png" alt="VS Code" width="100%" loading="lazy"></a><br><a href="../themes/vs-code"><b>VS Code</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vscode-2026"><img src="../themes/vscode-2026/screenshot.png" alt="VSCode 2026" width="100%" loading="lazy"></a><br><a href="../themes/vscode-2026"><b>VSCode 2026</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vscode-dark-modern"><img src="../themes/vscode-dark-modern/screenshot.png" alt="VSCode Dark Modern" width="100%" loading="lazy"></a><br><a href="../themes/vscode-dark-modern"><b>VSCode Dark Modern</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/vscode-light-modern"><img src="../themes/vscode-light-modern/screenshot.png" alt="VSCode Light Modern" width="100%" loading="lazy"></a><br><a href="../themes/vscode-light-modern"><b>VSCode Light Modern</b></a></td>
 </tr>
 </table>
