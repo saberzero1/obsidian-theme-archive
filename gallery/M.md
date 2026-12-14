@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/markedit-github"><img src="../themes/markedit-github/screenshot.png" alt="MarkEdit GitHub" width="100%" loading="lazy"></a><br><a href="../themes/markedit-github"><b>MarkEdit GitHub</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/masthead"><img src="../themes/masthead/screenshot.webp" alt="Masthead" width="100%" loading="lazy"></a><br><a href="../themes/masthead"><b>Masthead</b></a></td>
+<td width="33%" valign="top"><a href="../themes/masthead"><img src="../themes/masthead/screenshot.png" alt="Masthead" width="100%" loading="lazy"></a><br><a href="../themes/masthead"><b>Masthead</b></a></td>
 <td width="33%" valign="top"><a href="../themes/materia-ui"><img src="../themes/materia-ui/screenshot.png" alt="Materia UI" width="100%" loading="lazy"></a><br><a href="../themes/materia-ui"><b>Materia UI</b></a></td>
 <td width="33%" valign="top"><a href="../themes/material-3"><img src="../themes/material-3/screenshot.png" alt="Material 3" width="100%" loading="lazy"></a><br><a href="../themes/material-3"><b>Material 3</b></a></td>
 </tr>

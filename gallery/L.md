@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/love"><img src="../themes/love/screenshot.png" alt="Love" width="100%" loading="lazy"></a><br><a href="../themes/love"><b>Love</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lucent-glass"><img src="../themes/lucent-glass/screenshot.webp" alt="Lucent Glass" width="100%" loading="lazy"></a><br><a href="../themes/lucent-glass"><b>Lucent Glass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lucent-glass"><img src="../themes/lucent-glass/screenshot.png" alt="Lucent Glass" width="100%" loading="lazy"></a><br><a href="../themes/lucent-glass"><b>Lucent Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lucid"><img src="../themes/lucid/screenshot.png" alt="Lucid" width="100%" loading="lazy"></a><br><a href="../themes/lucid"><b>Lucid</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
