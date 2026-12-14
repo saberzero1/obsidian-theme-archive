@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Japanese Paper (Torinoko) — Obsidian Theme v1.1.0
+   Author    : Matthew (matthew-pot)
+   Copyright : Copyright (c) 2026 Matthew (matthew-pot)
+   License   : MIT License
+   Concept   : High-legibility, low-strain Obsidian theme derived exclusively
+               from colorimetric analysis of "Torinoko-shi Tokugo" (Special-Grade
+               Torinoko Japanese Washi Paper) and calibrated in OKLCH space.
+   Goals     : 1. Material Aesthetics — Smooth eggshell sheen, iso-chromatic
+                  layered-paper (Kasane) shadows, Sumi ink, and mineral pigments.
+               2. Maximum Legibility — Full WCAG 2.1 AAA to AA compliance audited
+                  across every actual composite UI surface.
+               3. Minimal Visual Stress — Blue-light glare attenuation, halation
+                  suppression, zero CodeMirror 6 layout jitter, and reading ergonomics.
+   ==========================================================================
+
+   [Color Architecture — Extracted & Iso-Chromatically Calibrated in OKLCH]
+   * Derived strictly from the interior sheet of "Torinoko-shi Tokugo" (excluding
+     adjacent Ganpi paper specimens, printed labels, and exterior drop shadows).
+   * Calibrated in OKLCH (C ~ 0.017 to 0.024) to prevent the chroma inflation
+     (muddy tan / kraft-paper shift) caused by naive HSL darkening.
+   - Layer 1: Light-Receiving Sheen (Torinoko Sheen) : #F8F2E6 (RGB: 248, 242, 230 / OKLCH: 0.963, 0.017, 84.6deg)
+   - Layer 2: Generalized Washi Base (Torinoko Base) : #F5EEE0 (RGB: 245, 238, 224 / OKLCH: 0.951, 0.020, 84.6deg)
+   - Layer 2.5: Subtle Inner Shade (Torinoko Alt)    : #F0EADC (RGB: 240, 234, 220 / OKLCH: 0.938, 0.020, 87.5deg / Measured P10)
+   - Layer 3: Paper Surface Shade (Torinoko Shade)   : #ECE5D7 (RGB: 236, 229, 215 / OKLCH: 0.924, 0.020, 84.6deg)
+   - Layered Fold Subtle (Kasane Subtle)             : #E6DFD1 (OKLCH: 0.905, 0.020, 84.6deg)
+   - Layered Fold A (Kasane Border Light)            : #DBD4C5 (OKLCH: 0.871, 0.022, 85.9deg / Quiet pane divider)
+   - Layered Fold B (Kasane Border Control)          : #C9C2B2 (OKLCH: 0.815, 0.023, 87.2deg / Input & table outer border)
+   - Layered Fold C (Kasane Frame)                   : #B3AC9C (OKLCH: 0.746, 0.024, 87.2deg / Hover border & scrollbar)
+   - Layered Fold D (Kasane Deep Rule)               : #8C8475 (OKLCH: 0.616, 0.024, 83.2deg / 3.21:1 vs #F5EEE0, WCAG 1.4.11 AA)
+
+   [Sumi Ink & Iwa-Enogu Mineral Pigments — Audited Across All Actual Surfaces]
+   - Yuen-zumi (Oil-Soot Sumi, Body Text)            : #23211E (13.91:1 vs #F5EEE0 / 12.81:1 vs #ECE5D7 / AAA)
+   - Noko-zumi (Dense Sumi, H1 & Bold)               : #1F1D1A (14.56:1 vs #F5EEE0 / Capped <15:1 to prevent halation / AAA)
+   - Koboku (Aged Sumi, Subheadings & Quotes)        : #2C2824 (12.67:1 vs #F5EEE0 / AAA)
+   - Chuzumi (Medium Sumi, H6 Minimum Heading)       : #4A443D ( 8.32:1 vs #F5EEE0 /  7.04:1 vs Active Nav / AAA)
+   - Usu-zumi (Diluted Sumi, Muted Text)             : #504A42 ( 7.58:1 vs #F5EEE0 /  7.30:1 vs Code #F0EADC / AAA)
+   - Hai-zumi (Ash Sumi, Faint Metadata & Comments)  : #635C53 ( 5.71:1 vs #F5EEE0 /  4.83:1 vs Active Nav / AA+ everywhere)
+   - Iwa-Gunjo (Mineral Azurite, Links & Accents)    : #1B486B ( 8.32:1 vs #F5EEE0 /  8.01:1 vs Code #F0EADC / AAA)
+   - Shuzumi (Vermilion Sumi, Inline Code & Errors)  : #8A251D ( 7.70:1 vs #F5EEE0 /  7.41:1 vs Code #F0EADC / AAA)
+   - Iwa-Rokusho (Mineral Malachite, Strings & OK)   : #23543A ( 7.58:1 vs #F5EEE0 /  7.29:1 vs Code #F0EADC / AAA)
+   - Kodai-murasaki (Ancient Purple, Keywords)       : #58335A ( 8.93:1 vs #F5EEE0 /  8.60:1 vs Code #F0EADC / AAA)
+   - Odo (Yellow Ochre, Numeric Values & Warnings)   : #6B4210 ( 7.54:1 vs #F5EEE0 /  7.26:1 vs Code #F0EADC / AAA)
+   - Taisha (Burnt Sienna, Properties)               : #6B3716 ( 8.33:1 vs #F5EEE0 /  8.02:1 vs Code #F0EADC / AAA)
+   ========================================================================== */
+
+:root,
+body {
+  /* --- Core Japanese Paper (Torinoko) Design Tokens (Single Source of Truth) --- */
+  --washi-representative: #F5EEE0;
+  --washi-sheen: #F8F2E6;
+  --washi-base: #F5EEE0;
+  --washi-alt: #F0EADC;
+  --washi-shade: #ECE5D7;
+  --washi-kasane-subtle: #E6DFD1;
+  --washi-kasane-border: #DBD4C5;
+  --washi-kasane-control: #C9C2B2;
+  --washi-kasane-frame: #B3AC9C;
+  --washi-kasane-deep: #8C8475;
+
+  /* --- Traditional Sumi Inks & Iwa-Enogu Mineral Pigments --- */
+  --sumi-nokozumi: #1F1D1A;
+  --sumi-yuen: #23211E;
+  --sumi-koboku: #2C2824;
+  --sumi-chuzumi: #4A443D;
+  --sumi-usuzumi: #504A42;
+  --sumi-haizumi: #635C53;
+
+  --enogu-gunjo: #1B486B;
+  --enogu-gunjo-hover: #12334D;
+  --enogu-shuzumi: #8A251D;
+  --enogu-rokusho: #23543A;
+  --enogu-kodaimurasaki: #58335A;
+  --enogu-odo: #6B4210;
+  --enogu-taisha: #6B3716;
+}
+
+/* Obsidian foundation variables MUST be declared on body to override app.css body defaults */
+body {
+  /* Place proportional Latin serifs ahead of CJK Mincho fonts to prevent cramped dependent Latin glyphs */
+  --font-text-theme: "Source Serif 4", "Iowan Old Style", "Charter", "Georgia", "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Shippori Mincho", serif;
+  --font-interface-theme: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-monospace-theme: "UDEV Gothic", "JetBrains Mono", "SFMono-Regular", Consolas, "BIZ UDGothic", "Liberation Mono", Menlo, monospace;
+
+  --line-height-normal: 1.84;
+  --line-height-tight: 1.46;
+  --file-line-width: 44rem; /* Optimal measure (~36-42 CJK chars / ~65-75 Latin chars) to minimize saccade fatigue */
+  --p-spacing: 1.18rem;
+  --heading-spacing: 2.15rem;
+
+  /* Crisp, architectural Japanese paper corner geometry */
+  --radius-s: 3px;
+  --radius-m: 5px;
+  --radius-l: 8px;
+  --radius-xl: 12px;
+  --input-radius: 4px;
+  --toggle-radius: 14px;
+  --slider-thumb-radius: 50%;
+
+  letter-spacing: 0.016em;
+}
+
+/* ==========================================================================
+   1. LIGHT MODE: TORINOKO DAY (Standard Daylight Mode)
+   Maintains a strictly monotonic lightness scale (--color-base-00 -> 100)
+   while mapping the primary reading canvas to #F5EEE0.
+   ========================================================================== */
+.theme-light {
+  color-scheme: light;
+
+  /* Strictly Monotonic Obsidian Base Scale (00 = Brightest Sheen -> 100 = Deepest Sumi) */
+  --color-base-00: var(--washi-sheen);          /* #F8F2E6: Layer 1 Sheen (elevated cards, form fields) */
+  --color-base-05: var(--washi-base);           /* #F5EEE0: Layer 2 Torinoko Base (primary editor canvas) */
+  --color-base-10: var(--washi-alt);            /* #F0EADC: Layer 2.5 Measured P10 Shade (code & alt surfaces) */
+  --color-base-20: var(--washi-shade);          /* #ECE5D7: Layer 3 Iso-chromatic Shade (sidebars & tab bar) */
+  --color-base-25: var(--washi-kasane-subtle);  /* #E6DFD1: Ribbon, titlebar & hover surfaces */
+  --color-base-30: var(--washi-kasane-border);  /* #DBD4C5: Quiet structural pane dividers */
+  --color-base-35: var(--washi-kasane-control); /* #C9C2B2: Form input & outer table borders */
+  --color-base-40: var(--washi-kasane-frame);   /* #B3AC9C: Scrollbar thumbs & hover borders */
+  --color-base-50: var(--washi-kasane-deep);    /* #8C8475: Blockquote rules & control borders (3.21:1 non-text AA) */
+  --color-base-60: var(--sumi-haizumi);         /* #635C53: Ash Sumi (passes WCAG AA across all surfaces) */
+  --color-base-70: var(--sumi-usuzumi);         /* #504A42: Diluted Sumi (passes WCAG AAA on primary & code surfaces) */
+  --color-base-100: var(--sumi-yuen);           /* #23211E: Oil-Soot Sumi (WCAG AAA 13.91:1) */
+
+  /* Semantic Accent RGB Triplets (Calibrated to pass WCAG AA+ to AAA even on tinted callout fills) */
+  --color-red-rgb: 138, 37, 29;
+  --color-red: #8A251D;
+  --color-orange-rgb: 130, 70, 18;
+  --color-orange: #824612;
+  --color-yellow-rgb: 115, 81, 14;
+  --color-yellow: #73510E;
+  --color-green-rgb: 35, 84, 58;
+  --color-green: #23543A;
+  --color-cyan-rgb: 26, 85, 97;
+  --color-cyan: #1A5561;
+  --color-blue-rgb: 27, 72, 107;
+  --color-blue: #1B486B;
+  --color-purple-rgb: 88, 51, 90;
+  --color-purple: #58335A;
+  --color-pink-rgb: 130, 46, 70;
+  --color-pink: #822E46;
+
+  /* Accent HSL (Mineral Azurite / Deep Indigo-Iron) */
+  --accent-h: 206;
+  --accent-s: 60%;
+  --accent-l: 26%;
+
+  /* --- Surfaces & Spatial Framing --- */
+  --background-primary: var(--washi-base);
+  --background-primary-alt: var(--washi-alt);
+  --background-secondary: var(--washi-shade);
+  --background-secondary-alt: var(--washi-kasane-subtle);
+
+  --background-modifier-hover: rgba(99, 92, 83, 0.08);
+  --background-modifier-active-hover: rgba(99, 92, 83, 0.14);
+  --background-modifier-border: var(--washi-kasane-border);
+  --background-modifier-border-hover: var(--washi-kasane-frame);
+  --background-modifier-border-focus: var(--enogu-gunjo);
+  --background-modifier-form-field: var(--washi-sheen);
+  --background-modifier-success: var(--enogu-rokusho);
+  --background-modifier-error: var(--enogu-shuzumi);
+  --background-modifier-error-hover: #701D16;
+  --background-modifier-cover: rgba(35, 33, 30, 0.36);
+  --background-modifier-box-shadow: rgba(44, 40, 36, 0.08);
+
+  /* --- Sumi Ink Text Hierarchy --- */
+  --text-normal: var(--sumi-yuen);
+  --text-muted: var(--sumi-usuzumi);
+  --text-faint: var(--sumi-haizumi);
+  --text-on-accent: var(--washi-sheen);
+  --text-on-accent-inverted: var(--sumi-yuen);
+  --text-error: var(--enogu-shuzumi);
+  --text-warning: var(--enogu-odo);
+  --text-success: var(--enogu-rokusho);
+
+  /* Selection, Highlight & Active Search Match (Translucent Kihada / Amber Washi Dye) */
+  --text-selection: rgba(27, 72, 107, 0.16);
+  --text-highlight-bg: rgba(212, 168, 68, 0.28);
+  --text-highlight-bg-rgb: 212, 168, 68;
+  --text-highlight-bg-active: rgba(196, 114, 44, 0.36);
+
+  /* --- Interactive Controls --- */
+  --interactive-normal: var(--washi-alt);
+  --interactive-hover: var(--washi-kasane-subtle);
+  --interactive-accent: var(--enogu-gunjo);
+  --interactive-accent-hsl: 206, 60%, 26%;
+  --interactive-accent-hover: var(--enogu-gunjo-hover);
+
+  /* --- Headings Hierarchy (All levels WCAG AAA: 8.32:1 to 14.56:1, halation-free) --- */
+  --h1-color: var(--sumi-nokozumi);
+  --h2-color: var(--sumi-yuen);
+  --h3-color: var(--sumi-koboku);
+  --h4-color: #36322C;
+  --h5-color: #403B35;
+  --h6-color: var(--sumi-chuzumi);
+
+  --bold-color: var(--sumi-nokozumi);
+  --italic-color: var(--sumi-koboku);
+
+  /* --- Links & References (Mineral Azurite & Vermilion Sumi) --- */
+  --link-color: var(--enogu-gunjo);
+  --link-color-hover: var(--enogu-gunjo-hover);
+  --link-external-color: var(--enogu-gunjo);
+  --link-external-color-hover: var(--enogu-gunjo-hover);
+  --link-unresolved-color: var(--enogu-shuzumi);
+  --link-unresolved-opacity: 0.90;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: rgba(138, 37, 29, 0.48);
+
+  /* --- Tags & Metadata Property Pills --- */
+  --tag-color: #36322C;
+  --tag-color-hover: var(--enogu-gunjo);
+  --tag-background: rgba(219, 212, 197, 0.48);
+  --tag-background-hover: rgba(27, 72, 107, 0.11);
+  --tag-border-color: var(--washi-kasane-control);
+  --tag-border-color-hover: rgba(27, 72, 107, 0.42);
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.56em;
+  --tag-padding-y: 0.15em;
+  --tag-radius: 4px;
+
+  --pill-color: #36322C;
+  --pill-color-hover: var(--enogu-gunjo);
+  --pill-background: rgba(219, 212, 197, 0.45);
+  --pill-background-hover: rgba(27, 72, 107, 0.11);
+  --pill-border-color: var(--washi-kasane-control);
+  --metadata-label-text-color: var(--sumi-usuzumi);
+  --metadata-input-text-color: var(--sumi-yuen);
+
+  /* --- Blockquotes & Horizontal Rules --- */
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--washi-kasane-deep);
+  --blockquote-background-color: rgba(236, 229, 215, 0.52);
+  --blockquote-color: var(--sumi-koboku);
+  --hr-color: var(--washi-kasane-control);
+  --hr-thickness: 1px;
+
+  /* --- Code & Syntax Highlighting (All primary tokens >= 7.26:1 AAA on #F0EADC code surface) --- */
+  --code-background: var(--washi-alt);
+  --code-normal: var(--sumi-yuen);
+  --code-comment: var(--sumi-haizumi);        /* 5.49:1 on #F0EADC (AA+) */
+  --code-function: var(--enogu-gunjo);        /* 8.01:1 on #F0EADC (AAA) */
+  --code-important: var(--enogu-shuzumi);     /* 7.41:1 on #F0EADC (AAA) */
+  --code-keyword: var(--enogu-kodaimurasaki); /* 8.60:1 on #F0EADC (AAA) */
+  --code-operator: #36322C;                   /* 10.6:1 on #F0EADC (AAA) */
+  --code-property: var(--enogu-taisha);       /* 8.02:1 on #F0EADC (AAA) */
+  --code-punctuation: var(--sumi-usuzumi);    /* 7.30:1 on #F0EADC (AAA) */
+  --code-string: var(--enogu-rokusho);        /* 7.29:1 on #F0EADC (AAA) */
+  --code-tag: var(--enogu-shuzumi);           /* 7.41:1 on #F0EADC (AAA) */
+  --code-value: var(--enogu-odo);             /* 7.26:1 on #F0EADC (AAA) */
+
+  /* --- Tables --- */
+  --table-header-background: #EAE3D4;
+  --table-header-background-hover: #E2DAC9;
+  --table-header-color: var(--sumi-yuen);
+  --table-border-color: var(--washi-kasane-control);
+  --table-row-alt-background: rgba(236, 229, 215, 0.42);
+  --table-row-background-hover: rgba(219, 212, 197, 0.36);
+
+  /* --- Checkboxes & Lists (Meets WCAG 1.4.11 Non-text Contrast 3.21:1) --- */
+  --checkbox-color: var(--enogu-gunjo);
+  --checkbox-color-hover: var(--enogu-gunjo-hover);
+  --checkbox-border-color: var(--washi-kasane-deep);
+  --checkbox-border-color-hover: var(--enogu-gunjo);
+  --checkbox-marker-color: var(--washi-sheen);
+  --checklist-done-color: var(--sumi-haizumi);
+  --list-marker-color: #70685B;
+  --indentation-guide-color: rgba(179, 172, 156, 0.50);
+  --indentation-guide-color-active: var(--washi-kasane-deep);
+
+  /* --- Navigation, Tabs & Dividers --- */
+  --titlebar-background: var(--washi-kasane-subtle);
+  --titlebar-background-focused: var(--washi-shade);
+  --ribbon-background: var(--washi-kasane-subtle);
+  --ribbon-background-collapsed: var(--washi-shade);
+  --tab-background-active: var(--washi-base);
+  --tab-text-color: var(--sumi-usuzumi);
+  --tab-text-color-active: var(--sumi-yuen);
+  --tab-text-color-focused: var(--sumi-koboku);
+  --tab-text-color-focused-active: var(--sumi-nokozumi);
+  --tab-divider-color: var(--washi-kasane-border);
+  --tab-outline-color: var(--washi-kasane-border);
+  --divider-color: var(--washi-kasane-border);
+  --divider-color-hover: var(--washi-kasane-deep);
+
+  --nav-item-color: var(--sumi-koboku);
+  --nav-item-color-hover: var(--sumi-nokozumi);
+  --nav-item-color-active: var(--sumi-nokozumi);
+  --nav-item-background-hover: rgba(99, 92, 83, 0.08);
+  --nav-item-background-active: rgba(219, 212, 197, 0.55);
+
+  /* --- Scrollbars --- */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(179, 172, 156, 0.52);
+  --scrollbar-active-thumb-bg: rgba(140, 132, 117, 0.78);
+
+  /* --- Graph View & Canvas --- */
+  --graph-line: rgba(140, 132, 117, 0.38);
+  --graph-node: #36322C;
+  --graph-node-focused: var(--enogu-shuzumi);
+  --graph-node-tag: var(--enogu-rokusho);
+  --graph-node-attachment: var(--enogu-gunjo);
+  --graph-node-unresolved: #948B7B;
+  --graph-text: var(--sumi-yuen);
+
+  --canvas-background: #F2ECDE;
+  --canvas-card-label-color: var(--sumi-usuzumi);
+  --canvas-dot-pattern: rgba(140, 132, 117, 0.28);
+
+  /* --- Shadows (Shallow, delicate elevation evoking stacked Torinoko sheets) --- */
+  --shadow-s: 0 1px 2px rgba(35, 33, 30, 0.05), 0 1px 1px rgba(35, 33, 30, 0.03);
+  --shadow-l: 0 8px 24px rgba(35, 33, 30, 0.11), 0 2px 6px rgba(35, 33, 30, 0.05);
+
+  /* Peripheral Torinoko Luster (Eliminates horizontal intra-line luminance shift in central column) */
+  --washi-canvas-gradient: radial-gradient(
+    125% 115% at 10% 6%,
+    #F8F2E6 0%,
+    #F5EEE0 28%,
+    #F5EEE0 84%,
+    #F1EBDD 100%
+  );
+}
+
+/* ==========================================================================
+   2. DARK MODE: SUMI-ZOME NOCTURNE (Low-Strain Night Mode)
+   Symmetrically inverts the daylight palette onto oil-soot sumi-dyed washi (#201E1B)
+   and enables grayscale font smoothing exclusively in dark mode to prevent glyph blooming.
+   ========================================================================== */
+.theme-dark {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-base-00: #201E1B; /* Primary editor canvas: Sumi-dyed washi */
+  --color-base-05: #24221F;
+  --color-base-10: #272420; /* Code & alternate surfaces */
+  --color-base-20: #191715; /* Sidebars & outer chrome */
+  --color-base-25: #2D2A25;
+  --color-base-30: #38342E; /* Pane dividers */
+  --color-base-35: #4A453D; /* Form input borders */
+  --color-base-40: #635C52;
+  --color-base-50: #8C8374;
+  --color-base-60: #ABA191; /* Faint text (5.21:1 even on hover surface / AA+) */
+  --color-base-70: #CCC2B0; /* Muted text (9.43:1 / AAA) */
+  --color-base-100: #ECE5D7; /* Body text: Torinoko Shade (13.27:1 / AAA, halation-controlled) */
+
+  --color-red-rgb: 230, 135, 126;
+  --color-red: #E6877E;
+  --color-orange-rgb: 226, 158, 102;
+  --color-orange: #E29E66;
+  --color-yellow-rgb: 229, 193, 120;
+  --color-yellow: #E5C178;
+  --color-green-rgb: 147, 204, 166;
+  --color-green: #93CCA6;
+  --color-cyan-rgb: 134, 194, 204;
+  --color-cyan: #86C2CC;
+  --color-blue-rgb: 146, 190, 227;
+  --color-blue: #92BEE3;
+  --color-purple-rgb: 204, 166, 206;
+  --color-purple: #CCA6CE;
+  --color-pink-rgb: 222, 150, 170;
+  --color-pink: #DE96AA;
+
+  --accent-h: 39;
+  --accent-s: 28%;
+  --accent-l: 70%;
+
+  --background-primary: #201E1B;
+  --background-primary-alt: #272420;
+  --background-secondary: #191715;
+  --background-secondary-alt: #141210;
+
+  --background-modifier-hover: rgba(245, 238, 224, 0.06);
+  --background-modifier-active-hover: rgba(245, 238, 224, 0.11);
+  --background-modifier-border: #38342E;
+  --background-modifier-border-hover: #544E45;
+  --background-modifier-border-focus: #C9C2B2;
+  --background-modifier-form-field: #1B1916;
+  --background-modifier-success: #2A6345;
+  --background-modifier-error: #9E3227;
+  --background-modifier-cover: rgba(10, 9, 8, 0.72);
+
+  --text-normal: #ECE5D7;
+  --text-muted: #CCC2B0;
+  --text-faint: #ABA191;
+  --text-on-accent: #191715;
+  --text-error: #E6877E;
+  --text-warning: #E5C178;
+  --text-success: #93CCA6;
+
+  --text-selection: rgba(146, 190, 227, 0.24);
+  --text-highlight-bg: rgba(204, 158, 62, 0.28);
+  --text-highlight-bg-rgb: 204, 158, 62;
+  --text-highlight-bg-active: rgba(226, 142, 70, 0.38);
+
+  --interactive-normal: #2A2723;
+  --interactive-hover: #332F2A;
+  --interactive-accent: #C9C2B2;
+  --interactive-accent-hsl: 40, 18%, 74%;
+  --interactive-accent-hover: #DBD4C5;
+
+  --h1-color: var(--washi-sheen);
+  --h2-color: var(--washi-base);
+  --h3-color: var(--washi-shade);
+  --h4-color: #E2DACB;
+  --h5-color: #D5CCBC;
+  --h6-color: #C9C2B2;
+
+  --bold-color: var(--washi-sheen);
+  --italic-color: var(--washi-base);
+
+  --link-color: #92BEE3;
+  --link-color-hover: #B4D4EE;
+  --link-external-color: #92BEE3;
+  --link-external-color-hover: #B4D4EE;
+  --link-unresolved-color: #E6877E;
+  --link-unresolved-opacity: 0.88;
+
+  --tag-color: #ECE5D7;
+  --tag-color-hover: #F8F2E6;
+  --tag-background: rgba(201, 194, 178, 0.15);
+  --tag-background-hover: rgba(201, 194, 178, 0.25);
+  --tag-border-color: rgba(201, 194, 178, 0.32);
+  --tag-border-color-hover: #C9C2B2;
+  --tag-border-width: 1px;
+  --tag-radius: 4px;
+
+  --pill-color: #ECE5D7;
+  --pill-background: rgba(201, 194, 178, 0.14);
+  --pill-border-color: rgba(201, 194, 178, 0.30);
+  --metadata-label-text-color: #CCC2B0;
+  --metadata-input-text-color: #ECE5D7;
+
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: #8C8374;
+  --blockquote-background-color: rgba(39, 36, 32, 0.78);
+  --blockquote-color: #E6DFD1;
+  --hr-color: #423D36;
+
+  --code-background: #272420;
+  --code-normal: #ECE5D7;
+  --code-comment: #A69C8C;
+  --code-function: #92BEE3;
+  --code-important: #E6877E;
+  --code-keyword: #CCA6CE;
+  --code-operator: #DBD4C5;
+  --code-property: #E6AC7C;
+  --code-punctuation: #C4B9A7;
+  --code-string: #93CCA6;
+  --code-tag: #E6877E;
+  --code-value: #E5C178;
+
+  --table-header-background: #2B2723;
+  --table-header-color: #F5EEE0;
+  --table-border-color: #423D36;
+  --table-row-alt-background: rgba(245, 238, 224, 0.025);
+  --table-row-background-hover: rgba(245, 238, 224, 0.07);
+
+  --checkbox-color: #92BEE3;
+  --checkbox-color-hover: #AED0EC;
+  --checkbox-border-color: #8C8374;
+  --checkbox-marker-color: #191715;
+  --checklist-done-color: #A19788;
+  --list-marker-color: #B8AE9C;
+
+  --titlebar-background: #151311;
+  --titlebar-background-focused: #191715;
+  --ribbon-background: #151311;
+  --tab-background-active: #201E1B;
+  --tab-text-color: #A69C8C;
+  --tab-text-color-active: #F5EEE0;
+  --tab-divider-color: #332F2A;
+  --tab-outline-color: #38342E;
+  --divider-color: #332F2A;
+  --divider-color-hover: #8C8374;
+
+  --nav-item-color: #DBD2C2;
+  --nav-item-color-hover: #F5EEE0;
+  --nav-item-color-active: #F8F2E6;
+  --nav-item-background-hover: rgba(245, 238, 224, 0.06);
+  --nav-item-background-active: rgba(201, 194, 178, 0.18);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(201, 194, 178, 0.26);
+  --scrollbar-active-thumb-bg: rgba(201, 194, 178, 0.48);
+
+  --graph-line: rgba(201, 194, 178, 0.24);
+  --graph-node: #DBD4C5;
+  --graph-node-focused: #E6877E;
+  --graph-node-tag: #93CCA6;
+  --graph-node-attachment: #92BEE3;
+  --graph-node-unresolved: #857B6D;
+  --graph-text: #ECE5D7;
+
+  --canvas-background: #1C1A17;
+  --canvas-dot-pattern: rgba(201, 194, 178, 0.16);
+
+  --washi-canvas-gradient: radial-gradient(
+    125% 115% at 10% 6%,
+    #23211E 0%,
+    #201E1B 30%,
+    #201E1B 85%,
+    #1C1A17 100%
+  );
+}
+
+/* ==========================================================================
+   3. TORINOKO LUSTER & SURFACE ERGONOMICS (Scoped Strictly to Markdown Views)
+   Prevents gradient bleed into Graph, Canvas, PDF, or Bases panes.
+   ========================================================================== */
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  background-color: var(--background-primary);
+  background-image: var(--washi-canvas-gradient);
+}
+
+.markdown-reading-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  padding-top: 1.3rem;
+  padding-bottom: 3.2rem;
+}
+
+/* ==========================================================================
+   4. EDITORIAL TYPOGRAPHY & HYOSO MOUNTING RULES
+   Scopes optimizeLegibility strictly to headings to avoid CM6 typing latency.
+   ========================================================================== */
+.inline-title,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3 {
+  text-rendering: optimizeLegibility;
+}
+
+.inline-title {
+  font-family: var(--font-text);
+  font-weight: 700;
+  letter-spacing: 0.024em;
+  color: var(--h1-color);
+  padding-bottom: 0.34em;
+  margin-bottom: 0.8em;
+  border-bottom: 1.5px solid var(--color-base-35);
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  font-weight: 700;
+  letter-spacing: 0.024em;
+  line-height: 1.36;
+  padding-bottom: 0.26em;
+  border-bottom: 1.5px solid var(--color-base-35);
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  font-weight: 700;
+  letter-spacing: 0.018em;
+  line-height: 1.42;
+  padding-bottom: 0.18em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3 {
+  font-weight: 600;
+  line-height: 1.46;
+}
+
+.markdown-rendered h4,
+.HyperMD-header-4,
+.markdown-rendered h5,
+.HyperMD-header-5,
+.markdown-rendered h6,
+.HyperMD-header-6 {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Horizontal Rule — Separates Reading View margin from CM6 line padding to preserve virtual hit-testing */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hr-color) 12%,
+    var(--background-modifier-border-hover) 50%,
+    var(--hr-color) 88%,
+    transparent 100%
+  );
+}
+
+.markdown-rendered hr {
+  margin: 2.2em 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.hr {
+  padding: 0.85em 0;
+}
+
+/* ==========================================================================
+   5. LINKS, TAGS & HIGHLIGHTS (Low-Glare, High-Distinction Interactions)
+   ========================================================================== */
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: var(--text-normal);
+  padding: 0.05em 0.22em;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   6. BLOCKQUOTES, CALLOUTS & CODE BLOCKS (Zero CM6 Fragmentation or Jitter)
+   ========================================================================== */
+.markdown-rendered blockquote {
+  padding: 0.72em 1.18em;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  margin-inline: 0;
+}
+
+.callout {
+  border-radius: var(--radius-m);
+  border-width: 1px;
+  border-left-width: 3.5px;
+  border-color: rgba(var(--callout-color), 0.28);
+  border-left-color: rgb(var(--callout-color));
+  background-color: rgba(var(--callout-color), 0.065);
+  box-shadow: var(--shadow-s);
+}
+
+.callout-title {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+/* Inline Code (Reading View) */
+.markdown-rendered :not(pre) > code {
+  background-color: var(--code-background);
+  color: var(--code-important);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 0.12em 0.36em;
+  font-size: 0.88em;
+}
+
+/* Inline Code (Live Preview / Source Mode — Prevents horizontal jump when backticks expand) */
+.cm-s-obsidian span.cm-inline-code {
+  background-color: var(--code-background);
+  color: var(--code-important);
+  font-size: 0.88em;
+}
+
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0.1em 0.26em;
+  border-radius: var(--radius-s);
+}
+
+.cm-s-obsidian span.cm-formatting-code.cm-inline-code {
+  color: var(--text-faint);
+  border-top: 1px solid var(--background-modifier-border);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0.1em 0.06em;
+}
+
+/* Fenced Code Block (Reading View) */
+.markdown-rendered pre {
+  background-color: var(--code-background) !important;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+/* Fenced Code Block (Live Preview CM6 — Joins individual line backgrounds into a single seamless container) */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  background-color: var(--code-background) !important;
+  border-left: 1px solid var(--background-modifier-border);
+  border-right: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin.HyperMD-codeblock-bg {
+  border-top: 1px solid var(--background-modifier-border);
+  border-top-left-radius: var(--radius-m);
+  border-top-right-radius: var(--radius-m);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end.HyperMD-codeblock-bg {
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-bottom-left-radius: var(--radius-m);
+  border-bottom-right-radius: var(--radius-m);
+}
+
+/* ==========================================================================
+   7. TABLES & PROPERTIES (Rounded corners via border-collapse: separate without clipping scroll)
+   ========================================================================== */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--radius-m);
+}
+
+.markdown-rendered th {
+  font-weight: 700;
+  background-color: var(--table-header-background);
+  border-bottom: 1.5px solid var(--color-base-35);
+  border-right: 1px solid var(--background-modifier-border);
+  padding: 0.55em 0.88em;
+}
+
+.markdown-rendered td {
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-right: 1px solid var(--background-modifier-border);
+  padding: 0.5em 0.88em;
+}
+
+.markdown-rendered th:last-child,
+.markdown-rendered td:last-child {
+  border-right: none;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-rendered thead tr:first-child th:first-child {
+  border-top-left-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered thead tr:first-child th:last-child {
+  border-top-right-radius: calc(var(--radius-m) - 1px);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+.metadata-container {
+  background-color: rgba(236, 229, 215, 0.45);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 0.65rem 0.88rem;
+  margin-bottom: 1.4rem;
+}
+
+.theme-dark .metadata-container {
+  background-color: rgba(39, 36, 32, 0.65);
+}
+
+/* ==========================================================================
+   8. WORKSPACE CHROME: TABS, INPUTS, FILE EXPLORER & FOCUS
+   ========================================================================== */
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.workspace-tab-header.is-active {
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.modal,
+.prompt,
+.popover.hover-popover,
+.menu {
+  background-color: var(--background-primary);
+  border: 1px solid var(--color-base-35);
+  box-shadow: var(--shadow-l);
+}
+
+/* Form inputs receive a slightly deeper layered-paper border (--color-base-35) for clear affordance */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select,
+.search-input-container input {
+  border-color: var(--color-base-35);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.search-input-container input:focus {
+  box-shadow: 0 0 0 2px rgba(27, 72, 107, 0.20);
+  border-color: var(--background-modifier-border-focus);
+}
+
+.theme-dark input:focus,
+.theme-dark textarea:focus,
+.theme-dark select:focus,
+.theme-dark .search-input-container input:focus {
+  box-shadow: 0 0 0 2px rgba(201, 194, 178, 0.25);
+}
+
+/* Subtle active editor line guide that preserves text-selection legibility */
+.theme-light .cm-active.cm-line {
+  background-color: rgba(219, 212, 197, 0.22);
+  border-radius: 2px;
+}
+
+.theme-dark .cm-active.cm-line {
+  background-color: rgba(245, 238, 224, 0.038);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   9. STYLE SETTINGS PLUGIN SUPPORT (Community Plugin Integration)
+   ========================================================================== */
+/* @settings
+
+name: Japanese Paper (Torinoko)
+id: japanese-paper-torinoko-theme
+settings:
+  -
+    id: washi-surface-heading
+    title: Paper Surface & Luster
+    type: heading
+    level: 1
+  -
+    id: washi-flat-mode
+    title: Flat Paper Surface Mode (Disable Luster Gradient)
+    description: Disables the subtle peripheral luster gradient and fixes the Markdown editor canvas to a solid Japanese Paper base color (#F5EEE0).
+    type: class-toggle
+    default: false
+  -
+    id: washi-bright-sheen-canvas
+    title: Bright Eggshell Sheen Canvas (#F8F2E6)
+    description: Switches the primary editor background and active tab surface from the standard Torinoko base (#F5EEE0) to the brighter light-receiving sheen layer (#F8F2E6).
+    type: class-toggle
+    default: false
+  -
+    id: washi-typography-heading
+    title: Typography & Editorial Layout
+    type: heading
+    level: 1
+  -
+    id: washi-sans-body
+    title: Sans-Serif Body Text
+    description: Uses clean Universal Design and system sans-serif typefaces (Inter, BIZ UDPGothic, Hiragino Sans, etc.) for body text instead of serif / Mincho typefaces.
+    type: class-toggle
+    default: false
+  -
+    id: file-line-width
+    title: Maximum Line Width (--file-line-width)
+    description: Optimal line measure to reduce horizontal saccade fatigue during long-form reading (default 44rem).
+    type: variable-text
+    default: 44rem
+  -
+    id: line-height-normal
+    title: Body Line Height (--line-height-normal)
+    description: Generous line spacing tuned for comfortable bilingual long-form reading (default 1.84).
+    type: variable-number-slider
+    default: 1.84
+    min: 1.5
+    max: 2.2
+    step: 0.02
+
+*/
+
+body.washi-flat-mode .workspace-leaf-content[data-type="markdown"] .view-content {
+  background-image: none;
+}
+
+body.theme-light.washi-bright-sheen-canvas {
+  --background-primary: var(--washi-sheen);
+  --tab-background-active: var(--washi-sheen);
+  --washi-canvas-gradient: radial-gradient(
+    125% 115% at 10% 6%,
+    #F8F2E6 0%,
+    #F8F2E6 76%,
+    #F5EEE0 100%
+  );
+}
+
+body.washi-sans-body {
+  --font-text-theme: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+}
