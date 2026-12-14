@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/z-glass"><img src="../themes/z-glass/screenshot.webp" alt="Z-Glass" width="100%" loading="lazy"></a><br><a href="../themes/z-glass"><b>Z-Glass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/z-glass"><img src="../themes/z-glass/screenshot.png" alt="Z-Glass" width="100%" loading="lazy"></a><br><a href="../themes/z-glass"><b>Z-Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/zacess"><img src="../themes/zacess/screenshot.png" alt="Zacess" width="100%" loading="lazy"></a><br><a href="../themes/zacess"><b>Zacess</b></a></td>
 <td width="33%" valign="top"><a href="../themes/zacess-cream"><img src="../themes/zacess-cream/screenshot.png" alt="Zacess Cream" width="100%" loading="lazy"></a><br><a href="../themes/zacess-cream"><b>Zacess Cream</b></a></td>
 </tr>

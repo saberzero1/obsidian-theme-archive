@@ -443,7 +443,7 @@
 | [Emerald Synth](themes/emerald-synth) | [malleroid/emerald-synth-obsidian](https://github.com/malleroid/emerald-synth-obsidian) | 1 | 0.1.0 | listed | [view](themes/emerald-synth/screenshot.png) |
 | [EMRALD](themes/emrald) | [admiral9k/emrald-obsidian-theme](https://github.com/admiral9k/emrald-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/emrald/screenshot.png) |
 | [Enchanted](themes/enchanted) | [enchantedcoloring/obsidian](https://github.com/enchantedcoloring/obsidian) | 7 | 1.0.8 | listed | [view](themes/enchanted/screenshot.jpg) |
-| [Encore](themes/encore) | [carbonateb/obsidian-encore-theme](https://github.com/carbonateb/obsidian-encore-theme) | 57 | 2.13.0 | delisted | [view](themes/encore/screenshot.png) |
+| [Encore](themes/encore) | [carbonateb/obsidian-encore-theme](https://github.com/carbonateb/obsidian-encore-theme) | 57 | 2.13.0 | listed | [view](themes/encore/screenshot.png) |
 | [EncorePpuccin](themes/encoreppuccin) | [jaskaran-sethy/obsidian-encoreppuccin](https://github.com/jaskaran-sethy/obsidian-encoreppuccin) | 2 | 1.0.1 | listed | [view](themes/encoreppuccin/screenshot.png) |
 | [Energetic Matcha](themes/energetic-matcha) | [ramenofficialgovpatsy/Energetic-Matcha](https://github.com/ramenofficialgovpatsy/Energetic-Matcha) | 2 | 1.0.0 | listed | [view](themes/energetic-matcha/screenshot.png) |
 | [Engineering](themes/engineering) | [cosmicseafox/Engineering](https://github.com/cosmicseafox/Engineering) | 2 | 1.0.1 | listed | [view](themes/engineering/screenshot.png) |
@@ -1362,7 +1362,7 @@
 | [Yozakura](themes/yozakura) | [hiroyaiizuka/obsidian-theme-yozakura](https://github.com/hiroyaiizuka/obsidian-theme-yozakura) | 1 | 1.0.0 | listed | [view](themes/yozakura/screenshot.png) |
 | [Yue](themes/yue) | [gixoxyz/YueObsidian](https://github.com/gixoxyz/YueObsidian) | 73 | 2.1.9 | listed | [view](themes/yue/screenshot.png) |
 | [Yuki Night](themes/yuki-night) | [tanmaymanojgandhi/yuki-night-theme-obsidian](https://github.com/tanmaymanojgandhi/yuki-night-theme-obsidian) | 1 | 1.0.0 | delisted |  |
-| [Z-Glass](themes/z-glass) | [eugenezimin/z-glass](https://github.com/eugenezimin/z-glass) | 2 | 1.0.1 | listed | [view](themes/z-glass/screenshot.webp) |
+| [Z-Glass](themes/z-glass) | [eugenezimin/z-glass](https://github.com/eugenezimin/z-glass) | 2 | 1.0.1 | listed | [view](themes/z-glass/screenshot.png) |
 | [Zacess](themes/zacess) | [zacesshq/obsidian-theme](https://github.com/zacesshq/obsidian-theme) | 21 | 1.3.0 | listed | [view](themes/zacess/screenshot.png) |
 | [Zacess Cream](themes/zacess-cream) | [zacesshq/obsidian-theme-cream](https://github.com/zacesshq/obsidian-theme-cream) | 9 | 1.3.0 | listed | [view](themes/zacess-cream/screenshot.png) |
 | [Zacess Deep Contrast](themes/zacess-deep-contrast) | [zacesshq/obsidian-theme-deep-contrast](https://github.com/zacesshq/obsidian-theme-deep-contrast) | 9 | 1.3.0 | listed | [view](themes/zacess-deep-contrast/screenshot.png) |
