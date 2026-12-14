@@ -109,53 +109,56 @@
 <td width="33%" valign="top"><a href="../themes/arkfield"><img src="../themes/arkfield/screenshot.png" alt="Arkfield" width="100%" loading="lazy"></a><br><a href="../themes/arkfield"><b>Arkfield</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/armarius"><img src="../themes/armarius/screenshot.webp" alt="Armarius" width="100%" loading="lazy"></a><br><a href="../themes/armarius"><b>Armarius</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ars-magna"><img src="../themes/ars-magna/screenshot.png" alt="Ars Magna" width="100%" loading="lazy"></a><br><a href="../themes/ars-magna"><b>Ars Magna</b></a></td>
 <td width="33%" valign="top"><a href="../themes/arzaba"><img src="../themes/arzaba/screenshot.png" alt="Arzaba" width="100%" loading="lazy"></a><br><a href="../themes/arzaba"><b>Arzaba</b></a></td>
-<td width="33%" valign="top"><a href="../themes/asia-neon"><img src="../themes/asia-neon/screenshot.png" alt="Asia Neon" width="100%" loading="lazy"></a><br><a href="../themes/asia-neon"><b>Asia Neon</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/asia-neon"><img src="../themes/asia-neon/screenshot.png" alt="Asia Neon" width="100%" loading="lazy"></a><br><a href="../themes/asia-neon"><b>Asia Neon</b></a></td>
 <td width="33%" valign="top"><a href="../themes/astrum"><img src="../themes/astrum/screenshot.png" alt="Astrum" width="100%" loading="lazy"></a><br><a href="../themes/astrum"><b>Astrum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atelier"><img src="../themes/atelier/screenshot.png" alt="Atelier" width="100%" loading="lazy"></a><br><a href="../themes/atelier"><b>Atelier</b></a></td>
-<td width="33%" valign="top"><a href="../themes/atlas-vtt"><img src="../themes/atlas-vtt/screenshot.png" alt="Atlas VTT" width="100%" loading="lazy"></a><br><a href="../themes/atlas-vtt"><b>Atlas VTT</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/atlas-vtt"><img src="../themes/atlas-vtt/screenshot.png" alt="Atlas VTT" width="100%" loading="lazy"></a><br><a href="../themes/atlas-vtt"><b>Atlas VTT</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atom"><img src="../themes/atom/screenshot.png" alt="Atom" width="100%" loading="lazy"></a><br><a href="../themes/atom"><b>Atom</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atom-one-pro"><img src="../themes/atom-one-pro/screenshot.png" alt="Atom One Pro" width="100%" loading="lazy"></a><br><a href="../themes/atom-one-pro"><b>Atom One Pro</b></a></td>
-<td width="33%" valign="top"><a href="../themes/atom-darker"><img src="../themes/atom-darker/screenshot.png" alt="Atom-Darker" width="100%" loading="lazy"></a><br><a href="../themes/atom-darker"><b>Atom-Darker</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/atom-darker"><img src="../themes/atom-darker/screenshot.png" alt="Atom-Darker" width="100%" loading="lazy"></a><br><a href="../themes/atom-darker"><b>Atom-Darker</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/aubade"><img src="../themes/aubade/screenshot.png" alt="Aubade" width="100%" loading="lazy"></a><br><a href="../themes/aubade"><b>Aubade</b></a></td>
 <td width="33%" valign="top"><a href="../themes/auger"><img src="../themes/auger/screenshot.png" alt="Auger" width="100%" loading="lazy"></a><br><a href="../themes/auger"><b>Auger</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/aura"><img src="../themes/aura/screenshot.png" alt="Aura" width="100%" loading="lazy"></a><br><a href="../themes/aura"><b>Aura</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/aura"><img src="../themes/aura/screenshot.png" alt="Aura" width="100%" loading="lazy"></a><br><a href="../themes/aura"><b>Aura</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aura-dark"><img src="../themes/aura-dark/screenshot.png" alt="Aura Dark" width="100%" loading="lazy"></a><br><a href="../themes/aura-dark"><b>Aura Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aurenyx"><img src="../themes/aurenyx/screenshot.png" alt="AURENYX" width="100%" loading="lazy"></a><br><a href="../themes/aurenyx"><b>AURENYX</b></a></td>
-<td width="33%" valign="top"><a href="../themes/aurora"><img src="../themes/aurora/screenshot.png" alt="Aurora" width="100%" loading="lazy"></a><br><a href="../themes/aurora"><b>Aurora</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/aurora"><img src="../themes/aurora/screenshot.png" alt="Aurora" width="100%" loading="lazy"></a><br><a href="../themes/aurora"><b>Aurora</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aurora-fantasy"><img src="../themes/aurora-fantasy/screenshot.jpg" alt="Aurora Fantasy" width="100%" loading="lazy"></a><br><a href="../themes/aurora-fantasy"><b>Aurora Fantasy</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/aurora-glass"><img src="../themes/aurora-glass/screenshot.png" alt="Aurora Glass" width="100%" loading="lazy"></a><br><a href="../themes/aurora-glass"><b>Aurora Glass</b></a></td>
-<td width="33%" valign="top"><a href="../themes/aurora-twilight"><img src="../themes/aurora-twilight/screenshot.png" alt="Aurora-Twilight" width="100%" loading="lazy"></a><br><a href="../themes/aurora-twilight"><b>Aurora-Twilight</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/aurora-twilight"><img src="../themes/aurora-twilight/screenshot.png" alt="Aurora-Twilight" width="100%" loading="lazy"></a><br><a href="../themes/aurora-twilight"><b>Aurora-Twilight</b></a></td>
 <td width="33%" valign="top"><a href="../themes/autotape"><img src="../themes/autotape/screenshot.png" alt="Autotape" width="100%" loading="lazy"></a><br><a href="../themes/autotape"><b>Autotape</b></a></td>
 <td width="33%" valign="top"><a href="../themes/avatar"><img src="../themes/avatar/screenshot.png" alt="Avatar" width="100%" loading="lazy"></a><br><a href="../themes/avatar"><b>Avatar</b></a></td>
-<td width="33%" valign="top"><a href="../themes/awareai"><img src="../themes/awareai/screenshot.png" alt="AwareAI" width="100%" loading="lazy"></a><br><a href="../themes/awareai"><b>AwareAI</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/awareai"><img src="../themes/awareai/screenshot.png" alt="AwareAI" width="100%" loading="lazy"></a><br><a href="../themes/awareai"><b>AwareAI</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu"><img src="../themes/ayu/screenshot.png" alt="Ayu" width="100%" loading="lazy"></a><br><a href="../themes/ayu"><b>Ayu</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu-dark"><img src="../themes/ayu-dark/screenshot.png" alt="Ayu Dark" width="100%" loading="lazy"></a><br><a href="../themes/ayu-dark"><b>Ayu Dark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ayu-light-mirage"><img src="../themes/ayu-light-mirage/screenshot.png" alt="Ayu Light &amp; Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-light-mirage"><b>Ayu Light &amp; Mirage</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ayu-light-mirage"><img src="../themes/ayu-light-mirage/screenshot.png" alt="Ayu Light &amp; Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-light-mirage"><b>Ayu Light &amp; Mirage</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/ayu-mirage"><img src="../themes/ayu-mirage/screenshot.png" alt="Ayu Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-mirage"><b>Ayu Mirage</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu-palette"><img src="../themes/ayu-palette/screenshot.png" alt="Ayu Palette" width="100%" loading="lazy"></a><br><a href="../themes/ayu-palette"><b>Ayu Palette</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/ayu-simple"><img src="../themes/ayu-simple/screenshot.png" alt="Ayu Simple" width="100%" loading="lazy"></a><br><a href="../themes/ayu-simple"><b>Ayu Simple</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ayu-simple"><img src="../themes/ayu-simple/screenshot.png" alt="Ayu Simple" width="100%" loading="lazy"></a><br><a href="../themes/ayu-simple"><b>Ayu Simple</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azeroth"><img src="../themes/azeroth/screenshot.png" alt="Azeroth" width="100%" loading="lazy"></a><br><a href="../themes/azeroth"><b>Azeroth</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azulejo-brutalism"><img src="../themes/azulejo-brutalism/screenshot.png" alt="Azulejo Brutalism" width="100%" loading="lazy"></a><br><a href="../themes/azulejo-brutalism"><b>Azulejo Brutalism</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/azure"><img src="../themes/azure/screenshot.png" alt="Azure" width="100%" loading="lazy"></a><br><a href="../themes/azure"><b>Azure</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>
