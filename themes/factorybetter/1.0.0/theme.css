@@ -1,0 +1,1477 @@
+/* FactoryBetter v1.0.0 — based on Factory by Eduardo Emery (MIT).
+ * Modifications Copyright (c) 2026 liuziddd. MIT License (see LICENSE / LICENSE-UPSTREAM). */
+
+/* ---------- Accent (edit these to change the palette) ---------- */
+body {
+  /* Accent as HSL so Obsidian can derive hover/active shades */
+  --accent-h: 43;
+  --accent-s: 92%;
+  --accent-l: 56%; /* #F6BC26 */
+
+  /* Typography */
+  --font-text-theme: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-monospace-theme: "Atkinson Hyperlegible Mono", "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --font-text-size: 16px;
+  --line-height-normal: 1.6;
+  --file-line-width: 42rem;
+
+  /* Minimal-style quiet chrome */
+  --radius-s: 14px;
+  --radius-m: 18px;
+  --radius-l: 24px;
+  --radius-xl: 32px;
+  --border-width: 1px;
+  --tab-container-background: var(--background-secondary);
+  --ribbon-background: var(--background-secondary);
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+
+  --h1-size: 1.6em;
+  --h2-size: 1.35em;
+  --h3-size: 1.15em;
+  --h4-size: 1.05em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
+  --heading-spacing: 1.6em;
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --h3-weight: 600;
+}
+
+/* ---------- Light ---------- */
+.theme-light {
+  --background-primary: #ffffff;
+  --background-primary-alt: #fafafa;
+  --background-secondary: #f6f6f5;
+  --background-secondary-alt: #efefed;
+  --background-modifier-border: #e6e6e3;
+  --background-modifier-hover: rgba(0, 0, 0, 0.045);
+  --text-normal: #222222;
+  --text-muted: #6b6b6b;
+  --text-faint: #a3a3a3;
+  --factory-nav-active: color-mix(in srgb, #3a3a3a 42%, var(--background-secondary));
+  --graph-node-focused: #1f1f1f;
+  --divider-color: transparent;
+  --factory-sash: #dededa;
+}
+
+/* ---------- Dark ---------- */
+.theme-dark {
+  --background-primary: #000000;
+  --background-primary-alt: #141414;
+  --background-secondary: #000000;
+  --background-secondary-alt: #0a0a0a;
+  --background-modifier-border: #222222;
+  --background-modifier-hover: rgba(255, 255, 255, 0.05);
+  --text-normal: #dcdcdc;
+  --text-muted: #9a9a9a;
+  --text-faint: #666666;
+  --factory-nav-active: color-mix(in srgb, #b5b5b5 42%, var(--background-secondary));
+  --graph-node-focused: #e6e6e6;
+  --divider-color: transparent;
+  --factory-sash: #343434;
+}
+
+/* ---------- Details ---------- */
+
+/* Borderless panes, like Minimal */
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content,
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+
+/* A faint vertical line in the sidebar/resize handle, so the drag target is visible */
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle,
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  width: 9.6px;
+  margin-left: -4.8px;
+  margin-right: -4.8px;
+  z-index: 20;
+  background-image: linear-gradient(var(--factory-sash), var(--factory-sash));
+  background-size: 1px calc(100% - 800px);
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Links and tags use the accent */
+.markdown-rendered a,
+.cm-s-obsidian span.cm-hmd-internal-link,
+a.internal-link {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+.markdown-rendered a:hover { text-decoration: underline; }
+
+/* Solid accent chips. Text flips to black or white based on the accent's
+   perceived lightness (OKLCH L): above 0.65 → black, otherwise white. */
+body {
+  --tag-background: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --tag-color: #ffffff;
+  --tag-color: oklch(from var(--tag-background) clamp(0, (0.65 - l) * 1000, 1) 0 0);
+  --tag-radius: 12px;
+}
+
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  background-color: var(--tag-background);
+  color: var(--tag-color);
+  border: none;
+  padding: 0.1em 0.55em;
+  border-radius: var(--tag-radius);
+  text-decoration: none;
+}
+
+/* In the editor CodeMirror splits a tag into "#" and "name" spans, so only
+   round the outer corners of each half to make them read as one chip. */
+.cm-s-obsidian span.cm-hashtag-begin {
+  border-radius: var(--tag-radius) 0 0 var(--tag-radius);
+  padding-right: 0;
+}
+.cm-s-obsidian span.cm-hashtag-end {
+  border-radius: 0 var(--tag-radius) var(--tag-radius) 0;
+  padding-left: 0;
+}
+
+/* Active file in the explorer */
+/* Solid grey (set per theme) with the same auto black/white text as tags */
+body {
+  --nav-active-color: #ffffff;
+  --nav-active-color: oklch(from var(--nav-active-background) clamp(0, (0.65 - l) * 1000, 1) 0 0);
+}
+.tree-item-self.is-active .tree-item-icon,
+.tree-item-self.is-active .nav-file-tag {
+  color: var(--nav-active-color);
+}
+
+/* Checkboxes */
+input[type="checkbox"]:checked {
+  background-color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+  border-left: 2px solid var(--interactive-accent);
+  color: var(--text-muted);
+}
+
+/* Inline code */
+.markdown-rendered code {
+  background-color: var(--background-primary-alt);
+  border-radius: var(--radius-s);
+}
+
+/* Search matches: same solid grey + auto text color as the selected file.
+   Targeted directly so ==highlights== keep their own color. */
+.search-result-file-matched-text,
+.cm-searchMatch,
+.cm-searchMatch-selected,
+.document-search-match {
+  background-color: var(--nav-active-background);
+  color: var(--nav-active-color);
+  border-radius: 6px;
+}
+
+/* Graph view. The graph is drawn on a canvas, so Obsidian reads its colors
+   from these helper classes rather than the variables directly. Hovering a
+   node uses the "highlight" colors, not "focused" (that's the open note). */
+.graph-view.color-fill-focused,
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--graph-node-focused);
+}
+
+/* Callouts: solid subway colors with auto black/white text (same rule as
+   tags). Obsidian sets --callout-color as an "r, g, b" triplet per type and
+   data-callout holds the name as typed, so every alias is listed. Unknown
+   types fall back to the base .callout color, like note. */
+.callout,
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"] {
+  --callout-color: 0, 98, 207; /* blue #0062CF */
+}
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"] {
+  --callout-color: 142, 92, 51; /* brown #8E5C33 */
+}
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="important"],
+.callout[data-callout="todo"] {
+  --callout-color: 246, 188, 38; /* yellow #F6BC26 */
+}
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: 0, 153, 82; /* green #009952 */
+}
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: 235, 104, 0; /* orange #EB6800 */
+}
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  --callout-color: 216, 34, 51; /* red #D82233 */
+}
+.callout[data-callout="example"] {
+  --callout-color: 154, 56, 161; /* purple #9A38A1 */
+}
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  --callout-color: 124, 133, 140; /* gray #7C858C */
+}
+
+.callout {
+  --callout-text: #ffffff;
+  --callout-text: oklch(from rgb(var(--callout-color)) clamp(0, (0.65 - l) * 1000, 1) 0 0);
+  background-color: rgb(var(--callout-color));
+  color: var(--callout-text);
+  border: none;
+  border-radius: var(--tag-radius);
+}
+
+/* Title, icon, fold arrow and everything inside follow the auto text color,
+   since accent links or muted text would disappear on a solid background. */
+.callout .callout-title,
+.callout .callout-icon,
+.callout .callout-fold,
+.callout .callout-content,
+.callout .callout-content :is(a, a.internal-link, strong, em, h1, h2, h3, h4, h5, h6, li::marker) {
+  color: var(--callout-text);
+}
+.callout .callout-content a { text-decoration: underline; }
+.callout .callout-content blockquote { border-left-color: var(--callout-text); }
+
+/* Vault indicator: a small accent dot at the start of the status bar
+   (bottom-right corner), so the vault's accent is always visible. */
+body {
+  --vault-dot-size: 8px;
+}
+.status-bar::before {
+  content: "";
+  align-self: center;
+  flex-shrink: 0;
+  width: var(--vault-dot-size);
+  height: var(--vault-dot-size);
+  margin-inline: 4px 6px;
+  border-radius: 50%;
+  background-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+
+/* ---------- File explorer: Linen-style icons in the accent colour ---------- */
+/* Obsidian writes each row's left padding as an inline !important style to
+   build indentation, so a gutter is opened by shifting the labels right and
+   placing the icons in that gap. Icons are CSS masks filled with currentColor,
+   so they take the accent colour chosen in Settings -> Appearance. */
+body:not(.is-mobile) .nav-files-container {
+  --factory-tree-icon: 15px;
+  --factory-tree-icon-gap: 10px;
+  --factory-tree-shift: 12px;
+  --factory-icon-color: var(--interactive-accent);
+  --factory-icon-hover: var(--interactive-accent-hover);
+
+  --nav-item-padding: 6px var(--size-4-2) 6px var(--size-4-6);
+  /* Obsidian resolves this on <body>, so re-point it here too */
+  --nav-item-parent-padding: var(--nav-item-padding);
+  padding-inline: var(--size-4-2);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self {
+  align-items: center;
+  min-height: 28px;
+  position: relative;
+  isolation: isolate;
+  anchor-scope: --factory-row-label;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-inner {
+  margin-inline-start: var(--factory-tree-shift);
+  anchor-name: --factory-row-label;
+}
+
+/* Folders: swap the disclosure arrow for a folder icon */
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon {
+  margin-inline-start: calc(var(--factory-tree-shift) - var(--factory-tree-icon) - var(--factory-tree-icon-gap));
+  width: var(--factory-tree-icon);
+  opacity: 1;
+  color: var(--factory-icon-color);
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title:hover .collapse-icon,
+body:not(.is-mobile) .nav-files-container .nav-folder-title.is-active .collapse-icon {
+  color: var(--factory-icon-hover);
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon svg.svg-icon {
+  display: none;
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon::after {
+  content: "";
+  width: var(--factory-tree-icon);
+  height: var(--factory-tree-icon);
+  background-color: currentColor;
+  /* Lucide "folder-open" */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title .collapse-icon.is-collapsed::after {
+  /* Lucide "folder" */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+}
+
+/* Files: a page icon, an image icon for picture files */
+body:not(.is-mobile) .nav-files-container .nav-file-title::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(anchor(--factory-row-label start) - var(--factory-tree-icon-gap) - var(--factory-tree-icon));
+  width: var(--factory-tree-icon);
+  color: var(--factory-icon-color);
+  background-color: currentColor;
+  /* Lucide "file-text" */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E") center / var(--factory-tree-icon) no-repeat;
+}
+body:not(.is-mobile) .nav-files-container .nav-file-title:is(
+  [data-path$=".png" i],
+  [data-path$=".jpg" i],
+  [data-path$=".jpeg" i],
+  [data-path$=".gif" i],
+  [data-path$=".webp" i],
+  [data-path$=".svg" i],
+  [data-path$=".bmp" i],
+  [data-path$=".avif" i]
+)::after {
+  /* Lucide "image" */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container .nav-file-title:is(:hover, .is-active)::after {
+  color: var(--factory-icon-hover);
+}
+ 
+/* ---------- List markers: scale the ① ② ③ enumerators down to the text ---------- */
+/* Obsidian/CJK fonts render circled numbers and bullets larger than the body
+   text. Set an explicit marker size so lists read at the same weight. */
+:is(.markdown-rendered, .callout .callout-content) :is(ol, ul) > li::marker {
+  font-size: var(--factory-marker-size, 0.85em);
+}
+/* Live preview: the list number/bullet is a .cm-formatting-list span */
+.markdown-source-view.mod-cm6 :is(.cm-formatting-list-ol, .cm-formatting-list-ul, [class*="cm-list-"][class*="formatting"]) {
+  font-size: var(--factory-marker-size, 0.85em);
+}
+
+/* ---------- File explorer: Linen-style tree guides (curved branches) ---------- */
+/* One continuous guide line per folder with curved branches into each child,
+   like Linen's file tree. Obsidian's own straight left border is kept invisible
+   for its indent maths; each child row redraws the line with ::after (straight)
+   and ::before (quarter-curve). Guide colour is the theme accent at low mix. */
+body:not(.is-mobile) .nav-files-container {
+  --nav-item-margin-bottom: 2px;
+  --nav-item-children-padding-start: 11px;
+  --factory-tree-row: 28px;
+  --factory-row-lead: calc(var(--factory-tree-icon-gap) + var(--factory-tree-icon) + 6px);
+
+  --factory-guide-color: color-mix(in srgb, var(--interactive-accent) 26%, var(--background-secondary));
+  --factory-guide-overlap: 1px;
+  --factory-branch-radius: 6px;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self {
+  min-height: var(--factory-tree-row);
+}
+
+/* ---------- File explorer: Linen-style row highlight ---------- */
+/* Linen clears Obsidian's native row highlight (which sits back over the
+   indentation and misses the icon) and redraws it as ::before, starting just
+   left of the row's icon and running to the right edge at every depth. */
+body:not(.is-mobile) .nav-files-container {
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-item-background-selected: transparent;
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc(anchor(--factory-row-label start) - var(--factory-row-lead)) 0;
+  border-radius: var(--tag-radius);
+}
+
+body:not(.is-mobile, .is-grabbing) .nav-files-container .tree-item-self.is-clickable:hover::before {
+  background-color: var(--background-modifier-hover);
+}
+
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-selected::before,
+body:not(.is-mobile) .nav-files-container .tree-item-self.is-active::before,
+body:not(.is-mobile, .is-grabbing) .nav-files-container .tree-item-self.is-active:hover::before {
+  background-color: var(--factory-nav-active);
+}
+
+/* Focus ring hugs the highlight instead of outlining the full row */
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus {
+  box-shadow: none;
+}
+
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus::before {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+body:not(.is-mobile) .workspace-leaf.mod-active .nav-files-container .tree-item-self.has-focus:focus-within::before {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children {
+  border-inline-start-color: transparent;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item {
+  --factory-guide-x: round(down, calc(
+    var(--size-4-6)
+    + var(--factory-tree-shift) - var(--factory-tree-icon-gap) - var(--factory-tree-icon) / 2
+    - var(--nav-item-children-margin-start)
+    - var(--nav-indentation-guide-width)
+    - var(--nav-item-children-padding-start)
+  ), 1px);
+  --factory-branch-end: calc(var(--size-4-6) + var(--factory-tree-shift) - var(--factory-row-lead) - 3px);
+  --factory-branch-mid: calc(var(--factory-tree-row) / 2);
+  --factory-guide-hang: calc(var(--nav-item-margin-bottom) + (var(--factory-tree-row) - var(--factory-tree-icon)) / 2 - 1.5px);
+
+  position: relative;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::before,
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: var(--factory-guide-x);
+  border: 0 solid var(--factory-guide-color);
+  border-inline-start-width: var(--nav-indentation-guide-width);
+  pointer-events: none;
+}
+
+/* Straight line beside the row, overlapping neighbours by 1px */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::after {
+  top: calc(var(--factory-guide-overlap) * -1);
+  bottom: calc(var(--factory-guide-overlap) * -1);
+}
+
+/* Last child: the line stops where its curve starts */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:last-child::after {
+  bottom: auto;
+  height: calc(var(--factory-branch-mid) - var(--factory-branch-radius) + var(--factory-guide-overlap) * 2);
+}
+
+/* First child: the line reaches up under the parent folder's icon */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:nth-child(1 of .tree-item)::after {
+  top: calc(-1 * (var(--factory-guide-overlap) + var(--factory-guide-hang)));
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item:nth-child(1 of .tree-item):last-child::after {
+  height: calc(var(--factory-branch-mid) - var(--factory-branch-radius) + var(--factory-guide-overlap) * 2 + var(--factory-guide-hang));
+}
+
+/* Branch: a quarter-curve off the line, then a short horizontal into the row */
+body:not(.is-mobile) .nav-files-container .nav-folder:not(.mod-root) > .tree-item-children > .tree-item::before {
+  top: calc(var(--factory-branch-mid) - var(--factory-branch-radius));
+  width: calc(var(--factory-branch-end) - var(--factory-guide-x));
+  height: var(--factory-branch-radius);
+  border-block-end-width: var(--nav-indentation-guide-width);
+  border-end-start-radius: var(--factory-branch-radius);
+}
+
+/* ---------- Larger corners everywhere ---------- */
+/* Obsidian derives most control radii from these variables. The three
+   --radius-* above are already larger; point every remaining fixed-px radius
+   at them so buttons, inputs, tabs, menus, modals, notices and chips all grow
+   together. Values are kept proportional to the base radius. */
+body {
+  --input-radius: var(--radius-s);          /* was 5px  -> 14px */
+  --search-input-radius: var(--radius-m);   /* was 100px, still a pill */
+  --button-radius: var(--input-radius);
+  --button-radius-small: var(--radius-s);
+  --clickable-icon-radius: var(--radius-s);
+  --view-header-action-radius: var(--radius-s);
+  --tab-radius: var(--radius-m);
+  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0;
+  --tab-switcher-preview-radius: var(--radius-m);
+  --nav-item-radius: var(--radius-m);
+  --nav-tag-radius: var(--radius-s);
+  --menu-radius: var(--radius-m);
+  --modal-radius: var(--radius-l);
+  --notice-radius: var(--radius-m);
+  --tooltip-radius: var(--radius-m);
+  --hotkey-radius: var(--radius-s);
+  --setting-items-radius: var(--radius-m);
+  --toggle-radius: var(--radius-m);
+  --toggle-thumb-radius: var(--radius-s);
+  --checkbox-radius: var(--radius-s);
+  --code-radius: var(--radius-s);
+  --callout-radius: var(--radius-m);
+  --metadata-property-radius: var(--radius-s);
+  --metadata-property-radius-focus: var(--radius-s);
+  --metadata-property-radius-hover: var(--radius-s);
+  --embed-action-radius: var(--radius-s);
+  --footnote-radius: var(--radius-s);
+  --image-radius: var(--radius-s);
+  --scrollbar-radius: var(--radius-l);
+  --table-selection-border-radius: var(--radius-s);
+  --message-bar-close-button-border-radius: var(--radius-s);
+  --swatch-radius: var(--radius-m);
+  --tag-radius: var(--radius-m);
+  --bases-cards-radius: var(--radius-m);
+  --bases-embed-border-radius: var(--radius-s);
+  --bases-kanban-card-radius: var(--radius-m);
+  --bases-kanban-column-radius: var(--radius-m);
+  --bases-property-menu-item-radius: var(--radius-m);
+  --bases-table-container-border-radius: var(--radius-s);
+  --bases-table-cell-radius-active: var(--radius-s);
+  --bases-table-cell-radius-focus: var(--radius-s);
+  --canvas-controls-radius: var(--radius-s);
+}
+
+/* Search highlighting has a hard-coded radius rather than a variable */
+.search-result-file-matched-text,
+.cm-searchMatch,
+.cm-searchMatch-selected,
+.document-search-match {
+  border-radius: var(--radius-s);
+}
+
+/* ---------- Circled numbers ①②③ ---------- */
+/* Windows CJK fonts draw ①–⑳ as full-width glyphs: same square outline as a
+   Han character, so the ring looks one step bigger than the text beside it.
+   size-adjust scales that glyph's whole em box, so the circle shrinks with
+   the text at every font size instead of staying a fixed px. */
+@font-face {
+  font-family: "Factory Circled Digits";
+  src: local("Microsoft YaHei");
+  size-adjust: 95%;
+  unicode-range: U+2460-2473;
+  font-display: block;
+}
+body {
+  --font-text-theme: "Factory Circled Digits", "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-interface-theme: "Factory Circled Digits", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+/* ---------- Bases: Linen look, Factory colors ---------- */
+/*
+ * Linen's Bases styles (src/98-bases.css) follow verbatim below. The
+ * --linen-* values here map its shapes, greys and icons onto Factory's
+ * own radii, backgrounds and accent, so bases match Linen's layout
+ * while still following Factory's theme colors and light/dark modes.
+ */
+body {
+  --linen-gap: 4px;
+  --linen-card-radius: var(--radius-l);
+  --linen-pill-radius: 16px;
+  --linen-round: 999px;
+  --linen-button-radius: 12px;
+  --linen-button-radius-small: 9px;
+  --linen-menu-row: 28px;
+  --linen-motion: 120ms ease;
+  --linen-link-spacing: 0.03em;
+  --linen-status-row: 28px;
+  --linen-icon: color-mix(in srgb, var(--interactive-accent) 70%, var(--text-muted));
+  --linen-icon-hover: var(--interactive-accent);
+  --linen-selected-icon: var(--interactive-accent);
+  --linen-card: var(--background-primary);
+}
+.theme-light {
+  --linen-tab: #efefed;
+  --linen-tab-hover: #e6e6e3;
+  --linen-code-block-bg: #f6f6f5;
+  --linen-code-block-border: #e6e6e3;
+  --linen-embed-border: #e6e6e3;
+  --linen-embed-shadow: 0 1px 2px color-mix(in srgb, var(--text-normal) 5%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--text-normal) 16%, transparent);
+  --linen-float-border: #e6e6e3;
+}
+.theme-dark {
+  --linen-tab: #242424;
+  --linen-tab-hover: #2b2b2b;
+  --linen-code-block-bg: #141414;
+  --linen-code-block-border: #222222;
+  --linen-embed-border: #222222;
+  --linen-embed-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -12px rgb(0 0 0 / 60%);
+  --linen-float-border: rgb(255 255 255 / 10%);
+}
+/* ── src/98-bases.css ── */
+
+/*
+ * Bases
+ * ---------------------------------------------------------------------------
+ * Follows the Linen Figma screens for Bases (table, cards, grouped list, and
+ * the views, sort, filter and properties popups):
+ *
+ * - The toolbar is a row of 30px pills: the open view on the inactive tabs'
+ *   grey, the rest plain until hovered, counts in small accent badges, the
+ *   search as an icon, and New as the one accent button.
+ * - The table is a white card (16px corners, the code blocks' line) with a
+ *   36px grey header of muted labels and 40px rows split by lines only, no
+ *   column lines. Names are plain text with a file icon, not blue links.
+ * - Cards are white cards with 18px corners and a semibold title; the list
+ *   is rounded 32px rows under pill-shaped group headings.
+ * - The popups are white cards: menus (views, properties) hold 28px round
+ *   rows six pixels in, so their corners are the rows' plus that (20px);
+ *   the sort and filter popovers are cards (22px) of 30px grey selects.
+ *
+ * Obsidian draws much of a base through variables, so this file sets those
+ * first. Table rows, list items and cards are positioned by Obsidian from
+ * those same variables as you scroll, so sizes are only changed through
+ * them, never by margins or padding on the rows.
+ */
+
+/* These rules only reach Bases, which no other file styles, so their order against each other is the only one that matters */
+
+body {
+	/* ── Shapes ── */
+
+	/* The toolbar's pills and the popups' selects: 30px high (Figma) */
+	--linen-bases-control: 30px;
+	--linen-bases-control-radius: var(--linen-button-radius);
+
+	/* The table card's corners and header row (Figma: 16px, 36px) */
+	--linen-bases-table-radius: var(--linen-pill-radius);
+	--linen-bases-header-row: 36px;
+
+	/* Lucide "file-text", the file explorer's note icon, before each name */
+	--linen-bases-file-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+
+	/* Lucide "chevron-down", the selects' arrow: a mask, and drawn in the muted text colour for native selects */
+	--linen-bases-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+	/* ── The toolbar ── no line under it */
+	--bases-header-border-width: 0;
+
+	/* ── The table ── */
+	--bases-table-row-height: 40px;
+	--bases-table-font-size: var(--font-ui-small);
+	--bases-table-border-color: var(--linen-code-block-border);
+	--bases-table-row-border-width: 1px;
+	--bases-table-column-border-width: 0;
+	--bases-table-header-background: var(--linen-code-block-bg);
+	--bases-table-header-background-hover: color-mix(in srgb, var(--text-normal) 5%, var(--linen-code-block-bg));
+	--bases-table-header-color: var(--text-muted);
+	--bases-table-header-weight: var(--font-medium);
+	--bases-table-row-background-hover: var(--background-modifier-hover);
+
+	/* Group headings and their summaries sit on the header's grey */
+	--bases-table-group-background: var(--linen-code-block-bg);
+	--bases-table-summary-background: var(--linen-code-block-bg);
+	--bases-table-summary-background-hover: var(--bases-table-header-background-hover);
+
+	/* The focused cell: the accent ring of focused fields, with round corners */
+	--bases-table-cell-radius-focus: var(--size-2-2);
+	--bases-table-cell-radius-active: var(--size-2-2);
+	--bases-table-cell-shadow-active: 0 0 0 2px var(--background-modifier-border-focus);
+
+	/* ── Cards ── white, 18px corners (Figma), the code blocks' line, lifted on hover */
+	--bases-cards-radius: 18px;
+	--bases-cards-corner-shape: round;
+	--bases-cards-background: var(--linen-card);
+	--bases-cards-cover-background: var(--linen-code-block-bg);
+	--bases-cards-shadow: 0 0 0 1px var(--linen-code-block-border);
+	--bases-cards-shadow-hover: 0 0 0 1px var(--linen-code-block-border), var(--linen-embed-shadow);
+
+	/* ── Kanban ── the same cards, in columns on the header's grey */
+	--bases-kanban-card-radius: var(--bases-cards-radius);
+	--bases-kanban-card-corner-shape: round;
+	--bases-kanban-card-background: var(--linen-card);
+	--bases-kanban-card-shadow: var(--bases-cards-shadow);
+	--bases-kanban-card-shadow-hover: var(--bases-cards-shadow-hover);
+	--bases-kanban-cover-background: var(--linen-code-block-bg);
+	--bases-kanban-column-background: var(--linen-code-block-bg);
+
+	/* Obsidian sets a column's cards 8px in from its sides, so its corners are the cards' radius plus that: concentric */
+	--bases-kanban-column-radius: calc(var(--bases-cards-radius) + var(--size-4-2));
+}
+
+.theme-light {
+	--linen-bases-chevron-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.theme-dark {
+	--linen-bases-chevron-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3b3b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* ── A base in its own tab ──────────────────────────────────────────────── */
+
+/*
+ * The toolbar and the view sit 28px in from the card's sides with 16px
+ * above each (Figma), so the toolbar's first pill and the table's edge
+ * line up
+ */
+.workspace-leaf-content[data-type="bases"] {
+	--linen-bases-inset: 28px;
+	--bases-header-padding-start: var(--linen-bases-inset);
+	--bases-header-padding-end: var(--linen-bases-inset);
+	--bases-header-height: calc(var(--size-4-4) + var(--linen-bases-control));
+}
+
+/* Cards and the list line up with the toolbar too */
+.workspace-leaf-content[data-type="bases"] .bases-view:is([data-view-type="cards"], [data-view-type="list"]) {
+	--bases-view-padding: var(--size-4-4) var(--linen-bases-inset) var(--linen-bases-inset);
+}
+
+.workspace-leaf-content[data-type="bases"] .bases-header {
+	padding-top: var(--size-4-4);
+}
+
+/*
+ * The table is a card inside the page, not a grid running to its edges.
+ * The rows and the sticky header scroll inside it, clipped to its corners;
+ * the scrollbars already stop a card radius short of each end
+ * (05-scrollbars.css).
+ */
+.workspace-leaf-content[data-type="bases"] .view-content > .bases-view[data-view-type="table"] {
+	--linen-bases-header-line: calc(var(--linen-bases-header-row) - var(--bases-table-row-border-width));
+
+	/*
+	 * The foot clears the status bar's notch (10-frame.css), which rises
+	 * into the bottom of the card on the right; a gap above it, as at the
+	 * sides
+	 */
+	margin: var(--size-4-4) var(--linen-bases-inset) max(var(--linen-bases-inset), calc(var(--linen-status-row, 0px) + var(--linen-gap) + var(--size-4-3)));
+	border: 1px solid var(--linen-embed-border);
+	border-radius: var(--linen-bases-table-radius);
+	corner-shape: round;
+
+	/*
+	 * The header row stops at the scrollbar's lane, which would leave a white
+	 * notch in the card's top corner: the box's own background carries the
+	 * header's grey and its bottom line across the lane. A scroll box's
+	 * background stays put while its content scrolls, like the sticky header.
+	 */
+	background-image: linear-gradient(
+		to bottom,
+		var(--bases-table-header-background) var(--linen-bases-header-line),
+		var(--bases-table-border-color) var(--linen-bases-header-line),
+		var(--bases-table-border-color) var(--linen-bases-header-row),
+		transparent var(--linen-bases-header-row)
+	);
+}
+
+/* ── Toolbar ────────────────────────────────────────────────────────────── */
+
+/* Counts on Sort and Filter show as badges (Obsidian hides them; it still hides them when the toolbar is narrow) */
+.bases-toolbar {
+	--bases-toolbar-badge-display: inline-flex;
+}
+
+/* Every toolbar button is a 30px pill: 13px medium text, 15px icons (Figma) */
+.bases-toolbar .text-icon-button {
+	--icon-size: 15px;
+	--icon-color: var(--linen-icon);
+
+	height: var(--linen-bases-control);
+	gap: var(--size-2-3);
+	padding-inline: var(--size-4-3);
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	color: var(--text-normal);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	transition: background-color var(--linen-motion);
+}
+
+.bases-toolbar .text-icon-button:hover {
+	background-color: var(--linen-tab);
+}
+
+/* A sort, filter or grouping that's on shows in its badge; the icon stays as it is */
+.bases-toolbar .text-icon-button.is-active {
+	--icon-color: var(--linen-icon-hover);
+
+	color: var(--text-normal);
+}
+
+/* Grouping has no badge, so its icon turns the selected icons' blue */
+.bases-toolbar .bases-toolbar-group-menu .text-icon-button.is-active {
+	--icon-color: var(--linen-selected-icon);
+}
+
+/* The open view: a grey pill, like an inactive tab */
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button {
+	background-color: var(--linen-tab);
+}
+
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button:hover {
+	background-color: var(--linen-tab-hover);
+}
+
+.bases-toolbar .bases-toolbar-views-menu .text-icon-button .mod-aux {
+	--icon-size: var(--icon-xs);
+}
+
+/* The result count: faint text, pushed to the right with the buttons, a gap before them */
+.bases-toolbar .bases-toolbar-result-count {
+	margin-inline: auto var(--size-4-2);
+}
+
+.bases-toolbar .bases-toolbar-result-count .text-icon-button {
+	padding-inline: 0;
+	color: var(--text-faint);
+	font-weight: var(--font-normal);
+}
+
+.bases-toolbar .bases-toolbar-result-count .text-icon-button:hover {
+	background-color: transparent;
+	color: var(--text-muted);
+}
+
+.bases-toolbar .toolbar-badge {
+	--flair-background: var(--interactive-accent);
+
+	align-items: center;
+	justify-content: center;
+	min-width: var(--size-4-4);
+	height: var(--size-4-4);
+	padding: 0 5px;
+	border-radius: var(--linen-round);
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-size: 11px;
+	font-weight: var(--font-medium);
+	opacity: 1;
+}
+
+/* Search: just its icon, in a round button */
+.bases-toolbar .bases-toolbar-search .text-button-label {
+	display: none;
+}
+
+.bases-toolbar .bases-toolbar-search .text-icon-button {
+	padding-inline: 7px;
+}
+
+/*
+ * The search row the button opens: 12px below the toolbar, so the focus
+ * ring clears the buttons, and a grey pill like the menus' search fields,
+ * white with the focus ring while typing
+ */
+.bases-search-row {
+	padding-top: var(--size-4-3);
+}
+
+.bases-search-row .search-input-container input[type="search"] {
+	height: var(--linen-bases-control);
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	background-color: var(--linen-tab);
+	transition: background-color var(--linen-motion);
+}
+
+.bases-search-row .search-input-container input[type="search"]:hover {
+	background-color: var(--linen-tab-hover);
+}
+
+.bases-search-row .search-input-container input[type="search"]:focus {
+	background-color: var(--linen-card);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* New: the one accent button */
+.bases-toolbar .bases-toolbar-new-item-menu .text-icon-button {
+	--icon-color: var(--text-on-accent);
+
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.bases-toolbar .bases-toolbar-new-item-menu .text-icon-button:hover {
+	background-color: var(--interactive-accent-hover);
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+
+/* The header row: 36px, muted 12px labels and 14px icons */
+.bases-thead {
+	--bases-table-row-height: var(--linen-bases-header-row);
+}
+
+.bases-thead .bases-table-header-label {
+	font-size: var(--font-ui-smaller);
+}
+
+/* Names are the row's title: plain medium text with the note icon, not a blue link */
+.bases-td[data-property="file.name"] .internal-link {
+	color: var(--text-normal);
+	font-weight: var(--font-medium);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-line: none;
+}
+
+.bases-td[data-property="file.name"] .internal-link:hover {
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-line: underline;
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-color: var(--text-faint);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.bases-td[data-property="file.name"] .internal-link::before {
+	content: "";
+	display: inline-block;
+	width: 15px;
+	height: 15px;
+	margin-inline-end: var(--size-4-2);
+	background-color: var(--text-faint);
+	vertical-align: -0.2em;
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask is unprefixed in Chromium 120+ */
+	mask: var(--linen-bases-file-icon) center / contain no-repeat;
+}
+
+/* Dates are secondary: muted */
+.bases-td .metadata-input:is(.mod-date, .mod-datetime) {
+	color: var(--text-muted);
+}
+
+/* ── Group headings ─────────────────────────────────────────────────────── */
+
+/* A group's value is a pill (the tags' shape on the tabs' grey) */
+.bases-group-heading .bases-group-value {
+	/* Obsidian gives the heading the row's line height; the pill hugs its text */
+	align-self: center;
+	padding: 3px 10px;
+	line-height: var(--line-height-tight);
+	border-radius: var(--linen-round);
+	background-color: var(--linen-tab);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+}
+
+/* In the list, the pill alone names the group (Figma) */
+.bases-list-group .bases-group-heading {
+	--bases-group-heading-property-display: none;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+
+/* The title: 14px medium, so it leads without the weight of a heading */
+.bases-cards-property.mod-title .bases-cards-line {
+	font-size: 14px;
+	font-weight: var(--font-medium);
+}
+
+/* ── List ───────────────────────────────────────────────────────────────── */
+
+/* Rows 32px tall (Figma): Obsidian spaces list items with --list-spacing above and below, and measures them */
+.bases-list-container {
+	--list-spacing: calc((32px - 1lh) / 2);
+}
+
+/* Each item is a round row, grey under the pointer; the bullet is faint */
+.bases-list-item {
+	border-radius: var(--linen-button-radius);
+	corner-shape: round;
+	font-size: var(--font-ui-small);
+	transition: background-color var(--linen-motion);
+}
+
+.bases-list-item:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.bases-list-item .list-bullet {
+	color: var(--linen-icon);
+}
+
+/* The item's name: plain medium text; the properties after it are muted */
+.bases-list-item .bases-list-property:first-child .internal-link {
+	color: var(--text-normal);
+	font-weight: var(--font-medium);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-line: none;
+}
+
+.bases-list-item .bases-list-property:not(:first-child),
+.bases-list-item .bases-list-separator {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+
+/*
+ * Other links in the table, the list and on cards are the note's links: a
+ * thin underline, letters spaced a little apart. No chain icon: a column of
+ * them is noise.
+ */
+.bases-view :is(.bases-td:not([data-property="file.name"]), .bases-list-property:not(:first-child), .bases-cards-property:not(.mod-title)) .internal-link {
+	letter-spacing: var(--linen-link-spacing);
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- supported in Obsidian's Chromium */
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+/* ── Popups: views, sort, filter, properties ────────────────────────────── */
+
+/*
+ * The menus (views, properties) are lists of 28px round rows set 6px in,
+ * so their corners are the rows' radius plus that. The sort and filter
+ * popovers are cards of controls, with the cards' radius.
+ */
+.menu.bases-toolbar-menu {
+	--input-height: var(--linen-bases-control);
+	--linen-bases-menu-pad: var(--size-2-3);
+
+	padding: var(--linen-bases-menu-pad);
+	border-color: var(--linen-float-border);
+	border-radius: calc(var(--linen-menu-row) / 2 + var(--linen-bases-menu-pad));
+	corner-shape: round;
+}
+
+.menu.bases-toolbar-menu:is(.bases-toolbar-sort-menu, .bases-toolbar-filter-menu) {
+	border-radius: var(--linen-card-radius);
+}
+
+/*
+ * Obsidian gives the properties list's rows a smaller radius at the start
+ * (their drag end), set on the list's own container; both ends are round
+ */
+.bases-toolbar-menu .bases-toolbar-menu-container {
+	--bases-property-menu-item-radius: var(--linen-round);
+}
+
+/* Rows: 28px, round, 13px, an 8px gap after the icon */
+.bases-toolbar-menu .bases-toolbar-menu-item {
+	min-height: var(--linen-menu-row);
+	gap: var(--size-4-2);
+	padding: 0 var(--size-4-3);
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	font-size: var(--font-ui-small);
+}
+
+.bases-toolbar-menu .bases-toolbar-menu-item:is(:hover, .is-selected) {
+	background-color: var(--background-modifier-hover);
+}
+
+.bases-toolbar-menu .bases-toolbar-items .suggestion-group {
+	padding: 0;
+}
+
+/* The line before the actions (Add view…): the code blocks' line, set in from the sides */
+.bases-toolbar-menu .bases-toolbar-items .suggestion-group[data-group="actions"] {
+	margin: var(--size-2-2) var(--size-4-2) 0;
+	padding: var(--size-2-2) 0 0;
+	border-top-color: var(--linen-code-block-border);
+}
+
+/* The search field: a grey pill at the top, no line under it; its corners concentric with the menu's */
+.bases-toolbar-menu .bases-toolbar-menu-container .search-input-container {
+	margin: 0 0 var(--size-2-2);
+	padding: 0;
+	border-bottom: none;
+}
+
+.bases-toolbar-menu .bases-toolbar-menu-container .search-input-container input[type="search"] {
+	height: 34px;
+	border-radius: calc(var(--linen-menu-row) / 2);
+	corner-shape: round;
+	background-color: var(--linen-tab);
+}
+
+/* Sections (Sort by, Group by, the filter's scope): a semibold heading, the code blocks' line between */
+.bases-toolbar-menu .bases-toolbar-section-header {
+	color: var(--text-normal);
+	font-size: 14px;
+	font-weight: var(--font-semibold);
+}
+
+.bases-toolbar-menu .bases-toolbar-section:not(:last-child) {
+	border-bottom-color: var(--linen-code-block-border);
+}
+
+/* No line under a section when the one after it is hidden (Group by, before any groups are listed) */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- Obsidian hides the empty section with an inline style, so only its neighbour can tell; a sibling test inside a small menu is cheap */
+.bases-toolbar-menu .bases-toolbar-section:has(+ .bases-toolbar-section[style*="display: none"]) {
+	border-bottom: none;
+}
+
+/* Selects: 30px grey pills with 12px corners, each on its own, 6px apart */
+.bases-toolbar-menu .combobox-button,
+.bases-toolbar-menu .filter-group-header select.dropdown {
+	height: var(--linen-bases-control);
+	min-height: var(--linen-bases-control);
+	padding: 0 var(--size-4-2) 0 10px;
+	border: none;
+	border-radius: var(--linen-bases-control-radius);
+	corner-shape: round;
+	background-color: var(--linen-tab);
+	box-shadow: none;
+	font-size: var(--font-ui-small);
+	transition: background-color var(--linen-motion);
+}
+
+.bases-toolbar-menu .combobox-button:hover,
+.bases-toolbar-menu .filter-group-header select.dropdown:hover {
+	background-color: var(--linen-tab-hover);
+}
+
+.bases-toolbar-menu :is(.bases-sort-property-container, .filter-expression) {
+	--metadata-property-background: transparent;
+	--metadata-property-box-shadow: none;
+
+	gap: var(--size-2-3);
+	background-color: transparent;
+	box-shadow: none;
+}
+
+.bases-toolbar-menu .bases-sort-property-container .bases-sort-direction {
+	border-left: none;
+}
+
+.bases-toolbar-menu .filter-row .filter-operator {
+	border-width: 0;
+	align-self: center;
+	height: var(--linen-bases-control);
+}
+
+/* ── The filter popover (Figma: 500px wide) ── */
+
+.menu.bases-toolbar-menu.bases-toolbar-filter-menu {
+	--bases-filter-menu-width: 500px;
+	--linen-bases-menu-pad: var(--size-4-3);
+}
+
+/*
+ * The header (Figma): the popover's title on the left and a This view /
+ * All views switch on the right. Obsidian lists the two scopes as
+ * collapsible sections, so the sections step aside (display: contents)
+ * and the page becomes a grid: both headings side by side in the first
+ * row as the switch's segments, and the open scope's filters below. An
+ * open scope is the switch's white segment; a closed one is grey and
+ * opens with a click, as the heading did.
+ *
+ * The title is Obsidian's own header (hidden on desktop), so it keeps
+ * Obsidian's wording and language; it's laid over the grid's empty first
+ * cell. The first row sticks, so a long list scrolls under it.
+ */
+.bases-toolbar-filter-menu .bases-filter-page {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	row-gap: var(--size-4-3);
+	align-items: start;
+}
+
+.bases-toolbar-filter-menu .bases-filter-page::before {
+	content: "";
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	grid-row: 1;
+	grid-column: 1 / -1;
+	height: var(--linen-bases-control);
+	background-color: var(--menu-background);
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section {
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- the partial support is for buttons and accessibility roles; these are plain divs */
+	display: contents;
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-content {
+	grid-column: 1 / -1;
+}
+
+/* The filters line up with the title, at the popover's padding */
+.bases-toolbar-filter-menu .bases-filter-page .bases-query-container {
+	padding: 0;
+}
+
+/* This view first, then All views (Figma), in the switch and below it; a closed scope leaves no row */
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section:nth-child(1) > .bases-toolbar-section-content {
+	order: 1;
+}
+
+/* With both scopes open, the code blocks' line between their filters */
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- All views comes first in the page, so only it can tell This view's filters that another list follows; a child test inside a small menu is cheap */
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section:nth-child(1):has(> .bases-toolbar-section-header:not(.is-collapsed)) + .bases-toolbar-section > .bases-toolbar-section-header:not(.is-collapsed) + .bases-toolbar-section-content {
+	padding-bottom: var(--size-4-3);
+	border-bottom: 1px solid var(--linen-code-block-border);
+}
+
+/* The switch: a grey track 30px tall, its segments 24px white pills 3px in */
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	grid-row: 1;
+	display: flex;
+	align-items: center;
+	height: var(--linen-bases-control);
+	padding: 3px;
+	border: none;
+	background-color: var(--linen-tab);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-weight: var(--font-medium);
+	cursor: pointer;
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section:nth-child(2) > .bases-toolbar-section-header {
+	grid-column: 2;
+	padding-inline-end: 0;
+	border-start-start-radius: var(--linen-round);
+	border-end-start-radius: var(--linen-round);
+	corner-shape: round;
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section:nth-child(1) > .bases-toolbar-section-header {
+	grid-column: 3;
+	padding-inline-start: 0;
+	border-start-end-radius: var(--linen-round);
+	border-end-end-radius: var(--linen-round);
+	corner-shape: round;
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header > span:not(.flair) {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding-inline: var(--size-4-3);
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	transition: background-color var(--linen-motion), color var(--linen-motion);
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header:hover > span:not(.flair) {
+	color: var(--text-normal);
+}
+
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header:not(.is-collapsed) > span:not(.flair) {
+	background-color: var(--linen-card);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--text-normal) 12%, transparent);
+	color: var(--text-normal);
+}
+
+.theme-dark .bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header:not(.is-collapsed) > span:not(.flair) {
+	background-color: var(--linen-tab-hover);
+}
+
+/* The switch has no arrows or counts (the Filter button already shows the count) */
+.bases-toolbar-filter-menu .bases-filter-page > .bases-toolbar-section > .bases-toolbar-section-header > :is(.collapse-icon, .flair) {
+	display: none;
+}
+
+/* The title, from Obsidian's header: over the first cell, 14px semibold */
+.menu.bases-toolbar-filter-menu > .bases-toolbar-menu-header {
+	display: flex;
+	position: absolute;
+	top: var(--linen-bases-menu-pad);
+	inset-inline-start: var(--linen-bases-menu-pad);
+	z-index: 3;
+	align-items: center;
+	height: var(--linen-bases-control);
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	pointer-events: none;
+}
+
+.menu.bases-toolbar-filter-menu > .bases-toolbar-menu-header > :not(.bases-toolbar-menu-header-title) {
+	display: none;
+}
+
+.menu.bases-toolbar-filter-menu .bases-toolbar-menu-header-title {
+	color: var(--text-normal);
+	font-size: 14px;
+	font-weight: var(--font-semibold);
+}
+
+/* Conditions 10px apart (Figma) */
+.bases-toolbar-menu .filter-group,
+.bases-toolbar-menu .filter-group-statements {
+	gap: 10px;
+}
+
+/*
+ * A condition is just its controls (Figma): no "where" / "and" before it,
+ * since the sentence above says how they combine. The drag handle waits
+ * in the margin until the row is hovered, and so does the advanced
+ * (formula) toggle; the remove button stays.
+ */
+.bases-toolbar-menu .filter-row {
+	position: relative;
+}
+
+.bases-toolbar-menu .filter-row > .conjunction {
+	display: none;
+}
+
+.bases-toolbar-menu .filter-row > .grip-handle {
+	position: absolute;
+	inset-inline-start: calc(-1 * var(--size-4-3));
+	margin: 0;
+	opacity: 0;
+	transition: opacity var(--linen-motion);
+}
+
+/* The advanced toggle takes no room until then, so the remove button sits right after the value */
+.bases-toolbar-menu .filter-row .filer-expression-mode-toggle {
+	display: none;
+}
+
+.bases-toolbar-menu .filter-row:hover > .grip-handle {
+	opacity: 1;
+}
+
+.bases-toolbar-menu .filter-row:is(:hover, :focus-within) > .filter-statement .filer-expression-mode-toggle {
+	display: flex;
+}
+
+.bases-toolbar-menu .filter-expression .filter-row-actions {
+	flex: 0 0 auto;
+	padding: 0;
+	margin-inline-start: 0;
+	height: var(--linen-bases-control);
+	align-items: center;
+}
+
+/* The property and operator have fixed widths (Figma: 112px, 118px); the value takes the rest, on one line */
+.bases-toolbar-menu .filter-row :is(.filter-statement, .filter-expression) {
+	min-width: 0;
+}
+
+.bases-toolbar-menu .filter-row .filter-property-select {
+	flex: 0 0 112px;
+	width: 112px;
+}
+
+.bases-toolbar-menu .filter-row .filter-operator {
+	flex: 0 0 118px;
+	width: 118px;
+	max-width: none;
+}
+
+.bases-toolbar-menu .filter-row .filter-rhs-container {
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+}
+
+/* The pill already pads the value: the field inside adds none */
+.bases-toolbar-menu .filter-rhs-container {
+	--metadata-input-padding: 0;
+}
+
+.bases-toolbar-menu .filter-rhs-container .metadata-input-longtext {
+	padding-inline: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* The count beside a section's heading: a small round flair */
+.bases-toolbar-menu .bases-toolbar-section-header .flair {
+	border-radius: var(--linen-round);
+}
+
+/* A filter's value: a grey field like the selects */
+.bases-toolbar-menu .filter-rhs-container {
+	min-height: var(--linen-bases-control);
+	padding-inline: 10px var(--size-4-2);
+	border-radius: var(--linen-bases-control-radius);
+	corner-shape: round;
+	background-color: var(--linen-tab);
+}
+
+/*
+ * Every select's arrow is a single chevron pointing down (Figma), not
+ * Obsidian's up-and-down pair: the comboboxes' icon is swapped for a
+ * masked one, and the native selects' background arrow for the same shape
+ */
+.bases-toolbar-menu .combobox-button-chevron svg {
+	display: none;
+}
+
+.bases-toolbar-menu .combobox-button-chevron::before {
+	content: "";
+	width: var(--icon-xs);
+	height: var(--icon-xs);
+	background-color: var(--text-muted);
+
+	/* stylelint-disable-next-line plugin/no-unsupported-browser-features -- mask is unprefixed in Chromium 120+ */
+	mask: var(--linen-bases-chevron) center / contain no-repeat;
+}
+
+.bases-toolbar-menu .filter-group-header select.dropdown {
+	padding-inline-end: calc(10px + var(--icon-xs) + var(--size-2-3));
+	background-image: var(--linen-bases-chevron-muted);
+	background-position: right 10px center;
+	background-size: var(--icon-xs);
+	background-blend-mode: normal;
+}
+
+/* A group of filters inside the filter: a light grey box with the code blocks' line */
+.bases-toolbar-menu .filter-row > .filter-group {
+	padding: 10px;
+	border: 1px solid var(--linen-code-block-border);
+	border-radius: var(--linen-pill-radius);
+	corner-shape: round;
+	background-color: var(--linen-code-block-bg);
+}
+
+/* In dark mode the group's grey is close to the selects' own, so inside a group they're a step lighter */
+.theme-dark .bases-toolbar-menu .filter-row > .filter-group {
+	--linen-tab: #303030;
+	--linen-tab-hover: #383838;
+}
+
+/* "where", "and"…: muted */
+.bases-toolbar-menu .filter-row > .conjunction {
+	color: var(--text-muted);
+}
+
+/* The small icon buttons (remove, advanced): 26px, the small buttons' corners */
+.bases-toolbar-menu :is(.filter-row-actions, .filter-group-header-actions, .base-toolbar-sort-item, .base-toolbar-groupby-item) .clickable-icon {
+	width: 26px;
+	height: 26px;
+	justify-content: center;
+	border-radius: var(--linen-button-radius-small);
+}
+
+/* Add sort, Add filter…: muted round rows */
+.bases-toolbar-menu :is(.bases-toolbar-menu-action, .filter-group-actions .text-icon-button) {
+	min-height: var(--linen-menu-row);
+	padding-inline: 10px;
+	border-radius: var(--linen-round);
+	corner-shape: round;
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.bases-toolbar-menu :is(.bases-toolbar-menu-action, .filter-group-actions .text-icon-button):hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+/* ── Embedded bases ─────────────────────────────────────────────────────── */
+
+/*
+ * A base embedded in a note: the table card's line and corners, so it
+ * matches the base open in its own tab
+ */
+.workspace-leaf-content[data-type="markdown"] {
+	--bases-embed-border-color: var(--linen-embed-border);
+
+	/* Obsidian draws the corners with --bases-embed-radius (its --bases-embed-border-radius is unused) */
+	--bases-embed-radius: var(--linen-bases-table-radius);
+}
