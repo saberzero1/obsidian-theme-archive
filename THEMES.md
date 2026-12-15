@@ -575,7 +575,7 @@
 | [Hanko](themes/hanko) | [mdoroszewski/obsidian-hanko](https://github.com/mdoroszewski/obsidian-hanko) | 5 | 1.1.2 | listed | [view](themes/hanko/screenshot.png) |
 | [Happy Coding](themes/happy-coding) | [oneprogramador/ObsidianCodingTheme](https://github.com/oneprogramador/ObsidianCodingTheme) | 1 | 1.0.0 | listed | [view](themes/happy-coding/screenshot.png) |
 | [Harbor-dark](themes/harbor-dark) | [lucciano-re/Harbor-dark](https://github.com/lucciano-re/Harbor-dark) | 1 | 0.0.0 | listed | [view](themes/harbor-dark/screenshot.png) |
-| [Harmonic](themes/harmonic) | [thiews/Obsidian-Harmonic](https://github.com/thiews/Obsidian-Harmonic) | 46 | legacy-20220417 | listed | [view](themes/harmonic/screenshot.png) |
+| [Harmonic](themes/harmonic) | [thiews/Obsidian-Harmonic](https://github.com/thiews/Obsidian-Harmonic) | 46 | legacy-20220417 | listed, repo gone | [view](themes/harmonic/screenshot.png) |
 | [Harvest](themes/harvest) | [raccoon-overlord-dev/obsidian-harvest-theme](https://github.com/raccoon-overlord-dev/obsidian-harvest-theme) | 2 | 1.0.1 | listed | [view](themes/harvest/screenshot.png) |
 | [Haze Note](themes/haze-note) | [jiongn/haze-note-obsidian-theme](https://github.com/jiongn/haze-note-obsidian-theme) | 15 | 0.1.31 | delisted | [view](themes/haze-note/screenshot.png) |
 | [HearthCode](themes/hearthcode) | [hearth-code/hearthcode-obsidian](https://github.com/hearth-code/hearthcode-obsidian) | 16 | 3.7.7 | listed | [view](themes/hearthcode/screenshot.png) |
