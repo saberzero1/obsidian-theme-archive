@@ -416,7 +416,7 @@
 | [Dracula Plus](themes/dracula-plus) | [saket61195/Dracula_obsidian_theme](https://github.com/saket61195/Dracula_obsidian_theme) | 21 | 1.4.3 | delisted | [view](themes/dracula-plus/screenshot.png) |
 | [Dracula Slim](themes/dracula-slim) | [blackwew/Dracula-Slim](https://github.com/blackwew/Dracula-Slim) | 3 | 0.0.0 | listed | [view](themes/dracula-slim/screenshot.png) |
 | [DrosmazTheme](themes/drosmaztheme) | [drosmaz/DrosmazTheme](https://github.com/drosmaz/DrosmazTheme) | 2 | 1.14.4 | listed | [view](themes/drosmaztheme/screenshot.png) |
-| [Duality](themes/duality) | [cascadethemes/Duality](https://github.com/cascadethemes/Duality) | 2 | 1.1.0 | delisted | [view](themes/duality/screenshot.png) |
+| [Duality](themes/duality) | [cascadethemes/Duality](https://github.com/cascadethemes/Duality) | 2 | 1.1.0 | delisted, repo gone | [view](themes/duality/screenshot.png) |
 | [Dune](themes/dune) | [jopp-gh/Obsidian-Dune84](https://github.com/jopp-gh/Obsidian-Dune84) | 110 | 2.6.85 | listed | [view](themes/dune/screenshot.jpg) |
 | [Dunite](themes/dunite) | [ch0live/dunite](https://github.com/ch0live/dunite) | 1 | 1.0.0 | listed | [view](themes/dunite/screenshot.png) |
 | [Duotone](themes/duotone) | [nekoshift777i/obsidian-duotone](https://github.com/nekoshift777i/obsidian-duotone) | 2 | 1.0.1 | listed | [view](themes/duotone/screenshot.png) |
