@@ -6,7 +6,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/faceless-hud"><img src="../themes/faceless-hud/screenshot.png" alt="Faceless HUD" width="100%" loading="lazy"></a><br><a href="../themes/faceless-hud"><b>Faceless HUD</b></a></td>
 <td width="33%" valign="top"><a href="../themes/factory"><img src="../themes/factory/screenshot.png" alt="Factory" width="100%" loading="lazy"></a><br><a href="../themes/factory"><b>Factory</b></a></td>
-<td width="33%" valign="top"><a href="../themes/factorybetter"><img src="../themes/factorybetter/screenshot.webp" alt="FactoryBetter" width="100%" loading="lazy"></a><br><a href="../themes/factorybetter"><b>FactoryBetter</b></a></td>
+<td width="33%" valign="top"><a href="../themes/factorybetter"><img src="../themes/factorybetter/screenshot.png" alt="FactoryBetter" width="100%" loading="lazy"></a><br><a href="../themes/factorybetter"><b>FactoryBetter</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/faded"><img src="../themes/faded/screenshot.png" alt="Faded" width="100%" loading="lazy"></a><br><a href="../themes/faded"><b>Faded</b></a></td>

@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/linen"><img src="../themes/linen/screenshot.webp" alt="Linen" width="100%" loading="lazy"></a><br><a href="../themes/linen"><b>Linen</b></a></td>
-<td width="33%" valign="top"><a href="../themes/linendarker"><img src="../themes/linendarker/screenshot.webp" alt="LinenDarker" width="100%" loading="lazy"></a><br><a href="../themes/linendarker"><b>LinenDarker</b></a></td>
+<td width="33%" valign="top"><a href="../themes/linendarker"><img src="../themes/linendarker/screenshot.png" alt="LinenDarker" width="100%" loading="lazy"></a><br><a href="../themes/linendarker"><b>LinenDarker</b></a></td>
 <td width="33%" valign="top"><a href="../themes/liquid"><img src="../themes/liquid/screenshot.png" alt="Liquid" width="100%" loading="lazy"></a><br><a href="../themes/liquid"><b>Liquid</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
