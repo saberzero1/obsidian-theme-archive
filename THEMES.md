@@ -33,7 +33,7 @@
 | [Aino](themes/aino) | [quanru/aino-obsidian-theme](https://github.com/quanru/aino-obsidian-theme) | 15 | 1.0.14 | listed | [view](themes/aino/screenshot.png) |
 | [Aion](themes/aion) | [sltsh/aion](https://github.com/sltsh/aion) | 13 | 1.3.1 | listed | [view](themes/aion/screenshot.png) |
 | [Air](themes/air) | [punkyard/obsidian-theme-air](https://github.com/punkyard/obsidian-theme-air) | 8 | 0.2.1 | listed | [view](themes/air/screenshot.png) |
-| [AK Sky Breeze](themes/ak-sky-breeze) | [alokinkal/AK-Sky-Breeze](https://github.com/alokinkal/AK-Sky-Breeze) | 2 | 1.0.0 | listed, repo gone | [view](themes/ak-sky-breeze/screenshot.png) |
+| [AK Sky Breeze](themes/ak-sky-breeze) | [alokinkal/AK-Sky-Breeze](https://github.com/alokinkal/AK-Sky-Breeze) | 2 | 1.0.0 | listed | [view](themes/ak-sky-breeze/screenshot.png) |
 | [Al Dente](themes/al-dente) | [chad-bennett/al-dente-obsidian-them](https://github.com/chad-bennett/al-dente-obsidian-them) | 4 | 0.0.0 | listed, repo gone | [view](themes/al-dente/screenshot.png) |
 | [Alchemy](themes/alchemy) | [kinmury/Alchemy](https://github.com/kinmury/Alchemy) | 2 | legacy-20220707 | delisted, repo gone | [view](themes/alchemy/screenshot.png) |
 | [Aletheum](themes/aletheum) | [aletheum-io/obsidian-aletheum-theme](https://github.com/aletheum-io/obsidian-aletheum-theme) | 0 | — | unlisted, repo gone |  |
