@@ -1290,7 +1290,7 @@
 | [VaultVale Hearthwood](themes/vaultvale-hearthwood) | [maxchoi528/vaultvale-theme](https://github.com/maxchoi528/vaultvale-theme) | 3 | 1.0.2 | listed | [view](themes/vaultvale-hearthwood/screenshot.png) |
 | [Vauxhall](themes/vauxhall) | [cyanvoxel/vauxhall-obsidian](https://github.com/cyanvoxel/vauxhall-obsidian) | 3 | 1.0.2 | listed | [view](themes/vauxhall/screenshot.png) |
 | [Vega](themes/vega) | [jvaclavovic/obsidian-vega-theme](https://github.com/jvaclavovic/obsidian-vega-theme) | 4 | 1.0.3 | delisted | [view](themes/vega/screenshot.png) |
-| [Vellum](themes/vellum) | [rohith-am/Obsidian-Vellum](https://github.com/rohith-am/Obsidian-Vellum) | 2 | 1.0.1 | listed | [view](themes/vellum/screenshot.jpg) |
+| [Vellum](themes/vellum) | [rohith-am/Obsidian-Vellum](https://github.com/rohith-am/Obsidian-Vellum) | 2 | 1.0.1 | listed, repo gone | [view](themes/vellum/screenshot.jpg) |
 | [Velocity](themes/velocity) | [gonzalo-d-sales/obsidian-velocity](https://github.com/gonzalo-d-sales/obsidian-velocity) | 36 | 2.2.1 | listed | [view](themes/velocity/screenshot.png) |
 | [Velvet Bloom](themes/velvet-bloom) | [johnbirxi/Velvet-Bloom](https://github.com/johnbirxi/Velvet-Bloom) | 0 | — | unlisted, repo gone |  |
 | [Velvet Ember](themes/velvet-ember) | [solverna/velvet-ember](https://github.com/solverna/velvet-ember) | 1 | 1.0.0 | unlisted | [view](themes/velvet-ember/screenshot.png) |
