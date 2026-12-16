@@ -966,7 +966,7 @@
 | [Paperglow](themes/paperglow) | [cloudy-liu/Paperglow-Theme](https://github.com/cloudy-liu/Paperglow-Theme) | 5 | 0.3.2 | listed | [view](themes/paperglow/screenshot.png) |
 | [PaperK](themes/paperk) | [miqueiasklippel/obsidian-theme-paperk](https://github.com/miqueiasklippel/obsidian-theme-paperk) | 1 | 1.0.0 | listed | [view](themes/paperk/screenshot.png) |
 | [Paperline](themes/paperline) | [candrapradipa/obsidian-paperline](https://github.com/candrapradipa/obsidian-paperline) | 1 | 1.0.0 | listed | [view](themes/paperline/screenshot.png) |
-| [Paperlive](themes/paperlive) | [hazenix/obsidian-paperlive-theme](https://github.com/hazenix/obsidian-paperlive-theme) | 8 | 0.1.7 | listed | [view](themes/paperlive/screenshot.png) |
+| [Paperlive](themes/paperlive) | [hazenix/obsidian-paperlive-theme](https://github.com/hazenix/obsidian-paperlive-theme) | 8 | 0.1.7 | delisted | [view](themes/paperlive/screenshot.png) |
 | [Papyrus Nox](themes/papyrus-nox) | [bkindler/papyrus-nox](https://github.com/bkindler/papyrus-nox) | 1 | 1.0.0 | listed | [view](themes/papyrus-nox/screenshot.png) |
 | [parfait](themes/parfait) | [incantatem2/Obsidian-parfait](https://github.com/incantatem2/Obsidian-parfait) | 2 | 1.0.1 | removed, repo gone |  |
 | [Pastel](themes/pastel) | [priyanshurnjn/Obsidian-Pastel](https://github.com/priyanshurnjn/Obsidian-Pastel) | 0 | — | unlisted, repo gone |  |
@@ -1191,7 +1191,7 @@
 | [Stillmark](themes/stillmark) | [yunforge/obsidian-theme-stillmark](https://github.com/yunforge/obsidian-theme-stillmark) | 2 | 1.1.0 | listed | [view](themes/stillmark/screenshot.png) |
 | [Stillwater](themes/stillwater) | [zolotarevalexandr/stillwater-obsidian-theme](https://github.com/zolotarevalexandr/stillwater-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/stillwater/screenshot.png) |
 | [Stoa](themes/stoa) | [victorgschneider/stoa-obsidian](https://github.com/victorgschneider/stoa-obsidian) | 1 | 2.1.0 | listed | [view](themes/stoa/screenshot.png) |
-| [Stormy Weather](themes/stormy-weather) | [davideriboli/Obsidian-Stormy-Weather](https://github.com/davideriboli/Obsidian-Stormy-Weather) | 1 | 1.0.0 | listed | [view](themes/stormy-weather/screenshot.webp) |
+| [Stormy Weather](themes/stormy-weather) | [davideriboli/Obsidian-Stormy-Weather](https://github.com/davideriboli/Obsidian-Stormy-Weather) | 1 | 1.0.0 | listed | [view](themes/stormy-weather/screenshot.png) |
 | [Storyboard Frames](themes/storyboard-frames) | [theluckystrike/notemods-theme-storyboard-frames](https://github.com/theluckystrike/notemods-theme-storyboard-frames) | 5 | 1.0.4 | delisted, repo gone | [view](themes/storyboard-frames/screenshot.jpg) |
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
 | [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |
