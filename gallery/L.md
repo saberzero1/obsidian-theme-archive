@@ -21,7 +21,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/latsidian"><img src="../themes/latsidian/screenshot.png" alt="Latsidian" width="100%" loading="lazy"></a><br><a href="../themes/latsidian"><b>Latsidian</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lattelogic"><img src="../themes/lattelogic/screenshot.png" alt="LatteLogic" width="100%" loading="lazy"></a><br><a href="../themes/lattelogic"><b>LatteLogic</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lavender-dimmed"><img src="../themes/lavender-dimmed/screenshot.webp" alt="Lavender Dimmed" width="100%" loading="lazy"></a><br><a href="../themes/lavender-dimmed"><b>Lavender Dimmed</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lavender-dimmed"><img src="../themes/lavender-dimmed/screenshot.png" alt="Lavender Dimmed" width="100%" loading="lazy"></a><br><a href="../themes/lavender-dimmed"><b>Lavender Dimmed</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lavender-mist"><img src="../themes/lavender-mist/screenshot.png" alt="Lavender-Mist" width="100%" loading="lazy"></a><br><a href="../themes/lavender-mist"><b>Lavender-Mist</b></a></td>
