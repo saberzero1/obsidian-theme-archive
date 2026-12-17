@@ -34,7 +34,7 @@
 <td width="33%" valign="top"><a href="../themes/pastello"><img src="../themes/pastello/screenshot.png" alt="Pastello" width="100%" loading="lazy"></a><br><a href="../themes/pastello"><b>Pastello</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/pelagic-glass"><img src="../themes/pelagic-glass/screenshot.webp" alt="Pelagic Glass" width="100%" loading="lazy"></a><br><a href="../themes/pelagic-glass"><b>Pelagic Glass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pelagic-glass"><img src="../themes/pelagic-glass/screenshot.png" alt="Pelagic Glass" width="100%" loading="lazy"></a><br><a href="../themes/pelagic-glass"><b>Pelagic Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pensea"><img src="../themes/pensea/screenshot.png" alt="Pensea" width="100%" loading="lazy"></a><br><a href="../themes/pensea"><b>Pensea</b></a></td>
 <td width="33%" valign="top"><a href="../themes/penumbra"><img src="../themes/penumbra/screenshot.png" alt="Penumbra" width="100%" loading="lazy"></a><br><a href="../themes/penumbra"><b>Penumbra</b></a></td>
 </tr>
