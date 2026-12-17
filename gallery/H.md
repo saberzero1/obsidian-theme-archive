@@ -59,11 +59,12 @@
 <td width="33%" valign="top"><a href="../themes/htb-hud"><img src="../themes/htb-hud/screenshot.png" alt="HTB HUD" width="100%" loading="lazy"></a><br><a href="../themes/htb-hud"><b>HTB HUD</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/hubbamax"><img src="../themes/hubbamax/screenshot.webp" alt="Hubbamax" width="100%" loading="lazy"></a><br><a href="../themes/hubbamax"><b>Hubbamax</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hulk"><img src="../themes/hulk/screenshot.png" alt="Hulk" width="100%" loading="lazy"></a><br><a href="../themes/hulk"><b>Hulk</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hydra-pressure"><img src="../themes/hydra-pressure/screenshot.png" alt="Hydra Pressure" width="100%" loading="lazy"></a><br><a href="../themes/hydra-pressure"><b>Hydra Pressure</b></a></td>
-<td width="33%" valign="top"><a href="../themes/hyo"><img src="../themes/hyo/screenshot.png" alt="Hyo" width="100%" loading="lazy"></a><br><a href="../themes/hyo"><b>Hyo</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/hyo"><img src="../themes/hyo/screenshot.png" alt="Hyo" width="100%" loading="lazy"></a><br><a href="../themes/hyo"><b>Hyo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hyperion"><img src="../themes/hyperion/screenshot.png" alt="Hyperion" width="100%" loading="lazy"></a><br><a href="../themes/hyperion"><b>Hyperion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hyperspace"><img src="../themes/hyperspace/screenshot.png" alt="Hyperspace" width="100%" loading="lazy"></a><br><a href="../themes/hyperspace"><b>Hyperspace</b></a> <sub>(no longer listed)</sub></td>
 </tr>
