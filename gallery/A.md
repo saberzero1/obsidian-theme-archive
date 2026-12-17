@@ -31,7 +31,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/adwaita-notes"><img src="../themes/adwaita-notes/screenshot.png" alt="Adwaita Notes" width="100%" loading="lazy"></a><br><a href="../themes/adwaita-notes"><b>Adwaita Notes</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aera"><img src="../themes/aera/screenshot.png" alt="Aera" width="100%" loading="lazy"></a><br><a href="../themes/aera"><b>Aera</b></a></td>
-<td width="33%" valign="top"><a href="../themes/aero-landscape"><img src="../themes/aero-landscape/screenshot.webp" alt="Aero Landscape" width="100%" loading="lazy"></a><br><a href="../themes/aero-landscape"><b>Aero Landscape</b></a></td>
+<td width="33%" valign="top"><a href="../themes/aero-landscape"><img src="../themes/aero-landscape/screenshot.png" alt="Aero Landscape" width="100%" loading="lazy"></a><br><a href="../themes/aero-landscape"><b>Aero Landscape</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/aero-sea"><img src="../themes/aero-sea/screenshot.png" alt="Aero Sea" width="100%" loading="lazy"></a><br><a href="../themes/aero-sea"><b>Aero Sea</b></a></td>

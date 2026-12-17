@@ -23,7 +23,7 @@
 | [Adwaita Modern](themes/adwaita-modern) | [mogpduck/obsidian-Adwaita](https://github.com/mogpduck/obsidian-Adwaita) | 2 | 1.0.1 | listed | [view](themes/adwaita-modern/screenshot.png) |
 | [Adwaita Notes](themes/adwaita-notes) | [paolo-santucci/obsidian-adwaita-notes](https://github.com/paolo-santucci/obsidian-adwaita-notes) | 7 | 1.0.6 | listed | [view](themes/adwaita-notes/screenshot.png) |
 | [Aera](themes/aera) | [def-peter/obsidian-aera-theme](https://github.com/def-peter/obsidian-aera-theme) | 8 | 1.0.6 | listed | [view](themes/aera/screenshot.png) |
-| [Aero Landscape](themes/aero-landscape) | [rockchewer/aero-landscape-obsidian](https://github.com/rockchewer/aero-landscape-obsidian) | 1 | 1.0.0 | listed | [view](themes/aero-landscape/screenshot.webp) |
+| [Aero Landscape](themes/aero-landscape) | [rockchewer/aero-landscape-obsidian](https://github.com/rockchewer/aero-landscape-obsidian) | 1 | 1.0.0 | listed | [view](themes/aero-landscape/screenshot.png) |
 | [Aero Sea](themes/aero-sea) | [rockchewer/aero-sea-obsidian](https://github.com/rockchewer/aero-sea-obsidian) | 5 | 1.0.4 | listed | [view](themes/aero-sea/screenshot.png) |
 | [Aether Core](themes/aether-core) | [cosmicseafox/Aether-Core](https://github.com/cosmicseafox/Aether-Core) | 1 | 1.0.0 | listed | [view](themes/aether-core/screenshot.png) |
 | [Aether Works](themes/aether-works) | [anthonyfitzpatrick/obsidian-theme-aether-works](https://github.com/anthonyfitzpatrick/obsidian-theme-aether-works) | 4 | 1.0.0 | listed | [view](themes/aether-works/screenshot.png) |
