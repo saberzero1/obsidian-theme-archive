@@ -15,7 +15,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ecu-slate"><img src="../themes/ecu-slate/screenshot.png" alt="Ecu Slate" width="100%" loading="lazy"></a><br><a href="../themes/ecu-slate"><b>Ecu Slate</b></a></td>
-<td width="33%" valign="top"><a href="../themes/eduba-note"><img src="../themes/eduba-note/screenshot.webp" alt="Eduba Note" width="100%" loading="lazy"></a><br><a href="../themes/eduba-note"><b>Eduba Note</b></a></td>
+<td width="33%" valign="top"><a href="../themes/eduba-note"><img src="../themes/eduba-note/screenshot.png" alt="Eduba Note" width="100%" loading="lazy"></a><br><a href="../themes/eduba-note"><b>Eduba Note</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ef-maris-dark"><img src="../themes/ef-maris-dark/screenshot.png" alt="Ef Maris Dark" width="100%" loading="lazy"></a><br><a href="../themes/ef-maris-dark"><b>Ef Maris Dark</b></a></td>
 </tr>
 <tr>
