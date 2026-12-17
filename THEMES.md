@@ -935,7 +935,7 @@
 | [OnePage](themes/onepage) | [ivaneye/OnePage](https://github.com/ivaneye/OnePage) | 21 | 2.4.0 | listed | [view](themes/onepage/screenshot.png) |
 | [Ono Sendai](themes/ono-sendai) | [cannibalox/ono-sendai_obsdn](https://github.com/cannibalox/ono-sendai_obsdn) | 18 | v202009250100 | listed | [view](themes/ono-sendai/screenshot.png) |
 | [Oozy](themes/oozy) | [zaklezaja/obsidian-oozy](https://github.com/zaklezaja/obsidian-oozy) | 1 | 1.0.0 | delisted, repo gone |  |
-| [Opal](themes/opal) | [cyriusweng/opal-theme](https://github.com/cyriusweng/opal-theme) | 4 | 2.1.3 | listed | [view](themes/opal/screenshot.png) |
+| [Opal](themes/opal) | [cyriusweng/opal-theme](https://github.com/cyriusweng/opal-theme) | 4 | 2.1.3 | listed, repo gone | [view](themes/opal/screenshot.png) |
 | [OpenCode](themes/opencode) | [nxxxsooo/obsidian-opencode-theme](https://github.com/nxxxsooo/obsidian-opencode-theme) | 4 | 1.3.0 | unlisted | [view](themes/opencode/screenshot.png) |
 | [Opendian](themes/opendian) | [elijah7x/theme-opendian](https://github.com/elijah7x/theme-opendian) | 27 | 2.0.1 | listed | [view](themes/opendian/screenshot.png) |
 | [Optimal](themes/optimal) | [nunomotaricardo/obsidian-optimal-theme](https://github.com/nunomotaricardo/obsidian-optimal-theme) | 1 | 1.0.0 | listed | [view](themes/optimal/screenshot.png) |
