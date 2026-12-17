@@ -146,7 +146,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/monospace-dark"><img src="../themes/monospace-dark/screenshot.png" alt="Monospace Dark" width="100%" loading="lazy"></a><br><a href="../themes/monospace-dark"><b>Monospace Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/moonlight"><img src="../themes/moonlight/screenshot.png" alt="Moonlight" width="100%" loading="lazy"></a><br><a href="../themes/moonlight"><b>Moonlight</b></a></td>
-<td width="33%" valign="top"><a href="../themes/moonlit"><img src="../themes/moonlit/screenshot.webp" alt="Moonlit" width="100%" loading="lazy"></a><br><a href="../themes/moonlit"><b>Moonlit</b></a></td>
+<td width="33%" valign="top"><a href="../themes/moonlit"><img src="../themes/moonlit/screenshot.png" alt="Moonlit" width="100%" loading="lazy"></a><br><a href="../themes/moonlit"><b>Moonlit</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/moonpetal"><img src="../themes/moonpetal/screenshot.webp" alt="Moonpetal" width="100%" loading="lazy"></a><br><a href="../themes/moonpetal"><b>Moonpetal</b></a></td>
