@@ -16,7 +16,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/vauxhall"><img src="../themes/vauxhall/screenshot.png" alt="Vauxhall" width="100%" loading="lazy"></a><br><a href="../themes/vauxhall"><b>Vauxhall</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vega"><img src="../themes/vega/screenshot.png" alt="Vega" width="100%" loading="lazy"></a><br><a href="../themes/vega"><b>Vega</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/veil"><img src="../themes/veil/screenshot.webp" alt="Veil" width="100%" loading="lazy"></a><br><a href="../themes/veil"><b>Veil</b></a></td>
+<td width="33%" valign="top"><a href="../themes/veil"><img src="../themes/veil/screenshot.png" alt="Veil" width="100%" loading="lazy"></a><br><a href="../themes/veil"><b>Veil</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vellum"><img src="../themes/vellum/screenshot.jpg" alt="Vellum" width="100%" loading="lazy"></a><br><a href="../themes/vellum"><b>Vellum</b></a></td>
