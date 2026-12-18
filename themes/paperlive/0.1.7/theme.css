@@ -194,8 +194,32 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 }
 
 /* 与 Typora 同宽的正文栏。保留 Obsidian 的可读行宽开关和用户字号。 */
+/* Chromium 在 macOS 上为 16px 的苹方汉字分配约 16.32px。
+   只校正本机苹方的中文字符，避免收紧英文、代码或其他系统的字体。 */
+@font-face {
+  font-family: "Paperlive PingFang";
+  src: local("PingFangSC-Regular");
+  font-weight: 400;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF60;
+  size-adjust: 98.04%;
+}
+
+@font-face {
+  font-family: "Paperlive PingFang";
+  src: local("PingFangSC-Semibold");
+  font-weight: 700;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF60;
+  size-adjust: 98.04%;
+}
+
+@font-face {
+  font-family: "Paperlive Arrows";
+  src: local("STSongti-SC-Regular"), local("Songti SC Regular");
+  unicode-range: U+2190-2193;
+}
+
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
-  --font-text: "Paperlive Open Sans", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-text: "Paperlive Arrows", "Paperlive Open Sans", "Helvetica Neue", "Paperlive PingFang", "PingFang SC", "Microsoft YaHei", sans-serif;
   --text-normal: var(--paperlive-ink);
   --link-color: var(--paperlive-link);
   --link-external-color: var(--paperlive-link);
@@ -224,6 +248,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   --hr-color: var(--paperlive-rule);
   --heading-spacing: var(--font-text-size);
   --p-spacing: 0.8em;
+  --paperlive-item-spacing: 0.5rem;
+  --paperlive-table-spacing: 1.125em;
   --paperlive-math-scale: 1.12em;
   --list-spacing: 0;
   --list-marker-color: var(--paperlive-ink);
@@ -240,6 +266,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   --table-row-alt-background-hover: transparent;
   --table-column-alt-background: transparent;
   --code-background: var(--paperlive-code);
+  --font-monospace: "Lucida Console", Consolas, "Courier", "Paperlive PingFang", monospace;
   --code-normal: var(--paperlive-ink);
   --code-size: 0.9em;
   --code-radius: 3px;
@@ -248,6 +275,19 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   font-family: var(--font-text);
   color: var(--text-normal);
   -webkit-font-smoothing: antialiased;
+}
+
+/* macOS 上 Typora 把正文行框向下取整，例如 16px 字号的 1.6 倍行高为 25px。
+   只处理正文和表格，保留标题的独立行高及用户字号。 */
+@supports (line-height: round(down, 1.6em, 1px)) {
+  .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.is-live-preview) {
+    --table-line-height: round(down, 1.6em, 1px);
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview > .cm-editor > .cm-scroller,
+  .markdown-preview-view.markdown-rendered {
+    line-height: round(down, calc(var(--line-height-normal) * 1em), 1px);
+  }
 }
 
 @media (min-width: 1400px) {
@@ -265,7 +305,8 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 }
 
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.is-live-preview) .link-favicon {
-  display: var(--paperlive-favicon-display, none);
+  /* Link Favicons 在图片上写入了行内 display。保留正文图标的手动开关。 */
+  display: var(--paperlive-favicon-display, none) !important;
 }
 
 .markdown-rendered blockquote :is(h1, h2, h3, h4, h5, h6, th),
@@ -292,8 +333,17 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 }
 
 .markdown-rendered :is(h1, h2),
-.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .typora-quote-heading-1, .typora-quote-heading-2) {
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.HyperMD-header-1, .HyperMD-header-2) {
   border-bottom: 1px solid var(--paperlive-separator);
+}
+
+/* 引用内标题的横线对齐正文，避免盖住左边的引用竖线。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.typora-quote-heading-1, .typora-quote-heading-2)::after {
+  content: "";
+  position: absolute;
+  inset: auto 15px 0 calc(15px + var(--blockquote-border-thickness));
+  border-bottom: 1px solid var(--paperlive-separator);
+  pointer-events: none;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header {
@@ -317,8 +367,14 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-block: 0;
 }
 
-.markdown-rendered li:has(> p) + li {
-  margin-top: 0.45em;
+.markdown-rendered li + li {
+  margin-top: var(--paperlive-item-spacing);
+}
+
+/* 紧相邻的条目也有间距。带空行的列表用编辑器中的分隔控件留白，避免叠加。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line + .cm-line.HyperMD-list-line:not(.HyperMD-list-line-nobullet),
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.typora-quote-list-marker) + .cm-line:has(.typora-quote-list-marker) {
+  padding-top: var(--paperlive-item-spacing);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-formatting-list-ul .list-bullet {
@@ -356,6 +412,22 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 .markdown-rendered blockquote {
   margin-block: var(--p-spacing);
   padding-inline: 15px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  padding-inline-end: 15px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-quote, .paperlive-quoted-formula) :is(.math, mjx-container),
+.markdown-rendered blockquote :is(.math, mjx-container) {
+  color: var(--blockquote-color);
+}
+
+/* 原生 $…$ 与配套插件的反斜杠公式用同一比例，避免对插件内的 MathJax 重复放大。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line mjx-container:not([display="true"], .paperlive-math *),
+.markdown-rendered .math-inline mjx-container:not(.paperlive-math *) {
+  font-size: var(--paperlive-math-scale, 1em) !important;
+  line-height: 1;
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote .cm-formatting-quote {
@@ -418,7 +490,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
 .markdown-preview-view .el-table {
   overflow-x: auto;
-  margin-block: 1.125em;
+  margin-block: var(--paperlive-table-spacing);
 }
 
 .markdown-preview-view .el-table > table {
@@ -433,6 +505,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock) .cm-inline-code:not(.cm-formatting) {
   padding: 0 2px;
+  line-height: 1.6;
 }
 
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) code,
@@ -453,11 +526,47 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 }
 
 .markdown-rendered pre > code {
+  display: block;
+  padding-inline: 8px;
   font-size: inherit;
 }
 
+/* Typora 使用代码字号的 1.6 倍行高，文本起点包含编辑器内边距。
+   普通代码仍用原生 CM 行，保留光标、语言切换和复制操作。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock {
+  --paperlive-fence-height: min(7px, 0.4em);
+  line-height: 1.6;
+}
+
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
-  padding-inline: 5px;
+  padding-inline: 12px;
+}
+
+/* 上下键按半个字符的高度寻找下一行。非活动围栏要比这段距离短，
+   否则上下移动可能只在一个方向停到隐藏的反引号上。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.HyperMD-codeblock-begin, .HyperMD-codeblock-end):not(.cm-active, .HyperMD-list-line, .HyperMD-quote) {
+  height: var(--paperlive-fence-height);
+  min-height: 0;
+  line-height: var(--paperlive-fence-height);
+}
+
+/* 把剩余留白算到可编辑行里，维持代码框上下内边距与边框共 16px。 */
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-begin:not(.HyperMD-list-line, .HyperMD-quote) + .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-end) {
+  padding-bottom: calc(9px - var(--paperlive-fence-height));
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin, .HyperMD-list-line, .HyperMD-quote):has(+ .HyperMD-codeblock-end) {
+  padding-top: calc(7px - var(--paperlive-fence-height));
+}
+
+/* 编辑围栏行时恢复完整字号和行高。代码正文保留原生高亮和光标落点。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:is(.HyperMD-codeblock-begin, .HyperMD-codeblock-end):not(.cm-active, .HyperMD-list-line, .HyperMD-quote) :is(.cm-formatting-code-block, .cm-hmd-codeblock) {
+  color: transparent;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview :is(.paperlive-paragraph-break, .paperlive-block-space):has(+ .HyperMD-codeblock-begin),
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-end + :is(.paperlive-paragraph-break, .paperlive-block-space) {
+  height: 15px;
 }
 
 /* 单独占一段的图片居中，不干预内嵌图标和带文字的图片行。 */
@@ -477,6 +586,41 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
 .markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line:not(.cm-active) {
   text-align: center;
+}
+
+/* 引用行有悬挂缩进。整行居中会让编辑器把标记前的空白也计入缩进，
+   重新打开笔记时图片会缩到半宽。只在引用的内容区里居中图片。 */
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line.HyperMD-quote:not(.cm-active) {
+  text-align: start;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line.HyperMD-quote:not(.cm-active) .image-embed {
+  display: inline-block;
+  width: 100%;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line.HyperMD-quote:not(.cm-active) .image-wrapper {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line.HyperMD-quote:not(.cm-active) .image-wrapper img:not([width], [height]) {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+/* Typora 给独占段落的图片左右分别留 2px、4px 的透明边，包含在可用宽度内。
+   指定尺寸的嵌入、行内图标和编辑器定位用的空白图保持原大小。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content > .image-embed > .image-wrapper > img:not([width], [height]),
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line:not(.cm-active) .image-wrapper > img:not([width], [height]),
+.markdown-source-view.mod-cm6.is-live-preview .paperlive-local-image > img:not([width], [height]),
+.markdown-rendered :is(img.paperlive-standalone-image, .paperlive-standalone-image img):not([width], [height]) {
+  box-sizing: border-box;
+  border-left: 2px solid transparent;
+  border-right: 4px solid transparent;
 }
 
 /* Obsidian 的 callout 继续使用各自的图标、折叠状态与配色。 */
