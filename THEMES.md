@@ -110,7 +110,7 @@
 | [Base2Tone](themes/base2tone) | [deathau/Base2Tone-For-Obsidian.md](https://github.com/deathau/Base2Tone-For-Obsidian.md) | 4 | 0.0.0 | listed | [view](themes/base2tone/screenshot.gif) |
 | [Baseline](themes/baseline) | [svnaxis/obsidian-baseline](https://github.com/svnaxis/obsidian-baseline) | 63 | 4.1.2 | listed | [view](themes/baseline/screenshot.png) |
 | [Baseline Chad](themes/baseline-chad) | [baichuu/obsidian-baseline-chad](https://github.com/baichuu/obsidian-baseline-chad) | 0 | — | unlisted, repo gone |  |
-| [Bauhaus](themes/bauhaus) | [mr8lu/obsidian-bauhaus](https://github.com/mr8lu/obsidian-bauhaus) | 2 | 1.0.1 | unlisted, repo gone | [view](themes/bauhaus/screenshot.png) |
+| [Bauhaus](themes/bauhaus) | [mr8lu/obsidian-bauhaus](https://github.com/mr8lu/obsidian-bauhaus) | 2 | 1.0.1 | unlisted | [view](themes/bauhaus/screenshot.png) |
 | [Bear Style](themes/bear-style) | [cherishh/obsidian-bear-style](https://github.com/cherishh/obsidian-bear-style) | 7 | 1.2.1 | listed | [view](themes/bear-style/screenshot.png) |
 | [Bee](themes/bee) | [nachitoe/Bee-Obsidian-Theme](https://github.com/nachitoe/Bee-Obsidian-Theme) | 13 | 1.0.7 | listed | [view](themes/bee/screenshot.png) |
 | [Behave dark](themes/behave-dark) | [chrismettal/Obsidian-Behave-dark](https://github.com/chrismettal/Obsidian-Behave-dark) | 10 | 1.0.4 | listed | [view](themes/behave-dark/screenshot.png) |
@@ -450,7 +450,7 @@
 | [EMRALD](themes/emrald) | [admiral9k/emrald-obsidian-theme](https://github.com/admiral9k/emrald-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/emrald/screenshot.png) |
 | [Enchanted](themes/enchanted) | [enchantedcoloring/obsidian](https://github.com/enchantedcoloring/obsidian) | 7 | 1.0.8 | listed | [view](themes/enchanted/screenshot.jpg) |
 | [Encore](themes/encore) | [carbonateb/obsidian-encore-theme](https://github.com/carbonateb/obsidian-encore-theme) | 58 | 2.13.1 | listed | [view](themes/encore/screenshot.png) |
-| [EncorePpuccin](themes/encoreppuccin) | [jaskaran-sethy/obsidian-encoreppuccin](https://github.com/jaskaran-sethy/obsidian-encoreppuccin) | 2 | 1.0.1 | listed, repo gone | [view](themes/encoreppuccin/screenshot.png) |
+| [EncorePpuccin](themes/encoreppuccin) | [jaskaran-sethy/obsidian-encoreppuccin](https://github.com/jaskaran-sethy/obsidian-encoreppuccin) | 2 | 1.0.1 | listed | [view](themes/encoreppuccin/screenshot.png) |
 | [Energetic Matcha](themes/energetic-matcha) | [ramenofficialgovpatsy/Energetic-Matcha](https://github.com/ramenofficialgovpatsy/Energetic-Matcha) | 2 | 1.0.0 | listed | [view](themes/energetic-matcha/screenshot.png) |
 | [Engineering](themes/engineering) | [cosmicseafox/Engineering](https://github.com/cosmicseafox/Engineering) | 2 | 1.0.1 | listed | [view](themes/engineering/screenshot.png) |
 | [Engineering Notebook](themes/engineering-notebook) | [theluckystrike/notemods-theme-engineering-notebook](https://github.com/theluckystrike/notemods-theme-engineering-notebook) | 4 | 1.0.3 | delisted, repo gone | [view](themes/engineering-notebook/screenshot.jpg) |
@@ -480,7 +480,7 @@
 | [Faded](themes/faded) | [joshkasap/Obsidian-Faded-Theme](https://github.com/joshkasap/Obsidian-Faded-Theme) | 28 | 2.0.29 | listed | [view](themes/faded/screenshot.png) |
 | [Fallout](themes/fallout) | [leolloydc/obsidian-fallout-theme](https://github.com/leolloydc/obsidian-fallout-theme) | 1 | 0.1.0 | listed | [view](themes/fallout/screenshot.png) |
 | [Fancy-a-Story](themes/fancy-a-story) | [elsatam/obsidian-fancy-a-story](https://github.com/elsatam/obsidian-fancy-a-story) | 73 | 2.7.4 | listed | [view](themes/fancy-a-story/screenshot.png) |
-| [Fantasy](themes/fantasy) | [especialkim/obsidian-theme-fantasy](https://github.com/especialkim/obsidian-theme-fantasy) | 3 | 1.0.2 | listed, repo gone | [view](themes/fantasy/screenshot.png) |
+| [Fantasy](themes/fantasy) | [especialkim/obsidian-theme-fantasy](https://github.com/especialkim/obsidian-theme-fantasy) | 3 | 1.0.2 | listed | [view](themes/fantasy/screenshot.png) |
 | [FastPpuccin](themes/fastppuccin) | [lostviking09/obsidian-fastppuccin](https://github.com/lostviking09/obsidian-fastppuccin) | 7 | 1.1.4 | listed | [view](themes/fastppuccin/screenshot.png) |
 | [Feather](themes/feather) | [zfmohammed/obsidian-feather](https://github.com/zfmohammed/obsidian-feather) | 2 | 0.1.0 | delisted | [view](themes/feather/screenshot.png) |
 | [Finding Aid](themes/finding-aid) | [theluckystrike/notemods-theme-finding-aid](https://github.com/theluckystrike/notemods-theme-finding-aid) | 5 | 1.0.4 | delisted, repo gone | [view](themes/finding-aid/screenshot.jpg) |
@@ -502,7 +502,7 @@
 | [Focal](themes/focal) | [fourth-form/focal](https://github.com/fourth-form/focal) | 1 | 1.1.1 | delisted, repo gone |  |
 | [Focus](themes/focus) | [mprojectscode/obsidian-focus-theme](https://github.com/mprojectscode/obsidian-focus-theme) | 10 | 0.1.8 | listed | [view](themes/focus/screenshot.png) |
 | [Foggy Sage Glass](themes/foggy-sage-glass) | [vis-halv/foggy_sage_glass-obsidian](https://github.com/vis-halv/foggy_sage_glass-obsidian) | 2 | 1.1.0 | listed | [view](themes/foggy-sage-glass/screenshot.png) |
-| [Fokus](themes/fokus) | [ike-v/obsidian-fokus](https://github.com/ike-v/obsidian-fokus) | 46 | 1.10.14 | listed, repo gone | [view](themes/fokus/screenshot.png) |
+| [Fokus](themes/fokus) | [ike-v/obsidian-fokus](https://github.com/ike-v/obsidian-fokus) | 46 | 1.10.14 | listed | [view](themes/fokus/screenshot.png) |
 | [Folio](themes/folio) | [elijah7x/theme-folio](https://github.com/elijah7x/theme-folio) | 44 | 3.5.8 | listed | [view](themes/folio/screenshot.png) |
 | [Folio and Rag](themes/folio-and-rag) | [misterg3079/Folio-Rag-Obsidian-Theme](https://github.com/misterg3079/Folio-Rag-Obsidian-Theme) | 2 | 1.1.4 | listed | [view](themes/folio-and-rag/screenshot.png) |
 | [Football Notes](themes/football-notes) | [fyaic/Football-Obsidian-Theme](https://github.com/fyaic/Football-Obsidian-Theme) | 2 | 1.0.1 | listed | [view](themes/football-notes/screenshot.png) |
@@ -548,7 +548,7 @@
 | [Glassive](themes/glassive) | [flyingfolder/obsidian-glassive](https://github.com/flyingfolder/obsidian-glassive) | 97 | 1.5.14 | listed | [view](themes/glassive/screenshot.png) |
 | [Glassmind](themes/glassmind) | [m3hransh/glassmind-obsidian-theme](https://github.com/m3hransh/glassmind-obsidian-theme) | 1 | 3.1.0 | listed |  |
 | [Glow](themes/glow) | [real-fruit-snacks/obsidian-glow](https://github.com/real-fruit-snacks/obsidian-glow) | 1 | 1.0.1 | delisted, repo gone |  |
-| [Gneiss](themes/gneiss) | [gneiss-theme/obsidian](https://github.com/gneiss-theme/obsidian) | 3 | 0.3.0 | listed, repo gone | [view](themes/gneiss/screenshot.png) |
+| [Gneiss](themes/gneiss) | [gneiss-theme/obsidian](https://github.com/gneiss-theme/obsidian) | 3 | 0.3.0 | listed | [view](themes/gneiss/screenshot.png) |
 | [gogoga](themes/gogoga) | [jackweigogoga/gogoga-theme](https://github.com/jackweigogoga/gogoga-theme) | 14 | 0.6.0 | listed | [view](themes/gogoga/screenshot.png) |
 | [Golden Book](themes/golden-book) | [kinmury/Golden-Book](https://github.com/kinmury/Golden-Book) | 11 | vault-61c93e14bdaa | delisted, repo gone | [view](themes/golden-book/screenshot.png) |
 | [Golden Coffee](themes/golden-coffee) | [kinmury/GoldenCoffeeTheme](https://github.com/kinmury/GoldenCoffeeTheme) | 26 | vault-dee615e007b7 | delisted, repo gone | [view](themes/golden-coffee/screenshot.png) |
@@ -761,7 +761,7 @@
 | [Milk Tea](themes/milk-tea) | [artemislin/obsidian-milk-tea-theme](https://github.com/artemislin/obsidian-milk-tea-theme) | 1 | 0.1.0 | listed | [view](themes/milk-tea/screenshot.png) |
 | [Mimir](themes/mimir) | [bittanaycha/obsidian-mimir-theme](https://github.com/bittanaycha/obsidian-mimir-theme) | 2 | 1.0.1 | listed | [view](themes/mimir/screenshot.png) |
 | [minilite](themes/minilite) | [jrayas/minilite](https://github.com/jrayas/minilite) | 5 | 0.1.4 | listed | [view](themes/minilite/screenshot.png) |
-| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed | [view](themes/minilite-flat/screenshot.png) |
+| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed, repo gone | [view](themes/minilite-flat/screenshot.png) |
 | [Minimal](themes/minimal) | [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) | 393 | 9.1.4 | listed | [view](themes/minimal/screenshot.png) |
 | [Minimal-Dark-Coder](themes/minimal-dark-coder) | [krishna-sen-programming-world/Minimal-Dark-Coder](https://github.com/krishna-sen-programming-world/Minimal-Dark-Coder) | 2 | 1.0.0 | listed | [view](themes/minimal-dark-coder/screenshot.jpg) |
 | [Minimal Dracula](themes/minimal-dracula) | [druxorey/minimal-dracula-for-obsidian](https://github.com/druxorey/minimal-dracula-for-obsidian) | 29 | 1.8.8 | listed | [view](themes/minimal-dracula/screenshot.png) |
@@ -1170,7 +1170,7 @@
 | [Solitude](themes/solitude) | [KyleKlus/solitude-obsidian-theme](https://github.com/KyleKlus/solitude-obsidian-theme) | 33 | 2.8.4 | removed | [view](themes/solitude/screenshot.png) |
 | [Soloing](themes/soloing) | [isax785/obsidian-soloing](https://github.com/isax785/obsidian-soloing) | 2 | 1.1.0 | listed | [view](themes/soloing/screenshot.png) |
 | [Songyun Qinghe](themes/songyun-qinghe) | [jackyoung022/Obsidian-SongStyle](https://github.com/jackyoung022/Obsidian-SongStyle) | 6 | 1.3.1 | listed | [view](themes/songyun-qinghe/screenshot.png) |
-| [Soothe](themes/soothe) | [awesomedog/obsidian-soothe](https://github.com/awesomedog/obsidian-soothe) | 2 | 1.1.0 | listed | [view](themes/soothe/screenshot.png) |
+| [Soothe](themes/soothe) | [awesomedog/obsidian-soothe](https://github.com/awesomedog/obsidian-soothe) | 2 | 1.1.0 | listed, repo gone | [view](themes/soothe/screenshot.png) |
 | [Sora](themes/sora) | [aejkatappaja/sora-obsidian](https://github.com/aejkatappaja/sora-obsidian) | 5 | 1.9.0 | listed | [view](themes/sora/screenshot.jpg) |
 | [Space](themes/space) | [bhappen/obsidian-space](https://github.com/bhappen/obsidian-space) | 7 | 1.0.5 | listed | [view](themes/space/screenshot.png) |
 | [Space to think](themes/space-to-think) | [guguthecoder/obsidian-space-to-think](https://github.com/guguthecoder/obsidian-space-to-think) | 4 | 1.0.3 | listed | [view](themes/space-to-think/screenshot.png) |
@@ -1216,7 +1216,7 @@
 | [Sunflex](themes/sunflex) | [sunxuecong/Sunflex](https://github.com/sunxuecong/Sunflex) | 5 | 1.0.4 | listed | [view](themes/sunflex/screenshot.png) |
 | [Sunset Drive](themes/sunset-drive) | [gustavczar/sunset-drive](https://github.com/gustavczar/sunset-drive) | 3 | 0.1.2 | listed | [view](themes/sunset-drive/screenshot.png) |
 | [Superflat](themes/superflat) | [foreverwelearn/obsidian-superflat](https://github.com/foreverwelearn/obsidian-superflat) | 4 | 2.0.0 | listed | [view](themes/superflat/screenshot.png) |
-| [Suzuri](themes/suzuri) | [xaniry/obsidian-theme-suzuri](https://github.com/xaniry/obsidian-theme-suzuri) | 1 | 0.1.1 | listed | [view](themes/suzuri/screenshot.png) |
+| [Suzuri](themes/suzuri) | [xaniry/obsidian-theme-suzuri](https://github.com/xaniry/obsidian-theme-suzuri) | 1 | 0.1.1 | listed, repo gone | [view](themes/suzuri/screenshot.png) |
 | [Swak](themes/swak) | [swak-inc/obsidian-theme-swak](https://github.com/swak-inc/obsidian-theme-swak) | 10 | 1.1.5 | listed | [view](themes/swak/screenshot.png) |
 | [Synapse](themes/synapse) | [curioussynapse/obsidian-theme-synapse](https://github.com/curioussynapse/obsidian-theme-synapse) | 2 | 1.0.2 | listed | [view](themes/synapse/screenshot.png) |
 | [Synkk Sketch Book](themes/synkk-sketch-book) | [tawandajosephmutsena/synkk-sketch-book](https://github.com/tawandajosephmutsena/synkk-sketch-book) | 6 | 1.0.5 | listed | [view](themes/synkk-sketch-book/screenshot.png) |
