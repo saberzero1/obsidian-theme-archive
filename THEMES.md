@@ -805,7 +805,7 @@
 | [Monolith Terminal](themes/monolith-terminal) | [davindakhrisna/terminal-theme](https://github.com/davindakhrisna/terminal-theme) | 2 | 1.1.0 | listed | [view](themes/monolith-terminal/screenshot.png) |
 | [Monospace Dark](themes/monospace-dark) | [pearcepunisher/monospace-obsidian](https://github.com/pearcepunisher/monospace-obsidian) | 27 | 1.1.6 | listed | [view](themes/monospace-dark/screenshot.png) |
 | [Moonlight](themes/moonlight) | [kartik-karz/moonlight-obsidian](https://github.com/kartik-karz/moonlight-obsidian) | 4 | 0.0.0 | listed | [view](themes/moonlight/screenshot.png) |
-| [Moonlit](themes/moonlit) | [ryukabe/Moonlit](https://github.com/ryukabe/Moonlit) | 4 | 1.1.0 | listed | [view](themes/moonlit/screenshot.png) |
+| [Moonlit](themes/moonlit) | [ryukabe/obsidian-moonlit](https://github.com/ryukabe/obsidian-moonlit) | 4 | 1.1.0 | listed | [view](themes/moonlit/screenshot.png) |
 | [Moonpetal](themes/moonpetal) | [slasto/Moonpetal](https://github.com/slasto/Moonpetal) | 15 | 1.5.2 | listed | [view](themes/moonpetal/screenshot.webp) |
 | [Moonshade](themes/moonshade) | [ibridd/moonshade](https://github.com/ibridd/moonshade) | 8 | 1.0.7 | listed | [view](themes/moonshade/screenshot.png) |
 | [Moonstone](themes/moonstone) | [dudethatserin/moonstone](https://github.com/dudethatserin/moonstone) | 0 | — | delisted, repo gone |  |
