@@ -49,7 +49,7 @@
 | [AMOLED Black](themes/amoled-black) | [romanlivik/obsidian-amoled-black](https://github.com/romanlivik/obsidian-amoled-black) | 1 | 1.0.0 | unlisted | [view](themes/amoled-black/screenshot.png) |
 | [AMOLED Serenity](themes/amoled-serenity) | [darthdemono/AMOLED-Serenity](https://github.com/darthdemono/AMOLED-Serenity) | 4 | 1.5.0 | delisted | [view](themes/amoled-serenity/screenshot.png) |
 | [An Old Hope](themes/an-old-hope) | [banastas/an-old-hope-obsidian-theme](https://github.com/banastas/an-old-hope-obsidian-theme) | 5 | 1.2.0 | listed | [view](themes/an-old-hope/screenshot.png) |
-| [Anarchy](themes/anarchy) | [niedzielawieczur/Anarchy](https://github.com/niedzielawieczur/Anarchy) | 1 | 0.0.1 | listed, repo gone | [view](themes/anarchy/screenshot.png) |
+| [Anarchy](themes/anarchy) | [niedzielawieczur/Anarchy](https://github.com/niedzielawieczur/Anarchy) | 1 | 0.0.1 | listed | [view](themes/anarchy/screenshot.png) |
 | [Anatomy Nocturne](themes/anatomy-nocturne) | [cosmicseafox/anatomy-nocturne](https://github.com/cosmicseafox/anatomy-nocturne) | 1 | 1.0.0 | listed | [view](themes/anatomy-nocturne/screenshot.png) |
 | [Animal Island](themes/animal-island) | [arden-kfc/obsidian-theme-animal-island](https://github.com/arden-kfc/obsidian-theme-animal-island) | 5 | 1.0.4 | listed | [view](themes/animal-island/screenshot.png) |
 | [Animal Island Cozy](themes/animal-island-cozy) | [tiffanyiong/obsidian-animal-island](https://github.com/tiffanyiong/obsidian-animal-island) | 13 | 0.1.12 | listed | [view](themes/animal-island-cozy/screenshot.png) |
