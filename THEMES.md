@@ -846,7 +846,7 @@
 | [Netrunner](themes/netrunner) | [ahmadalkfri/netrunner-obsidian](https://github.com/ahmadalkfri/netrunner-obsidian) | 9 | 1.0.8 | listed | [view](themes/netrunner/screenshot.png) |
 | [NeuBorder](themes/neuborder) | [sq1000000/NeuBorder](https://github.com/sq1000000/NeuBorder) | 11 | 2026.05.22 | listed | [view](themes/neuborder/screenshot.png) |
 | [Neumorphism](themes/neumorphism) | [lennzone/Neumorphism](https://github.com/lennzone/Neumorphism) | 9 | 2.0.2 | listed | [view](themes/neumorphism/screenshot.png) |
-| [Neutral Academia](themes/neutral-academia) | [incantatem2/Obsidian-neutral-academia](https://github.com/incantatem2/Obsidian-neutral-academia) | 5 | 1.1.0 | listed | [view](themes/neutral-academia/screenshot.jpg) |
+| [Neutral Academia](themes/neutral-academia) | [incantatem2/Obsidian-neutral-academia](https://github.com/incantatem2/Obsidian-neutral-academia) | 5 | 1.1.0 | listed, repo gone | [view](themes/neutral-academia/screenshot.jpg) |
 | [New Dark](themes/new-dark) | [compadrejunior/obsidian-theme-new-dark](https://github.com/compadrejunior/obsidian-theme-new-dark) | 1 | 0.1.0 | unlisted | [view](themes/new-dark/screenshot.png) |
 | [Newspaper](themes/newspaper) | [mladenpr/Newspaper](https://github.com/mladenpr/Newspaper) | 6 | 1.4.0 | listed | [view](themes/newspaper/screenshot.png) |
 | [Newsprint](themes/newsprint) | [ibehren1/obsidian-newsprint-theme](https://github.com/ibehren1/obsidian-newsprint-theme) | 5 | 1.0.4 | listed | [view](themes/newsprint/screenshot.png) |
@@ -1384,7 +1384,7 @@
 | [Yozakura](themes/yozakura) | [hiroyaiizuka/obsidian-theme-yozakura](https://github.com/hiroyaiizuka/obsidian-theme-yozakura) | 1 | 1.0.0 | listed | [view](themes/yozakura/screenshot.png) |
 | [Yue](themes/yue) | [gixoxyz/YueObsidian](https://github.com/gixoxyz/YueObsidian) | 73 | 2.1.9 | listed | [view](themes/yue/screenshot.png) |
 | [Yuki Night](themes/yuki-night) | [tanmaymanojgandhi/yuki-night-theme-obsidian](https://github.com/tanmaymanojgandhi/yuki-night-theme-obsidian) | 1 | 1.0.0 | delisted |  |
-| [Z-Glass](themes/z-glass) | [eugenezimin/z-glass](https://github.com/eugenezimin/z-glass) | 3 | 1.1.0 | listed | [view](themes/z-glass/screenshot.png) |
+| [Z-Glass](themes/z-glass) | [eugenezimin/z-glass](https://github.com/eugenezimin/z-glass) | 3 | 1.1.0 | listed, repo gone | [view](themes/z-glass/screenshot.png) |
 | [Zacess](themes/zacess) | [zacesshq/obsidian-theme](https://github.com/zacesshq/obsidian-theme) | 22 | 1.4.0 | listed | [view](themes/zacess/screenshot.png) |
 | [Zacess Cream](themes/zacess-cream) | [zacesshq/obsidian-theme-cream](https://github.com/zacesshq/obsidian-theme-cream) | 10 | 1.4.0 | listed | [view](themes/zacess-cream/screenshot.png) |
 | [Zacess Deep Contrast](themes/zacess-deep-contrast) | [zacesshq/obsidian-theme-deep-contrast](https://github.com/zacesshq/obsidian-theme-deep-contrast) | 10 | 1.4.0 | listed | [view](themes/zacess-deep-contrast/screenshot.png) |
