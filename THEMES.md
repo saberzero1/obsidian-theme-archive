@@ -155,7 +155,7 @@
 | [Borozdov Atelier](themes/borozdov-atelier) | [borozdov-obsidian-themes/atelier](https://github.com/borozdov-obsidian-themes/atelier) | 3 | 1.0.2 | delisted | [view](themes/borozdov-atelier/screenshot.png) |
 | [Borozdov Beacon](themes/borozdov-beacon) | [borozdov-obsidian-themes/beacon](https://github.com/borozdov-obsidian-themes/beacon) | 2 | 1.0.1 | delisted | [view](themes/borozdov-beacon/screenshot.png) |
 | [Borozdov Beaker](themes/borozdov-beaker) | [borozdov-obsidian-themes/beaker](https://github.com/borozdov-obsidian-themes/beaker) | 2 | 1.0.1 | delisted | [view](themes/borozdov-beaker/screenshot.png) |
-| [Borozdov Blueline](themes/borozdov-blueline) | [borozdov-obsidian-themes/blueline](https://github.com/borozdov-obsidian-themes/blueline) | 2 | 1.0.1 | delisted, repo gone | [view](themes/borozdov-blueline/screenshot.png) |
+| [Borozdov Blueline](themes/borozdov-blueline) | [borozdov-obsidian-themes/blueline](https://github.com/borozdov-obsidian-themes/blueline) | 2 | 1.0.1 | delisted | [view](themes/borozdov-blueline/screenshot.png) |
 | [Borozdov Brief](themes/borozdov-brief) | [borozdov-obsidian-themes/brief](https://github.com/borozdov-obsidian-themes/brief) | 2 | 1.0.1 | delisted | [view](themes/borozdov-brief/screenshot.png) |
 | [Borozdov Broadside](themes/borozdov-broadside) | [borozdov-obsidian-themes/broadside](https://github.com/borozdov-obsidian-themes/broadside) | 2 | 1.0.1 | delisted | [view](themes/borozdov-broadside/screenshot.png) |
 | [Borozdov Bulletin](themes/borozdov-bulletin) | [borozdov-obsidian-themes/bulletin](https://github.com/borozdov-obsidian-themes/bulletin) | 2 | 1.0.1 | delisted | [view](themes/borozdov-bulletin/screenshot.png) |
@@ -307,7 +307,7 @@
 | [Cocoa Nook](themes/cocoa-nook) | [tttt-k/obsidian-cocoa-nook](https://github.com/tttt-k/obsidian-cocoa-nook) | 4 | 0.1.3 | listed | [view](themes/cocoa-nook/screenshot.png) |
 | [Cocoo](themes/cocoo) | [ineocode/cocoo-obsidian](https://github.com/ineocode/cocoo-obsidian) | 1 | 0.1.0 | listed | [view](themes/cocoo/screenshot.png) |
 | [CodeAzur](themes/codeazur) | [orvpagadua/Code-Azur](https://github.com/orvpagadua/Code-Azur) | 1 | 1.0.0 | listed | [view](themes/codeazur/screenshot.png) |
-| [Coding Agent](themes/coding-agent) | [brightwav3/Coding-Agent-Theme](https://github.com/brightwav3/Coding-Agent-Theme) | 3 | 1.2.1 | listed, repo gone | [view](themes/coding-agent/screenshot.png) |
+| [Coding Agent](themes/coding-agent) | [brightwav3/Coding-Agent-Theme](https://github.com/brightwav3/Coding-Agent-Theme) | 3 | 1.2.1 | listed | [view](themes/coding-agent/screenshot.png) |
 | [Coffee](themes/coffee) | [regawaras/Coffee](https://github.com/regawaras/Coffee) | 3 | 1.0.2 | delisted | [view](themes/coffee/screenshot.png) |
 | [Coffee Gold](themes/coffee-gold) | [tutivsoft-com/obsidian-theme-coffee-gold](https://github.com/tutivsoft-com/obsidian-theme-coffee-gold) | 5 | 3.7.2 | listed | [view](themes/coffee-gold/screenshot.png) |
 | [Cognia Noir](themes/cognia-noir) | [randomusername21349/cognia-noir](https://github.com/randomusername21349/cognia-noir) | 30 | 1.10.41 | listed | [view](themes/cognia-noir/screenshot.png) |
@@ -778,7 +778,7 @@
 | [Mirrored Pages](themes/mirrored-pages) | [shadowokami4/mirrored-pages](https://github.com/shadowokami4/mirrored-pages) | 3 | 1.0.0 | listed | [view](themes/mirrored-pages/screenshot.png) |
 | [mistpine](themes/mistpine) | [mistpine/mistpine.obsidian](https://github.com/mistpine/mistpine.obsidian) | 1 | 1.0.0 | listed | [view](themes/mistpine/screenshot.png) |
 | [Misty](themes/misty) | [perinchiang/obsidian-misty-theme](https://github.com/perinchiang/obsidian-misty-theme) | 2 | 1.0.3 | listed | [view](themes/misty/screenshot.png) |
-| [MistyMauve](themes/mistymauve) | [ravesplash/obsidian-misty-mauve](https://github.com/ravesplash/obsidian-misty-mauve) | 1 | 1.0.0 | listed, repo gone | [view](themes/mistymauve/screenshot.jpg) |
+| [MistyMauve](themes/mistymauve) | [ravesplash/obsidian-misty-mauve](https://github.com/ravesplash/obsidian-misty-mauve) | 1 | 1.0.0 | listed | [view](themes/mistymauve/screenshot.jpg) |
 | [MIT Dark](themes/mit-dark) | [mit-bach/mit-dark](https://github.com/mit-bach/mit-dark) | 1 | 1.0.2 | listed | [view](themes/mit-dark/screenshot.png) |
 | [Mocha Latte Cafe 001](themes/mocha-latte-cafe-001) | [breakthebull/mocha](https://github.com/breakthebull/mocha) | 3 | 1.5.001 | unlisted | [view](themes/mocha-latte-cafe-001/screenshot.png) |
 | [Mocha Latte Cafe 002](themes/mocha-latte-cafe-002) | [breakthebull/cappuccino](https://github.com/breakthebull/cappuccino) | 3 | 1.4.002 | unlisted | [view](themes/mocha-latte-cafe-002/screenshot.png) |
@@ -1057,7 +1057,7 @@
 | [Radiance](themes/radiance) | [jabarid/obsidian-radiance](https://github.com/jabarid/obsidian-radiance) | 5 | 1.2.0 | listed | [view](themes/radiance/screenshot.png) |
 | [RaggioProietto](themes/raggioproietto) | [martinopiaggi/raggioproietto](https://github.com/martinopiaggi/raggioproietto) | 4 | 1.0.4 | listed | [view](themes/raggioproietto/screenshot.png) |
 | [Rail](themes/rail) | [minos-chertsfield/rail-obsidian-theme](https://github.com/minos-chertsfield/rail-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/rail/screenshot.png) |
-| [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed, repo gone | [view](themes/rain-washed-sky/screenshot.png) |
+| [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed | [view](themes/rain-washed-sky/screenshot.png) |
 | [Rainveil](themes/rainveil) | [the-time-forever/rainveil](https://github.com/the-time-forever/rainveil) | 2 | 1.0.1 | listed | [view](themes/rainveil/screenshot.jpg) |
 | [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 1 | 2.0.0 | listed | [view](themes/rationale/screenshot.png) |
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 4 | 1.0.3 | listed | [view](themes/raunak-noir/screenshot.png) |
