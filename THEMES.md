@@ -115,7 +115,7 @@
 | [Bee](themes/bee) | [nachitoe/Bee-Obsidian-Theme](https://github.com/nachitoe/Bee-Obsidian-Theme) | 13 | 1.0.7 | listed | [view](themes/bee/screenshot.png) |
 | [Behave dark](themes/behave-dark) | [chrismettal/Obsidian-Behave-dark](https://github.com/chrismettal/Obsidian-Behave-dark) | 10 | 1.0.4 | listed | [view](themes/behave-dark/screenshot.png) |
 | [Behbahans Night](themes/behbahans-night) | [acid-hastam/obsidian-behbahans-night](https://github.com/acid-hastam/obsidian-behbahans-night) | 1 | 1.0.0 | listed | [view](themes/behbahans-night/screenshot.png) |
-| [Belle Ink](themes/belle-ink) | [uvmplus/belle-ink](https://github.com/uvmplus/belle-ink) | 1 | 1.0.0 | listed | [view](themes/belle-ink/screenshot.webp) |
+| [Belle Ink](themes/belle-ink) | [uvmplus/belle-ink](https://github.com/uvmplus/belle-ink) | 1 | 1.0.0 | listed | [view](themes/belle-ink/screenshot.png) |
 | [BENWF](themes/benwf) | [BENWF/obsidian-benwf](https://github.com/BENWF/obsidian-benwf) | 0 | — | delisted, repo gone |  |
 | [Big & Bold](themes/big-bold) | [Bluemoondragon07/obsidian-big-and-bold](https://github.com/Bluemoondragon07/obsidian-big-and-bold) | 21 | 0.3.4 | removed | [view](themes/big-bold/screenshot.png) |
 | [Big Sur Aesthetic](themes/big-sur-aesthetic) | [davidgolding/obsidian-big-sur-aesthetic](https://github.com/davidgolding/obsidian-big-sur-aesthetic) | 3 | 2.0.0 | delisted | [view](themes/big-sur-aesthetic/screenshot.png) |
@@ -461,7 +461,7 @@
 | [Et Cetera](themes/et-cetera) | [kuberrr0/obsidian-et-cetera](https://github.com/kuberrr0/obsidian-et-cetera) | 10 | 1.0.0 | listed | [view](themes/et-cetera/screenshot.png) |
 | [Ethereal](themes/ethereal) | [dyse-sofqi/Ethereal](https://github.com/dyse-sofqi/Ethereal) | 22 | 1.6.6 | listed | [view](themes/ethereal/screenshot.png) |
 | [Ethereon](themes/ethereon) | [ethereontheme/obsidian](https://github.com/ethereontheme/obsidian) | 12 | 1.3.0 | listed | [view](themes/ethereon/screenshot.png) |
-| [eva](themes/eva) | [ghostblade141/eva](https://github.com/ghostblade141/eva) | 1 | 2.2.0 | listed | [view](themes/eva/screenshot.webp) |
+| [eva](themes/eva) | [ghostblade141/eva](https://github.com/ghostblade141/eva) | 1 | 2.2.0 | listed | [view](themes/eva/screenshot.png) |
 | [evangelion](themes/evangelion) | [xero/evangelion.obsidian](https://github.com/xero/evangelion.obsidian) | 6 | 1.2.3 | listed | [view](themes/evangelion/screenshot.png) |
 | [Event Horizon](themes/event-horizon) | [nachiket273/obsidian-event-horizon](https://github.com/nachiket273/obsidian-event-horizon) | 2 | 1.0.1 | listed | [view](themes/event-horizon/screenshot.png) |
 | [Everblush](themes/everblush) | [everblush/Obsidian](https://github.com/everblush/Obsidian) | 6 | 0.0.0 | listed | [view](themes/everblush/screenshot.png) |

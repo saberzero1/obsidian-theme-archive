@@ -64,7 +64,7 @@
 <td width="33%" valign="top"><a href="../themes/ethereon"><img src="../themes/ethereon/screenshot.png" alt="Ethereon" width="100%" loading="lazy"></a><br><a href="../themes/ethereon"><b>Ethereon</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/eva"><img src="../themes/eva/screenshot.webp" alt="eva" width="100%" loading="lazy"></a><br><a href="../themes/eva"><b>eva</b></a></td>
+<td width="33%" valign="top"><a href="../themes/eva"><img src="../themes/eva/screenshot.png" alt="eva" width="100%" loading="lazy"></a><br><a href="../themes/eva"><b>eva</b></a></td>
 <td width="33%" valign="top"><a href="../themes/evangelion"><img src="../themes/evangelion/screenshot.png" alt="evangelion" width="100%" loading="lazy"></a><br><a href="../themes/evangelion"><b>evangelion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/event-horizon"><img src="../themes/event-horizon/screenshot.png" alt="Event Horizon" width="100%" loading="lazy"></a><br><a href="../themes/event-horizon"><b>Event Horizon</b></a></td>
 </tr>

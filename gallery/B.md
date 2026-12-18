@@ -21,7 +21,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/behave-dark"><img src="../themes/behave-dark/screenshot.png" alt="Behave dark" width="100%" loading="lazy"></a><br><a href="../themes/behave-dark"><b>Behave dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/behbahans-night"><img src="../themes/behbahans-night/screenshot.png" alt="Behbahans Night" width="100%" loading="lazy"></a><br><a href="../themes/behbahans-night"><b>Behbahans Night</b></a></td>
-<td width="33%" valign="top"><a href="../themes/belle-ink"><img src="../themes/belle-ink/screenshot.webp" alt="Belle Ink" width="100%" loading="lazy"></a><br><a href="../themes/belle-ink"><b>Belle Ink</b></a></td>
+<td width="33%" valign="top"><a href="../themes/belle-ink"><img src="../themes/belle-ink/screenshot.png" alt="Belle Ink" width="100%" loading="lazy"></a><br><a href="../themes/belle-ink"><b>Belle Ink</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/big-bold"><img src="../themes/big-bold/screenshot.png" alt="Big &amp; Bold" width="100%" loading="lazy"></a><br><a href="../themes/big-bold"><b>Big &amp; Bold</b></a> <sub>(no longer listed)</sub></td>
