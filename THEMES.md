@@ -57,7 +57,7 @@
 | [Antique Flowers](themes/antique-flowers) | [incantatem2/Obsidian-antique-flowers](https://github.com/incantatem2/Obsidian-antique-flowers) | 2 | 1.0.1 | listed | [view](themes/antique-flowers/screenshot.jpg) |
 | [AnuPpuccin](themes/anuppuccin) | [anubisnekhet/AnuPpuccin](https://github.com/anubisnekhet/AnuPpuccin) | 20 | 1.5.1 | listed | [view](themes/anuppuccin/screenshot.png) |
 | [Aoyaki](themes/aoyaki) | [hiroyaiizuka/obsidian-theme-aoyaki](https://github.com/hiroyaiizuka/obsidian-theme-aoyaki) | 1 | 1.0.0 | listed | [view](themes/aoyaki/screenshot.png) |
-| [Apatheia](themes/apatheia) | [amadeuswm/Obsidian-Apatheia](https://github.com/amadeuswm/Obsidian-Apatheia) | 7 | 1.0.3 | listed | [view](themes/apatheia/screenshot.png) |
+| [Apatheia](themes/apatheia) | [amadeuswm/Obsidian-Apatheia](https://github.com/amadeuswm/Obsidian-Apatheia) | 7 | 1.0.3 | listed, repo gone | [view](themes/apatheia/screenshot.png) |
 | [Apathy](themes/apathy) | [czxtm/apathy-obsidian](https://github.com/czxtm/apathy-obsidian) | 1 | 1.0.0 | listed | [view](themes/apathy/screenshot.png) |
 | [Apex](themes/apex) | [clearlysid/apex](https://github.com/clearlysid/apex) | 4 | 1.1.0 | listed | [view](themes/apex/screenshot.png) |
 | [Apple Notes](themes/apple-notes) | [alexxozo/apple-notes-obsidian](https://github.com/alexxozo/apple-notes-obsidian) | 2 | 1.0.1 | listed | [view](themes/apple-notes/screenshot.png) |
@@ -70,7 +70,7 @@
 | [Ardentia](themes/ardentia) | [jotafurtado/ardentia](https://github.com/jotafurtado/ardentia) | 8 | 1.0.7 | listed | [view](themes/ardentia/screenshot.png) |
 | [Ardoise](themes/ardoise) | [generalentropy/obsidian-ardoise](https://github.com/generalentropy/obsidian-ardoise) | 13 | 1.6.1 | listed | [view](themes/ardoise/screenshot.png) |
 | [ARIS](themes/aris) | [mufasa-source-ux/ARIS-obsidian-theme](https://github.com/mufasa-source-ux/ARIS-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/aris/screenshot.png) |
-| [Arkfield](themes/arkfield) | [genskyff/obsidian-arkfield](https://github.com/genskyff/obsidian-arkfield) | 2 | 1.0.1 | listed | [view](themes/arkfield/screenshot.png) |
+| [Arkfield](themes/arkfield) | [genskyff/obsidian-arkfield](https://github.com/genskyff/obsidian-arkfield) | 2 | 1.0.1 | listed, repo gone | [view](themes/arkfield/screenshot.png) |
 | [Armarius](themes/armarius) | [apoapsis138/obsidian-armarius-theme](https://github.com/apoapsis138/obsidian-armarius-theme) | 4 | 1.1.1 | listed | [view](themes/armarius/screenshot.png) |
 | [Ars Magna](themes/ars-magna) | [mediapathic/obsidian-arsmagna-theme](https://github.com/mediapathic/obsidian-arsmagna-theme) | 10 | legacy-20200922 | listed | [view](themes/ars-magna/screenshot.png) |
 | [Arzaba](themes/arzaba) | [darioarzaba/Obsidian-Theme-Arzaba](https://github.com/darioarzaba/Obsidian-Theme-Arzaba) | 2 | 1.1.0 | listed | [view](themes/arzaba/screenshot.png) |
@@ -134,7 +134,7 @@
 | [Blood Rush](themes/blood-rush) | [incantatem2/Obsidian-blood-rush](https://github.com/incantatem2/Obsidian-blood-rush) | 2 | 1.0.2 | listed | [view](themes/blood-rush/screenshot.jpg) |
 | [Blossom](themes/blossom) | [blossomtheme/Obsidian](https://github.com/blossomtheme/Obsidian) | 2 | 2.0.0 | listed | [view](themes/blossom/screenshot.png) |
 | [Blue Archive](themes/blue-archive) | [millennium-robotics-lab/blue-obsidian](https://github.com/millennium-robotics-lab/blue-obsidian) | 3 | 3.0.0 | listed | [view](themes/blue-archive/screenshot.png) |
-| [Blue Jeans](themes/blue-jeans) | [randercarrijo/obsidian-blue-jeans](https://github.com/randercarrijo/obsidian-blue-jeans) | 4 | 1.0.10 | listed | [view](themes/blue-jeans/screenshot.png) |
+| [Blue Jeans](themes/blue-jeans) | [randercarrijo/obsidian-blue-jeans](https://github.com/randercarrijo/obsidian-blue-jeans) | 4 | 1.0.10 | listed, repo gone | [view](themes/blue-jeans/screenshot.png) |
 | [Blue Ribbon](themes/blue-ribbon) | [kaymade/blue-ribbon](https://github.com/kaymade/blue-ribbon) | 3 | 1.0.2 | listed | [view](themes/blue-ribbon/screenshot.png) |
 | [Blue Topaz](themes/blue-topaz) | [pkm-er/Blue-Topaz_Obsidian-css](https://github.com/pkm-er/Blue-Topaz_Obsidian-css) | 496 | 2026120101.0.2 | listed | [view](themes/blue-topaz/screenshot.png) |
 | [Bluefin](themes/bluefin) | [denizokcu/bluefin](https://github.com/denizokcu/bluefin) | 1 | 1.0.0 | unlisted | [view](themes/bluefin/screenshot.png) |
@@ -395,7 +395,7 @@
 | [Deskmate](themes/deskmate) | [lykantonio/obsidian-deskmate](https://github.com/lykantonio/obsidian-deskmate) | 4 | 1.0.3 | listed | [view](themes/deskmate/screenshot.png) |
 | [Desserts](themes/desserts) | [incantatem2/Obsidian-desserts](https://github.com/incantatem2/Obsidian-desserts) | 1 | 1.0.0 | listed | [view](themes/desserts/screenshot.jpg) |
 | [DevHelper](themes/devhelper) | [didierpiracocacampos/obsidian-devhelper-theme](https://github.com/didierpiracocacampos/obsidian-devhelper-theme) | 2 | 1.0.0 | listed | [view](themes/devhelper/screenshot.png) |
-| [Devils Never Cry](themes/devils-never-cry) | [princesstiddlywinks877cashmeow/Devils-Never-Cry](https://github.com/princesstiddlywinks877cashmeow/Devils-Never-Cry) | 1 | 1.0.0 | unlisted | [view](themes/devils-never-cry/screenshot.png) |
+| [Devils Never Cry](themes/devils-never-cry) | [princesstiddlywinks877cashmeow/Devils-Never-Cry](https://github.com/princesstiddlywinks877cashmeow/Devils-Never-Cry) | 1 | 1.0.0 | unlisted, repo gone | [view](themes/devils-never-cry/screenshot.png) |
 | [Diagrammo Slate](themes/diagrammo-slate) | [demian0311/obsidian-slate](https://github.com/demian0311/obsidian-slate) | 9 | 1.1.3 | listed | [view](themes/diagrammo-slate/screenshot.png) |
 | [DIDADI](themes/didadi) | [fyaic/DIDADI-obsidian-theme](https://github.com/fyaic/DIDADI-obsidian-theme) | 3 | 1.0.2 | listed | [view](themes/didadi/screenshot.png) |
 | [Digital Rust](themes/digital-rust) | [katsuricata/Obsidian-Digital-Rust](https://github.com/katsuricata/Obsidian-Digital-Rust) | 2 | 1.0.1 | listed | [view](themes/digital-rust/screenshot.png) |
