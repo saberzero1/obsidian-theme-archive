@@ -71,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/volcanic-vein-lava"><img src="../themes/volcanic-vein-lava/screenshot.png" alt="Volcanic Vein Lava" width="100%" loading="lazy"></a><br><a href="../themes/volcanic-vein-lava"><b>Volcanic Vein Lava</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vortex"><img src="../themes/vortex/screenshot.png" alt="Vortex" width="100%" loading="lazy"></a><br><a href="../themes/vortex"><b>Vortex</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vortex-void"><img src="../themes/vortex-void/screenshot.webp" alt="Vortex Void" width="100%" loading="lazy"></a><br><a href="../themes/vortex-void"><b>Vortex Void</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vortex-void"><img src="../themes/vortex-void/screenshot.png" alt="Vortex Void" width="100%" loading="lazy"></a><br><a href="../themes/vortex-void"><b>Vortex Void</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vs-code"><img src="../themes/vs-code/screenshot.png" alt="VS Code" width="100%" loading="lazy"></a><br><a href="../themes/vs-code"><b>VS Code</b></a></td>
