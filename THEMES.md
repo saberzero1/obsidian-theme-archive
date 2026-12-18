@@ -1092,7 +1092,7 @@
 | [Rmaki](themes/rmaki) | [luke-rmaki/rmaki-obsidian](https://github.com/luke-rmaki/rmaki-obsidian) | 15 | 0.0.0 | listed | [view](themes/rmaki/screenshot.png) |
 | [Robsi](themes/robsi) | [riffaells/Robsi](https://github.com/riffaells/Robsi) | 14 | 2.2.0 | listed | [view](themes/robsi/screenshot.png) |
 | [Rose Pine](themes/rose-pine) | [rose-pine/obsidian](https://github.com/rose-pine/obsidian) | 27 | 0.2.0 | listed | [view](themes/rose-pine/screenshot.png) |
-| [Rose Pine Minimal](themes/rose-pine-minimal) | [olivertedwards/rose-pine-obsidian](https://github.com/olivertedwards/rose-pine-obsidian) | 1 | 0.0.1 | delisted | [view](themes/rose-pine-minimal/screenshot.png) |
+| [Rose Pine Minimal](themes/rose-pine-minimal) | [olivertedwards/rose-pine-obsidian](https://github.com/olivertedwards/rose-pine-obsidian) | 1 | 0.0.1 | delisted, repo gone | [view](themes/rose-pine-minimal/screenshot.png) |
 | [Rosé Pine Moon](themes/rose-pine-moon) | [mimishahzad/rose-pine-moon-obsidian](https://github.com/mimishahzad/rose-pine-moon-obsidian) | 3 | 0.0.0 | listed | [view](themes/rose-pine-moon/screenshot.png) |
 | [Rose Red](themes/rose-red) | [tu2-atmanand/RoseRed-ObsidianTheme](https://github.com/tu2-atmanand/RoseRed-ObsidianTheme) | 8 | NewRelease | listed | [view](themes/rose-red/screenshot.png) |
 | [Royal Velvet](themes/royal-velvet) | [caro401/royal-velvet](https://github.com/caro401/royal-velvet) | 21 | 0.11.8 | delisted | [view](themes/royal-velvet/screenshot.png) |
@@ -1142,7 +1142,7 @@
 | [Shiba Inu](themes/shiba-inu) | [faroukx/Obsidian-shiba-inu-theme](https://github.com/faroukx/Obsidian-shiba-inu-theme) | 24 | 1.0.64 | removed, repo gone | [view](themes/shiba-inu/screenshot.png) |
 | [Shiba Uni](themes/shiba-uni) | [faroukx/Obsidian-shiba-uni-theme](https://github.com/faroukx/Obsidian-shiba-uni-theme) | 0 | — | delisted, repo gone |  |
 | [Shimmering Focus](themes/shimmering-focus) | [chrisgrieser/shimmering-focus](https://github.com/chrisgrieser/shimmering-focus) | 347 | 5.88.0 | listed | [view](themes/shimmering-focus/screenshot.webp) |
-| [Shiqing Guanlan](themes/shiqing-guanlan) | [chuhc/obisidian_qinglv_theme](https://github.com/chuhc/obisidian_qinglv_theme) | 5 | 1.1.4 | listed | [view](themes/shiqing-guanlan/screenshot.png) |
+| [Shiqing Guanlan](themes/shiqing-guanlan) | [chuhc/obisidian_qinglv_theme](https://github.com/chuhc/obisidian_qinglv_theme) | 5 | 1.1.4 | listed, repo gone | [view](themes/shiqing-guanlan/screenshot.png) |
 | [Shrek is Love](themes/shrek-is-love) | [andymdh/shrek-is-love](https://github.com/andymdh/shrek-is-love) | 1 | 1.0.0 | listed | [view](themes/shrek-is-love/screenshot.png) |
 | [SIL-UI](themes/sil-ui) | [abdulkader-safi/obsidian-sil-ui-theme](https://github.com/abdulkader-safi/obsidian-sil-ui-theme) | 1 | 1.0.0 | listed | [view](themes/sil-ui/screenshot.png) |
 | [Silence](themes/silence) | [adoveil/obsidian-silence-theme](https://github.com/adoveil/obsidian-silence-theme) | 11 | 2.3.0 | listed | [view](themes/silence/screenshot.png) |
@@ -1194,7 +1194,7 @@
 | [Static Aurora](themes/static-aurora) | [ashotis/aurora-theme](https://github.com/ashotis/aurora-theme) | 5 | 1.1.0 | listed | [view](themes/static-aurora/screenshot.png) |
 | [Stealth Dark](themes/stealth-dark) | [cyno-benzene/stealth-dark](https://github.com/cyno-benzene/stealth-dark) | 1 | 1.0.0 | listed |  |
 | [steam](themes/steam) | [artin0r/steam-theme-obsidian](https://github.com/artin0r/steam-theme-obsidian) | 3 | 1.0.2 | delisted, repo gone | [view](themes/steam/screenshot.png) |
-| [Steampunk Foundry](themes/steampunk-foundry) | [yuri55448/Steampunk-Foundry](https://github.com/yuri55448/Steampunk-Foundry) | 1 | 1.0.0 | listed | [view](themes/steampunk-foundry/screenshot.png) |
+| [Steampunk Foundry](themes/steampunk-foundry) | [yuri55448/Steampunk-Foundry](https://github.com/yuri55448/Steampunk-Foundry) | 1 | 1.0.0 | listed, repo gone | [view](themes/steampunk-foundry/screenshot.png) |
 | [Steins](themes/steins) | [sinnerbr/Steins-choice](https://github.com/sinnerbr/Steins-choice) | 2 | 1.15.1 | listed | [view](themes/steins/screenshot.png) |
 | [Still](themes/still) | [letschips/obsidian-still](https://github.com/letschips/obsidian-still) | 83 | 0.25.2 | listed | [view](themes/still/screenshot.png) |
 | [Stillhaven](themes/stillhaven) | [im3sk/stillhaven-obsidian-theme](https://github.com/im3sk/stillhaven-obsidian-theme) | 14 | 2.1.0 | listed | [view](themes/stillhaven/screenshot.png) |
@@ -1204,7 +1204,7 @@
 | [Stormy Weather](themes/stormy-weather) | [davideriboli/Obsidian-Stormy-Weather](https://github.com/davideriboli/Obsidian-Stormy-Weather) | 1 | 1.0.0 | listed | [view](themes/stormy-weather/screenshot.png) |
 | [Storyboard Frames](themes/storyboard-frames) | [theluckystrike/notemods-theme-storyboard-frames](https://github.com/theluckystrike/notemods-theme-storyboard-frames) | 5 | 1.0.4 | delisted, repo gone | [view](themes/storyboard-frames/screenshot.jpg) |
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
-| [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |
+| [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed, repo gone | [view](themes/strawberry-cloud/screenshot.jpg) |
 | [Strict](themes/strict) | [nikolai2038/strict-obsidian-theme](https://github.com/nikolai2038/strict-obsidian-theme) | 18 | 1.0.17 | listed | [view](themes/strict/screenshot.png) |
 | [Study Outline](themes/study-outline) | [tutivsoft-com/obsidian-theme-study-outline](https://github.com/tutivsoft-com/obsidian-theme-study-outline) | 5 | 3.6.2 | listed | [view](themes/study-outline/screenshot.png) |
 | [Subtlegold](themes/subtlegold) | [kartik-karz/subtlegold-obsidian](https://github.com/kartik-karz/subtlegold-obsidian) | 5 | 0.0.0 | listed | [view](themes/subtlegold/screenshot.png) |
@@ -1230,7 +1230,7 @@
 | [TaoistLite](themes/taoistlite) | [meridianosdev/obsidian-taoist-lite](https://github.com/meridianosdev/obsidian-taoist-lite) | 2 | 1.0.0 | unlisted | [view](themes/taoistlite/screenshot.png) |
 | [Tasogare](themes/tasogare) | [antoineberjoan/tasogare](https://github.com/antoineberjoan/tasogare) | 6 | 1.9.2 | listed | [view](themes/tasogare/screenshot.png) |
 | [tbdl](themes/tbdl) | [ledokter/obsidian-tbdl-theme](https://github.com/ledokter/obsidian-tbdl-theme) | 12 | 2.3.0 | listed | [view](themes/tbdl/screenshot.png) |
-| [Tea and Coffee](themes/tea-and-coffee) | [richardqnguyen/obsidian-tea-and-coffee](https://github.com/richardqnguyen/obsidian-tea-and-coffee) | 68 | 2.3.3 | listed | [view](themes/tea-and-coffee/screenshot.png) |
+| [Tea and Coffee](themes/tea-and-coffee) | [richardqnguyen/obsidian-tea-and-coffee](https://github.com/richardqnguyen/obsidian-tea-and-coffee) | 68 | 2.3.3 | listed, repo gone | [view](themes/tea-and-coffee/screenshot.png) |
 | [Tech001](themes/tech001) | [volodinroman/obsidian-tech001-theme](https://github.com/volodinroman/obsidian-tech001-theme) | 5 | 1.0.4 | delisted | [view](themes/tech001/screenshot.png) |
 | [Techwear](themes/techwear) | [dlsdgj/Techwear](https://github.com/dlsdgj/Techwear) | 3 | 0.2.0 | delisted | [view](themes/techwear/screenshot.png) |
 | [Tela](themes/tela) | [rbartoli/obsidian-tela-theme](https://github.com/rbartoli/obsidian-tela-theme) | 7 | 1.2.2 | listed | [view](themes/tela/screenshot.png) |
