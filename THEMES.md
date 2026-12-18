@@ -126,7 +126,7 @@
 | [Black and White](themes/black-and-white) | [wulflo/obsidian-BlackAndWhite](https://github.com/wulflo/obsidian-BlackAndWhite) | 2 | 1.1.4 | listed | [view](themes/black-and-white/screenshot.png) |
 | [Black Pink](themes/black-pink) | [florafan-cs/obsidian-black-pink](https://github.com/florafan-cs/obsidian-black-pink) | 2 | 1.1.0 | listed | [view](themes/black-pink/screenshot.png) |
 | [Blackbird](themes/blackbird) | [vanadium23/obsidian-blackbird-theme](https://github.com/vanadium23/obsidian-blackbird-theme) | 5 | 0.0.0 | listed | [view](themes/blackbird/screenshot.png) |
-| [Blade Runner](themes/blade-runner) | [ducktapekiller/blade-runner](https://github.com/ducktapekiller/blade-runner) | 5 | 1.0.4 | listed, repo gone | [view](themes/blade-runner/screenshot.png) |
+| [Blade Runner](themes/blade-runner) | [ducktapekiller/blade-runner](https://github.com/ducktapekiller/blade-runner) | 5 | 1.0.4 | listed | [view](themes/blade-runner/screenshot.png) |
 | [Blade Runner Noir](themes/blade-runner-noir) | [alibi85/blade-runner-obsidian](https://github.com/alibi85/blade-runner-obsidian) | 3 | 1.0.2 | listed | [view](themes/blade-runner-noir/screenshot.png) |
 | [Bliss](themes/bliss) | [itsjusthaif/obsidian-bliss](https://github.com/itsjusthaif/obsidian-bliss) | 5 | 1.3.0 | listed | [view](themes/bliss/screenshot.png) |
 | [blobob](themes/blobob) | [kazi-aidah/blobob](https://github.com/kazi-aidah/blobob) | 3 | 0.2.1 | delisted | [view](themes/blobob/screenshot.png) |
@@ -363,7 +363,7 @@
 | [Dark Castle](themes/dark-castle) | [scottgriv/Dark-Castle-Obsidian](https://github.com/scottgriv/Dark-Castle-Obsidian) | 11 | 1.2.0 | delisted | [view](themes/dark-castle/screenshot.png) |
 | [Dark Citrussy](themes/dark-citrussy) | [citrussy/Dark-Cirtussy_Obsidian-css](https://github.com/citrussy/Dark-Cirtussy_Obsidian-css) | 5 | 1.0.4 | listed | [view](themes/dark-citrussy/screenshot.png) |
 | [Dark Clarity](themes/dark-clarity) | [chenbihao/obsidian-theme-dark-clarity](https://github.com/chenbihao/obsidian-theme-dark-clarity) | 20 | 1.2.5 | delisted | [view](themes/dark-clarity/screenshot.png) |
-| [Dark Glass](themes/dark-glass) | [oleksiimazurenko/obsidian-dark-glass](https://github.com/oleksiimazurenko/obsidian-dark-glass) | 4 | 1.1.2 | listed, repo gone | [view](themes/dark-glass/screenshot.png) |
+| [Dark Glass](themes/dark-glass) | [oleksiimazurenko/obsidian-dark-glass](https://github.com/oleksiimazurenko/obsidian-dark-glass) | 4 | 1.1.2 | listed | [view](themes/dark-glass/screenshot.png) |
 | [Dark Graphite](themes/dark-graphite) | [bcdavasconcelos/Obsidian-Graphite](https://github.com/bcdavasconcelos/Obsidian-Graphite) | 2 | 0.0.0 | listed | [view](themes/dark-graphite/screenshot.png) |
 | [Dark Graphite Pie](themes/dark-graphite-pie) | [ryjjin/Obsidian-Dark-Graphite-Pie-theme](https://github.com/ryjjin/Obsidian-Dark-Graphite-Pie-theme) | 9 | 1.2.0 | listed | [view](themes/dark-graphite-pie/screenshot.png) |
 | [Dark Knight](themes/dark-knight) | [jabaho9523/DarkKnightTheme](https://github.com/jabaho9523/DarkKnightTheme) | 10 | 1.1.4 | listed | [view](themes/dark-knight/screenshot.png) |
@@ -610,7 +610,7 @@
 | [Hyperion](themes/hyperion) | [gokayburuc/Hyperion](https://github.com/gokayburuc/Hyperion) | 2 | 1.0.1 | listed | [view](themes/hyperion/screenshot.png) |
 | [Hyperspace](themes/hyperspace) | [apokalypsis89/hyperspace-obsidian](https://github.com/apokalypsis89/hyperspace-obsidian) | 0 | — | delisted, repo gone | [view](themes/hyperspace/screenshot.png) |
 | [iA Writer](themes/ia-writer) | [mrowa44/obsidian-ia-writer](https://github.com/mrowa44/obsidian-ia-writer) | 1 | 3.301 | delisted | [view](themes/ia-writer/screenshot.png) |
-| [IA Writer Mint Noir Mobile](themes/ia-writer-mint-noir-mobile) | [julez122/IA-Writer-Mint-Noir-Mobile](https://github.com/julez122/IA-Writer-Mint-Noir-Mobile) | 16 | 1.1.5 | listed, repo gone | [view](themes/ia-writer-mint-noir-mobile/screenshot.png) |
+| [IA Writer Mint Noir Mobile](themes/ia-writer-mint-noir-mobile) | [julez122/IA-Writer-Mint-Noir-Mobile](https://github.com/julez122/IA-Writer-Mint-Noir-Mobile) | 16 | 1.1.5 | listed | [view](themes/ia-writer-mint-noir-mobile/screenshot.png) |
 | [iB Writer](themes/ib-writer) | [whereiswhere/iB-Writer](https://github.com/whereiswhere/iB-Writer) | 11 | 1.0.9 | listed | [view](themes/ib-writer/screenshot.png) |
 | [Ice Block](themes/ice-block) | [salanmato/obsidian-ice-block](https://github.com/salanmato/obsidian-ice-block) | 4 | 1.0.3 | listed | [view](themes/ice-block/screenshot.png) |
 | [Iceberg](themes/iceberg) | [izumin5210/obsidian-iceberg](https://github.com/izumin5210/obsidian-iceberg) | 8 | 0.0.0 | listed | [view](themes/iceberg/screenshot.png) |
@@ -625,7 +625,7 @@
 | [Ink Journal](themes/ink-journal) | [xyndox/obsidian-ink-journal](https://github.com/xyndox/obsidian-ink-journal) | 3 | 1.0.2 | listed | [view](themes/ink-journal/screenshot.png) |
 | [Ink Paper](themes/ink-paper) | [dsvictor/Ink-Paper](https://github.com/dsvictor/Ink-Paper) | 26 | 1.13.7 | listed | [view](themes/ink-paper/screenshot.png) |
 | [Inkblade](themes/inkblade) | [xwtaidev/obsidian-inkblade-theme](https://github.com/xwtaidev/obsidian-inkblade-theme) | 1 | 1.0.0 | listed | [view](themes/inkblade/screenshot.png) |
-| [Inkstone](themes/inkstone) | [bufan1024/obsidian-inkstone](https://github.com/bufan1024/obsidian-inkstone) | 12 | 1.5.0 | listed, repo gone | [view](themes/inkstone/screenshot.png) |
+| [Inkstone](themes/inkstone) | [bufan1024/obsidian-inkstone](https://github.com/bufan1024/obsidian-inkstone) | 12 | 1.5.0 | listed | [view](themes/inkstone/screenshot.png) |
 | [Inlay](themes/inlay) | [brightwav3/obsidian-inlay](https://github.com/brightwav3/obsidian-inlay) | 5 | 0.3.2 | listed | [view](themes/inlay/screenshot.png) |
 | [Inscriptum](themes/inscriptum) | [inscriptum/obsidian-theme](https://github.com/inscriptum/obsidian-theme) | 4 | 0.4.0 | listed | [view](themes/inscriptum/screenshot.png) |
 | [ion](themes/ion) | [zamsyt/obsidian-ion](https://github.com/zamsyt/obsidian-ion) | 10 | Alpha_1.0 | listed | [view](themes/ion/screenshot.png) |
@@ -966,7 +966,7 @@
 | [Palenight](themes/palenight) | [nnniv/palenight.obsidian](https://github.com/nnniv/palenight.obsidian) | 3 | 1.0.2 | listed | [view](themes/palenight/screenshot.png) |
 | [Panda Syntax](themes/panda-syntax) | [linyanna/panda-syntax-obsidian](https://github.com/linyanna/panda-syntax-obsidian) | 3 | 2.0.0 | listed | [view](themes/panda-syntax/screenshot.png) |
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
-| [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed | [view](themes/panorama/screenshot.png) |
+| [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed, repo gone | [view](themes/panorama/screenshot.png) |
 | [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed | [view](themes/paper-blue/screenshot.jpg) |
 | [Paper Ember](themes/paper-ember) | [yeechak/paper-ember](https://github.com/yeechak/paper-ember) | 2 | 0.2.3 | delisted, repo gone |  |
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
