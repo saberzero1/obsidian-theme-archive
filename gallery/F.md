@@ -54,7 +54,7 @@
 <td width="33%" valign="top"><a href="../themes/foreglow"><img src="../themes/foreglow/screenshot.png" alt="Foreglow" width="100%" loading="lazy"></a><br><a href="../themes/foreglow"><b>Foreglow</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/forest-and-cream"><img src="../themes/forest-and-cream/screenshot.webp" alt="Forest and Cream" width="100%" loading="lazy"></a><br><a href="../themes/forest-and-cream"><b>Forest and Cream</b></a></td>
+<td width="33%" valign="top"><a href="../themes/forest-and-cream"><img src="../themes/forest-and-cream/screenshot.png" alt="Forest and Cream" width="100%" loading="lazy"></a><br><a href="../themes/forest-and-cream"><b>Forest and Cream</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forest-phosphor"><img src="../themes/forest-phosphor/screenshot.png" alt="Forest Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/forest-phosphor"><b>Forest Phosphor</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forestrest"><img src="../themes/forestrest/screenshot.png" alt="ForestRest" width="100%" loading="lazy"></a><br><a href="../themes/forestrest"><b>ForestRest</b></a></td>
 </tr>
