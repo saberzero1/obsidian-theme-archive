@@ -761,7 +761,7 @@
 | [Milk Tea](themes/milk-tea) | [artemislin/obsidian-milk-tea-theme](https://github.com/artemislin/obsidian-milk-tea-theme) | 1 | 0.1.0 | listed | [view](themes/milk-tea/screenshot.png) |
 | [Mimir](themes/mimir) | [bittanaycha/obsidian-mimir-theme](https://github.com/bittanaycha/obsidian-mimir-theme) | 2 | 1.0.1 | listed | [view](themes/mimir/screenshot.png) |
 | [minilite](themes/minilite) | [jrayas/minilite](https://github.com/jrayas/minilite) | 5 | 0.1.4 | listed | [view](themes/minilite/screenshot.png) |
-| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed, repo gone | [view](themes/minilite-flat/screenshot.png) |
+| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed | [view](themes/minilite-flat/screenshot.png) |
 | [Minimal](themes/minimal) | [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) | 393 | 9.1.4 | listed | [view](themes/minimal/screenshot.png) |
 | [Minimal-Dark-Coder](themes/minimal-dark-coder) | [krishna-sen-programming-world/Minimal-Dark-Coder](https://github.com/krishna-sen-programming-world/Minimal-Dark-Coder) | 2 | 1.0.0 | listed | [view](themes/minimal-dark-coder/screenshot.jpg) |
 | [Minimal Dracula](themes/minimal-dracula) | [druxorey/minimal-dracula-for-obsidian](https://github.com/druxorey/minimal-dracula-for-obsidian) | 29 | 1.8.8 | listed | [view](themes/minimal-dracula/screenshot.png) |
@@ -1170,7 +1170,7 @@
 | [Solitude](themes/solitude) | [KyleKlus/solitude-obsidian-theme](https://github.com/KyleKlus/solitude-obsidian-theme) | 33 | 2.8.4 | removed | [view](themes/solitude/screenshot.png) |
 | [Soloing](themes/soloing) | [isax785/obsidian-soloing](https://github.com/isax785/obsidian-soloing) | 2 | 1.1.0 | listed | [view](themes/soloing/screenshot.png) |
 | [Songyun Qinghe](themes/songyun-qinghe) | [jackyoung022/Obsidian-SongStyle](https://github.com/jackyoung022/Obsidian-SongStyle) | 6 | 1.3.1 | listed | [view](themes/songyun-qinghe/screenshot.png) |
-| [Soothe](themes/soothe) | [awesomedog/obsidian-soothe](https://github.com/awesomedog/obsidian-soothe) | 2 | 1.1.0 | listed, repo gone | [view](themes/soothe/screenshot.png) |
+| [Soothe](themes/soothe) | [awesomedog/obsidian-soothe](https://github.com/awesomedog/obsidian-soothe) | 2 | 1.1.0 | listed | [view](themes/soothe/screenshot.png) |
 | [Sora](themes/sora) | [aejkatappaja/sora-obsidian](https://github.com/aejkatappaja/sora-obsidian) | 5 | 1.9.0 | listed | [view](themes/sora/screenshot.jpg) |
 | [Space](themes/space) | [bhappen/obsidian-space](https://github.com/bhappen/obsidian-space) | 7 | 1.0.5 | listed | [view](themes/space/screenshot.png) |
 | [Space to think](themes/space-to-think) | [guguthecoder/obsidian-space-to-think](https://github.com/guguthecoder/obsidian-space-to-think) | 4 | 1.0.3 | listed | [view](themes/space-to-think/screenshot.png) |
@@ -1216,7 +1216,7 @@
 | [Sunflex](themes/sunflex) | [sunxuecong/Sunflex](https://github.com/sunxuecong/Sunflex) | 5 | 1.0.4 | listed | [view](themes/sunflex/screenshot.png) |
 | [Sunset Drive](themes/sunset-drive) | [gustavczar/sunset-drive](https://github.com/gustavczar/sunset-drive) | 3 | 0.1.2 | listed | [view](themes/sunset-drive/screenshot.png) |
 | [Superflat](themes/superflat) | [foreverwelearn/obsidian-superflat](https://github.com/foreverwelearn/obsidian-superflat) | 4 | 2.0.0 | listed | [view](themes/superflat/screenshot.png) |
-| [Suzuri](themes/suzuri) | [xaniry/obsidian-theme-suzuri](https://github.com/xaniry/obsidian-theme-suzuri) | 1 | 0.1.1 | listed, repo gone | [view](themes/suzuri/screenshot.png) |
+| [Suzuri](themes/suzuri) | [xaniry/obsidian-theme-suzuri](https://github.com/xaniry/obsidian-theme-suzuri) | 1 | 0.1.1 | listed | [view](themes/suzuri/screenshot.png) |
 | [Swak](themes/swak) | [swak-inc/obsidian-theme-swak](https://github.com/swak-inc/obsidian-theme-swak) | 10 | 1.1.5 | listed | [view](themes/swak/screenshot.png) |
 | [Synapse](themes/synapse) | [curioussynapse/obsidian-theme-synapse](https://github.com/curioussynapse/obsidian-theme-synapse) | 2 | 1.0.2 | listed | [view](themes/synapse/screenshot.png) |
 | [Synkk Sketch Book](themes/synkk-sketch-book) | [tawandajosephmutsena/synkk-sketch-book](https://github.com/tawandajosephmutsena/synkk-sketch-book) | 6 | 1.0.5 | listed | [view](themes/synkk-sketch-book/screenshot.png) |
