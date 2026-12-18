@@ -1243,7 +1243,7 @@
 | [The Grid](themes/the-grid) | [mkenway01-cloud/obsidian-the-grid](https://github.com/mkenway01-cloud/obsidian-the-grid) | 3 | 1.0.2 | listed | [view](themes/the-grid/screenshot.png) |
 | [Theme-That-Shall-Not-Be-Named](themes/theme-that-shall-not-be-named) | [choptv/Obsidian-Theme-That-Shall-Not-Be-Named](https://github.com/choptv/Obsidian-Theme-That-Shall-Not-Be-Named) | 4 | 0.0.0 | listed | [view](themes/theme-that-shall-not-be-named/screenshot.png) |
 | [TheWonderSpace](themes/thewonderspace) | [qays3/TheWonderSpace](https://github.com/qays3/TheWonderSpace) | 3 | 1.0.1 | listed | [view](themes/thewonderspace/screenshot.png) |
-| [Things](themes/things) | [colineckert/obsidian-things](https://github.com/colineckert/obsidian-things) | 88 | 2.2.6 | listed, repo gone | [view](themes/things/screenshot.png) |
+| [Things](themes/things) | [colineckert/obsidian-things](https://github.com/colineckert/obsidian-things) | 88 | 2.2.6 | listed | [view](themes/things/screenshot.png) |
 | [Things 3](themes/things-3) | [mrparalloid/obsidian-things](https://github.com/mrparalloid/obsidian-things) | 81 | 2.7.7 | listed | [view](themes/things-3/screenshot.jpg) |
 | [Third Brain Neon](themes/third-brain-neon) | [narcosia/third-brain-neon](https://github.com/narcosia/third-brain-neon) | 5 | 1.0.4 | listed | [view](themes/third-brain-neon/screenshot.png) |
 | [Tiniri](themes/tiniri) | [vladstudio/tiniri-obsidian](https://github.com/vladstudio/tiniri-obsidian) | 2 | 1.0.1 | listed | [view](themes/tiniri/screenshot.png) |
