@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/h2-os"><img src="../themes/h2-os/screenshot.png" alt="H2 OS" width="100%" loading="lazy"></a><br><a href="../themes/h2-os"><b>H2 OS</b></a></td>
-<td width="33%" valign="top"><a href="../themes/hacker-blue"><img src="../themes/hacker-blue/screenshot.webp" alt="Hacker Blue" width="100%" loading="lazy"></a><br><a href="../themes/hacker-blue"><b>Hacker Blue</b></a></td>
+<td width="33%" valign="top"><a href="../themes/hacker-blue"><img src="../themes/hacker-blue/screenshot.png" alt="Hacker Blue" width="100%" loading="lazy"></a><br><a href="../themes/hacker-blue"><b>Hacker Blue</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hackpuntes"><img src="../themes/hackpuntes/screenshot.png" alt="Hackpuntes" width="100%" loading="lazy"></a><br><a href="../themes/hackpuntes"><b>Hackpuntes</b></a></td>
 </tr>
 <tr>
