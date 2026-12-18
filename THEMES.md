@@ -240,7 +240,7 @@
 | [Bumblebee](themes/bumblebee) | [kulysocc/obsidian-bumblebee](https://github.com/kulysocc/obsidian-bumblebee) | 6 | 1.1.0 | listed | [view](themes/bumblebee/screenshot.png) |
 | [Bureau](themes/bureau) | [sonophage/Bureau](https://github.com/sonophage/Bureau) | 33 | 2.16.0 | listed | [view](themes/bureau/screenshot.webp) |
 | [Byrcen Breathe](themes/byrcen-breathe) | [byrcen/byrcen-breathe](https://github.com/byrcen/byrcen-breathe) | 1 | 1.0.0 | listed | [view](themes/byrcen-breathe/screenshot.png) |
-| [caffeine](themes/caffeine) | [oomniss/caffeine-obsidian-theme](https://github.com/oomniss/caffeine-obsidian-theme) | 4 | 1.1.0 | listed | [view](themes/caffeine/screenshot.png) |
+| [caffeine](themes/caffeine) | [oomniss/caffeine-obsidian-theme](https://github.com/oomniss/caffeine-obsidian-theme) | 4 | 1.1.0 | listed, repo gone | [view](themes/caffeine/screenshot.png) |
 | [Cairn](themes/cairn) | [iblinkq/cairn-theme](https://github.com/iblinkq/cairn-theme) | 7 | 0.2.4 | listed | [view](themes/cairn/screenshot.png) |
 | [Cajafuerte](themes/cajafuerte) | [areajoerda/CAJAFUERTE](https://github.com/areajoerda/CAJAFUERTE) | 1 | 1.0.0 | listed | [view](themes/cajafuerte/screenshot.png) |
 | [California Coast](themes/california-coast) | [mgmeyers/obsidian-california-coast-theme](https://github.com/mgmeyers/obsidian-california-coast-theme) | 117 | legacy-20220804 | delisted | [view](themes/california-coast/screenshot.png) |
@@ -563,7 +563,7 @@
 | [Grill](themes/grill) | [theadamdanielsson/grill-theme](https://github.com/theadamdanielsson/grill-theme) | 3 | 1.1.0 | listed | [view](themes/grill/screenshot.png) |
 | [Grimoire](themes/grimoire) | [real-fruit-snacks/obsidian-grimoire](https://github.com/real-fruit-snacks/obsidian-grimoire) | 3 | 1.0.2 | delisted, repo gone | [view](themes/grimoire/screenshot.png) |
 | [Grimoire App](themes/grimoire-app) | [paveldegtyaruk-commits/obsidian-grimoire-theme](https://github.com/paveldegtyaruk-commits/obsidian-grimoire-theme) | 2 | 0.1.1 | listed | [view](themes/grimoire-app/screenshot.png) |
-| [Grounded Tierra](themes/grounded-tierra) | [adelaidasofia/obsidian-grounded-tierra](https://github.com/adelaidasofia/obsidian-grounded-tierra) | 1 | 1.0.0 | listed |  |
+| [Grounded Tierra](themes/grounded-tierra) | [adelaidasofia/obsidian-grounded-tierra](https://github.com/adelaidasofia/obsidian-grounded-tierra) | 1 | 1.0.0 | listed, repo gone |  |
 | [Gruber Darker](themes/gruber-darker) | [aduneer/gruber-darker-obsidian](https://github.com/aduneer/gruber-darker-obsidian) | 4 | 2.2.0 | listed | [view](themes/gruber-darker/screenshot.png) |
 | [Gruvbox Calm](themes/gruvbox-calm) | [syeraalfrdzi/gruvbox-calm-obsidian](https://github.com/syeraalfrdzi/gruvbox-calm-obsidian) | 2 | 1.0.1 | listed | [view](themes/gruvbox-calm/screenshot.png) |
 | [gummy](themes/gummy) | [7368697661/gummy](https://github.com/7368697661/gummy) | 1 | 1.0.0.1 | removed | [view](themes/gummy/screenshot.png) |
@@ -931,7 +931,7 @@
 | [Omarchy X NeoBrutal](themes/omarchy-x-neobrutal) | [deveshsoni973/omarchyXneobrutalObsidanTheme](https://github.com/deveshsoni973/omarchyXneobrutalObsidanTheme) | 3 | 1.2.0 | listed | [view](themes/omarchy-x-neobrutal/screenshot.png) |
 | [Omega](themes/omega) | [omegacentauri68/Omega-Theme-for-Obsidian](https://github.com/omegacentauri68/Omega-Theme-for-Obsidian) | 4 | 1.1.0 | listed | [view](themes/omega/screenshot.png) |
 | [Omnia Ex Machina](themes/omnia-ex-machina) | [tuliopc23/omnia-ex-machina](https://github.com/tuliopc23/omnia-ex-machina) | 3 | 1.1.0 | listed | [view](themes/omnia-ex-machina/screenshot.png) |
-| [One Dark Pro](themes/one-dark-pro) | [w4t4r/obsidian-one-dark-pro](https://github.com/w4t4r/obsidian-one-dark-pro) | 4 | 1.0.3 | listed | [view](themes/one-dark-pro/screenshot.png) |
+| [One Dark Pro](themes/one-dark-pro) | [w4t4r/obsidian-one-dark-pro](https://github.com/w4t4r/obsidian-one-dark-pro) | 4 | 1.0.3 | listed, repo gone | [view](themes/one-dark-pro/screenshot.png) |
 | [One Half Dark](themes/one-half-dark) | [overjoyde/obsidian-one-half-dark](https://github.com/overjoyde/obsidian-one-half-dark) | 2 | 1.0.1 | listed | [view](themes/one-half-dark/screenshot.png) |
 | [One Oracle Developer](themes/one-oracle-developer) | [jkvetina/obsidian-one-oracle-developer](https://github.com/jkvetina/obsidian-one-oracle-developer) | 2 | 1.1.0 | listed | [view](themes/one-oracle-developer/screenshot.png) |
 | [OneNice](themes/onenice) | [sunhaloo/OneNice](https://github.com/sunhaloo/OneNice) | 3 | 0.0.2 | listed | [view](themes/onenice/screenshot.png) |
@@ -985,7 +985,7 @@
 | [Pastello](themes/pastello) | [raccoon-overlord-dev/obsidian-pastello-theme](https://github.com/raccoon-overlord-dev/obsidian-pastello-theme) | 5 | 1.1.1 | listed | [view](themes/pastello/screenshot.png) |
 | [Pelagic Glass](themes/pelagic-glass) | [alexxhchen-nu/pelagic-glass](https://github.com/alexxhchen-nu/pelagic-glass) | 2 | 0.1.1 | listed | [view](themes/pelagic-glass/screenshot.png) |
 | [Pensea](themes/pensea) | [y15865708228-pixel/pensea-theme](https://github.com/y15865708228-pixel/pensea-theme) | 13 | 1.1.7 | listed | [view](themes/pensea/screenshot.png) |
-| [Penumbra](themes/penumbra) | [jbisits/penumbra-obsidian-theme](https://github.com/jbisits/penumbra-obsidian-theme) | 19 | 1.0.0 | listed | [view](themes/penumbra/screenshot.png) |
+| [Penumbra](themes/penumbra) | [jbisits/penumbra-obsidian-theme](https://github.com/jbisits/penumbra-obsidian-theme) | 19 | 1.0.0 | listed, repo gone | [view](themes/penumbra/screenshot.png) |
 | [Perch](themes/perch) | [bewater8066/obsidian-theme-perch](https://github.com/bewater8066/obsidian-theme-perch) | 4 | 1.3.0 | listed | [view](themes/perch/screenshot.png) |
 | [Perso](themes/perso) | [behrouze/obsidian-theme](https://github.com/behrouze/obsidian-theme) | 6 | 1.0.4 | listed | [view](themes/perso/screenshot.png) |
 | [Petalo](themes/petalo) | [maspkds/petalo-obsidian-theme](https://github.com/maspkds/petalo-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/petalo/screenshot.png) |
