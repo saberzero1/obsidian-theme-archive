@@ -228,11 +228,15 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   size-adjust: 106.25%;
 }
 
-/* 16px 正文下，Chromium 对调整后的苹方每字仍少分配约 0.006px。
-   补回字距比再增大字体更精确，整行中文刚好排满时也不会挤出末字。 */
+/* Chromium 在字体缩放后按屏幕比例取整。16px 正文在 1x 下每字少约 0.006px，
+   在 2x 下只少约 0.0012px。沿用 1x 的值会让 800px 满行的第 50 个汉字换行。 */
+@media (resolution: 2dppx) {
+  .mod-macos { --paperlive-body-tracking: 0.0012px; }
+}
+
 .mod-macos .markdown-preview-view.markdown-rendered p,
 .mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) {
-  letter-spacing: 0.006px;
+  letter-spacing: var(--paperlive-body-tracking, 0.006px);
 }
 
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
@@ -469,7 +473,13 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote, .paperlive-gap, :has(> br:only-child)) + .HyperMD-quote {
-  padding-top: 0.8em;
+  --paperlive-quote-gap: var(--p-spacing);
+  padding-top: var(--paperlive-quote-gap);
+}
+
+/* 引用紧跟正文时，段间距在首行的内边距里。竖线从引用文字的行框开始。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote::before {
+  top: var(--paperlive-quote-gap, 0);
 }
 
 .markdown-rendered blockquote {
