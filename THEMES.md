@@ -12,7 +12,7 @@
 | [AbsoluteGruv](themes/absolutegruv) | [kkyrusobad/AbsoluteGruv](https://github.com/kkyrusobad/AbsoluteGruv) | 8 | 2.0.3 | listed | [view](themes/absolutegruv/screenshot.png) |
 | [AbsolutelyBaseline](themes/absolutelybaseline) | [dingye0604/AbsolutelyBaseline](https://github.com/dingye0604/AbsolutelyBaseline) | 3 | 1.0.2 | listed | [view](themes/absolutelybaseline/screenshot.jpg) |
 | [AbsolutelyGlass](themes/absolutelyglass) | [dingye0604/AbsolutelyGlass](https://github.com/dingye0604/AbsolutelyGlass) | 8 | 1.0.11 | listed | [view](themes/absolutelyglass/screenshot.jpg) |
-| [Abyssal](themes/abyssal) | [tazpellegrini/abyssalobsidian](https://github.com/tazpellegrini/abyssalobsidian) | 1 | 1.0.0 | listed | [view](themes/abyssal/screenshot.png) |
+| [Abyssal](themes/abyssal) | [tazpellegrini/abyssalobsidian](https://github.com/tazpellegrini/abyssalobsidian) | 1 | 1.0.0 | listed, repo gone | [view](themes/abyssal/screenshot.png) |
 | [Academic-Vibes](themes/academic-vibes) | [fleyreal/academic-vibes-theme](https://github.com/fleyreal/academic-vibes-theme) | 6 | 0.1.6 | listed | [view](themes/academic-vibes/screenshot.png) |
 | [Achmage Atelier](themes/achmage-atelier) | [laguna821/obsidian-achmage-atelier](https://github.com/laguna821/obsidian-achmage-atelier) | 5 | 0.6.1 | listed | [view](themes/achmage-atelier/screenshot.png) |
 | [Acid Xerox](themes/acid-xerox) | [remriel/acid-xerox-theme](https://github.com/remriel/acid-xerox-theme) | 8 | 1.0.7 | listed | [view](themes/acid-xerox/screenshot.png) |
@@ -101,7 +101,7 @@
 | [Ayu Palette](themes/ayu-palette) | [iodic/obsidian-ayu-theme](https://github.com/iodic/obsidian-ayu-theme) | 1 | 1.0.0 | delisted | [view](themes/ayu-palette/screenshot.png) |
 | [Ayu Simple](themes/ayu-simple) | [lobrenov/obsidian-theme-ayu](https://github.com/lobrenov/obsidian-theme-ayu) | 1 | 1.0.0 | listed | [view](themes/ayu-simple/screenshot.png) |
 | [Azeroth](themes/azeroth) | [shaktoth/WoW-Warcraft-UI-Obsidian-Theme](https://github.com/shaktoth/WoW-Warcraft-UI-Obsidian-Theme) | 3 | 1.0.2 | listed | [view](themes/azeroth/screenshot.png) |
-| [Azulejo Brutalism](themes/azulejo-brutalism) | [verticalheretic/azulejo-brutalism-obsidian](https://github.com/verticalheretic/azulejo-brutalism-obsidian) | 2 | 1.0.1 | listed | [view](themes/azulejo-brutalism/screenshot.png) |
+| [Azulejo Brutalism](themes/azulejo-brutalism) | [verticalheretic/azulejo-brutalism-obsidian](https://github.com/verticalheretic/azulejo-brutalism-obsidian) | 2 | 1.0.1 | listed, repo gone | [view](themes/azulejo-brutalism/screenshot.png) |
 | [Azure](themes/azure) | [annagracedev/obsidian-azure](https://github.com/annagracedev/obsidian-azure) | 3 | 1.1.0 | delisted | [view](themes/azure/screenshot.png) |
 | [Bamboo China](themes/bamboo-china) | [miaoziguan/obsidian-bamboo-china](https://github.com/miaoziguan/obsidian-bamboo-china) | 63 | 3.2.73 | listed | [view](themes/bamboo-china/screenshot.png) |
 | [Basalt](themes/basalt) | [joostmbakker/obsidian-basalt](https://github.com/joostmbakker/obsidian-basalt) | 6 | 1.2.0 | listed | [view](themes/basalt/screenshot.png) |
@@ -425,7 +425,7 @@
 | [Duskstone](themes/duskstone) | [xwtaidev/obsidian-duskstone-theme](https://github.com/xwtaidev/obsidian-duskstone-theme) | 2 | 1.0.1 | listed | [view](themes/duskstone/screenshot.png) |
 | [Dusty](themes/dusty) | [rainpour/obsidian-dusty-theme](https://github.com/rainpour/obsidian-dusty-theme) | 3 | 0.1.2 | listed | [view](themes/dusty/screenshot.png) |
 | [Dynamic Color](themes/dynamic-color) | [rodydavis/obsidian-dynamic-color](https://github.com/rodydavis/obsidian-dynamic-color) | 1 | 1.0.0 | listed | [view](themes/dynamic-color/screenshot.png) |
-| [E-ink](themes/e-ink) | [matteoandradeboschi/e-ink](https://github.com/matteoandradeboschi/e-ink) | 3 | 1.1.1 | listed | [view](themes/e-ink/screenshot.png) |
+| [E-ink](themes/e-ink) | [matteoandradeboschi/e-ink](https://github.com/matteoandradeboschi/e-ink) | 3 | 1.1.1 | listed, repo gone | [view](themes/e-ink/screenshot.png) |
 | [E Ink Reader](themes/e-ink-reader) | [tutivsoft-com/obsidian-theme-e-ink-reader](https://github.com/tutivsoft-com/obsidian-theme-e-ink-reader) | 5 | 3.2.2 | listed | [view](themes/e-ink-reader/screenshot.png) |
 | [Earthsong](themes/earthsong) | [urfv/earthsong-obsidian-theme](https://github.com/urfv/earthsong-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/earthsong/screenshot.png) |
 | [Ebullientworks](themes/ebullientworks) | [ebullient/obsidian-theme-ebullientworks](https://github.com/ebullient/obsidian-theme-ebullientworks) | 122 | 2.0.3 | listed | [view](themes/ebullientworks/screenshot.jpg) |
@@ -646,8 +646,8 @@
 | [Kami](themes/kami) | [kmor8/KamiTheme](https://github.com/kmor8/KamiTheme) | 3 | 0.1.2 | delisted | [view](themes/kami/screenshot.png) |
 | [Kami Reader](themes/kami-reader) | [kkenny0/obsidian-kami](https://github.com/kkenny0/obsidian-kami) | 15 | 0.4.0 | listed | [view](themes/kami-reader/screenshot.png) |
 | [Kanagawa](themes/kanagawa) | [sspaeti/obsidian_kanagawa](https://github.com/sspaeti/obsidian_kanagawa) | 11 | 4.0.1 | listed | [view](themes/kanagawa/screenshot.png) |
-| [Kanagawa Hokusai](themes/kanagawa-hokusai) | [k3-2o/kanagawa-hokusai](https://github.com/k3-2o/kanagawa-hokusai) | 3 | 1.0.0 | listed | [view](themes/kanagawa-hokusai/screenshot.png) |
-| [Kanagawa Nvim](themes/kanagawa-nvim) | [alcx224/Kanagawa-Nvim-for-Obsidian](https://github.com/alcx224/Kanagawa-Nvim-for-Obsidian) | 6 | 1.4.2 | listed | [view](themes/kanagawa-nvim/screenshot.png) |
+| [Kanagawa Hokusai](themes/kanagawa-hokusai) | [k3-2o/kanagawa-hokusai](https://github.com/k3-2o/kanagawa-hokusai) | 3 | 1.0.0 | listed, repo gone | [view](themes/kanagawa-hokusai/screenshot.png) |
+| [Kanagawa Nvim](themes/kanagawa-nvim) | [alcx224/Kanagawa-Nvim-for-Obsidian](https://github.com/alcx224/Kanagawa-Nvim-for-Obsidian) | 6 | 1.4.2 | listed, repo gone | [view](themes/kanagawa-nvim/screenshot.png) |
 | [Kanagawa Palette](themes/kanagawa-palette) | [kmkkiii/obsidian-kanagawa-theme](https://github.com/kmkkiii/obsidian-kanagawa-theme) | 1 | 1.0.0 | listed | [view](themes/kanagawa-palette/screenshot.png) |
 | [Kanagawa Paper](themes/kanagawa-paper) | [sspaeti/obsidian_kanagawa_paper](https://github.com/sspaeti/obsidian_kanagawa_paper) | 2 | 2.0.0 | listed | [view](themes/kanagawa-paper/screenshot.jpg) |
 | [Kanagawa Tide](themes/kanagawa-tide) | [inovector/obsidian-kanagawa-tide](https://github.com/inovector/obsidian-kanagawa-tide) | 2 | 1.0.1 | listed | [view](themes/kanagawa-tide/screenshot.webp) |
@@ -655,7 +655,7 @@
 | [Karadigm](themes/karadigm) | [lukokaravan-cloud/karadigm](https://github.com/lukokaravan-cloud/karadigm) | 1 | 0.8.0 | listed | [view](themes/karadigm/screenshot.png) |
 | [Keli365 Paper](themes/keli365-paper) | [keli365/keli365-paper-css](https://github.com/keli365/keli365-paper-css) | 2 | 1.1.0 | listed | [view](themes/keli365-paper/screenshot.png) |
 | [Keyline](themes/keyline) | [badtobad/obsidian-keyline](https://github.com/badtobad/obsidian-keyline) | 7 | 0.8.28 | listed | [view](themes/keyline/screenshot.png) |
-| [Khazaf](themes/khazaf) | [isltanx/obsidian-khazaf](https://github.com/isltanx/obsidian-khazaf) | 3 | 0.2.1 | listed | [view](themes/khazaf/screenshot.png) |
+| [Khazaf](themes/khazaf) | [isltanx/obsidian-khazaf](https://github.com/isltanx/obsidian-khazaf) | 3 | 0.2.1 | listed, repo gone | [view](themes/khazaf/screenshot.png) |
 | [Kioku](themes/kioku) | [hanagatacyouitirou-collab/obsidian-kioku-theme](https://github.com/hanagatacyouitirou-collab/obsidian-kioku-theme) | 2 | 1.0.1 | listed | [view](themes/kioku/screenshot.png) |
 | [Kirei](themes/kirei) | [rushi-cheulwar/Kirei](https://github.com/rushi-cheulwar/Kirei) | 1 | 1.0.0 | listed | [view](themes/kirei/screenshot.webp) |
 | [Kiwi Mono](themes/kiwi-mono) | [c-sooyoung/kiwi-mono-obsidian-theme](https://github.com/c-sooyoung/kiwi-mono-obsidian-theme) | 2 | 1.1.0 | listed | [view](themes/kiwi-mono/screenshot.png) |
@@ -966,7 +966,7 @@
 | [Palenight](themes/palenight) | [nnniv/palenight.obsidian](https://github.com/nnniv/palenight.obsidian) | 3 | 1.0.2 | listed | [view](themes/palenight/screenshot.png) |
 | [Panda Syntax](themes/panda-syntax) | [linyanna/panda-syntax-obsidian](https://github.com/linyanna/panda-syntax-obsidian) | 3 | 2.0.0 | listed | [view](themes/panda-syntax/screenshot.png) |
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
-| [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed, repo gone | [view](themes/panorama/screenshot.png) |
+| [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed | [view](themes/panorama/screenshot.png) |
 | [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed | [view](themes/paper-blue/screenshot.jpg) |
 | [Paper Ember](themes/paper-ember) | [yeechak/paper-ember](https://github.com/yeechak/paper-ember) | 2 | 0.2.3 | delisted, repo gone |  |
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
