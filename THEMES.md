@@ -99,7 +99,7 @@
 | [Ayu Light & Mirage](themes/ayu-light-mirage) | [taronull/ayu-obsidian](https://github.com/taronull/ayu-obsidian) | 31 | 1.7.2 | delisted, repo gone | [view](themes/ayu-light-mirage/screenshot.png) |
 | [Ayu Mirage](themes/ayu-mirage) | [bcdavasconcelos/Obsidian-Ayu_Mirage](https://github.com/bcdavasconcelos/Obsidian-Ayu_Mirage) | 3 | 0.0.0 | listed | [view](themes/ayu-mirage/screenshot.png) |
 | [Ayu Palette](themes/ayu-palette) | [iodic/obsidian-ayu-theme](https://github.com/iodic/obsidian-ayu-theme) | 1 | 1.0.0 | delisted | [view](themes/ayu-palette/screenshot.png) |
-| [Ayu Simple](themes/ayu-simple) | [lobrenov/obsidian-theme-ayu](https://github.com/lobrenov/obsidian-theme-ayu) | 1 | 1.0.0 | listed | [view](themes/ayu-simple/screenshot.png) |
+| [Ayu Simple](themes/ayu-simple) | [lobrenov/obsidian-theme-ayu](https://github.com/lobrenov/obsidian-theme-ayu) | 1 | 1.0.0 | listed, repo gone | [view](themes/ayu-simple/screenshot.png) |
 | [Azeroth](themes/azeroth) | [shaktoth/WoW-Warcraft-UI-Obsidian-Theme](https://github.com/shaktoth/WoW-Warcraft-UI-Obsidian-Theme) | 3 | 1.0.2 | listed | [view](themes/azeroth/screenshot.png) |
 | [Azulejo Brutalism](themes/azulejo-brutalism) | [verticalheretic/azulejo-brutalism-obsidian](https://github.com/verticalheretic/azulejo-brutalism-obsidian) | 2 | 1.0.1 | listed | [view](themes/azulejo-brutalism/screenshot.png) |
 | [Azure](themes/azure) | [annagracedev/obsidian-azure](https://github.com/annagracedev/obsidian-azure) | 3 | 1.1.0 | delisted | [view](themes/azure/screenshot.png) |
@@ -157,7 +157,7 @@
 | [Borozdov Beaker](themes/borozdov-beaker) | [borozdov-obsidian-themes/beaker](https://github.com/borozdov-obsidian-themes/beaker) | 2 | 1.0.1 | delisted | [view](themes/borozdov-beaker/screenshot.png) |
 | [Borozdov Blueline](themes/borozdov-blueline) | [borozdov-obsidian-themes/blueline](https://github.com/borozdov-obsidian-themes/blueline) | 2 | 1.0.1 | delisted | [view](themes/borozdov-blueline/screenshot.png) |
 | [Borozdov Brief](themes/borozdov-brief) | [borozdov-obsidian-themes/brief](https://github.com/borozdov-obsidian-themes/brief) | 2 | 1.0.1 | delisted | [view](themes/borozdov-brief/screenshot.png) |
-| [Borozdov Broadside](themes/borozdov-broadside) | [borozdov-obsidian-themes/broadside](https://github.com/borozdov-obsidian-themes/broadside) | 2 | 1.0.1 | delisted | [view](themes/borozdov-broadside/screenshot.png) |
+| [Borozdov Broadside](themes/borozdov-broadside) | [borozdov-obsidian-themes/broadside](https://github.com/borozdov-obsidian-themes/broadside) | 2 | 1.0.1 | delisted, repo gone | [view](themes/borozdov-broadside/screenshot.png) |
 | [Borozdov Bulletin](themes/borozdov-bulletin) | [borozdov-obsidian-themes/bulletin](https://github.com/borozdov-obsidian-themes/bulletin) | 2 | 1.0.1 | delisted | [view](themes/borozdov-bulletin/screenshot.png) |
 | [Borozdov Cabin](themes/borozdov-cabin) | [borozdov-obsidian-themes/cabin](https://github.com/borozdov-obsidian-themes/cabin) | 3 | 1.0.2 | delisted | [view](themes/borozdov-cabin/screenshot.png) |
 | [Borozdov Canopy](themes/borozdov-canopy) | [borozdov-obsidian-themes/canopy](https://github.com/borozdov-obsidian-themes/canopy) | 3 | 1.0.2 | delisted | [view](themes/borozdov-canopy/screenshot.png) |
@@ -219,7 +219,7 @@
 | [Borozdov Spruce](themes/borozdov-spruce) | [borozdov-obsidian-themes/spruce](https://github.com/borozdov-obsidian-themes/spruce) | 2 | 1.0.1 | delisted | [view](themes/borozdov-spruce/screenshot.png) |
 | [Borozdov Terracotta](themes/borozdov-terracotta) | [borozdov-obsidian-themes/terracotta](https://github.com/borozdov-obsidian-themes/terracotta) | 2 | 1.0.1 | delisted | [view](themes/borozdov-terracotta/screenshot.png) |
 | [Borozdov Terrarium](themes/borozdov-terrarium) | [borozdov-obsidian-themes/terrarium](https://github.com/borozdov-obsidian-themes/terrarium) | 2 | 1.0.1 | delisted | [view](themes/borozdov-terrarium/screenshot.png) |
-| [Borozdov Tracing](themes/borozdov-tracing) | [borozdov-obsidian-themes/tracing](https://github.com/borozdov-obsidian-themes/tracing) | 2 | 1.0.1 | delisted | [view](themes/borozdov-tracing/screenshot.png) |
+| [Borozdov Tracing](themes/borozdov-tracing) | [borozdov-obsidian-themes/tracing](https://github.com/borozdov-obsidian-themes/tracing) | 2 | 1.0.1 | delisted, repo gone | [view](themes/borozdov-tracing/screenshot.png) |
 | [Borozdov Trellis](themes/borozdov-trellis) | [borozdov-obsidian-themes/trellis](https://github.com/borozdov-obsidian-themes/trellis) | 3 | 1.1.1 | listed | [view](themes/borozdov-trellis/screenshot.png) |
 | [Borozdov Understory](themes/borozdov-understory) | [borozdov-obsidian-themes/understory](https://github.com/borozdov-obsidian-themes/understory) | 2 | 1.0.1 | delisted | [view](themes/borozdov-understory/screenshot.png) |
 | [Borozdov Utility](themes/borozdov-utility) | [borozdov-obsidian-themes/utility](https://github.com/borozdov-obsidian-themes/utility) | 3 | 1.1.1 | listed | [view](themes/borozdov-utility/screenshot.png) |
