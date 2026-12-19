@@ -219,8 +219,24 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   unicode-range: U+2190-2193;
 }
 
+/* 正文字号 16px 时，WebKit 为这些表情符号保留 21px，Chromium 默认只有 20px。
+   只调整本机 Apple Color Emoji，缺少这款字体时继续使用系统回退字体。 */
+@font-face {
+  font-family: "Paperlive Emoji";
+  src: local("Apple Color Emoji");
+  unicode-range: U+1F300-1FAFF;
+  size-adjust: 106.25%;
+}
+
+/* 16px 正文下，Chromium 对调整后的苹方每字仍少分配约 0.006px。
+   补回字距比再增大字体更精确，整行中文刚好排满时也不会挤出末字。 */
+.mod-macos .markdown-preview-view.markdown-rendered p,
+.mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) {
+  letter-spacing: 0.006px;
+}
+
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
-  --font-text: "Paperlive Arrows", "Paperlive Open Sans", "Helvetica Neue", "Paperlive PingFang", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-text: "Paperlive Arrows", "Paperlive Emoji", "Paperlive Open Sans", "Helvetica Neue", "Paperlive PingFang", "PingFang SC", "Microsoft YaHei", sans-serif;
   --text-normal: var(--paperlive-ink);
   --link-color: var(--paperlive-link);
   --link-external-color: var(--paperlive-link);
@@ -556,6 +572,19 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   line-height: inherit;
   vertical-align: top;
   box-decoration-break: slice;
+}
+
+/* 软折行处的空格保留在文本中，但不挤走前面的文字。代码块和单元格沿用宿主的折行方式。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-content.cm-lineWrapping > .cm-line:not(.HyperMD-codeblock, .HyperMD-table-row, .HyperMD-header, .typora-quote-heading) {
+  white-space: pre-wrap;
+}
+
+/* macOS 上相同字号的行内代码在 Chromium 中比 WebKit 高 1px。
+   只移动代码本身，避免长代码独占一行时改变行高和上下键的落点。 */
+.mod-macos .markdown-rendered :is(p, li) > code,
+.mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading) .cm-inline-code:not(.cm-formatting) {
+  position: relative;
+  top: 1px;
 }
 
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6) code,
