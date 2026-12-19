@@ -150,7 +150,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cosmos"><img src="../themes/cosmos/screenshot.png" alt="Cosmos" width="100%" loading="lazy"></a><br><a href="../themes/cosmos"><b>Cosmos</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cotton-and-petals"><img src="../themes/cotton-and-petals/screenshot.webp" alt="Cotton and Petals" width="100%" loading="lazy"></a><br><a href="../themes/cotton-and-petals"><b>Cotton and Petals</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cotton-and-petals"><img src="../themes/cotton-and-petals/screenshot.png" alt="Cotton and Petals" width="100%" loading="lazy"></a><br><a href="../themes/cotton-and-petals"><b>Cotton and Petals</b></a></td>
 <td width="33%" valign="top"><a href="../themes/countryside-dark-claude"><img src="../themes/countryside-dark-claude/screenshot.png" alt="Countryside-Dark-Claude" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-claude"><b>Countryside-Dark-Claude</b></a></td>
 </tr>
 <tr>
