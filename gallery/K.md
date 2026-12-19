@@ -34,7 +34,7 @@
 <td width="33%" valign="top"><a href="../themes/kirei"><img src="../themes/kirei/screenshot.webp" alt="Kirei" width="100%" loading="lazy"></a><br><a href="../themes/kirei"><b>Kirei</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/kissa"><img src="../themes/kissa/screenshot.webp" alt="Kissa" width="100%" loading="lazy"></a><br><a href="../themes/kissa"><b>Kissa</b></a></td>
+<td width="33%" valign="top"><a href="../themes/kissa"><img src="../themes/kissa/screenshot.png" alt="Kissa" width="100%" loading="lazy"></a><br><a href="../themes/kissa"><b>Kissa</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kiwi-mono"><img src="../themes/kiwi-mono/screenshot.png" alt="Kiwi Mono" width="100%" loading="lazy"></a><br><a href="../themes/kiwi-mono"><b>Kiwi Mono</b></a></td>
 <td width="33%" valign="top"><a href="../themes/klob-standard"><img src="../themes/klob-standard/screenshot.png" alt="klob standard" width="100%" loading="lazy"></a><br><a href="../themes/klob-standard"><b>klob standard</b></a></td>
 </tr>
