@@ -757,7 +757,7 @@
 | [Midnight](themes/midnight) | [SemiCirkle/Midnight-obsidian-theme](https://github.com/SemiCirkle/Midnight-obsidian-theme) | 1 | 1.0.0 | delisted, repo gone |  |
 | [Midnight-Fjord](themes/midnight-fjord) | [quinta0/Midnight-Fjord](https://github.com/quinta0/Midnight-Fjord) | 1 | 1.0.0 | listed | [view](themes/midnight-fjord/screenshot.png) |
 | [Midnight Fjord Black](themes/midnight-fjord-black) | [driftcowl/midnight-fjord-black](https://github.com/driftcowl/midnight-fjord-black) | 2 | 1.0.1 | listed | [view](themes/midnight-fjord-black/screenshot.png) |
-| [Midnight Store](themes/midnight-store) | [dlsdgj/Midnight-Store](https://github.com/dlsdgj/Midnight-Store) | 2 | 1.0.1 | listed | [view](themes/midnight-store/screenshot.png) |
+| [Midnight Store](themes/midnight-store) | [dlsdgj/Midnight-Store](https://github.com/dlsdgj/Midnight-Store) | 2 | 1.0.1 | listed, repo gone | [view](themes/midnight-store/screenshot.png) |
 | [Midnight Studio](themes/midnight-studio) | [marcimotoo/midnight-studio-obsidian](https://github.com/marcimotoo/midnight-studio-obsidian) | 2 | 1.0.1 | listed | [view](themes/midnight-studio/screenshot.png) |
 | [Milk Tea](themes/milk-tea) | [artemislin/obsidian-milk-tea-theme](https://github.com/artemislin/obsidian-milk-tea-theme) | 1 | 0.1.0 | listed | [view](themes/milk-tea/screenshot.png) |
 | [Mimir](themes/mimir) | [bittanaycha/obsidian-mimir-theme](https://github.com/bittanaycha/obsidian-mimir-theme) | 2 | 1.0.1 | listed | [view](themes/mimir/screenshot.png) |
