@@ -94,7 +94,7 @@
 | [Autotape](themes/autotape) | [1612elphi/autotape-theme](https://github.com/1612elphi/autotape-theme) | 1 | 1.0 | listed | [view](themes/autotape/screenshot.png) |
 | [Avatar](themes/avatar) | [cxj05h/obsidian-avatar](https://github.com/cxj05h/obsidian-avatar) | 2 | 1.1.0 | listed | [view](themes/avatar/screenshot.png) |
 | [AwareAI](themes/awareai) | [johncattrall/obsidian-awareai-theme](https://github.com/johncattrall/obsidian-awareai-theme) | 4 | 1.0.3 | listed | [view](themes/awareai/screenshot.png) |
-| [Ayu](themes/ayu) | [bcdavasconcelos/Obsidian-Ayu](https://github.com/bcdavasconcelos/Obsidian-Ayu) | 2 | legacy-20220213 | listed | [view](themes/ayu/screenshot.png) |
+| [Ayu](themes/ayu) | [bcdavasconcelos/Obsidian-Ayu](https://github.com/bcdavasconcelos/Obsidian-Ayu) | 2 | legacy-20220213 | listed, repo gone | [view](themes/ayu/screenshot.png) |
 | [Ayu Dark](themes/ayu-dark) | [adnan-malik-26/obsidian-ayu-dark](https://github.com/adnan-malik-26/obsidian-ayu-dark) | 1 | 0.1.0 | listed | [view](themes/ayu-dark/screenshot.png) |
 | [Ayu Light & Mirage](themes/ayu-light-mirage) | [taronull/ayu-obsidian](https://github.com/taronull/ayu-obsidian) | 31 | 1.7.2 | delisted, repo gone | [view](themes/ayu-light-mirage/screenshot.png) |
 | [Ayu Mirage](themes/ayu-mirage) | [bcdavasconcelos/Obsidian-Ayu_Mirage](https://github.com/bcdavasconcelos/Obsidian-Ayu_Mirage) | 3 | 0.0.0 | listed | [view](themes/ayu-mirage/screenshot.png) |
@@ -213,7 +213,7 @@
 | [Borozdov Pixel](themes/borozdov-pixel) | [borozdov-obsidian-themes/pixel](https://github.com/borozdov-obsidian-themes/pixel) | 2 | 1.0.1 | delisted | [view](themes/borozdov-pixel/screenshot.png) |
 | [Borozdov Quarto](themes/borozdov-quarto) | [borozdov-obsidian-themes/quarto](https://github.com/borozdov-obsidian-themes/quarto) | 2 | 1.0.1 | delisted | [view](themes/borozdov-quarto/screenshot.png) |
 | [Borozdov Ribbon](themes/borozdov-ribbon) | [borozdov-obsidian-themes/ribbon](https://github.com/borozdov-obsidian-themes/ribbon) | 2 | 1.0.1 | delisted | [view](themes/borozdov-ribbon/screenshot.png) |
-| [Borozdov Riverstone](themes/borozdov-riverstone) | [borozdov-obsidian-themes/riverstone](https://github.com/borozdov-obsidian-themes/riverstone) | 2 | 1.0.1 | delisted | [view](themes/borozdov-riverstone/screenshot.png) |
+| [Borozdov Riverstone](themes/borozdov-riverstone) | [borozdov-obsidian-themes/riverstone](https://github.com/borozdov-obsidian-themes/riverstone) | 2 | 1.0.1 | delisted, repo gone | [view](themes/borozdov-riverstone/screenshot.png) |
 | [Borozdov Signal](themes/borozdov-signal) | [borozdov-obsidian-themes/signal](https://github.com/borozdov-obsidian-themes/signal) | 3 | 1.0.2 | delisted | [view](themes/borozdov-signal/screenshot.png) |
 | [Borozdov Sprout](themes/borozdov-sprout) | [borozdov-obsidian-themes/sprout](https://github.com/borozdov-obsidian-themes/sprout) | 3 | 1.0.2 | listed | [view](themes/borozdov-sprout/screenshot.png) |
 | [Borozdov Spruce](themes/borozdov-spruce) | [borozdov-obsidian-themes/spruce](https://github.com/borozdov-obsidian-themes/spruce) | 2 | 1.0.1 | delisted | [view](themes/borozdov-spruce/screenshot.png) |
@@ -235,16 +235,16 @@
 | [Brutato](themes/brutato) | [draivika/brutato](https://github.com/draivika/brutato) | 2 | 0.1.1 | listed | [view](themes/brutato/screenshot.png) |
 | [Buba](themes/buba) | [opus721/obsidian-buba-theme](https://github.com/opus721/obsidian-buba-theme) | 7 | 1.1.4 | listed | [view](themes/buba/screenshot.png) |
 | [Bubble Space](themes/bubble-space) | [emrie-candera/Bubble-Space-Theme](https://github.com/emrie-candera/Bubble-Space-Theme) | 12 | 2.0 | delisted | [view](themes/bubble-space/screenshot.png) |
-| [Buena Vista](themes/buena-vista) | [oqipodev/buena-vista-obsidian](https://github.com/oqipodev/buena-vista-obsidian) | 6 | 1.0.2 | listed, repo gone | [view](themes/buena-vista/screenshot.png) |
+| [Buena Vista](themes/buena-vista) | [oqipodev/buena-vista-obsidian](https://github.com/oqipodev/buena-vista-obsidian) | 6 | 1.0.2 | listed | [view](themes/buena-vista/screenshot.png) |
 | [Buisson](themes/buisson) | [adriusops/buisson-obsidian](https://github.com/adriusops/buisson-obsidian) | 2 | 1.0.1 | listed | [view](themes/buisson/screenshot.png) |
 | [Bumblebee](themes/bumblebee) | [kulysocc/obsidian-bumblebee](https://github.com/kulysocc/obsidian-bumblebee) | 6 | 1.1.0 | listed | [view](themes/bumblebee/screenshot.png) |
 | [Bureau](themes/bureau) | [sonophage/Bureau](https://github.com/sonophage/Bureau) | 33 | 2.16.0 | listed | [view](themes/bureau/screenshot.webp) |
 | [Byrcen Breathe](themes/byrcen-breathe) | [byrcen/byrcen-breathe](https://github.com/byrcen/byrcen-breathe) | 1 | 1.0.0 | listed | [view](themes/byrcen-breathe/screenshot.png) |
 | [caffeine](themes/caffeine) | [oomniss/caffeine-obsidian-theme](https://github.com/oomniss/caffeine-obsidian-theme) | 4 | 1.1.0 | listed | [view](themes/caffeine/screenshot.png) |
-| [Cairn](themes/cairn) | [iblinkq/cairn-theme](https://github.com/iblinkq/cairn-theme) | 7 | 0.2.4 | listed | [view](themes/cairn/screenshot.png) |
+| [Cairn](themes/cairn) | [iblinkq/cairn-theme](https://github.com/iblinkq/cairn-theme) | 7 | 0.2.4 | listed, repo gone | [view](themes/cairn/screenshot.png) |
 | [Cajafuerte](themes/cajafuerte) | [areajoerda/CAJAFUERTE](https://github.com/areajoerda/CAJAFUERTE) | 1 | 1.0.0 | listed | [view](themes/cajafuerte/screenshot.png) |
 | [California Coast](themes/california-coast) | [mgmeyers/obsidian-california-coast-theme](https://github.com/mgmeyers/obsidian-california-coast-theme) | 117 | legacy-20220804 | delisted | [view](themes/california-coast/screenshot.png) |
-| [Calliope](themes/calliope) | [asterism0s/calliope](https://github.com/asterism0s/calliope) | 5 | 1.2.0 | listed | [view](themes/calliope/screenshot.png) |
+| [Calliope](themes/calliope) | [asterism0s/calliope](https://github.com/asterism0s/calliope) | 5 | 1.2.0 | listed, repo gone | [view](themes/calliope/screenshot.png) |
 | [Calm Matters](themes/calm-matters) | [manueldelgado/calm-matters](https://github.com/manueldelgado/calm-matters) | 1 | 2.1.0 | listed | [view](themes/calm-matters/screenshot.png) |
 | [calm nights](themes/calm-nights) | [yejun-exe/calm-nights](https://github.com/yejun-exe/calm-nights) | 1 | 1.0.0 | listed | [view](themes/calm-nights/screenshot.png) |
 | [Calm Page](themes/calm-page) | [jrayas/obsidian-calm-page](https://github.com/jrayas/obsidian-calm-page) | 4 | 1.0.3 | listed | [view](themes/calm-page/screenshot.png) |
@@ -281,7 +281,7 @@
 | [Citrus Neo](themes/citrus-neo) | [gthelding/obsidian-citrus-neo](https://github.com/gthelding/obsidian-citrus-neo) | 3 | 1.0.2 | listed | [view](themes/citrus-neo/screenshot.png) |
 | [City Pop](themes/city-pop) | [dlsdgj/citypop](https://github.com/dlsdgj/citypop) | 2 | 0.5.0 | listed | [view](themes/city-pop/screenshot.png) |
 | [Clair de Lune](themes/clair-de-lune) | [jamiebrynes7/clair-de-lune-obsidian-theme](https://github.com/jamiebrynes7/clair-de-lune-obsidian-theme) | 25 | v1.5.2 | delisted | [view](themes/clair-de-lune/screenshot.png) |
-| [Clair Obscur Expedition 33](themes/clair-obscur-expedition-33) | [abdullahhasan42/clair-obscur-expedition-33-theme](https://github.com/abdullahhasan42/clair-obscur-expedition-33-theme) | 1 | 1.0.0 | listed | [view](themes/clair-obscur-expedition-33/screenshot.jpg) |
+| [Clair Obscur Expedition 33](themes/clair-obscur-expedition-33) | [abdullahhasan42/clair-obscur-expedition-33-theme](https://github.com/abdullahhasan42/clair-obscur-expedition-33-theme) | 1 | 1.0.0 | listed, repo gone | [view](themes/clair-obscur-expedition-33/screenshot.jpg) |
 | [Classic-Web](themes/classic-web) | [rockchewer/classic-web-obsidian](https://github.com/rockchewer/classic-web-obsidian) | 8 | 1.0.8 | listed | [view](themes/classic-web/screenshot.png) |
 | [Claude](themes/claude) | [arun-gajaraj/claude-theme-for-obsidian](https://github.com/arun-gajaraj/claude-theme-for-obsidian) | 1 | 1.0.0 | listed | [view](themes/claude/screenshot.png) |
 | [Claude Code Orange](themes/claude-code-orange) | [kleokl7/Claude-Code-Obsidian-Theme](https://github.com/kleokl7/Claude-Code-Obsidian-Theme) | 14 | 1.6.0 | listed | [view](themes/claude-code-orange/screenshot.png) |
@@ -292,7 +292,7 @@
 | [Claude Paper](themes/claude-paper) | [law-of-cycles/claude-paper-obsidian](https://github.com/law-of-cycles/claude-paper-obsidian) | 2 | 1.1.0 | listed | [view](themes/claude-paper/screenshot.png) |
 | [Claude Style](themes/claude-style) | [xv-bowen/Claude-Style-Obsidian](https://github.com/xv-bowen/Claude-Style-Obsidian) | 5 | 1.2.4 | listed | [view](themes/claude-style/screenshot.png) |
 | [Claude Synapse](themes/claude-synapse) | [nunomotaricardo/obsidian-claude-synapse-theme](https://github.com/nunomotaricardo/obsidian-claude-synapse-theme) | 2 | 1.0.1 | listed | [view](themes/claude-synapse/screenshot.png) |
-| [Claude Warm](themes/claude-warm) | [amm10090/claude-warm-obsidian-theme](https://github.com/amm10090/claude-warm-obsidian-theme) | 6 | 1.1.0 | listed, repo gone | [view](themes/claude-warm/screenshot.png) |
+| [Claude Warm](themes/claude-warm) | [amm10090/claude-warm-obsidian-theme](https://github.com/amm10090/claude-warm-obsidian-theme) | 6 | 1.1.0 | listed | [view](themes/claude-warm/screenshot.png) |
 | [Claudian](themes/claudian) | [yishentu/claudian-theme](https://github.com/yishentu/claudian-theme) | 5 | 0.1.4 | listed | [view](themes/claudian/screenshot.png) |
 | [Clawdia](themes/clawdia) | [theshield2594/clawdia-obsidian-theme](https://github.com/theshield2594/clawdia-obsidian-theme) | 6 | 1.4.0 | listed | [view](themes/clawdia/screenshot.png) |
 | [clean](themes/clean) | [jrayas/obsidian-clean-theme](https://github.com/jrayas/obsidian-clean-theme) | 0 | — | delisted, repo gone |  |
@@ -445,7 +445,7 @@
 | [Ember Glazz](themes/ember-glazz) | [sasecurityn/Ember-Glazz](https://github.com/sasecurityn/Ember-Glazz) | 2 | 1.0.1 | listed | [view](themes/ember-glazz/screenshot.png) |
 | [Ember Graphite](themes/ember-graphite) | [hpdipto/obsidian-ember](https://github.com/hpdipto/obsidian-ember) | 3 | 1.0.2 | listed | [view](themes/ember-graphite/screenshot.png) |
 | [Emerald](themes/emerald) | [gracejoseph1236/obsidian-emerald](https://github.com/gracejoseph1236/obsidian-emerald) | 13 | legacy-20211012 | listed | [view](themes/emerald/screenshot.png) |
-| [Emerald Echo](themes/emerald-echo) | [malcolmmielle/Emerald-Echo](https://github.com/malcolmmielle/Emerald-Echo) | 1 | 0.0.1 | listed, repo gone | [view](themes/emerald-echo/screenshot.png) |
+| [Emerald Echo](themes/emerald-echo) | [malcolmmielle/Emerald-Echo](https://github.com/malcolmmielle/Emerald-Echo) | 1 | 0.0.1 | listed | [view](themes/emerald-echo/screenshot.png) |
 | [Emerald Synth](themes/emerald-synth) | [malleroid/emerald-synth-obsidian](https://github.com/malleroid/emerald-synth-obsidian) | 1 | 0.1.0 | listed | [view](themes/emerald-synth/screenshot.png) |
 | [EMRALD](themes/emrald) | [admiral9k/emrald-obsidian-theme](https://github.com/admiral9k/emrald-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/emrald/screenshot.png) |
 | [Enchanted](themes/enchanted) | [enchantedcoloring/obsidian](https://github.com/enchantedcoloring/obsidian) | 7 | 1.0.8 | listed | [view](themes/enchanted/screenshot.jpg) |
@@ -762,7 +762,7 @@
 | [Milk Tea](themes/milk-tea) | [artemislin/obsidian-milk-tea-theme](https://github.com/artemislin/obsidian-milk-tea-theme) | 1 | 0.1.0 | listed | [view](themes/milk-tea/screenshot.png) |
 | [Mimir](themes/mimir) | [bittanaycha/obsidian-mimir-theme](https://github.com/bittanaycha/obsidian-mimir-theme) | 2 | 1.0.1 | listed | [view](themes/mimir/screenshot.png) |
 | [minilite](themes/minilite) | [jrayas/minilite](https://github.com/jrayas/minilite) | 5 | 0.1.4 | listed | [view](themes/minilite/screenshot.png) |
-| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed, repo gone | [view](themes/minilite-flat/screenshot.png) |
+| [minilite-flat](themes/minilite-flat) | [jrayas/minilite-flat](https://github.com/jrayas/minilite-flat) | 8 | 0.3.1 | listed | [view](themes/minilite-flat/screenshot.png) |
 | [Minimal](themes/minimal) | [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) | 393 | 9.1.4 | listed | [view](themes/minimal/screenshot.png) |
 | [Minimal-Dark-Coder](themes/minimal-dark-coder) | [krishna-sen-programming-world/Minimal-Dark-Coder](https://github.com/krishna-sen-programming-world/Minimal-Dark-Coder) | 2 | 1.0.0 | listed | [view](themes/minimal-dark-coder/screenshot.jpg) |
 | [Minimal Dracula](themes/minimal-dracula) | [druxorey/minimal-dracula-for-obsidian](https://github.com/druxorey/minimal-dracula-for-obsidian) | 29 | 1.8.8 | listed | [view](themes/minimal-dracula/screenshot.png) |
@@ -805,7 +805,7 @@
 | [Monokai Spectrum](themes/monokai-spectrum) | [imonalampshade/monokai-spectrum-obsidian](https://github.com/imonalampshade/monokai-spectrum-obsidian) | 1 | 1.0.0 | unlisted | [view](themes/monokai-spectrum/screenshot.png) |
 | [Monokai Syntax](themes/monokai-syntax) | [darkings/Obsidian-MonokaiSyntax](https://github.com/darkings/Obsidian-MonokaiSyntax) | 13 | 1.1.9 | listed | [view](themes/monokai-syntax/screenshot.png) |
 | [Monolith](themes/monolith) | [ahmedashraafmohamed-hash/Monolith](https://github.com/ahmedashraafmohamed-hash/Monolith) | 10 | 1.3.1 | listed | [view](themes/monolith/screenshot.png) |
-| [Monolith Terminal](themes/monolith-terminal) | [davindakhrisna/terminal-theme](https://github.com/davindakhrisna/terminal-theme) | 2 | 1.1.0 | listed | [view](themes/monolith-terminal/screenshot.png) |
+| [Monolith Terminal](themes/monolith-terminal) | [davindakhrisna/terminal-theme](https://github.com/davindakhrisna/terminal-theme) | 2 | 1.1.0 | listed, repo gone | [view](themes/monolith-terminal/screenshot.png) |
 | [Monospace Dark](themes/monospace-dark) | [pearcepunisher/monospace-obsidian](https://github.com/pearcepunisher/monospace-obsidian) | 27 | 1.1.6 | listed | [view](themes/monospace-dark/screenshot.png) |
 | [Moonlight](themes/moonlight) | [kartik-karz/moonlight-obsidian](https://github.com/kartik-karz/moonlight-obsidian) | 4 | 0.0.0 | listed | [view](themes/moonlight/screenshot.png) |
 | [Moonlit](themes/moonlit) | [ryukabe/obsidian-moonlit](https://github.com/ryukabe/obsidian-moonlit) | 4 | 1.1.0 | listed | [view](themes/moonlit/screenshot.png) |
@@ -821,7 +821,7 @@
 | [Museifu Basic](themes/museifu-basic) | [account-not-relevant/museifu-basic-theme](https://github.com/account-not-relevant/museifu-basic-theme) | 1 | 1.0.0 | listed | [view](themes/museifu-basic/screenshot.png) |
 | [Mushin](themes/mushin) | [vlad3design/Mushin](https://github.com/vlad3design/Mushin) | 2 | 1.1.0 | listed | [view](themes/mushin/screenshot.jpg) |
 | [musnotes](themes/musnotes) | [musae18/musnotes-theme-for-Obsidian](https://github.com/musae18/musnotes-theme-for-Obsidian) | 1 | 1.0.0 | unlisted | [view](themes/musnotes/screenshot.png) |
-| [Muted-Blue](themes/muted-blue) | [hasanthesyrian/Muted-Blue-Obsidian](https://github.com/hasanthesyrian/Muted-Blue-Obsidian) | 2 | 1.0.1 | listed | [view](themes/muted-blue/screenshot.png) |
+| [Muted-Blue](themes/muted-blue) | [hasanthesyrian/Muted-Blue-Obsidian](https://github.com/hasanthesyrian/Muted-Blue-Obsidian) | 2 | 1.0.1 | listed, repo gone | [view](themes/muted-blue/screenshot.png) |
 | [MuYun](themes/muyun) | [garrettfynn/obsidian-muyun](https://github.com/garrettfynn/obsidian-muyun) | 8 | 0.5.2 | listed | [view](themes/muyun/screenshot.png) |
 | [myICOR INKLINE](themes/myicor-inkline) | [myicor/inkline-obsidian](https://github.com/myicor/inkline-obsidian) | 0 | — | delisted, repo gone |  |
 | [Myst](themes/myst) | [mulder3062/Myst](https://github.com/mulder3062/Myst) | 8 | 1.0.7 | listed | [view](themes/myst/screenshot.png) |
