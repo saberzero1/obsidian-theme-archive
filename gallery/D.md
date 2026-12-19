@@ -80,7 +80,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/dissertation"><img src="../themes/dissertation/screenshot.png" alt="Dissertation" width="100%" loading="lazy"></a><br><a href="../themes/dissertation"><b>Dissertation</b></a></td>
-<td width="33%" valign="top"><a href="../themes/dnarts"><img src="../themes/dnarts/screenshot.webp" alt="Dnarts" width="100%" loading="lazy"></a><br><a href="../themes/dnarts"><b>Dnarts</b></a></td>
+<td width="33%" valign="top"><a href="../themes/dnarts"><img src="../themes/dnarts/screenshot.png" alt="Dnarts" width="100%" loading="lazy"></a><br><a href="../themes/dnarts"><b>Dnarts</b></a></td>
 <td width="33%" valign="top"><a href="../themes/docgen"><img src="../themes/docgen/screenshot.png" alt="Docgen" width="100%" loading="lazy"></a><br><a href="../themes/docgen"><b>Docgen</b></a></td>
 </tr>
 <tr>
