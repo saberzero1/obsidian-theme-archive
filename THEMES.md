@@ -393,7 +393,7 @@
 | [Delightful](themes/delightful) | [kylesnav/obsidian-delightful](https://github.com/kylesnav/obsidian-delightful) | 9 | 2.0.0 | listed |  |
 | [Densy](themes/densy) | [eugenesvk/Obsidian-Densy](https://github.com/eugenesvk/Obsidian-Densy) | 2 | 0.0.1 | listed | [view](themes/densy/screenshot.png) |
 | [Desert](themes/desert) | [squitoey/obsidian-desert](https://github.com/squitoey/obsidian-desert) | 3 | 1.0.2 | listed | [view](themes/desert/screenshot.png) |
-| [DesheeLabs Aurora](themes/desheelabs-aurora) | [desheelabs/desheelabs-aurora-theme](https://github.com/desheelabs/desheelabs-aurora-theme) | 3 | 0.1.3 | listed | [view](themes/desheelabs-aurora/screenshot.webp) |
+| [DesheeLabs Aurora](themes/desheelabs-aurora) | [desheelabs/desheelabs-aurora-theme](https://github.com/desheelabs/desheelabs-aurora-theme) | 3 | 0.1.3 | listed | [view](themes/desheelabs-aurora/screenshot.png) |
 | [Deskmate](themes/deskmate) | [lykantonio/obsidian-deskmate](https://github.com/lykantonio/obsidian-deskmate) | 4 | 1.0.3 | listed | [view](themes/deskmate/screenshot.png) |
 | [Desserts](themes/desserts) | [incantatem2/Obsidian-desserts](https://github.com/incantatem2/Obsidian-desserts) | 1 | 1.0.0 | listed | [view](themes/desserts/screenshot.jpg) |
 | [DevHelper](themes/devhelper) | [didierpiracocacampos/obsidian-devhelper-theme](https://github.com/didierpiracocacampos/obsidian-devhelper-theme) | 2 | 1.0.0 | listed | [view](themes/devhelper/screenshot.png) |

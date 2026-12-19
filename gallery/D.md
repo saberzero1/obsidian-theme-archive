@@ -59,7 +59,7 @@
 <td width="33%" valign="top"><a href="../themes/desert"><img src="../themes/desert/screenshot.png" alt="Desert" width="100%" loading="lazy"></a><br><a href="../themes/desert"><b>Desert</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/desheelabs-aurora"><img src="../themes/desheelabs-aurora/screenshot.webp" alt="DesheeLabs Aurora" width="100%" loading="lazy"></a><br><a href="../themes/desheelabs-aurora"><b>DesheeLabs Aurora</b></a></td>
+<td width="33%" valign="top"><a href="../themes/desheelabs-aurora"><img src="../themes/desheelabs-aurora/screenshot.png" alt="DesheeLabs Aurora" width="100%" loading="lazy"></a><br><a href="../themes/desheelabs-aurora"><b>DesheeLabs Aurora</b></a></td>
 <td width="33%" valign="top"><a href="../themes/deskmate"><img src="../themes/deskmate/screenshot.png" alt="Deskmate" width="100%" loading="lazy"></a><br><a href="../themes/deskmate"><b>Deskmate</b></a></td>
 <td width="33%" valign="top"><a href="../themes/desserts"><img src="../themes/desserts/screenshot.jpg" alt="Desserts" width="100%" loading="lazy"></a><br><a href="../themes/desserts"><b>Desserts</b></a></td>
 </tr>
