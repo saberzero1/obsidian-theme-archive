@@ -370,6 +370,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 .markdown-preview-view.markdown-rendered,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line:not(.HyperMD-codeblock) {
   --list-indent: 30px;
+  --paperlive-number-offset: 0.3125em;
 }
 
 .markdown-rendered :is(ul, ol) > li {
@@ -406,12 +407,25 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-inline-end: 0.25em;
 }
 
-/* 编号和正文之间留出与 Typora 相同的空隙。只重新分配标记两侧的空间，
-   保持总宽度不变，避免折行和上下移动时正文偏移。 */
+/* 阅读视图的编号在列表项外侧。将一部分外边距移到内侧，正文和折行位置保持不变。 */
+.markdown-preview-view.markdown-rendered ol > li:not(.task-list-item, .callout *) {
+  margin-inline-start: calc(var(--list-indent) - var(--paperlive-number-offset));
+  padding-inline-start: var(--paperlive-number-offset);
+}
+
+.markdown-preview-view.markdown-rendered blockquote ol > li:not(.task-list-item, .callout *)::marker {
+  color: var(--blockquote-color);
+}
+
+/* 编辑器里的编号含尾随空格。按列表缩进分配固定宽度，两位数向行首延伸。 */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line:not(.HyperMD-task-line, .HyperMD-codeblock, .HyperMD-quote) .cm-formatting-list-ol {
-  --paperlive-number-gap: min(0.3em, var(--list-padding-inline-start));
-  padding-inline-start: calc(var(--list-padding-inline-start) - var(--paperlive-number-gap));
-  padding-inline-end: var(--paperlive-number-gap);
+  display: inline-flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: var(--list-indent);
+  text-indent: 0;
+  padding-inline-start: 0;
+  padding-inline-end: var(--paperlive-number-offset);
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-1 .list-bullet::after,
