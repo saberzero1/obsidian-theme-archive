@@ -146,7 +146,7 @@
 | [Border](themes/border) | [akifyss/obsidian-border](https://github.com/akifyss/obsidian-border) | 358 | 1.13.10 | listed | [view](themes/border/screenshot.png) |
 | [Borealis](themes/borealis) | [juanchiparra/obsidian-borealis](https://github.com/juanchiparra/obsidian-borealis) | 19 | 1.1.0 | listed | [view](themes/borealis/screenshot.png) |
 | [Borozdov](themes/borozdov) | [borozdov/obsidian-borozdov](https://github.com/borozdov/obsidian-borozdov) | 5 | 1.1.1 | listed | [view](themes/borozdov/screenshot.png) |
-| [Borozdov Agenda](themes/borozdov-agenda) | [borozdov-obsidian-themes/agenda](https://github.com/borozdov-obsidian-themes/agenda) | 3 | 1.0.2 | delisted | [view](themes/borozdov-agenda/screenshot.png) |
+| [Borozdov Agenda](themes/borozdov-agenda) | [borozdov-obsidian-themes/agenda](https://github.com/borozdov-obsidian-themes/agenda) | 3 | 1.0.2 | delisted, repo gone | [view](themes/borozdov-agenda/screenshot.png) |
 | [Borozdov Almanac](themes/borozdov-almanac) | [borozdov-obsidian-themes/almanac](https://github.com/borozdov-obsidian-themes/almanac) | 3 | 1.0.2 | delisted | [view](themes/borozdov-almanac/screenshot.png) |
 | [Borozdov Alpine](themes/borozdov-alpine) | [borozdov-obsidian-themes/alpine](https://github.com/borozdov-obsidian-themes/alpine) | 3 | 1.0.2 | delisted | [view](themes/borozdov-alpine/screenshot.png) |
 | [Borozdov Apothecary](themes/borozdov-apothecary) | [borozdov-obsidian-themes/apothecary](https://github.com/borozdov-obsidian-themes/apothecary) | 2 | 1.0.1 | delisted | [view](themes/borozdov-apothecary/screenshot.png) |
@@ -206,7 +206,7 @@
 | [Borozdov Monograph](themes/borozdov-monograph) | [borozdov-obsidian-themes/monograph](https://github.com/borozdov-obsidian-themes/monograph) | 2 | 1.0.1 | delisted | [view](themes/borozdov-monograph/screenshot.png) |
 | [Borozdov Nebula](themes/borozdov-nebula) | [borozdov-obsidian-themes/nebula](https://github.com/borozdov-obsidian-themes/nebula) | 2 | 1.0.1 | delisted | [view](themes/borozdov-nebula/screenshot.png) |
 | [Borozdov Neon](themes/borozdov-neon) | [borozdov-obsidian-themes/neon](https://github.com/borozdov-obsidian-themes/neon) | 2 | 1.0.1 | delisted | [view](themes/borozdov-neon/screenshot.png) |
-| [Borozdov Palette](themes/borozdov-palette) | [borozdov-obsidian-themes/palette](https://github.com/borozdov-obsidian-themes/palette) | 3 | 1.1.1 | listed | [view](themes/borozdov-palette/screenshot.png) |
+| [Borozdov Palette](themes/borozdov-palette) | [borozdov-obsidian-themes/palette](https://github.com/borozdov-obsidian-themes/palette) | 3 | 1.1.1 | listed, repo gone | [view](themes/borozdov-palette/screenshot.png) |
 | [Borozdov Passport](themes/borozdov-passport) | [borozdov-obsidian-themes/passport](https://github.com/borozdov-obsidian-themes/passport) | 2 | 1.0.1 | delisted | [view](themes/borozdov-passport/screenshot.png) |
 | [Borozdov Pebble](themes/borozdov-pebble) | [borozdov-obsidian-themes/pebble](https://github.com/borozdov-obsidian-themes/pebble) | 3 | 1.0.2 | delisted | [view](themes/borozdov-pebble/screenshot.png) |
 | [Borozdov Phosphor](themes/borozdov-phosphor) | [borozdov-obsidian-themes/phosphor](https://github.com/borozdov-obsidian-themes/phosphor) | 2 | 1.0.1 | delisted | [view](themes/borozdov-phosphor/screenshot.png) |
@@ -233,7 +233,7 @@
 | [Brutalism](themes/brutalism) | [abrahambahez/Brutalism](https://github.com/abrahambahez/Brutalism) | 3 | 0.2.1 | listed | [view](themes/brutalism/screenshot.png) |
 | [Brutalist](themes/brutalist) | [ducktapekiller/Brutalist](https://github.com/ducktapekiller/Brutalist) | 48 | 5.0.6 | listed | [view](themes/brutalist/screenshot.png) |
 | [Brutato](themes/brutato) | [draivika/brutato](https://github.com/draivika/brutato) | 2 | 0.1.1 | listed | [view](themes/brutato/screenshot.png) |
-| [Buba](themes/buba) | [opus721/obsidian-buba-theme](https://github.com/opus721/obsidian-buba-theme) | 7 | 1.1.4 | listed | [view](themes/buba/screenshot.png) |
+| [Buba](themes/buba) | [opus721/obsidian-buba-theme](https://github.com/opus721/obsidian-buba-theme) | 7 | 1.1.4 | listed, repo gone | [view](themes/buba/screenshot.png) |
 | [Bubble Space](themes/bubble-space) | [emrie-candera/Bubble-Space-Theme](https://github.com/emrie-candera/Bubble-Space-Theme) | 12 | 2.0 | delisted | [view](themes/bubble-space/screenshot.png) |
 | [Buena Vista](themes/buena-vista) | [oqipodev/buena-vista-obsidian](https://github.com/oqipodev/buena-vista-obsidian) | 6 | 1.0.2 | listed | [view](themes/buena-vista/screenshot.png) |
 | [Buisson](themes/buisson) | [adriusops/buisson-obsidian](https://github.com/adriusops/buisson-obsidian) | 2 | 1.0.1 | listed | [view](themes/buisson/screenshot.png) |
@@ -242,7 +242,7 @@
 | [Byrcen Breathe](themes/byrcen-breathe) | [byrcen/byrcen-breathe](https://github.com/byrcen/byrcen-breathe) | 1 | 1.0.0 | listed | [view](themes/byrcen-breathe/screenshot.png) |
 | [caffeine](themes/caffeine) | [oomniss/caffeine-obsidian-theme](https://github.com/oomniss/caffeine-obsidian-theme) | 4 | 1.1.0 | listed | [view](themes/caffeine/screenshot.png) |
 | [Cairn](themes/cairn) | [iblinkq/cairn-theme](https://github.com/iblinkq/cairn-theme) | 7 | 0.2.4 | listed | [view](themes/cairn/screenshot.png) |
-| [Cajafuerte](themes/cajafuerte) | [areajoerda/CAJAFUERTE](https://github.com/areajoerda/CAJAFUERTE) | 1 | 1.0.0 | listed | [view](themes/cajafuerte/screenshot.png) |
+| [Cajafuerte](themes/cajafuerte) | [areajoerda/CAJAFUERTE](https://github.com/areajoerda/CAJAFUERTE) | 1 | 1.0.0 | listed, repo gone | [view](themes/cajafuerte/screenshot.png) |
 | [California Coast](themes/california-coast) | [mgmeyers/obsidian-california-coast-theme](https://github.com/mgmeyers/obsidian-california-coast-theme) | 117 | legacy-20220804 | delisted | [view](themes/california-coast/screenshot.png) |
 | [Calliope](themes/calliope) | [asterism0s/calliope](https://github.com/asterism0s/calliope) | 5 | 1.2.0 | listed | [view](themes/calliope/screenshot.png) |
 | [Calm Matters](themes/calm-matters) | [manueldelgado/calm-matters](https://github.com/manueldelgado/calm-matters) | 1 | 2.1.0 | listed | [view](themes/calm-matters/screenshot.png) |
@@ -757,7 +757,7 @@
 | [Midnight](themes/midnight) | [SemiCirkle/Midnight-obsidian-theme](https://github.com/SemiCirkle/Midnight-obsidian-theme) | 1 | 1.0.0 | delisted, repo gone |  |
 | [Midnight-Fjord](themes/midnight-fjord) | [quinta0/Midnight-Fjord](https://github.com/quinta0/Midnight-Fjord) | 1 | 1.0.0 | listed | [view](themes/midnight-fjord/screenshot.png) |
 | [Midnight Fjord Black](themes/midnight-fjord-black) | [driftcowl/midnight-fjord-black](https://github.com/driftcowl/midnight-fjord-black) | 2 | 1.0.1 | listed | [view](themes/midnight-fjord-black/screenshot.png) |
-| [Midnight Store](themes/midnight-store) | [dlsdgj/Midnight-Store](https://github.com/dlsdgj/Midnight-Store) | 2 | 1.0.1 | listed, repo gone | [view](themes/midnight-store/screenshot.png) |
+| [Midnight Store](themes/midnight-store) | [dlsdgj/Midnight-Store](https://github.com/dlsdgj/Midnight-Store) | 2 | 1.0.1 | listed | [view](themes/midnight-store/screenshot.png) |
 | [Midnight Studio](themes/midnight-studio) | [marcimotoo/midnight-studio-obsidian](https://github.com/marcimotoo/midnight-studio-obsidian) | 2 | 1.0.1 | listed | [view](themes/midnight-studio/screenshot.png) |
 | [Milk Tea](themes/milk-tea) | [artemislin/obsidian-milk-tea-theme](https://github.com/artemislin/obsidian-milk-tea-theme) | 1 | 0.1.0 | listed | [view](themes/milk-tea/screenshot.png) |
 | [Mimir](themes/mimir) | [bittanaycha/obsidian-mimir-theme](https://github.com/bittanaycha/obsidian-mimir-theme) | 2 | 1.0.1 | listed | [view](themes/mimir/screenshot.png) |
