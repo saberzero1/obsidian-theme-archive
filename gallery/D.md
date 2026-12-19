@@ -84,7 +84,7 @@
 <td width="33%" valign="top"><a href="../themes/doctorfree"><img src="../themes/doctorfree/screenshot.png" alt="Doctorfree" width="100%" loading="lazy"></a><br><a href="../themes/doctorfree"><b>Doctorfree</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/dolce"><img src="../themes/dolce/screenshot.webp" alt="Dolce" width="100%" loading="lazy"></a><br><a href="../themes/dolce"><b>Dolce</b></a></td>
+<td width="33%" valign="top"><a href="../themes/dolce"><img src="../themes/dolce/screenshot.png" alt="Dolce" width="100%" loading="lazy"></a><br><a href="../themes/dolce"><b>Dolce</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dolch"><img src="../themes/dolch/screenshot.png" alt="Dolch" width="100%" loading="lazy"></a><br><a href="../themes/dolch"><b>Dolch</b></a></td>
 <td width="33%" valign="top"><a href="../themes/doomesque"><img src="../themes/doomesque/screenshot.png" alt="DoomEsque" width="100%" loading="lazy"></a><br><a href="../themes/doomesque"><b>DoomEsque</b></a></td>
 </tr>
