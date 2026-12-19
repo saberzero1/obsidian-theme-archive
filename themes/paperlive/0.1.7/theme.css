@@ -213,13 +213,31 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   size-adjust: 98.07%;
 }
 
+/* 大字号苹方需要单独校准字宽。按标题级别调整中文字体，
+   避免用全局字距连带拉宽标题中的英文和数字。 */
+@font-face {
+  font-family: "Paperlive PingFang Display";
+  src: local("PingFangSC-Semibold");
+  font-weight: 700;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF60;
+  size-adjust: 99.2%;
+}
+
+@font-face {
+  font-family: "Paperlive PingFang Heading";
+  src: local("PingFangSC-Semibold");
+  font-weight: 700;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF01-FF60;
+  size-adjust: 98.71%;
+}
+
 @font-face {
   font-family: "Paperlive Arrows";
   src: local("STSongti-SC-Regular"), local("Songti SC Regular");
   unicode-range: U+2190-2193;
 }
 
-/* 正文字号 16px 时，WebKit 为这些表情符号保留 21px，Chromium 默认只有 20px。
+/* 正文字号 16px 时，WebKit 为这些表情符号保留 21px。Chromium 在 1x 下默认只有 20px。
    只调整本机 Apple Color Emoji，缺少这款字体时继续使用系统回退字体。 */
 @font-face {
   font-family: "Paperlive Emoji";
@@ -231,12 +249,25 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 /* Chromium 在字体缩放后按屏幕比例取整。16px 正文在 1x 下每字少约 0.006px，
    在 2x 下只少约 0.0012px。沿用 1x 的值会让 800px 满行的第 50 个汉字换行。 */
 @media (resolution: 2dppx) {
-  .mod-macos { --paperlive-body-tracking: 0.0012px; }
+  /* 2x 下 Chromium 的彩色字形跟随字号缩放，16px 正文需要按 21/16 调整。 */
+  @font-face {
+    font-family: "Paperlive Emoji";
+    src: local("Apple Color Emoji");
+    unicode-range: U+1F300-1FAFF;
+    size-adjust: 131.25%;
+  }
+
+  .mod-macos {
+    --paperlive-body-tracking: 0.0012px;
+    /* 中英混排里每个空格补一个布局单位（1/64 物理像素），不改变连续汉字的宽度。 */
+    --paperlive-word-spacing: 0.0078125px;
+  }
 }
 
 .mod-macos .markdown-preview-view.markdown-rendered p,
 .mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) {
   letter-spacing: var(--paperlive-body-tracking, 0.006px);
+  word-spacing: var(--paperlive-word-spacing, normal);
 }
 
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
@@ -298,11 +329,37 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   -webkit-font-smoothing: antialiased;
 }
 
-/* macOS 上 Typora 把正文行框向下取整，例如 16px 字号的 1.6 倍行高为 25px。
-   正文、表格和代码按各自字号计算，保留标题的独立行高。 */
+.mod-macos .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.is-live-preview) {
+  --h1-font: "Paperlive PingFang Display", var(--font-text);
+  --h2-font: "Paperlive PingFang Heading", var(--font-text);
+  --h3-font: var(--h2-font);
+  --h5-letter-spacing: -0.005px;
+  --h6-letter-spacing: -0.005px;
+}
+
+/* 引用中的标题由配套插件渲染，不经过 Obsidian 的 HyperMD-header 规则。 */
+.mod-macos .markdown-source-view.is-live-preview .typora-quote-heading-1 {
+  font-family: var(--h1-font);
+}
+
+.mod-macos .markdown-source-view.is-live-preview :is(.typora-quote-heading-2, .typora-quote-heading-3) {
+  font-family: var(--h2-font);
+}
+
+.mod-macos .markdown-source-view.is-live-preview :is(.typora-quote-heading-5, .typora-quote-heading-6) {
+  letter-spacing: var(--h5-letter-spacing);
+}
+
+/* Typora 将每行高度向下取整。标题按各级字号单独计算，折成多行时不累积小数像素。 */
 @supports (line-height: round(down, 1.6em, 1px)) {
   .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.is-live-preview) {
     --table-line-height: round(down, 1.6em, 1px);
+    --h1-line-height: round(down, 1.2em, 1px);
+    --h2-line-height: round(down, 1.225em, 1px);
+    --h3-line-height: round(down, 1.43em, 1px);
+    --h4-line-height: round(down, 1.4em, 1px);
+    --h5-line-height: var(--h4-line-height);
+    --h6-line-height: var(--h4-line-height);
   }
 
   .markdown-source-view.mod-cm6.is-live-preview > .cm-editor > .cm-scroller,
