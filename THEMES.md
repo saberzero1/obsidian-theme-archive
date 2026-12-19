@@ -155,7 +155,7 @@
 | [Borozdov Atelier](themes/borozdov-atelier) | [borozdov-obsidian-themes/atelier](https://github.com/borozdov-obsidian-themes/atelier) | 3 | 1.0.2 | delisted | [view](themes/borozdov-atelier/screenshot.png) |
 | [Borozdov Beacon](themes/borozdov-beacon) | [borozdov-obsidian-themes/beacon](https://github.com/borozdov-obsidian-themes/beacon) | 2 | 1.0.1 | delisted | [view](themes/borozdov-beacon/screenshot.png) |
 | [Borozdov Beaker](themes/borozdov-beaker) | [borozdov-obsidian-themes/beaker](https://github.com/borozdov-obsidian-themes/beaker) | 2 | 1.0.1 | delisted | [view](themes/borozdov-beaker/screenshot.png) |
-| [Borozdov Blueline](themes/borozdov-blueline) | [borozdov-obsidian-themes/blueline](https://github.com/borozdov-obsidian-themes/blueline) | 2 | 1.0.1 | delisted, repo gone | [view](themes/borozdov-blueline/screenshot.png) |
+| [Borozdov Blueline](themes/borozdov-blueline) | [borozdov-obsidian-themes/blueline](https://github.com/borozdov-obsidian-themes/blueline) | 2 | 1.0.1 | delisted | [view](themes/borozdov-blueline/screenshot.png) |
 | [Borozdov Brief](themes/borozdov-brief) | [borozdov-obsidian-themes/brief](https://github.com/borozdov-obsidian-themes/brief) | 2 | 1.0.1 | delisted | [view](themes/borozdov-brief/screenshot.png) |
 | [Borozdov Broadside](themes/borozdov-broadside) | [borozdov-obsidian-themes/broadside](https://github.com/borozdov-obsidian-themes/broadside) | 2 | 1.0.1 | delisted | [view](themes/borozdov-broadside/screenshot.png) |
 | [Borozdov Bulletin](themes/borozdov-bulletin) | [borozdov-obsidian-themes/bulletin](https://github.com/borozdov-obsidian-themes/bulletin) | 2 | 1.0.1 | delisted | [view](themes/borozdov-bulletin/screenshot.png) |
@@ -445,7 +445,7 @@
 | [Ember Glazz](themes/ember-glazz) | [sasecurityn/Ember-Glazz](https://github.com/sasecurityn/Ember-Glazz) | 2 | 1.0.1 | listed | [view](themes/ember-glazz/screenshot.png) |
 | [Ember Graphite](themes/ember-graphite) | [hpdipto/obsidian-ember](https://github.com/hpdipto/obsidian-ember) | 3 | 1.0.2 | listed | [view](themes/ember-graphite/screenshot.png) |
 | [Emerald](themes/emerald) | [gracejoseph1236/obsidian-emerald](https://github.com/gracejoseph1236/obsidian-emerald) | 13 | legacy-20211012 | listed | [view](themes/emerald/screenshot.png) |
-| [Emerald Echo](themes/emerald-echo) | [malcolmmielle/Emerald-Echo](https://github.com/malcolmmielle/Emerald-Echo) | 1 | 0.0.1 | listed, repo gone | [view](themes/emerald-echo/screenshot.png) |
+| [Emerald Echo](themes/emerald-echo) | [malcolmmielle/Emerald-Echo](https://github.com/malcolmmielle/Emerald-Echo) | 1 | 0.0.1 | listed | [view](themes/emerald-echo/screenshot.png) |
 | [Emerald Synth](themes/emerald-synth) | [malleroid/emerald-synth-obsidian](https://github.com/malleroid/emerald-synth-obsidian) | 1 | 0.1.0 | listed | [view](themes/emerald-synth/screenshot.png) |
 | [EMRALD](themes/emrald) | [admiral9k/emrald-obsidian-theme](https://github.com/admiral9k/emrald-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/emrald/screenshot.png) |
 | [Enchanted](themes/enchanted) | [enchantedcoloring/obsidian](https://github.com/enchantedcoloring/obsidian) | 7 | 1.0.8 | listed | [view](themes/enchanted/screenshot.jpg) |
@@ -517,7 +517,7 @@
 | [FreeColors](themes/freecolors) | [erulmu/freecolors](https://github.com/erulmu/freecolors) | 3 | 1.0.2 | listed | [view](themes/freecolors/screenshot.png) |
 | [Friendly](themes/friendly) | [firinael/obsidian-friendly-theme](https://github.com/firinael/obsidian-friendly-theme) | 16 | legacy-20220522 | delisted | [view](themes/friendly/screenshot.png) |
 | [Frost](themes/frost) | [drkpxl/Frost](https://github.com/drkpxl/Frost) | 7 | 1.0.8 | listed | [view](themes/frost/screenshot.png) |
-| [Frozen Kingdom](themes/frozen-kingdom) | [sto3iv/obsidian-fancy-a-story-frozen](https://github.com/sto3iv/obsidian-fancy-a-story-frozen) | 9 | 1.2.0 | listed, repo gone | [view](themes/frozen-kingdom/screenshot.png) |
+| [Frozen Kingdom](themes/frozen-kingdom) | [sto3iv/obsidian-fancy-a-story-frozen](https://github.com/sto3iv/obsidian-fancy-a-story-frozen) | 9 | 1.2.0 | listed | [view](themes/frozen-kingdom/screenshot.png) |
 | [Frutiger](themes/frutiger) | [gelogonza/frutiger-obsidian-theme](https://github.com/gelogonza/frutiger-obsidian-theme) | 6 | 0.2.4 | listed | [view](themes/frutiger/screenshot.jpg) |
 | [Fusion](themes/fusion) | [zamsyt/obsidian-fusion](https://github.com/zamsyt/obsidian-fusion) | 8 | 0.3.0 | delisted | [view](themes/fusion/screenshot.png) |
 | [Future](themes/future) | [bluemoondragon07/obsidian-future](https://github.com/bluemoondragon07/obsidian-future) | 2 | 0.0.1 | listed | [view](themes/future/screenshot.jpg) |
