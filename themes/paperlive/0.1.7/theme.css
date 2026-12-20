@@ -517,6 +517,24 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-block: 1rem;
 }
 
+/* 宿主清空了列表内标题的外边距。恢复引文内部的段间距，首尾仍由引用框控制。 */
+.markdown-preview-view.markdown-rendered li blockquote > :is(h1, h2, h3, h4, h5, h6):not(:first-child, .callout *) {
+  margin-block-start: var(--heading-spacing);
+}
+
+.markdown-preview-view.markdown-rendered li blockquote > :is(h1, h2, h3, h4, h5, h6):not(:last-child, .callout *) {
+  margin-block-end: var(--heading-spacing);
+}
+
+.markdown-preview-view.markdown-rendered li:not(.task-list-item, .callout *) > .list-bullet {
+  margin-inline-start: calc(-0.5 * var(--list-indent));
+}
+
+.markdown-preview-view.markdown-rendered blockquote:not(.callout *) {
+  --list-marker-color: var(--blockquote-color);
+  --paperlive-quote-bullet: var(--blockquote-color);
+}
+
 /* 紧相邻的条目也有间距。带空行的列表用编辑器中的分隔控件留白，避免叠加。 */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line + .cm-line.HyperMD-list-line:not(.HyperMD-list-line-nobullet),
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:has(.typora-quote-list-marker) + .cm-line:has(.typora-quote-list-marker) {
@@ -537,18 +555,15 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-inline-end: 0.25em;
 }
 
-/* 星号、加号与短横线的字宽各异。限定标记所占的列宽，正文才能与续行对齐。 */
+/* 标记末尾的真实空格是新条目的输入位置。外层必须保留行内文本流，
+   否则 Flex 会折叠只有空格的匿名项，拼音首字母可能落进透明的圆点里。 */
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line:not(.HyperMD-task-line, .HyperMD-codeblock, .HyperMD-quote) .cm-formatting-list-ul:has(.list-bullet) {
-  display: inline-flex;
-  box-sizing: border-box;
-  /* Obsidian 把无序标记后的空格放在控件外，预留这一个空格的位置。 */
-  width: calc(var(--list-indent) - var(--list-marker-space, 0.25em));
   padding-inline-start: 0;
-  text-indent: 0;
+  margin-inline-end: 0;
 
   .list-bullet {
-    flex: 0 0 var(--list-indent);
-    margin-inline-end: 0;
+    width: calc(var(--list-indent) - 2 * var(--list-marker-space, 0.25em));
+    margin-inline: calc(0.5 * var(--list-marker-space, 0.25em));
   }
 }
 
@@ -605,7 +620,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   box-sizing: border-box;
   width: 0.38em;
   height: 0.38em;
-  border: 1px solid var(--text-normal);
+  border: 1px solid var(--paperlive-quote-bullet, var(--text-normal));
   border-radius: 50%;
   background-color: transparent;
 }
@@ -616,7 +631,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   height: 0.38em;
   border: 0;
   border-radius: 0;
-  background-color: var(--text-normal);
+  background-color: var(--paperlive-quote-bullet, var(--text-normal));
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote, .paperlive-gap, :has(> br:only-child)) + .HyperMD-quote {
@@ -983,6 +998,73 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
 .markdown-source-view.mod-cm6.is-live-preview .paperlive-image-line:not(.cm-active) {
   text-align: center;
+}
+
+/* 附件暂时缺失时显示可核对的说明和路径。保留原生控件、辅助文本和点击行为，
+   文件恢复后 Obsidian 会移除 mod-empty-attachment，正常图片不受影响。 */
+.workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.mod-cm6.is-live-preview, .markdown-preview-view) .file-embed.mod-empty-attachment[alt]:is(
+  [src$=".png" i], [src$=".jpg" i], [src$=".jpeg" i], [src$=".gif" i],
+  [src$=".webp" i], [src$=".svg" i], [src$=".avif" i], [src$=".bmp" i]
+):not(.callout *) {
+  display: inline;
+  background: transparent;
+  padding: 0;
+  color: var(--text-normal);
+  font-size: 0;
+  line-height: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+
+  /* 源码展开后收起重复的预览，原生的缺图提示仍供屏幕阅读器使用。 */
+  .paperlive-image-line.cm-active:has(.cm-image-marker) &,
+  .cm-line.cm-active:has(.cm-image-marker) > .cm-formatting-link-string + & {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &::before,
+  .paperlive-image-line.cm-active:has(&) > .cm-image-marker::before {
+    content: "";
+    display: inline-block;
+    font-size: calc(0.9 * var(--font-text-size));
+    width: 1em;
+    height: 1em;
+    margin-inline: 4px 2px;
+    vertical-align: -0.2em;
+    background: var(--text-normal);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 2H1v12h3l1-2H2.5V3.5h6zM12 2l-.7 1.5h2.2V10l-3.4-3.5L7 14h8V2zM3 12l3-4 1 1-2 3zM4.8 16 11.3 0h1.5L6.3 16z'/%3E%3Ccircle cx='5.4' cy='6' r='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &::after {
+    content: "![" attr(alt) "](" attr(src) ")" / "";
+    font: calc(0.9 * var(--font-text-size)) / 1.6 var(--font-monospace);
+  }
+
+  /* 行内附件会被计入宿主测量的悬挂缩进。缺图只按所在列表层级排版。 */
+  .paperlive-image-line:not(.HyperMD-quote):has(&) {
+    text-align: start;
+
+    &.cm-active > :is(.cm-image, .cm-url) {
+      font-family: var(--font-monospace);
+      font-size: 0.9em;
+    }
+
+    &.HyperMD-list-line-nobullet {
+      --paperlive-image-indent: calc((1 + var(--paperlive-parent-items, 0)) * var(--list-indent));
+      padding-inline-start: var(--paperlive-image-indent) !important;
+      text-indent: calc(-1 * var(--paperlive-image-indent)) !important;
+
+      .cm-hmd-list-indent {
+        width: var(--paperlive-image-indent);
+        text-indent: 0;
+      }
+    }
+  }
 }
 
 /* 引用行有悬挂缩进。整行居中会让编辑器把标记前的空白也计入缩进，
