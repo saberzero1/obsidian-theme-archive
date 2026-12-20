@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/neonflux"><img src="../themes/neonflux/screenshot.png" alt="Neonflux" width="100%" loading="lazy"></a><br><a href="../themes/neonflux"><b>Neonflux</b></a></td>
-<td width="33%" valign="top"><a href="../themes/neoppuccin"><img src="../themes/neoppuccin/screenshot.webp" alt="NeoPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/neoppuccin"><b>NeoPpuccin</b></a></td>
+<td width="33%" valign="top"><a href="../themes/neoppuccin"><img src="../themes/neoppuccin/screenshot.webp" alt="NeoPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/neoppuccin"><b>NeoPpuccin</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/neovim"><img src="../themes/neovim/screenshot.png" alt="Neovim" width="100%" loading="lazy"></a><br><a href="../themes/neovim"><b>Neovim</b></a></td>
 </tr>
 <tr>
