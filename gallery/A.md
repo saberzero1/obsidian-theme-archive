@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/alchemy"><img src="../themes/alchemy/screenshot.png" alt="Alchemy" width="100%" loading="lazy"></a><br><a href="../themes/alchemy"><b>Alchemy</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/ali-night-grid"><img src="../themes/ali-night-grid/screenshot.png" alt="ALI Night Grid" width="100%" loading="lazy"></a><br><a href="../themes/ali-night-grid"><b>ALI Night Grid</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ali-night-grid"><img src="../themes/ali-night-grid/screenshot.png" alt="ALI Night Grid" width="100%" loading="lazy"></a><br><a href="../themes/ali-night-grid"><b>ALI Night Grid</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/alice-velvet"><img src="../themes/alice-velvet/screenshot.png" alt="Alice Velvet" width="100%" loading="lazy"></a><br><a href="../themes/alice-velvet"><b>Alice Velvet</b></a></td>
 </tr>
 <tr>

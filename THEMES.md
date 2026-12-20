@@ -38,7 +38,7 @@
 | [Al Dente](themes/al-dente) | [chad-bennett/al-dente-obsidian-them](https://github.com/chad-bennett/al-dente-obsidian-them) | 4 | 0.0.0 | listed, repo gone | [view](themes/al-dente/screenshot.png) |
 | [Alchemy](themes/alchemy) | [kinmury/Alchemy](https://github.com/kinmury/Alchemy) | 2 | legacy-20220707 | delisted, repo gone | [view](themes/alchemy/screenshot.png) |
 | [Aletheum](themes/aletheum) | [aletheum-io/obsidian-aletheum-theme](https://github.com/aletheum-io/obsidian-aletheum-theme) | 0 | — | unlisted, repo gone |  |
-| [ALI Night Grid](themes/ali-night-grid) | [omeggadaddy/ALI-Night-Grid](https://github.com/omeggadaddy/ALI-Night-Grid) | 1 | 1.1.1 | listed, repo gone | [view](themes/ali-night-grid/screenshot.png) |
+| [ALI Night Grid](themes/ali-night-grid) | [omeggadaddy/ALI-Night-Grid](https://github.com/omeggadaddy/ALI-Night-Grid) | 1 | 1.1.1 | delisted, repo gone | [view](themes/ali-night-grid/screenshot.png) |
 | [Alice Velvet](themes/alice-velvet) | [kaymade/alice-velvet](https://github.com/kaymade/alice-velvet) | 6 | 1.0.5 | listed | [view](themes/alice-velvet/screenshot.png) |
 | [Alien](themes/alien) | [jabaho9523/AlienTheme](https://github.com/jabaho9523/AlienTheme) | 5 | 1.0.4 | listed | [view](themes/alien/screenshot.png) |
 | [All Hallows Eve](themes/all-hallows-eve) | [ramenofficialgovpatsy/All-Hallows-Eve](https://github.com/ramenofficialgovpatsy/All-Hallows-Eve) | 3 | 1.0.1 | listed | [view](themes/all-hallows-eve/screenshot.png) |
