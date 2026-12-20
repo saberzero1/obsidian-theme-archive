@@ -1253,7 +1253,7 @@
 | [TheWonderSpace](themes/thewonderspace) | [qays3/TheWonderSpace](https://github.com/qays3/TheWonderSpace) | 3 | 1.0.1 | listed | [view](themes/thewonderspace/screenshot.png) |
 | [Things](themes/things) | [colineckert/obsidian-things](https://github.com/colineckert/obsidian-things) | 88 | 2.2.6 | listed | [view](themes/things/screenshot.png) |
 | [Things 3](themes/things-3) | [mrparalloid/obsidian-things](https://github.com/mrparalloid/obsidian-things) | 81 | 2.7.7 | listed | [view](themes/things-3/screenshot.jpg) |
-| [Third Brain Neon](themes/third-brain-neon) | [narcosia/third-brain-neon](https://github.com/narcosia/third-brain-neon) | 5 | 1.0.4 | listed, repo gone | [view](themes/third-brain-neon/screenshot.png) |
+| [Third Brain Neon](themes/third-brain-neon) | [narcosia/third-brain-neon](https://github.com/narcosia/third-brain-neon) | 5 | 1.0.4 | listed | [view](themes/third-brain-neon/screenshot.png) |
 | [Tiniri](themes/tiniri) | [vladstudio/tiniri-obsidian](https://github.com/vladstudio/tiniri-obsidian) | 2 | 1.0.1 | listed | [view](themes/tiniri/screenshot.png) |
 | [Tokyo Night](themes/tokyo-night) | [tcmmichaelb139/obsidian-tokyonight](https://github.com/tcmmichaelb139/obsidian-tokyonight) | 47 | 3.301 | listed | [view](themes/tokyo-night/screenshot.png) |
 | [Tokyo Night Simple](themes/tokyo-night-simple) | [danarnold/tokyonight-simple](https://github.com/danarnold/tokyonight-simple) | 1 | 1.0.0 | listed | [view](themes/tokyo-night-simple/screenshot.png) |
