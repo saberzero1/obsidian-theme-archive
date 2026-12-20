@@ -552,7 +552,7 @@
 | [Glassfelt](themes/glassfelt) | [skwahm/glassfelt-obsidian-theme](https://github.com/skwahm/glassfelt-obsidian-theme) | 2 | 1.1.0 | listed | [view](themes/glassfelt/screenshot.png) |
 | [Glassive](themes/glassive) | [flyingfolder/obsidian-glassive](https://github.com/flyingfolder/obsidian-glassive) | 97 | 1.5.14 | listed | [view](themes/glassive/screenshot.png) |
 | [Glassmind](themes/glassmind) | [m3hransh/glassmind-obsidian-theme](https://github.com/m3hransh/glassmind-obsidian-theme) | 1 | 3.1.0 | listed |  |
-| [Glint](themes/glint) | [artsbymat/obsidian-glint-theme](https://github.com/artsbymat/obsidian-glint-theme) | 2 | 1.0.1 | listed | [view](themes/glint/screenshot.webp) |
+| [Glint](themes/glint) | [artsbymat/obsidian-glint-theme](https://github.com/artsbymat/obsidian-glint-theme) | 2 | 1.0.1 | listed | [view](themes/glint/screenshot.jpg) |
 | [Glow](themes/glow) | [real-fruit-snacks/obsidian-glow](https://github.com/real-fruit-snacks/obsidian-glow) | 1 | 1.0.1 | delisted, repo gone |  |
 | [Gneiss](themes/gneiss) | [gneiss-theme/obsidian](https://github.com/gneiss-theme/obsidian) | 3 | 0.3.0 | listed | [view](themes/gneiss/screenshot.png) |
 | [gogoga](themes/gogoga) | [jackweigogoga/gogoga-theme](https://github.com/jackweigogoga/gogoga-theme) | 14 | 0.6.0 | listed | [view](themes/gogoga/screenshot.png) |
@@ -973,7 +973,7 @@
 | [Palenight](themes/palenight) | [nnniv/palenight.obsidian](https://github.com/nnniv/palenight.obsidian) | 3 | 1.0.2 | listed | [view](themes/palenight/screenshot.png) |
 | [Panda Syntax](themes/panda-syntax) | [linyanna/panda-syntax-obsidian](https://github.com/linyanna/panda-syntax-obsidian) | 3 | 2.0.0 | listed | [view](themes/panda-syntax/screenshot.png) |
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
-| [PannyAbsurdTheme](themes/pannyabsurdtheme) | [panny-absurdit45/PannyAbsurdTheme](https://github.com/panny-absurdit45/PannyAbsurdTheme) | 1 | 1.0.0 | listed | [view](themes/pannyabsurdtheme/screenshot.webp) |
+| [PannyAbsurdTheme](themes/pannyabsurdtheme) | [panny-absurdit45/PannyAbsurdTheme](https://github.com/panny-absurdit45/PannyAbsurdTheme) | 1 | 1.0.0 | listed | [view](themes/pannyabsurdtheme/screenshot.png) |
 | [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed | [view](themes/panorama/screenshot.png) |
 | [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed | [view](themes/paper-blue/screenshot.jpg) |
 | [Paper Ember](themes/paper-ember) | [yeechak/paper-ember](https://github.com/yeechak/paper-ember) | 2 | 0.2.3 | delisted, repo gone |  |

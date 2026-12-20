@@ -46,7 +46,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/glassfelt"><img src="../themes/glassfelt/screenshot.png" alt="Glassfelt" width="100%" loading="lazy"></a><br><a href="../themes/glassfelt"><b>Glassfelt</b></a></td>
 <td width="33%" valign="top"><a href="../themes/glassive"><img src="../themes/glassive/screenshot.png" alt="Glassive" width="100%" loading="lazy"></a><br><a href="../themes/glassive"><b>Glassive</b></a></td>
-<td width="33%" valign="top"><a href="../themes/glint"><img src="../themes/glint/screenshot.webp" alt="Glint" width="100%" loading="lazy"></a><br><a href="../themes/glint"><b>Glint</b></a></td>
+<td width="33%" valign="top"><a href="../themes/glint"><img src="../themes/glint/screenshot.jpg" alt="Glint" width="100%" loading="lazy"></a><br><a href="../themes/glint"><b>Glint</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/gneiss"><img src="../themes/gneiss/screenshot.png" alt="Gneiss" width="100%" loading="lazy"></a><br><a href="../themes/gneiss"><b>Gneiss</b></a></td>

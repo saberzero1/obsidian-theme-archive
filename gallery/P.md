@@ -11,7 +11,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/panda-syntax"><img src="../themes/panda-syntax/screenshot.png" alt="Panda Syntax" width="100%" loading="lazy"></a><br><a href="../themes/panda-syntax"><b>Panda Syntax</b></a></td>
 <td width="33%" valign="top"><a href="../themes/panic-mode"><img src="../themes/panic-mode/screenshot.png" alt="Panic Mode" width="100%" loading="lazy"></a><br><a href="../themes/panic-mode"><b>Panic Mode</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pannyabsurdtheme"><img src="../themes/pannyabsurdtheme/screenshot.webp" alt="PannyAbsurdTheme" width="100%" loading="lazy"></a><br><a href="../themes/pannyabsurdtheme"><b>PannyAbsurdTheme</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pannyabsurdtheme"><img src="../themes/pannyabsurdtheme/screenshot.png" alt="PannyAbsurdTheme" width="100%" loading="lazy"></a><br><a href="../themes/pannyabsurdtheme"><b>PannyAbsurdTheme</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/panorama"><img src="../themes/panorama/screenshot.png" alt="Panorama" width="100%" loading="lazy"></a><br><a href="../themes/panorama"><b>Panorama</b></a></td>
