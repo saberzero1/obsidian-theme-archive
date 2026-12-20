@@ -237,6 +237,14 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   unicode-range: U+2190-2193;
 }
 
+/* macOS 的 Courier 在 Chromium 中会把这些运算符回退到比例字体。
+   行内代码里的 ÷、∞、≈、≤、≥ 应各占一个等宽字符，根号仍用原字体。 */
+@font-face {
+  font-family: "Paperlive Code Symbols";
+  src: local("Courier New"), local("Monaco");
+  unicode-range: U+00F7, U+221E, U+2248, U+2264-2265;
+}
+
 /* 正文字号 16px 时 WebKit 为彩色表情留 21px。常见的星标、警告和对错符号
    位于基本多文种平面，双倍屏上依赖默认回退会少占 5px。保留普通箭头的文本字体。 */
 @font-face {
@@ -246,8 +254,14 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   size-adjust: 106.25%;
 }
 
-/* Chromium 在字体缩放后按屏幕比例取整。16px 正文在 1x 下每字少约 0.006px，
-   在 2x 下只少约 0.0012px。沿用 1x 的值会让 800px 满行的第 50 个汉字换行。 */
+/* Chromium 按屏幕比例取整。16px 正文的苹方在 1x 下每字少约 0.0058px，
+   粗体则多出相近的宽度。中英文之间的空格也会继承字距，需抵消多出的宽度。 */
+.mod-macos {
+  --paperlive-body-tracking: 0.0058px;
+  --paperlive-bold-tracking: -0.0058px;
+  --paperlive-word-spacing: -0.011px;
+}
+
 @media (resolution: 2dppx) {
   /* 2x 下 Chromium 的彩色字形跟随字号缩放，16px 正文需要按 21/16 调整。 */
   @font-face {
@@ -259,25 +273,30 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
   .mod-macos {
     --paperlive-body-tracking: 0.0012px;
+    --paperlive-bold-tracking: -0.0038px;
+    --paperlive-word-spacing: -0.003px;
   }
 }
 
 .mod-macos .markdown-preview-view.markdown-rendered :is(p, li):not(.callout *, table *),
 .mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) {
-  letter-spacing: var(--paperlive-body-tracking, 0.006px);
-  word-spacing: var(--paperlive-word-spacing, -0.006px);
+  letter-spacing: var(--paperlive-body-tracking);
+  word-spacing: var(--paperlive-word-spacing);
 }
 
 /* 正文的字距补偿不适用于苹方粗体或等宽代码。临界宽度下，即使只多出
    不足一个像素，段尾也可能另起一行。标题、代码块和表格保留各自的设置。 */
 .mod-macos .markdown-preview-view.markdown-rendered :is(p, li) :is(b, strong):not(.callout *, table *, :is(h1, h2, h3, h4, h5, h6) *),
 .mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) .cm-strong {
-  letter-spacing: -0.006px;
+  letter-spacing: var(--paperlive-bold-tracking);
+  word-spacing: normal;
 }
 
 .mod-macos .markdown-preview-view.markdown-rendered :is(p, li) code:not(pre *, .callout *, table *),
 .mod-macos .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-header, .typora-quote-heading, .HyperMD-table-row) .cm-inline-code:not(.cm-formatting) {
+  font-family: "Paperlive Code Symbols", var(--font-monospace);
   letter-spacing: normal;
+  word-spacing: -0.006px;
 }
 
 .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view) {
@@ -671,7 +690,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-block: var(--font-text-size);
 }
 
-/* 与段落同行的代码不额外抬高基线。编辑时仍由 Obsidian 处理反引号两端的边框。 */
+/* 与段落同行的代码不额外抬高基线。 */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock) .cm-inline-code:not(.cm-formatting) {
   padding: 0 2px;
@@ -737,8 +756,10 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
 .markdown-rendered pre > code {
   display: block;
-  padding-inline: 8px;
+  /* 左侧还包含 Typora 的 CodeMirror 行容器缩进，右侧只含文本行内边距。 */
+  padding-inline: 8px 4px;
   font-size: inherit;
+  overflow-wrap: break-word;
 }
 
 /* Typora 使用代码字号的 1.6 倍行高，文本起点包含编辑器内边距。
@@ -748,8 +769,12 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   line-height: 1.6;
 }
 
-.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
-  padding-inline: 12px;
+.markdown-source-view.mod-cm6.is-live-preview .cm-content.cm-lineWrapping > .cm-line.HyperMD-codeblock:not(.HyperMD-list-line, .HyperMD-quote) {
+  /* 包含 1px 边框，和阅读视图相同。行尾空格不单独占用一个折行。 */
+  padding-inline: 13px 9px;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* 上下键按半个字符的高度寻找下一行。非活动围栏要比这段距离短，
@@ -762,11 +787,11 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
 
 /* 把剩余留白算到可编辑行里，维持代码框上下内边距与边框共 16px。 */
 .markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-begin:not(.HyperMD-list-line, .HyperMD-quote) + .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-end) {
-  padding-bottom: calc(9px - var(--paperlive-fence-height));
+  padding-top: calc(9px - var(--paperlive-fence-height));
 }
 
 .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin, .HyperMD-list-line, .HyperMD-quote):has(+ .HyperMD-codeblock-end) {
-  padding-top: calc(7px - var(--paperlive-fence-height));
+  padding-bottom: calc(7px - var(--paperlive-fence-height));
 }
 
 /* 编辑围栏行时恢复完整字号和行高。代码正文保留原生高亮和光标落点。 */
@@ -774,9 +799,18 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   color: transparent;
 }
 
-.markdown-source-view.mod-cm6.is-live-preview :is(.paperlive-paragraph-break, .paperlive-block-space):has(+ .HyperMD-codeblock-begin),
-.markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-end + :is(.paperlive-paragraph-break, .paperlive-block-space) {
+.markdown-source-view.mod-cm6.is-live-preview :is(.paperlive-paragraph-break, .paperlive-block-space:not(.paperlive-space-heading)):has(+ .HyperMD-codeblock-begin),
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-end + :is(.paperlive-paragraph-break, .paperlive-block-space:not(.paperlive-space-heading)) {
   height: 15px;
+}
+
+/* 围栏也可以直接接正文。只在两行紧挨时补留白，不给代码背景增加高度。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line, .HyperMD-quote, .HyperMD-header, .paperlive-gap):has(+ .HyperMD-codeblock-begin:not(.HyperMD-list-line, .HyperMD-quote)) {
+  padding-bottom: 15px;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-end:not(.HyperMD-list-line, .HyperMD-quote) + .cm-line:not(.HyperMD-codeblock, .HyperMD-list-line, .HyperMD-quote, .HyperMD-header, .paperlive-gap) {
+  padding-top: 15px;
 }
 
 /* 单独占一段的图片居中，不干预内嵌图标和带文字的图片行。 */
