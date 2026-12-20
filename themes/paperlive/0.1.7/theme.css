@@ -537,6 +537,42 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-inline-end: 0.25em;
 }
 
+/* 星号、加号与短横线的字宽各异。限定标记所占的列宽，正文才能与续行对齐。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-list-line:not(.HyperMD-task-line, .HyperMD-codeblock, .HyperMD-quote) .cm-formatting-list-ul:has(.list-bullet) {
+  display: inline-flex;
+  box-sizing: border-box;
+  /* Obsidian 把无序标记后的空格放在控件外，预留这一个空格的位置。 */
+  width: calc(var(--list-indent) - var(--list-marker-space, 0.25em));
+  padding-inline-start: 0;
+  text-indent: 0;
+
+  .list-bullet {
+    flex: 0 0 var(--list-indent);
+    margin-inline-end: 0;
+  }
+}
+
+/* HyperMD 按制表位展示行首空格。两格缩进和四格缩进可能属于同一级，
+   以解析后的列表层级决定首行宽度和续行起点。引用、任务与代码保留各自的布局。 */
+.markdown-source-view.mod-cm6.is-live-preview {
+  .cm-line.HyperMD-list-line-2 { --paperlive-parent-items: 1; }
+  .cm-line.HyperMD-list-line-3 { --paperlive-parent-items: 2; }
+  .cm-line.HyperMD-list-line-4 { --paperlive-parent-items: 3; }
+  .cm-line.HyperMD-list-line-5 { --paperlive-parent-items: 4; }
+  .cm-line.HyperMD-list-line-6 { --paperlive-parent-items: 5; }
+
+  .cm-line:is(.HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6):not(.HyperMD-list-line-nobullet, .HyperMD-task-line, .HyperMD-codeblock, .HyperMD-quote):has(.cm-hmd-list-indent) {
+    --paperlive-parent-width: calc(var(--paperlive-parent-items) * var(--list-indent));
+    padding-inline-start: calc(var(--paperlive-parent-width) + var(--list-indent)) !important;
+    text-indent: calc(-1 * (var(--paperlive-parent-width) + var(--list-indent))) !important;
+
+    .cm-hmd-list-indent {
+      width: var(--paperlive-parent-width);
+      text-indent: 0;
+    }
+  }
+}
+
 /* 阅读视图的编号在列表项外侧。将一部分外边距移到内侧，正文和折行位置保持不变。 */
 .markdown-preview-view.markdown-rendered ol > li:not(.task-list-item, .callout *) {
   margin-inline-start: calc(var(--list-indent) - var(--paperlive-number-offset));
