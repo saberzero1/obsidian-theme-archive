@@ -901,7 +901,7 @@
 | [Nostromo](themes/nostromo) | [gvorbeck/Nostromo](https://github.com/gvorbeck/Nostromo) | 4 | 1.0.3 | listed | [view](themes/nostromo/screenshot.png) |
 | [Nota Limonada Light](themes/nota-limonada-light) | [crishood/nota-limonada-light](https://github.com/crishood/nota-limonada-light) | 5 | 3.0.1 | listed | [view](themes/nota-limonada-light/screenshot.png) |
 | [Notation](themes/notation) | [deathau/Notation-for-Obsidian](https://github.com/deathau/Notation-for-Obsidian) | 15 | 0.0.0 | listed | [view](themes/notation/screenshot.jpg) |
-| [Notation 2](themes/notation-2) | [bluemoondragon07/obsidian-notation-2](https://github.com/bluemoondragon07/obsidian-notation-2) | 8 | 0.0.16 | delisted | [view](themes/notation-2/screenshot.png) |
+| [Notation 2](themes/notation-2) | [bluemoondragon07/obsidian-notation-2](https://github.com/bluemoondragon07/obsidian-notation-2) | 8 | 0.0.16 | listed | [view](themes/notation-2/screenshot.png) |
 | [Nothing](themes/nothing) | [dashedman/obsidian-nothing-theme](https://github.com/dashedman/obsidian-nothing-theme) | 1 | 1.0.0 | listed | [view](themes/nothing/screenshot.png) |
 | [Notion Style](themes/notion-style) | [chonnz/obsidian-notion-style](https://github.com/chonnz/obsidian-notion-style) | 1 | 1.1.0 | listed | [view](themes/notion-style/screenshot.png) |
 | [NotSwift](themes/notswift) | [davidjroos/obsidian-notswift](https://github.com/davidjroos/obsidian-notswift) | 16 | 1.2.2 | listed | [view](themes/notswift/screenshot.png) |

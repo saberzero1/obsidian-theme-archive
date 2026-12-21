@@ -89,7 +89,7 @@
 <td width="33%" valign="top"><a href="../themes/notation"><img src="../themes/notation/screenshot.jpg" alt="Notation" width="100%" loading="lazy"></a><br><a href="../themes/notation"><b>Notation</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/notation-2"><img src="../themes/notation-2/screenshot.png" alt="Notation 2" width="100%" loading="lazy"></a><br><a href="../themes/notation-2"><b>Notation 2</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/notation-2"><img src="../themes/notation-2/screenshot.png" alt="Notation 2" width="100%" loading="lazy"></a><br><a href="../themes/notation-2"><b>Notation 2</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nothing"><img src="../themes/nothing/screenshot.png" alt="Nothing" width="100%" loading="lazy"></a><br><a href="../themes/nothing"><b>Nothing</b></a></td>
 <td width="33%" valign="top"><a href="../themes/notion-style"><img src="../themes/notion-style/screenshot.png" alt="Notion Style" width="100%" loading="lazy"></a><br><a href="../themes/notion-style"><b>Notion Style</b></a></td>
 </tr>
