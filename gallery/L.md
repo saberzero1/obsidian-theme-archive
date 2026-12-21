@@ -74,7 +74,7 @@
 <td width="33%" valign="top"><a href="../themes/lucy"><img src="../themes/lucy/screenshot.png" alt="Lucy" width="100%" loading="lazy"></a><br><a href="../themes/lucy"><b>Lucy</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/luma-tide"><img src="../themes/luma-tide/screenshot.webp" alt="Luma Tide" width="100%" loading="lazy"></a><br><a href="../themes/luma-tide"><b>Luma Tide</b></a></td>
+<td width="33%" valign="top"><a href="../themes/luma-tide"><img src="../themes/luma-tide/screenshot.png" alt="Luma Tide" width="100%" loading="lazy"></a><br><a href="../themes/luma-tide"><b>Luma Tide</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumen"><img src="../themes/lumen/screenshot.png" alt="Lumen" width="100%" loading="lazy"></a><br><a href="../themes/lumen"><b>Lumen</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumen-docs"><img src="../themes/lumen-docs/screenshot.png" alt="Lumen Docs" width="100%" loading="lazy"></a><br><a href="../themes/lumen-docs"><b>Lumen Docs</b></a></td>
 </tr>
