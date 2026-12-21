@@ -74,16 +74,17 @@
 <td width="33%" valign="top"><a href="../themes/lucy"><img src="../themes/lucy/screenshot.png" alt="Lucy" width="100%" loading="lazy"></a><br><a href="../themes/lucy"><b>Lucy</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/luma-tide"><img src="../themes/luma-tide/screenshot.webp" alt="Luma Tide" width="100%" loading="lazy"></a><br><a href="../themes/luma-tide"><b>Luma Tide</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumen"><img src="../themes/lumen/screenshot.png" alt="Lumen" width="100%" loading="lazy"></a><br><a href="../themes/lumen"><b>Lumen</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumen-docs"><img src="../themes/lumen-docs/screenshot.png" alt="Lumen Docs" width="100%" loading="lazy"></a><br><a href="../themes/lumen-docs"><b>Lumen Docs</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lumen-glass"><img src="../themes/lumen-glass/screenshot.png" alt="Lumen Glass" width="100%" loading="lazy"></a><br><a href="../themes/lumen-glass"><b>Lumen Glass</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/lumen-glass"><img src="../themes/lumen-glass/screenshot.png" alt="Lumen Glass" width="100%" loading="lazy"></a><br><a href="../themes/lumen-glass"><b>Lumen Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumin"><img src="../themes/lumin/screenshot.png" alt="Lumin" width="100%" loading="lazy"></a><br><a href="../themes/lumin"><b>Lumin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lumines"><img src="../themes/lumines/screenshot.png" alt="Lumines" width="100%" loading="lazy"></a><br><a href="../themes/lumines"><b>Lumines</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lynx-kiro"><img src="../themes/lynx-kiro/screenshot.png" alt="Lynx Kiro" width="100%" loading="lazy"></a><br><a href="../themes/lynx-kiro"><b>Lynx Kiro</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/lynx-kiro"><img src="../themes/lynx-kiro/screenshot.png" alt="Lynx Kiro" width="100%" loading="lazy"></a><br><a href="../themes/lynx-kiro"><b>Lynx Kiro</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lystaria-xo"><img src="../themes/lystaria-xo/screenshot.png" alt="Lystaria XO" width="100%" loading="lazy"></a><br><a href="../themes/lystaria-xo"><b>Lystaria XO</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/lyt-mode"><img src="../themes/lyt-mode/screenshot.jpg" alt="LYT Mode" width="100%" loading="lazy"></a><br><a href="../themes/lyt-mode"><b>LYT Mode</b></a></td>
 </tr>
