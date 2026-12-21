@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/semiotic"><img src="../themes/semiotic/screenshot.png" alt="Semiotic" width="100%" loading="lazy"></a><br><a href="../themes/semiotic"><b>Semiotic</b></a></td>
-<td width="33%" valign="top"><a href="../themes/seojae"><img src="../themes/seojae/screenshot.png" alt="Seojae" width="100%" loading="lazy"></a><br><a href="../themes/seojae"><b>Seojae</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/seojae"><img src="../themes/seojae/screenshot.png" alt="Seojae" width="100%" loading="lazy"></a><br><a href="../themes/seojae"><b>Seojae</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sequoia"><img src="../themes/sequoia/screenshot.png" alt="Sequoia" width="100%" loading="lazy"></a><br><a href="../themes/sequoia"><b>Sequoia</b></a></td>
 </tr>
 <tr>

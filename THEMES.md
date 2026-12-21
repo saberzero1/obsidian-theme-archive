@@ -31,11 +31,11 @@
 | [Agate](themes/agate) | [solm0/Agate](https://github.com/solm0/Agate) | 1 | 1.0.0 | listed | [view](themes/agate/screenshot.png) |
 | [aged whisky](themes/aged-whisky) | [incantatem2/Obsidian-aged-whisky](https://github.com/incantatem2/Obsidian-aged-whisky) | 3 | 1.0.2 | listed | [view](themes/aged-whisky/screenshot.jpg) |
 | [Agora](themes/agora) | [Seraaron/agora-obsidian-theme](https://github.com/Seraaron/agora-obsidian-theme) | 3 | legacy-20211211 | removed | [view](themes/agora/screenshot.png) |
-| [AGS Aurora](themes/ags-aurora) | [omeggadaddy/AGS-Aurora](https://github.com/omeggadaddy/AGS-Aurora) | 1 | 1.2.1 | listed | [view](themes/ags-aurora/screenshot.webp) |
-| [AGS Blacksite](themes/ags-blacksite) | [omeggadaddy/AGS-Blacksite](https://github.com/omeggadaddy/AGS-Blacksite) | 1 | 1.2.1 | listed | [view](themes/ags-blacksite/screenshot.webp) |
-| [AGS Deepwater](themes/ags-deepwater) | [omeggadaddy/AGS-Deepwater](https://github.com/omeggadaddy/AGS-Deepwater) | 1 | 1.2.1 | listed | [view](themes/ags-deepwater/screenshot.webp) |
-| [AGS Folio](themes/ags-folio) | [omeggadaddy/AGS-Folio](https://github.com/omeggadaddy/AGS-Folio) | 1 | 1.2.1 | listed | [view](themes/ags-folio/screenshot.webp) |
-| [AGS Meridian](themes/ags-meridian) | [omeggadaddy/AGS-Meridian](https://github.com/omeggadaddy/AGS-Meridian) | 1 | 1.2.1 | listed | [view](themes/ags-meridian/screenshot.webp) |
+| [AGS Aurora](themes/ags-aurora) | [omeggadaddy/AGS-Aurora](https://github.com/omeggadaddy/AGS-Aurora) | 1 | 1.2.1 | listed | [view](themes/ags-aurora/screenshot.png) |
+| [AGS Blacksite](themes/ags-blacksite) | [omeggadaddy/AGS-Blacksite](https://github.com/omeggadaddy/AGS-Blacksite) | 1 | 1.2.1 | listed | [view](themes/ags-blacksite/screenshot.png) |
+| [AGS Deepwater](themes/ags-deepwater) | [omeggadaddy/AGS-Deepwater](https://github.com/omeggadaddy/AGS-Deepwater) | 1 | 1.2.1 | listed | [view](themes/ags-deepwater/screenshot.png) |
+| [AGS Folio](themes/ags-folio) | [omeggadaddy/AGS-Folio](https://github.com/omeggadaddy/AGS-Folio) | 1 | 1.2.1 | listed | [view](themes/ags-folio/screenshot.png) |
+| [AGS Meridian](themes/ags-meridian) | [omeggadaddy/AGS-Meridian](https://github.com/omeggadaddy/AGS-Meridian) | 1 | 1.2.1 | listed | [view](themes/ags-meridian/screenshot.png) |
 | [Aino](themes/aino) | [quanru/aino-obsidian-theme](https://github.com/quanru/aino-obsidian-theme) | 15 | 1.0.14 | listed | [view](themes/aino/screenshot.png) |
 | [Aion](themes/aion) | [sltsh/aion](https://github.com/sltsh/aion) | 15 | 1.4.1 | listed | [view](themes/aion/screenshot.png) |
 | [Air](themes/air) | [punkyard/obsidian-theme-air](https://github.com/punkyard/obsidian-theme-air) | 8 | 0.2.1 | listed | [view](themes/air/screenshot.png) |
@@ -61,7 +61,7 @@
 | [Animal Island Cozy](themes/animal-island-cozy) | [tiffanyiong/obsidian-animal-island](https://github.com/tiffanyiong/obsidian-animal-island) | 13 | 0.1.12 | listed | [view](themes/animal-island-cozy/screenshot.png) |
 | [Another Nord](themes/another-nord) | [qanszer/another-obsidian-nord-theme](https://github.com/qanszer/another-obsidian-nord-theme) | 37 | 0.2.0 | listed | [view](themes/another-nord/screenshot.png) |
 | [Antique Flowers](themes/antique-flowers) | [incantatem2/Obsidian-antique-flowers](https://github.com/incantatem2/Obsidian-antique-flowers) | 2 | 1.0.1 | listed | [view](themes/antique-flowers/screenshot.jpg) |
-| [AnuPpuccin](themes/anuppuccin) | [anubisnekhet/AnuPpuccin](https://github.com/anubisnekhet/AnuPpuccin) | 21 | 1.6.0 | listed | [view](themes/anuppuccin/screenshot.png) |
+| [AnuPpuccin](themes/anuppuccin) | [anubisnekhet/AnuPpuccin](https://github.com/anubisnekhet/AnuPpuccin) | 21 | 1.6.0 | delisted | [view](themes/anuppuccin/screenshot.png) |
 | [Aoyaki](themes/aoyaki) | [hiroyaiizuka/obsidian-theme-aoyaki](https://github.com/hiroyaiizuka/obsidian-theme-aoyaki) | 1 | 1.0.0 | listed | [view](themes/aoyaki/screenshot.png) |
 | [Apatheia](themes/apatheia) | [amadeuswm/Obsidian-Apatheia](https://github.com/amadeuswm/Obsidian-Apatheia) | 7 | 1.0.3 | listed | [view](themes/apatheia/screenshot.png) |
 | [Apathy](themes/apathy) | [czxtm/apathy-obsidian](https://github.com/czxtm/apathy-obsidian) | 1 | 1.0.0 | listed | [view](themes/apathy/screenshot.png) |
@@ -861,7 +861,7 @@
 | [NeuBorder](themes/neuborder) | [sq1000000/NeuBorder](https://github.com/sq1000000/NeuBorder) | 11 | 2026.05.22 | listed | [view](themes/neuborder/screenshot.png) |
 | [Neumorphism](themes/neumorphism) | [lennzone/Neumorphism](https://github.com/lennzone/Neumorphism) | 9 | 2.0.2 | listed | [view](themes/neumorphism/screenshot.png) |
 | [Neutral Academia](themes/neutral-academia) | [incantatem2/Obsidian-neutral-academia](https://github.com/incantatem2/Obsidian-neutral-academia) | 5 | 1.1.0 | listed | [view](themes/neutral-academia/screenshot.jpg) |
-| [New Dark](themes/new-dark) | [compadrejunior/obsidian-theme-new-dark](https://github.com/compadrejunior/obsidian-theme-new-dark) | 1 | 0.1.0 | unlisted | [view](themes/new-dark/screenshot.png) |
+| [New Dark](themes/new-dark) | [compadrejunior/obsidian-theme-new-dark](https://github.com/compadrejunior/obsidian-theme-new-dark) | 1 | 0.1.0 | listed | [view](themes/new-dark/screenshot.png) |
 | [Newspaper](themes/newspaper) | [mladenpr/Newspaper](https://github.com/mladenpr/Newspaper) | 6 | 1.4.0 | listed | [view](themes/newspaper/screenshot.png) |
 | [Newsprint](themes/newsprint) | [ibehren1/obsidian-newsprint-theme](https://github.com/ibehren1/obsidian-newsprint-theme) | 5 | 1.0.4 | listed | [view](themes/newsprint/screenshot.png) |
 | [Newsprint by Camus](themes/newsprint-by-camus) | [camusz11/obsidian-newsprint](https://github.com/camusz11/obsidian-newsprint) | 6 | 1.0.6 | listed | [view](themes/newsprint-by-camus/screenshot.jpg) |
@@ -908,7 +908,7 @@
 | [NuxPrism Midnight](themes/nuxprism-midnight) | [jasonqg26/NuxPrism-Midnight](https://github.com/jasonqg26/NuxPrism-Midnight) | 2 | 1.0.1 | listed | [view](themes/nuxprism-midnight/screenshot.png) |
 | [Nyan](themes/nyan) | [kubixservice/obsidian-nyan-theme](https://github.com/kubixservice/obsidian-nyan-theme) | 1 | 1.0.0 | listed | [view](themes/nyan/screenshot.png) |
 | [Nytharael](themes/nytharael) | [surviverice/nytharael-theme](https://github.com/surviverice/nytharael-theme) | 1 | 1.0.0 | listed | [view](themes/nytharael/screenshot.png) |
-| [O-Ink](themes/o-ink) | [ownaka/obsidian-o-ink](https://github.com/ownaka/obsidian-o-ink) | 4 | 1.0.3 | unlisted | [view](themes/o-ink/screenshot.png) |
+| [O-Ink](themes/o-ink) | [ownaka/obsidian-o-ink](https://github.com/ownaka/obsidian-o-ink) | 4 | 1.0.3 | listed | [view](themes/o-ink/screenshot.png) |
 | [Oak Phosphor](themes/oak-phosphor) | [helder-maneco/Oak-Phosphor](https://github.com/helder-maneco/Oak-Phosphor) | 4 | 1.0.3 | listed | [view](themes/oak-phosphor/screenshot.png) |
 | [Oat Latte](themes/oat-latte) | [giselle-tr/Oat-Latte](https://github.com/giselle-tr/Oat-Latte) | 3 | 1.0.2 | listed | [view](themes/oat-latte/screenshot.png) |
 | [OB Everforest](themes/ob-everforest) | [smoosex/ob-everforest](https://github.com/smoosex/ob-everforest) | 62 | 3.2.11 | listed | [view](themes/ob-everforest/screenshot.png) |
@@ -1143,7 +1143,7 @@
 | [Seashell](themes/seashell) | [gabrielfrimodig/obsidian-seashell](https://github.com/gabrielfrimodig/obsidian-seashell) | 2 | 0.2.0 | listed | [view](themes/seashell/screenshot.png) |
 | [Sei](themes/sei) | [iwa/Sei](https://github.com/iwa/Sei) | 18 | 1.1.3 | listed | [view](themes/sei/screenshot.jpg) |
 | [Semiotic](themes/semiotic) | [1amnotmad/obsidian-semiotic](https://github.com/1amnotmad/obsidian-semiotic) | 4 | 0.1.3 | listed | [view](themes/semiotic/screenshot.png) |
-| [Seojae](themes/seojae) | [takjakim/obsidian-seojae](https://github.com/takjakim/obsidian-seojae) | 2 | 1.1.1 | unlisted | [view](themes/seojae/screenshot.png) |
+| [Seojae](themes/seojae) | [takjakim/obsidian-seojae](https://github.com/takjakim/obsidian-seojae) | 2 | 1.1.1 | listed | [view](themes/seojae/screenshot.png) |
 | [Sequoia](themes/sequoia) | [michael-andreuzza/sequoia-obsidian](https://github.com/michael-andreuzza/sequoia-obsidian) | 2 | 1.0.1 | listed | [view](themes/sequoia/screenshot.png) |
 | [Serendipity](themes/serendipity) | [michael-andreuzza/serendipity-obsidian](https://github.com/michael-andreuzza/serendipity-obsidian) | 2 | 1.0.1 | listed | [view](themes/serendipity/screenshot.png) |
 | [Serenity](themes/serenity) | [bluemoondragon07/Obsidian-Serenity](https://github.com/bluemoondragon07/Obsidian-Serenity) | 29 | 2.1.0 | delisted | [view](themes/serenity/screenshot.png) |

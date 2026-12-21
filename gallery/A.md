@@ -45,13 +45,13 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/agora"><img src="../themes/agora/screenshot.png" alt="Agora" width="100%" loading="lazy"></a><br><a href="../themes/agora"><b>Agora</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/ags-aurora"><img src="../themes/ags-aurora/screenshot.webp" alt="AGS Aurora" width="100%" loading="lazy"></a><br><a href="../themes/ags-aurora"><b>AGS Aurora</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-blacksite"><img src="../themes/ags-blacksite/screenshot.webp" alt="AGS Blacksite" width="100%" loading="lazy"></a><br><a href="../themes/ags-blacksite"><b>AGS Blacksite</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-aurora"><img src="../themes/ags-aurora/screenshot.png" alt="AGS Aurora" width="100%" loading="lazy"></a><br><a href="../themes/ags-aurora"><b>AGS Aurora</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-blacksite"><img src="../themes/ags-blacksite/screenshot.png" alt="AGS Blacksite" width="100%" loading="lazy"></a><br><a href="../themes/ags-blacksite"><b>AGS Blacksite</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/ags-deepwater"><img src="../themes/ags-deepwater/screenshot.webp" alt="AGS Deepwater" width="100%" loading="lazy"></a><br><a href="../themes/ags-deepwater"><b>AGS Deepwater</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-folio"><img src="../themes/ags-folio/screenshot.webp" alt="AGS Folio" width="100%" loading="lazy"></a><br><a href="../themes/ags-folio"><b>AGS Folio</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-meridian"><img src="../themes/ags-meridian/screenshot.webp" alt="AGS Meridian" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian"><b>AGS Meridian</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-deepwater"><img src="../themes/ags-deepwater/screenshot.png" alt="AGS Deepwater" width="100%" loading="lazy"></a><br><a href="../themes/ags-deepwater"><b>AGS Deepwater</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-folio"><img src="../themes/ags-folio/screenshot.png" alt="AGS Folio" width="100%" loading="lazy"></a><br><a href="../themes/ags-folio"><b>AGS Folio</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-meridian"><img src="../themes/ags-meridian/screenshot.png" alt="AGS Meridian" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian"><b>AGS Meridian</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/aino"><img src="../themes/aino/screenshot.png" alt="Aino" width="100%" loading="lazy"></a><br><a href="../themes/aino"><b>Aino</b></a></td>
@@ -94,7 +94,7 @@
 <td width="33%" valign="top"><a href="../themes/antique-flowers"><img src="../themes/antique-flowers/screenshot.jpg" alt="Antique Flowers" width="100%" loading="lazy"></a><br><a href="../themes/antique-flowers"><b>Antique Flowers</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/anuppuccin"><img src="../themes/anuppuccin/screenshot.png" alt="AnuPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/anuppuccin"><b>AnuPpuccin</b></a></td>
+<td width="33%" valign="top"><a href="../themes/anuppuccin"><img src="../themes/anuppuccin/screenshot.png" alt="AnuPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/anuppuccin"><b>AnuPpuccin</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/aoyaki"><img src="../themes/aoyaki/screenshot.png" alt="Aoyaki" width="100%" loading="lazy"></a><br><a href="../themes/aoyaki"><b>Aoyaki</b></a></td>
 <td width="33%" valign="top"><a href="../themes/apatheia"><img src="../themes/apatheia/screenshot.png" alt="Apatheia" width="100%" loading="lazy"></a><br><a href="../themes/apatheia"><b>Apatheia</b></a></td>
 </tr>

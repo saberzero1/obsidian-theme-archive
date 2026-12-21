@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/neumorphism"><img src="../themes/neumorphism/screenshot.png" alt="Neumorphism" width="100%" loading="lazy"></a><br><a href="../themes/neumorphism"><b>Neumorphism</b></a></td>
 <td width="33%" valign="top"><a href="../themes/neutral-academia"><img src="../themes/neutral-academia/screenshot.jpg" alt="Neutral Academia" width="100%" loading="lazy"></a><br><a href="../themes/neutral-academia"><b>Neutral Academia</b></a></td>
-<td width="33%" valign="top"><a href="../themes/new-dark"><img src="../themes/new-dark/screenshot.png" alt="New Dark" width="100%" loading="lazy"></a><br><a href="../themes/new-dark"><b>New Dark</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/new-dark"><img src="../themes/new-dark/screenshot.png" alt="New Dark" width="100%" loading="lazy"></a><br><a href="../themes/new-dark"><b>New Dark</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/newspaper"><img src="../themes/newspaper/screenshot.png" alt="Newspaper" width="100%" loading="lazy"></a><br><a href="../themes/newspaper"><b>Newspaper</b></a></td>
