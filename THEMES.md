@@ -36,9 +36,9 @@
 | [AGS Deepwater](themes/ags-deepwater) | [omeggadaddy/AGS-Deepwater](https://github.com/omeggadaddy/AGS-Deepwater) | 1 | 1.2.1 | listed | [view](themes/ags-deepwater/screenshot.png) |
 | [AGS Folio](themes/ags-folio) | [omeggadaddy/AGS-Folio](https://github.com/omeggadaddy/AGS-Folio) | 1 | 1.2.1 | listed | [view](themes/ags-folio/screenshot.png) |
 | [AGS Meridian](themes/ags-meridian) | [omeggadaddy/AGS-Meridian](https://github.com/omeggadaddy/AGS-Meridian) | 1 | 1.2.1 | listed | [view](themes/ags-meridian/screenshot.png) |
-| [AGS Night Grid](themes/ags-night-grid) | [omeggadaddy/AGS-Night-Grid](https://github.com/omeggadaddy/AGS-Night-Grid) | 1 | 1.2.1 | listed | [view](themes/ags-night-grid/screenshot.webp) |
-| [AGS Orbital](themes/ags-orbital) | [omeggadaddy/AGS-Orbital](https://github.com/omeggadaddy/AGS-Orbital) | 1 | 1.2.1 | listed | [view](themes/ags-orbital/screenshot.webp) |
-| [AGS Redline](themes/ags-redline) | [omeggadaddy/AGS-Redline](https://github.com/omeggadaddy/AGS-Redline) | 1 | 1.2.1 | listed | [view](themes/ags-redline/screenshot.webp) |
+| [AGS Night Grid](themes/ags-night-grid) | [omeggadaddy/AGS-Night-Grid](https://github.com/omeggadaddy/AGS-Night-Grid) | 1 | 1.2.1 | listed | [view](themes/ags-night-grid/screenshot.png) |
+| [AGS Orbital](themes/ags-orbital) | [omeggadaddy/AGS-Orbital](https://github.com/omeggadaddy/AGS-Orbital) | 1 | 1.2.1 | listed | [view](themes/ags-orbital/screenshot.png) |
+| [AGS Redline](themes/ags-redline) | [omeggadaddy/AGS-Redline](https://github.com/omeggadaddy/AGS-Redline) | 1 | 1.2.1 | listed | [view](themes/ags-redline/screenshot.png) |
 | [Aino](themes/aino) | [quanru/aino-obsidian-theme](https://github.com/quanru/aino-obsidian-theme) | 15 | 1.0.14 | listed | [view](themes/aino/screenshot.png) |
 | [Aion](themes/aion) | [sltsh/aion](https://github.com/sltsh/aion) | 15 | 1.4.1 | listed | [view](themes/aion/screenshot.png) |
 | [Air](themes/air) | [punkyard/obsidian-theme-air](https://github.com/punkyard/obsidian-theme-air) | 8 | 0.2.1 | listed | [view](themes/air/screenshot.png) |

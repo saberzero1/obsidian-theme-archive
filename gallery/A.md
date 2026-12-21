@@ -54,9 +54,9 @@
 <td width="33%" valign="top"><a href="../themes/ags-meridian"><img src="../themes/ags-meridian/screenshot.png" alt="AGS Meridian" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian"><b>AGS Meridian</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/ags-night-grid"><img src="../themes/ags-night-grid/screenshot.webp" alt="AGS Night Grid" width="100%" loading="lazy"></a><br><a href="../themes/ags-night-grid"><b>AGS Night Grid</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-orbital"><img src="../themes/ags-orbital/screenshot.webp" alt="AGS Orbital" width="100%" loading="lazy"></a><br><a href="../themes/ags-orbital"><b>AGS Orbital</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-redline"><img src="../themes/ags-redline/screenshot.webp" alt="AGS Redline" width="100%" loading="lazy"></a><br><a href="../themes/ags-redline"><b>AGS Redline</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-night-grid"><img src="../themes/ags-night-grid/screenshot.png" alt="AGS Night Grid" width="100%" loading="lazy"></a><br><a href="../themes/ags-night-grid"><b>AGS Night Grid</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-orbital"><img src="../themes/ags-orbital/screenshot.png" alt="AGS Orbital" width="100%" loading="lazy"></a><br><a href="../themes/ags-orbital"><b>AGS Orbital</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-redline"><img src="../themes/ags-redline/screenshot.png" alt="AGS Redline" width="100%" loading="lazy"></a><br><a href="../themes/ags-redline"><b>AGS Redline</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/aino"><img src="../themes/aino/screenshot.png" alt="Aino" width="100%" loading="lazy"></a><br><a href="../themes/aino"><b>Aino</b></a></td>
