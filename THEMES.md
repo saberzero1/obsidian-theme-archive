@@ -1255,7 +1255,7 @@
 | [tbdl](themes/tbdl) | [ledokter/obsidian-tbdl-theme](https://github.com/ledokter/obsidian-tbdl-theme) | 12 | 2.3.0 | listed | [view](themes/tbdl/screenshot.png) |
 | [Tea and Coffee](themes/tea-and-coffee) | [richardqnguyen/obsidian-tea-and-coffee](https://github.com/richardqnguyen/obsidian-tea-and-coffee) | 68 | 2.3.3 | listed | [view](themes/tea-and-coffee/screenshot.png) |
 | [Tech001](themes/tech001) | [volodinroman/obsidian-tech001-theme](https://github.com/volodinroman/obsidian-tech001-theme) | 5 | 1.0.4 | delisted | [view](themes/tech001/screenshot.png) |
-| [Techne](themes/techne) | [vinianonymous/Techne](https://github.com/vinianonymous/Techne) | 5 | 2.3.0 | listed | [view](themes/techne/screenshot.webp) |
+| [Techne](themes/techne) | [vinianonymous/Techne](https://github.com/vinianonymous/Techne) | 5 | 2.3.0 | listed | [view](themes/techne/screenshot.png) |
 | [Techwear](themes/techwear) | [dlsdgj/Techwear](https://github.com/dlsdgj/Techwear) | 3 | 0.2.0 | delisted | [view](themes/techwear/screenshot.png) |
 | [Tela](themes/tela) | [rbartoli/obsidian-tela-theme](https://github.com/rbartoli/obsidian-tela-theme) | 7 | 1.2.2 | listed | [view](themes/tela/screenshot.png) |
 | [termina](themes/termina) | [xevrion/obsidian-termina](https://github.com/xevrion/obsidian-termina) | 3 | 1.0.2 | listed | [view](themes/termina/screenshot.png) |
@@ -1348,7 +1348,7 @@
 | [Virgo](themes/virgo) | [loveminimal/obsidian-theme-virgo](https://github.com/loveminimal/obsidian-theme-virgo) | 2 | 2.0.0.0 | listed | [view](themes/virgo/screenshot.png) |
 | [Viridian](themes/viridian) | [mulfok/obsidian-viridian](https://github.com/mulfok/obsidian-viridian) | 7 | 2.3.0 | listed | [view](themes/viridian/screenshot.png) |
 | [Vision](themes/vision) | [mukhil-g/obsidian-vision](https://github.com/mukhil-g/obsidian-vision) | 1 | 1.0.0 | listed | [view](themes/vision/screenshot.png) |
-| [Vision by daniel](themes/vision-by-daniel) | [dansodumb/vision-theme](https://github.com/dansodumb/vision-theme) | 1 | 1.0.0 | listed | [view](themes/vision-by-daniel/screenshot.png) |
+| [Vision by daniel](themes/vision-by-daniel) | [danieomai/vision-theme](https://github.com/danieomai/vision-theme) | 1 | 1.0.0 | listed | [view](themes/vision-by-daniel/screenshot.png) |
 | [Vitela](themes/vitela) | [nicolascereijo/obsidian-vitela](https://github.com/nicolascereijo/obsidian-vitela) | 12 | 1.3.0 | listed | [view](themes/vitela/screenshot.png) |
 | [Vitrine](themes/vitrine) | [invictus2076/Vitrine-theme](https://github.com/invictus2076/Vitrine-theme) | 3 | 1.2.0 | listed | [view](themes/vitrine/screenshot.png) |
 | [Void](themes/void) | [0crazy-0/obsidian-void](https://github.com/0crazy-0/obsidian-void) | 14 | 1.0.13 | listed | [view](themes/void/screenshot.png) |

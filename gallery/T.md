@@ -15,7 +15,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/tech001"><img src="../themes/tech001/screenshot.png" alt="Tech001" width="100%" loading="lazy"></a><br><a href="../themes/tech001"><b>Tech001</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/techne"><img src="../themes/techne/screenshot.webp" alt="Techne" width="100%" loading="lazy"></a><br><a href="../themes/techne"><b>Techne</b></a></td>
+<td width="33%" valign="top"><a href="../themes/techne"><img src="../themes/techne/screenshot.png" alt="Techne" width="100%" loading="lazy"></a><br><a href="../themes/techne"><b>Techne</b></a></td>
 <td width="33%" valign="top"><a href="../themes/techwear"><img src="../themes/techwear/screenshot.png" alt="Techwear" width="100%" loading="lazy"></a><br><a href="../themes/techwear"><b>Techwear</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
