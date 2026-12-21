@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/liquid"><img src="../themes/liquid/screenshot.png" alt="Liquid" width="100%" loading="lazy"></a><br><a href="../themes/liquid"><b>Liquid</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/liquid-dispersion"><img src="../themes/liquid-dispersion/screenshot.webp" alt="Liquid Dispersion" width="100%" loading="lazy"></a><br><a href="../themes/liquid-dispersion"><b>Liquid Dispersion</b></a></td>
+<td width="33%" valign="top"><a href="../themes/liquid-dispersion"><img src="../themes/liquid-dispersion/screenshot.png" alt="Liquid Dispersion" width="100%" loading="lazy"></a><br><a href="../themes/liquid-dispersion"><b>Liquid Dispersion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/liquid-glass"><img src="../themes/liquid-glass/screenshot.png" alt="Liquid Glass" width="100%" loading="lazy"></a><br><a href="../themes/liquid-glass"><b>Liquid Glass</b></a></td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lucy"><img src="../themes/lucy/screenshot.png" alt="Lucy" width="100%" loading="lazy"></a><br><a href="../themes/lucy"><b>Lucy</b></a></td>
-<td width="33%" valign="top"><a href="../themes/luma-tide"><img src="../themes/luma-tide/screenshot.png" alt="Luma Tide" width="100%" loading="lazy"></a><br><a href="../themes/luma-tide"><b>Luma Tide</b></a></td>
+<td width="33%" valign="top"><a href="../themes/luma-tide"><img src="../themes/luma-tide/screenshot.png" alt="Luma Tide" width="100%" loading="lazy"></a><br><a href="../themes/luma-tide"><b>Luma Tide</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/lumen"><img src="../themes/lumen/screenshot.png" alt="Lumen" width="100%" loading="lazy"></a><br><a href="../themes/lumen"><b>Lumen</b></a></td>
 </tr>
 <tr>

@@ -29,7 +29,7 @@
 <td width="33%" valign="top"><a href="../themes/github-soft-dark"><img src="../themes/github-soft-dark/screenshot.png" alt="GitHub Soft Dark" width="100%" loading="lazy"></a><br><a href="../themes/github-soft-dark"><b>GitHub Soft Dark</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/github-strict-light"><img src="../themes/github-strict-light/screenshot.webp" alt="GitHub Strict Light" width="100%" loading="lazy"></a><br><a href="../themes/github-strict-light"><b>GitHub Strict Light</b></a></td>
+<td width="33%" valign="top"><a href="../themes/github-strict-light"><img src="../themes/github-strict-light/screenshot.jpg" alt="GitHub Strict Light" width="100%" loading="lazy"></a><br><a href="../themes/github-strict-light"><b>GitHub Strict Light</b></a></td>
 <td width="33%" valign="top"><a href="../themes/github-style"><img src="../themes/github-style/screenshot.png" alt="GitHub Style" width="100%" loading="lazy"></a><br><a href="../themes/github-style"><b>GitHub Style</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/github-theme"><img src="../themes/github-theme/screenshot.png" alt="GitHub Theme" width="100%" loading="lazy"></a><br><a href="../themes/github-theme"><b>GitHub Theme</b></a></td>
 </tr>

@@ -553,7 +553,7 @@
 | [GitHub Default](themes/github-default) | [galeasandres/obsidian-github-default](https://github.com/galeasandres/obsidian-github-default) | 2 | 1.1.0 | listed | [view](themes/github-default/screenshot.png) |
 | [GitHub Flavored Markdown](themes/github-flavored-markdown) | [tofrankie/obsidian-theme-gfm](https://github.com/tofrankie/obsidian-theme-gfm) | 27 | 1.1.6 | listed | [view](themes/github-flavored-markdown/screenshot.png) |
 | [GitHub Soft Dark](themes/github-soft-dark) | [s-varenia/obsidian-theme-github-soft-dark](https://github.com/s-varenia/obsidian-theme-github-soft-dark) | 1 | 1.0.0 | listed | [view](themes/github-soft-dark/screenshot.png) |
-| [GitHub Strict Light](themes/github-strict-light) | [yurirevinor/GitHub-Strict-Light](https://github.com/yurirevinor/GitHub-Strict-Light) | 1 | 0.1.0 | listed | [view](themes/github-strict-light/screenshot.webp) |
+| [GitHub Strict Light](themes/github-strict-light) | [yurirevinor/GitHub-Strict-Light](https://github.com/yurirevinor/GitHub-Strict-Light) | 1 | 0.1.0 | listed | [view](themes/github-strict-light/screenshot.jpg) |
 | [GitHub Style](themes/github-style) | [wshibin/obsidian-typora-github-theme](https://github.com/wshibin/obsidian-typora-github-theme) | 2 | 1.1.0 | unlisted | [view](themes/github-style/screenshot.png) |
 | [GitHub Theme](themes/github-theme) | [krios2146/obsidian-theme-github](https://github.com/krios2146/obsidian-theme-github) | 13 | 1.1.7 | listed | [view](themes/github-theme/screenshot.png) |
 | [GitHubDHC](themes/githubdhc) | [scottkirvan/GitHubDHC](https://github.com/scottkirvan/GitHubDHC) | 22 | 2.3.3 | listed | [view](themes/githubdhc/screenshot.png) |
@@ -715,7 +715,7 @@
 | [Linen](themes/linen) | [dhikon/Linen](https://github.com/dhikon/Linen) | 5 | 1.2.0 | listed | [view](themes/linen/screenshot.webp) |
 | [LinenDarker](themes/linendarker) | [liuziddd/obsidian-linendarker](https://github.com/liuziddd/obsidian-linendarker) | 2 | 1.0.0 | listed | [view](themes/linendarker/screenshot.png) |
 | [Liquid](themes/liquid) | [bimbi-dev/liquid](https://github.com/bimbi-dev/liquid) | 2 | 1.1.1 | unlisted | [view](themes/liquid/screenshot.png) |
-| [Liquid Dispersion](themes/liquid-dispersion) | [verf1x/liquid-dispersion](https://github.com/verf1x/liquid-dispersion) | 2 | 1.0.1 | listed | [view](themes/liquid-dispersion/screenshot.webp) |
+| [Liquid Dispersion](themes/liquid-dispersion) | [verf1x/liquid-dispersion](https://github.com/verf1x/liquid-dispersion) | 2 | 1.0.1 | listed | [view](themes/liquid-dispersion/screenshot.png) |
 | [Liquid Glass](themes/liquid-glass) | [xumintian/obsidian-liquid-glass](https://github.com/xumintian/obsidian-liquid-glass) | 2 | 0.1.1 | listed | [view](themes/liquid-glass/screenshot.png) |
 | [Liquid Neon](themes/liquid-neon) | [skyyplayz/Obsidian-Liquid-Neon](https://github.com/skyyplayz/Obsidian-Liquid-Neon) | 0 | — | unlisted, repo gone |  |
 | [Listive](themes/listive) | [efemkay/obsidian-listive-theme](https://github.com/efemkay/obsidian-listive-theme) | 15 | 1.0.0 | listed | [view](themes/listive/screenshot.jpg) |
@@ -731,7 +731,7 @@
 | [Lucent Glass](themes/lucent-glass) | [4-humans/lucent-glass](https://github.com/4-humans/lucent-glass) | 13 | 1.0.3 | listed | [view](themes/lucent-glass/screenshot.png) |
 | [Lucid](themes/lucid) | [bsbbera/lucid-obsidian](https://github.com/bsbbera/lucid-obsidian) | 7 | 2.0.0 | delisted | [view](themes/lucid/screenshot.png) |
 | [Lucy](themes/lucy) | [gabrielbacha/Obsidian-Lucy](https://github.com/gabrielbacha/Obsidian-Lucy) | 15 | 1.0.14 | listed | [view](themes/lucy/screenshot.png) |
-| [Luma Tide](themes/luma-tide) | [verf1x/luma-tide](https://github.com/verf1x/luma-tide) | 1 | 1.0.0 | listed | [view](themes/luma-tide/screenshot.png) |
+| [Luma Tide](themes/luma-tide) | [verf1x/luma-tide](https://github.com/verf1x/luma-tide) | 1 | 1.0.0 | delisted | [view](themes/luma-tide/screenshot.png) |
 | [Lumen](themes/lumen) | [stephanteig/obsidian-lumen](https://github.com/stephanteig/obsidian-lumen) | 1 | 1.0.0 | listed | [view](themes/lumen/screenshot.png) |
 | [Lumen Docs](themes/lumen-docs) | [beta-zheng/lumen-docs](https://github.com/beta-zheng/lumen-docs) | 9 | 1.0.0 | listed | [view](themes/lumen-docs/screenshot.png) |
 | [Lumen Glass](themes/lumen-glass) | [paddychenc75/obsidian-lumen](https://github.com/paddychenc75/obsidian-lumen) | 19 | 1.5.0 | listed | [view](themes/lumen-glass/screenshot.png) |
@@ -864,7 +864,7 @@
 | [Neon Synthwave](themes/neon-synthwave) | [grjsmith/Neon-Synthwave](https://github.com/grjsmith/Neon-Synthwave) | 1 | 1.0.0 | listed | [view](themes/neon-synthwave/screenshot.jpg) |
 | [Neon Work](themes/neon-work) | [27escape/neon-work-theme](https://github.com/27escape/neon-work-theme) | 6 | 1.1.3 | listed | [view](themes/neon-work/screenshot.png) |
 | [Neonflux](themes/neonflux) | [laddtnov/Neonflux](https://github.com/laddtnov/Neonflux) | 5 | 0.2.2 | listed | [view](themes/neonflux/screenshot.png) |
-| [NeoPpuccin](themes/neoppuccin) | [notnotnescap/NeoPpuccin](https://github.com/notnotnescap/NeoPpuccin) | 27 | 2.0.6 | listed | [view](themes/neoppuccin/screenshot.webp) |
+| [NeoPpuccin](themes/neoppuccin) | [notnotnescap/NeoPpuccin](https://github.com/notnotnescap/NeoPpuccin) | 27 | 2.0.6 | delisted | [view](themes/neoppuccin/screenshot.webp) |
 | [Neovim](themes/neovim) | [slavafyi/obsidian-neovim](https://github.com/slavafyi/obsidian-neovim) | 10 | latest | listed | [view](themes/neovim/screenshot.png) |
 | [nerv](themes/nerv) | [ethanthatonekid/obsidian-nerv](https://github.com/ethanthatonekid/obsidian-nerv) | 1 | 0.1.0 | listed | [view](themes/nerv/screenshot.png) |
 | [Netrunner](themes/netrunner) | [ahmadalkfri/netrunner-obsidian](https://github.com/ahmadalkfri/netrunner-obsidian) | 9 | 1.0.8 | listed | [view](themes/netrunner/screenshot.png) |
