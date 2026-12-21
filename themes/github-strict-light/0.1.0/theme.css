@@ -1,0 +1,1944 @@
+/*
+ * GitHub Strict Light — Obsidian Theme
+ *
+ * Architecture:
+ * 1. Application UI Shell (`src/ui/`):
+ *    Derived from krios2146/obsidian-theme-github (MIT License,
+ *    Copyright (c) 2023 Vladimir Kidyaev), stripped to Light Default UI only
+ *    with all upstream Markdown rules removed.
+ * 2. Markdown Rendering Layer (`src/markdown/`):
+ *    Independently authored from scratch to strictly match GitHub Primer
+ *    Light Default (.markdown-body) specifications across Reading View and
+ *    Live Preview.
+ *
+ * Do not edit the generated root `theme.css` directly; edit files under `src/`
+ * and run `pwsh -File scripts/build.ps1`.
+ */
+
+/* ==========================================================================
+ * UI Shell Layer — Light Default Tokens & Application Variables
+ * Derived from krios2146/obsidian-theme-github (MIT License)
+ * Scope: Obsidian application chrome only (no dark mode, no Markdown rules)
+ * ========================================================================== */
+
+body {
+    /* Animations */
+    --anim-duration-none: 0;
+    --anim-duration-superfast: 70ms;
+    --anim-duration-fast: 140ms;
+    --anim-duration-moderate: 300ms;
+    --anim-duration-slow: 560ms;
+    --anim-motion-smooth: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    --anim-motion-delay: cubic-bezier(0.65, 0.05, 0.36, 1);
+    --anim-motion-jumpy: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    --anim-motion-swing: cubic-bezier(0, 0.55, 0.45, 1);
+
+    /* Borders & Buttons */
+    --border-width: 1px;
+    --button-radius: var(--input-radius);
+
+    /* Canvas */
+    --canvas-background: var(--background-primary);
+    --canvas-card-label-color: var(--text-faint);
+    --canvas-color-1: rgb(var(--color-red-rgb));
+    --canvas-color-2: rgb(var(--color-orange-rgb));
+    --canvas-color-3: rgb(var(--color-yellow-rgb));
+    --canvas-color-4: rgb(var(--color-green-rgb));
+    --canvas-color-5: rgb(var(--color-cyan-rgb));
+    --canvas-color-6: rgb(var(--color-purple-rgb));
+    --canvas-dot-pattern: var(--color-base-30);
+
+    /* Collapse icons */
+    --collapse-icon-color: var(--text-faint);
+    --collapse-icon-color-collapsed: var(--text-accent);
+
+    /* Cursor */
+    --cursor: default;
+    --cursor-link: pointer;
+
+    /* Dialogs */
+    --dialog-width: 560px;
+    --dialog-max-width: 80vw;
+    --dialog-max-height: 85vh;
+
+    /* Dividers between panes */
+    --divider-color: var(--background-modifier-border);
+    --divider-color-hover: var(--interactive-accent);
+    --divider-width: 1px;
+    --divider-width-hover: 3px;
+    --divider-vertical-height: calc(100% - var(--header-height));
+
+    /* Dragging */
+    --drag-ghost-background: rgba(0, 0, 0, 0.85);
+    --drag-ghost-text-color: #ffffff;
+
+    /* File header layout */
+    --file-folding-offset: 24px;
+    --file-margins: var(--size-4-8);
+    --file-header-font-size: var(--font-ui-small);
+    --file-header-font-weight: 400;
+    --file-header-border: var(--border-width) solid transparent;
+    --file-header-justify: center;
+
+    /* UI font sizes */
+    --font-ui-smaller: 12px;
+    --font-ui-small: 13px;
+    --font-ui-medium: 15px;
+    --font-ui-large: 20px;
+
+    /* Graphs */
+    --graph-controls-width: 240px;
+    --graph-text: var(--text-normal);
+    --graph-line: var(--color-base-35, var(--background-modifier-border-focus));
+    --graph-node: var(--text-muted);
+    --graph-node-unresolved: var(--text-faint);
+    --graph-node-focused: var(--text-accent);
+    --graph-node-tag: var(--color-green);
+    --graph-node-attachment: var(--color-yellow);
+
+    /* View header */
+    --header-height: 40px;
+
+    /* Icons */
+    --icon-size: var(--icon-m);
+    --icon-stroke: var(--icon-m-stroke-width);
+    --icon-xs: 14px;
+    --icon-s: 16px;
+    --icon-m: 18px;
+    --icon-l: 18px;
+    --icon-xl: 32px;
+    --icon-xs-stroke-width: 2px;
+    --icon-s-stroke-width: 2px;
+    --icon-m-stroke-width: 1.75px;
+    --icon-l-stroke-width: 1.75px;
+    --icon-xl-stroke-width: 1.25px;
+    --icon-color: var(--text-muted);
+    --icon-color-hover: var(--text-muted);
+    --icon-color-active: var(--text-accent);
+    --icon-color-focused: var(--text-normal);
+    --icon-opacity: 0.85;
+    --icon-opacity-hover: 1;
+    --icon-opacity-active: 1;
+    --clickable-icon-radius: var(--radius-s);
+
+    /* Inputs */
+    --input-height: 30px;
+    --input-radius: 5px;
+    --input-font-weight: var(--font-normal);
+    --input-border-width: 1px;
+
+    /* Z-index */
+    --layer-cover: 5;
+    --layer-sidedock: 10;
+    --layer-status-bar: 15;
+    --layer-popover: 30;
+    --layer-slides: 45;
+    --layer-modal: 50;
+    --layer-notice: 60;
+    --layer-menu: 65;
+    --layer-tooltip: 70;
+    --layer-dragged-item: 80;
+
+    /* File navigator */
+    --nav-item-size: var(--font-ui-small);
+    --nav-item-color: var(--text-muted);
+    --nav-item-color-hover: var(--text-normal);
+    --nav-item-color-active: var(--text-normal);
+    --nav-item-color-selected: var(--text-normal);
+    --nav-item-color-highlighted: var(--text-accent-hover);
+    --nav-item-background-hover: var(--background-modifier-hover);
+    --nav-item-background-active: var(--background-modifier-hover);
+    --nav-item-background-selected: hsla(var(--color-accent-hsl), 0.2);
+    --nav-item-padding: var(--size-4-1) var(--size-4-2) var(--size-4-1) var(--size-4-6);
+    --nav-item-parent-padding: var(--nav-item-padding);
+    --nav-item-children-padding-left: var(--size-2-2);
+    --nav-item-children-margin-left: var(--size-4-3);
+    --nav-item-weight: inherit;
+    --nav-item-weight-hover: inherit;
+    --nav-item-weight-active: inherit;
+    --nav-item-white-space: nowrap;
+    --nav-indentation-guide-width: var(--indentation-guide-width);
+    --nav-indentation-guide-color: var(--indentation-guide-color);
+    --nav-collapse-icon-color: var(--collapse-icon-color);
+    --nav-collapse-icon-color-collapsed: var(--text-faint);
+
+    /* Modals */
+    --modal-background: var(--background-primary);
+    --modal-width: 90vw;
+    --modal-height: 85vh;
+    --modal-max-width: 1100px;
+    --modal-max-height: 1000px;
+    --modal-max-width-narrow: 800px;
+    --modal-border-width: var(--border-width);
+    --modal-border-color: var(--color-base-30, var(--background-modifier-border-focus));
+    --modal-radius: var(--radius-l);
+    --modal-community-sidebar-width: 280px;
+
+    /* PDF view */
+    --pdf-background: var(--background-primary);
+    --pdf-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.1);
+    --pdf-spread-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+    --pdf-sidebar-background: var(--background-primary);
+    --pdf-thumbnail-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    /* Popovers */
+    --popover-width: 450px;
+    --popover-height: 400px;
+    --popover-max-height: 70vh;
+    --popover-pdf-width: 600px;
+    --popover-pdf-height: 800px;
+    --popover-font-size: var(--font-text-size);
+
+    /* Prompts */
+    --prompt-width: 700px;
+    --prompt-max-width: 80vw;
+    --prompt-max-height: 70vh;
+    --prompt-border-width: var(--border-width);
+    --prompt-border-color: var(--color-base-40, var(--background-modifier-border-focus));
+
+    /* Radiuses */
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 12px;
+    --radius-xl: 16px;
+
+    /* Ribbon */
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-primary);
+    --ribbon-width: 44px;
+    --ribbon-padding: var(--size-4-2) var(--size-4-1) var(--size-4-3);
+
+    /* Scrollbars */
+    --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.2);
+    --scrollbar-bg: rgba(var(--mono-rgb-100), 0.05);
+    --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
+
+    /* Search */
+    --search-clear-button-color: var(--text-muted);
+    --search-clear-button-size: 13px;
+    --search-icon-color: var(--text-muted);
+    --search-icon-size: 18px;
+    --search-result-background: var(--background-primary);
+
+    /* Layout sizing */
+    --size-2-1: 2px;
+    --size-2-2: 4px;
+    --size-2-3: 6px;
+    --size-4-1: 4px;
+    --size-4-2: 8px;
+    --size-4-3: 12px;
+    --size-4-4: 16px;
+    --size-4-5: 20px;
+    --size-4-6: 24px;
+    --size-4-8: 32px;
+    --size-4-9: 36px;
+    --size-4-12: 48px;
+    --size-4-16: 64px;
+    --size-4-18: 72px;
+
+    /* Sidebar */
+    --sidebar-markdown-font-size: calc(var(--font-text-size) * 0.9);
+    --sidebar-tab-text-display: none;
+
+    /* Sliders */
+    --slider-thumb-border-width: 1px;
+    --slider-thumb-border-color: var(--background-modifier-border-hover);
+    --slider-thumb-height: 18px;
+    --slider-thumb-width: 18px;
+    --slider-thumb-y: -6px;
+    --slider-thumb-radius: 50%;
+    --slider-s-thumb-size: 15px;
+    --slider-s-thumb-position: -5px;
+    --slider-track-background: var(--background-modifier-border);
+    --slider-track-height: 3px;
+
+    /* Status bar */
+    --status-bar-background: var(--background-secondary);
+    --status-bar-border-color: var(--divider-color);
+    --status-bar-border-width: 1px 0 0 1px;
+    --status-bar-font-size: var(--font-ui-smaller);
+    --status-bar-text-color: var(--text-muted);
+    --status-bar-position: fixed;
+    --status-bar-radius: var(--radius-m) 0 0 0;
+    --status-bar-scroll-padding: calc(var(--status-bar-font-size) + 18px);
+
+    /* Swatch */
+    --swatch-radius: 14px;
+    --swatch-height: 24px;
+    --swatch-width: 24px;
+    --swatch-shadow: inset 0 0 0 1px rgba(var(--mono-rgb-100), 0.15);
+
+    /* Tabs */
+    --tab-background-active: var(--background-primary);
+    --tab-text-color: var(--text-faint);
+    --tab-text-color-active: var(--text-muted);
+    --tab-text-color-focused: var(--text-muted);
+    --tab-text-color-focused-active: var(--text-muted);
+    --tab-text-color-focused-highlighted: var(--text-accent);
+    --tab-text-color-focused-active-current: var(--text-normal);
+    --tab-font-size: var(--font-ui-small);
+    --tab-font-weight: inherit;
+    --tab-container-background: var(--background-secondary);
+    --tab-divider-color: var(--background-modifier-border-hover);
+    --tab-outline-color: var(--divider-color);
+    --tab-outline-width: 1px;
+    --tab-curve: 6px;
+    --tab-radius: var(--radius-s);
+    --tab-radius-active: 6px 6px 0 0;
+    --tab-width: 200px;
+    --tab-max-width: 320px;
+
+    /* Stacked tabs */
+    --tab-stacked-pane-width: 700px;
+    --tab-stacked-header-width: var(--header-height);
+    --tab-stacked-font-size: var(--font-ui-small);
+    --tab-stacked-font-weight: 400;
+    --tab-stacked-text-align: left;
+    --tab-stacked-text-transform: rotate(0deg);
+    --tab-stacked-text-writing-mode: vertical-lr;
+    --tab-stacked-shadow: -8px 0 8px 0 rgba(0, 0, 0, 0.05);
+
+    /* Window frame */
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary-alt);
+    --titlebar-border-width: 0px;
+    --titlebar-border-color: var(--background-modifier-border);
+    --titlebar-text-color: var(--text-muted);
+    --titlebar-text-color-focused: var(--text-normal);
+    --titlebar-text-weight: var(--font-bold);
+
+    /* Toggles */
+    --toggle-border-width: 2px;
+    --toggle-width: 40px;
+    --toggle-radius: 18px;
+    --toggle-thumb-color: #ffffff;
+    --toggle-thumb-radius: 18px;
+    --toggle-thumb-height: 18px;
+    --toggle-thumb-width: 18px;
+    --toggle-s-border-width: 2px;
+    --toggle-s-width: 34px;
+    --toggle-s-thumb-height: 15px;
+    --toggle-s-thumb-width: 15px;
+
+    /* Vault name */
+    --vault-name-font-size: var(--font-ui-small);
+    --vault-name-font-weight: var(--font-medium);
+    --vault-name-color: var(--text-normal);
+
+    /* Workspace */
+    --workspace-background-translucent: rgba(var(--mono-rgb-0), 0.6);
+
+    /* Color mappings */
+    --accent-h: var(--accent-h-theme);
+    --accent-s: var(--accent-s-theme);
+    --accent-l: var(--accent-l-theme);
+
+    /* Backgrounds */
+    --background-primary: var(--color-base-00);
+    --background-primary-alt: var(--color-base-10);
+    --background-secondary: var(--color-base-20);
+    --background-modifier-hover: rgba(var(--rgb-hover), var(--background-modifier-hover-alpha));
+    --background-modifier-active-hover: hsla(var(--interactive-accent-hsl), 0.15);
+    --background-modifier-border: var(--color-base-30);
+    --background-modifier-border-hover: var(--color-base-30);
+    --background-modifier-border-focus: var(--color-accent);
+    --background-modifier-error-rgb: var(--color-red-rgb);
+    --background-modifier-error: var(--color-red);
+    --background-modifier-error-hover: var(--color-red);
+    --background-modifier-success-rgb: var(--color-green-rgb);
+    --background-modifier-success: var(--color-green);
+    --background-modifier-message: rgba(0, 0, 0, 0.9);
+
+    /* Inputs */
+    --background-modifier-form-field: var(--color-base-25);
+
+    /* Text & Interactive */
+    --text-normal: var(--color-base-100);
+    --text-muted: var(--color-base-70);
+    --text-faint: var(--color-base-50);
+    --text-on-accent: #ffffff;
+    --text-on-accent-inverted: #000000;
+    --text-error: var(--color-red);
+    --text-success: var(--color-green);
+    --text-selection: hsla(var(--color-accent-hsl), 0.2);
+    --text-accent: var(--color-accent);
+    --text-accent-hover: var(--color-accent-2);
+    --interactive-normal: var(--color-base-00);
+    --interactive-hover: var(--color-base-10);
+    --interactive-accent-hsl: var(--color-accent-hsl);
+    --interactive-accent: var(--color-accent-1);
+    --interactive-accent-hover: var(--color-accent-2);
+}
+
+.theme-light {
+    color-scheme: light;
+    --highlight-mix-blend-mode: darken;
+    --mono-rgb-0: 255, 255, 255;
+    --mono-rgb-100: 0, 0, 0;
+    --rgb-hover: 208, 215, 222;
+    --color-red-rgb: 228, 55, 75;
+    --color-red: #cf222e;
+    --color-green-rgb: 12, 181, 79;
+    --color-green: #0cb54f;
+    --color-orange: #d96c00;
+    --color-yellow: #bd8e37;
+    --color-cyan: #2db7b5;
+    --color-blue: #086ddd;
+    --color-purple: #876be0;
+    --color-pink: #c32b74;
+
+    --color-base-00: #ffffff;
+    --color-base-05: #fcfcfc;
+    --color-base-10: #f6f8fa;
+    --color-base-20: #f6f8fa;
+    --color-base-25: #f6f8fa;
+    --color-base-30: #d0d7de;
+    --color-base-35: #d4d4d4;
+    --color-base-40: #bdbdbd;
+    --color-base-50: #6e7781;
+    --color-base-60: #707070;
+    --color-base-70: #57606a;
+    --color-base-100: #24292f;
+
+    --accent-h-theme: 212;
+    --accent-s-theme: 92%;
+    --accent-l-theme: 45%;
+    --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+    --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+    --color-accent-1: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 2.5%));
+    --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 5%));
+
+    --background-secondary-alt: var(--color-base-05);
+    --background-modifier-box-shadow: rgba(0, 0, 0, 0.1);
+    --background-modifier-cover: rgba(220, 220, 220, 0.4);
+    --input-shadow: inset 0 0 0 1px #1b1f2426;
+    --input-shadow-hover: inset 0 0 0 1px #1b1f2426;
+    --shadow-s: none;
+    --shadow-l: none;
+
+    --background-modifier-hover-alpha: 0.32;
+    --color-btn-primary-bg: #2da44f;
+    --color-btn-primary-hover-bg: #2c964a;
+
+    /* Kanban UI colors */
+    --kanban-background: var(--background-primary);
+    --kanban-lane-background: var(--background-primary-alt);
+    --kanban-item-background: var(--background-primary);
+    --kanban-lane-border: #d8dee4;
+    --kanban-lane-count: #aeb8c133;
+    --kanban-options-btn: var(--background-primary-alt);
+}
+
+/* ==========================================================================
+ * UI Shell Layer — Application Components & Plugin Chrome
+ * Derived from krios2146/obsidian-theme-github (MIT License)
+ * Scope: Buttons, inputs, Kanban plugin UI, Hover Editor popover
+ * ========================================================================== */
+
+/* Buttons */
+button {
+    transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+button:hover {
+    cursor: var(--cursor-link);
+}
+
+button.mod-cta {
+    background-color: var(--color-btn-primary-bg);
+    color: var(--text-on-accent);
+}
+
+button.mod-cta:hover {
+    background-color: var(--color-btn-primary-hover-bg);
+}
+
+/* Kanban Plugin UI */
+.kanban-plugin {
+    --lane-width: 348px;
+}
+
+body.theme-light .kanban-plugin__lane-items > div {
+    box-shadow: rgb(140 149 159 / 15%) 0px 3px 6px;
+}
+
+body.kanban-same-height-cards .kanban-plugin__item-content-wrapper,
+body.kanban-same-height-cards .kanban-plugin__item-title-wrapper {
+    min-height: 68px;
+}
+
+body.kanban-full-height-column button.kanban-plugin__new-item-button {
+    align-self: flex-end;
+}
+
+body.kanban-full-height-column .kanban-plugin__item-button-wrapper {
+    flex-grow: 1;
+    display: flex;
+}
+
+body.kanban-full-height-column .kanban-plugin__lane-wrapper {
+    min-height: 100%;
+}
+
+/* Kanban Minimal */
+body.kanban-on .kanban-plugin {
+    background-color: var(--kanban-background);
+}
+
+body.kanban-on .kanban-plugin__lane {
+    background-color: var(--kanban-lane-background);
+    border: 1px solid var(--kanban-lane-border);
+}
+
+body.kanban-on .kanban-plugin__lane-title {
+    flex-grow: 0;
+    width: fit-content;
+}
+
+body.kanban-on .kanban-plugin__item-content-wrapper,
+body.kanban-on .kanban-plugin__item-title-wrapper,
+body.kanban-on .kanban-plugin__item-metadata-wrapper:not(:empty) {
+    background: var(--kanban-item-background);
+}
+
+body.kanban-on .kanban-plugin__icon > svg {
+    transform: rotate(90deg);
+}
+
+body.kanban-on .kanban-plugin__lane-settings-button-wrapper {
+    margin-left: auto;
+}
+
+body.kanban-on div.kanban-plugin__lane-title-count {
+    background-color: var(--kanban-lane-count);
+    border-radius: 1em;
+    padding: 2px 5px;
+}
+
+body.kanban-on .kanban-plugin__item button.kanban-plugin__item-prefix-button,
+body.kanban-on .kanban-plugin__item button.kanban-plugin__item-postfix-button,
+body.kanban-on .kanban-plugin__lane button.kanban-plugin__lane-settings-button {
+    padding: 0 5px;
+    height: 24px;
+    box-shadow: none;
+}
+
+body.kanban-on .kanban-plugin__item button.kanban-plugin__item-prefix-button:hover,
+body.kanban-on .kanban-plugin__item button.kanban-plugin__item-postfix-button:hover,
+body.kanban-on .kanban-plugin__lane button.kanban-plugin__lane-settings-button:hover {
+    background-color: var(--kanban-options-btn);
+    cursor: pointer;
+}
+
+body.kanban-on button.kanban-plugin__new-item-button {
+    border: none;
+    justify-content: flex-start;
+}
+
+body.kanban-on .kanban-plugin__new-item-button:hover {
+    color: var(--text-normal);
+    background-color: inherit;
+    box-shadow: none;
+}
+
+body.kanban-on .kanban-plugin__lane-items {
+    padding: 8px 15px;
+}
+
+body.kanban-on .kanban-plugin__item-prefix-button-wrapper input[type="checkbox"] {
+    filter: none;
+}
+
+/* Kanban Full */
+body.kanban-full .kanban-plugin {
+    background-color: var(--kanban-background);
+}
+
+body.kanban-full .kanban-plugin__lane {
+    background-color: var(--kanban-lane-background);
+    border: 1px solid var(--kanban-lane-border);
+}
+
+body.kanban-full .kanban-plugin__lane-grip {
+    position: absolute;
+    opacity: 0;
+    width: calc(var(--lane-width) - 1em);
+    height: 3em;
+    z-index: 0;
+    margin: 0;
+    cursor: default;
+}
+
+body.kanban-full .kanban-plugin__lane-header-wrapper div {
+    z-index: 1;
+}
+
+body.kanban-full .kanban-plugin__lane-header-wrapper {
+    padding-left: 14px;
+}
+
+body.kanban-full .kanban-plugin__markdown-preview-view {
+    font-size: inherit;
+}
+
+body.kanban-full .kanban-plugin__lane-title {
+    flex-grow: 0;
+    width: fit-content;
+    font-size: 1em;
+}
+
+body.kanban-full div.kanban-plugin__lane-title-count {
+    background-color: var(--kanban-lane-count);
+    border-radius: 1em;
+    padding: 2px 5px;
+}
+
+body.kanban-full .kanban-plugin__lane-settings-button-wrapper {
+    margin-left: auto;
+}
+
+body.kanban-full .kanban-plugin__lane-items {
+    padding: 2px 6px;
+}
+
+body.kanban-full .kanban-plugin__item-content-wrapper,
+body.kanban-full .kanban-plugin__item-title-wrapper,
+body.kanban-full .kanban-plugin__item-metadata-wrapper:not(:empty) {
+    background: var(--kanban-item-background);
+}
+
+body.kanban-full .kanban-plugin__item {
+    border-color: var(--kanban-lane-border);
+}
+
+body.kanban-full .kanban-plugin__lane-items > div {
+    margin-bottom: 8px;
+    margin-top: 0;
+}
+
+body.kanban-full .kanban-plugin__lane-header-wrapper,
+body.kanban-full .kanban-plugin__item-button-wrapper,
+body.kanban-full .kanban-plugin__item-form {
+    border: none;
+}
+
+body.kanban-full .kanban-plugin__item-title-wrapper {
+    padding: 12px 12px 12px 0;
+}
+
+body.kanban-full .kanban-plugin__item-title,
+body.kanban-full .kanban-plugin__item-input-wrapper {
+    padding-left: 12px;
+}
+
+body.kanban-full .kanban-plugin__item-prefix-button-wrapper {
+    align-self: center;
+    margin-left: 5px;
+}
+
+body.kanban-full .kanban-plugin__item-metadata .is-button:hover {
+    cursor: var(--cursor-link);
+    color: var(--text-normal);
+}
+
+body.kanban-full .kanban-plugin__icon > svg {
+    transform: rotate(90deg);
+}
+
+body.kanban-full .kanban-plugin__icon {
+    font-size: 1.4em;
+}
+
+body.kanban-full .kanban-plugin__item-postfix-button.clickable-icon {
+    opacity: 0;
+}
+
+body.kanban-full .kanban-plugin__item:hover .kanban-plugin__item-postfix-button.clickable-icon {
+    opacity: 1;
+}
+
+body.kanban-full .kanban-plugin__new-item-button {
+    border: none;
+    justify-content: flex-start;
+    box-shadow: none;
+    padding-left: 0;
+}
+
+body.kanban-full .kanban-plugin__item-button-plus {
+    margin-right: 8px;
+    font-size: 1.9em;
+    height: inherit;
+}
+
+body.kanban-full .kanban-plugin__new-item-button:hover {
+    background-color: inherit;
+    box-shadow: none;
+    color: var(--text-muted);
+}
+
+body.kanban-full .kanban-plugin__item-prefix-button-wrapper input[type="checkbox"] {
+    filter: none;
+    margin: 3px;
+}
+
+body.kanban-full .kanban-plugin__markdown-preview-view > div > * {
+    overflow-x: unset;
+}
+
+/* Hover Editor Plugin */
+.popover.hover-editor > .popover-content {
+    border: var(--border-width) var(--color-base-30) solid;
+    box-shadow: 0 0 10px 3px var(--background-modifier-box-shadow);
+}
+
+/* Input focus rings */
+textarea:active,
+input[type="text"]:active,
+input[type="search"]:active,
+input[type="email"]:active,
+input[type="password"]:active,
+input[type="number"]:active,
+textarea:focus,
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus-visible,
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible {
+    box-shadow: 0 0 0 1px var(--background-modifier-border-focus);
+}
+
+select:focus,
+.dropdown:focus {
+    box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — GitHub Primer Light Default Tokens
+ * Independently authored to match GitHub.com Light Default (.markdown-body)
+ * ========================================================================== */
+
+.theme-light {
+    /* Typography stacks */
+    --gh-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --gh-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Base typography metrics */
+    --gh-text-size: 16px;
+    --gh-line-height: 1.5;
+    --gh-heading-line-height: 1.25;
+    --gh-code-line-height: 1.45;
+    --gh-content-max-width: 980px;
+    --gh-radius-md: 6px;
+
+    /* Primer Light Default foreground colors */
+    --gh-fg-default: #1f2328;
+    --gh-fg-muted: #59636e;
+    --gh-fg-subtle: #6e7781;
+    --gh-fg-accent: #0969da;
+    --gh-fg-success: #1a7f37;
+    --gh-fg-attention: #9a6700;
+    --gh-fg-severe: #bc4c00;
+    --gh-fg-danger: #d1242f;
+    --gh-fg-done: #8250df;
+
+    /* Primer Light Default background colors */
+    --gh-bg-default: #ffffff;
+    --gh-bg-muted: #f6f8fa;
+    --gh-bg-neutral-muted: rgba(129, 139, 152, 0.12);
+    --gh-bg-accent-muted: #ddf4ff;
+    --gh-bg-attention-muted: #fff8c5;
+    --gh-bg-danger-muted: #ffebe9;
+
+    /* Primer Light Default border colors */
+    --gh-border-default: #d1d9e0;
+    --gh-border-muted: rgba(209, 217, 224, 0.7);
+    --gh-border-accent: #0969da;
+    --gh-border-success: #1a7f37;
+    --gh-border-attention: #9a6700;
+    --gh-border-danger: #d1242f;
+    --gh-border-done: #8250df;
+
+    /* GitHub Prettylights Light Default syntax palette */
+    --gh-syntax-comment: #59636e;
+    --gh-syntax-constant: #0550ae;
+    --gh-syntax-entity: #6639ba;
+    --gh-syntax-entity-tag: #116329;
+    --gh-syntax-keyword: #cf222e;
+    --gh-syntax-string: #0a3069;
+    --gh-syntax-variable: #953800;
+    --gh-syntax-markup-heading: #0550ae;
+    --gh-syntax-markup-inserted-text: #116329;
+    --gh-syntax-markup-inserted-bg: #dafbe1;
+    --gh-syntax-markup-deleted-text: #82071e;
+    --gh-syntax-markup-deleted-bg: #ffebe9;
+    --gh-syntax-invalid-text: #f6f8fa;
+    --gh-syntax-invalid-bg: #82071e;
+
+    /* Bind Obsidian Markdown-level CSS variables to GitHub Light Default */
+    --font-text-theme: var(--gh-font-sans);
+    --font-monospace-theme: var(--gh-font-mono);
+    --font-text-size: var(--gh-text-size);
+    --line-height-normal: var(--gh-line-height);
+    --file-line-width: var(--gh-content-max-width);
+    --p-spacing: 16px;
+    --heading-spacing: 24px;
+    --h1-size: 2em;
+    --h2-size: 1.5em;
+    --h3-size: 1.25em;
+    --h4-size: 1em;
+    --h5-size: 0.875em;
+    --h6-size: 0.85em;
+    --h1-weight: 600;
+    --h2-weight: 600;
+    --h3-weight: 600;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 600;
+    --h1-line-height: var(--gh-heading-line-height);
+    --h2-line-height: var(--gh-heading-line-height);
+    --h3-line-height: var(--gh-heading-line-height);
+    --h4-line-height: var(--gh-heading-line-height);
+    --h5-line-height: var(--gh-heading-line-height);
+    --h6-line-height: var(--gh-heading-line-height);
+    --h1-color: var(--gh-fg-default);
+    --h2-color: var(--gh-fg-default);
+    --h3-color: var(--gh-fg-default);
+    --h4-color: var(--gh-fg-default);
+    --h5-color: var(--gh-fg-default);
+    --h6-color: var(--gh-fg-muted);
+    --inline-title-size: 2em;
+    --inline-title-weight: 600;
+    --inline-title-line-height: var(--gh-heading-line-height);
+    --inline-title-margin-bottom: 16px;
+    --inline-title-color: var(--gh-fg-default);
+    --list-spacing: 0.25em;
+    --list-indent: 2em;
+    --list-marker-color: var(--gh-fg-default);
+    --list-marker-color-hover: var(--gh-fg-default);
+    --list-marker-color-collapsed: var(--gh-fg-accent);
+    --indentation-guide-width: 1px;
+    --indentation-guide-color: var(--gh-border-muted);
+    --indentation-guide-color-active: var(--gh-border-default);
+
+    --bold-weight: 600;
+    --bold-color: inherit;
+    --italic-color: inherit;
+
+    --link-color: var(--gh-fg-accent);
+    --link-color-hover: var(--gh-fg-accent);
+    --link-decoration: none;
+    --link-decoration-hover: underline;
+    --link-external-color: var(--gh-fg-accent);
+    --link-external-color-hover: var(--gh-fg-accent);
+    --link-external-decoration: none;
+    --link-external-decoration-hover: underline;
+    --link-unresolved-color: var(--gh-fg-accent);
+    --link-unresolved-opacity: 0.65;
+    --link-unresolved-decoration-style: dashed;
+
+    --code-normal: var(--gh-fg-default);
+    --code-background: var(--gh-bg-muted);
+    --code-size: 85%;
+    --code-radius: var(--gh-radius-md);
+
+    --blockquote-border-thickness: 0.25em;
+    --blockquote-border-color: var(--gh-border-default);
+    --blockquote-color: var(--gh-fg-muted);
+    --blockquote-background-color: transparent;
+
+    --hr-color: var(--gh-border-default);
+    --hr-thickness: 0.25em;
+
+    --table-background: var(--gh-bg-default);
+    --table-border-width: 1px;
+    --table-border-color: var(--gh-border-default);
+    --table-header-background: var(--gh-bg-default);
+    --table-header-weight: 600;
+    --table-row-alt-background: var(--gh-bg-muted);
+    --table-row-background-hover: transparent;
+    --table-line-height: var(--gh-line-height);
+    --table-white-space: normal;
+    --table-column-max-width: none;
+
+    --checkbox-size: 14px;
+    --checkbox-radius: 3px;
+    --checkbox-border-color: var(--gh-border-default);
+    --checkbox-border-color-hover: var(--gh-fg-accent);
+    --checkbox-color: var(--gh-fg-accent);
+    --checkbox-color-hover: var(--gh-fg-accent);
+    --checkbox-marker-color: var(--gh-bg-default);
+    --checklist-done-color: var(--gh-fg-default);
+    --checklist-done-decoration: none;
+
+    --tag-color: var(--gh-fg-accent);
+    --tag-color-hover: var(--gh-bg-default);
+    --tag-background: var(--gh-bg-accent-muted);
+    --tag-background-hover: var(--gh-fg-accent);
+    --tag-radius: 2em;
+    --tag-size: 12px;
+    --tag-weight: 500;
+    --tag-padding-x: 0.65em;
+    --tag-padding-y: 0.15em;
+
+    --text-highlight-bg: var(--gh-bg-attention-muted);
+    --text-highlight-bg-active: #fae17d;
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Base Typography, Links & Inline Elements
+ * Scope: Reading View (.markdown-rendered) & Live Preview (.mod-cm6)
+ * ========================================================================== */
+
+/* Document canvas & base typography */
+.theme-light .markdown-preview-view,
+.theme-light .markdown-rendered,
+.theme-light .markdown-source-view.mod-cm6 .cm-scroller {
+    font-family: var(--gh-font-sans);
+    font-size: var(--gh-text-size);
+    line-height: var(--gh-line-height);
+    color: var(--gh-fg-default);
+    word-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+}
+
+.theme-light .markdown-preview-view,
+.theme-light .markdown-source-view.mod-cm6 {
+    background-color: var(--gh-bg-default);
+}
+
+/* Paragraphs */
+.theme-light .markdown-rendered p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-rendered > .markdown-preview-sizer > div:first-child > :first-child {
+    margin-top: 0;
+}
+
+/* Links (GitHub: no underline at rest, underline on hover, no external icon) */
+.theme-light .markdown-rendered a,
+.theme-light .markdown-rendered a.external-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-url,
+.theme-light .markdown-source-view.mod-cm6 .cm-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-url .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link .cm-underline {
+    color: var(--gh-fg-accent);
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.theme-light .markdown-rendered a.external-link {
+    background-image: none;
+    padding-inline-end: 0;
+}
+
+.theme-light .markdown-rendered a:hover,
+.theme-light .markdown-rendered a.external-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-url:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-url:hover .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover .cm-underline {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+/* Inline emphasis */
+.theme-light .markdown-rendered strong,
+.theme-light .markdown-rendered b,
+.theme-light .markdown-source-view.mod-cm6 .cm-strong {
+    font-weight: 600;
+    color: inherit;
+}
+
+.theme-light .markdown-rendered em,
+.theme-light .markdown-rendered i,
+.theme-light .markdown-source-view.mod-cm6 .cm-em {
+    font-style: italic;
+    color: inherit;
+}
+
+.theme-light .markdown-rendered del,
+.theme-light .markdown-rendered s,
+.theme-light .markdown-source-view.mod-cm6 .cm-strikethrough {
+    text-decoration: line-through;
+    color: inherit;
+}
+
+/* Keyboard keys (<kbd>) — Reading View & Live Preview */
+.theme-light .markdown-rendered kbd,
+.theme-light .markdown-source-view.mod-cm6 kbd {
+    display: inline-block;
+    padding: 3px 5px;
+    font-family: var(--gh-font-mono);
+    font-size: 11px;
+    line-height: 10px;
+    color: var(--gh-fg-default);
+    vertical-align: middle;
+    background-color: var(--gh-bg-muted);
+    border: solid 1px var(--gh-border-muted);
+    border-bottom-color: var(--gh-border-default);
+    border-radius: var(--gh-radius-md);
+    box-shadow: inset 0 -1px 0 var(--gh-border-default);
+}
+
+/* Disclosure (<details> / <summary>) */
+.theme-light .markdown-rendered details {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-rendered details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-rendered details > :not(summary) {
+    margin-top: 8px;
+}
+
+/* Subscript, superscript, abbreviations */
+.theme-light .markdown-rendered sub,
+.theme-light .markdown-rendered sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+.theme-light .markdown-rendered sub {
+    bottom: -0.25em;
+}
+
+.theme-light .markdown-rendered sup {
+    top: -0.5em;
+}
+
+.theme-light .markdown-rendered abbr[title] {
+    border-bottom: none;
+    text-decoration: underline dotted;
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Headings (H1 - H6)
+ * Strict GitHub .markdown-body heading scale, weight, line-height & dividers
+ * ========================================================================== */
+
+/* Shared heading typography */
+.theme-light .markdown-rendered h1,
+.theme-light .markdown-rendered h2,
+.theme-light .markdown-rendered h3,
+.theme-light .markdown-rendered h4,
+.theme-light .markdown-rendered h5,
+.theme-light .markdown-rendered h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-family: var(--gh-font-sans);
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+    color: var(--gh-fg-default);
+    letter-spacing: normal;
+}
+
+/* Reading View heading scale */
+.theme-light .markdown-rendered h1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-rendered h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-rendered h3 {
+    font-size: 1.25em;
+}
+
+.theme-light .markdown-rendered h4 {
+    font-size: 1em;
+}
+
+.theme-light .markdown-rendered h5 {
+    font-size: 0.875em;
+}
+
+.theme-light .markdown-rendered h6 {
+    font-size: 0.85em;
+    color: var(--gh-fg-muted);
+}
+
+/* Inline code inside headings inherits heading scale naturally */
+.theme-light .markdown-rendered h1 code,
+.theme-light .markdown-rendered h2 code,
+.theme-light .markdown-rendered h3 code,
+.theme-light .markdown-rendered h4 code,
+.theme-light .markdown-rendered h5 code,
+.theme-light .markdown-rendered h6 code {
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* Live Preview (CodeMirror 6) heading parity
+ * IMPORTANT: Set font-size only on .HyperMD-header-N (line container) and
+ * inherit on inner .cm-header-N spans to prevent em compounding.
+ */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header {
+    font-family: var(--gh-font-sans);
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+    color: var(--gh-fg-default);
+    padding-top: 16px;
+    padding-bottom: 4px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header .cm-header {
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-3 {
+    font-size: 1.25em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-4 {
+    font-size: 1em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-5 {
+    font-size: 0.875em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-6 {
+    font-size: 0.85em;
+    color: var(--gh-fg-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-header {
+    color: var(--gh-fg-subtle);
+    font-weight: 400;
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Inline Code, Fenced Code Blocks & Syntax
+ * Strict GitHub Light Default code geometry + Prettylights Light palette
+ * ========================================================================== */
+
+/* Inline code — Reading View */
+.theme-light .markdown-rendered :not(pre) > code {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    padding: 0.2em 0.4em;
+    margin: 0;
+    white-space: break-spaces;
+    background-color: var(--gh-bg-neutral-muted);
+    border-radius: var(--gh-radius-md);
+    color: var(--gh-fg-default);
+}
+
+/* Inline code — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .cm-inline-code {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-neutral-muted);
+    border-radius: var(--gh-radius-md);
+    padding: 0.15em 0.35em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-code {
+    color: var(--gh-fg-subtle);
+    background-color: var(--gh-bg-neutral-muted);
+}
+
+/* Fenced code blocks — Reading View */
+.theme-light .markdown-rendered pre {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding: 16px;
+    overflow: auto;
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    line-height: var(--gh-code-line-height);
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-muted);
+    border-radius: var(--gh-radius-md);
+    border: none;
+    word-wrap: normal;
+}
+
+.theme-light .markdown-rendered pre > code {
+    display: inline;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    line-height: inherit;
+    white-space: pre;
+    word-wrap: normal;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 100%;
+    color: inherit;
+}
+
+/* Copy code button — Primer subtle button */
+.theme-light .markdown-rendered pre > button.copy-code-button {
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    font-family: var(--gh-font-sans);
+    font-size: 12px;
+    color: var(--gh-fg-muted);
+    background-color: var(--gh-bg-default);
+    border: 1px solid var(--gh-border-default);
+    border-radius: var(--gh-radius-md);
+    box-shadow: none;
+}
+
+.theme-light .markdown-rendered pre > button.copy-code-button:hover {
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-muted);
+}
+
+/* Fenced code blocks — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    line-height: var(--gh-code-line-height);
+    background-color: var(--gh-bg-muted);
+    color: var(--gh-fg-default);
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+    border-top-left-radius: var(--gh-radius-md);
+    border-top-right-radius: var(--gh-radius-md);
+    padding-top: 16px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+    border-bottom-left-radius: var(--gh-radius-md);
+    border-bottom-right-radius: var(--gh-radius-md);
+    padding-bottom: 16px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .cm-formatting-code-block,
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end .cm-formatting-code-block {
+    color: var(--gh-fg-subtle);
+}
+
+/* ==========================================================================
+ * GitHub Prettylights Light Default — Prism (Reading View)
+ * ========================================================================== */
+
+.theme-light .markdown-rendered pre code .token.comment,
+.theme-light .markdown-rendered pre code .token.prolog,
+.theme-light .markdown-rendered pre code .token.doctype,
+.theme-light .markdown-rendered pre code .token.cdata {
+    color: var(--gh-syntax-comment);
+}
+
+.theme-light .markdown-rendered pre code .token.keyword,
+.theme-light .markdown-rendered pre code .token.atrule,
+.theme-light .markdown-rendered pre code .token.important {
+    color: var(--gh-syntax-keyword);
+}
+
+.theme-light .markdown-rendered pre code .token.operator,
+.theme-light .markdown-rendered pre code .token.boolean,
+.theme-light .markdown-rendered pre code .token.number,
+.theme-light .markdown-rendered pre code .token.constant,
+.theme-light .markdown-rendered pre code .token.symbol,
+.theme-light .markdown-rendered pre code .token.property,
+.theme-light .markdown-rendered pre code .token.attr-name {
+    color: var(--gh-syntax-constant);
+}
+
+.theme-light .markdown-rendered pre code .token.function,
+.theme-light .markdown-rendered pre code .token.class-name,
+.theme-light .markdown-rendered pre code .token.selector {
+    color: var(--gh-syntax-entity);
+}
+
+.theme-light .markdown-rendered pre code .token.tag {
+    color: var(--gh-syntax-entity-tag);
+}
+
+.theme-light .markdown-rendered pre code .token.string,
+.theme-light .markdown-rendered pre code .token.char,
+.theme-light .markdown-rendered pre code .token.attr-value,
+.theme-light .markdown-rendered pre code .token.regex {
+    color: var(--gh-syntax-string);
+}
+
+.theme-light .markdown-rendered pre code .token.builtin,
+.theme-light .markdown-rendered pre code .token.variable {
+    color: var(--gh-syntax-variable);
+}
+
+.theme-light .markdown-rendered pre code .token.punctuation {
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-rendered pre code .token.inserted {
+    color: var(--gh-syntax-markup-inserted-text);
+    background-color: var(--gh-syntax-markup-inserted-bg);
+}
+
+.theme-light .markdown-rendered pre code .token.deleted {
+    color: var(--gh-syntax-markup-deleted-text);
+    background-color: var(--gh-syntax-markup-deleted-bg);
+}
+
+/* ==========================================================================
+ * GitHub Prettylights Light Default — CodeMirror 6 (Live Preview)
+ * ========================================================================== */
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-comment {
+    color: var(--gh-syntax-comment);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-keyword {
+    color: var(--gh-syntax-keyword);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-operator,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-number,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-atom,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-attribute,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-property {
+    color: var(--gh-syntax-constant);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-def,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-qualifier,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-type {
+    color: var(--gh-syntax-entity);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-tag {
+    color: var(--gh-syntax-entity-tag);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-string,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-string-2 {
+    color: var(--gh-syntax-string);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-builtin,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-variable-2,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-variable-3 {
+    color: var(--gh-syntax-variable);
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Lists, Task Lists, Tables, HR, Images & Footnotes
+ * Strict GitHub .markdown-body geometry & Light Default colors
+ * ========================================================================== */
+
+/* Ordered & Unordered Lists */
+.theme-light .markdown-rendered ul,
+.theme-light .markdown-rendered ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.theme-light .markdown-rendered ul ul,
+.theme-light .markdown-rendered ul ol,
+.theme-light .markdown-rendered ol ol,
+.theme-light .markdown-rendered ol ul {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.theme-light .markdown-rendered li > p {
+    margin-top: 16px;
+}
+
+.theme-light .markdown-rendered li + li {
+    margin-top: 0.25em;
+}
+
+/* GitHub nested ordered list numbering: decimal -> lower-roman -> lower-alpha */
+.theme-light .markdown-rendered ol {
+    list-style-type: decimal;
+}
+
+.theme-light .markdown-rendered ol ol,
+.theme-light .markdown-rendered ul ol {
+    list-style-type: lower-roman;
+}
+
+.theme-light .markdown-rendered ul ul ol,
+.theme-light .markdown-rendered ul ol ol,
+.theme-light .markdown-rendered ol ul ol,
+.theme-light .markdown-rendered ol ol ol {
+    list-style-type: lower-alpha;
+}
+
+/* List markers — GitHub uses default foreground color in all modes */
+.theme-light .markdown-rendered ol > li::marker,
+.theme-light .markdown-rendered ul > li::marker,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list-ol,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list-ul,
+.theme-light .markdown-source-view.mod-cm6 .list-number {
+    color: var(--gh-fg-default);
+}
+
+/* Task lists (GitHub does NOT strike through completed task items) */
+.theme-light .markdown-rendered ul.contains-task-list {
+    padding-left: 2em;
+}
+
+.theme-light .markdown-rendered li.task-list-item {
+    list-style-type: none;
+}
+
+.theme-light .markdown-rendered li.task-list-item.is-checked,
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"] {
+    color: var(--gh-fg-default);
+    text-decoration: none;
+}
+
+.theme-light input.task-list-item-checkbox {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--gh-border-default);
+    background-color: var(--gh-bg-default);
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    margin-top: 0;
+    margin-inline-end: 0.45em;
+    transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+.theme-light input.task-list-item-checkbox:checked {
+    background-color: var(--gh-fg-accent);
+    border-color: var(--gh-fg-accent);
+}
+
+/* GFM Tables — Reading View ONLY (.markdown-preview-view) */
+.theme-light .markdown-preview-view table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-preview-view table th,
+.theme-light .markdown-preview-view table td {
+    padding: 6px 13px;
+    border: 1px solid var(--gh-border-default);
+    line-height: var(--gh-line-height);
+    overflow-wrap: break-word;
+}
+
+.theme-light .markdown-preview-view table th,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th {
+    font-weight: 600;
+    background-color: var(--gh-bg-default);
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-preview-view table tr,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tr {
+    background-color: var(--gh-bg-default);
+    border-top: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-preview-view table tbody tr:nth-child(2n),
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(2n) {
+    background-color: var(--gh-bg-muted);
+}
+
+/* GFM Tables — Live Preview (CodeMirror 6 table widget) */
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget {
+    max-width: 100%;
+    margin: 0;
+    overflow: visible;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+    max-width: 100%;
+    overflow: visible;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table {
+    display: table;
+    overflow: visible;
+    width: auto;
+    max-width: 100%;
+    table-layout: auto;
+    border-spacing: 0;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table td {
+    padding: 0;
+    border: 1px solid var(--gh-border-default);
+    line-height: var(--gh-line-height);
+    vertical-align: top;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding: 6px 13px;
+    min-height: 0;
+    line-height: var(--gh-line-height);
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-scroller {
+    line-height: var(--gh-line-height);
+    overflow: visible;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-content {
+    padding: 0;
+    min-height: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-line {
+    padding: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Horizontal rules */
+.theme-light .markdown-rendered hr {
+    height: 0.25em;
+    padding: 0;
+    margin: 24px 0;
+    background-color: var(--gh-border-default);
+    border: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .hr hr {
+    height: 0.25em;
+    background-color: var(--gh-border-default);
+    border: 0;
+}
+
+/* Images */
+.theme-light .markdown-rendered img {
+    max-width: 100%;
+    box-sizing: content-box;
+    background-color: var(--gh-bg-default);
+}
+
+/* Footnotes */
+.theme-light .markdown-rendered .footnotes {
+    font-size: 12px;
+    color: var(--gh-fg-muted);
+    border-top: 1px solid var(--gh-border-default);
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.theme-light .markdown-rendered .footnotes hr {
+    display: none;
+}
+
+.theme-light .markdown-rendered .footnotes ol {
+    padding-left: 16px;
+    margin-bottom: 0;
+}
+
+.theme-light .markdown-rendered .footnotes li {
+    position: relative;
+}
+
+.theme-light .markdown-rendered .footnote-link,
+.theme-light .markdown-rendered .footnote-backref {
+    color: var(--gh-fg-accent);
+    text-decoration: none;
+}
+
+.theme-light .markdown-rendered .footnote-link:hover,
+.theme-light .markdown-rendered .footnote-backref:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Blockquotes, GitHub Alerts & Obsidian Callouts
+ * Exact GitHub GFM Alerts (NOTE, TIP, IMPORTANT, WARNING, CAUTION)
+ * ========================================================================== */
+
+/* Blockquotes — Reading View */
+.theme-light .markdown-rendered blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: var(--gh-fg-muted);
+    background-color: transparent;
+    border: none;
+    border-left: 0.25em solid var(--gh-border-default);
+}
+
+.theme-light .markdown-rendered blockquote > :first-child {
+    margin-top: 0;
+}
+
+.theme-light .markdown-rendered blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* Blockquotes — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote {
+    color: var(--gh-fg-muted);
+    background-color: transparent;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before,
+.theme-light .markdown-source-view.mod-cm6 .cm-blockquote-border {
+    border-left-width: 0.25em;
+    border-left-color: var(--gh-border-default);
+}
+
+/* ==========================================================================
+ * GitHub Official Alerts (5 types) mapped to Obsidian Callouts
+ * GitHub renders alerts with transparent background, 0.25em left border,
+ * and semantic-colored title + icon.
+ * ========================================================================== */
+
+.theme-light .callout[data-callout="note"],
+.theme-light .callout[data-callout="tip"],
+.theme-light .callout[data-callout="important"],
+.theme-light .callout[data-callout="warning"],
+.theme-light .callout[data-callout="caution"] {
+    padding: 0.5rem 1rem;
+    margin: 0 0 16px 0;
+    color: var(--gh-fg-default);
+    background-color: transparent;
+    border: none;
+    border-left: 0.25em solid var(--gh-border-default);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.theme-light .callout[data-callout="note"] .callout-title,
+.theme-light .callout[data-callout="tip"] .callout-title,
+.theme-light .callout[data-callout="important"] .callout-title,
+.theme-light .callout[data-callout="warning"] .callout-title,
+.theme-light .callout[data-callout="caution"] .callout-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 4px;
+    font-family: var(--gh-font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    background-color: transparent;
+}
+
+.theme-light .callout[data-callout="note"] .callout-icon,
+.theme-light .callout[data-callout="tip"] .callout-icon,
+.theme-light .callout[data-callout="important"] .callout-icon,
+.theme-light .callout[data-callout="warning"] .callout-icon,
+.theme-light .callout[data-callout="caution"] .callout-icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.theme-light .callout[data-callout="note"] .callout-icon svg,
+.theme-light .callout[data-callout="tip"] .callout-icon svg,
+.theme-light .callout[data-callout="important"] .callout-icon svg,
+.theme-light .callout[data-callout="warning"] .callout-icon svg,
+.theme-light .callout[data-callout="caution"] .callout-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.theme-light .callout[data-callout="note"] .callout-fold,
+.theme-light .callout[data-callout="tip"] .callout-fold,
+.theme-light .callout[data-callout="important"] .callout-fold,
+.theme-light .callout[data-callout="warning"] .callout-fold,
+.theme-light .callout[data-callout="caution"] .callout-fold {
+    color: inherit;
+}
+
+.theme-light .callout[data-callout="note"] .callout-content,
+.theme-light .callout[data-callout="tip"] .callout-content,
+.theme-light .callout[data-callout="important"] .callout-content,
+.theme-light .callout[data-callout="warning"] .callout-content,
+.theme-light .callout[data-callout="caution"] .callout-content {
+    padding: 0;
+    margin-top: 8px;
+    background-color: transparent;
+    color: var(--gh-fg-default);
+}
+
+.theme-light .callout[data-callout="note"] .callout-content > :first-child,
+.theme-light .callout[data-callout="tip"] .callout-content > :first-child,
+.theme-light .callout[data-callout="important"] .callout-content > :first-child,
+.theme-light .callout[data-callout="warning"] .callout-content > :first-child,
+.theme-light .callout[data-callout="caution"] .callout-content > :first-child {
+    margin-top: 0;
+}
+
+.theme-light .callout[data-callout="note"] .callout-content > :last-child,
+.theme-light .callout[data-callout="tip"] .callout-content > :last-child,
+.theme-light .callout[data-callout="important"] .callout-content > :last-child,
+.theme-light .callout[data-callout="warning"] .callout-content > :last-child,
+.theme-light .callout[data-callout="caution"] .callout-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* NOTE — Primer accent blue */
+.theme-light .callout[data-callout="note"] {
+    border-left-color: var(--gh-border-accent);
+}
+
+.theme-light .callout[data-callout="note"] .callout-title,
+.theme-light .callout[data-callout="note"] .callout-icon svg {
+    color: var(--gh-fg-accent);
+    stroke: var(--gh-fg-accent);
+}
+
+/* TIP — Primer success green */
+.theme-light .callout[data-callout="tip"] {
+    border-left-color: var(--gh-border-success);
+}
+
+.theme-light .callout[data-callout="tip"] .callout-title,
+.theme-light .callout[data-callout="tip"] .callout-icon svg {
+    color: var(--gh-fg-success);
+    stroke: var(--gh-fg-success);
+}
+
+/* IMPORTANT — Primer done purple */
+.theme-light .callout[data-callout="important"] {
+    border-left-color: var(--gh-border-done);
+}
+
+.theme-light .callout[data-callout="important"] .callout-title,
+.theme-light .callout[data-callout="important"] .callout-icon svg {
+    color: var(--gh-fg-done);
+    stroke: var(--gh-fg-done);
+}
+
+/* WARNING — Primer attention amber */
+.theme-light .callout[data-callout="warning"] {
+    border-left-color: var(--gh-border-attention);
+}
+
+.theme-light .callout[data-callout="warning"] .callout-title,
+.theme-light .callout[data-callout="warning"] .callout-icon svg {
+    color: var(--gh-fg-attention);
+    stroke: var(--gh-fg-attention);
+}
+
+/* CAUTION — Primer danger red */
+.theme-light .callout[data-callout="caution"] {
+    border-left-color: var(--gh-border-danger);
+}
+
+.theme-light .callout[data-callout="caution"] .callout-title,
+.theme-light .callout[data-callout="caution"] .callout-icon svg {
+    color: var(--gh-fg-danger);
+    stroke: var(--gh-fg-danger);
+}
+
+/* ==========================================================================
+ * Other Obsidian Callouts — Primer-harmonized fallback
+ * ========================================================================== */
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) {
+    padding: 0.5rem 1rem;
+    margin: 0 0 16px 0;
+    background-color: var(--gh-bg-muted);
+    border: 1px solid var(--gh-border-muted);
+    border-left: 0.25em solid rgb(var(--callout-color, 9, 105, 218));
+    border-radius: var(--gh-radius-md);
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-title {
+    padding: 0;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-content {
+    padding: 0;
+    margin-top: 6px;
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+ * Markdown Rendering Layer — Obsidian Extensions Harmonized with Primer
+ * Scope: Inline title, wiki-links, tags, Properties, embeds & highlights
+ * ========================================================================== */
+
+/* Inline title styled as GitHub H1 */
+.theme-light .inline-title {
+    font-family: var(--gh-font-sans);
+    font-size: 2em;
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+    color: var(--gh-fg-default);
+    padding-bottom: 0.3em;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+/* Internal Wiki-links */
+.theme-light .markdown-rendered a.internal-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-internal-link {
+    color: var(--gh-fg-accent);
+    text-decoration: none;
+}
+
+.theme-light .markdown-rendered a.internal-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+.theme-light .markdown-rendered a.internal-link.is-unresolved,
+.theme-light .markdown-source-view.mod-cm6 .is-unresolved .cm-hmd-internal-link {
+    color: var(--gh-fg-accent);
+    opacity: 0.65;
+}
+
+.theme-light .markdown-rendered a.internal-link.is-unresolved:hover {
+    text-decoration: underline dashed;
+}
+
+/* Tags styled as GitHub Primer topic pills */
+.theme-light .markdown-rendered a.tag {
+    display: inline-block;
+    padding: 0.15em 0.65em;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--gh-fg-accent);
+    background-color: var(--gh-bg-accent-muted);
+    border-radius: 2em;
+    text-decoration: none;
+    transition: background-color 80ms ease, color 80ms ease;
+}
+
+.theme-light .markdown-rendered a.tag:hover {
+    color: var(--gh-bg-default);
+    background-color: var(--gh-fg-accent);
+    text-decoration: none;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hashtag {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
+    color: var(--gh-fg-accent);
+    background-color: var(--gh-bg-accent-muted);
+    padding-top: 0.15em;
+    padding-bottom: 0.15em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hashtag-begin {
+    padding-left: 0.6em;
+    border-top-left-radius: 2em;
+    border-bottom-left-radius: 2em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hashtag-end {
+    padding-right: 0.6em;
+    border-top-right-radius: 2em;
+    border-bottom-right-radius: 2em;
+}
+
+/* Properties / YAML Frontmatter container */
+.theme-light .metadata-container {
+    background-color: var(--gh-bg-muted);
+    border: 1px solid var(--gh-border-default);
+    border-radius: var(--gh-radius-md);
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-family: var(--gh-font-sans);
+    font-size: 13px;
+    color: var(--gh-fg-default);
+}
+
+.theme-light .metadata-properties-heading {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gh-fg-muted);
+    margin-bottom: 8px;
+}
+
+.theme-light .metadata-property-key {
+    color: var(--gh-fg-muted);
+}
+
+/* Note embeds */
+.theme-light .markdown-rendered .internal-embed.markdown-embed {
+    padding: 0 0 0 16px;
+    margin: 16px 0;
+    border-left: 2px solid var(--gh-border-default);
+}
+
+.theme-light .markdown-rendered .markdown-embed-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gh-fg-muted);
+    margin-bottom: 8px;
+}
+
+/* Highlights (==text==) */
+.theme-light .markdown-rendered mark,
+.theme-light .markdown-source-view.mod-cm6 .cm-highlight {
+    background-color: var(--gh-bg-attention-muted);
+    color: var(--gh-fg-default);
+    border-radius: 3px;
+    padding: 0 2px;
+}
