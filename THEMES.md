@@ -862,7 +862,7 @@
 | [Neon Synthwave](themes/neon-synthwave) | [grjsmith/Neon-Synthwave](https://github.com/grjsmith/Neon-Synthwave) | 1 | 1.0.0 | listed | [view](themes/neon-synthwave/screenshot.jpg) |
 | [Neon Work](themes/neon-work) | [27escape/neon-work-theme](https://github.com/27escape/neon-work-theme) | 6 | 1.1.3 | listed | [view](themes/neon-work/screenshot.png) |
 | [Neonflux](themes/neonflux) | [laddtnov/Neonflux](https://github.com/laddtnov/Neonflux) | 5 | 0.2.2 | listed | [view](themes/neonflux/screenshot.png) |
-| [NeoPpuccin](themes/neoppuccin) | [notnotnescap/NeoPpuccin](https://github.com/notnotnescap/NeoPpuccin) | 25 | 2.0.4 | delisted | [view](themes/neoppuccin/screenshot.webp) |
+| [NeoPpuccin](themes/neoppuccin) | [notnotnescap/NeoPpuccin](https://github.com/notnotnescap/NeoPpuccin) | 25 | 2.0.4 | listed | [view](themes/neoppuccin/screenshot.webp) |
 | [Neovim](themes/neovim) | [slavafyi/obsidian-neovim](https://github.com/slavafyi/obsidian-neovim) | 10 | latest | listed | [view](themes/neovim/screenshot.png) |
 | [nerv](themes/nerv) | [ethanthatonekid/obsidian-nerv](https://github.com/ethanthatonekid/obsidian-nerv) | 1 | 0.1.0 | listed | [view](themes/nerv/screenshot.png) |
 | [Netrunner](themes/netrunner) | [ahmadalkfri/netrunner-obsidian](https://github.com/ahmadalkfri/netrunner-obsidian) | 9 | 1.0.8 | listed | [view](themes/netrunner/screenshot.png) |
@@ -994,7 +994,7 @@
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
 | [paper-lite](themes/paper-lite) | [jrayas/paper-lite](https://github.com/jrayas/paper-lite) | 13 | 1.0.0 | listed | [view](themes/paper-lite/screenshot.png) |
 | [Paper Source](themes/paper-source) | [brightwav3/Paper-Source](https://github.com/brightwav3/Paper-Source) | 9 | 1.5.1 | listed | [view](themes/paper-source/screenshot.png) |
-| [Paperback](themes/paperback) | [loltim/paperback-obisidian-theme](https://github.com/loltim/paperback-obisidian-theme) | 4 | 1.0.3 | listed | [view](themes/paperback/screenshot.png) |
+| [Paperback](themes/paperback) | [loltim/paperback-obisidian-theme](https://github.com/loltim/paperback-obisidian-theme) | 4 | 1.0.3 | delisted | [view](themes/paperback/screenshot.png) |
 | [Paperglow](themes/paperglow) | [cloudy-liu/Paperglow-Theme](https://github.com/cloudy-liu/Paperglow-Theme) | 5 | 0.3.2 | listed | [view](themes/paperglow/screenshot.png) |
 | [PaperK](themes/paperk) | [miqueiasklippel/obsidian-theme-paperk](https://github.com/miqueiasklippel/obsidian-theme-paperk) | 1 | 1.0.0 | listed | [view](themes/paperk/screenshot.png) |
 | [Paperline](themes/paperline) | [candrapradipa/obsidian-paperline](https://github.com/candrapradipa/obsidian-paperline) | 1 | 1.0.0 | listed | [view](themes/paperline/screenshot.png) |

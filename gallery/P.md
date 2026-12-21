@@ -21,7 +21,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/paper-source"><img src="../themes/paper-source/screenshot.png" alt="Paper Source" width="100%" loading="lazy"></a><br><a href="../themes/paper-source"><b>Paper Source</b></a></td>
 <td width="33%" valign="top"><a href="../themes/paper-lite"><img src="../themes/paper-lite/screenshot.png" alt="paper-lite" width="100%" loading="lazy"></a><br><a href="../themes/paper-lite"><b>paper-lite</b></a></td>
-<td width="33%" valign="top"><a href="../themes/paperback"><img src="../themes/paperback/screenshot.png" alt="Paperback" width="100%" loading="lazy"></a><br><a href="../themes/paperback"><b>Paperback</b></a></td>
+<td width="33%" valign="top"><a href="../themes/paperback"><img src="../themes/paperback/screenshot.png" alt="Paperback" width="100%" loading="lazy"></a><br><a href="../themes/paperback"><b>Paperback</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/paperglow"><img src="../themes/paperglow/screenshot.png" alt="Paperglow" width="100%" loading="lazy"></a><br><a href="../themes/paperglow"><b>Paperglow</b></a></td>
