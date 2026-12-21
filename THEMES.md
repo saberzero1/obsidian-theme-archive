@@ -1084,7 +1084,7 @@
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 4 | 1.0.3 | listed | [view](themes/raunak-noir/screenshot.png) |
 | [Ravenloft](themes/ravenloft) | [circkumflexx/obsidian-ravenloft-theme](https://github.com/circkumflexx/obsidian-ravenloft-theme) | 5 | 2.0.1 | listed | [view](themes/ravenloft/screenshot.png) |
 | [RBR](themes/rbr) | [amdhj22/rbr.obsidian](https://github.com/amdhj22/rbr.obsidian) | 1 | 0.1.0 | listed | [view](themes/rbr/screenshot.png) |
-| [rbWave](themes/rbwave) | [robertobissanti/rbWave](https://github.com/robertobissanti/rbWave) | 1 | 1.0.0 | unlisted | [view](themes/rbwave/screenshot.png) |
+| [rbWave](themes/rbwave) | [robertobissanti/rbWave](https://github.com/robertobissanti/rbWave) | 1 | 1.0.0 | unlisted, repo gone | [view](themes/rbwave/screenshot.png) |
 | [Readable Typography](themes/readable-typography) | [tutivsoft-com/obsidian-theme-readable-typography](https://github.com/tutivsoft-com/obsidian-theme-readable-typography) | 5 | 3.6.2 | listed | [view](themes/readable-typography/screenshot.png) |
 | [ReadyStack Warm Dark](themes/readystack-warm-dark) | [jmshinhwa/readystack-obsidian-warm-dark](https://github.com/jmshinhwa/readystack-obsidian-warm-dark) | 3 | 1.0.2 | listed | [view](themes/readystack-warm-dark/screenshot.png) |
 | [Red](themes/red) | [hat-im/obsidian-red-theme](https://github.com/hat-im/obsidian-red-theme) | 2 | 1.0.1 | listed | [view](themes/red/screenshot.png) |
