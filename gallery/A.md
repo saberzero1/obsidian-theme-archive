@@ -54,17 +54,17 @@
 <td width="33%" valign="top"><a href="../themes/ags-meridian"><img src="../themes/ags-meridian/screenshot.png" alt="AGS Meridian" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian"><b>AGS Meridian</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/ags-meridian-2"><img src="../themes/ags-meridian-2/screenshot.webp" alt="AGS Meridian 2" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian-2"><b>AGS Meridian 2</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-meridian-2"><img src="../themes/ags-meridian-2/screenshot.png" alt="AGS Meridian 2" width="100%" loading="lazy"></a><br><a href="../themes/ags-meridian-2"><b>AGS Meridian 2</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ags-night-grid"><img src="../themes/ags-night-grid/screenshot.png" alt="AGS Night Grid" width="100%" loading="lazy"></a><br><a href="../themes/ags-night-grid"><b>AGS Night Grid</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ags-orbital"><img src="../themes/ags-orbital/screenshot.png" alt="AGS Orbital" width="100%" loading="lazy"></a><br><a href="../themes/ags-orbital"><b>AGS Orbital</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ags-redline"><img src="../themes/ags-redline/screenshot.png" alt="AGS Redline" width="100%" loading="lazy"></a><br><a href="../themes/ags-redline"><b>AGS Redline</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-ronin"><img src="../themes/ags-ronin/screenshot.webp" alt="AGS Ronin" width="100%" loading="lazy"></a><br><a href="../themes/ags-ronin"><b>AGS Ronin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ags-slate"><img src="../themes/ags-slate/screenshot.webp" alt="AGS Slate" width="100%" loading="lazy"></a><br><a href="../themes/ags-slate"><b>AGS Slate</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-ronin"><img src="../themes/ags-ronin/screenshot.png" alt="AGS Ronin" width="100%" loading="lazy"></a><br><a href="../themes/ags-ronin"><b>AGS Ronin</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-slate"><img src="../themes/ags-slate/screenshot.png" alt="AGS Slate" width="100%" loading="lazy"></a><br><a href="../themes/ags-slate"><b>AGS Slate</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/ags-vice"><img src="../themes/ags-vice/screenshot.webp" alt="AGS Vice" width="100%" loading="lazy"></a><br><a href="../themes/ags-vice"><b>AGS Vice</b></a></td>
+<td width="33%" valign="top"><a href="../themes/ags-vice"><img src="../themes/ags-vice/screenshot.png" alt="AGS Vice" width="100%" loading="lazy"></a><br><a href="../themes/ags-vice"><b>AGS Vice</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aino"><img src="../themes/aino/screenshot.png" alt="Aino" width="100%" loading="lazy"></a><br><a href="../themes/aino"><b>Aino</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aion"><img src="../themes/aion/screenshot.png" alt="Aion" width="100%" loading="lazy"></a><br><a href="../themes/aion"><b>Aion</b></a></td>
 </tr>

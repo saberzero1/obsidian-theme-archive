@@ -36,13 +36,13 @@
 | [AGS Deepwater](themes/ags-deepwater) | [omeggadaddy/AGS-Deepwater](https://github.com/omeggadaddy/AGS-Deepwater) | 1 | 1.2.1 | listed | [view](themes/ags-deepwater/screenshot.png) |
 | [AGS Folio](themes/ags-folio) | [omeggadaddy/AGS-Folio](https://github.com/omeggadaddy/AGS-Folio) | 1 | 1.2.1 | listed | [view](themes/ags-folio/screenshot.png) |
 | [AGS Meridian](themes/ags-meridian) | [omeggadaddy/AGS-Meridian](https://github.com/omeggadaddy/AGS-Meridian) | 1 | 1.2.1 | listed | [view](themes/ags-meridian/screenshot.png) |
-| [AGS Meridian 2](themes/ags-meridian-2) | [omeggadaddy/AGS-Meridian-2](https://github.com/omeggadaddy/AGS-Meridian-2) | 1 | 2.3.0 | listed | [view](themes/ags-meridian-2/screenshot.webp) |
+| [AGS Meridian 2](themes/ags-meridian-2) | [omeggadaddy/AGS-Meridian-2](https://github.com/omeggadaddy/AGS-Meridian-2) | 1 | 2.3.0 | listed | [view](themes/ags-meridian-2/screenshot.png) |
 | [AGS Night Grid](themes/ags-night-grid) | [omeggadaddy/AGS-Night-Grid](https://github.com/omeggadaddy/AGS-Night-Grid) | 1 | 1.2.1 | listed | [view](themes/ags-night-grid/screenshot.png) |
 | [AGS Orbital](themes/ags-orbital) | [omeggadaddy/AGS-Orbital](https://github.com/omeggadaddy/AGS-Orbital) | 1 | 1.2.1 | listed | [view](themes/ags-orbital/screenshot.png) |
 | [AGS Redline](themes/ags-redline) | [omeggadaddy/AGS-Redline](https://github.com/omeggadaddy/AGS-Redline) | 1 | 1.2.1 | listed | [view](themes/ags-redline/screenshot.png) |
-| [AGS Ronin](themes/ags-ronin) | [omeggadaddy/AGS-Ronin](https://github.com/omeggadaddy/AGS-Ronin) | 1 | 1.2.1 | listed | [view](themes/ags-ronin/screenshot.webp) |
-| [AGS Slate](themes/ags-slate) | [omeggadaddy/AGS-Slate](https://github.com/omeggadaddy/AGS-Slate) | 1 | 1.2.2 | listed | [view](themes/ags-slate/screenshot.webp) |
-| [AGS Vice](themes/ags-vice) | [omeggadaddy/AGS-Vice](https://github.com/omeggadaddy/AGS-Vice) | 1 | 1.2.1 | listed | [view](themes/ags-vice/screenshot.webp) |
+| [AGS Ronin](themes/ags-ronin) | [omeggadaddy/AGS-Ronin](https://github.com/omeggadaddy/AGS-Ronin) | 1 | 1.2.1 | listed | [view](themes/ags-ronin/screenshot.png) |
+| [AGS Slate](themes/ags-slate) | [omeggadaddy/AGS-Slate](https://github.com/omeggadaddy/AGS-Slate) | 1 | 1.2.2 | listed | [view](themes/ags-slate/screenshot.png) |
+| [AGS Vice](themes/ags-vice) | [omeggadaddy/AGS-Vice](https://github.com/omeggadaddy/AGS-Vice) | 1 | 1.2.1 | listed | [view](themes/ags-vice/screenshot.png) |
 | [Aino](themes/aino) | [quanru/aino-obsidian-theme](https://github.com/quanru/aino-obsidian-theme) | 15 | 1.0.14 | listed | [view](themes/aino/screenshot.png) |
 | [Aion](themes/aion) | [sltsh/aion](https://github.com/sltsh/aion) | 15 | 1.4.1 | listed | [view](themes/aion/screenshot.png) |
 | [Air](themes/air) | [punkyard/obsidian-theme-air](https://github.com/punkyard/obsidian-theme-air) | 8 | 0.2.1 | listed | [view](themes/air/screenshot.png) |
