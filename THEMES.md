@@ -1229,7 +1229,7 @@
 | [Stratus](themes/stratus) | [techr10n/stratus-obsidian-theme](https://github.com/techr10n/stratus-obsidian-theme) | 4 | 1.2.0 | listed | [view](themes/stratus/screenshot.png) |
 | [Strawberry Cloud](themes/strawberry-cloud) | [n16htb0t/strawberry-cloud](https://github.com/n16htb0t/strawberry-cloud) | 3 | 1.0.2 | listed | [view](themes/strawberry-cloud/screenshot.jpg) |
 | [Strict](themes/strict) | [nikolai2038/strict-obsidian-theme](https://github.com/nikolai2038/strict-obsidian-theme) | 18 | 1.0.17 | listed | [view](themes/strict/screenshot.png) |
-| [Studio Paper](themes/studio-paper) | [verf1x/studio-paper](https://github.com/verf1x/studio-paper) | 2 | 1.4.0 | listed | [view](themes/studio-paper/screenshot.webp) |
+| [Studio Paper](themes/studio-paper) | [verf1x/studio-paper](https://github.com/verf1x/studio-paper) | 2 | 1.4.0 | listed | [view](themes/studio-paper/screenshot.png) |
 | [Study Outline](themes/study-outline) | [tutivsoft-com/obsidian-theme-study-outline](https://github.com/tutivsoft-com/obsidian-theme-study-outline) | 5 | 3.6.2 | listed | [view](themes/study-outline/screenshot.png) |
 | [Subtlegold](themes/subtlegold) | [kartik-karz/subtlegold-obsidian](https://github.com/kartik-karz/subtlegold-obsidian) | 5 | 0.0.0 | listed | [view](themes/subtlegold/screenshot.png) |
 | [Suddha](themes/suddha) | [dxcore35/Suddha-theme](https://github.com/dxcore35/Suddha-theme) | 8 | v.1.1 | listed | [view](themes/suddha/screenshot.jpg) |

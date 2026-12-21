@@ -175,7 +175,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/strict"><img src="../themes/strict/screenshot.png" alt="Strict" width="100%" loading="lazy"></a><br><a href="../themes/strict"><b>Strict</b></a></td>
-<td width="33%" valign="top"><a href="../themes/studio-paper"><img src="../themes/studio-paper/screenshot.webp" alt="Studio Paper" width="100%" loading="lazy"></a><br><a href="../themes/studio-paper"><b>Studio Paper</b></a></td>
+<td width="33%" valign="top"><a href="../themes/studio-paper"><img src="../themes/studio-paper/screenshot.png" alt="Studio Paper" width="100%" loading="lazy"></a><br><a href="../themes/studio-paper"><b>Studio Paper</b></a></td>
 <td width="33%" valign="top"><a href="../themes/study-outline"><img src="../themes/study-outline/screenshot.png" alt="Study Outline" width="100%" loading="lazy"></a><br><a href="../themes/study-outline"><b>Study Outline</b></a></td>
 </tr>
 <tr>
