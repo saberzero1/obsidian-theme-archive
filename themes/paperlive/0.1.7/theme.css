@@ -535,6 +535,55 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-container {
   margin-inline-start: calc(-0.5 * var(--list-indent));
 }
 
+/* Typora 仅用勾选框表示完成。保留原生输入控件、点击范围、焦点环和正文起点，
+   只把框的可见边缘向内收。自定义任务状态和提示块继续用宿主的样式。 */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-task-line:not(.HyperMD-quote, .HyperMD-codeblock, .callout *):is([data-task=" "], [data-task="x" i]),
+.markdown-preview-view.markdown-rendered ul > li.task-list-item:not(.callout *):is([data-task=" "], [data-task=""], [data-task="x" i]) {
+  text-decoration: none;
+  color: inherit;
+
+  & > .task-list-item-checkbox,
+  & > p > .task-list-item-checkbox,
+  & .task-list-label > .task-list-item-checkbox {
+    --checkbox-color: #007aff;
+    --checkbox-color-hover: #0064d2;
+    --checkbox-marker-color: white;
+    --checkbox-border-color: #808080;
+    --checkbox-border-color-hover: var(--paperlive-ink);
+    --checkbox-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+
+    &:not(:checked)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--checkbox-border-color);
+      border-radius: 4px;
+    }
+
+    &:hover::before {
+      border-color: var(--checkbox-border-color-hover);
+    }
+
+    &:checked::after {
+      top: -2px;
+      inset-inline-start: -2px;
+      mask-size: 48%;
+    }
+  }
+
+  /* 编辑器还会绘制勾选框后的源码空格。把这段宽度留给真实空格。 */
+  & .task-list-label > .task-list-item-checkbox {
+    margin-inline-end: 0.2em;
+  }
+
+  & > .task-list-item-checkbox,
+  & > p > .task-list-item-checkbox {
+    margin-inline: calc((var(--list-indent) + var(--checkbox-size)) / -2) calc((var(--list-indent) - var(--checkbox-size)) / 2);
+  }
+}
+
 .markdown-preview-view.markdown-rendered blockquote:not(.callout *) {
   --list-marker-color: var(--blockquote-color);
   --paperlive-quote-bullet: var(--blockquote-color);
