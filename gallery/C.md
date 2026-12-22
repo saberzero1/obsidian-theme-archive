@@ -169,7 +169,7 @@
 <td width="33%" valign="top"><a href="../themes/crestfall"><img src="../themes/crestfall/screenshot.png" alt="Crestfall" width="100%" loading="lazy"></a><br><a href="../themes/crestfall"><b>Crestfall</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/crisp"><img src="../themes/crisp/screenshot.png" alt="Crisp" width="100%" loading="lazy"></a><br><a href="../themes/crisp"><b>Crisp</b></a></td>
+<td width="33%" valign="top"><a href="../themes/crisp"><img src="../themes/crisp/screenshot.png" alt="Crisp" width="100%" loading="lazy"></a><br><a href="../themes/crisp"><b>Crisp</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/cupertino"><img src="../themes/cupertino/screenshot.png" alt="Cupertino" width="100%" loading="lazy"></a><br><a href="../themes/cupertino"><b>Cupertino</b></a></td>
 </tr>
