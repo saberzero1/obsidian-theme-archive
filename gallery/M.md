@@ -161,7 +161,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/mulled-wine"><img src="../themes/mulled-wine/screenshot.jpg" alt="Mulled Wine" width="100%" loading="lazy"></a><br><a href="../themes/mulled-wine"><b>Mulled Wine</b></a></td>
 <td width="33%" valign="top"><a href="../themes/multimuse"><img src="../themes/multimuse/screenshot.png" alt="MultiMuse" width="100%" loading="lazy"></a><br><a href="../themes/multimuse"><b>MultiMuse</b></a></td>
-<td width="33%" valign="top"><a href="../themes/muninn"><img src="../themes/muninn/screenshot.webp" alt="Muninn" width="100%" loading="lazy"></a><br><a href="../themes/muninn"><b>Muninn</b></a></td>
+<td width="33%" valign="top"><a href="../themes/muninn"><img src="../themes/muninn/screenshot.png" alt="Muninn" width="100%" loading="lazy"></a><br><a href="../themes/muninn"><b>Muninn</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/museifu-basic"><img src="../themes/museifu-basic/screenshot.png" alt="Museifu Basic" width="100%" loading="lazy"></a><br><a href="../themes/museifu-basic"><b>Museifu Basic</b></a></td>

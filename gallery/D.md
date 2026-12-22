@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/dark-clarity"><img src="../themes/dark-clarity/screenshot.png" alt="Dark Clarity" width="100%" loading="lazy"></a><br><a href="../themes/dark-clarity"><b>Dark Clarity</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/dark-glass"><img src="../themes/dark-glass/screenshot.png" alt="Dark Glass" width="100%" loading="lazy"></a><br><a href="../themes/dark-glass"><b>Dark Glass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/dark-glass"><img src="../themes/dark-glass/screenshot.png" alt="Dark Glass" width="100%" loading="lazy"></a><br><a href="../themes/dark-glass"><b>Dark Glass</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/dark-graphite"><img src="../themes/dark-graphite/screenshot.png" alt="Dark Graphite" width="100%" loading="lazy"></a><br><a href="../themes/dark-graphite"><b>Dark Graphite</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dark-graphite-pie"><img src="../themes/dark-graphite-pie/screenshot.png" alt="Dark Graphite Pie" width="100%" loading="lazy"></a><br><a href="../themes/dark-graphite-pie"><b>Dark Graphite Pie</b></a></td>
 </tr>

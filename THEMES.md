@@ -377,7 +377,7 @@
 | [Dark Castle](themes/dark-castle) | [scottgriv/Dark-Castle-Obsidian](https://github.com/scottgriv/Dark-Castle-Obsidian) | 11 | 1.2.0 | delisted | [view](themes/dark-castle/screenshot.png) |
 | [Dark Citrussy](themes/dark-citrussy) | [citrussy/Dark-Cirtussy_Obsidian-css](https://github.com/citrussy/Dark-Cirtussy_Obsidian-css) | 5 | 1.0.4 | listed | [view](themes/dark-citrussy/screenshot.png) |
 | [Dark Clarity](themes/dark-clarity) | [chenbihao/obsidian-theme-dark-clarity](https://github.com/chenbihao/obsidian-theme-dark-clarity) | 20 | 1.2.5 | delisted | [view](themes/dark-clarity/screenshot.png) |
-| [Dark Glass](themes/dark-glass) | [oleksiimazurenko/obsidian-dark-glass](https://github.com/oleksiimazurenko/obsidian-dark-glass) | 5 | 1.1.3 | listed | [view](themes/dark-glass/screenshot.png) |
+| [Dark Glass](themes/dark-glass) | [oleksiimazurenko/obsidian-dark-glass](https://github.com/oleksiimazurenko/obsidian-dark-glass) | 5 | 1.1.3 | delisted | [view](themes/dark-glass/screenshot.png) |
 | [Dark Graphite](themes/dark-graphite) | [bcdavasconcelos/Obsidian-Graphite](https://github.com/bcdavasconcelos/Obsidian-Graphite) | 2 | 0.0.0 | listed | [view](themes/dark-graphite/screenshot.png) |
 | [Dark Graphite Pie](themes/dark-graphite-pie) | [ryjjin/Obsidian-Dark-Graphite-Pie-theme](https://github.com/ryjjin/Obsidian-Dark-Graphite-Pie-theme) | 9 | 1.2.0 | listed | [view](themes/dark-graphite-pie/screenshot.png) |
 | [Dark Knight](themes/dark-knight) | [jabaho9523/DarkKnightTheme](https://github.com/jabaho9523/DarkKnightTheme) | 10 | 1.1.4 | listed | [view](themes/dark-knight/screenshot.png) |
@@ -841,7 +841,7 @@
 | [MoYun](themes/moyun) | [yayii/obsidian-moyun-theme](https://github.com/yayii/obsidian-moyun-theme) | 31 | 1.2.10 | listed | [view](themes/moyun/screenshot.png) |
 | [Mulled Wine](themes/mulled-wine) | [incantatem2/Obsidian-mulled-wine](https://github.com/incantatem2/Obsidian-mulled-wine) | 3 | 1.0.2 | listed | [view](themes/mulled-wine/screenshot.jpg) |
 | [MultiMuse](themes/multimuse) | [tea0s/MultiMuse-Theme](https://github.com/tea0s/MultiMuse-Theme) | 3 | 1.0.2 | listed | [view](themes/multimuse/screenshot.png) |
-| [Muninn](themes/muninn) | [qwq060620/obsidian-muninn-theme](https://github.com/qwq060620/obsidian-muninn-theme) | 2 | 1.0.1 | listed | [view](themes/muninn/screenshot.webp) |
+| [Muninn](themes/muninn) | [qwq060620/obsidian-muninn-theme](https://github.com/qwq060620/obsidian-muninn-theme) | 2 | 1.0.1 | listed | [view](themes/muninn/screenshot.png) |
 | [Museifu Basic](themes/museifu-basic) | [account-not-relevant/museifu-basic-theme](https://github.com/account-not-relevant/museifu-basic-theme) | 1 | 1.0.0 | listed | [view](themes/museifu-basic/screenshot.png) |
 | [Mushin](themes/mushin) | [vlad3design/Mushin](https://github.com/vlad3design/Mushin) | 2 | 1.1.0 | listed | [view](themes/mushin/screenshot.jpg) |
 | [musnotes](themes/musnotes) | [musae18/musnotes-theme-for-Obsidian](https://github.com/musae18/musnotes-theme-for-Obsidian) | 1 | 1.0.0 | unlisted | [view](themes/musnotes/screenshot.png) |
