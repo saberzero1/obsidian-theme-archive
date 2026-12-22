@@ -834,7 +834,7 @@
 | [Monolith](themes/monolith) | [ahmedashraafmohamed-hash/Monolith](https://github.com/ahmedashraafmohamed-hash/Monolith) | 10 | 1.3.1 | listed | [view](themes/monolith/screenshot.png) |
 | [Monolith Terminal](themes/monolith-terminal) | [davindakhrisna/terminal-theme](https://github.com/davindakhrisna/terminal-theme) | 2 | 1.1.0 | listed | [view](themes/monolith-terminal/screenshot.png) |
 | [Monospace Dark](themes/monospace-dark) | [pearcepunisher/monospace-obsidian](https://github.com/pearcepunisher/monospace-obsidian) | 27 | 1.1.6 | listed | [view](themes/monospace-dark/screenshot.png) |
-| [Moonbloom](themes/moonbloom) | [moonbloom-theme/obsidian](https://github.com/moonbloom-theme/obsidian) | 1 | 1.0.0 | listed | [view](themes/moonbloom/screenshot.webp) |
+| [Moonbloom](themes/moonbloom) | [moonbloom-theme/obsidian](https://github.com/moonbloom-theme/obsidian) | 1 | 1.0.0 | listed | [view](themes/moonbloom/screenshot.png) |
 | [Moonlight](themes/moonlight) | [kartik-karz/moonlight-obsidian](https://github.com/kartik-karz/moonlight-obsidian) | 4 | 0.0.0 | listed | [view](themes/moonlight/screenshot.png) |
 | [Moonlit](themes/moonlit) | [ryukabe/obsidian-moonlit](https://github.com/ryukabe/obsidian-moonlit) | 4 | 1.1.0 | listed | [view](themes/moonlit/screenshot.png) |
 | [Moonpetal](themes/moonpetal) | [slasto/Moonpetal](https://github.com/slasto/Moonpetal) | 16 | 1.7.0 | listed | [view](themes/moonpetal/screenshot.webp) |
