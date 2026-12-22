@@ -85,10 +85,11 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lumines"><img src="../themes/lumines/screenshot.png" alt="Lumines" width="100%" loading="lazy"></a><br><a href="../themes/lumines"><b>Lumines</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lycoris"><img src="../themes/lycoris/screenshot.webp" alt="Lycoris" width="100%" loading="lazy"></a><br><a href="../themes/lycoris"><b>Lycoris</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lynx-kiro"><img src="../themes/lynx-kiro/screenshot.png" alt="Lynx Kiro" width="100%" loading="lazy"></a><br><a href="../themes/lynx-kiro"><b>Lynx Kiro</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lystaria-xo"><img src="../themes/lystaria-xo/screenshot.png" alt="Lystaria XO" width="100%" loading="lazy"></a><br><a href="../themes/lystaria-xo"><b>Lystaria XO</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/lystaria-xo"><img src="../themes/lystaria-xo/screenshot.png" alt="Lystaria XO" width="100%" loading="lazy"></a><br><a href="../themes/lystaria-xo"><b>Lystaria XO</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/lyt-mode"><img src="../themes/lyt-mode/screenshot.jpg" alt="LYT Mode" width="100%" loading="lazy"></a><br><a href="../themes/lyt-mode"><b>LYT Mode</b></a></td>
 </tr>
 </table>

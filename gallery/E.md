@@ -56,7 +56,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/enhanced-file-explorer-tree"><img src="../themes/enhanced-file-explorer-tree/screenshot.png" alt="Enhanced file explorer tree" width="100%" loading="lazy"></a><br><a href="../themes/enhanced-file-explorer-tree"><b>Enhanced file explorer tree</b></a></td>
 <td width="33%" valign="top"><a href="../themes/enough-light"><img src="../themes/enough-light/screenshot.png" alt="Enough Light" width="100%" loading="lazy"></a><br><a href="../themes/enough-light"><b>Enough Light</b></a></td>
-<td width="33%" valign="top"><a href="../themes/erdfox"><img src="../themes/erdfox/screenshot.webp" alt="Erdfox" width="100%" loading="lazy"></a><br><a href="../themes/erdfox"><b>Erdfox</b></a></td>
+<td width="33%" valign="top"><a href="../themes/erdfox"><img src="../themes/erdfox/screenshot.png" alt="Erdfox" width="100%" loading="lazy"></a><br><a href="../themes/erdfox"><b>Erdfox</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/esther-inspired"><img src="../themes/esther-inspired/screenshot.png" alt="Esther Inspired" width="100%" loading="lazy"></a><br><a href="../themes/esther-inspired"><b>Esther Inspired</b></a></td>
