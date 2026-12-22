@@ -56,34 +56,35 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/enhanced-file-explorer-tree"><img src="../themes/enhanced-file-explorer-tree/screenshot.png" alt="Enhanced file explorer tree" width="100%" loading="lazy"></a><br><a href="../themes/enhanced-file-explorer-tree"><b>Enhanced file explorer tree</b></a></td>
 <td width="33%" valign="top"><a href="../themes/enough-light"><img src="../themes/enough-light/screenshot.png" alt="Enough Light" width="100%" loading="lazy"></a><br><a href="../themes/enough-light"><b>Enough Light</b></a></td>
-<td width="33%" valign="top"><a href="../themes/esther-inspired"><img src="../themes/esther-inspired/screenshot.png" alt="Esther Inspired" width="100%" loading="lazy"></a><br><a href="../themes/esther-inspired"><b>Esther Inspired</b></a></td>
+<td width="33%" valign="top"><a href="../themes/erdfox"><img src="../themes/erdfox/screenshot.webp" alt="Erdfox" width="100%" loading="lazy"></a><br><a href="../themes/erdfox"><b>Erdfox</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/esther-inspired"><img src="../themes/esther-inspired/screenshot.png" alt="Esther Inspired" width="100%" loading="lazy"></a><br><a href="../themes/esther-inspired"><b>Esther Inspired</b></a></td>
 <td width="33%" valign="top"><a href="../themes/et-cetera"><img src="../themes/et-cetera/screenshot.png" alt="Et Cetera" width="100%" loading="lazy"></a><br><a href="../themes/et-cetera"><b>Et Cetera</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ethereal"><img src="../themes/ethereal/screenshot.png" alt="Ethereal" width="100%" loading="lazy"></a><br><a href="../themes/ethereal"><b>Ethereal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ethereon"><img src="../themes/ethereon/screenshot.png" alt="Ethereon" width="100%" loading="lazy"></a><br><a href="../themes/ethereon"><b>Ethereon</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ethereon"><img src="../themes/ethereon/screenshot.png" alt="Ethereon" width="100%" loading="lazy"></a><br><a href="../themes/ethereon"><b>Ethereon</b></a></td>
 <td width="33%" valign="top"><a href="../themes/eva"><img src="../themes/eva/screenshot.png" alt="eva" width="100%" loading="lazy"></a><br><a href="../themes/eva"><b>eva</b></a></td>
 <td width="33%" valign="top"><a href="../themes/evangelion"><img src="../themes/evangelion/screenshot.png" alt="evangelion" width="100%" loading="lazy"></a><br><a href="../themes/evangelion"><b>evangelion</b></a></td>
-<td width="33%" valign="top"><a href="../themes/event-horizon"><img src="../themes/event-horizon/screenshot.png" alt="Event Horizon" width="100%" loading="lazy"></a><br><a href="../themes/event-horizon"><b>Event Horizon</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/event-horizon"><img src="../themes/event-horizon/screenshot.png" alt="Event Horizon" width="100%" loading="lazy"></a><br><a href="../themes/event-horizon"><b>Event Horizon</b></a></td>
 <td width="33%" valign="top"><a href="../themes/everblush"><img src="../themes/everblush/screenshot.png" alt="Everblush" width="100%" loading="lazy"></a><br><a href="../themes/everblush"><b>Everblush</b></a></td>
 <td width="33%" valign="top"><a href="../themes/everforest"><img src="../themes/everforest/screenshot.png" alt="Everforest" width="100%" loading="lazy"></a><br><a href="../themes/everforest"><b>Everforest</b></a></td>
-<td width="33%" valign="top"><a href="../themes/everforest-clarity"><img src="../themes/everforest-clarity/screenshot.png" alt="Everforest Clarity" width="100%" loading="lazy"></a><br><a href="../themes/everforest-clarity"><b>Everforest Clarity</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/everforest-clarity"><img src="../themes/everforest-clarity/screenshot.png" alt="Everforest Clarity" width="100%" loading="lazy"></a><br><a href="../themes/everforest-clarity"><b>Everforest Clarity</b></a></td>
 <td width="33%" valign="top"><a href="../themes/everforest-enchanted"><img src="../themes/everforest-enchanted/screenshot.png" alt="Everforest Enchanted" width="100%" loading="lazy"></a><br><a href="../themes/everforest-enchanted"><b>Everforest Enchanted</b></a></td>
 <td width="33%" valign="top"><a href="../themes/everforest-spruce"><img src="../themes/everforest-spruce/screenshot.png" alt="Everforest Spruce" width="100%" loading="lazy"></a><br><a href="../themes/everforest-spruce"><b>Everforest Spruce</b></a></td>
-<td width="33%" valign="top"><a href="../themes/evergreen-shadow"><img src="../themes/evergreen-shadow/screenshot.png" alt="Evergreen-Shadow" width="100%" loading="lazy"></a><br><a href="../themes/evergreen-shadow"><b>Evergreen-Shadow</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/evergreen-shadow"><img src="../themes/evergreen-shadow/screenshot.png" alt="Evergreen-Shadow" width="100%" loading="lazy"></a><br><a href="../themes/evergreen-shadow"><b>Evergreen-Shadow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/evernote-like"><img src="../themes/evernote-like/screenshot.png" alt="Evernote-Like" width="100%" loading="lazy"></a><br><a href="../themes/evernote-like"><b>Evernote-Like</b></a></td>
 <td width="33%" valign="top"><a href="../themes/evilred"><img src="../themes/evilred/screenshot.png" alt="EvilRed" width="100%" loading="lazy"></a><br><a href="../themes/evilred"><b>EvilRed</b></a></td>
-<td width="33%" valign="top"><a href="../themes/exotic"><img src="../themes/exotic/screenshot.png" alt="Exotic" width="100%" loading="lazy"></a><br><a href="../themes/exotic"><b>Exotic</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/exotic"><img src="../themes/exotic/screenshot.png" alt="Exotic" width="100%" loading="lazy"></a><br><a href="../themes/exotic"><b>Exotic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/eye-safe-writer"><img src="../themes/eye-safe-writer/screenshot.png" alt="Eye Safe Writer" width="100%" loading="lazy"></a><br><a href="../themes/eye-safe-writer"><b>Eye Safe Writer</b></a></td>
 </tr>
 </table>
