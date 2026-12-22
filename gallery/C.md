@@ -166,7 +166,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/creme-brulee"><img src="../themes/creme-brulee/screenshot.png" alt="Creme brulee" width="100%" loading="lazy"></a><br><a href="../themes/creme-brulee"><b>Creme brulee</b></a></td>
 <td width="33%" valign="top"><a href="../themes/crestfall"><img src="../themes/crestfall/screenshot.png" alt="Crestfall" width="100%" loading="lazy"></a><br><a href="../themes/crestfall"><b>Crestfall</b></a></td>
-<td width="33%" valign="top"><a href="../themes/crisp"><img src="../themes/crisp/screenshot.webp" alt="Crisp" width="100%" loading="lazy"></a><br><a href="../themes/crisp"><b>Crisp</b></a></td>
+<td width="33%" valign="top"><a href="../themes/crisp"><img src="../themes/crisp/screenshot.png" alt="Crisp" width="100%" loading="lazy"></a><br><a href="../themes/crisp"><b>Crisp</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
