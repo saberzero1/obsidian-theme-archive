@@ -56,7 +56,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/chili"><img src="../themes/chili/screenshot.png" alt="Chili" width="100%" loading="lazy"></a><br><a href="../themes/chili"><b>Chili</b></a></td>
 <td width="33%" valign="top"><a href="../themes/christmas"><img src="../themes/christmas/screenshot.png" alt="Christmas" width="100%" loading="lazy"></a><br><a href="../themes/christmas"><b>Christmas</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/chronicle"><img src="../themes/chronicle/screenshot.webp" alt="Chronicle" width="100%" loading="lazy"></a><br><a href="../themes/chronicle"><b>Chronicle</b></a></td>
+<td width="33%" valign="top"><a href="../themes/chronicle"><img src="../themes/chronicle/screenshot.png" alt="Chronicle" width="100%" loading="lazy"></a><br><a href="../themes/chronicle"><b>Chronicle</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/chuanban"><img src="../themes/chuanban/screenshot.png" alt="chuanban" width="100%" loading="lazy"></a><br><a href="../themes/chuanban"><b>chuanban</b></a></td>

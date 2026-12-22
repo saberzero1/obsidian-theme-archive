@@ -286,7 +286,7 @@
 | [Chili](themes/chili) | [chi-li-peppers/obsidian-chili](https://github.com/chi-li-peppers/obsidian-chili) | 4 | 1.0.3 | listed | [view](themes/chili/screenshot.png) |
 | [🔔 Chime](themes/chime) | [Bluemoondragon07/chime-theme](https://github.com/Bluemoondragon07/chime-theme) | 29 | 1.4.42 | removed | [view](themes/chime/screenshot.png) |
 | [Christmas](themes/christmas) | [deathau/obsidian-christmas-theme](https://github.com/deathau/obsidian-christmas-theme) | 2 | 0.0.0 | removed | [view](themes/christmas/screenshot.png) |
-| [Chronicle](themes/chronicle) | [markuslitz/obsidian-chronicle](https://github.com/markuslitz/obsidian-chronicle) | 1 | 1.0.0 | listed | [view](themes/chronicle/screenshot.webp) |
+| [Chronicle](themes/chronicle) | [markuslitz/obsidian-chronicle](https://github.com/markuslitz/obsidian-chronicle) | 1 | 1.0.0 | listed | [view](themes/chronicle/screenshot.png) |
 | [chuanban](themes/chuanban) | [anarcadia/obsidian-chuanban-theme](https://github.com/anarcadia/obsidian-chuanban-theme) | 6 | 1.0.5 | listed | [view](themes/chuanban/screenshot.png) |
 | [chuanban-green](themes/chuanban-green) | [anarcadia/chuanban-highcontrast-green](https://github.com/anarcadia/chuanban-highcontrast-green) | 9 | 1.1.2 | listed | [view](themes/chuanban-green/screenshot.png) |
 | [Cidreira Coast](themes/cidreira-coast) | [firinael/obsidian-cidreira-coast-theme](https://github.com/firinael/obsidian-cidreira-coast-theme) | 1 | legacy-20210818 | delisted | [view](themes/cidreira-coast/screenshot.png) |
