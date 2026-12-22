@@ -105,7 +105,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/antique-flowers"><img src="../themes/antique-flowers/screenshot.jpg" alt="Antique Flowers" width="100%" loading="lazy"></a><br><a href="../themes/antique-flowers"><b>Antique Flowers</b></a></td>
-<td width="33%" valign="top"><a href="../themes/anuppuccin"><img src="../themes/anuppuccin/screenshot.png" alt="AnuPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/anuppuccin"><b>AnuPpuccin</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/anuppuccin"><img src="../themes/anuppuccin/screenshot.png" alt="AnuPpuccin" width="100%" loading="lazy"></a><br><a href="../themes/anuppuccin"><b>AnuPpuccin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aoyaki"><img src="../themes/aoyaki/screenshot.png" alt="Aoyaki" width="100%" loading="lazy"></a><br><a href="../themes/aoyaki"><b>Aoyaki</b></a></td>
 </tr>
 <tr>
