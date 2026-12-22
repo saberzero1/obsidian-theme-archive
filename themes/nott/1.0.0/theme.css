@@ -1,0 +1,1591 @@
+/*
+  NOTT for Obsidian
+  Nótt (dark), Rökkr (graphite) and Dagr (light), three variants of one palette.
+
+  Licence: MIT. Palette and spec: https://github.com/nott-theme/nott
+
+  1  Palette
+  2  Roles: Obsidian's own variables, filled from the palette
+  3  The page: type, rhythm, marks in the margin
+  4  Blocks: quotes, callouts, code, tables, tasks, properties, embeds
+  5  Syntax
+  6  The frame: islands, tabs, file tree, status bar
+  7  Views: graph, canvas, search, dialogs
+  8  Phone and tablet
+  9  Plugins
+  10 Print
+*/
+
+/* @settings
+
+name: NOTT
+id: nott
+settings:
+    -
+        id: nott-dark
+        title: Dark variant
+        description: Nótt is near black. Rökkr is graphite.
+        type: class-select
+        allowEmpty: false
+        default: nott-dark-nott
+        options:
+            -
+                label: Nótt
+                value: nott-dark-nott
+            -
+                label: Rökkr
+                value: nott-rokkr
+    -
+        id: nott-headings-rose
+        title: Rose headings
+        description: Colours the words of a heading as well as its mark.
+        type: class-toggle
+        default: false
+    -
+        id: nott-marks-off
+        title: Hide heading marks
+        description: Removes the heading marks from the margin until you edit the heading.
+        type: class-toggle
+        default: false
+    -
+        id: nott-horizon-off
+        title: Hide the horizon
+        description: Leaves an empty tab without its picture.
+        type: class-toggle
+        default: false
+
+*/
+
+/* ---------------------------------------------------------------- 1 Palette */
+
+.theme-dark {
+  --nott-night: #000;
+  --nott-base: #151517;
+  --nott-raised: #1e1e21;
+  --nott-line: #2b2b2f;
+  --nott-selection: #37324e;
+  --nott-muted: #686870;
+  --nott-fg: #ececf0;
+  --nott-fg2: #babac0;
+  --nott-comment: #828fa1;
+  --nott-rose: #fd86a6;
+  --nott-red: #fd7d55;
+  --nott-orange: #fda66f;
+  --nott-yellow: #f6d768;
+  --nott-emerald: #71e5ac;
+  --nott-cyan: #61eded;
+  --nott-blue: #99c1fd;
+  --nott-violet: #9e95fc;
+  --nott-core: #f43f5e;
+  --nott-core-fill: #df274e;
+  --nott-success: #7dd3a8;
+  --nott-success-text: #7dd3a8;
+  --nott-warning: #f0c36a;
+  --nott-warning-text: #f0c36a;
+  --nott-danger: #ff8a8a;
+  --nott-danger-text: #ff8a8a;
+  --nott-red-rgb: 253, 125, 85;
+  --nott-orange-rgb: 253, 166, 111;
+  --nott-yellow-rgb: 246, 215, 104;
+  --nott-emerald-rgb: 113, 229, 172;
+  --nott-cyan-rgb: 97, 237, 237;
+  --nott-blue-rgb: 153, 193, 253;
+  --nott-violet-rgb: 158, 149, 252;
+  --nott-rose-rgb: 253, 134, 166;
+}
+
+.theme-dark.nott-rokkr {
+  --nott-night: #181818;
+  --nott-base: #242424;
+  --nott-raised: #2a2a2a;
+  --nott-line: #363636;
+  --nott-selection: #423c5d;
+  --nott-muted: #747474;
+  --nott-fg: #eee;
+  --nott-fg2: #c2c2c2;
+  --nott-comment: #8f9cae;
+}
+
+.theme-light {
+  --nott-night: #f3f3f6;
+  --nott-base: #fff;
+  --nott-raised: #f9f9fa;
+  --nott-line: #dfdfe3;
+  --nott-selection: #e0dbfc;
+  --nott-muted: #888890;
+  --nott-fg: #17171b;
+  --nott-fg2: #4f4f55;
+  --nott-comment: #5b697b;
+  --nott-rose: #bc1f4f;
+  --nott-red: #d33e0d;
+  --nott-orange: #954808;
+  --nott-yellow: #8e6c0b;
+  --nott-emerald: #0d7c59;
+  --nott-cyan: #137c96;
+  --nott-blue: #3764cd;
+  --nott-violet: #793cbb;
+  --nott-core: #f43f5e;
+  --nott-core-fill: #df274e;
+  --nott-success: #3f8f6b;
+  --nott-success-text: #2f7a57;
+  --nott-warning: #a87f2e;
+  --nott-warning-text: #8a6820;
+  --nott-danger: #c0504f;
+  --nott-danger-text: #c0504f;
+  --nott-red-rgb: 211, 62, 13;
+  --nott-orange-rgb: 149, 72, 8;
+  --nott-yellow-rgb: 142, 108, 11;
+  --nott-emerald-rgb: 13, 124, 89;
+  --nott-cyan-rgb: 19, 124, 150;
+  --nott-blue-rgb: 55, 100, 205;
+  --nott-violet-rgb: 121, 60, 187;
+  --nott-rose-rgb: 188, 31, 79;
+}
+
+/* Night cuts a block out of the page with a darker fill, day with a hairline.
+   Never both, and on white the hairline keeps every accent at its full contrast. */
+.theme-dark {
+  --nott-well: var(--nott-night);
+  --nott-well-line: transparent;
+  --nott-block: var(--nott-raised);
+  --nott-block-line: transparent;
+  --nott-float: var(--nott-raised);
+  --nott-card: var(--nott-raised);
+  --nott-control: var(--nott-line);
+  --nott-control-hover: color-mix(in srgb, var(--nott-muted) 45%, var(--nott-line));
+  --nott-hover: color-mix(in srgb, var(--nott-fg) 7%, transparent);
+  --nott-shadow: 0 0 0 1px var(--nott-line), 0 16px 48px rgb(0 0 0 / 56%);
+}
+
+.theme-light {
+  --nott-well: var(--nott-base);
+  --nott-well-line: var(--nott-line);
+  --nott-block: var(--nott-base);
+  --nott-block-line: var(--nott-line);
+  --nott-float: var(--nott-base);
+  --nott-card: var(--nott-base);
+  --nott-control: var(--nott-night);
+  --nott-control-hover: var(--nott-line);
+  --nott-hover: color-mix(in srgb, var(--nott-fg) 5%, transparent);
+  --nott-shadow: 0 0 0 1px var(--nott-line), 0 16px 40px rgb(23 23 27 / 12%);
+}
+
+/* ------------------------------------------------------------------ 2 Roles */
+
+.theme-dark,
+.theme-light {
+  --color-base-00: var(--nott-base);
+  --color-base-05: var(--nott-raised);
+  --color-base-10: var(--nott-raised);
+  --color-base-20: var(--nott-night);
+  --color-base-25: var(--nott-raised);
+  --color-base-30: var(--nott-line);
+  --color-base-35: var(--nott-line);
+  --color-base-40: var(--nott-muted);
+  --color-base-50: var(--nott-muted);
+  --color-base-60: var(--nott-comment);
+  --color-base-70: var(--nott-fg2);
+  --color-base-100: var(--nott-fg);
+
+  /* Accents */
+  --color-red: var(--nott-red);
+  --color-orange: var(--nott-orange);
+  --color-yellow: var(--nott-yellow);
+  --color-green: var(--nott-emerald);
+  --color-cyan: var(--nott-cyan);
+  --color-blue: var(--nott-blue);
+  --color-purple: var(--nott-violet);
+  --color-pink: var(--nott-rose);
+  --color-red-rgb: var(--nott-red-rgb);
+  --color-orange-rgb: var(--nott-orange-rgb);
+  --color-yellow-rgb: var(--nott-yellow-rgb);
+  --color-green-rgb: var(--nott-emerald-rgb);
+  --color-cyan-rgb: var(--nott-cyan-rgb);
+  --color-blue-rgb: var(--nott-blue-rgb);
+  --color-purple-rgb: var(--nott-violet-rgb);
+  --color-pink-rgb: var(--nott-rose-rgb);
+
+  /* Core fill, split so that the accent picker in Appearance still works */
+  --accent-h: 347.28;
+  --accent-s: 74.2%;
+  --accent-l: 51.37%;
+  --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --color-accent-1: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) - 4%));
+  --color-accent-2: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) - 7%));
+
+  /* Grounds */
+  --background-primary: var(--nott-base);
+  --background-primary-alt: var(--nott-raised);
+  --background-secondary: var(--nott-night);
+  --background-secondary-alt: var(--nott-raised);
+  --background-modifier-hover: var(--nott-hover);
+  --background-modifier-active-hover: var(--nott-hover);
+  --background-modifier-border: var(--nott-line);
+  --background-modifier-border-hover: var(--nott-line);
+  --background-modifier-border-focus: var(--nott-fg2);
+  --background-modifier-form-field: var(--nott-well);
+  --background-modifier-error: var(--nott-danger);
+  --background-modifier-success: var(--nott-success);
+  --background-modifier-message: var(--nott-float);
+
+  /* Controls */
+  --interactive-normal: var(--nott-control);
+  --interactive-hover: var(--nott-control-hover);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+
+  /* Text */
+  --text-normal: var(--nott-fg);
+  --text-muted: var(--nott-fg2);
+  --text-faint: var(--nott-comment);
+  --text-accent: var(--nott-rose);
+  --text-accent-hover: var(--nott-fg);
+  --text-on-accent: #fff;
+  --text-on-accent-inverted: #fff;
+  --text-success: var(--nott-success-text);
+  --text-warning: var(--nott-warning-text);
+  --text-error: var(--nott-danger-text);
+  --text-selection: var(--nott-selection);
+  --highlight-mix-blend-mode: normal;
+  --caret-color: var(--nott-core);
+
+  /* Shadows */
+  --shadow-s: var(--nott-shadow);
+  --shadow-l: var(--nott-shadow);
+
+  /* Icons */
+  --icon-color: var(--nott-fg2);
+  --icon-color-hover: var(--nott-fg);
+  --icon-color-active: var(--nott-fg);
+  --icon-color-focused: var(--nott-fg);
+
+  /* Links */
+  --link-color: var(--nott-blue);
+  --link-color-hover: var(--nott-fg);
+  --link-external-color: var(--nott-blue);
+  --link-external-color-hover: var(--nott-fg);
+  --link-unresolved-color: var(--nott-comment);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: currentcolor;
+
+  /* Tags */
+  --tag-color: var(--nott-violet);
+  --tag-color-hover: var(--nott-fg);
+
+  /* Graph */
+  --graph-line: var(--nott-muted);
+  --graph-node: var(--nott-fg);
+  --graph-node-unresolved: var(--nott-comment);
+  --graph-node-focused: var(--nott-core);
+  --graph-node-tag: var(--nott-violet);
+  --graph-node-attachment: var(--nott-cyan);
+  --graph-text: var(--nott-fg2);
+
+  /* Canvas */
+  --canvas-background: var(--nott-base);
+  --canvas-dot-pattern: var(--nott-line);
+  --canvas-card-label-color: var(--nott-comment);
+}
+
+body {
+  /* The highlighter is one pen, day and night: Nótt's accents under Nótt's ink */
+  --nott-ink: #151517;
+  --highlight-background: #f6d768;
+  --highlight-background-red: #fd7d55;
+  --highlight-background-orange: #fda66f;
+  --highlight-background-yellow: #f6d768;
+  --highlight-background-green: #71e5ac;
+  --highlight-background-blue: #99c1fd;
+  --highlight-background-purple: #9e95fc;
+
+  /* Type and rhythm */
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Mono", menlo, consolas, monospace;
+
+  /* Rhythm */
+  --line-height-normal: 1.65;
+  --p-spacing: 1rem;
+  --file-line-width: 680px;
+  --bold-modifier: 250;
+
+  /* Headings */
+  --h1-size: 1.75em;
+  --h2-size: 1.375em;
+  --h3-size: 1.125em;
+  --h4-size: 1em;
+  --h5-size: 0.9375em;
+  --h6-size: 0.875em;
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.27;
+  --h3-line-height: 1.4;
+  --h1-weight: 700;
+  --h2-weight: 680;
+  --h3-weight: 660;
+  --h4-weight: 660;
+  --h5-weight: 640;
+  --h6-weight: 640;
+  --h1-letter-spacing: -0.022em;
+  --h2-letter-spacing: -0.017em;
+  --h3-letter-spacing: -0.011em;
+  --h5-color: var(--nott-fg2);
+  --h6-color: var(--nott-fg2);
+  --inline-title-size: 2.25em;
+  --inline-title-weight: 720;
+  --inline-title-line-height: 1.12;
+  --inline-title-margin-bottom: 0.45em;
+  --heading-formatting: var(--nott-rose);
+  --heading-spacing: calc(var(--p-spacing) * 2.25);
+
+  /* Links and rules */
+  --link-decoration-thickness: 1px;
+  --hr-color: var(--nott-line);
+  --hr-thickness: 1px;
+
+  /* Lists */
+  --list-marker-color: var(--nott-rose);
+  --list-marker-color-hover: var(--nott-fg);
+  --list-marker-color-collapsed: var(--nott-rose);
+  --list-spacing: 0.15em;
+  --collapse-icon-color: var(--nott-comment);
+  --collapse-icon-color-collapsed: var(--nott-fg2);
+  --indentation-guide-color: var(--nott-line);
+  --indentation-guide-color-active: var(--nott-muted);
+
+  /* Quotes */
+  --blockquote-border-thickness: 0;
+  --blockquote-border-color: transparent;
+  --blockquote-font-style: italic;
+  --blockquote-style: italic;
+  --blockquote-color: var(--nott-comment);
+
+  /* Callouts */
+  --callout-blend-mode: normal;
+  --callout-radius: 10px;
+  --callout-padding: 14px 16px;
+  --callout-title-color: var(--nott-fg);
+  --callout-title-weight: 640;
+  --callout-content-padding: 0;
+  --callout-default: var(--nott-blue);
+  --callout-info: var(--nott-blue);
+  --callout-todo: var(--nott-blue);
+  --callout-summary: var(--nott-cyan);
+  --callout-tip: var(--nott-emerald);
+  --callout-success: var(--nott-success);
+  --callout-important: var(--nott-rose);
+  --callout-question: var(--nott-orange);
+  --callout-warning: var(--nott-warning);
+  --callout-fail: var(--nott-danger);
+  --callout-error: var(--nott-danger);
+  --callout-bug: var(--nott-red);
+  --callout-example: var(--nott-violet);
+  --callout-quote: var(--nott-comment);
+
+  /* Code */
+  --code-size: 0.875em;
+  --code-radius: 10px;
+  --code-background: var(--nott-well);
+  --code-border-width: 1px;
+  --code-border-color: var(--nott-well-line);
+  --code-normal: var(--nott-fg);
+  --code-comment: var(--nott-comment);
+  --code-keyword: var(--nott-rose);
+  --code-function: var(--nott-emerald);
+  --code-string: var(--nott-yellow);
+  --code-value: var(--nott-orange);
+  --code-property: var(--nott-cyan);
+  --code-tag: var(--nott-cyan);
+  --code-important: var(--nott-cyan);
+  --code-operator: var(--nott-fg);
+  --code-punctuation: var(--nott-fg);
+
+  /* Tasks */
+  --checkbox-radius: 5px;
+  --checkbox-border-color: var(--nott-muted);
+  --checkbox-border-color-hover: var(--nott-fg2);
+  --checkbox-marker-color: #fff;
+  --checklist-done-color: var(--nott-comment);
+  --checklist-done-decoration: none;
+  --checkbox-margin-inline-start: 0.25em;
+
+  /* Tags */
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0;
+  --tag-padding-x: 0;
+  --tag-padding-y: 0;
+  --tag-radius: 0;
+  --tag-size: 1em;
+
+  /* Tables */
+  --table-border-color: var(--nott-line);
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
+  --table-header-color: var(--nott-fg2);
+  --table-header-weight: 600;
+  --table-text-size: 0.9375em;
+  --table-line-height: 1.45;
+  --table-selection: color-mix(in srgb, var(--nott-selection) 60%, transparent);
+  --table-selection-border-color: var(--nott-fg2);
+
+  /* Properties */
+  --metadata-label-text-color: var(--nott-comment);
+  --metadata-label-text-color-hover: var(--nott-fg);
+  --metadata-label-font-size: 0.875em;
+  --metadata-input-font-size: 0.875em;
+  --pill-color: var(--nott-fg);
+  --pill-border-color: var(--nott-line);
+  --pill-radius: 6px;
+
+  /* Embeds */
+  --embed-border-start: none;
+  --embed-padding: 0;
+
+  /* File tree */
+  --nav-item-color: var(--nott-fg2);
+  --nav-item-color-active: var(--nott-fg);
+  --nav-item-background-active: var(--nott-base);
+  --nav-item-background-selected: var(--nott-selection);
+  --nav-item-radius: 6px;
+  --nav-heading-weight: 600;
+  --nav-indentation-guide-color: var(--nott-line);
+  --vault-profile-color: var(--nott-fg);
+
+  /* Frame and tabs */
+  --divider-color: transparent;
+  --divider-color-hover: var(--nott-muted);
+  --titlebar-background: var(--nott-night);
+  --titlebar-background-focused: var(--nott-night);
+  --ribbon-background: var(--nott-night);
+  --ribbon-background-collapsed: var(--nott-night);
+  --tab-container-background: var(--nott-night);
+  --tab-background-active: var(--nott-base);
+  --tab-outline-width: 0;
+  --tab-curve: 0;
+  --tab-radius-active: 8px;
+  --tab-text-color: var(--nott-comment);
+  --tab-text-color-active: var(--nott-fg2);
+  --tab-text-color-focused: var(--nott-fg2);
+  --tab-text-color-focused-active: var(--nott-fg2);
+  --tab-text-color-focused-active-current: var(--nott-fg);
+  --tab-divider-color: var(--nott-line);
+
+  /* Status bar */
+  --status-bar-background: var(--nott-night);
+  --status-bar-radius: 0;
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--nott-comment);
+
+  /* Menus, dialogs, settings */
+  --menu-background: var(--nott-float);
+  --menu-border-width: 0;
+  --menu-radius: 10px;
+  --modal-background: var(--nott-base);
+  --modal-border-width: 0;
+  --modal-shadow: var(--nott-shadow);
+  --prompt-background: var(--nott-float);
+  --prompt-border-width: 0;
+  --suggestion-background: var(--nott-float);
+  --tooltip-color: var(--nott-fg);
+  --notice-color: var(--nott-fg);
+  --setting-items-background: var(--nott-block);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--nott-block-line);
+  --modal-sidebar-background: var(--nott-night);
+  --mobile-sidebar-background: var(--nott-night);
+  --settings-background: var(--nott-base);
+  --input-placeholder-color: var(--nott-comment);
+  --search-result-background: var(--nott-base);
+
+  /* Sliders */
+  --slider-fill-background: var(--interactive-accent);
+}
+
+::selection,
+.markdown-source-view.mod-cm6 ::selection {
+  color: var(--nott-fg);
+}
+
+/* ------------------------------------------------------------------- 3 Page */
+
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content,
+.inline-title {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+}
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.markdown-rendered p {
+  text-wrap: pretty;
+}
+
+.markdown-rendered a,
+.cm-s-obsidian .cm-underline {
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered a:hover,
+.cm-s-obsidian .cm-underline:hover {
+  text-decoration-color: currentcolor;
+}
+
+body.nott-headings-rose {
+  --h1-color: var(--nott-rose);
+  --h2-color: var(--nott-rose);
+  --h3-color: var(--nott-rose);
+  --h4-color: var(--nott-rose);
+  --h5-color: var(--nott-rose);
+  --h6-color: var(--nott-rose);
+  --inline-title-color: var(--nott-fg);
+}
+
+/* A heading belongs to the text below it */
+.markdown-rendered .markdown-preview-sizer > div:is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + div > :first-child,
+.markdown-rendered.markdown-preview-view .markdown-preview-sizer > div:is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + div > :is(p, ul, ol, pre, blockquote) {
+  margin-block-start: 0.5rem;
+}
+
+.cm-s-obsidian .cm-line.HyperMD-header {
+  padding-bottom: 0.3rem;
+}
+
+mark,
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight,
+.cm-s-obsidian span.cm-formatting-highlight {
+  background-color: var(--highlight-background);
+  color: var(--nott-ink);
+}
+
+mark :is(a, code, strong, em),
+.markdown-rendered mark :is(a, code, .tag),
+.cm-s-obsidian span.cm-highlight:is(.cm-hmd-internal-link, .cm-link, .cm-inline-code, .cm-hashtag),
+.cm-s-obsidian span.cm-highlight .cm-underline {
+  color: inherit;
+}
+
+/* A match in search is a selection, not a mark of yours */
+.is-flashing,
+.search-result-file-matched-text,
+.suggestion-highlight {
+  --highlight-background: var(--nott-selection);
+}
+
+/* A phone has no margin to spare, so the mark of a heading shows only while it is edited */
+.is-phone .cm-formatting-header {
+  color: var(--nott-rose);
+}
+
+/* Marks in the margin: the # of a heading stands outside the text, in the same
+   place while you read and while you write, so the words never move. */
+body:not(.is-phone) {
+  --file-margins-x: 56px;
+  --nott-margin: 48px;
+}
+
+body:not(.is-phone) .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)::before,
+body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header::before,
+body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header .cm-formatting-header {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--nott-margin);
+  margin-inline-start: calc(-1 * var(--nott-margin));
+  padding-inline-end: 11px;
+  text-align: end;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  color: var(--heading-formatting);
+  white-space: pre;
+}
+
+/* The one !important in this file: Obsidian sets the size of a heading's # with one,
+   and without an answer to it the mark grows as soon as the line is edited */
+body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header .cm-formatting-header {
+  font-size: 12px !important;
+}
+
+body:not(.is-phone) .markdown-preview-sizer > div > h1::before,
+body:not(.is-phone) .cm-line.HyperMD-header-1::before { content: "#"; }
+
+body:not(.is-phone) .markdown-preview-sizer > div > h2::before,
+body:not(.is-phone) .cm-line.HyperMD-header-2::before { content: "##"; }
+
+body:not(.is-phone) .markdown-preview-sizer > div > h3::before,
+body:not(.is-phone) .cm-line.HyperMD-header-3::before { content: "###"; }
+
+body:not(.is-phone) .markdown-preview-sizer > div > h4::before,
+body:not(.is-phone) .cm-line.HyperMD-header-4::before { content: "####"; }
+
+body:not(.is-phone) .markdown-preview-sizer > div > h5::before,
+body:not(.is-phone) .cm-line.HyperMD-header-5::before { content: "#####"; }
+
+body:not(.is-phone) .markdown-preview-sizer > div > h6::before,
+body:not(.is-phone) .cm-line.HyperMD-header-6::before { content: "######"; }
+
+/* No margin, no marks: cards on a canvas, notes inside notes, previews */
+body:not(.is-phone) .canvas-node .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6, blockquote)::before,
+body:not(.is-phone) .markdown-embed .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6, blockquote)::before,
+body:not(.is-phone) .hover-popover .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6, blockquote)::before {
+  display: none;
+}
+
+/* While the caret is in the line the real # is there, so the drawn one steps back */
+body .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header.cm-active::before,
+body .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content > .cm-line.HyperMD-header::before,
+body.nott-marks-off:not(.is-phone) .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)::before,
+body.nott-marks-off:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header::before {
+  display: none;
+}
+
+/* The fold arrow takes the place of the mark, instead of standing beside it */
+body:not(.is-phone) .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) > .heading-collapse-indicator,
+body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header .cm-fold-indicator .collapse-indicator {
+  box-sizing: border-box;
+  width: var(--nott-margin);
+  justify-content: flex-end;
+  padding: 0 9px 0 0;
+  background: var(--background-primary);
+}
+
+body:not(.is-phone) .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6) > .heading-collapse-indicator {
+  margin-inline-start: calc(-1 * var(--nott-margin));
+}
+
+body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .HyperMD-header .cm-fold-indicator .collapse-indicator {
+  display: flex;
+  align-items: center;
+}
+
+/* ----------------------------------------------------------------- 4 Blocks */
+
+/* Quotes: the > hangs in the margin like the # does */
+.markdown-rendered blockquote {
+  position: relative;
+  padding-inline-start: 0;
+}
+
+.markdown-rendered blockquote blockquote {
+  padding-inline-start: 1.5em;
+}
+
+.is-phone .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote .cm-formatting-quote,
+.is-phone .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote .cm-transparent {
+  color: var(--nott-rose);
+}
+
+.is-phone .markdown-preview-sizer > div > blockquote {
+  padding-inline-start: 1.25em;
+}
+
+.markdown-rendered blockquote blockquote::before,
+.is-phone .markdown-preview-sizer > div > blockquote::before,
+body:not(.is-phone) .markdown-preview-sizer > div > blockquote::before {
+  content: ">";
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-start: 0;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: calc(var(--font-text-size) * var(--line-height-normal));
+  color: var(--nott-rose);
+}
+
+body:not(.is-phone) .markdown-preview-sizer > div > blockquote::before {
+  inset-inline: auto calc(100% + 11px);
+}
+
+body:not(.is-phone) .markdown-source-view.mod-cm6.is-live-preview .cm-content > .HyperMD-quote .cm-formatting-quote-1 {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--nott-margin);
+  margin-inline-start: calc(-1 * var(--nott-margin));
+  padding-inline-end: 4px;
+  text-align: end;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--nott-rose);
+}
+
+body:not(.is-phone) .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.HyperMD-quote) + .HyperMD-quote .cm-formatting-quote-1 .cm-transparent {
+  color: var(--nott-rose);
+}
+
+/* Callouts: one neutral block, the kind is in the sign */
+.callout {
+  margin: 1.25em 0;
+  border: 1px solid var(--nott-block-line);
+  background-color: var(--nott-block);
+}
+
+.callout-title {
+  gap: 10px;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.callout-icon .svg-icon {
+  --icon-size: 18px;
+  --icon-stroke: 2px;
+}
+
+.callout-content {
+  padding-inline-start: 28px;
+}
+
+.callout-content > :first-child {
+  margin-block-start: 4px;
+}
+
+.callout-content > :last-child {
+  margin-block-end: 0;
+}
+
+.callout .callout {
+  background-color: var(--nott-base);
+}
+
+/* Another note inside this one is a block, and its text keeps its size */
+.markdown-embed:not(.canvas-node-content, .hover-popover *) {
+  --embed-padding: 14px 18px;
+
+  border: 1px solid var(--nott-block-line);
+  border-radius: 10px;
+  background-color: var(--nott-block);
+}
+
+.markdown-embed:not(.canvas-node-content) .markdown-preview-view {
+  padding: 0;
+}
+
+/* Code in a sentence is coloured, not boxed */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code,
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) .cm-inline-code:is(.cm-inline-code, .cm-formatting) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nott-yellow);
+  font-size: 0.9em;
+}
+
+.markdown-rendered pre {
+  padding: 14px 18px;
+}
+
+.markdown-rendered pre code,
+.cm-s-obsidian .HyperMD-codeblock {
+  line-height: 1.6;
+}
+
+.code-block-flair {
+  font-family: var(--font-interface);
+  font-size: 12px;
+  color: var(--nott-comment);
+}
+
+/* Tables: rows are ruled, columns are not */
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  min-width: 100%;
+}
+
+.markdown-rendered :is(th, td) {
+  border-inline-width: 0;
+  border-block-start-width: 0;
+  padding: 8px 20px 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-rendered thead > tr > th {
+  border-block-start-width: 0;
+  border-block-end-color: var(--nott-muted);
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-block-end-width: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+  padding: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 8px 20px 8px 0;
+}
+
+/* Tasks: done is a state, so it takes the colour of success */
+.task-list-item-checkbox {
+  border-width: 1.5px;
+}
+
+.task-list-item-checkbox:checked {
+  --checkbox-color: var(--nott-success);
+  --checkbox-color-hover: var(--nott-success);
+  --checkbox-marker-color: var(--nott-base);
+}
+
+/* Other states of a task. Work in progress keeps the box; a remark is only its sign. */
+.task-list-item-checkbox:is(input[data-task="/"], [data-task="/"] > input, [data-task="/"] > p > input):checked {
+  border-color: var(--nott-warning);
+  background: linear-gradient(to right, var(--nott-warning) 50%, transparent 50%);
+}
+
+.task-list-item-checkbox:is(input[data-task="/"], [data-task="/"] > input, [data-task="/"] > p > input):checked::after {
+  display: none;
+}
+
+.task-list-item-checkbox:is(input[data-task="-"], [data-task="-"] > input, [data-task="-"] > p > input):checked {
+  --checkbox-color: var(--nott-muted);
+  --checkbox-color-hover: var(--nott-muted);
+}
+
+.task-list-item-checkbox:is(input[data-task="-"], [data-task="-"] > input, [data-task="-"] > p > input):checked::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4 8h8%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  mask-size: 100%;
+}
+
+.HyperMD-task-line[data-task="-"],
+.task-list-item[data-task="-"] {
+  color: var(--nott-comment);
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.task-list-item-checkbox:is(
+    input[data-task=">"],
+    [data-task=">"] > input,
+    [data-task=">"] > p > input,
+    input[data-task="<"],
+    [data-task="<"] > input,
+    [data-task="<"] > p > input,
+    input[data-task="!"],
+    [data-task="!"] > input,
+    [data-task="!"] > p > input,
+    input[data-task="?"],
+    [data-task="?"] > input,
+    [data-task="?"] > p > input,
+    input[data-task="*"],
+    [data-task="*"] > input,
+    [data-task="*"] > p > input,
+    input[data-task="\""],
+    [data-task="\""] > input,
+    [data-task="\""] > p > input,
+    input[data-task="i"],
+    [data-task="i"] > input,
+    [data-task="i"] > p > input,
+    input[data-task="I"],
+    [data-task="I"] > input,
+    [data-task="I"] > p > input,
+    input[data-task="b"],
+    [data-task="b"] > input,
+    [data-task="b"] > p > input,
+    input[data-task="l"],
+    [data-task="l"] > input,
+    [data-task="l"] > p > input,
+    input[data-task="S"],
+    [data-task="S"] > input,
+    [data-task="S"] > p > input,
+    input[data-task="p"],
+    [data-task="p"] > input,
+    [data-task="p"] > p > input,
+    input[data-task="c"],
+    [data-task="c"] > input,
+    [data-task="c"] > p > input,
+    input[data-task="f"],
+    [data-task="f"] > input,
+    [data-task="f"] > p > input,
+    input[data-task="k"],
+    [data-task="k"] > input,
+    [data-task="k"] > p > input,
+    input[data-task="w"],
+    [data-task="w"] > input,
+    [data-task="w"] > p > input,
+    input[data-task="u"],
+    [data-task="u"] > input,
+    [data-task="u"] > p > input,
+    input[data-task="d"],
+    [data-task="d"] > input,
+    [data-task="d"] > p > input
+  ):checked {
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+}
+
+.task-list-item-checkbox:is(
+    input[data-task=">"],
+    [data-task=">"] > input,
+    [data-task=">"] > p > input,
+    input[data-task="<"],
+    [data-task="<"] > input,
+    [data-task="<"] > p > input,
+    input[data-task="!"],
+    [data-task="!"] > input,
+    [data-task="!"] > p > input,
+    input[data-task="?"],
+    [data-task="?"] > input,
+    [data-task="?"] > p > input,
+    input[data-task="*"],
+    [data-task="*"] > input,
+    [data-task="*"] > p > input,
+    input[data-task="\""],
+    [data-task="\""] > input,
+    [data-task="\""] > p > input,
+    input[data-task="i"],
+    [data-task="i"] > input,
+    [data-task="i"] > p > input,
+    input[data-task="I"],
+    [data-task="I"] > input,
+    [data-task="I"] > p > input,
+    input[data-task="b"],
+    [data-task="b"] > input,
+    [data-task="b"] > p > input,
+    input[data-task="l"],
+    [data-task="l"] > input,
+    [data-task="l"] > p > input,
+    input[data-task="S"],
+    [data-task="S"] > input,
+    [data-task="S"] > p > input,
+    input[data-task="p"],
+    [data-task="p"] > input,
+    [data-task="p"] > p > input,
+    input[data-task="c"],
+    [data-task="c"] > input,
+    [data-task="c"] > p > input,
+    input[data-task="f"],
+    [data-task="f"] > input,
+    [data-task="f"] > p > input,
+    input[data-task="k"],
+    [data-task="k"] > input,
+    [data-task="k"] > p > input,
+    input[data-task="w"],
+    [data-task="w"] > input,
+    [data-task="w"] > p > input,
+    input[data-task="u"],
+    [data-task="u"] > input,
+    [data-task="u"] > p > input,
+    input[data-task="d"],
+    [data-task="d"] > input,
+    [data-task="d"] > p > input
+  ):checked::after {
+  mask-size: 100%;
+}
+
+.task-list-item-checkbox:is(input[data-task=">"], [data-task=">"] > input, [data-task=">"] > p > input):checked::after {
+  background-color: var(--nott-comment);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M2.5 8h10M8.5 4l4 4-4 4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="<"], [data-task="<"] > input, [data-task="<"] > p > input):checked::after {
+  background-color: var(--nott-comment);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M3 5h10v8H3zM3 7.6h10M5.8 2.6v2.6M10.2 2.6v2.6%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="!"], [data-task="!"] > input, [data-task="!"] > p > input):checked::after {
+  background-color: var(--nott-danger);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 2.8v6.4M8 12.9v.1%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="?"], [data-task="?"] > input, [data-task="?"] > p > input):checked::after {
+  background-color: var(--nott-orange);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M5.4 5.6a2.7 2.7 0 1 1 3.9 2.5C8.4 8.6 8 9 8 10M8 12.9v.1%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="*"], [data-task="*"] > input, [data-task="*"] > p > input):checked::after {
+  background-color: var(--nott-yellow);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 2.2l1.75 3.7 4 .5-2.95 2.8.75 4L8 11.2 4.45 13.2l.75-4L2.25 6.4l4-.5z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="\""], [data-task="\""] > input, [data-task="\""] > p > input):checked::after {
+  background-color: var(--nott-comment);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M6.6 4.4C4.4 5 3.4 6.6 3.4 9.2v2h3v-3h-2M12.8 4.4c-2.2.6-3.2 2.2-3.2 4.8v2h3v-3h-2%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="i"], [data-task="i"] > input, [data-task="i"] > p > input):checked::after {
+  background-color: var(--nott-blue);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 7.4v5M8 3.6v.1%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="I"], [data-task="I"] > input, [data-task="I"] > p > input):checked::after {
+  background-color: var(--nott-yellow);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M6 11.2c0-1.4-2-2-2-4.6a4 4 0 0 1 8 0c0 2.6-2 3.2-2 4.6zM6.6 13.7h2.8%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="b"], [data-task="b"] > input, [data-task="b"] > p > input):checked::after {
+  background-color: var(--nott-rose);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4.5 2.7h7v10.6L8 10.6l-3.5 2.7z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="l"], [data-task="l"] > input, [data-task="l"] > p > input):checked::after {
+  background-color: var(--nott-rose);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 14s4.5-4.2 4.5-7.4a4.5 4.5 0 0 0-9 0C3.5 9.8 8 14 8 14zM8 6.6v.1%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="S"], [data-task="S"] > input, [data-task="S"] > p > input):checked::after {
+  background-color: var(--nott-emerald);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M10.8 5C10.4 4 9.4 3.5 8 3.5c-1.6 0-2.8.8-2.8 2.1C5.2 8.8 11 7.3 11 10.3c0 1.4-1.3 2.2-3 2.2-1.6 0-2.7-.7-3.1-1.8M8 2v12%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="p"], [data-task="p"] > input, [data-task="p"] > p > input):checked::after {
+  background-color: var(--nott-emerald);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 3.4v9.2M3.4 8h9.2%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="c"], [data-task="c"] > input, [data-task="c"] > p > input):checked::after {
+  background-color: var(--nott-red);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4 8h8%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="f"], [data-task="f"] > input, [data-task="f"] > p > input):checked::after {
+  background-color: var(--nott-orange);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 14c-2.6 0-4.4-1.7-4.4-4.1C3.6 7 6.6 6.2 6.4 2.4c2.4.9 3.6 2.7 3.5 4.7.6-.3 1-.9 1.1-1.6 1 1.1 1.4 2.5 1.4 4.1C12.4 12.2 10.6 14 8 14z%22 fill=%22black%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="k"], [data-task="k"] > input, [data-task="k"] > p > input):checked::after {
+  background-color: var(--nott-yellow);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M9.4 6.6a3 3 0 1 0-3 3 3 3 0 0 0 2.1-.9L13.6 13.6M11.4 11.4l1.4-1.4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="w"], [data-task="w"] > input, [data-task="w"] > p > input):checked::after {
+  background-color: var(--nott-yellow);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M5 2.8h6v4a3 3 0 0 1-6 0zM5 4H2.8c0 2 .8 3 2.4 3.2M11 4h2.2c0 2-.8 3-2.4 3.2M8 9.8v3.4M5.6 13.4h4.8%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="u"], [data-task="u"] > input, [data-task="u"] > p > input):checked::after {
+  background-color: var(--nott-emerald);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 13V3.4M4 7.2l4-4 4 4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+.task-list-item-checkbox:is(input[data-task="d"], [data-task="d"] > input, [data-task="d"] > p > input):checked::after {
+  background-color: var(--nott-red);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 3v9.6M4 8.8l4 4 4-4%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+/* In the editor, lists drawn by a plugin have their boxes on the line too */
+.markdown-source-view.mod-cm6 .cm-embed-block .task-list-item-checkbox {
+  position: relative;
+  inset-block-start: 0.2em;
+}
+
+.task-list-item:not(.is-checked) {
+  color: var(--nott-fg);
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ol > .task-list-label .task-list-item-checkbox {
+  margin-inline-start: 6px;
+}
+
+/* Properties read like the head of a source file: quiet names, values coloured by type */
+
+.metadata-container .metadata-properties-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nott-comment);
+}
+
+.metadata-container {
+  --metadata-input-height: 26px;
+  --metadata-gap: 0;
+  --metadata-label-width: 9.5em;
+
+  margin-block-end: 0;
+}
+
+.markdown-preview-view .metadata-container {
+  margin-block-end: 1.5rem;
+}
+
+.metadata-property-value .multi-select-container {
+  gap: 0 16px;
+  padding-block: 0;
+}
+
+.metadata-property-value .multi-select-pill {
+  position: relative;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+.metadata-property-value .multi-select-pill-content {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.metadata-property-value .multi-select-pill-remove-button {
+  position: absolute;
+  inset-inline-start: 100%;
+  margin: 0;
+}
+
+.metadata-property-value input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.metadata-container .metadata-property .metadata-property-value input:is([type="date"], [type="datetime-local"]).metadata-input-text {
+  padding: var(--size-4-1) 0 var(--size-4-1) var(--size-4-2);
+}
+
+.metadata-property-value .metadata-link {
+  padding-block: 0;
+  min-height: var(--metadata-input-height);
+}
+
+.metadata-property-value .metadata-link-inner {
+  line-height: 1.3;
+}
+
+.metadata-property-icon {
+  --icon-color: var(--nott-comment);
+  --icon-size: 14px;
+}
+
+.metadata-property-value[data-property-type="number"] input,
+.metadata-property-value:is([data-property-type="date"], [data-property-type="datetime"]) input {
+  color: var(--nott-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.metadata-property-value .multi-select-pill .multi-select-pill-remove-button {
+  opacity: 0;
+}
+
+.metadata-property-value .multi-select-pill:is(:hover, :focus, :focus-within) .multi-select-pill-remove-button {
+  opacity: 1;
+}
+
+/* Adding a property is offered beside the title, so the text can start right below */
+body:not(.is-phone) :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-add-button {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 0;
+  margin: 0;
+  padding: 2px 8px;
+  color: var(--nott-comment);
+}
+
+@media (hover: hover) {
+  body:not(.is-mobile) :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-add-button {
+    opacity: 0;
+  }
+
+  body:not(.is-mobile) :is(.markdown-source-view, .markdown-preview-view) .metadata-container:is(:hover, :focus-within) .metadata-add-button {
+    opacity: 1;
+  }
+}
+
+/* ----------------------------------------------------------------- 5 Syntax */
+
+.token.comment,
+.cm-s-obsidian .HyperMD-codeblock .cm-comment {
+  font-style: italic;
+}
+
+.token.class-name,
+.cm-s-obsidian .HyperMD-codeblock .cm-type {
+  color: var(--nott-blue);
+}
+
+.token.builtin,
+.token.selector,
+.token.tag,
+.cm-s-obsidian .HyperMD-codeblock :is(.cm-builtin, .cm-tag) {
+  color: var(--nott-cyan);
+}
+
+.token.attr-name,
+.cm-s-obsidian .HyperMD-codeblock .cm-attribute {
+  color: var(--nott-cyan);
+  font-style: italic;
+}
+
+.token.parameter,
+.token.parameter.variable {
+  color: var(--nott-orange);
+  font-style: italic;
+}
+
+.token.constant,
+.token.symbol {
+  color: var(--nott-violet);
+  font-style: italic;
+}
+
+.token.attr-value,
+.token.string,
+.token.char {
+  color: var(--nott-yellow);
+}
+
+.token.variable,
+.token.property-access,
+.cm-s-obsidian .HyperMD-codeblock :is(.cm-variable, .cm-variable-2) {
+  color: var(--nott-fg);
+}
+
+.token.function,
+.cm-s-obsidian .HyperMD-codeblock .cm-def,
+.token.inserted {
+  color: var(--nott-emerald);
+}
+
+.token.deleted {
+  color: var(--nott-red);
+}
+
+.token.boolean,
+.token.number,
+.cm-s-obsidian .HyperMD-codeblock :is(.cm-number, .cm-atom) {
+  color: var(--nott-orange);
+}
+
+/* The head of a note in source view is YAML, and coloured as YAML */
+.cm-s-obsidian .cm-hmd-frontmatter {
+  color: var(--nott-yellow);
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter.cm-atom {
+  color: var(--nott-cyan);
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter:is(.cm-number, .cm-keyword) {
+  color: var(--nott-orange);
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter.cm-meta {
+  color: var(--nott-fg);
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter.cm-hmd-frontmatter.cm-def {
+  color: var(--nott-comment);
+}
+
+/* ------------------------------------------------------------------ 6 Frame */
+
+/* Every group of tabs is an island on the night */
+body:not(.is-mobile) .workspace-split.mod-root {
+  padding-block-end: 24px;
+  background-color: var(--nott-night);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs {
+  padding: 0 8px 8px 0;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-container {
+  border-radius: 12px;
+  background-color: var(--nott-base);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
+  margin-block: 5px;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header-container .workspace-tab-header {
+  padding: 1px 3px;
+}
+
+.view-header-title-parent,
+.view-header-title,
+.is-focused .workspace-leaf.mod-active .view-header-title {
+  color: var(--nott-comment);
+}
+
+/* The status bar stands in the frame, under the island, and never covers the text */
+.status-bar {
+  height: 32px;
+  padding-block: 0;
+  align-items: center;
+}
+
+/* The name of the vault and the status bar share one line at the foot of the frame */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  padding-block: 8px 3px;
+  background-color: var(--nott-night);
+}
+
+/* Tabs stacked side by side are ruled, not shaded */
+body:not(.is-mobile) .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
+  box-shadow: inset 1px 0 0 0 var(--nott-line);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header:first-child {
+  box-shadow: none;
+}
+
+/* You are here: the caret stands behind the name of the open file */
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active::after {
+  content: "";
+  flex: 0 0 auto;
+  align-self: center;
+  width: 2px;
+  height: 1.15em;
+  margin-inline-start: 3px;
+  background: var(--nott-core);
+}
+
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus {
+  box-shadow: 0 0 0 1.5px var(--nott-muted);
+}
+
+/* ------------------------------------------------------------------ 7 Views */
+
+/* The graph is the night sky: notes are stars, links are hardly there */
+.graph-view.color-line {
+  opacity: 0.45;
+}
+
+.graph-view.color-fill-unresolved {
+  opacity: 0.6;
+}
+
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--nott-rose);
+}
+
+/* An empty tab looks out on the horizon: night, twilight or day */
+.theme-dark,
+.theme-light {
+  --nott-horizon-nott: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3840' height='2400' viewBox='0 0 3840 2400'%3E%3Cg%3E%3Crect width='3840' height='917' fill='%23151517'/%3E%3Crect y='915' width='3840' height='431' fill='%231E1E21'/%3E%3Crect y='1344' width='3840' height='292' fill='%232B2B2F'/%3E%3Crect y='1634' width='3840' height='766' fill='%2337324E'/%3E%3Ccircle cx='711' cy='1532' r='51' fill='none'/%3E%3C/g%3E%3Cg fill='%23686870'%3E%3Ccircle cx='91' cy='325' r='3'/%3E%3Ccircle cx='202' cy='421' r='5'/%3E%3Ccircle cx='397' cy='237' r='3'/%3E%3Ccircle cx='569' cy='169' r='4'/%3E%3Ccircle cx='816' cy='389' r='3'/%3E%3Ccircle cx='975' cy='263' r='5'/%3E%3Ccircle cx='1242' cy='177' r='3'/%3E%3Ccircle cx='1477' cy='342' r='4'/%3E%3Ccircle cx='1849' cy='93' r='3'/%3E%3Ccircle cx='2090' cy='303' r='5'/%3E%3Ccircle cx='2413' cy='111' r='3'/%3E%3Ccircle cx='2642' cy='226' r='4'/%3E%3Ccircle cx='2880' cy='377' r='3'/%3E%3Ccircle cx='3173' cy='295' r='4'/%3E%3Ccircle cx='3283' cy='119' r='3'/%3E%3Ccircle cx='3584' cy='321' r='5'/%3E%3Ccircle cx='3752' cy='83' r='4'/%3E%3Ccircle cx='165' cy='630' r='5'/%3E%3Ccircle cx='309' cy='951' r='3'/%3E%3Ccircle cx='468' cy='701' r='3'/%3E%3Ccircle cx='551' cy='1134' r='4'/%3E%3Ccircle cx='742' cy='1041' r='3'/%3E%3Ccircle cx='851' cy='611' r='5'/%3E%3Ccircle cx='1148' cy='737' r='4'/%3E%3Ccircle cx='1024' cy='1116' r='3'/%3E%3Ccircle cx='1484' cy='569' r='3'/%3E%3Ccircle cx='2093' cy='644' r='4'/%3E%3Ccircle cx='2275' cy='555' r='3'/%3E%3Ccircle cx='2408' cy='686' r='5'/%3E%3Ccircle cx='2679' cy='881' r='3'/%3E%3Ccircle cx='2760' cy='578' r='3'/%3E%3Ccircle cx='3061' cy='715' r='4'/%3E%3Ccircle cx='3148' cy='680' r='3'/%3E%3Ccircle cx='3334' cy='895' r='5'/%3E%3Ccircle cx='3440' cy='695' r='3'/%3E%3Ccircle cx='3597' cy='621' r='5'/%3E%3Ccircle cx='3613' cy='1090' r='3'/%3E%3Ccircle cx='3710' cy='1021' r='4'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%232B2B2F' d='M0 1021 L184 991 L355 1056 L501 1014 L593 1032 L840 974 L1012 1035 L1094 1012 L1186 1032 L1289 990 L1362 1016 L1403 992 L1482 1024 L1518 1019 L1653 1070 L1713 1061 L1774 1068 L1917 1014 L1970 1018 L2018 1000 L2112 1037 L2162 1040 L2267 1083 L2356 1044 L2415 1056 L2481 1037 L2578 1064 L2709 1002 L2766 1011 L2811 1008 L2928 1035 L3100 1029 L3336 1074 L3579 985 L3840 1041 V1690 H0 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%2337324E' d='M0 1260 H3840 V2090 H0 Z'/%3E%3Cpath fill='%23686870' d='M1190 1260 H2472 V1262 H1190 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)' fill='%231E1E21'%3E%3Cpath d='M0 1109 L198 1088 L369 1151 L614 1099 L804 1164 L877 1169 L965 1210 L1114 1176 L1284 1228 L1424 1216 L1616 1302 L1725 1306 L1884 1368 L1674 1380 L1584 1402 L1395 1398 L1261 1424 L947 1433 L1006 1460 L542 1473 L366 1504 L0 1496 Z'/%3E%3Cpath d='M2186 1310 L2349 1251 L2432 1235 L2518 1186 L2572 1185 L2678 1134 L2774 1147 L2881 1103 L3073 1139 L3388 1106 L3613 1158 L3840 1090 V1496 L2840 1351 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23000000' d='M871 1646 L1036 1574 L1216 1562 L1358 1484 L1728 1501 L1960 1422 L2140 1434 L2240 1388 L2423 1376 L2480 1333 L2555 1322 L2625 1224 L2722 1201 L2796 1075 L2946 1040 L3040 1052 L3165 1012 L3374 1028 L3523 926 L3589 925 L3650 861 L3840 794 V1820 H871 Z'/%3E%3Cg fill='%23151517'%3E%3Cpath d='M1216 1562 L1358 1484 L1336 1534 L1294 1543 L1265 1565 Z'/%3E%3Cpath d='M2140 1434 L2240 1388 L2224 1470 L2177 1492 Z'/%3E%3Cpath d='M2581 1309 L2625 1224 L2696 1266 L2669 1342 Z'/%3E%3Cpath d='M2739 1208 L2796 1075 L2835 1134 L2955 1161 L2845 1248 Z'/%3E%3Cpath d='M2922 1390 L3122 1318 L3205 1240 L3502 1206 L3681 1248 L3496 1235 L3260 1285 L3170 1351 Z'/%3E%3Cpath d='M3374 1028 L3523 926 L3506 983 L3536 1016 L3462 1048 Z M3589 925 L3650 861 L3702 888 L3653 977 Z'/%3E%3C/g%3E%3Cellipse cx='3060' cy='1056' rx='94' ry='20' fill='%23000000'/%3E%3C/g%3E%3Cg transform='translate(0 754) translate(2863 649)'%3E%3Cg%3E%3Cpath fill='%23000000' d='M225 141 L254 140 Q268 147 269 161 Q281 169 277 183 Q286 193 279 206 Q283 220 272 227 Q271 240 257 244 Q252 256 238 255 Q228 264 215 257 L209 228 Q215 218 224 220 Q227 213 236 214 Q235 206 242 203 Q237 195 242 188 Q235 183 237 175 Q227 174 225 166 Z'/%3E%3Cpath fill='%23151517' d='M240 171 Q242 160 258 158 Q248 162 246 172 Z M245 187 Q251 176 268 179 Q255 181 251 188 Z M246 204 Q255 197 270 204 Q256 201 251 208 Z M241 216 Q254 215 261 228 Q251 220 242 222 Z M228 223 Q239 224 241 240 Q235 228 226 229 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M177 361 L213 382 Q211 403 172 404 L83 391 L32 403 L39 372 Q47 345 76 346 L117 349 Z'/%3E%3Cpath fill='%232B2B2F' d='M32 403 L39 372 Q47 345 76 346 L117 349 L152 384 L82 373 Q61 370 53 383 L44 400 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M104 253 L90 221 L226 188 L221 240 Q253 288 252 348 Q251 394 220 405 Q181 420 119 392 L108 369 L119 332 L103 296 L64 318 L61 279 Z'/%3E%3Cpath fill='%23151517' d='M112 360 L121 321 L147 272 L163 264 L184 296 L173 322 L182 345 L170 357 L166 387 Q214 397 250 366 Q244 403 212 408 Q169 419 119 392 Z'/%3E%3Cpath fill='%232B2B2F' d='M105 254 L124 252 Q160 256 168 292 L161 307 L167 323 L149 354 L158 368 L130 356 L118 369 L104 335 L92 310 L55 307 L43 279 Z'/%3E%3Cpath fill='%23151517' d='M83 218 Q137 180 222 186 L226 190 L180 224 Z'/%3E%3Cpath fill='%23BABAC0' d='M124 170 L192 155 L187 220 L133 234 Z'/%3E%3Cpath fill='%23686870' d='M124 170 L192 155 L189 190 L131 209 Z'/%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M87 220 Q160 213 226 188 L221 240 L176 252 L111 260 Z'/%3E%3Cpath fill='%232B2B2F' d='M87 220 L185 205 L167 235 L132 249 L155 249 L109 264 Z'/%3E%3Cpath fill='%23FD86A6' d='M111 264 L82 217.8 Q130 214 186 199 L181 212 Q142 222 94 226 Z'/%3E%3Cpath fill='%23F43F5E' d='M189 191 Q218 181 229 187 Q227 200 171 214.7 L181 200.3 Q198 196 207 192 L189 195 Z'/%3E%3C/g%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23F43F5E' fill-rule='evenodd' d='M48 260 Q77 250 77 273 Q77 291 50 292 Z M54 265 L54 284 Q69 284 69 273 Q69 261 54 265 Z'/%3E%3Cpath fill='%23F43F5E' d='M9 255 H59 L57 294 Q56 303 35 303 Q14 303 13 295 Z'/%3E%3Cpath fill='%23FD86A6' d='M9 255 L46 258 L44 288 L13 295 Z'/%3E%3Cellipse fill='%23FD86A6' cx='34' cy='255' rx='25' ry='7.5'/%3E%3Cellipse fill='%23F43F5E' cx='34' cy='255' rx='20' ry='4.3'/%3E%3Cpath fill='%23BABAC0' d='M91 281 L77 263 Q72 257 66 260 Q63 262 66 267 Q56 265 55 272 Q51 276 55 280 Q53 288 67 289 L78 296 Z'/%3E%3Cpath fill='%23ECECF0' d='M87 276 L78 264 Q73 257 66 260 Q63 262 66 267 L75 271 L63 267 Q54 265 55 272 L68 277 L57 274 Q51 274 55 280 L65 284 L56 283 Q58 290 74 288 Z'/%3E%3Cpath fill='%23BABAC0' d='M52 291 L41 273 Q36 266 30 269 Q26 272 31 283 L18 279 L8 271 Q2 270 3 279 Q-2 282 2 290 Q0 296 7 300 Q12 315 42 315 Z'/%3E%3Cpath fill='%23ECECF0' d='M45 287 L39 273 Q35 266 30 269 Q26 272 31 283 Q17 281 8 271 Q2 270 3 279 L15 287 L3 280 Q-2 282 2 290 L15 296 L2 291 Q0 296 7 300 Q13 308 34 307 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M30 317 Q32 290 50 284 L77 294 L110 258 Q143 252 150 288 L111 333 Q100 345 79 339 L35 325 Z'/%3E%3Cpath fill='%232B2B2F' d='M30 317 Q32 290 50 284 L77 294 L106 259 Q126 240 144 267 L147 282 L103 322 Q94 333 76 329 Z'/%3E%3Cpath fill='%231E1E21' d='M30 317 Q32 290 50 284 L60 288 Q45 295 43 322 Z M69 291 L77 294 L87 282 L82 299 L89 310 L75 301 L70 308 Z'/%3E%3C/g%3E%3Cg transform='rotate(-7 150 110)'%3E%3Cpath fill='%23BABAC0' d='M100 14 L129 3 Q155 -1 190 6 Q213 11 219 39 L265 61 Q277 67 277 79 L277 143 Q277 152 269 157 L211 181 Q204 194 173 194 L60 200 Z'/%3E%3Cpath fill='%23686870' d='M211 181 L216 148 L276.44 148 Q275 153 269 157 Z'/%3E%3Cpath fill='%23151517' d='M224 73 L263 83 L263 90 L224 81 Z M224 89 L263 97 L263 104 L224 97 Z M224 105 L263 111 L263 118 L224 113 Z M224 121 L263 125 L263 132 L224 129 Z'/%3E%3Cpath fill='%23ECECF0' d='M27 48 Q27 29 44 24 Q88 9 129 3 Q150 0 151 22 Q156 104 152 174 Q151 196 132 197 Q87 201 48 201 Q29 201 28 182 Q25 119 27 48 Z'/%3E%3Cpath fill='%23686870' d='M42 59 Q42 45 53 41 Q84 30 117 25 Q131 23 132 38 L129 167 L61 182 Q44 184 44 168 Q41 117 42 59 Z'/%3E%3Cpath fill='%23151517' d='M48 63 Q48 50 59 47 Q93 36 122 32 Q132 31 132 41 Q135 105 132 161 Q132 176 120 177 L61 182 Q50 183 50 168 Q47 119 48 63 Z'/%3E%3Cg fill='%23F43F5E' transform='translate(71 108) skewY(-9)'%3E%3Crect x='-4' y='-18' width='8' height='36' rx='2.5' fill='%23F43F5E'/%3E%3Cpath fill='none' d='M-13 3 Q0 -19 13 3 C16 8 10 12 7 7 Q0 -6 -7 7 C-10 12 -16 8 -13 3 Z'/%3E%3Cpath d='M21 3 Q36 -21 51 3 C54 8 48 12 45 7 Q36 -8 27 7 C24 12 18 8 21 3 Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --nott-horizon-rokkr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3840' height='2400' viewBox='0 0 3840 2400'%3E%3Cg%3E%3Crect width='3840' height='917' fill='%23242424'/%3E%3Crect y='915' width='3840' height='431' fill='%232A2A2A'/%3E%3Crect y='1344' width='3840' height='292' fill='%23363636'/%3E%3Crect y='1634' width='3840' height='766' fill='%23423C5D'/%3E%3Ccircle cx='711' cy='1532' r='51' fill='none'/%3E%3C/g%3E%3Cg fill='%23747474'%3E%3Ccircle cx='91' cy='325' r='3'/%3E%3Ccircle cx='202' cy='421' r='5'/%3E%3Ccircle cx='397' cy='237' r='3'/%3E%3Ccircle cx='569' cy='169' r='4'/%3E%3Ccircle cx='816' cy='389' r='3'/%3E%3Ccircle cx='975' cy='263' r='5'/%3E%3Ccircle cx='1242' cy='177' r='3'/%3E%3Ccircle cx='1477' cy='342' r='4'/%3E%3Ccircle cx='1849' cy='93' r='3'/%3E%3Ccircle cx='2090' cy='303' r='5'/%3E%3Ccircle cx='2413' cy='111' r='3'/%3E%3Ccircle cx='2642' cy='226' r='4'/%3E%3Ccircle cx='2880' cy='377' r='3'/%3E%3Ccircle cx='3173' cy='295' r='4'/%3E%3Ccircle cx='3283' cy='119' r='3'/%3E%3Ccircle cx='3584' cy='321' r='5'/%3E%3Ccircle cx='3752' cy='83' r='4'/%3E%3Ccircle cx='165' cy='630' r='5'/%3E%3Ccircle cx='309' cy='951' r='3'/%3E%3Ccircle cx='468' cy='701' r='3'/%3E%3Ccircle cx='551' cy='1134' r='4'/%3E%3Ccircle cx='742' cy='1041' r='3'/%3E%3Ccircle cx='851' cy='611' r='5'/%3E%3Ccircle cx='1148' cy='737' r='4'/%3E%3Ccircle cx='1024' cy='1116' r='3'/%3E%3Ccircle cx='1484' cy='569' r='3'/%3E%3Ccircle cx='2093' cy='644' r='4'/%3E%3Ccircle cx='2275' cy='555' r='3'/%3E%3Ccircle cx='2408' cy='686' r='5'/%3E%3Ccircle cx='2679' cy='881' r='3'/%3E%3Ccircle cx='2760' cy='578' r='3'/%3E%3Ccircle cx='3061' cy='715' r='4'/%3E%3Ccircle cx='3148' cy='680' r='3'/%3E%3Ccircle cx='3334' cy='895' r='5'/%3E%3Ccircle cx='3440' cy='695' r='3'/%3E%3Ccircle cx='3597' cy='621' r='5'/%3E%3Ccircle cx='3613' cy='1090' r='3'/%3E%3Ccircle cx='3710' cy='1021' r='4'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23363636' d='M0 1021 L184 991 L355 1056 L501 1014 L593 1032 L840 974 L1012 1035 L1094 1012 L1186 1032 L1289 990 L1362 1016 L1403 992 L1482 1024 L1518 1019 L1653 1070 L1713 1061 L1774 1068 L1917 1014 L1970 1018 L2018 1000 L2112 1037 L2162 1040 L2267 1083 L2356 1044 L2415 1056 L2481 1037 L2578 1064 L2709 1002 L2766 1011 L2811 1008 L2928 1035 L3100 1029 L3336 1074 L3579 985 L3840 1041 V1690 H0 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23423C5D' d='M0 1260 H3840 V2090 H0 Z'/%3E%3Cpath fill='%23747474' d='M1190 1260 H2472 V1262 H1190 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)' fill='%232A2A2A'%3E%3Cpath d='M0 1109 L198 1088 L369 1151 L614 1099 L804 1164 L877 1169 L965 1210 L1114 1176 L1284 1228 L1424 1216 L1616 1302 L1725 1306 L1884 1368 L1674 1380 L1584 1402 L1395 1398 L1261 1424 L947 1433 L1006 1460 L542 1473 L366 1504 L0 1496 Z'/%3E%3Cpath d='M2186 1310 L2349 1251 L2432 1235 L2518 1186 L2572 1185 L2678 1134 L2774 1147 L2881 1103 L3073 1139 L3388 1106 L3613 1158 L3840 1090 V1496 L2840 1351 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23181818' d='M871 1646 L1036 1574 L1216 1562 L1358 1484 L1728 1501 L1960 1422 L2140 1434 L2240 1388 L2423 1376 L2480 1333 L2555 1322 L2625 1224 L2722 1201 L2796 1075 L2946 1040 L3040 1052 L3165 1012 L3374 1028 L3523 926 L3589 925 L3650 861 L3840 794 V1820 H871 Z'/%3E%3Cg fill='%23242424'%3E%3Cpath d='M1216 1562 L1358 1484 L1336 1534 L1294 1543 L1265 1565 Z'/%3E%3Cpath d='M2140 1434 L2240 1388 L2224 1470 L2177 1492 Z'/%3E%3Cpath d='M2581 1309 L2625 1224 L2696 1266 L2669 1342 Z'/%3E%3Cpath d='M2739 1208 L2796 1075 L2835 1134 L2955 1161 L2845 1248 Z'/%3E%3Cpath d='M2922 1390 L3122 1318 L3205 1240 L3502 1206 L3681 1248 L3496 1235 L3260 1285 L3170 1351 Z'/%3E%3Cpath d='M3374 1028 L3523 926 L3506 983 L3536 1016 L3462 1048 Z M3589 925 L3650 861 L3702 888 L3653 977 Z'/%3E%3C/g%3E%3Cellipse cx='3060' cy='1056' rx='94' ry='20' fill='%23181818'/%3E%3C/g%3E%3Cg transform='translate(0 754) translate(2863 649)'%3E%3Cg%3E%3Cpath fill='%23000000' d='M225 141 L254 140 Q268 147 269 161 Q281 169 277 183 Q286 193 279 206 Q283 220 272 227 Q271 240 257 244 Q252 256 238 255 Q228 264 215 257 L209 228 Q215 218 224 220 Q227 213 236 214 Q235 206 242 203 Q237 195 242 188 Q235 183 237 175 Q227 174 225 166 Z'/%3E%3Cpath fill='%23151517' d='M240 171 Q242 160 258 158 Q248 162 246 172 Z M245 187 Q251 176 268 179 Q255 181 251 188 Z M246 204 Q255 197 270 204 Q256 201 251 208 Z M241 216 Q254 215 261 228 Q251 220 242 222 Z M228 223 Q239 224 241 240 Q235 228 226 229 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M177 361 L213 382 Q211 403 172 404 L83 391 L32 403 L39 372 Q47 345 76 346 L117 349 Z'/%3E%3Cpath fill='%232B2B2F' d='M32 403 L39 372 Q47 345 76 346 L117 349 L152 384 L82 373 Q61 370 53 383 L44 400 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M104 253 L90 221 L226 188 L221 240 Q253 288 252 348 Q251 394 220 405 Q181 420 119 392 L108 369 L119 332 L103 296 L64 318 L61 279 Z'/%3E%3Cpath fill='%23151517' d='M112 360 L121 321 L147 272 L163 264 L184 296 L173 322 L182 345 L170 357 L166 387 Q214 397 250 366 Q244 403 212 408 Q169 419 119 392 Z'/%3E%3Cpath fill='%232B2B2F' d='M105 254 L124 252 Q160 256 168 292 L161 307 L167 323 L149 354 L158 368 L130 356 L118 369 L104 335 L92 310 L55 307 L43 279 Z'/%3E%3Cpath fill='%23151517' d='M83 218 Q137 180 222 186 L226 190 L180 224 Z'/%3E%3Cpath fill='%23BABAC0' d='M124 170 L192 155 L187 220 L133 234 Z'/%3E%3Cpath fill='%23686870' d='M124 170 L192 155 L189 190 L131 209 Z'/%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M87 220 Q160 213 226 188 L221 240 L176 252 L111 260 Z'/%3E%3Cpath fill='%232B2B2F' d='M87 220 L185 205 L167 235 L132 249 L155 249 L109 264 Z'/%3E%3Cpath fill='%23FD86A6' d='M111 264 L82 217.8 Q130 214 186 199 L181 212 Q142 222 94 226 Z'/%3E%3Cpath fill='%23F43F5E' d='M189 191 Q218 181 229 187 Q227 200 171 214.7 L181 200.3 Q198 196 207 192 L189 195 Z'/%3E%3C/g%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23F43F5E' fill-rule='evenodd' d='M48 260 Q77 250 77 273 Q77 291 50 292 Z M54 265 L54 284 Q69 284 69 273 Q69 261 54 265 Z'/%3E%3Cpath fill='%23F43F5E' d='M9 255 H59 L57 294 Q56 303 35 303 Q14 303 13 295 Z'/%3E%3Cpath fill='%23FD86A6' d='M9 255 L46 258 L44 288 L13 295 Z'/%3E%3Cellipse fill='%23FD86A6' cx='34' cy='255' rx='25' ry='7.5'/%3E%3Cellipse fill='%23F43F5E' cx='34' cy='255' rx='20' ry='4.3'/%3E%3Cpath fill='%23BABAC0' d='M91 281 L77 263 Q72 257 66 260 Q63 262 66 267 Q56 265 55 272 Q51 276 55 280 Q53 288 67 289 L78 296 Z'/%3E%3Cpath fill='%23ECECF0' d='M87 276 L78 264 Q73 257 66 260 Q63 262 66 267 L75 271 L63 267 Q54 265 55 272 L68 277 L57 274 Q51 274 55 280 L65 284 L56 283 Q58 290 74 288 Z'/%3E%3Cpath fill='%23BABAC0' d='M52 291 L41 273 Q36 266 30 269 Q26 272 31 283 L18 279 L8 271 Q2 270 3 279 Q-2 282 2 290 Q0 296 7 300 Q12 315 42 315 Z'/%3E%3Cpath fill='%23ECECF0' d='M45 287 L39 273 Q35 266 30 269 Q26 272 31 283 Q17 281 8 271 Q2 270 3 279 L15 287 L3 280 Q-2 282 2 290 L15 296 L2 291 Q0 296 7 300 Q13 308 34 307 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M30 317 Q32 290 50 284 L77 294 L110 258 Q143 252 150 288 L111 333 Q100 345 79 339 L35 325 Z'/%3E%3Cpath fill='%232B2B2F' d='M30 317 Q32 290 50 284 L77 294 L106 259 Q126 240 144 267 L147 282 L103 322 Q94 333 76 329 Z'/%3E%3Cpath fill='%231E1E21' d='M30 317 Q32 290 50 284 L60 288 Q45 295 43 322 Z M69 291 L77 294 L87 282 L82 299 L89 310 L75 301 L70 308 Z'/%3E%3C/g%3E%3Cg transform='rotate(-7 150 110)'%3E%3Cpath fill='%23BABAC0' d='M100 14 L129 3 Q155 -1 190 6 Q213 11 219 39 L265 61 Q277 67 277 79 L277 143 Q277 152 269 157 L211 181 Q204 194 173 194 L60 200 Z'/%3E%3Cpath fill='%23686870' d='M211 181 L216 148 L276.44 148 Q275 153 269 157 Z'/%3E%3Cpath fill='%23151517' d='M224 73 L263 83 L263 90 L224 81 Z M224 89 L263 97 L263 104 L224 97 Z M224 105 L263 111 L263 118 L224 113 Z M224 121 L263 125 L263 132 L224 129 Z'/%3E%3Cpath fill='%23ECECF0' d='M27 48 Q27 29 44 24 Q88 9 129 3 Q150 0 151 22 Q156 104 152 174 Q151 196 132 197 Q87 201 48 201 Q29 201 28 182 Q25 119 27 48 Z'/%3E%3Cpath fill='%23686870' d='M42 59 Q42 45 53 41 Q84 30 117 25 Q131 23 132 38 L129 167 L61 182 Q44 184 44 168 Q41 117 42 59 Z'/%3E%3Cpath fill='%23151517' d='M48 63 Q48 50 59 47 Q93 36 122 32 Q132 31 132 41 Q135 105 132 161 Q132 176 120 177 L61 182 Q50 183 50 168 Q47 119 48 63 Z'/%3E%3Cg fill='%23F43F5E' transform='translate(71 108) skewY(-9)'%3E%3Crect x='-4' y='-18' width='8' height='36' rx='2.5' fill='%23F43F5E'/%3E%3Cpath fill='none' d='M-13 3 Q0 -19 13 3 C16 8 10 12 7 7 Q0 -6 -7 7 C-10 12 -16 8 -13 3 Z'/%3E%3Cpath d='M21 3 Q36 -21 51 3 C54 8 48 12 45 7 Q36 -8 27 7 C24 12 18 8 21 3 Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --nott-horizon-dagr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3840' height='2400' viewBox='0 0 3840 2400'%3E%3Cg%3E%3Crect width='3840' height='917' fill='%23FFFFFF'/%3E%3Crect y='915' width='3840' height='431' fill='%23F9F9FA'/%3E%3Crect y='1344' width='3840' height='292' fill='%23F3F3F6'/%3E%3Crect y='1634' width='3840' height='766' fill='%23E0DBFC'/%3E%3Ccircle cx='711' cy='1532' r='51' fill='%23F6D768'/%3E%3C/g%3E%3Cg fill='none'%3E%3Ccircle cx='91' cy='325' r='3'/%3E%3Ccircle cx='202' cy='421' r='5'/%3E%3Ccircle cx='397' cy='237' r='3'/%3E%3Ccircle cx='569' cy='169' r='4'/%3E%3Ccircle cx='816' cy='389' r='3'/%3E%3Ccircle cx='975' cy='263' r='5'/%3E%3Ccircle cx='1242' cy='177' r='3'/%3E%3Ccircle cx='1477' cy='342' r='4'/%3E%3Ccircle cx='1849' cy='93' r='3'/%3E%3Ccircle cx='2090' cy='303' r='5'/%3E%3Ccircle cx='2413' cy='111' r='3'/%3E%3Ccircle cx='2642' cy='226' r='4'/%3E%3Ccircle cx='2880' cy='377' r='3'/%3E%3Ccircle cx='3173' cy='295' r='4'/%3E%3Ccircle cx='3283' cy='119' r='3'/%3E%3Ccircle cx='3584' cy='321' r='5'/%3E%3Ccircle cx='3752' cy='83' r='4'/%3E%3Ccircle cx='165' cy='630' r='5'/%3E%3Ccircle cx='309' cy='951' r='3'/%3E%3Ccircle cx='468' cy='701' r='3'/%3E%3Ccircle cx='551' cy='1134' r='4'/%3E%3Ccircle cx='742' cy='1041' r='3'/%3E%3Ccircle cx='851' cy='611' r='5'/%3E%3Ccircle cx='1148' cy='737' r='4'/%3E%3Ccircle cx='1024' cy='1116' r='3'/%3E%3Ccircle cx='1484' cy='569' r='3'/%3E%3Ccircle cx='2093' cy='644' r='4'/%3E%3Ccircle cx='2275' cy='555' r='3'/%3E%3Ccircle cx='2408' cy='686' r='5'/%3E%3Ccircle cx='2679' cy='881' r='3'/%3E%3Ccircle cx='2760' cy='578' r='3'/%3E%3Ccircle cx='3061' cy='715' r='4'/%3E%3Ccircle cx='3148' cy='680' r='3'/%3E%3Ccircle cx='3334' cy='895' r='5'/%3E%3Ccircle cx='3440' cy='695' r='3'/%3E%3Ccircle cx='3597' cy='621' r='5'/%3E%3Ccircle cx='3613' cy='1090' r='3'/%3E%3Ccircle cx='3710' cy='1021' r='4'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23DFDFE3' d='M0 1021 L184 991 L355 1056 L501 1014 L593 1032 L840 974 L1012 1035 L1094 1012 L1186 1032 L1289 990 L1362 1016 L1403 992 L1482 1024 L1518 1019 L1653 1070 L1713 1061 L1774 1068 L1917 1014 L1970 1018 L2018 1000 L2112 1037 L2162 1040 L2267 1083 L2356 1044 L2415 1056 L2481 1037 L2578 1064 L2709 1002 L2766 1011 L2811 1008 L2928 1035 L3100 1029 L3336 1074 L3579 985 L3840 1041 V1690 H0 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23F3F3F6' d='M0 1260 H3840 V2090 H0 Z'/%3E%3Cpath fill='%23FFFFFF' d='M1190 1260 H2472 V1262 H1190 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)' fill='%23BABAC0'%3E%3Cpath d='M0 1109 L198 1088 L369 1151 L614 1099 L804 1164 L877 1169 L965 1210 L1114 1176 L1284 1228 L1424 1216 L1616 1302 L1725 1306 L1884 1368 L1674 1380 L1584 1402 L1395 1398 L1261 1424 L947 1433 L1006 1460 L542 1473 L366 1504 L0 1496 Z'/%3E%3Cpath d='M2186 1310 L2349 1251 L2432 1235 L2518 1186 L2572 1185 L2678 1134 L2774 1147 L2881 1103 L3073 1139 L3388 1106 L3613 1158 L3840 1090 V1496 L2840 1351 Z'/%3E%3C/g%3E%3Cg transform='translate(0 754)'%3E%3Cpath fill='%23686870' d='M871 1646 L1036 1574 L1216 1562 L1358 1484 L1728 1501 L1960 1422 L2140 1434 L2240 1388 L2423 1376 L2480 1333 L2555 1322 L2625 1224 L2722 1201 L2796 1075 L2946 1040 L3040 1052 L3165 1012 L3374 1028 L3523 926 L3589 925 L3650 861 L3840 794 V1820 H871 Z'/%3E%3Cg fill='%23BABAC0'%3E%3Cpath d='M1216 1562 L1358 1484 L1336 1534 L1294 1543 L1265 1565 Z'/%3E%3Cpath d='M2140 1434 L2240 1388 L2224 1470 L2177 1492 Z'/%3E%3Cpath d='M2581 1309 L2625 1224 L2696 1266 L2669 1342 Z'/%3E%3Cpath d='M2739 1208 L2796 1075 L2835 1134 L2955 1161 L2845 1248 Z'/%3E%3Cpath d='M2922 1390 L3122 1318 L3205 1240 L3502 1206 L3681 1248 L3496 1235 L3260 1285 L3170 1351 Z'/%3E%3Cpath d='M3374 1028 L3523 926 L3506 983 L3536 1016 L3462 1048 Z M3589 925 L3650 861 L3702 888 L3653 977 Z'/%3E%3C/g%3E%3Cellipse cx='3060' cy='1056' rx='94' ry='20' fill='%234F4F55'/%3E%3C/g%3E%3Cg transform='translate(0 754) translate(2863 649)'%3E%3Cg%3E%3Cpath fill='%23000000' d='M225 141 L254 140 Q268 147 269 161 Q281 169 277 183 Q286 193 279 206 Q283 220 272 227 Q271 240 257 244 Q252 256 238 255 Q228 264 215 257 L209 228 Q215 218 224 220 Q227 213 236 214 Q235 206 242 203 Q237 195 242 188 Q235 183 237 175 Q227 174 225 166 Z'/%3E%3Cpath fill='%23151517' d='M240 171 Q242 160 258 158 Q248 162 246 172 Z M245 187 Q251 176 268 179 Q255 181 251 188 Z M246 204 Q255 197 270 204 Q256 201 251 208 Z M241 216 Q254 215 261 228 Q251 220 242 222 Z M228 223 Q239 224 241 240 Q235 228 226 229 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M177 361 L213 382 Q211 403 172 404 L83 391 L32 403 L39 372 Q47 345 76 346 L117 349 Z'/%3E%3Cpath fill='%232B2B2F' d='M32 403 L39 372 Q47 345 76 346 L117 349 L152 384 L82 373 Q61 370 53 383 L44 400 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M104 253 L90 221 L226 188 L221 240 Q253 288 252 348 Q251 394 220 405 Q181 420 119 392 L108 369 L119 332 L103 296 L64 318 L61 279 Z'/%3E%3Cpath fill='%23151517' d='M112 360 L121 321 L147 272 L163 264 L184 296 L173 322 L182 345 L170 357 L166 387 Q214 397 250 366 Q244 403 212 408 Q169 419 119 392 Z'/%3E%3Cpath fill='%232B2B2F' d='M105 254 L124 252 Q160 256 168 292 L161 307 L167 323 L149 354 L158 368 L130 356 L118 369 L104 335 L92 310 L55 307 L43 279 Z'/%3E%3Cpath fill='%23151517' d='M83 218 Q137 180 222 186 L226 190 L180 224 Z'/%3E%3Cpath fill='%23BABAC0' d='M124 170 L192 155 L187 220 L133 234 Z'/%3E%3Cpath fill='%23686870' d='M124 170 L192 155 L189 190 L131 209 Z'/%3E%3Cg%3E%3Cpath fill='%231E1E21' d='M87 220 Q160 213 226 188 L221 240 L176 252 L111 260 Z'/%3E%3Cpath fill='%232B2B2F' d='M87 220 L185 205 L167 235 L132 249 L155 249 L109 264 Z'/%3E%3Cpath fill='%23FD86A6' d='M111 264 L82 217.8 Q130 214 186 199 L181 212 Q142 222 94 226 Z'/%3E%3Cpath fill='%23F43F5E' d='M189 191 Q218 181 229 187 Q227 200 171 214.7 L181 200.3 Q198 196 207 192 L189 195 Z'/%3E%3C/g%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23F43F5E' fill-rule='evenodd' d='M48 260 Q77 250 77 273 Q77 291 50 292 Z M54 265 L54 284 Q69 284 69 273 Q69 261 54 265 Z'/%3E%3Cpath fill='%23F43F5E' d='M9 255 H59 L57 294 Q56 303 35 303 Q14 303 13 295 Z'/%3E%3Cpath fill='%23FD86A6' d='M9 255 L46 258 L44 288 L13 295 Z'/%3E%3Cellipse fill='%23FD86A6' cx='34' cy='255' rx='25' ry='7.5'/%3E%3Cellipse fill='%23F43F5E' cx='34' cy='255' rx='20' ry='4.3'/%3E%3Cpath fill='%23BABAC0' d='M91 281 L77 263 Q72 257 66 260 Q63 262 66 267 Q56 265 55 272 Q51 276 55 280 Q53 288 67 289 L78 296 Z'/%3E%3Cpath fill='%23ECECF0' d='M87 276 L78 264 Q73 257 66 260 Q63 262 66 267 L75 271 L63 267 Q54 265 55 272 L68 277 L57 274 Q51 274 55 280 L65 284 L56 283 Q58 290 74 288 Z'/%3E%3Cpath fill='%23BABAC0' d='M52 291 L41 273 Q36 266 30 269 Q26 272 31 283 L18 279 L8 271 Q2 270 3 279 Q-2 282 2 290 Q0 296 7 300 Q12 315 42 315 Z'/%3E%3Cpath fill='%23ECECF0' d='M45 287 L39 273 Q35 266 30 269 Q26 272 31 283 Q17 281 8 271 Q2 270 3 279 L15 287 L3 280 Q-2 282 2 290 L15 296 L2 291 Q0 296 7 300 Q13 308 34 307 Z'/%3E%3C/g%3E%3Cg%3E%3Cpath fill='%23151517' d='M30 317 Q32 290 50 284 L77 294 L110 258 Q143 252 150 288 L111 333 Q100 345 79 339 L35 325 Z'/%3E%3Cpath fill='%232B2B2F' d='M30 317 Q32 290 50 284 L77 294 L106 259 Q126 240 144 267 L147 282 L103 322 Q94 333 76 329 Z'/%3E%3Cpath fill='%231E1E21' d='M30 317 Q32 290 50 284 L60 288 Q45 295 43 322 Z M69 291 L77 294 L87 282 L82 299 L89 310 L75 301 L70 308 Z'/%3E%3C/g%3E%3Cg transform='rotate(-7 150 110)'%3E%3Cpath fill='%23BABAC0' d='M100 14 L129 3 Q155 -1 190 6 Q213 11 219 39 L265 61 Q277 67 277 79 L277 143 Q277 152 269 157 L211 181 Q204 194 173 194 L60 200 Z'/%3E%3Cpath fill='%23686870' d='M211 181 L216 148 L276.44 148 Q275 153 269 157 Z'/%3E%3Cpath fill='%23151517' d='M224 73 L263 83 L263 90 L224 81 Z M224 89 L263 97 L263 104 L224 97 Z M224 105 L263 111 L263 118 L224 113 Z M224 121 L263 125 L263 132 L224 129 Z'/%3E%3Cpath fill='%23ECECF0' d='M27 48 Q27 29 44 24 Q88 9 129 3 Q150 0 151 22 Q156 104 152 174 Q151 196 132 197 Q87 201 48 201 Q29 201 28 182 Q25 119 27 48 Z'/%3E%3Cpath fill='%23686870' d='M42 59 Q42 45 53 41 Q84 30 117 25 Q131 23 132 38 L129 167 L61 182 Q44 184 44 168 Q41 117 42 59 Z'/%3E%3Cpath fill='%23151517' d='M48 63 Q48 50 59 47 Q93 36 122 32 Q132 31 132 41 Q135 105 132 161 Q132 176 120 177 L61 182 Q50 183 50 168 Q47 119 48 63 Z'/%3E%3Cg fill='%23F43F5E' transform='translate(71 108) skewY(-9)'%3E%3Crect x='-4' y='-18' width='8' height='36' rx='2.5' fill='none'/%3E%3Cpath fill='%23F43F5E' d='M-13 3 Q0 -19 13 3 C16 8 10 12 7 7 Q0 -6 -7 7 C-10 12 -16 8 -13 3 Z'/%3E%3Cpath d='M21 3 Q36 -21 51 3 C54 8 48 12 45 7 Q36 -8 27 7 C24 12 18 8 21 3 Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.theme-dark {
+  --nott-horizon: var(--nott-horizon-nott);
+}
+
+.theme-dark.nott-rokkr {
+  --nott-horizon: var(--nott-horizon-rokkr);
+}
+
+.theme-light {
+  --nott-horizon: var(--nott-horizon-dagr);
+}
+
+body:not(.nott-horizon-off) .mod-root .workspace-leaf-content[data-type="empty"] {
+  background: var(--nott-horizon) 78% 100% / cover no-repeat;
+}
+
+body:not(.nott-horizon-off) .mod-root .workspace-leaf-content[data-type="empty"] :is(.view-header, .view-content) {
+  background: transparent;
+}
+
+/* What to do next is a short list in the sky, not a stack of boxes */
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state {
+  justify-content: flex-start;
+  padding-block-start: 11vh;
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
+  margin-block: 0;
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-action-list {
+  min-width: 208px;
+  gap: 2px;
+  margin-block-start: 0;
+  font-size: var(--font-ui-medium);
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-action-list > .text-icon-button.mod-pill {
+  gap: 10px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--nott-fg);
+}
+
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state-hotkey {
+  margin-inline-end: 0;
+  padding: 0;
+  background: none;
+  color: var(--nott-comment);
+}
+
+/* Everything that floats has one edge and one shadow */
+.popover.hover-popover {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--nott-shadow);
+}
+
+.modal.mod-settings .vertical-tab-header {
+  background-color: var(--nott-night);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--nott-base);
+}
+
+/* ------------------------------------------------------- 8 Phone and tablet */
+
+/* The app sets these again for touch, so they are answered here */
+.is-mobile.theme-dark,
+.is-mobile.theme-light {
+  --tag-background: transparent;
+  --mobile-sidebar-background: var(--nott-night);
+  --modal-background: var(--nott-base);
+  --settings-background: var(--nott-night);
+  --setting-items-background: var(--nott-base);
+  --setting-items-border-width: 0;
+  --search-result-background: var(--nott-base);
+  --color-secondary-2: var(--nott-base);
+  --color-secondary-3: var(--nott-raised);
+  --color-secondary-4: var(--nott-line);
+  --color-secondary-5: var(--nott-line);
+  --color-secondary-6: var(--nott-muted);
+}
+
+.is-tablet.theme-dark {
+  --titlebar-background: var(--nott-night);
+  --titlebar-background-focused: var(--nott-night);
+}
+
+.is-phone .mod-root .workspace-leaf-content[data-type="empty"] .empty-state {
+  padding-block-start: 17vh;
+}
+
+.is-mobile .workspace-drawer .nav-file-title.is-active {
+  background-color: var(--nott-base);
+}
+
+/* --------------------------------------------------------------- 9 Plugins */
+
+/* Dataview: its tables are the tables of the page */
+.markdown-rendered .table-view-table > thead > tr > th {
+  border-block-end: 1px solid var(--nott-muted);
+  font-size: var(--table-text-size);
+  font-weight: var(--table-header-weight);
+}
+
+.markdown-rendered .table-view-table > tbody > tr > td {
+  border-block-end: 1px solid var(--nott-line);
+}
+
+.markdown-rendered .table-view-table > tbody > tr:last-child > td {
+  border-block-end: 0;
+}
+
+.markdown-rendered .table-view-table .dataview.small-text {
+  color: var(--nott-comment);
+  font-weight: 400;
+}
+
+.dataview.inline-field-key,
+.dataview.inline-field-value,
+.dataview.inline-field-standalone-value {
+  padding: 0;
+  background: none;
+  font-family: inherit;
+}
+
+.dataview.inline-field-key {
+  padding-inline-end: 0.5em;
+  color: var(--nott-comment);
+}
+
+/* Tasks: the filter of a query is a field like any other */
+.markdown-rendered .plugin-tasks-toolbar label input {
+  height: 30px;
+  border: 1px solid var(--nott-line);
+  border-radius: 8px;
+  background-color: var(--nott-well);
+  color: var(--nott-fg);
+}
+
+.markdown-rendered .plugin-tasks-toolbar label input::placeholder {
+  color: var(--nott-comment);
+}
+
+.markdown-rendered .plugin-tasks-toolbar label input:focus {
+  outline: 2px solid var(--nott-fg2);
+  outline-offset: -1px;
+}
+
+/* Calendar: today is Rose, days of the next month stay readable */
+#calendar-container {
+  --color-text-today: var(--nott-rose);
+}
+
+#calendar-container .year {
+  color: var(--nott-comment);
+}
+
+#calendar-container .adjacent-month {
+  opacity: 1;
+  color: var(--nott-comment);
+}
+
+/* Kanban: lanes are cut out of the page, cards lie on them */
+.kanban-plugin .kanban-plugin__lane {
+  border-color: transparent;
+  border-radius: 12px;
+  background-color: var(--nott-night);
+}
+
+.kanban-plugin .kanban-plugin__lane-header-wrapper,
+.kanban-plugin .kanban-plugin__item-button-wrapper {
+  border-color: transparent;
+}
+
+.kanban-plugin .kanban-plugin__item {
+  border-color: transparent;
+  border-radius: 8px;
+  background-color: var(--nott-card);
+}
+
+.kanban-plugin .kanban-plugin__item-title-wrapper {
+  background: none;
+}
+
+/* ---------------------------------------------------------------- 10 Print */
+
+/* Paper is Dagr: the app prints in the light colours, the theme sets the page */
+@media print {
+  .print .markdown-preview-view {
+    --p-spacing: 0.8rem;
+
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .print :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  .print :is(pre, .callout, table, blockquote, .mermaid) {
+    break-inside: avoid;
+  }
+
+  .print .markdown-preview-view mark {
+    color: var(--nott-ink);
+  }
+
+  .print blockquote {
+    padding-inline-start: 1.25em;
+  }
+
+  .print blockquote::before {
+    content: ">";
+    position: absolute;
+    inset-inline-start: 0;
+    font-family: var(--font-monospace);
+    font-size: 9pt;
+    font-style: normal;
+    line-height: 17pt;
+    color: var(--nott-rose);
+  }
+}
