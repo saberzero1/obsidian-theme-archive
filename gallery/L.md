@@ -85,7 +85,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lumines"><img src="../themes/lumines/screenshot.png" alt="Lumines" width="100%" loading="lazy"></a><br><a href="../themes/lumines"><b>Lumines</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lycoris"><img src="../themes/lycoris/screenshot.webp" alt="Lycoris" width="100%" loading="lazy"></a><br><a href="../themes/lycoris"><b>Lycoris</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lycoris"><img src="../themes/lycoris/screenshot.png" alt="Lycoris" width="100%" loading="lazy"></a><br><a href="../themes/lycoris"><b>Lycoris</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lynx-kiro"><img src="../themes/lynx-kiro/screenshot.png" alt="Lynx Kiro" width="100%" loading="lazy"></a><br><a href="../themes/lynx-kiro"><b>Lynx Kiro</b></a></td>
 </tr>
 <tr>

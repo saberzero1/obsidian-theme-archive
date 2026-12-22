@@ -741,7 +741,7 @@
 | [Lumin](themes/lumin) | [yixuan-space/obsidian-lumin](https://github.com/yixuan-space/obsidian-lumin) | 23 | 1.2.2 | listed | [view](themes/lumin/screenshot.png) |
 | [Lumines](themes/lumines) | [danielkhmara/obsidian-lumines](https://github.com/danielkhmara/obsidian-lumines) | 5 | 2.4.1 | listed | [view](themes/lumines/screenshot.png) |
 | [Luminex](themes/luminex) | [abhimangs/Obsidian-Luminex](https://github.com/abhimangs/Obsidian-Luminex) | 2 | 2.0 | delisted, repo gone |  |
-| [Lycoris](themes/lycoris) | [godviolance/obsidian-lycoris](https://github.com/godviolance/obsidian-lycoris) | 1 | 1.0.0 | listed | [view](themes/lycoris/screenshot.webp) |
+| [Lycoris](themes/lycoris) | [godviolance/obsidian-lycoris](https://github.com/godviolance/obsidian-lycoris) | 1 | 1.0.0 | listed | [view](themes/lycoris/screenshot.png) |
 | [Lynx Kiro](themes/lynx-kiro) | [sauce-2/obsidian-lynx-kiro](https://github.com/sauce-2/obsidian-lynx-kiro) | 8 | 1.3.0 | listed | [view](themes/lynx-kiro/screenshot.png) |
 | [Lystaria XO](themes/lystaria-xo) | [asteriasmoons/lystaria-xo](https://github.com/asteriasmoons/lystaria-xo) | 1 | 1.1.0 | unlisted | [view](themes/lystaria-xo/screenshot.png) |
 | [LYT Mode](themes/lyt-mode) | [nickmilo/LYT-Mode](https://github.com/nickmilo/LYT-Mode) | 44 | 1.13.4 | listed | [view](themes/lyt-mode/screenshot.jpg) |
