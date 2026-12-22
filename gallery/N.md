@@ -95,7 +95,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/notswift"><img src="../themes/notswift/screenshot.png" alt="NotSwift" width="100%" loading="lazy"></a><br><a href="../themes/notswift"><b>NotSwift</b></a></td>
-<td width="33%" valign="top"><a href="../themes/nott"><img src="../themes/nott/screenshot.webp" alt="NOTT" width="100%" loading="lazy"></a><br><a href="../themes/nott"><b>NOTT</b></a></td>
+<td width="33%" valign="top"><a href="../themes/nott"><img src="../themes/nott/screenshot.png" alt="NOTT" width="100%" loading="lazy"></a><br><a href="../themes/nott"><b>NOTT</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nott-dagr"><img src="../themes/nott-dagr/screenshot.png" alt="Nott Dagr" width="100%" loading="lazy"></a><br><a href="../themes/nott-dagr"><b>Nott Dagr</b></a></td>
 </tr>
 <tr>
