@@ -1077,7 +1077,7 @@
 | [Proper Dark](themes/proper-dark) | [lukasbach/obsidian-proper-dark](https://github.com/lukasbach/obsidian-proper-dark) | 1 | 1.0.0 | listed | [view](themes/proper-dark/screenshot.png) |
 | [Prose](themes/prose) | [zojer-studio/prose-obsidian](https://github.com/zojer-studio/prose-obsidian) | 1 | 0.1.0 | listed | [view](themes/prose/screenshot.png) |
 | [ProtocolBlue](themes/protocolblue) | [prettyboycosmo/ProtocolBlue](https://github.com/prettyboycosmo/ProtocolBlue) | 1 | 0.1.0 | listed | [view](themes/protocolblue/screenshot.png) |
-| [PRTS OS (Arknights)](themes/prts-os-arknights) | [kirilllordovskij/obsidian-prts-os-arknights](https://github.com/kirilllordovskij/obsidian-prts-os-arknights) | 3 | 1.0.2 | listed | [view](themes/prts-os-arknights/screenshot.webp) |
+| [PRTS OS (Arknights)](themes/prts-os-arknights) | [kirilllordovskij/obsidian-prts-os-arknights](https://github.com/kirilllordovskij/obsidian-prts-os-arknights) | 3 | 1.0.2 | listed | [view](themes/prts-os-arknights/screenshot.png) |
 | [PRTS OS Full](themes/prts-os-full) | [kirilllordovskij/obsidian-prts-os](https://github.com/kirilllordovskij/obsidian-prts-os) | 3 | 1.0.2 | listed | [view](themes/prts-os-full/screenshot.webp) |
 | [Prussian Blue](themes/prussian-blue) | [eddietheed/Prussian-Blue](https://github.com/eddietheed/Prussian-Blue) | 2 | 1.0.1 | listed | [view](themes/prussian-blue/screenshot.png) |
 | [Publisher](themes/publisher) | [aidanastridge/Publisher](https://github.com/aidanastridge/Publisher) | 1 | 1.0.0 | listed | [view](themes/publisher/screenshot.png) |

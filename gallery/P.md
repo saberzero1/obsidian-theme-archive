@@ -126,7 +126,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/prose"><img src="../themes/prose/screenshot.png" alt="Prose" width="100%" loading="lazy"></a><br><a href="../themes/prose"><b>Prose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/protocolblue"><img src="../themes/protocolblue/screenshot.png" alt="ProtocolBlue" width="100%" loading="lazy"></a><br><a href="../themes/protocolblue"><b>ProtocolBlue</b></a></td>
-<td width="33%" valign="top"><a href="../themes/prts-os-arknights"><img src="../themes/prts-os-arknights/screenshot.webp" alt="PRTS OS (Arknights)" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-arknights"><b>PRTS OS (Arknights)</b></a></td>
+<td width="33%" valign="top"><a href="../themes/prts-os-arknights"><img src="../themes/prts-os-arknights/screenshot.png" alt="PRTS OS (Arknights)" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-arknights"><b>PRTS OS (Arknights)</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/prts-os-full"><img src="../themes/prts-os-full/screenshot.webp" alt="PRTS OS Full" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-full"><b>PRTS OS Full</b></a></td>
