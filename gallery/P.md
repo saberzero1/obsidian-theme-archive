@@ -126,21 +126,24 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/prose"><img src="../themes/prose/screenshot.png" alt="Prose" width="100%" loading="lazy"></a><br><a href="../themes/prose"><b>Prose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/protocolblue"><img src="../themes/protocolblue/screenshot.png" alt="ProtocolBlue" width="100%" loading="lazy"></a><br><a href="../themes/protocolblue"><b>ProtocolBlue</b></a></td>
-<td width="33%" valign="top"><a href="../themes/prts-os-full"><img src="../themes/prts-os-full/screenshot.webp" alt="PRTS OS Full" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-full"><b>PRTS OS Full</b></a></td>
+<td width="33%" valign="top"><a href="../themes/prts-os-arknights"><img src="../themes/prts-os-arknights/screenshot.webp" alt="PRTS OS (Arknights)" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-arknights"><b>PRTS OS (Arknights)</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/prts-os-full"><img src="../themes/prts-os-full/screenshot.webp" alt="PRTS OS Full" width="100%" loading="lazy"></a><br><a href="../themes/prts-os-full"><b>PRTS OS Full</b></a></td>
 <td width="33%" valign="top"><a href="../themes/prussian-blue"><img src="../themes/prussian-blue/screenshot.png" alt="Prussian Blue" width="100%" loading="lazy"></a><br><a href="../themes/prussian-blue"><b>Prussian Blue</b></a></td>
 <td width="33%" valign="top"><a href="../themes/publisher"><img src="../themes/publisher/screenshot.png" alt="Publisher" width="100%" loading="lazy"></a><br><a href="../themes/publisher"><b>Publisher</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pure"><img src="../themes/pure/screenshot.png" alt="Pure" width="100%" loading="lazy"></a><br><a href="../themes/pure"><b>Pure</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/pure"><img src="../themes/pure/screenshot.png" alt="Pure" width="100%" loading="lazy"></a><br><a href="../themes/pure"><b>Pure</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pure-oled-black-white"><img src="../themes/pure-oled-black-white/screenshot.png" alt="Pure OLED Black White" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-black-white"><b>Pure OLED Black White</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pure-oled-rainbow"><img src="../themes/pure-oled-rainbow/screenshot.png" alt="Pure OLED Rainbow" width="100%" loading="lazy"></a><br><a href="../themes/pure-oled-rainbow"><b>Pure OLED Rainbow</b></a></td>
-<td width="33%" valign="top"><a href="../themes/purple-aurora"><img src="../themes/purple-aurora/screenshot.png" alt="Purple Aurora" width="100%" loading="lazy"></a><br><a href="../themes/purple-aurora"><b>Purple Aurora</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/purple-aurora"><img src="../themes/purple-aurora/screenshot.png" alt="Purple Aurora" width="100%" loading="lazy"></a><br><a href="../themes/purple-aurora"><b>Purple Aurora</b></a></td>
 <td width="33%" valign="top"><a href="../themes/purple-mushroom-fantasy"><img src="../themes/purple-mushroom-fantasy/screenshot.png" alt="Purple Mushroom Fantasy" width="100%" loading="lazy"></a><br><a href="../themes/purple-mushroom-fantasy"><b>Purple Mushroom Fantasy</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/purple-owl"><img src="../themes/purple-owl/screenshot.png" alt="Purple Owl" width="100%" loading="lazy"></a><br><a href="../themes/purple-owl"><b>Purple Owl</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/pxld"><img src="../themes/pxld/screenshot.png" alt="Pxld" width="100%" loading="lazy"></a><br><a href="../themes/pxld"><b>Pxld</b></a></td>
 </tr>
 </table>
