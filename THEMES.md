@@ -367,7 +367,7 @@
 | [Cyber Glow](themes/cyber-glow) | [thepharaohart/Obsidian-CyberGlow](https://github.com/thepharaohart/Obsidian-CyberGlow) | 64 | 8.2.7 | listed | [view](themes/cyber-glow/screenshot.png) |
 | [CyberDynalSynth](themes/cyberdynalsynth) | [nickmilo/CyberDynalSynth](https://github.com/nickmilo/CyberDynalSynth) | 1 | legacy-20200523 | delisted | [view](themes/cyberdynalsynth/screenshot.png) |
 | [CyberGlow](themes/cyberglow) | [devm0nk3y/CyberGlow](https://github.com/devm0nk3y/CyberGlow) | 5 | 2.0.0 | listed | [view](themes/cyberglow/screenshot.png) |
-| [Cyberpunk](themes/cyberpunk) | [nxxxsooo/obsidian-cyberpunk-theme](https://github.com/nxxxsooo/obsidian-cyberpunk-theme) | 3 | 1.1.1 | unlisted | [view](themes/cyberpunk/screenshot.png) |
+| [Cyberpunk](themes/cyberpunk) | [nxxxsooo/obsidian-cyberpunk-theme](https://github.com/nxxxsooo/obsidian-cyberpunk-theme) | 3 | 1.1.1 | listed | [view](themes/cyberpunk/screenshot.png) |
 | [CyberRust](themes/cyberrust) | [michalspirko/cyberrust-obsidian-theme](https://github.com/michalspirko/cyberrust-obsidian-theme) | 2 | 0.2.0 | listed | [view](themes/cyberrust/screenshot.png) |
 | [Cybertron](themes/cybertron) | [nickmilo/Cybertron](https://github.com/nickmilo/Cybertron) | 49 | 2.3.0 | listed | [view](themes/cybertron/screenshot.png) |
 | [Cybertron 3](themes/cybertron-3) | [igor2c/cybertron-3](https://github.com/igor2c/cybertron-3) | 5 | 1.0.4 | delisted | [view](themes/cybertron-3/screenshot.png) |
@@ -1090,7 +1090,7 @@
 | [RaggioProietto](themes/raggioproietto) | [martinopiaggi/raggioproietto](https://github.com/martinopiaggi/raggioproietto) | 4 | 1.0.4 | listed | [view](themes/raggioproietto/screenshot.png) |
 | [Rail](themes/rail) | [minos-chertsfield/rail-obsidian-theme](https://github.com/minos-chertsfield/rail-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/rail/screenshot.png) |
 | [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed | [view](themes/rain-washed-sky/screenshot.png) |
-| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 2 | 1.0.1 | listed | [view](themes/rainbow/screenshot.webp) |
+| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 2 | 1.0.1 | listed | [view](themes/rainbow/screenshot.png) |
 | [Rainveil](themes/rainveil) | [the-time-forever/rainveil](https://github.com/the-time-forever/rainveil) | 2 | 1.0.1 | listed | [view](themes/rainveil/screenshot.jpg) |
 | [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 1 | 2.0.0 | listed | [view](themes/rationale/screenshot.png) |
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 5 | 1.1.0 | listed | [view](themes/raunak-noir/screenshot.png) |
