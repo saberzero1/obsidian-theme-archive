@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/deep-space-glass"><img src="../themes/deep-space-glass/screenshot.png" alt="Deep Space Glass" width="100%" loading="lazy"></a><br><a href="../themes/deep-space-glass"><b>Deep Space Glass</b></a></td>
-<td width="33%" valign="top"><a href="../themes/deep-space-observatory"><img src="../themes/deep-space-observatory/screenshot.webp" alt="Deep Space Observatory" width="100%" loading="lazy"></a><br><a href="../themes/deep-space-observatory"><b>Deep Space Observatory</b></a></td>
+<td width="33%" valign="top"><a href="../themes/deep-space-observatory"><img src="../themes/deep-space-observatory/screenshot.png" alt="Deep Space Observatory" width="100%" loading="lazy"></a><br><a href="../themes/deep-space-observatory"><b>Deep Space Observatory</b></a></td>
 <td width="33%" valign="top"><a href="../themes/deep-submerge"><img src="../themes/deep-submerge/screenshot.jpg" alt="deep submerge" width="100%" loading="lazy"></a><br><a href="../themes/deep-submerge"><b>deep submerge</b></a></td>
 </tr>
 <tr>

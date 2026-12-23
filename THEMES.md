@@ -400,7 +400,7 @@
 | [Dedication 2](themes/dedication-2) | [modigaphemelo/Dedication-2-Obsidian-Theme](https://github.com/modigaphemelo/Dedication-2-Obsidian-Theme) | 2 | 2.0.0 | listed | [view](themes/dedication-2/screenshot.png) |
 | [Deep](themes/deep) | [cybeerboy/Deep-for-Obsidian](https://github.com/cybeerboy/Deep-for-Obsidian) | 3 | vault-44418700cc70 | delisted, repo gone | [view](themes/deep/screenshot.png) |
 | [Deep Space Glass](themes/deep-space-glass) | [lclaboissiere-oss/deep-space-glass](https://github.com/lclaboissiere-oss/deep-space-glass) | 1 | 1.0.0 | listed | [view](themes/deep-space-glass/screenshot.png) |
-| [Deep Space Observatory](themes/deep-space-observatory) | [kaveeshagimw/deep-space-observatory-obsidian-theme](https://github.com/kaveeshagimw/deep-space-observatory-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/deep-space-observatory/screenshot.webp) |
+| [Deep Space Observatory](themes/deep-space-observatory) | [kaveeshagimw/deep-space-observatory-obsidian-theme](https://github.com/kaveeshagimw/deep-space-observatory-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/deep-space-observatory/screenshot.png) |
 | [deep submerge](themes/deep-submerge) | [incantatem2/Obsidian-deep-submerge](https://github.com/incantatem2/Obsidian-deep-submerge) | 3 | 1.0.2 | listed | [view](themes/deep-submerge/screenshot.jpg) |
 | [Deep Work](themes/deep-work) | [nikbrunner/obsidian-deep-work-theme](https://github.com/nikbrunner/obsidian-deep-work-theme) | 32 | vault-bc134a431bb8 | delisted, repo gone | [view](themes/deep-work/screenshot.png) |
 | [deeper work](themes/deeper-work) | [lucas-fern/obsidian-deeper-work-theme](https://github.com/lucas-fern/obsidian-deeper-work-theme) | 10 | 1.1 | delisted | [view](themes/deeper-work/screenshot.png) |
