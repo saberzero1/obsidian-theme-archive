@@ -275,7 +275,7 @@
 | [Catppuccin](themes/catppuccin) | [catppuccin/obsidian](https://github.com/catppuccin/obsidian) | 87 | 1.0.0 | listed | [view](themes/catppuccin/screenshot.png) |
 | [Catppuccin Native](themes/catppuccin-native) | [bilibilijojo/catppuccin-native](https://github.com/bilibilijojo/catppuccin-native) | 2 | 0.3.1 | listed | [view](themes/catppuccin-native/screenshot.png) |
 | [Catthode](themes/catthode) | [catthode/obsidian](https://github.com/catthode/obsidian) | 1 | 1.0.0 | listed | [view](themes/catthode/screenshot.png) |
-| [Cedar Ember](themes/cedar-ember) | [glowyghost/obsidian-cedar-ember](https://github.com/glowyghost/obsidian-cedar-ember) | 1 | 1.0.0 | listed | [view](themes/cedar-ember/screenshot.webp) |
+| [Cedar Ember](themes/cedar-ember) | [glowyghost/obsidian-cedar-ember](https://github.com/glowyghost/obsidian-cedar-ember) | 1 | 1.0.0 | listed | [view](themes/cedar-ember/screenshot.png) |
 | [Celestial Abyss](themes/celestial-abyss) | [cosmicseafox/Celestial-Abyss](https://github.com/cosmicseafox/Celestial-Abyss) | 1 | 1.0.0 | listed | [view](themes/celestial-abyss/screenshot.png) |
 | [Celestial Night](themes/celestial-night) | [bluemoondragon07/Obsidian-Celestial-Night-Theme](https://github.com/bluemoondragon07/Obsidian-Celestial-Night-Theme) | 2 | 1.0.0 | listed | [view](themes/celestial-night/screenshot.png) |
 | [cendre](themes/cendre) | [aejkatappaja/cendre-obsidian](https://github.com/aejkatappaja/cendre-obsidian) | 18 | 1.18.0 | listed | [view](themes/cendre/screenshot.jpg) |
@@ -917,7 +917,7 @@
 | [Nota Limonada Light](themes/nota-limonada-light) | [crishood/nota-limonada-light](https://github.com/crishood/nota-limonada-light) | 5 | 3.0.1 | listed | [view](themes/nota-limonada-light/screenshot.png) |
 | [Notation](themes/notation) | [deathau/Notation-for-Obsidian](https://github.com/deathau/Notation-for-Obsidian) | 15 | 0.0.0 | listed | [view](themes/notation/screenshot.jpg) |
 | [Notation 2](themes/notation-2) | [bluemoondragon07/obsidian-notation-2](https://github.com/bluemoondragon07/obsidian-notation-2) | 8 | 0.0.16 | listed | [view](themes/notation-2/screenshot.png) |
-| [Notes Inspired](themes/notes-inspired) | [junaidanjum/obsidian-notes-inspired](https://github.com/junaidanjum/obsidian-notes-inspired) | 1 | 1.0.0 | listed | [view](themes/notes-inspired/screenshot.webp) |
+| [Notes Inspired](themes/notes-inspired) | [junaidanjum/obsidian-notes-inspired](https://github.com/junaidanjum/obsidian-notes-inspired) | 1 | 1.0.0 | listed | [view](themes/notes-inspired/screenshot.png) |
 | [Nothing](themes/nothing) | [dashedman/obsidian-nothing-theme](https://github.com/dashedman/obsidian-nothing-theme) | 1 | 1.0.0 | listed | [view](themes/nothing/screenshot.png) |
 | [Notion Style](themes/notion-style) | [chonnz/obsidian-notion-style](https://github.com/chonnz/obsidian-notion-style) | 1 | 1.1.0 | listed | [view](themes/notion-style/screenshot.png) |
 | [NotSwift](themes/notswift) | [davidjroos/obsidian-notswift](https://github.com/davidjroos/obsidian-notswift) | 16 | 1.2.2 | listed | [view](themes/notswift/screenshot.png) |
@@ -1034,7 +1034,7 @@
 | [Phosphor CRT](themes/phosphor-crt) | [jaminbrazil2/phosphor-crt](https://github.com/jaminbrazil2/phosphor-crt) | 1 | 1.0.0 | listed | [view](themes/phosphor-crt/screenshot.png) |
 | [Phosphor-Mono](themes/phosphor-mono) | [willn-dev/Phosphor-Mono](https://github.com/willn-dev/Phosphor-Mono) | 1 | 1.0.0 | listed | [view](themes/phosphor-mono/screenshot.png) |
 | [Phycat](themes/phycat) | [sumruler/obsidian-theme-phycat](https://github.com/sumruler/obsidian-theme-phycat) | 32 | 0.3.10 | listed | [view](themes/phycat/screenshot.png) |
-| [Pigment](themes/pigment) | [proseandpigment-app/pigment-obsidian](https://github.com/proseandpigment-app/pigment-obsidian) | 1 | 1.0.0 | listed | [view](themes/pigment/screenshot.webp) |
+| [Pigment](themes/pigment) | [proseandpigment-app/pigment-obsidian](https://github.com/proseandpigment-app/pigment-obsidian) | 1 | 1.0.0 | listed | [view](themes/pigment/screenshot.png) |
 | [Pine Forest Berry](themes/pine-forest-berry) | [nilahn/pine_forest_berry](https://github.com/nilahn/pine_forest_berry) | 6 | 0.0.0 | listed | [view](themes/pine-forest-berry/screenshot.png) |
 | [Rosé Pine](themes/pine-rose) | [sspaeti/obsidian_rose_pine](https://github.com/sspaeti/obsidian_rose_pine) | 4 | 3.0.1 | listed | [view](themes/pine-rose/screenshot.jpg) |
 | [Pink Muted Rose](themes/pink-muted-rose) | [50tech50style/pink-muted-rose-obsidian](https://github.com/50tech50style/pink-muted-rose-obsidian) | 1 | 1.0.0 | listed | [view](themes/pink-muted-rose/screenshot.png) |

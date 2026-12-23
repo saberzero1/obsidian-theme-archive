@@ -90,7 +90,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/notation-2"><img src="../themes/notation-2/screenshot.png" alt="Notation 2" width="100%" loading="lazy"></a><br><a href="../themes/notation-2"><b>Notation 2</b></a></td>
-<td width="33%" valign="top"><a href="../themes/notes-inspired"><img src="../themes/notes-inspired/screenshot.webp" alt="Notes Inspired" width="100%" loading="lazy"></a><br><a href="../themes/notes-inspired"><b>Notes Inspired</b></a></td>
+<td width="33%" valign="top"><a href="../themes/notes-inspired"><img src="../themes/notes-inspired/screenshot.png" alt="Notes Inspired" width="100%" loading="lazy"></a><br><a href="../themes/notes-inspired"><b>Notes Inspired</b></a></td>
 <td width="33%" valign="top"><a href="../themes/nothing"><img src="../themes/nothing/screenshot.png" alt="Nothing" width="100%" loading="lazy"></a><br><a href="../themes/nothing"><b>Nothing</b></a></td>
 </tr>
 <tr>

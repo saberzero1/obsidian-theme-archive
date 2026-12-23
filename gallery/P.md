@@ -56,7 +56,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/phosphor-mono"><img src="../themes/phosphor-mono/screenshot.png" alt="Phosphor-Mono" width="100%" loading="lazy"></a><br><a href="../themes/phosphor-mono"><b>Phosphor-Mono</b></a></td>
 <td width="33%" valign="top"><a href="../themes/phycat"><img src="../themes/phycat/screenshot.png" alt="Phycat" width="100%" loading="lazy"></a><br><a href="../themes/phycat"><b>Phycat</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pigment"><img src="../themes/pigment/screenshot.webp" alt="Pigment" width="100%" loading="lazy"></a><br><a href="../themes/pigment"><b>Pigment</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pigment"><img src="../themes/pigment/screenshot.png" alt="Pigment" width="100%" loading="lazy"></a><br><a href="../themes/pigment"><b>Pigment</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/pine-forest-berry"><img src="../themes/pine-forest-berry/screenshot.png" alt="Pine Forest Berry" width="100%" loading="lazy"></a><br><a href="../themes/pine-forest-berry"><b>Pine Forest Berry</b></a></td>

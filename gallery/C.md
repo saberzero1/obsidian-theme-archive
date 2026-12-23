@@ -39,7 +39,7 @@
 <td width="33%" valign="top"><a href="../themes/catthode"><img src="../themes/catthode/screenshot.png" alt="Catthode" width="100%" loading="lazy"></a><br><a href="../themes/catthode"><b>Catthode</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cedar-ember"><img src="../themes/cedar-ember/screenshot.webp" alt="Cedar Ember" width="100%" loading="lazy"></a><br><a href="../themes/cedar-ember"><b>Cedar Ember</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cedar-ember"><img src="../themes/cedar-ember/screenshot.png" alt="Cedar Ember" width="100%" loading="lazy"></a><br><a href="../themes/cedar-ember"><b>Cedar Ember</b></a></td>
 <td width="33%" valign="top"><a href="../themes/celestial-abyss"><img src="../themes/celestial-abyss/screenshot.png" alt="Celestial Abyss" width="100%" loading="lazy"></a><br><a href="../themes/celestial-abyss"><b>Celestial Abyss</b></a></td>
 <td width="33%" valign="top"><a href="../themes/celestial-night"><img src="../themes/celestial-night/screenshot.png" alt="Celestial Night" width="100%" loading="lazy"></a><br><a href="../themes/celestial-night"><b>Celestial Night</b></a></td>
 </tr>
