@@ -1,0 +1,1729 @@
+/* ==========================================================================
+   BLUEPRINT
+   An engineering drawing for Obsidian.
+   Blueprint navy, a thin cyan grid, technical monospace, outlined callouts,
+   numbered sections and tables drawn like schedules on a sheet.
+
+   Author: Kaveesha
+   Licence: MIT
+
+   Structure
+     01. Palette
+     02. Colour schemes
+     03. Sheets (paper variants)
+     04. Typography
+     05. Layout & the drawing grid
+     06. Title & title block
+     07. Headings
+     08. Section numbering
+     09. Links
+     10. Emphasis & highlights
+     11. Blockquotes
+     12. Callouts
+     13. Code
+     14. Tables
+     15. Lists & checkboxes
+     16. Rules, embeds & images
+     17. Navigation & sidebars
+     18. Tabs & window frame
+     19. Inputs, buttons, menus & modals
+     20. Status bar & scrollbars
+     21. Graph view
+     22. Canvas
+     23. Search
+     24. Tags
+     25. Empty tab
+     26. Drafting callouts
+     27. Community plugins
+     28. Mobile
+     29. Print
+
+   Every colour comes from the palette in section 01. The block below is
+   read by the Style Settings plugin; without it the theme runs on its
+   defaults.
+   ========================================================================== */
+
+/* @settings
+
+name: Blueprint
+id: blueprint
+settings:
+
+  -
+    id: bp-info
+    title: About
+    type: info-text
+    markdown: true
+    description: "Headings are numbered as you write them: `01 / SYSTEM ARCHITECTURE`, then `01.1 / INTERFACES`. The numbers are drawn by the theme, not written into your notes, so turning the theme off leaves your files untouched."
+
+  -
+    id: bp-heading-sheet
+    title: Sheet
+    type: heading
+    level: 1
+    collapsed: false
+
+  -
+    id: bp-sheet
+    title: Dark sheet
+    description: "The paper the dark scheme is drawn on."
+    type: class-select
+    allowEmpty: false
+    default: bp-sheet-blueprint
+    options:
+      -
+        label: Blueprint — navy with a cyan grid
+        value: bp-sheet-blueprint
+      -
+        label: Cyanotype — the classic Prussian blue print
+        value: bp-sheet-cyanotype
+      -
+        label: CAD — near-black workstation with cyan lines
+        value: bp-sheet-cad
+
+  -
+    id: bp-no-grid
+    title: Hide the grid
+    type: class-toggle
+    default: false
+
+  -
+    id: bp-grid-cell
+    title: Grid cell size
+    description: "Spacing of the minor grid lines. Major lines fall every fifth cell."
+    type: variable-number-slider
+    default: 20
+    min: 10
+    max: 40
+    step: 2
+    format: px
+
+  -
+    id: bp-heading-numbers
+    title: Section numbering
+    type: heading
+    level: 1
+    collapsed: false
+
+  -
+    id: bp-number-mode
+    title: Number headings
+    type: class-select
+    allowEmpty: false
+    default: bp-number-h2
+    options:
+      -
+        label: From H2 — the title is the drawing, H2s are its sections
+        value: bp-number-h2
+      -
+        label: From H1 — for notes that use H1 for sections
+        value: bp-number-h1
+      -
+        label: Off
+        value: bp-number-off
+
+  -
+    id: bp-number-editing
+    title: Number headings while editing
+    description: "Shows the numbers in Live Preview too. The editor only draws the lines on screen, so in a long note the numbers can start again from the top of the window. Reading view always counts the whole note."
+    type: class-toggle
+    default: false
+
+  -
+    id: bp-heading-type
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: bp-all-mono
+    title: Monospace everything
+    description: "Sets note text in the monospace face too, for a full drafting-terminal look."
+    type: class-toggle
+    default: false
+
+  -
+    id: bp-font-text
+    title: Reading font
+    type: variable-text
+    default: "IBM Plex Sans, Inter, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+
+  -
+    id: bp-font-ui
+    title: Interface font
+    type: variable-text
+    default: "IBM Plex Sans, Inter, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+
+  -
+    id: bp-font-mono
+    title: Technical font
+    description: "The monospace face used for headings, labels, tables and code."
+    type: variable-text
+    default: "JetBrains Mono, IBM Plex Mono, Cascadia Mono, SF Mono, Consolas, monospace"
+
+  -
+    id: bp-no-title-block
+    title: Plain properties
+    description: "By default the properties are ruled like a drawing's title block. Turn this on for Obsidian's plain rows."
+    type: class-toggle
+    default: false
+
+  -
+    id: file-line-width
+    title: Readable line width
+    type: variable-text
+    default: 46rem
+
+  -
+    id: bp-heading-graph
+    title: Graph view
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: bp-graph-threads
+    title: Link weight
+    description: "How strongly the links between notes are drawn in the graph."
+    type: variable-number-slider
+    default: 0.32
+    min: 0.1
+    max: 1
+    step: 0.05
+
+  -
+    id: bp-graph-plain
+    title: No sheet border
+    description: "Removes the border and title block from the graph."
+    type: class-toggle
+    default: false
+
+  -
+    id: bp-graph-title
+    title: Drawing title
+    description: "The title printed in the graph's title block."
+    type: variable-text
+    default: "NOTE NETWORK"
+    quotes: true
+
+*/
+
+
+/* ==========================================================================
+   01. PALETTE
+   Names keep their meaning in both schemes: --bp-sheet is always the
+   drawing surface, --bp-chalk always the lines drawn on it. Dark mode is
+   a blueprint; light mode is a whiteprint, blue ink on white stock.
+   ========================================================================== */
+
+.theme-dark {
+  /* The sheet, from the drawing table up to raised panels */
+  --bp-table:     #081a2e;  /* frame, title bar, ribbon */
+  --bp-drawer:    #0b2038;  /* sidebars */
+  --bp-sheet:     #0e2744;  /* drawing surface */
+  --bp-well:      #0b223d;  /* recessed: code, inputs */
+  --bp-panel:     #12304f;  /* raised: menus, modals */
+  --bp-panel-hi:  #183a5e;
+  --bp-line:      #23476f;  /* hairlines */
+  --bp-line-hi:   #326090;
+
+  /* Drawn lines and lettering */
+  --bp-chalk:       #e4eefa;  /* primary text */
+  --bp-chalk-dim:   #a2bbd8;
+  --bp-chalk-faint: #6c8bb0;
+
+  /* Inks */
+  --bp-cyan:        #5cd6ea;  /* the drafting line, the accent */
+  --bp-cyan-bright: #9ae9f5;
+  --bp-cyan-deep:   #2d86a1;
+  --bp-white:       #ffffff;  /* the heaviest line weight */
+  --bp-amber:       #f2c26b;  /* annotations */
+  --bp-red:         #ff8484;  /* redline corrections */
+  --bp-green:       #72e0a6;  /* approved */
+  --bp-violet:      #a99cf0;
+  --bp-orange:      #f4a06a;
+
+  --bp-cyan-rgb:   92, 214, 234;
+  --bp-white-rgb:  228, 238, 250;
+  --bp-amber-rgb:  242, 194, 107;
+  --bp-red-rgb:    255, 132, 132;
+  --bp-green-rgb:  114, 224, 166;
+  --bp-violet-rgb: 169, 156, 240;
+  --bp-orange-rgb: 244, 160, 106;
+  --bp-grey-rgb:   162, 187, 216;
+
+  /* The grid is drawn in the drafting cyan, very faint */
+  --bp-grid-minor: color-mix(in srgb, var(--bp-cyan) 7%, transparent);
+  --bp-grid-major: color-mix(in srgb, var(--bp-cyan) 14%, transparent);
+
+  --bp-shadow: #030b16;
+}
+
+.theme-light {
+  /* Whiteprint: bright stock with the faintest blue cast */
+  --bp-table:     #dbe4ef;
+  --bp-drawer:    #e7eef6;
+  --bp-sheet:     #f7f9fc;
+  --bp-well:      #eef3f9;
+  --bp-panel:     #edf2f8;
+  --bp-panel-hi:  #e1e9f3;
+  --bp-line:      #cbd8e8;
+  --bp-line-hi:   #9fb5d0;
+
+  /* Prussian-blue ink */
+  --bp-chalk:       #0f2a4d;
+  --bp-chalk-dim:   #3f5a7e;
+  --bp-chalk-faint: #7389a6;
+
+  --bp-cyan:        #0f6e8c;
+  --bp-cyan-bright: #0a5873;
+  --bp-cyan-deep:   #6fb1c6;
+  --bp-white:       #0a1f3b;
+  --bp-amber:       #94610a;
+  --bp-red:         #c22f3a;
+  --bp-green:       #18804f;
+  --bp-violet:      #5b49b0;
+  --bp-orange:      #b0541b;
+
+  --bp-cyan-rgb:   15, 110, 140;
+  --bp-white-rgb:  15, 42, 77;
+  --bp-amber-rgb:  148, 97, 10;
+  --bp-red-rgb:    194, 47, 58;
+  --bp-green-rgb:  24, 128, 79;
+  --bp-violet-rgb: 91, 73, 176;
+  --bp-orange-rgb: 176, 84, 27;
+  --bp-grey-rgb:   63, 90, 126;
+
+  --bp-grid-minor: color-mix(in srgb, var(--bp-cyan) 7%, transparent);
+  --bp-grid-major: color-mix(in srgb, var(--bp-cyan) 13%, transparent);
+
+  --bp-shadow: #3c5274;
+}
+
+
+/* ==========================================================================
+   02. COLOUR SCHEMES
+   ========================================================================== */
+
+body {
+  --bp-grid-cell: 20px;
+}
+
+.theme-dark,
+.theme-light {
+  --bp-accent: var(--bp-cyan);
+  --bp-accent-bright: var(--bp-cyan-bright);
+  --bp-accent-deep: var(--bp-cyan-deep);
+  --bp-tint: color-mix(in srgb, var(--bp-accent) 9%, transparent);
+  --bp-tint-strong: color-mix(in srgb, var(--bp-accent) 16%, transparent);
+
+  /* Registration crosses, as a background layer list, for the corners of
+     tables, images and the title block. */
+  --bp-crosses:
+    linear-gradient(var(--bp-accent), var(--bp-accent)) left 0 top 4px / 9px 1px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) left 4px top 0 / 1px 9px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) right 0 top 4px / 9px 1px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) right 4px top 0 / 1px 9px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) left 0 bottom 4px / 9px 1px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) left 4px bottom 0 / 1px 9px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) right 0 bottom 4px / 9px 1px no-repeat,
+    linear-gradient(var(--bp-accent), var(--bp-accent)) right 4px bottom 0 / 1px 9px no-repeat;
+
+  /* --- Base ramp ------------------------------------------------------- */
+  --color-base-00:  var(--bp-sheet);
+  --color-base-05:  var(--bp-well);
+  --color-base-10:  var(--bp-panel);
+  --color-base-20:  var(--bp-panel-hi);
+  --color-base-25:  var(--bp-line);
+  --color-base-30:  var(--bp-line-hi);
+  --color-base-50:  var(--bp-chalk-faint);
+  --color-base-60:  var(--bp-chalk-dim);
+  --color-base-100: var(--bp-chalk);
+
+  /* --- Extended colours ------------------------------------------------ */
+  --color-red:    var(--bp-red);
+  --color-orange: var(--bp-orange);
+  --color-yellow: var(--bp-amber);
+  --color-green:  var(--bp-green);
+  --color-cyan:   var(--bp-cyan);
+  --color-blue:   var(--bp-cyan-deep);
+  --color-purple: var(--bp-violet);
+  --color-pink:   var(--bp-violet);
+
+  --color-red-rgb:    var(--bp-red-rgb);
+  --color-orange-rgb: var(--bp-orange-rgb);
+  --color-yellow-rgb: var(--bp-amber-rgb);
+  --color-green-rgb:  var(--bp-green-rgb);
+  --color-cyan-rgb:   var(--bp-cyan-rgb);
+  --color-blue-rgb:   var(--bp-cyan-rgb);
+  --color-purple-rgb: var(--bp-violet-rgb);
+  --color-pink-rgb:   var(--bp-violet-rgb);
+
+  --color-accent:   var(--bp-accent);
+  --color-accent-1: var(--bp-accent-bright);
+  --color-accent-2: var(--bp-accent-bright);
+
+  /* --- Surfaces -------------------------------------------------------- */
+  --background-primary:       var(--bp-sheet);
+  --background-primary-alt:   var(--bp-well);
+  --background-secondary:     var(--bp-drawer);
+  --background-secondary-alt: var(--bp-panel);
+
+  --background-modifier-hover:        color-mix(in srgb, var(--bp-accent) 7%, transparent);
+  --background-modifier-active-hover: var(--bp-tint-strong);
+  --background-modifier-border:       var(--bp-line);
+  --background-modifier-border-hover: var(--bp-line-hi);
+  --background-modifier-border-focus: var(--bp-accent);
+  --background-modifier-form-field:   var(--bp-well);
+  --background-modifier-message:      var(--bp-panel);
+  --background-modifier-error:        color-mix(in srgb, var(--bp-red) 22%, var(--bp-sheet));
+  --background-modifier-error-hover:  color-mix(in srgb, var(--bp-red) 30%, var(--bp-sheet));
+  --background-modifier-success:      color-mix(in srgb, var(--bp-green) 22%, var(--bp-sheet));
+  --background-modifier-cover:        color-mix(in srgb, var(--bp-table) 72%, transparent);
+
+  --interactive-normal:       var(--bp-panel);
+  --interactive-hover:        var(--bp-panel-hi);
+  --interactive-accent:       var(--bp-accent-deep);
+  --interactive-accent-hover: var(--bp-accent);
+
+  /* --- Text ------------------------------------------------------------ */
+  --text-normal: var(--bp-chalk);
+  --text-muted:  var(--bp-chalk-dim);
+  --text-faint:  var(--bp-chalk-faint);
+
+  --text-accent:       var(--bp-accent);
+  --text-accent-hover: var(--bp-accent-bright);
+
+  --text-error:   var(--bp-red);
+  --text-success: var(--bp-green);
+  --text-warning: var(--bp-amber);
+
+  --text-selection:           color-mix(in srgb, var(--bp-accent) 26%, transparent);
+  --text-highlight-bg:        color-mix(in srgb, var(--bp-amber) 26%, transparent);
+  --text-highlight-bg-active: color-mix(in srgb, var(--bp-amber) 42%, transparent);
+
+  --caret-color: var(--bp-accent-bright);
+
+  --icon-color:         var(--bp-chalk-faint);
+  --icon-color-hover:   var(--bp-chalk-dim);
+  --icon-color-active:  var(--bp-accent);
+  --icon-color-focused: var(--bp-chalk);
+
+  --mono-0:   #000000;
+  --mono-100: #ffffff;
+}
+
+.theme-dark {
+  --accent-h: 189;
+  --accent-s: 76%;
+  --accent-l: 64%;
+
+  --color-base-35: #3b6a9c;
+  --color-base-40: #4a78a8;
+  --color-base-70: #c5d6ea;
+
+  --text-on-accent:          var(--bp-table);
+  --text-on-accent-inverted: var(--bp-chalk);
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--bp-shadow) 55%, transparent);
+  --shadow-l: 0 12px 30px color-mix(in srgb, var(--bp-shadow) 65%, transparent),
+              0 0 0 1px var(--bp-line-hi);
+}
+
+.theme-light {
+  --accent-h: 194;
+  --accent-s: 81%;
+  --accent-l: 30%;
+
+  --color-base-35: #93aac6;
+  --color-base-40: #7d95b4;
+  --color-base-70: #233f63;
+
+  --text-on-accent:          #ffffff;
+  --text-on-accent-inverted: var(--bp-chalk);
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--bp-shadow) 15%, transparent);
+  --shadow-l: 0 12px 28px color-mix(in srgb, var(--bp-shadow) 18%, transparent),
+              0 0 0 1px var(--bp-line-hi);
+}
+
+
+/* ==========================================================================
+   03. SHEETS
+   Dark-scheme paper variants, chosen in Style Settings. Blueprint is the
+   default and needs nothing here. Each replaces only the ground colours,
+   so every rule downstream follows.
+   ========================================================================== */
+
+.theme-dark.bp-sheet-cyanotype {
+  --bp-table:    #0c2a52;
+  --bp-drawer:   #10325e;
+  --bp-sheet:    #143b6b;
+  --bp-well:     #11355f;
+  --bp-panel:    #19457a;
+  --bp-panel-hi: #1f5089;
+  --bp-line:     #2c5d94;
+  --bp-line-hi:  #3d72ad;
+  --bp-chalk-faint: #7ea0c8;
+
+  /* A cyanotype's lines are white, not cyan */
+  --bp-cyan:        #d9ecff;
+  --bp-cyan-bright: #ffffff;
+  --bp-cyan-deep:   #7fa9d6;
+  --bp-cyan-rgb:    217, 236, 255;
+  --bp-grid-minor:  color-mix(in srgb, #ffffff 7%, transparent);
+  --bp-grid-major:  color-mix(in srgb, #ffffff 13%, transparent);
+
+  --accent-h: 210;
+  --accent-s: 100%;
+  --accent-l: 93%;
+}
+
+.theme-dark.bp-sheet-cad {
+  --bp-table:    #070a0e;
+  --bp-drawer:   #0a0e13;
+  --bp-sheet:    #0d1218;
+  --bp-well:     #0a0f14;
+  --bp-panel:    #121a22;
+  --bp-panel-hi: #18222d;
+  --bp-line:     #1d2a37;
+  --bp-line-hi:  #2a3c4e;
+  --bp-chalk:       #dceaf2;
+  --bp-chalk-dim:   #94aab9;
+  --bp-chalk-faint: #5e7385;
+
+  --bp-cyan:        #2fe0f0;
+  --bp-cyan-bright: #8ff3fb;
+  --bp-cyan-deep:   #157f8c;
+  --bp-cyan-rgb:    47, 224, 240;
+  --bp-grid-minor:  color-mix(in srgb, #2fe0f0 6%, transparent);
+  --bp-grid-major:  color-mix(in srgb, #2fe0f0 12%, transparent);
+}
+
+
+/* ==========================================================================
+   04. TYPOGRAPHY
+   Technical monospace for every heading, label and number; a plain
+   engineering sans to read in. Nothing is fetched.
+   ========================================================================== */
+
+body {
+  --bp-font-text: "IBM Plex Sans", "Inter", "Segoe UI Variable Text", "Segoe UI",
+                  system-ui, sans-serif;
+  --bp-font-ui:   "IBM Plex Sans", "Inter", "Segoe UI Variable Text", "Segoe UI",
+                  system-ui, sans-serif;
+  --bp-font-mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", "SF Mono",
+                  Consolas, monospace;
+
+  --font-text-theme:      var(--bp-font-text);
+  --font-interface-theme: var(--bp-font-ui);
+  --font-monospace-theme: var(--bp-font-mono);
+
+  /* The lettering used for every label on the sheet */
+  --bp-label-size: 0.7rem;
+  --bp-label-tracking: 0.12em;
+
+  --line-height-normal: 1.65;
+  --line-height-tight:  1.3;
+
+  --bold-weight: 640;
+  --p-spacing: 1rem;
+  --heading-spacing: 2.4rem;
+}
+
+body.bp-all-mono {
+  --font-text-theme: var(--bp-font-mono);
+  --line-height-normal: 1.6;
+}
+
+.theme-dark,
+.theme-light {
+  --bold-color:   var(--bp-white);
+  --italic-color: var(--bp-chalk);
+  --heading-formatting: var(--bp-line-hi);
+}
+
+.markdown-rendered table,
+.markdown-rendered code,
+.status-bar {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+
+/* ==========================================================================
+   05. LAYOUT & THE DRAWING GRID
+   Fine cyan grid with a heavier line every fifth cell, fixed to the pane
+   like the printed grid of a drafting sheet.
+   ========================================================================== */
+
+body {
+  --file-line-width: 46rem;
+  --file-margins: 2.4rem 2.6rem 6rem;
+  --file-header-font: var(--bp-font-mono);
+  --file-header-font-size: var(--bp-label-size);
+  --file-header-font-weight: 500;
+
+  --radius-s: 0;
+  --radius-m: 2px;
+  --radius-l: 3px;
+  --radius-xl: 4px;
+
+  --divider-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --divider-color: var(--bp-line);
+  --divider-color-hover: var(--bp-accent);
+}
+
+.workspace-leaf-content[data-type="markdown"] > .view-content,
+.workspace-leaf-content[data-type="graph"] > .view-content,
+.workspace-leaf-content[data-type="localgraph"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-minor) 1px, transparent 1px);
+  background-size:
+    calc(var(--bp-grid-cell) * 5) calc(var(--bp-grid-cell) * 5),
+    calc(var(--bp-grid-cell) * 5) calc(var(--bp-grid-cell) * 5),
+    var(--bp-grid-cell) var(--bp-grid-cell),
+    var(--bp-grid-cell) var(--bp-grid-cell);
+  background-position: -1px -1px;
+}
+
+body.bp-no-grid .workspace-leaf-content:is([data-type="markdown"], [data-type="graph"], [data-type="localgraph"]) > .view-content {
+  background-image: none;
+}
+
+.view-header-title,
+.view-header-breadcrumb {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   06. TITLE & TITLE BLOCK
+   The note's title is lettered like a drawing title over a double rule.
+   Its properties are ruled into cells, like the title block in the corner
+   of a sheet: PROJECT, REV, DRAWN, DATE.
+   ========================================================================== */
+
+body {
+  --inline-title-font: var(--bp-font-mono);
+  --inline-title-size: 1.9em;
+  --inline-title-weight: 600;
+  --inline-title-line-height: 1.2;
+  --inline-title-margin-bottom: 0.9em;
+
+  --metadata-label-font: var(--bp-font-mono);
+  --metadata-label-font-size: var(--bp-label-size);
+  --metadata-label-font-weight: 500;
+  --metadata-input-font: var(--bp-font-mono);
+  --metadata-input-font-size: 0.8rem;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 0;
+}
+
+.theme-dark,
+.theme-light {
+  --inline-title-color: var(--bp-white);
+  --metadata-background: color-mix(in srgb, var(--bp-sheet) 85%, transparent);
+  --metadata-border-color: var(--bp-line-hi);
+  --metadata-divider-color: var(--bp-line);
+  --metadata-label-text-color: var(--bp-chalk-faint);
+  --metadata-label-text-color-hover: var(--bp-accent);
+  --metadata-input-text-color: var(--bp-chalk);
+  --metadata-property-background-hover: var(--bp-tint);
+}
+
+.inline-title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-block-end: 0.35em;
+  background:
+    linear-gradient(var(--bp-accent), var(--bp-accent)) left bottom 3px / 100% 1px no-repeat,
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)) left bottom / 100% 1px no-repeat;
+}
+
+.metadata-properties-title {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.metadata-property-key-input {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Title block: the key column gets a ruled edge, every row a ruled foot. */
+body:not(.bp-no-title-block) .metadata-container {
+  padding: 0.4rem 0.6rem;
+  background-image: var(--bp-crosses);
+}
+
+body:not(.bp-no-title-block) .metadata-property {
+  border-block-end: 1px solid var(--bp-line);
+}
+
+body:not(.bp-no-title-block) .metadata-property:last-child {
+  border-block-end: none;
+}
+
+body:not(.bp-no-title-block) .metadata-property-key {
+  border-inline-end: 1px solid var(--bp-line);
+  border-block-end: none;
+}
+
+
+/* ==========================================================================
+   07. HEADINGS
+   Everything above body text is lettered in the technical face. The large
+   levels are white, the heaviest line weight; the small ones are labels.
+   ========================================================================== */
+
+body {
+  --h1-font: var(--bp-font-mono);
+  --h2-font: var(--bp-font-mono);
+  --h3-font: var(--bp-font-mono);
+  --h4-font: var(--bp-font-mono);
+  --h5-font: var(--bp-font-mono);
+  --h6-font: var(--bp-font-mono);
+
+  --h1-size: 1.55em;
+  --h2-size: 1.3em;
+  --h3-size: 1.1em;
+  --h4-size: 0.95em;
+  --h5-size: 0.8em;
+  --h6-size: 0.72em;
+
+  --h1-weight: 650;
+  --h2-weight: 620;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 500;
+
+  --h1-letter-spacing: 0.03em;
+  --h2-letter-spacing: 0.04em;
+  --h3-letter-spacing: 0.04em;
+  --h4-letter-spacing: 0.08em;
+  --h5-letter-spacing: var(--bp-label-tracking);
+  --h6-letter-spacing: 0.16em;
+}
+
+.theme-dark,
+.theme-light {
+  --h1-color: var(--bp-white);
+  --h2-color: var(--bp-white);
+  --h3-color: var(--bp-accent);
+  --h4-color: var(--bp-chalk);
+  --h5-color: var(--bp-chalk-dim);
+  --h6-color: var(--bp-chalk-faint);
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+  .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  text-transform: uppercase;
+}
+
+/* H1 and H2 sit on a full-width rule, like a section cut across the sheet. */
+.markdown-rendered :is(h1, h2),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2) {
+  padding-block-end: 0.3em;
+  background: linear-gradient(var(--bp-line-hi), var(--bp-line-hi)) left bottom / 100% 1px no-repeat;
+}
+
+
+/* ==========================================================================
+   08. SECTION NUMBERING
+   The signature. Headings are numbered as they appear, drawn by CSS
+   counters, so nothing is written into the note:
+
+     01 / SYSTEM ARCHITECTURE
+     01.1 / INTERFACES
+     01.1.1 / POWER BUS
+
+   Counters run in document order. counter-set (not counter-reset) restarts
+   the sub-levels, because each heading sits in its own block and a reset
+   there would only reach that block.
+   ========================================================================== */
+
+body {
+  --bp-number-color: var(--bp-accent);
+}
+
+.markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-content {
+  counter-reset: bp-a bp-b bp-c;
+}
+
+/* --- From H2 (default) ---------------------------------------------------- */
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h2 {
+  counter-increment: bp-a;
+  counter-set: bp-b 0 bp-c 0;
+}
+
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h3 {
+  counter-increment: bp-b;
+  counter-set: bp-c 0;
+}
+
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h4 {
+  counter-increment: bp-c;
+}
+
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h2::before {
+  content: counter(bp-a, decimal-leading-zero) " / ";
+}
+
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h3::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) " / ";
+}
+
+body:not(.bp-number-h1):not(.bp-number-off) .markdown-preview-sizer h4::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) "." counter(bp-c) " / ";
+}
+
+/* --- From H1 -------------------------------------------------------------- */
+body.bp-number-h1 .markdown-preview-sizer h1 {
+  counter-increment: bp-a;
+  counter-set: bp-b 0 bp-c 0;
+}
+
+body.bp-number-h1 .markdown-preview-sizer h2 {
+  counter-increment: bp-b;
+  counter-set: bp-c 0;
+}
+
+body.bp-number-h1 .markdown-preview-sizer h3 {
+  counter-increment: bp-c;
+}
+
+body.bp-number-h1 .markdown-preview-sizer h1::before {
+  content: counter(bp-a, decimal-leading-zero) " / ";
+}
+
+body.bp-number-h1 .markdown-preview-sizer h2::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) " / ";
+}
+
+body.bp-number-h1 .markdown-preview-sizer h3::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) "." counter(bp-c) " / ";
+}
+
+/* --- While editing, if asked for ------------------------------------------ */
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-2 {
+  counter-increment: bp-a;
+  counter-set: bp-b 0 bp-c 0;
+}
+
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-3 {
+  counter-increment: bp-b;
+  counter-set: bp-c 0;
+}
+
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-4 {
+  counter-increment: bp-c;
+}
+
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-2::before {
+  content: counter(bp-a, decimal-leading-zero) " / ";
+}
+
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-3::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) " / ";
+}
+
+body.bp-number-editing:not(.bp-number-h1):not(.bp-number-off) .cm-content .HyperMD-header-4::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) "." counter(bp-c) " / ";
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-1 {
+  counter-increment: bp-a;
+  counter-set: bp-b 0 bp-c 0;
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-2 {
+  counter-increment: bp-b;
+  counter-set: bp-c 0;
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-3 {
+  counter-increment: bp-c;
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-1::before {
+  content: counter(bp-a, decimal-leading-zero) " / ";
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-2::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) " / ";
+}
+
+body.bp-number-editing.bp-number-h1 .cm-content .HyperMD-header-3::before {
+  content: counter(bp-a, decimal-leading-zero) "." counter(bp-b) "." counter(bp-c) " / ";
+}
+
+/* --- How a number is lettered ---------------------------------------------- */
+.markdown-preview-sizer :is(h1, h2, h3, h4)::before,
+.cm-content :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4)::before {
+  color: var(--bp-number-color);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+
+/* ==========================================================================
+   09. LINKS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --link-color: var(--bp-accent);
+  --link-color-hover: var(--bp-accent-bright);
+  --link-external-color: var(--bp-accent);
+  --link-external-color-hover: var(--bp-accent-bright);
+  --link-unresolved-color: var(--bp-chalk-dim);
+  --link-unresolved-decoration-color: var(--bp-line-hi);
+}
+
+body {
+  --link-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-opacity: 1;
+}
+
+.markdown-rendered a,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url {
+  text-underline-offset: 0.2em;
+}
+
+
+/* ==========================================================================
+   10. EMPHASIS & HIGHLIGHTS
+   Highlights are amber, like annotations pencilled onto a print.
+   ========================================================================== */
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: var(--bp-chalk);
+  background-color: var(--text-highlight-bg);
+  border-radius: 0;
+}
+
+
+/* ==========================================================================
+   11. BLOCKQUOTES
+   A drawing note: a dashed leader on the left.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --blockquote-border-color: var(--bp-accent-deep);
+  --blockquote-color: var(--bp-chalk-dim);
+  --blockquote-background-color: transparent;
+}
+
+body {
+  --blockquote-border-thickness: 1px;
+  --blockquote-font-style: normal;
+}
+
+.markdown-rendered blockquote {
+  border-inline-start-style: dashed;
+}
+
+
+/* ==========================================================================
+   12. CALLOUTS
+   Outlined, not filled: a box drawn around a note on the sheet, its title
+   lettered in caps above a dashed rule.
+   ========================================================================== */
+
+body {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.75;
+  --callout-radius: 0;
+  --callout-padding: 0.75rem 1rem;
+  --callout-title-weight: 600;
+  --callout-title-size: 0.76rem;
+  --callout-blend-mode: normal;
+}
+
+.theme-dark,
+.theme-light {
+  --callout-default:   var(--bp-cyan-rgb);
+  --callout-info:      var(--bp-cyan-rgb);
+  --callout-summary:   var(--bp-cyan-rgb);
+  --callout-todo:      var(--bp-cyan-rgb);
+  --callout-important: var(--bp-violet-rgb);
+  --callout-tip:       var(--bp-green-rgb);
+  --callout-success:   var(--bp-green-rgb);
+  --callout-question:  var(--bp-amber-rgb);
+  --callout-warning:   var(--bp-orange-rgb);
+  --callout-fail:      var(--bp-red-rgb);
+  --callout-error:     var(--bp-red-rgb);
+  --callout-bug:       var(--bp-red-rgb);
+  --callout-example:   var(--bp-violet-rgb);
+  --callout-quote:     var(--bp-grey-rgb);
+}
+
+.callout {
+  background-color: rgba(var(--callout-color), 0.03);
+}
+
+.callout-title {
+  font-family: var(--bp-font-mono);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+  align-items: center;
+  padding-block-end: 0.5em;
+  border-block-end: 1px dashed rgba(var(--callout-color), 0.4);
+}
+
+.callout.is-collapsed .callout-title {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+.callout-content {
+  color: var(--bp-chalk);
+  padding-block-start: 0.2em;
+}
+
+
+/* ==========================================================================
+   13. CODE
+   ========================================================================== */
+
+body {
+  --code-size: 0.86em;
+  --code-radius: 0;
+  --code-border-width: 1px;
+  --code-inline-radius: 0;
+  --code-padding-x: 1.1rem;
+  --code-padding-y: 0.9rem;
+}
+
+.theme-dark,
+.theme-light {
+  --code-background: var(--bp-well);
+  --code-border-color: var(--bp-line-hi);
+  --code-normal: var(--bp-chalk);
+  --code-comment: var(--bp-chalk-faint);
+  --code-function: var(--bp-cyan);
+  --code-keyword: var(--bp-violet);
+  --code-important: var(--bp-red);
+  --code-operator: var(--bp-chalk-dim);
+  --code-property: var(--bp-cyan-bright);
+  --code-punctuation: var(--bp-chalk-faint);
+  --code-string: var(--bp-green);
+  --code-tag: var(--bp-orange);
+  --code-value: var(--bp-amber);
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  color: var(--bp-accent-bright);
+  background-color: var(--bp-well);
+  box-shadow: inset 0 0 0 1px var(--bp-line);
+}
+
+
+/* ==========================================================================
+   14. TABLES
+   Drawn like a schedule on a sheet: a full grid of hairlines inside a
+   heavier frame, a lettered header row over a double rule, and
+   registration crosses at the corners.
+   ========================================================================== */
+
+body {
+  --table-header-font: var(--bp-font-mono);
+  --table-header-size: var(--bp-label-size);
+  --table-header-weight: 600;
+  --table-text-size: 0.9em;
+  --table-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --table-border-color: var(--bp-line);
+  --table-header-color: var(--bp-accent);
+  --table-header-background: var(--bp-tint);
+  --table-header-background-hover: var(--bp-tint-strong);
+  --table-header-border-color: var(--bp-line-hi);
+  --table-row-alt-background: transparent;
+  --table-row-background-hover: var(--bp-tint);
+  --table-text-color: var(--bp-chalk);
+  --table-selection: var(--bp-tint-strong);
+  --table-selection-border-color: var(--bp-accent);
+}
+
+.markdown-rendered table {
+  padding: 8px;
+  background: var(--bp-crosses);
+}
+
+.markdown-rendered th {
+  text-transform: uppercase;
+  letter-spacing: var(--bp-label-tracking);
+  border-block-end: 3px double var(--bp-accent-deep);
+}
+
+.markdown-rendered td {
+  font-family: var(--bp-font-mono);
+  font-size: 0.86em;
+}
+
+.markdown-rendered thead tr > :first-child,
+.markdown-rendered tbody tr > :first-child {
+  border-inline-start-color: var(--bp-line-hi);
+}
+
+.markdown-rendered thead tr > :last-child,
+.markdown-rendered tbody tr > :last-child {
+  border-inline-end-color: var(--bp-line-hi);
+}
+
+
+/* ==========================================================================
+   15. LISTS & CHECKBOXES
+   Bullets are small outlined squares; checkboxes are drawn boxes.
+   ========================================================================== */
+
+body {
+  --list-bullet-size: 0.38em;
+  --list-bullet-radius: 0;
+  --checkbox-radius: 0;
+}
+
+.theme-dark,
+.theme-light {
+  --list-marker-color: var(--bp-accent);
+  --list-marker-color-hover: var(--bp-accent-bright);
+  --list-marker-color-collapsed: var(--bp-amber);
+  --list-bullet-border: 1px solid var(--bp-accent);
+  --checkbox-color: var(--bp-accent);
+  --checkbox-color-hover: var(--bp-accent-bright);
+  --checkbox-border-color: var(--bp-chalk-faint);
+  --checkbox-border-color-hover: var(--bp-accent);
+  --checkbox-marker-color: var(--bp-table);
+  --checklist-done-color: var(--bp-chalk-faint);
+  --indentation-guide-color: var(--bp-line);
+  --indentation-guide-color-active: var(--bp-accent-deep);
+}
+
+.list-bullet::after {
+  background-color: transparent;
+}
+
+.markdown-rendered ol > li::marker,
+.cm-s-obsidian .cm-formatting-list-ol {
+  font-family: var(--bp-font-mono);
+  font-size: 0.85em;
+  color: var(--bp-accent);
+}
+
+
+/* ==========================================================================
+   16. RULES, EMBEDS & IMAGES
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --hr-color: var(--bp-line-hi);
+  --embed-border-start: 1px solid var(--bp-accent-deep);
+}
+
+/* A rule is a dimension line: ticks at each end, arrows pointing out. */
+.markdown-rendered hr {
+  position: relative;
+  border: none;
+  height: 11px;
+  margin-block: 2em;
+  overflow: visible;
+  background:
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)) left center / 1px 11px no-repeat,
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)) right center / 1px 11px no-repeat,
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)) center / calc(100% - 2px) 1px no-repeat;
+}
+
+.markdown-rendered hr::before,
+.markdown-rendered hr::after {
+  position: absolute;
+  top: 50%;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--bp-accent);
+  transform: translateY(-50%);
+}
+
+.markdown-rendered hr::before {
+  content: "◀";
+  left: 2px;
+}
+
+.markdown-rendered hr::after {
+  content: "▶";
+  right: 2px;
+}
+
+.markdown-rendered .image-embed img,
+.markdown-rendered p > img {
+  padding: 8px;
+  background: var(--bp-crosses);
+  border: 1px solid var(--bp-line);
+}
+
+.markdown-embed {
+  border-radius: 0;
+}
+
+.footnotes,
+.footnote-link {
+  font-family: var(--bp-font-mono);
+}
+
+
+/* ==========================================================================
+   17. NAVIGATION & SIDEBARS
+   The open file is marked with a dashed outline, like a selection in a
+   drafting program, rather than a fill.
+   ========================================================================== */
+
+body {
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-radius: 0;
+  --nav-item-weight-active: 550;
+}
+
+.theme-dark,
+.theme-light {
+  --nav-item-color: var(--bp-chalk-dim);
+  --nav-item-color-hover: var(--bp-chalk);
+  --nav-item-color-active: var(--bp-accent-bright);
+  --nav-item-color-selected: var(--bp-chalk);
+  --nav-item-background-hover: color-mix(in srgb, var(--bp-accent) 6%, transparent);
+  --nav-item-background-active: var(--bp-tint);
+  --nav-item-background-selected: var(--bp-tint-strong);
+  --nav-collapse-icon-color: var(--bp-chalk-faint);
+  --nav-indentation-guide-color: var(--bp-line);
+}
+
+.tree-item-self.is-active,
+.tree-item-self.is-active:hover {
+  outline: 1px dashed var(--bp-accent);
+  outline-offset: -1px;
+}
+
+.nav-folder-title {
+  color: var(--bp-chalk);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  --background-primary: var(--bp-drawer);
+}
+
+.setting-item-heading .setting-item-name,
+.vertical-tab-header-group-title {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   18. TABS & WINDOW FRAME
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --titlebar-background: var(--bp-table);
+  --titlebar-background-focused: var(--bp-table);
+  --titlebar-border-color: var(--bp-line);
+  --ribbon-background: var(--bp-table);
+  --ribbon-background-collapsed: var(--bp-table);
+  --tab-container-background: var(--bp-drawer);
+  --tab-background-active: var(--bp-sheet);
+  --tab-text-color: var(--bp-chalk-faint);
+  --tab-text-color-active: var(--bp-chalk-dim);
+  --tab-text-color-focused: var(--bp-chalk-dim);
+  --tab-text-color-focused-active: var(--bp-chalk);
+  --tab-text-color-focused-active-current: var(--bp-chalk);
+  --tab-text-color-focused-highlighted: var(--bp-accent);
+  --tab-outline-color: var(--bp-line);
+  --tab-divider-color: var(--bp-line);
+}
+
+body {
+  --tab-radius-active: 0;
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--bp-font-mono);
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+}
+
+.workspace-tabs.mod-active .workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 var(--bp-accent);
+}
+
+.workspace-ribbon {
+  border-inline-end: 1px solid var(--bp-line);
+}
+
+
+/* ==========================================================================
+   19. INPUTS, BUTTONS, MENUS & MODALS
+   ========================================================================== */
+
+body {
+  --input-radius: 0;
+  --button-radius: 0;
+  --modal-radius: 0;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --modal-background: var(--bp-panel);
+  --modal-border-color: var(--bp-line-hi);
+  --prompt-border-color: var(--bp-accent-deep);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 1px var(--bp-accent);
+}
+
+button.mod-cta {
+  color: var(--text-on-accent);
+  background-color: var(--bp-accent);
+  font-family: var(--bp-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+button.mod-cta:hover {
+  background-color: var(--bp-accent-bright);
+}
+
+.menu,
+.suggestion-container {
+  background-color: var(--bp-panel);
+}
+
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--bp-tint);
+  outline: 1px dashed var(--bp-accent-deep);
+  outline-offset: -1px;
+}
+
+.modal-title {
+  font-family: var(--bp-font-mono);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   20. STATUS BAR & SCROLLBARS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --status-bar-background: var(--bp-table);
+  --status-bar-border-color: var(--bp-line);
+  --status-bar-text-color: var(--bp-chalk-faint);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--bp-line-hi) 70%, transparent);
+  --scrollbar-active-thumb-bg: var(--bp-accent-deep);
+}
+
+.status-bar {
+  font-family: var(--bp-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   21. GRAPH VIEW
+   A general-arrangement drawing. Notes are drawn in white on the drafting
+   grid (section 05) with pencil-weight links between them; the note in
+   hand and everything it touches are marked up in amber. The sheet has a
+   border and a title block, like any drawing.
+
+   The graph is drawn on a transparent canvas, so everything painted on
+   .view-content shows through behind it. Obsidian reads each graph colour,
+   with its opacity, from hidden .graph-view.color-* elements: the --graph-*
+   variables cover the main ones, and the rules after them set the hover
+   highlights, the ring round the focused note and the arrows, which have no
+   variables. The frame and label are pseudo-elements on .view-content at
+   z-index -1, so they sit under the canvas and take no pointer events.
+   ========================================================================== */
+
+body {
+  --bp-graph-threads: 0.32;
+  --bp-graph-title: "NOTE NETWORK";
+  /* The sheet stops short of the bottom so Obsidian's floating status bar
+     doesn't cover the title block. */
+  --bp-graph-foot: 40px;
+}
+
+.theme-dark,
+.theme-light {
+  --graph-node: var(--bp-chalk);
+  --graph-node-focused: var(--bp-amber);
+  --graph-node-tag: var(--bp-accent);
+  --graph-node-attachment: var(--bp-orange);
+  --graph-node-unresolved: var(--bp-chalk-faint);
+  --graph-line: var(--bp-chalk);
+  --graph-text: var(--bp-chalk-dim);
+}
+
+.graph-view.color-line {
+  opacity: var(--bp-graph-threads);
+}
+
+.graph-view.color-arrow {
+  color: var(--bp-chalk-dim);
+  opacity: 0.7;
+}
+
+.graph-view.color-circle,
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--bp-amber);
+}
+
+/* --- The sheet ------------------------------------------------------------ */
+
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Border: a heavy line with a hairline just inside it. */
+.workspace-leaf-content[data-type="graph"] > .view-content::before {
+  content: "";
+  position: absolute;
+  inset: 14px 14px var(--bp-graph-foot);
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid var(--bp-line-hi);
+  outline: 1px solid color-mix(in srgb, var(--bp-line-hi) 55%, transparent);
+  outline-offset: -5px;
+}
+
+/* Title block, in the bottom-right corner of the border. */
+.workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: "DRAWING\2003" var(--bp-graph-title) "\A SCALE\2003\2003\2003NTS\A SHEET\2003\2003\2003 01 / 01";
+  position: absolute;
+  right: 14px;
+  bottom: var(--bp-graph-foot);
+  z-index: -1;
+  pointer-events: none;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--bp-line-hi);
+  border-left: 1px solid var(--bp-line-hi);
+  background-color: var(--background-primary);
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  line-height: 1.9;
+  white-space: pre;
+  color: var(--bp-chalk-dim);
+}
+
+body.bp-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.bp-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::after,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: none;
+}
+
+/* --- The controls, as a drafting table's drawer --------------------------- */
+
+.graph-controls {
+  background-color: color-mix(in srgb, var(--bp-panel) 95%, transparent);
+  border: 1px solid var(--bp-line-hi);
+}
+
+.graph-controls .graph-control-section > .tree-item-self {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+  color: var(--bp-accent);
+}
+
+.graph-controls .graph-control-section + .graph-control-section {
+  border-top: 1px dashed var(--bp-line-hi);
+}
+
+.graph-controls .setting-item-name {
+  color: var(--bp-chalk-dim);
+}
+
+
+/* ==========================================================================
+   22. CANVAS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --canvas-background: var(--bp-sheet);
+  --canvas-dot-pattern: var(--bp-line-hi);
+  --canvas-color-1: var(--bp-red-rgb);
+  --canvas-color-2: var(--bp-orange-rgb);
+  --canvas-color-3: var(--bp-amber-rgb);
+  --canvas-color-4: var(--bp-green-rgb);
+  --canvas-color-5: var(--bp-cyan-rgb);
+  --canvas-color-6: var(--bp-violet-rgb);
+}
+
+.canvas-node-container {
+  border-radius: 0;
+}
+
+.canvas-node-label {
+  font-family: var(--bp-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   23. SEARCH
+   ========================================================================== */
+
+.search-result-file-matched-text {
+  color: var(--bp-chalk);
+  background-color: var(--text-highlight-bg);
+}
+
+.search-result-file-title {
+  color: var(--bp-chalk);
+}
+
+.search-result-count,
+.tree-item-flair {
+  font-family: var(--bp-font-mono);
+}
+
+
+/* ==========================================================================
+   24. TAGS
+   Outlined part labels.
+   ========================================================================== */
+
+body {
+  --tag-size: 0.76em;
+  --tag-radius: 0;
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.12em;
+  --tag-weight: 500;
+}
+
+.theme-dark,
+.theme-light {
+  --tag-color: var(--bp-accent);
+  --tag-color-hover: var(--bp-accent-bright);
+  --tag-background: transparent;
+  --tag-background-hover: var(--bp-tint);
+  --tag-border-color: color-mix(in srgb, var(--bp-accent) 55%, transparent);
+  --tag-border-color-hover: var(--bp-accent);
+}
+
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--bp-font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   25. EMPTY TAB
+   A blank sheet with its frame and a centre mark.
+   ========================================================================== */
+
+.workspace-leaf-content[data-type="empty"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)),
+    linear-gradient(var(--bp-accent-deep), var(--bp-accent-deep)),
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-minor) 1px, transparent 1px);
+  background-size:
+    40px 1px,
+    1px 40px,
+    calc(var(--bp-grid-cell) * 5) calc(var(--bp-grid-cell) * 5),
+    calc(var(--bp-grid-cell) * 5) calc(var(--bp-grid-cell) * 5),
+    var(--bp-grid-cell) var(--bp-grid-cell),
+    var(--bp-grid-cell) var(--bp-grid-cell);
+  background-position: center, center, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+  box-shadow: inset 0 0 0 14px var(--background-primary), inset 0 0 0 15px var(--bp-line-hi);
+}
+
+.empty-state-title {
+  font-family: var(--bp-font-mono);
+  font-size: var(--font-ui-small);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bp-accent);
+}
+
+
+/* ==========================================================================
+   26. DRAFTING CALLOUTS
+     > [!spec]        a specification
+     > [!dimension]   a measured value
+     > [!revision]    a change to the drawing
+     > [!redline]     a correction to make
+     > [!approved]    signed off
+     > [!component]   a part
+     > [!flow]        a process or data flow
+   ========================================================================== */
+
+.callout[data-callout="spec"]      { --callout-color: var(--bp-cyan-rgb);   --callout-icon: lucide-clipboard-list; }
+.callout[data-callout="dimension"] { --callout-color: var(--bp-cyan-rgb);   --callout-icon: lucide-ruler; }
+.callout[data-callout="revision"]  { --callout-color: var(--bp-amber-rgb);  --callout-icon: lucide-git-commit-horizontal; }
+.callout[data-callout="redline"]   { --callout-color: var(--bp-red-rgb);    --callout-icon: lucide-pen-line; }
+.callout[data-callout="approved"]  { --callout-color: var(--bp-green-rgb);  --callout-icon: lucide-stamp; }
+.callout[data-callout="component"] { --callout-color: var(--bp-violet-rgb); --callout-icon: lucide-cog; }
+.callout[data-callout="flow"]      { --callout-color: var(--bp-white-rgb);  --callout-icon: lucide-workflow; }
+
+
+/* ==========================================================================
+   27. COMMUNITY PLUGINS
+   ========================================================================== */
+
+.dataview.inline-field-key {
+  font-family: var(--bp-font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bp-chalk-faint);
+  background-color: var(--bp-well);
+}
+
+.dataview.inline-field-value {
+  font-family: var(--bp-font-mono);
+  font-size: 0.85em;
+  color: var(--bp-accent);
+  background-color: var(--bp-tint);
+}
+
+.tasks-list-text .task-due,
+.tasks-list-text .task-scheduled,
+.tasks-list-text .task-start,
+.task-extras {
+  font-family: var(--bp-font-mono);
+  font-size: 0.82em;
+}
+
+.kanban-plugin {
+  --kanban-lane-background: var(--bp-well);
+}
+
+.kanban-plugin__lane-title-text {
+  font-family: var(--bp-font-mono);
+  font-size: var(--bp-label-size);
+  letter-spacing: var(--bp-label-tracking);
+  text-transform: uppercase;
+}
+
+.kanban-plugin__item {
+  border-radius: 0;
+}
+
+#calendar-container {
+  --color-background-heading: transparent;
+  --color-background-day: transparent;
+  --color-dot: var(--bp-accent);
+  --color-text-day: var(--bp-chalk-dim);
+  --color-text-today: var(--bp-accent-bright);
+  --color-text-title: var(--bp-chalk);
+  --color-arrow: var(--bp-chalk-faint);
+}
+
+#calendar-container .day,
+#calendar-container .week-num,
+#calendar-container .title {
+  font-family: var(--bp-font-mono);
+}
+
+
+/* ==========================================================================
+   28. MOBILE
+   ========================================================================== */
+
+body.is-mobile {
+  --file-margins: 1.4rem 1.1rem 5rem;
+}
+
+body.is-mobile .markdown-rendered table {
+  display: block;
+  overflow-x: auto;
+}
+
+
+/* ==========================================================================
+   29. PRINT
+   Printed as a whiteprint: navy ink on white, the numbering kept, the
+   grid dropped.
+   ========================================================================== */
+
+@media print {
+  .theme-dark,
+  .theme-light {
+    --background-primary: #ffffff;
+    --bp-sheet: #ffffff;
+    --bp-chalk: #0f2a4d;
+    --bp-chalk-dim: #3f5a7e;
+    --bp-chalk-faint: #7389a6;
+    --bp-white: #0a1f3b;
+    --bp-cyan: #0f6e8c;
+    --bp-cyan-deep: #6fb1c6;
+    --bp-line: #cbd8e8;
+    --bp-line-hi: #9fb5d0;
+    --bp-well: #f2f5f9;
+  }
+
+  .workspace-leaf-content[data-type="markdown"] > .view-content {
+    background-image: none;
+  }
+}

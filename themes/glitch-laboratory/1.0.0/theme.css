@@ -1,0 +1,1784 @@
+/* ==========================================================================
+   GLITCH LABORATORY
+   A slightly chaotic, experimental interface for Obsidian.
+   Charcoal, acid green, red and electric blue; distorted hover states,
+   asymmetric accents, glitched type, unusual selection and cursor.
+
+   Author: Kaveesha
+   Licence: MIT
+
+   Structure
+     01. Palette
+     02. Colour schemes
+     03. Signal (accent) & glitch level
+     04. Typography
+     05. Layout, noise & scanlines
+     06. Title
+     07. Headings
+     08. Links & the interference effect
+     09. Selection & cursor
+     10. Emphasis & highlights
+     11. Blockquotes
+     12. Callouts
+     13. Code
+     14. Tables
+     15. Lists & checkboxes
+     16. Rules, embeds & images
+     17. Properties
+     18. Navigation & sidebars
+     19. Tabs & window frame
+     20. Inputs, buttons, menus & modals
+     21. Status bar & scrollbars
+     22. Graph view
+     23. Canvas
+     24. Search
+     25. Tags
+     26. Empty tab
+     27. Lab callouts
+     28. Community plugins
+     29. Mobile
+     30. Print
+     31. Motion
+
+   Every colour comes from the palette in section 01. The block below is
+   read by the Style Settings plugin; without it the theme runs on its
+   defaults.
+   ========================================================================== */
+
+/* @settings
+
+name: Glitch Laboratory
+id: glitch-laboratory
+settings:
+
+  -
+    id: gl-info
+    title: About
+    type: info-text
+    markdown: true
+    description: "Hover an internal link and it breaks up for a moment, then settles. Everything here can be calmed down: the glitch level, the link effect, the block cursor and the scanlines each have a switch."
+
+  -
+    id: gl-heading-signal
+    title: Signal
+    type: heading
+    level: 1
+    collapsed: false
+
+  -
+    id: gl-signal
+    title: Primary signal
+    description: "The colour that leads. The other two become the split channels."
+    type: class-select
+    allowEmpty: false
+    default: gl-signal-acid
+    options:
+      -
+        label: Acid green
+        value: gl-signal-acid
+      -
+        label: Red
+        value: gl-signal-red
+      -
+        label: Electric blue
+        value: gl-signal-blue
+
+  -
+    id: gl-level
+    title: Glitch level
+    description: "How far the colour channels split on headings and hovers, and how long the link interference runs."
+    type: class-select
+    allowEmpty: false
+    default: gl-level-aggressive
+    options:
+      -
+        label: Subtle
+        value: gl-level-subtle
+      -
+        label: Aggressive
+        value: gl-level-aggressive
+      -
+        label: Catastrophic
+        value: gl-level-catastrophic
+
+  -
+    id: gl-calm-links
+    title: Calm links
+    description: "Turns off the interference burst when hovering internal links. Links still split their colour channels while hovered."
+    type: class-toggle
+    default: false
+
+  -
+    id: gl-heading-surface
+    title: Surface
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: gl-no-scanlines
+    title: No scanlines
+    description: "Removes the faint scanlines and noise from the note background."
+    type: class-toggle
+    default: false
+
+  -
+    id: gl-no-block-cursor
+    title: Thin text cursor
+    description: "By default the editor cursor is a wide acid block that inverts the letter under it. Turn this on for a normal thin cursor."
+    type: class-toggle
+    default: false
+
+  -
+    id: gl-no-link-cursor
+    title: Plain pointer on links
+    description: "By default links show a small target-shaped pointer. Turn this on for the system hand."
+    type: class-toggle
+    default: false
+
+  -
+    id: gl-heading-type
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: gl-font-display
+    title: Display font
+    description: "Used for the title and headings. A blocky monospace suits the lab."
+    type: variable-text
+    default: "Space Mono, JetBrains Mono, IBM Plex Mono, Cascadia Mono, Consolas, monospace"
+
+  -
+    id: gl-font-text
+    title: Reading font
+    type: variable-text
+    default: "Space Grotesk, Inter, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+
+  -
+    id: gl-font-mono
+    title: Monospace font
+    type: variable-text
+    default: "JetBrains Mono, Space Mono, IBM Plex Mono, Cascadia Mono, Consolas, monospace"
+
+  -
+    id: file-line-width
+    title: Readable line width
+    type: variable-text
+    default: 44rem
+
+  -
+    id: gl-heading-graph
+    title: Graph view
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: gl-graph-threads
+    title: Signal threads
+    description: "How strongly the links between notes show in the graph."
+    type: variable-number-slider
+    default: 0.34
+    min: 0.1
+    max: 1
+    step: 0.05
+
+  -
+    id: gl-graph-plain
+    title: Plain screen
+    description: "Removes the scanlines, noise, edge bars, beam and label from behind the graph."
+    type: class-toggle
+    default: false
+
+  -
+    id: gl-calm-graph
+    title: Still graph
+    description: "Stops the scanning beam that sweeps behind the graph."
+    type: class-toggle
+    default: false
+
+*/
+
+
+/* ==========================================================================
+   01. PALETTE
+   Names keep their meaning in both schemes: --gl-charcoal is always the
+   reading surface, --gl-paper always the text on it. Dark mode is the lab
+   at night; light mode is a photocopy of it, black toner on grey stock.
+   ========================================================================== */
+
+.theme-dark {
+  /* Charcoal, from the void up to raised panels */
+  --gl-void:      #0b0b0c;  /* frame, title bar, ribbon */
+  --gl-soot:      #101012;  /* sidebars */
+  --gl-charcoal:  #151518;  /* reading surface */
+  --gl-pit:       #0e0e10;  /* recessed wells: code, inputs */
+  --gl-slab:      #1c1c20;  /* raised panels: menus, callouts */
+  --gl-slab-hi:   #24242a;
+  --gl-line:      #2a2b31;
+  --gl-line-hi:   #3b3c44;
+
+  /* Text */
+  --gl-paper:       #e8e8e3;
+  --gl-paper-dim:   #9d9ea4;
+  --gl-paper-faint: #62646c;
+
+  /* The three signals */
+  --gl-acid:  #c2ff3d;
+  --gl-red:   #ff3d55;
+  --gl-blue:  #3d7bff;
+
+  /* Supporting lamps */
+  --gl-amber:  #ffb23d;
+  --gl-violet: #b07cff;
+  --gl-cyan:   #3de0ff;
+
+  --gl-acid-rgb:   194, 255, 61;
+  --gl-red-rgb:    255, 61, 85;
+  --gl-blue-rgb:   61, 123, 255;
+  --gl-amber-rgb:  255, 178, 61;
+  --gl-violet-rgb: 176, 124, 255;
+  --gl-cyan-rgb:   61, 224, 255;
+  --gl-grey-rgb:   157, 158, 164;
+
+  /* Ink to set on a signal fill */
+  --gl-on-signal: #0b0b0c;
+
+  --gl-scanline: color-mix(in srgb, #ffffff 2.2%, transparent);
+  --gl-shadow:   #000000;
+}
+
+.theme-light {
+  /* Photocopy: grey stock, black toner */
+  --gl-void:      #d6d5d0;
+  --gl-soot:      #e2e1dc;
+  --gl-charcoal:  #efeeea;
+  --gl-pit:       #e7e6e1;
+  --gl-slab:      #e6e5e0;
+  --gl-slab-hi:   #dad9d3;
+  --gl-line:      #c9c8c1;
+  --gl-line-hi:   #a8a79f;
+
+  --gl-paper:       #111113;
+  --gl-paper-dim:   #4a4b50;
+  --gl-paper-faint: #85868c;
+
+  /* Signals deepened so they print */
+  --gl-acid:  #4a7d00;
+  --gl-red:   #d4142f;
+  --gl-blue:  #1d4fe0;
+
+  --gl-amber:  #9c5d00;
+  --gl-violet: #6a35c9;
+  --gl-cyan:   #00799a;
+
+  --gl-acid-rgb:   74, 125, 0;
+  --gl-red-rgb:    212, 20, 47;
+  --gl-blue-rgb:   29, 79, 224;
+  --gl-amber-rgb:  156, 93, 0;
+  --gl-violet-rgb: 106, 53, 201;
+  --gl-cyan-rgb:   0, 121, 154;
+  --gl-grey-rgb:   74, 75, 80;
+
+  --gl-on-signal: #ffffff;
+
+  --gl-scanline: color-mix(in srgb, #000000 2.5%, transparent);
+  --gl-shadow:   #4a4a44;
+}
+
+
+/* ==========================================================================
+   02. COLOUR SCHEMES
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  /* --- Base ramp ------------------------------------------------------- */
+  --color-base-00:  var(--gl-charcoal);
+  --color-base-05:  var(--gl-pit);
+  --color-base-10:  var(--gl-slab);
+  --color-base-20:  var(--gl-slab-hi);
+  --color-base-25:  var(--gl-line);
+  --color-base-30:  var(--gl-line-hi);
+  --color-base-50:  var(--gl-paper-faint);
+  --color-base-60:  var(--gl-paper-dim);
+  --color-base-100: var(--gl-paper);
+
+  /* --- Extended colours ------------------------------------------------ */
+  --color-red:    var(--gl-red);
+  --color-orange: var(--gl-amber);
+  --color-yellow: var(--gl-amber);
+  --color-green:  var(--gl-acid);
+  --color-cyan:   var(--gl-cyan);
+  --color-blue:   var(--gl-blue);
+  --color-purple: var(--gl-violet);
+  --color-pink:   var(--gl-red);
+
+  --color-red-rgb:    var(--gl-red-rgb);
+  --color-orange-rgb: var(--gl-amber-rgb);
+  --color-yellow-rgb: var(--gl-amber-rgb);
+  --color-green-rgb:  var(--gl-acid-rgb);
+  --color-cyan-rgb:   var(--gl-cyan-rgb);
+  --color-blue-rgb:   var(--gl-blue-rgb);
+  --color-purple-rgb: var(--gl-violet-rgb);
+  --color-pink-rgb:   var(--gl-red-rgb);
+
+  /* --- Surfaces -------------------------------------------------------- */
+  --background-primary:       var(--gl-charcoal);
+  --background-primary-alt:   var(--gl-pit);
+  --background-secondary:     var(--gl-soot);
+  --background-secondary-alt: var(--gl-slab);
+
+  --background-modifier-border:       var(--gl-line);
+  --background-modifier-border-hover: var(--gl-line-hi);
+  --background-modifier-form-field:   var(--gl-pit);
+  --background-modifier-message:      var(--gl-slab);
+  --background-modifier-error:        color-mix(in srgb, var(--gl-red) 24%, var(--gl-charcoal));
+  --background-modifier-error-hover:  color-mix(in srgb, var(--gl-red) 32%, var(--gl-charcoal));
+  --background-modifier-success:      color-mix(in srgb, var(--gl-acid) 20%, var(--gl-charcoal));
+  --background-modifier-cover:        color-mix(in srgb, var(--gl-void) 75%, transparent);
+
+  --interactive-normal: var(--gl-slab);
+  --interactive-hover:  var(--gl-slab-hi);
+
+  /* --- Text ------------------------------------------------------------ */
+  --text-normal: var(--gl-paper);
+  --text-muted:  var(--gl-paper-dim);
+  --text-faint:  var(--gl-paper-faint);
+
+  --text-error:   var(--gl-red);
+  --text-success: var(--gl-acid);
+  --text-warning: var(--gl-amber);
+
+  --icon-color:         var(--gl-paper-faint);
+  --icon-color-hover:   var(--gl-paper-dim);
+  --icon-color-focused: var(--gl-paper);
+
+  --mono-0:   #000000;
+  --mono-100: #ffffff;
+}
+
+.theme-dark {
+  --color-base-35: #4a4b54;
+  --color-base-40: #5a5b64;
+  --color-base-70: #cfd0cb;
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--gl-shadow) 60%, transparent);
+  --shadow-l: 0 14px 34px color-mix(in srgb, var(--gl-shadow) 70%, transparent),
+              0 0 0 1px var(--gl-line-hi);
+}
+
+.theme-light {
+  --color-base-35: #9b9a92;
+  --color-base-40: #86857e;
+  --color-base-70: #2b2b2f;
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--gl-shadow) 16%, transparent);
+  --shadow-l: 0 14px 30px color-mix(in srgb, var(--gl-shadow) 20%, transparent),
+              0 0 0 1px var(--gl-line-hi);
+}
+
+
+/* ==========================================================================
+   03. SIGNAL & GLITCH LEVEL
+   The primary signal leads; the other two are the split channels that
+   fringe text when it glitches. Swapping the signal swaps all three.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --gl-signal:     var(--gl-acid);
+  --gl-signal-rgb: var(--gl-acid-rgb);
+  --gl-ch-a:       var(--gl-red);   /* split channel, pushed left */
+  --gl-ch-b:       var(--gl-blue);  /* split channel, pushed right */
+
+  /* Derived */
+  --gl-signal-tint:  color-mix(in srgb, var(--gl-signal) 10%, transparent);
+  --gl-signal-wash:  color-mix(in srgb, var(--gl-signal) 5%, transparent);
+  --gl-signal-deep:  color-mix(in srgb, var(--gl-signal) 55%, var(--gl-charcoal));
+
+  /* Obsidian's accent */
+  --color-accent:   var(--gl-signal);
+  --color-accent-1: var(--gl-signal);
+  --color-accent-2: var(--gl-signal);
+
+  --interactive-accent:       var(--gl-signal);
+  --interactive-accent-hover: var(--gl-signal);
+  --text-on-accent:           var(--gl-on-signal);
+  --text-on-accent-inverted:  var(--gl-paper);
+
+  --text-accent:       var(--gl-signal);
+  --text-accent-hover: var(--gl-paper);
+
+  --background-modifier-hover:        color-mix(in srgb, var(--gl-signal) 6%, transparent);
+  --background-modifier-active-hover: var(--gl-signal-tint);
+  --background-modifier-border-focus: var(--gl-signal);
+
+  --icon-color-active: var(--gl-signal);
+}
+
+.theme-dark.gl-signal-red,
+.theme-light.gl-signal-red {
+  --gl-signal:     var(--gl-red);
+  --gl-signal-rgb: var(--gl-red-rgb);
+  --gl-ch-a:       var(--gl-blue);
+  --gl-ch-b:       var(--gl-acid);
+}
+
+.theme-dark.gl-signal-blue,
+.theme-light.gl-signal-blue {
+  --gl-signal:     var(--gl-blue);
+  --gl-signal-rgb: var(--gl-blue-rgb);
+  --gl-ch-a:       var(--gl-red);
+  --gl-ch-b:       var(--gl-acid);
+}
+
+/* Obsidian's own accent hue, so its derived tints follow the signal. */
+.theme-dark  { --accent-h: 79;  --accent-s: 100%; --accent-l: 62%; }
+.theme-light { --accent-h: 85;  --accent-s: 100%; --accent-l: 25%; }
+.theme-dark.gl-signal-red,
+.theme-light.gl-signal-red  { --accent-h: 352; --accent-s: 100%; --accent-l: 55%; }
+.theme-dark.gl-signal-blue,
+.theme-light.gl-signal-blue { --accent-h: 221; --accent-s: 100%; --accent-l: 60%; }
+
+/* --- Glitch level -------------------------------------------------------- */
+body {
+  --gl-split: 1.5px;           /* how far the channels part */
+  --gl-burst: 0.45s;           /* how long a link's interference runs */
+}
+
+body.gl-level-subtle {
+  --gl-split: 0.75px;
+  --gl-burst: 0.28s;
+}
+
+body.gl-level-catastrophic {
+  --gl-split: 3px;
+  --gl-burst: 0.75s;
+}
+
+/* The chromatic split, as a reusable shadow. */
+.theme-dark,
+.theme-light {
+  --gl-aberration:
+    calc(var(--gl-split) * -1) 0 color-mix(in srgb, var(--gl-ch-a) 75%, transparent),
+    var(--gl-split) 0 color-mix(in srgb, var(--gl-ch-b) 75%, transparent);
+}
+
+
+/* ==========================================================================
+   04. TYPOGRAPHY
+   A blocky monospace for display, a grotesque to read in. Nothing is
+   fetched.
+   ========================================================================== */
+
+body {
+  --gl-font-display: "Space Mono", "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono",
+                     Consolas, monospace;
+  --gl-font-text:    "Space Grotesk", "Inter", "Segoe UI Variable Text", "Segoe UI",
+                     system-ui, sans-serif;
+  --gl-font-mono:    "JetBrains Mono", "Space Mono", "IBM Plex Mono", "Cascadia Mono",
+                     Consolas, monospace;
+
+  --font-text-theme:      var(--gl-font-text);
+  --font-interface-theme: var(--gl-font-text);
+  --font-monospace-theme: var(--gl-font-mono);
+
+  --gl-label-size: 0.7rem;
+  --gl-label-tracking: 0.1em;
+
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.2;
+
+  --bold-weight: 700;
+  --p-spacing: 1rem;
+  --heading-spacing: 2.4rem;
+}
+
+.theme-dark,
+.theme-light {
+  --bold-color:   var(--gl-paper);
+  --italic-color: var(--gl-paper);
+  --heading-formatting: var(--gl-line-hi);
+}
+
+.markdown-rendered table,
+.markdown-rendered code {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+
+/* ==========================================================================
+   05. LAYOUT, NOISE & SCANLINES
+   The note sits behind faint scanlines and grain. One accent breaks the
+   symmetry: a short signal bar on the right edge, near the top.
+   ========================================================================== */
+
+body {
+  --file-line-width: 44rem;
+  --file-margins: 2.6rem 2.6rem 6rem 3.2rem;
+  --file-header-font: var(--gl-font-mono);
+  --file-header-font-size: var(--gl-label-size);
+  --file-header-font-weight: 500;
+
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-xl: 0;
+
+  --divider-width: 1px;
+
+  --gl-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.theme-dark,
+.theme-light {
+  --divider-color: var(--gl-line);
+  --divider-color-hover: var(--gl-signal);
+}
+
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(var(--gl-signal), var(--gl-signal)),
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a)),
+    repeating-linear-gradient(transparent 0 2px, var(--gl-scanline) 2px 3px),
+    var(--gl-noise);
+  background-size: 3px 140px, 3px 26px, 100% 100%, 160px 160px;
+  background-position: right 0 top 64px, right 0 top 212px, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+body.gl-no-scanlines .workspace-leaf-content[data-type="markdown"] > .view-content {
+  background-image:
+    linear-gradient(var(--gl-signal), var(--gl-signal)),
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a));
+  background-size: 3px 140px, 3px 26px;
+  background-position: right 0 top 64px, right 0 top 212px;
+  background-repeat: no-repeat;
+}
+
+.view-header-title,
+.view-header-breadcrumb {
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  letter-spacing: var(--gl-label-tracking);
+  text-transform: uppercase;
+}
+
+.view-header-title::before {
+  content: "↳ ";
+  color: var(--gl-signal);
+}
+
+
+/* ==========================================================================
+   06. TITLE
+   Lettered big and blocky, its colour channels slightly out of register.
+   ========================================================================== */
+
+body {
+  --inline-title-font: var(--gl-font-display);
+  --inline-title-size: 2.3em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.05;
+  --inline-title-margin-bottom: 0.8em;
+}
+
+.theme-dark,
+.theme-light {
+  --inline-title-color: var(--gl-paper);
+}
+
+.inline-title {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-shadow: var(--gl-aberration);
+}
+
+
+/* ==========================================================================
+   07. HEADINGS
+   Each level is marked differently, on purpose:
+     H1  split channels, like the title
+     H2  a red "//" and a broken underline that starts late
+     H3  a "↳" return arrow
+     H4  an outlined label box
+     H5, H6  small spaced labels
+   ========================================================================== */
+
+body {
+  --h1-font: var(--gl-font-display);
+  --h2-font: var(--gl-font-display);
+  --h3-font: var(--gl-font-display);
+  --h4-font: var(--gl-font-mono);
+  --h5-font: var(--gl-font-mono);
+  --h6-font: var(--gl-font-mono);
+
+  --h1-size: 1.8em;
+  --h2-size: 1.4em;
+  --h3-size: 1.15em;
+  --h4-size: 0.8em;
+  --h5-size: 0.74em;
+  --h6-size: 0.68em;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 500;
+
+  --h4-letter-spacing: var(--gl-label-tracking);
+  --h5-letter-spacing: 0.14em;
+  --h6-letter-spacing: 0.18em;
+}
+
+.theme-dark,
+.theme-light {
+  --h1-color: var(--gl-paper);
+  --h2-color: var(--gl-paper);
+  --h3-color: var(--gl-signal);
+  --h4-color: var(--gl-paper);
+  --h5-color: var(--gl-paper-dim);
+  --h6-color: var(--gl-paper-faint);
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+  .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  text-transform: uppercase;
+}
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  text-shadow: var(--gl-aberration);
+}
+
+/* H2: the underline starts a third of the way in, in the signal colour,
+   with a short red offcut at the far end. */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding-block-end: 0.3em;
+  background:
+    linear-gradient(var(--gl-signal), var(--gl-signal)) left 33% bottom / 45% 2px no-repeat,
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a)) right 0 bottom 3px / 6% 2px no-repeat,
+    linear-gradient(var(--gl-line), var(--gl-line)) left bottom / 100% 1px no-repeat;
+}
+
+.markdown-rendered h2::before {
+  content: "// ";
+  color: var(--gl-ch-a);
+}
+
+.markdown-rendered h3::before {
+  content: "↳ ";
+  color: var(--gl-paper-faint);
+}
+
+.markdown-rendered h4 {
+  display: inline-block;
+  padding: 0.15em 0.5em;
+  border: 1px solid var(--gl-paper-dim);
+}
+
+.markdown-rendered :is(h1, h2, h3):hover {
+  text-shadow: var(--gl-aberration);
+}
+
+
+/* ==========================================================================
+   08. LINKS & THE INTERFERENCE EFFECT
+   The signature. Hover an internal link and, for a fraction of a second,
+   the signal breaks up: the colour channels jump apart, the line slips
+   sideways and parts of it drop out, then it settles back into a steady,
+   slightly split hover. External links do not glitch; they are not part of
+   the vault.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --link-color: var(--gl-signal);
+  --link-color-hover: var(--gl-signal);
+  --link-external-color: var(--gl-blue);
+  --link-external-color-hover: var(--gl-blue);
+  --link-unresolved-color: var(--gl-red);
+  --link-unresolved-decoration-color: var(--gl-red);
+}
+
+.theme-dark.gl-signal-blue,
+.theme-light.gl-signal-blue {
+  --link-external-color: var(--gl-acid);
+  --link-external-color-hover: var(--gl-acid);
+}
+
+body {
+  --link-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-opacity: 0.85;
+}
+
+.markdown-rendered a,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url {
+  text-underline-offset: 0.22em;
+}
+
+@keyframes gl-interference {
+  0% {
+    text-shadow: calc(var(--gl-split) * -3) 0 var(--gl-ch-a), calc(var(--gl-split) * 3) 0 var(--gl-ch-b);
+    left: 0;
+    clip-path: inset(0 0 0 0);
+  }
+  12% {
+    text-shadow: calc(var(--gl-split) * 3) 0 var(--gl-ch-a), calc(var(--gl-split) * -3) 0 var(--gl-ch-b);
+    left: calc(var(--gl-split) * -2);
+    clip-path: inset(18% 0 42% 0);
+    background-image: repeating-linear-gradient(transparent 0 2px, var(--gl-signal-tint) 2px 3px);
+  }
+  26% {
+    text-shadow: calc(var(--gl-split) * -2) 0 var(--gl-ch-a), calc(var(--gl-split) * 2) 0 var(--gl-ch-b);
+    left: calc(var(--gl-split) * 2);
+    clip-path: inset(55% 0 4% 0);
+  }
+  40% {
+    text-shadow: var(--gl-split) 0 var(--gl-ch-a), calc(var(--gl-split) * -1) 0 var(--gl-ch-b);
+    left: calc(var(--gl-split) * -1);
+    clip-path: inset(0 0 62% 0);
+    background-image: repeating-linear-gradient(transparent 0 1px, var(--gl-signal-tint) 1px 2px);
+  }
+  54% {
+    text-shadow: calc(var(--gl-split) * -3) 0 var(--gl-ch-a), calc(var(--gl-split) * 3) 0 var(--gl-ch-b);
+    left: var(--gl-split);
+    clip-path: inset(30% 0 22% 0);
+  }
+  68% {
+    left: 0;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    text-shadow: var(--gl-aberration);
+    left: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The steady hover state, which the burst settles into. */
+.markdown-rendered a.internal-link:hover,
+.cm-s-obsidian .cm-hmd-internal-link:hover {
+  position: relative;
+  text-shadow: var(--gl-aberration);
+}
+
+body:not(.gl-calm-links) .markdown-rendered a.internal-link:hover,
+body:not(.gl-calm-links) .cm-s-obsidian .cm-hmd-internal-link:hover {
+  animation: gl-interference var(--gl-burst) steps(1, end) 1;
+}
+
+/* A small target-shaped pointer, drawn as a data URL; the hand is the
+   fallback. */
+body:not(.gl-no-link-cursor) :is(.markdown-rendered a, .cm-hmd-internal-link, .cm-link, .cm-url, a.tag) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 2v6M12 16v6M2 12h6M16 12h6' stroke='%23c2ff3d' stroke-width='2'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' fill='%23ff3d55'/%3E%3C/svg%3E") 12 12, pointer;
+}
+
+
+/* ==========================================================================
+   09. SELECTION & CURSOR
+   Selected text is inverted onto the signal, like a marquee in an image
+   editor. The editor cursor is a wide block that inverts the letter
+   under it.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --text-selection: color-mix(in srgb, var(--gl-signal) 32%, transparent);
+  --caret-color: var(--gl-signal);
+}
+
+.markdown-rendered ::selection,
+.inline-title::selection {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+}
+
+body:not(.gl-no-block-cursor) .cm-s-obsidian .cm-cursor-primary {
+  border-left-width: 0.55em;
+  margin-left: 0;
+}
+
+/* On charcoal the block inverts the letter under it; on the photocopy
+   sheet it multiplies, so black toner stays readable through it. */
+.theme-dark:not(.gl-no-block-cursor) .cm-s-obsidian .cm-cursorLayer {
+  mix-blend-mode: difference;
+}
+
+.theme-light:not(.gl-no-block-cursor) .cm-s-obsidian .cm-cursorLayer {
+  mix-blend-mode: multiply;
+}
+
+.cm-s-obsidian .cm-cursor-secondary {
+  border-left-color: var(--gl-ch-a);
+}
+
+
+/* ==========================================================================
+   10. EMPHASIS & HIGHLIGHTS
+   A highlight is a solid bar of signal, black text on top.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --text-highlight-bg: var(--gl-signal);
+  --text-highlight-bg-active: var(--gl-ch-a);
+}
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+  padding-inline: 0.15em;
+}
+
+.markdown-rendered del,
+.cm-s-obsidian span.cm-strikethrough {
+  color: var(--text-faint);
+}
+
+
+/* ==========================================================================
+   11. BLOCKQUOTES
+   An intercepted transmission: the left edge breaks into the three
+   channels.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --blockquote-color: var(--gl-paper-dim);
+  --blockquote-background-color: transparent;
+  --blockquote-border-color: transparent;
+}
+
+body {
+  --blockquote-border-thickness: 3px;
+  --blockquote-font-style: normal;
+}
+
+.markdown-rendered blockquote {
+  font-family: var(--gl-font-mono);
+  font-size: 0.92em;
+  border-inline-start: none;
+  padding-inline-start: 1.3em;
+  background:
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a)) left 0 top 0 / 3px 38% no-repeat,
+    linear-gradient(var(--gl-signal), var(--gl-signal)) left 3px top 38% / 3px 30% no-repeat,
+    linear-gradient(var(--gl-ch-b), var(--gl-ch-b)) left 0 top 68% / 3px 32% no-repeat;
+}
+
+
+/* ==========================================================================
+   12. CALLOUTS
+   Brutalist panels: a heavy left edge, hairlines elsewhere, and a hard
+   offset shadow in the callout's colour, pushed to one side.
+   ========================================================================== */
+
+body {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.35;
+  --callout-radius: 0;
+  --callout-padding: 0.8rem 1.1rem;
+  --callout-title-weight: 700;
+  --callout-title-size: 0.76rem;
+  --callout-blend-mode: normal;
+}
+
+.theme-dark,
+.theme-light {
+  --callout-default:   var(--gl-signal-rgb);
+  --callout-info:      var(--gl-blue-rgb);
+  --callout-summary:   var(--gl-cyan-rgb);
+  --callout-todo:      var(--gl-blue-rgb);
+  --callout-important: var(--gl-violet-rgb);
+  --callout-tip:       var(--gl-acid-rgb);
+  --callout-success:   var(--gl-acid-rgb);
+  --callout-question:  var(--gl-amber-rgb);
+  --callout-warning:   var(--gl-amber-rgb);
+  --callout-fail:      var(--gl-red-rgb);
+  --callout-error:     var(--gl-red-rgb);
+  --callout-bug:       var(--gl-red-rgb);
+  --callout-example:   var(--gl-violet-rgb);
+  --callout-quote:     var(--gl-grey-rgb);
+}
+
+.callout {
+  background-color: var(--gl-slab);
+  border-inline-start: 3px solid rgb(var(--callout-color));
+  box-shadow: 6px 6px 0 rgba(var(--callout-color), 0.16);
+  margin-inline-end: 6px;
+}
+
+.callout-title {
+  font-family: var(--gl-font-mono);
+  letter-spacing: var(--gl-label-tracking);
+  text-transform: uppercase;
+  align-items: center;
+}
+
+.callout-content {
+  color: var(--gl-paper);
+}
+
+
+/* ==========================================================================
+   13. CODE
+   A terminal window, labelled.
+   ========================================================================== */
+
+body {
+  --code-size: 0.86em;
+  --code-radius: 0;
+  --code-border-width: 1px;
+  --code-padding-x: 1.1rem;
+  --code-padding-y: 0.9rem;
+}
+
+.theme-dark,
+.theme-light {
+  --code-background: var(--gl-pit);
+  --code-border-color: var(--gl-line);
+  --code-normal: var(--gl-paper);
+  --code-comment: var(--gl-paper-faint);
+  --code-function: var(--gl-acid);
+  --code-keyword: var(--gl-red);
+  --code-important: var(--gl-amber);
+  --code-operator: var(--gl-paper-dim);
+  --code-property: var(--gl-cyan);
+  --code-punctuation: var(--gl-paper-faint);
+  --code-string: var(--gl-blue);
+  --code-tag: var(--gl-red);
+  --code-value: var(--gl-violet);
+}
+
+.markdown-rendered pre {
+  padding-block-start: 2.1em;
+  border-block-start: 2px solid var(--gl-signal);
+}
+
+.markdown-rendered pre::before {
+  content: "> STDOUT_";
+  position: absolute;
+  top: 0.55em;
+  left: var(--code-padding-x);
+  font-family: var(--gl-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--gl-label-tracking);
+  color: var(--gl-paper-faint);
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  color: var(--gl-signal);
+  background-color: var(--gl-pit);
+  box-shadow: inset 0 0 0 1px var(--gl-line);
+}
+
+
+/* ==========================================================================
+   14. TABLES
+   The header row is printed in reverse, signal on black, and a row under
+   the pointer jumps its channels.
+   ========================================================================== */
+
+body {
+  --table-header-font: var(--gl-font-mono);
+  --table-header-size: var(--gl-label-size);
+  --table-header-weight: 700;
+  --table-text-size: 0.9em;
+  --table-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --table-border-color: var(--gl-line);
+  --table-header-color: var(--gl-on-signal);
+  --table-header-background: var(--gl-signal);
+  --table-header-background-hover: var(--gl-signal);
+  --table-header-border-color: var(--gl-signal);
+  --table-row-alt-background: transparent;
+  --table-row-background-hover: var(--gl-signal-wash);
+  --table-text-color: var(--gl-paper);
+  --table-selection: var(--gl-signal-tint);
+  --table-selection-border-color: var(--gl-signal);
+}
+
+.markdown-rendered th {
+  text-transform: uppercase;
+  letter-spacing: var(--gl-label-tracking);
+}
+
+.markdown-rendered td {
+  font-family: var(--gl-font-mono);
+  font-size: 0.86em;
+  border-inline: none;
+}
+
+.markdown-rendered tbody tr:hover td {
+  text-shadow: var(--gl-aberration);
+}
+
+.markdown-rendered tbody tr:hover td:first-child {
+  box-shadow: inset 3px 0 0 var(--gl-ch-a);
+}
+
+
+/* ==========================================================================
+   15. LISTS & CHECKBOXES
+   ========================================================================== */
+
+body {
+  --list-bullet-size: 0.38em;
+  --list-bullet-radius: 0;
+  --checkbox-radius: 0;
+}
+
+.theme-dark,
+.theme-light {
+  --list-marker-color: var(--gl-signal);
+  --list-marker-color-hover: var(--gl-ch-a);
+  --list-marker-color-collapsed: var(--gl-ch-a);
+  --checkbox-color: var(--gl-signal);
+  --checkbox-color-hover: var(--gl-signal);
+  --checkbox-border-color: var(--gl-paper-faint);
+  --checkbox-border-color-hover: var(--gl-signal);
+  --checkbox-marker-color: var(--gl-on-signal);
+  --checklist-done-color: var(--gl-paper-faint);
+  --indentation-guide-color: var(--gl-line);
+  --indentation-guide-color-active: var(--gl-signal-deep);
+}
+
+.markdown-rendered ol > li::marker,
+.cm-s-obsidian .cm-formatting-list-ol {
+  font-family: var(--gl-font-mono);
+  font-size: 0.85em;
+  color: var(--gl-signal);
+}
+
+input[type="checkbox"]:checked {
+  box-shadow: 2px 2px 0 var(--gl-ch-a);
+}
+
+
+/* ==========================================================================
+   16. RULES, EMBEDS & IMAGES
+   A rule is a torn scanline: the signal, a gap, then the two channels a
+   pixel or two out of line.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --hr-color: var(--gl-line-hi);
+  --embed-border-start: 3px solid var(--gl-signal);
+}
+
+.markdown-rendered hr {
+  border: none;
+  height: 6px;
+  margin-block: 2em;
+  background:
+    linear-gradient(var(--gl-signal), var(--gl-signal)) left 0 top 2px / 38% 2px no-repeat,
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a)) left 44% top 0 / 12% 2px no-repeat,
+    linear-gradient(var(--gl-ch-b), var(--gl-ch-b)) left 58% top 4px / 9% 2px no-repeat,
+    linear-gradient(var(--gl-line-hi), var(--gl-line-hi)) right 0 top 2px / 30% 1px no-repeat;
+}
+
+.markdown-rendered img {
+  border-radius: 0;
+}
+
+.markdown-rendered .image-embed img:hover {
+  filter: drop-shadow(calc(var(--gl-split) * -2) 0 var(--gl-ch-a))
+          drop-shadow(calc(var(--gl-split) * 2) 0 var(--gl-ch-b));
+}
+
+
+/* ==========================================================================
+   17. PROPERTIES
+   ========================================================================== */
+
+body {
+  --metadata-label-font: var(--gl-font-mono);
+  --metadata-label-font-size: var(--gl-label-size);
+  --metadata-input-font: var(--gl-font-mono);
+  --metadata-input-font-size: 0.82rem;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 0;
+}
+
+.theme-dark,
+.theme-light {
+  --metadata-background: var(--gl-pit);
+  --metadata-border-color: var(--gl-line);
+  --metadata-label-text-color: var(--gl-paper-faint);
+  --metadata-label-text-color-hover: var(--gl-signal);
+  --metadata-input-text-color: var(--gl-paper);
+  --metadata-property-background-hover: var(--gl-signal-wash);
+}
+
+.metadata-container {
+  border-inline-start: 3px solid var(--gl-signal);
+}
+
+.metadata-property-key-input,
+.metadata-properties-title {
+  text-transform: uppercase;
+  letter-spacing: var(--gl-label-tracking);
+}
+
+.metadata-properties-title {
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  color: var(--text-faint);
+}
+
+.metadata-properties-title::before {
+  content: "> ";
+  color: var(--gl-signal);
+}
+
+
+/* ==========================================================================
+   18. NAVIGATION & SIDEBARS
+   The open file is printed in reverse. Hovering any file splits it.
+   ========================================================================== */
+
+body {
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-radius: 0;
+  --nav-item-weight-active: 700;
+}
+
+.theme-dark,
+.theme-light {
+  --nav-item-color: var(--gl-paper-dim);
+  --nav-item-color-hover: var(--gl-paper);
+  --nav-item-color-active: var(--gl-on-signal);
+  --nav-item-color-selected: var(--gl-paper);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: var(--gl-signal);
+  --nav-item-background-selected: var(--gl-signal-tint);
+  --nav-collapse-icon-color: var(--gl-paper-faint);
+  --nav-indentation-guide-color: var(--gl-line);
+}
+
+.tree-item-self:hover:not(.is-active) {
+  text-shadow: var(--gl-aberration);
+}
+
+.tree-item-self.is-active,
+.tree-item-self.is-active:hover {
+  box-shadow: 3px 0 0 var(--gl-ch-a);
+}
+
+.nav-folder-title {
+  font-family: var(--gl-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gl-paper);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  --background-primary: var(--gl-soot);
+}
+
+.setting-item-heading .setting-item-name,
+.vertical-tab-header-group-title {
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  letter-spacing: var(--gl-label-tracking);
+  text-transform: uppercase;
+}
+
+.vertical-tab-nav-item.is-active {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+}
+
+
+/* ==========================================================================
+   19. TABS & WINDOW FRAME
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --titlebar-background: var(--gl-void);
+  --titlebar-background-focused: var(--gl-void);
+  --titlebar-border-color: var(--gl-line);
+  --ribbon-background: var(--gl-void);
+  --ribbon-background-collapsed: var(--gl-void);
+  --tab-container-background: var(--gl-soot);
+  --tab-background-active: var(--gl-charcoal);
+  --tab-text-color: var(--gl-paper-faint);
+  --tab-text-color-active: var(--gl-paper-dim);
+  --tab-text-color-focused: var(--gl-paper-dim);
+  --tab-text-color-focused-active: var(--gl-paper);
+  --tab-text-color-focused-active-current: var(--gl-paper);
+  --tab-text-color-focused-highlighted: var(--gl-signal);
+  --tab-outline-color: var(--gl-line);
+  --tab-divider-color: var(--gl-line);
+}
+
+body {
+  --tab-radius-active: 0;
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--gl-font-mono);
+  font-size: 0.76em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The active tab's top edge is lit only part of the way across. */
+.workspace-tabs.mod-active .workspace-tab-header.is-active {
+  background-image:
+    linear-gradient(var(--gl-signal), var(--gl-signal)),
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a));
+  background-size: 62% 2px, 10% 2px;
+  background-position: left top, right 8% top;
+  background-repeat: no-repeat;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner-title {
+  text-shadow: var(--gl-aberration);
+}
+
+.workspace-ribbon {
+  border-inline-end: 1px solid var(--gl-line);
+}
+
+
+/* ==========================================================================
+   20. INPUTS, BUTTONS, MENUS & MODALS
+   ========================================================================== */
+
+body {
+  --input-radius: 0;
+  --button-radius: 0;
+  --modal-radius: 0;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --modal-background: var(--gl-slab);
+  --modal-border-color: var(--gl-line-hi);
+  --prompt-border-color: var(--gl-signal);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 1px var(--gl-signal), 3px 3px 0 var(--gl-ch-a);
+}
+
+button.mod-cta {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+  font-family: var(--gl-font-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: box-shadow 80ms steps(2), translate 80ms steps(2);
+}
+
+/* A distorted hover: the button jumps, leaving its red channel behind. */
+button.mod-cta:hover {
+  background-color: var(--gl-signal);
+  translate: -2px -2px;
+  box-shadow: 4px 4px 0 var(--gl-ch-a), 6px 6px 0 var(--gl-ch-b);
+}
+
+.prompt,
+.modal,
+.menu,
+.suggestion-container {
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--gl-shadow) 55%, transparent), var(--shadow-l);
+}
+
+.menu,
+.suggestion-container {
+  background-color: var(--gl-slab);
+}
+
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-disabled):not(.is-label) {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+}
+
+.suggestion-item.is-selected :is(.suggestion-note, .suggestion-flair, .suggestion-hotkey),
+.menu-item.selected:not(.is-disabled):not(.is-label) .menu-item-icon {
+  color: var(--gl-on-signal);
+}
+
+.modal-title {
+  font-family: var(--gl-font-display);
+  text-transform: uppercase;
+  text-shadow: var(--gl-aberration);
+}
+
+
+/* ==========================================================================
+   21. STATUS BAR & SCROLLBARS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --status-bar-background: var(--gl-void);
+  --status-bar-border-color: var(--gl-line);
+  --status-bar-text-color: var(--gl-paper-faint);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--gl-line-hi) 80%, transparent);
+  --scrollbar-active-thumb-bg: var(--gl-signal);
+}
+
+.status-bar {
+  font-family: var(--gl-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-bar-item:hover {
+  text-shadow: var(--gl-aberration);
+}
+
+
+/* ==========================================================================
+   22. GRAPH VIEW
+   A signal map. Links run in the primary signal, hovering a note flashes it
+   and its neighbours in the first split channel, and a slow scanning beam
+   sweeps the screen behind them.
+
+   The graph is drawn on a transparent canvas, so everything painted on
+   .view-content shows through behind it. Obsidian reads each graph colour,
+   with its opacity, from hidden .graph-view.color-* elements: the --graph-*
+   variables cover the main ones, and the rules after them set the hover
+   highlights, the ring round the focused note and the arrows, which have no
+   variables. The frame and label are pseudo-elements on .view-content at
+   z-index -1, so they sit under the canvas and take no pointer events.
+   ========================================================================== */
+
+body {
+  --gl-graph-threads: 0.34;
+  --gl-graph-label: "\25CF\2002SIGNAL MAP  //  LIVE";
+}
+
+.theme-dark,
+.theme-light {
+  --graph-node: var(--gl-paper);
+  --graph-node-focused: var(--gl-signal);
+  --graph-node-tag: var(--gl-ch-a);
+  --graph-node-attachment: var(--gl-ch-b);
+  --graph-node-unresolved: var(--gl-paper-faint);
+  --graph-line: var(--gl-signal);
+  --graph-text: var(--gl-paper-dim);
+}
+
+.graph-view.color-line {
+  opacity: var(--gl-graph-threads);
+}
+
+.graph-view.color-arrow {
+  color: var(--gl-signal);
+  opacity: 0.7;
+}
+
+.graph-view.color-circle {
+  color: var(--gl-signal);
+}
+
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--gl-ch-a);
+}
+
+/* --- The screen ----------------------------------------------------------- */
+
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(var(--gl-ch-a), var(--gl-ch-a)),
+    linear-gradient(var(--gl-ch-b), var(--gl-ch-b)),
+    linear-gradient(var(--gl-signal), var(--gl-signal)),
+    radial-gradient(ellipse at center, transparent 50%, color-mix(in srgb, var(--gl-void) 70%, transparent) 100%),
+    repeating-linear-gradient(transparent 0 2px, var(--gl-scanline) 2px 3px),
+    var(--gl-noise);
+  background-size: 3px 18%, 3px 9%, 3px 60px, 100% 100%, 100% 100%, 160px 160px;
+  background-position: left 0 top 22%, right 0 top 61%, right 0 top 40%, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+
+body.gl-graph-plain .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  background-image: none;
+}
+
+/* The scanning beam: a band of signal moving down the screen. Transformed,
+   not repositioned, so it costs no layout. */
+@keyframes gl-sweep {
+  from { transform: translateY(-160px); }
+  to   { transform: translateY(110vh); }
+}
+
+.workspace-leaf-content[data-type="graph"] > .view-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(transparent,
+    color-mix(in srgb, var(--gl-signal) 5%, transparent) 70%,
+    color-mix(in srgb, var(--gl-signal) 14%, transparent) 99%,
+    transparent);
+  animation: gl-sweep 7s linear infinite;
+}
+
+body.gl-calm-graph .workspace-leaf-content[data-type="graph"] > .view-content::before {
+  animation: none;
+  opacity: 0;
+}
+
+.workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: var(--gl-graph-label);
+  position: absolute;
+  left: 1.4rem;
+  bottom: 1.1rem;
+  z-index: -1;
+  pointer-events: none;
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  letter-spacing: var(--gl-label-tracking);
+  white-space: pre;
+  color: var(--gl-paper-faint);
+}
+
+body.gl-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.gl-graph-plain .workspace-leaf-content[data-type="graph"] > .view-content::after,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::before,
+body.is-mobile .workspace-leaf-content[data-type="graph"] > .view-content::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-content[data-type="graph"] > .view-content::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* --- The controls, as a patch panel ---------------------------------------- */
+
+.graph-controls {
+  background-color: var(--gl-slab);
+  border: 1px solid var(--gl-line-hi);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--gl-ch-a) 55%, transparent);
+}
+
+.graph-controls.is-close {
+  box-shadow: none;
+}
+
+.graph-controls .graph-control-section > .tree-item-self {
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  letter-spacing: var(--gl-label-tracking);
+  text-transform: uppercase;
+  color: var(--gl-signal);
+}
+
+.graph-controls .graph-control-section > .tree-item-self:hover {
+  text-shadow: var(--gl-aberration);
+}
+
+.graph-controls .graph-control-section + .graph-control-section {
+  border-top: 1px solid var(--gl-line);
+}
+
+.graph-controls .setting-item-name {
+  font-family: var(--gl-font-mono);
+  color: var(--gl-paper-dim);
+}
+
+
+/* ==========================================================================
+   23. CANVAS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --canvas-background: var(--gl-charcoal);
+  --canvas-dot-pattern: var(--gl-line-hi);
+  --canvas-color-1: var(--gl-red-rgb);
+  --canvas-color-2: var(--gl-amber-rgb);
+  --canvas-color-3: var(--gl-acid-rgb);
+  --canvas-color-4: var(--gl-cyan-rgb);
+  --canvas-color-5: var(--gl-blue-rgb);
+  --canvas-color-6: var(--gl-violet-rgb);
+}
+
+.canvas-node-container {
+  border-radius: 0;
+}
+
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  box-shadow: 5px 5px 0 rgba(var(--canvas-color, var(--gl-signal-rgb)), 0.35);
+}
+
+
+/* ==========================================================================
+   24. SEARCH
+   ========================================================================== */
+
+.search-result-file-matched-text {
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+}
+
+.search-result-file-title {
+  color: var(--gl-paper);
+}
+
+.search-result-count,
+.tree-item-flair {
+  font-family: var(--gl-font-mono);
+}
+
+
+/* ==========================================================================
+   25. TAGS
+   Outlined labels in a list, like a type foundry's index; hovered, they
+   print in reverse.
+   ========================================================================== */
+
+body {
+  --tag-size: 0.76em;
+  --tag-radius: 0;
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.1em;
+  --tag-weight: 500;
+}
+
+.theme-dark,
+.theme-light {
+  --tag-color: var(--gl-paper);
+  --tag-color-hover: var(--gl-on-signal);
+  --tag-background: transparent;
+  --tag-background-hover: var(--gl-signal);
+  --tag-border-color: var(--gl-paper-dim);
+  --tag-border-color-hover: var(--gl-signal);
+}
+
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--gl-font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   26. EMPTY TAB
+   Dead air: a few torn bars of signal across the dark.
+   ========================================================================== */
+
+.workspace-leaf-content[data-type="empty"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--gl-ch-a) 55%, transparent), color-mix(in srgb, var(--gl-ch-a) 55%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--gl-ch-b) 50%, transparent), color-mix(in srgb, var(--gl-ch-b) 50%, transparent)),
+    linear-gradient(var(--gl-signal), var(--gl-signal)),
+    linear-gradient(color-mix(in srgb, var(--gl-ch-a) 30%, transparent), color-mix(in srgb, var(--gl-ch-a) 30%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--gl-ch-b) 35%, transparent), color-mix(in srgb, var(--gl-ch-b) 35%, transparent)),
+    repeating-linear-gradient(transparent 0 2px, var(--gl-scanline) 2px 3px),
+    var(--gl-noise);
+  background-size: 22% 6px, 31% 3px, 9% 2px, 40% 14px, 12% 4px, 100% 100%, 160px 160px;
+  background-position: 8% 24%, 61% 27%, 70% 71%, 100% 76%, 14% 80%, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+
+.empty-state-title {
+  font-family: var(--gl-font-display);
+  font-size: 1.6em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gl-paper);
+  text-shadow: var(--gl-aberration);
+}
+
+.empty-state-title::after {
+  content: "_";
+  color: var(--gl-signal);
+}
+
+
+/* ==========================================================================
+   27. LAB CALLOUTS
+     > [!experiment]  something being tried
+     > [!signal]      something received
+     > [!noise]       something to ignore, for now
+     > [!corrupt]     something broken
+     > [!patch]       a fix
+     > [!log]         a record
+     > [!override]    a decision against the rules
+   ========================================================================== */
+
+.callout[data-callout="experiment"] { --callout-color: var(--gl-acid-rgb);   --callout-icon: lucide-flask-conical; }
+.callout[data-callout="signal"]     { --callout-color: var(--gl-cyan-rgb);   --callout-icon: lucide-radio; }
+.callout[data-callout="noise"]      { --callout-color: var(--gl-grey-rgb);   --callout-icon: lucide-audio-waveform; }
+.callout[data-callout="corrupt"]    { --callout-color: var(--gl-red-rgb);    --callout-icon: lucide-file-warning; }
+.callout[data-callout="patch"]      { --callout-color: var(--gl-blue-rgb);   --callout-icon: lucide-bandage; }
+.callout[data-callout="log"]        { --callout-color: var(--gl-violet-rgb); --callout-icon: lucide-terminal; }
+.callout[data-callout="override"]   { --callout-color: var(--gl-amber-rgb);  --callout-icon: lucide-zap; }
+
+
+/* ==========================================================================
+   28. COMMUNITY PLUGINS
+   ========================================================================== */
+
+.dataview.inline-field-key {
+  font-family: var(--gl-font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gl-paper-faint);
+  background-color: var(--gl-pit);
+}
+
+.dataview.inline-field-value {
+  font-family: var(--gl-font-mono);
+  font-size: 0.85em;
+  color: var(--gl-on-signal);
+  background-color: var(--gl-signal);
+}
+
+.tasks-list-text .task-due,
+.tasks-list-text .task-scheduled,
+.tasks-list-text .task-start,
+.task-extras {
+  font-family: var(--gl-font-mono);
+  font-size: 0.82em;
+}
+
+.kanban-plugin {
+  --kanban-lane-background: var(--gl-pit);
+}
+
+.kanban-plugin__lane-title-text {
+  font-family: var(--gl-font-mono);
+  font-size: var(--gl-label-size);
+  letter-spacing: var(--gl-label-tracking);
+  text-transform: uppercase;
+}
+
+.kanban-plugin__item {
+  border-radius: 0;
+}
+
+#calendar-container {
+  --color-background-heading: transparent;
+  --color-background-day: transparent;
+  --color-dot: var(--gl-signal);
+  --color-text-day: var(--gl-paper-dim);
+  --color-text-today: var(--gl-signal);
+  --color-text-title: var(--gl-paper);
+  --color-arrow: var(--gl-paper-faint);
+}
+
+#calendar-container .day,
+#calendar-container .week-num,
+#calendar-container .title {
+  font-family: var(--gl-font-mono);
+}
+
+
+/* ==========================================================================
+   29. MOBILE
+   ========================================================================== */
+
+body.is-mobile {
+  --file-margins: 1.4rem 1.1rem 5rem 1.4rem;
+  --inline-title-size: 1.9em;
+}
+
+body.is-mobile .markdown-rendered table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* There is no hover on a touch screen, so there is nothing to glitch. */
+body.is-mobile .markdown-rendered a.internal-link:hover {
+  animation: none;
+}
+
+
+/* ==========================================================================
+   30. PRINT
+   Signal lost: plain black on white.
+   ========================================================================== */
+
+@media print {
+  .theme-dark,
+  .theme-light {
+    --background-primary: #ffffff;
+    --gl-charcoal: #ffffff;
+    --gl-paper: #111111;
+    --gl-paper-dim: #444444;
+    --gl-paper-faint: #777777;
+    --gl-pit: #f3f3f3;
+    --gl-line: #cccccc;
+    --gl-line-hi: #999999;
+    --gl-split: 0;
+  }
+
+  .workspace-leaf-content[data-type="markdown"] > .view-content {
+    background-image: none;
+  }
+}
+
+
+/* ==========================================================================
+   31. MOTION
+   With reduced motion asked for, nothing jumps: the interference burst and
+   the button jump are off, and hovers keep only their colour.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.gl-calm-links) .markdown-rendered a.internal-link:hover,
+  body:not(.gl-calm-links) .cm-s-obsidian .cm-hmd-internal-link:hover {
+    animation: none;
+  }
+
+  button.mod-cta,
+  button.mod-cta:hover {
+    transition: none;
+    translate: none;
+  }
+}

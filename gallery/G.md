@@ -50,32 +50,35 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/glint"><img src="../themes/glint/screenshot.jpg" alt="Glint" width="100%" loading="lazy"></a><br><a href="../themes/glint"><b>Glint</b></a></td>
+<td width="33%" valign="top"><a href="../themes/glitch-laboratory"><img src="../themes/glitch-laboratory/screenshot.png" alt="Glitch Laboratory" width="100%" loading="lazy"></a><br><a href="../themes/glitch-laboratory"><b>Glitch Laboratory</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gneiss"><img src="../themes/gneiss/screenshot.png" alt="Gneiss" width="100%" loading="lazy"></a><br><a href="../themes/gneiss"><b>Gneiss</b></a></td>
-<td width="33%" valign="top"><a href="../themes/gogoga"><img src="../themes/gogoga/screenshot.png" alt="gogoga" width="100%" loading="lazy"></a><br><a href="../themes/gogoga"><b>gogoga</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/gogoga"><img src="../themes/gogoga/screenshot.png" alt="gogoga" width="100%" loading="lazy"></a><br><a href="../themes/gogoga"><b>gogoga</b></a></td>
 <td width="33%" valign="top"><a href="../themes/golden-book"><img src="../themes/golden-book/screenshot.png" alt="Golden Book" width="100%" loading="lazy"></a><br><a href="../themes/golden-book"><b>Golden Book</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/golden-coffee"><img src="../themes/golden-coffee/screenshot.png" alt="Golden Coffee" width="100%" loading="lazy"></a><br><a href="../themes/golden-coffee"><b>Golden Coffee</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/golden-topaz"><img src="../themes/golden-topaz/screenshot.png" alt="Golden Topaz" width="100%" loading="lazy"></a><br><a href="../themes/golden-topaz"><b>Golden Topaz</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/golden-topaz"><img src="../themes/golden-topaz/screenshot.png" alt="Golden Topaz" width="100%" loading="lazy"></a><br><a href="../themes/golden-topaz"><b>Golden Topaz</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gotham"><img src="../themes/gotham/screenshot.png" alt="Gotham" width="100%" loading="lazy"></a><br><a href="../themes/gotham"><b>Gotham</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/gothic"><img src="../themes/gothic/screenshot.png" alt="Gothic" width="100%" loading="lazy"></a><br><a href="../themes/gothic"><b>Gothic</b></a></td>
-<td width="33%" valign="top"><a href="../themes/graphite-island-spectrum"><img src="../themes/graphite-island-spectrum/screenshot.png" alt="Graphite Island Spectrum" width="100%" loading="lazy"></a><br><a href="../themes/graphite-island-spectrum"><b>Graphite Island Spectrum</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/graphite-island-spectrum"><img src="../themes/graphite-island-spectrum/screenshot.png" alt="Graphite Island Spectrum" width="100%" loading="lazy"></a><br><a href="../themes/graphite-island-spectrum"><b>Graphite Island Spectrum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/green-holiday"><img src="../themes/green-holiday/screenshot.png" alt="Green Holiday" width="100%" loading="lazy"></a><br><a href="../themes/green-holiday"><b>Green Holiday</b></a></td>
 <td width="33%" valign="top"><a href="../themes/green-nightmare"><img src="../themes/green-nightmare/screenshot.png" alt="Green Nightmare" width="100%" loading="lazy"></a><br><a href="../themes/green-nightmare"><b>Green Nightmare</b></a></td>
-<td width="33%" valign="top"><a href="../themes/grill"><img src="../themes/grill/screenshot.png" alt="Grill" width="100%" loading="lazy"></a><br><a href="../themes/grill"><b>Grill</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/grill"><img src="../themes/grill/screenshot.png" alt="Grill" width="100%" loading="lazy"></a><br><a href="../themes/grill"><b>Grill</b></a></td>
 <td width="33%" valign="top"><a href="../themes/grimoire"><img src="../themes/grimoire/screenshot.png" alt="Grimoire" width="100%" loading="lazy"></a><br><a href="../themes/grimoire"><b>Grimoire</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/grimoire-app"><img src="../themes/grimoire-app/screenshot.png" alt="Grimoire App" width="100%" loading="lazy"></a><br><a href="../themes/grimoire-app"><b>Grimoire App</b></a></td>
-<td width="33%" valign="top"><a href="../themes/gruber-darker"><img src="../themes/gruber-darker/screenshot.png" alt="Gruber Darker" width="100%" loading="lazy"></a><br><a href="../themes/gruber-darker"><b>Gruber Darker</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/gruber-darker"><img src="../themes/gruber-darker/screenshot.png" alt="Gruber Darker" width="100%" loading="lazy"></a><br><a href="../themes/gruber-darker"><b>Gruber Darker</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gruvbox-calm"><img src="../themes/gruvbox-calm/screenshot.png" alt="Gruvbox Calm" width="100%" loading="lazy"></a><br><a href="../themes/gruvbox-calm"><b>Gruvbox Calm</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gummy"><img src="../themes/gummy/screenshot.png" alt="gummy" width="100%" loading="lazy"></a><br><a href="../themes/gummy"><b>gummy</b></a> <sub>(no longer listed)</sub></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/gummy-revived"><img src="../themes/gummy-revived/screenshot.png" alt="Gummy-Revived" width="100%" loading="lazy"></a><br><a href="../themes/gummy-revived"><b>Gummy-Revived</b></a></td>
 </tr>
 </table>
