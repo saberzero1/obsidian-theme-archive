@@ -18,8 +18,8 @@ them; if you have one installed, it explains how to send it in.
 | Listed in Obsidian | 1,149 | 13,120 |
 | Delisted | 216 | 2,032 |
 | Removed (with an official reason) | 21 | 221 |
-| Submitted, never listed | 45 | 62 |
-| **Total** | **1,431** | **15,435** |
+| Submitted, never listed | 45 | 64 |
+| **Total** | **1,431** | **15,437** |
 <!-- /counts -->
 
 Delisted themes were once listed and later dropped; removed themes were
