@@ -114,7 +114,7 @@
 <td width="33%" valign="top"><a href="../themes/modern-dark"><img src="../themes/modern-dark/screenshot.png" alt="Modern Dark" width="100%" loading="lazy"></a><br><a href="../themes/modern-dark"><b>Modern Dark</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/modern-genz-vibedose"><img src="../themes/modern-genz-vibedose/screenshot.png" alt="Modern GenZ Vibedose" width="100%" loading="lazy"></a><br><a href="../themes/modern-genz-vibedose"><b>Modern GenZ Vibedose</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/modern-genz-vibedose"><img src="../themes/modern-genz-vibedose/screenshot.png" alt="Modern GenZ Vibedose" width="100%" loading="lazy"></a><br><a href="../themes/modern-genz-vibedose"><b>Modern GenZ Vibedose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mokume"><img src="../themes/mokume/screenshot.png" alt="Mokume" width="100%" loading="lazy"></a><br><a href="../themes/mokume"><b>Mokume</b></a></td>
 <td width="33%" valign="top"><a href="../themes/molan"><img src="../themes/molan/screenshot.png" alt="MoLan" width="100%" loading="lazy"></a><br><a href="../themes/molan"><b>MoLan</b></a></td>
 </tr>
