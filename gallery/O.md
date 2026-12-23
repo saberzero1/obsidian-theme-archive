@@ -75,7 +75,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/opal"><img src="../themes/opal/screenshot.png" alt="Opal" width="100%" loading="lazy"></a><br><a href="../themes/opal"><b>Opal</b></a></td>
-<td width="33%" valign="top"><a href="../themes/opencode"><img src="../themes/opencode/screenshot.png" alt="OpenCode" width="100%" loading="lazy"></a><br><a href="../themes/opencode"><b>OpenCode</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/opencode"><img src="../themes/opencode/screenshot.png" alt="OpenCode" width="100%" loading="lazy"></a><br><a href="../themes/opencode"><b>OpenCode</b></a></td>
 <td width="33%" valign="top"><a href="../themes/opendian"><img src="../themes/opendian/screenshot.png" alt="Opendian" width="100%" loading="lazy"></a><br><a href="../themes/opendian"><b>Opendian</b></a></td>
 </tr>
 <tr>

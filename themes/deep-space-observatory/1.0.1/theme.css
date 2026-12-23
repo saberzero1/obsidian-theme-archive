@@ -1,0 +1,1896 @@
+/* ==========================================================================
+   DEEP SPACE OBSERVATORY
+   An astronomical research station for Obsidian.
+   Deep navy, muted cyan and violet, fine grid lines, small uppercase
+   metadata, and graphs and tables read like instruments.
+
+   Author: Kaveesha
+   Licence: MIT
+
+   Structure
+     01. Palette
+     02. Colour schemes
+     03. Typography
+     04. Layout & the instrument grid
+     05. Observation log
+     06. Headings
+     07. Links
+     08. Emphasis & highlights
+     09. Blockquotes
+     10. Callouts
+     11. Code
+     12. Tables
+     13. Lists & checkboxes
+     14. Rules, embeds & images
+     15. Navigation & sidebars
+     16. Tabs & window frame
+     17. Inputs, buttons, menus & modals
+     18. Status bar
+     19. Scrollbars
+     20. Graph view
+     21. Canvas
+     22. Search
+     23. Tags
+     24. Empty tab
+     25. Accent bands
+     26. Station callouts
+     27. Community plugins
+     28. Mobile
+     29. Print
+     30. Motion
+
+   Everything is driven by the palette in section 01. The optional block
+   below is read by the Style Settings plugin; without it the theme runs on
+   its defaults.
+   ========================================================================== */
+
+/* @settings
+
+name: Deep Space Observatory
+id: deep-space-observatory
+settings:
+
+  -
+    id: dso-info
+    title: About
+    type: info-text
+    markdown: true
+    description: "Every colour derives from one palette, so the accent band below retunes the whole station. Settings here override the theme; your own CSS snippets still override these."
+
+  -
+    id: dso-heading-station
+    title: Station
+    type: heading
+    level: 1
+    collapsed: false
+
+  -
+    id: dso-band
+    title: Accent band
+    description: "Which wavelength the instruments glow in. Red light dims the whole interface to red, the way observatories keep their eyes dark-adapted; in light mode it only changes the accent."
+    type: class-select
+    allowEmpty: false
+    default: dso-band-cyan
+    options:
+      -
+        label: Cyan, with violet secondary
+        value: dso-band-cyan
+      -
+        label: Violet, with cyan secondary
+        value: dso-band-violet
+      -
+        label: Red light (dark adaptation)
+        value: dso-band-red
+
+  -
+    id: dso-glow-strength
+    title: Glow strength
+    description: "How brightly active elements glow. 0 turns the glow off."
+    type: variable-number-slider
+    default: 35
+    min: 0
+    max: 80
+    step: 5
+
+  -
+    id: dso-heading-grid
+    title: Instrument grid
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: dso-no-grid
+    title: Hide the grid
+    description: "Removes the fine grid behind notes and the polar grid behind the graph."
+    type: class-toggle
+    default: false
+
+  -
+    id: dso-grid-cell
+    title: Grid cell size
+    description: "Spacing of the minor grid lines. Major lines fall every fifth cell."
+    type: variable-number-slider
+    default: 24
+    min: 12
+    max: 48
+    step: 4
+    format: px
+
+  -
+    id: dso-heading-log
+    title: Observation log
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: dso-kicker
+    title: Title kicker
+    description: "The small uppercase line above each note's title."
+    type: variable-text
+    default: "OBSERVATION LOG"
+    quotes: true
+
+  -
+    id: dso-no-kicker
+    title: Hide the title kicker
+    type: class-toggle
+    default: false
+
+  -
+    id: dso-no-log-strip
+    title: Plain properties
+    description: "By default the properties entry, sector, epoch and date line up as a log strip: ENTRY 024 · SECTOR 03 · 2026. Turn this on to show them as ordinary rows."
+    type: class-toggle
+    default: false
+
+  -
+    id: dso-no-frames
+    title: Plain images
+    description: "Removes the corner brackets drawn around images."
+    type: class-toggle
+    default: false
+
+  -
+    id: dso-beacon
+    title: Status beacon
+    description: "A small pulsing SIGNAL ACQUIRED readout at the start of the status bar."
+    type: class-toggle
+    default: true
+
+  -
+    id: dso-beacon-text
+    title: Beacon text
+    type: variable-text
+    default: "SIGNAL ACQUIRED"
+    quotes: true
+
+  -
+    id: dso-heading-type
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: dso-font-text
+    title: Reading font
+    description: "The face used for note text. A clean grotesque suits the station."
+    type: variable-text
+    default: "Inter, IBM Plex Sans, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+
+  -
+    id: dso-font-ui
+    title: Interface font
+    type: variable-text
+    default: "Inter, IBM Plex Sans, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+
+  -
+    id: dso-font-mono
+    title: Instrument font
+    description: "The monospace face used for code, metadata, tables headers and readouts."
+    type: variable-text
+    default: "JetBrains Mono, IBM Plex Mono, Cascadia Mono, Cascadia Code, SF Mono, Consolas, monospace"
+
+  -
+    id: dso-mono-headings
+    title: Instrument headings
+    description: "Sets H1 to H4 in the monospace face, for a full console look."
+    type: class-toggle
+    default: false
+
+  -
+    id: file-line-width
+    title: Readable line width
+    type: variable-text
+    default: 46rem
+
+*/
+
+
+/* ==========================================================================
+   01. PALETTE
+   The station's raw colours. Nothing below this block hard-codes a colour.
+
+   Names keep their meaning in both schemes: --dso-navy is always the
+   reading surface, --dso-star always the text on it, --dso-line always a
+   hairline. Dark mode is the control room at night; light mode is the same
+   station's printed star atlas by day.
+
+   The *-rgb triplets exist because Obsidian's callout and canvas colours
+   take bare "r, g, b" values rather than colours.
+   ========================================================================== */
+
+.theme-dark {
+  /* Hull, from deepest space up to raised panels */
+  --dso-void:       #050912;  /* frame, title bar, ribbon */
+  --dso-deep:       #080f1c;  /* sidebars */
+  --dso-navy:       #0b1424;  /* reading surface */
+  --dso-hull:       #0f1a2d;  /* recessed wells: code, inputs */
+  --dso-panel:      #132036;  /* raised panels: callouts, menus */
+  --dso-panel-hi:   #1a2944;
+  --dso-line:       #1d2c47;  /* hairlines */
+  --dso-line-hi:    #2b3e62;
+
+  /* Starlight */
+  --dso-star:       #d6dfee;  /* primary text */
+  --dso-star-dim:   #93a2bf;
+  --dso-star-faint: #5c6b8b;
+
+  /* Instrument light */
+  --dso-cyan:          #5ec4d6;
+  --dso-cyan-bright:   #95e5f2;
+  --dso-cyan-deep:     #2a7d8f;
+  --dso-violet:        #9d8be0;
+  --dso-violet-bright: #c3b5f6;
+  --dso-violet-deep:   #594a98;
+
+  /* Status lamps */
+  --dso-green:  #5ed3a0;
+  --dso-amber:  #e4b566;
+  --dso-orange: #eb9a62;
+  --dso-red:    #ee7885;
+  --dso-blue:   #6f9be8;
+  --dso-pink:   #df8bc8;
+
+  --dso-cyan-rgb:   94, 196, 214;
+  --dso-violet-rgb: 157, 139, 224;
+  --dso-green-rgb:  94, 211, 160;
+  --dso-amber-rgb:  228, 181, 102;
+  --dso-orange-rgb: 235, 154, 98;
+  --dso-red-rgb:    238, 120, 133;
+  --dso-blue-rgb:   111, 155, 232;
+  --dso-pink-rgb:   223, 139, 200;
+  --dso-grey-rgb:   147, 162, 191;
+
+  /* What shadows are made of */
+  --dso-shadow: #02050b;
+}
+
+.theme-light {
+  /* Paper, from the frame in to the page */
+  --dso-void:       #dbe2ed;
+  --dso-deep:       #e6ebf3;
+  --dso-navy:       #f6f8fb;
+  --dso-hull:       #edf1f7;
+  --dso-panel:      #e9eef6;
+  --dso-panel-hi:   #dde4ef;
+  --dso-line:       #cfd8e6;
+  --dso-line-hi:    #afbcd2;
+
+  /* Printer's ink, navy rather than black */
+  --dso-star:       #15203a;
+  --dso-star-dim:   #475677;
+  --dso-star-faint: #7884a1;
+
+  /* The instrument colours, deepened to hold against paper.
+     "Bright" means more emphatic, so it is darker here. */
+  --dso-cyan:          #14707f;
+  --dso-cyan-bright:   #0b5865;
+  --dso-cyan-deep:     #6eb2bf;
+  --dso-violet:        #5d48a6;
+  --dso-violet-bright: #47338c;
+  --dso-violet-deep:   #a597d6;
+
+  --dso-green:  #1b8556;
+  --dso-amber:  #94650f;
+  --dso-orange: #b35a1c;
+  --dso-red:    #bd3648;
+  --dso-blue:   #2d5db4;
+  --dso-pink:   #a43a83;
+
+  --dso-cyan-rgb:   20, 112, 127;
+  --dso-violet-rgb: 93, 72, 166;
+  --dso-green-rgb:  27, 133, 86;
+  --dso-amber-rgb:  148, 101, 15;
+  --dso-orange-rgb: 179, 90, 28;
+  --dso-red-rgb:    189, 54, 72;
+  --dso-blue-rgb:   45, 93, 180;
+  --dso-pink-rgb:   164, 58, 131;
+  --dso-grey-rgb:   71, 86, 119;
+
+  --dso-shadow: #4a5878;
+}
+
+
+/* ==========================================================================
+   02. COLOUR SCHEMES
+   Obsidian's own variables, mapped onto the palette. The mapping is shared
+   between the schemes; only what genuinely differs is split out after.
+   ========================================================================== */
+
+body {
+  /* Tunables. Style Settings overrides these from body.css-settings-manager. */
+  --dso-glow-strength: 35;
+  --dso-grid-cell: 24px;
+  --dso-kicker: "OBSERVATION LOG";
+  --dso-beacon-text: "SIGNAL ACQUIRED";
+}
+
+.theme-dark,
+.theme-light {
+  /* --- The accent band ------------------------------------------------- */
+  /* Primary instrument light and its secondary. Section 25 swaps them. */
+  --dso-accent:        var(--dso-cyan);
+  --dso-accent-bright: var(--dso-cyan-bright);
+  --dso-accent-deep:   var(--dso-cyan-deep);
+  --dso-accent-rgb:    var(--dso-cyan-rgb);
+  --dso-second:        var(--dso-violet);
+  --dso-second-bright: var(--dso-violet-bright);
+  --dso-second-deep:   var(--dso-violet-deep);
+  --dso-second-rgb:    var(--dso-violet-rgb);
+
+  /* --- Derived light --------------------------------------------------- */
+  --dso-glow:       color-mix(in srgb, var(--dso-accent) calc(var(--dso-glow-strength) * 1%), transparent);
+  --dso-glow-soft:  color-mix(in srgb, var(--dso-accent) calc(var(--dso-glow-strength) * 0.5%), transparent);
+  --dso-tint:       color-mix(in srgb, var(--dso-accent) 10%, transparent);
+  --dso-tint-strong: color-mix(in srgb, var(--dso-accent) 18%, transparent);
+  --dso-second-tint: color-mix(in srgb, var(--dso-second) 10%, transparent);
+
+  --dso-grid-minor: color-mix(in srgb, var(--dso-line) 55%, transparent);
+  --dso-grid-major: color-mix(in srgb, var(--dso-line-hi) 45%, transparent);
+  --dso-bracket:    color-mix(in srgb, var(--dso-accent) 60%, transparent);
+
+  /* Corner brackets, as a background layer list. Used on tables, images and
+     the properties block, like the registration marks on a plate. */
+  --dso-corners:
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) left top / 10px 1px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) left top / 1px 10px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) right top / 10px 1px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) right top / 1px 10px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) left bottom / 10px 1px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) left bottom / 1px 10px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) right bottom / 10px 1px no-repeat,
+    linear-gradient(var(--dso-bracket), var(--dso-bracket)) right bottom / 1px 10px no-repeat;
+
+  /* --- Base ramp ------------------------------------------------------- */
+  --color-base-00:  var(--dso-navy);
+  --color-base-05:  var(--dso-hull);
+  --color-base-10:  var(--dso-panel);
+  --color-base-20:  var(--dso-panel-hi);
+  --color-base-25:  var(--dso-line);
+  --color-base-30:  var(--dso-line-hi);
+  --color-base-50:  var(--dso-star-faint);
+  --color-base-60:  var(--dso-star-dim);
+  --color-base-100: var(--dso-star);
+
+  /* --- Extended colours ------------------------------------------------ */
+  --color-red:    var(--dso-red);
+  --color-orange: var(--dso-orange);
+  --color-yellow: var(--dso-amber);
+  --color-green:  var(--dso-green);
+  --color-cyan:   var(--dso-cyan);
+  --color-blue:   var(--dso-blue);
+  --color-purple: var(--dso-violet);
+  --color-pink:   var(--dso-pink);
+
+  --color-red-rgb:    var(--dso-red-rgb);
+  --color-orange-rgb: var(--dso-orange-rgb);
+  --color-yellow-rgb: var(--dso-amber-rgb);
+  --color-green-rgb:  var(--dso-green-rgb);
+  --color-cyan-rgb:   var(--dso-cyan-rgb);
+  --color-blue-rgb:   var(--dso-blue-rgb);
+  --color-purple-rgb: var(--dso-violet-rgb);
+  --color-pink-rgb:   var(--dso-pink-rgb);
+
+  --color-accent:   var(--dso-accent);
+  --color-accent-1: var(--dso-accent-bright);
+  --color-accent-2: var(--dso-accent-bright);
+
+  /* --- Surfaces -------------------------------------------------------- */
+  --background-primary:       var(--dso-navy);
+  --background-primary-alt:   var(--dso-hull);
+  --background-secondary:     var(--dso-deep);
+  --background-secondary-alt: var(--dso-panel);
+
+  --background-modifier-hover:        color-mix(in srgb, var(--dso-accent) 8%, transparent);
+  --background-modifier-active-hover: var(--dso-tint-strong);
+  --background-modifier-border:       var(--dso-line);
+  --background-modifier-border-hover: var(--dso-line-hi);
+  --background-modifier-border-focus: var(--dso-accent-deep);
+  --background-modifier-form-field:   var(--dso-hull);
+  --background-modifier-message:      var(--dso-panel);
+  --background-modifier-error:        color-mix(in srgb, var(--dso-red) 22%, var(--dso-navy));
+  --background-modifier-error-hover:  color-mix(in srgb, var(--dso-red) 30%, var(--dso-navy));
+  --background-modifier-success:      color-mix(in srgb, var(--dso-green) 22%, var(--dso-navy));
+
+  /* --- Interactive ----------------------------------------------------- */
+  --interactive-normal:       var(--dso-panel);
+  --interactive-hover:        var(--dso-panel-hi);
+  --interactive-accent:       var(--dso-accent-deep);
+  --interactive-accent-hover: var(--dso-accent);
+
+  /* --- Text ------------------------------------------------------------ */
+  --text-normal: var(--dso-star);
+  --text-muted:  var(--dso-star-dim);
+  --text-faint:  var(--dso-star-faint);
+
+  --text-accent:       var(--dso-accent);
+  --text-accent-hover: var(--dso-accent-bright);
+
+  --text-error:   var(--dso-red);
+  --text-success: var(--dso-green);
+  --text-warning: var(--dso-amber);
+
+  --text-selection:    color-mix(in srgb, var(--dso-accent) 24%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--dso-accent) 22%, transparent);
+  --text-highlight-bg-active: color-mix(in srgb, var(--dso-amber) 35%, transparent);
+
+  --caret-color: var(--dso-accent-bright);
+
+  /* --- Icons ----------------------------------------------------------- */
+  --icon-color:         var(--dso-star-faint);
+  --icon-color-hover:   var(--dso-star-dim);
+  --icon-color-active:  var(--dso-accent);
+  --icon-color-focused: var(--dso-star);
+
+  --mono-0:   #000000;
+  --mono-100: #ffffff;
+}
+
+/* --- Night --------------------------------------------------------------- */
+.theme-dark {
+  --accent-h: 189;
+  --accent-s: 59%;
+  --accent-l: 60%;
+
+  --color-base-35: #33476d;
+  --color-base-40: #3f5379;
+  --color-base-70: #b6c3da;
+
+  /* Accent fills take the deepest void for their text. */
+  --text-on-accent:          var(--dso-void);
+  --text-on-accent-inverted: var(--dso-star);
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--dso-shadow) 60%, transparent),
+              0 0 0 1px var(--dso-line);
+  --shadow-l: 0 12px 32px color-mix(in srgb, var(--dso-shadow) 75%, transparent),
+              0 0 0 1px var(--dso-line-hi);
+}
+
+/* --- Day ----------------------------------------------------------------- */
+.theme-light {
+  --accent-h: 188;
+  --accent-s: 73%;
+  --accent-l: 29%;
+
+  --color-base-35: #9eabc3;
+  --color-base-40: #8592ad;
+  --color-base-70: #2b3858;
+
+  --text-on-accent:          #ffffff;
+  --text-on-accent-inverted: var(--dso-star);
+
+  /* By day a glow reads as smudge, so it is held to half strength. */
+  --dso-glow:      color-mix(in srgb, var(--dso-accent) calc(var(--dso-glow-strength) * 0.5%), transparent);
+  --dso-glow-soft: color-mix(in srgb, var(--dso-accent) calc(var(--dso-glow-strength) * 0.25%), transparent);
+  /* Paper shows a grid more plainly than night does, so it is printed fainter. */
+  --dso-grid-minor: color-mix(in srgb, var(--dso-line) 45%, transparent);
+  --dso-grid-major: color-mix(in srgb, var(--dso-line-hi) 35%, transparent);
+
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--dso-shadow) 18%, transparent),
+              0 0 0 1px var(--dso-line);
+  --shadow-l: 0 12px 30px color-mix(in srgb, var(--dso-shadow) 22%, transparent),
+              0 0 0 1px var(--dso-line-hi);
+}
+
+
+/* ==========================================================================
+   03. TYPOGRAPHY
+   A clean grotesque to read in, a monospace for everything an instrument
+   would print. Stacks end in generic families; nothing is fetched.
+   ========================================================================== */
+
+body {
+  --dso-font-text: "Inter", "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI",
+                   system-ui, sans-serif;
+  --dso-font-ui:   "Inter", "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI",
+                   system-ui, sans-serif;
+  --dso-font-mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", "Cascadia Code",
+                   "SF Mono", Consolas, monospace;
+  --dso-font-heading: var(--dso-font-text);
+
+  --font-text-theme:      var(--dso-font-text);
+  --font-interface-theme: var(--dso-font-ui);
+  --font-monospace-theme: var(--dso-font-mono);
+
+  /* The small uppercase voice used for every label on the station. */
+  --dso-label-size: 0.7rem;
+  --dso-label-tracking: 0.14em;
+
+  --line-height-normal: 1.65;
+  --line-height-tight:  1.3;
+
+  --bold-weight: 620;
+  --p-spacing: 1rem;
+  --heading-spacing: 2.4rem;
+}
+
+.theme-dark,
+.theme-light {
+  --bold-color:   var(--dso-star);
+  --italic-color: var(--dso-star);
+  --heading-formatting: var(--dso-line-hi);
+}
+
+body.dso-mono-headings {
+  --dso-font-heading: var(--dso-font-mono);
+}
+
+/* Readouts line up: tables, code and the status bar use tabular figures. */
+.markdown-rendered table,
+.markdown-rendered code,
+.status-bar {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+
+/* ==========================================================================
+   04. LAYOUT & THE INSTRUMENT GRID
+   A fine grid sits behind every note, fixed to the pane rather than the
+   text, so it reads like the reticle of a viewfinder.
+   ========================================================================== */
+
+body {
+  --file-line-width: 46rem;
+  --file-margins: 2.4rem 2.6rem 6rem;
+  --file-header-font: var(--dso-font-mono);
+  --file-header-font-size: var(--dso-label-size);
+  --file-header-font-weight: 500;
+  --file-header-justify: flex-start;
+
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+  --radius-xl: 8px;
+
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+}
+
+.theme-dark,
+.theme-light {
+  --divider-color: var(--dso-line);
+  --divider-color-hover: var(--dso-accent);
+}
+
+.workspace-leaf-content[data-type="markdown"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, var(--dso-glow-soft), transparent 60%),
+    linear-gradient(var(--dso-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dso-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--dso-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dso-grid-minor) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    calc(var(--dso-grid-cell) * 5) calc(var(--dso-grid-cell) * 5),
+    calc(var(--dso-grid-cell) * 5) calc(var(--dso-grid-cell) * 5),
+    var(--dso-grid-cell) var(--dso-grid-cell),
+    var(--dso-grid-cell) var(--dso-grid-cell);
+  background-position: center top, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+body.dso-no-grid .workspace-leaf-content[data-type="markdown"] > .view-content {
+  background-image: radial-gradient(ellipse at 50% -10%, var(--dso-glow-soft), transparent 60%);
+}
+
+/* The file's breadcrumb reads as a station designation. */
+.view-header-title,
+.view-header-breadcrumb {
+  font-family: var(--dso-font-mono);
+  font-size: var(--dso-label-size);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+}
+
+.view-header-title {
+  color: var(--text-muted);
+}
+
+
+/* ==========================================================================
+   05. OBSERVATION LOG
+   The signature. Each note opens like a log entry: a small kicker above the
+   title, then its properties as a readout. The properties entry, sector,
+   epoch and date gather on one line, ENTRY 024 · SECTOR 03 · 2026.
+   ========================================================================== */
+
+body {
+  --inline-title-font: var(--dso-font-heading);
+  --inline-title-size: 2.15em;
+  --inline-title-weight: 650;
+  --inline-title-line-height: 1.15;
+  --inline-title-margin-bottom: 0.6em;
+
+  --metadata-label-font: var(--dso-font-mono);
+  --metadata-label-font-size: var(--dso-label-size);
+  --metadata-label-font-weight: 500;
+  --metadata-input-font: var(--dso-font-mono);
+  --metadata-input-font-size: 0.8rem;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: 0;
+  --metadata-padding: 0.5rem 0.75rem;
+}
+
+.theme-dark,
+.theme-light {
+  --inline-title-color: var(--dso-star);
+  --metadata-background: color-mix(in srgb, var(--dso-hull) 70%, transparent);
+  --metadata-border-color: var(--dso-line);
+  --metadata-divider-color: color-mix(in srgb, var(--dso-line) 60%, transparent);
+  --metadata-label-text-color: var(--dso-star-faint);
+  --metadata-label-text-color-hover: var(--dso-accent);
+  --metadata-input-text-color: var(--dso-star);
+  --metadata-property-background-hover: var(--dso-tint);
+}
+
+/* The kicker: TITAN-style small caps in the accent, set over the title. */
+.inline-title::before {
+  content: var(--dso-kicker);
+  display: block;
+  margin-block-end: 0.55rem;
+  font-family: var(--dso-font-mono);
+  font-size: var(--dso-label-size);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  color: var(--dso-accent);
+  text-shadow: 0 0 10px var(--dso-glow);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.dso-no-kicker .inline-title::before {
+  content: none;
+}
+
+/* The properties block becomes a framed readout. */
+.metadata-container {
+  background-image: var(--dso-corners);
+}
+
+.metadata-properties-title {
+  font-family: var(--dso-font-mono);
+  font-size: var(--dso-label-size);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.metadata-property-key-input {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* --- The log strip ------------------------------------------------------ */
+/* The log keys move to the front and run as one line. The others keep their
+   rows below. Visual order matches DOM order within the strip, so a leading
+   dot goes on every strip item that has an earlier one. */
+
+body:not(.dso-no-log-strip) .metadata-properties {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+body:not(.dso-no-log-strip) .metadata-property {
+  flex: 1 1 100%;
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) {
+  flex: 0 0 auto;
+  order: -1;
+  align-items: center;
+  margin-block-end: 0.35rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) .metadata-property-key {
+  width: auto;
+  min-width: 0;
+  border-bottom: none;
+  background: transparent;
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) :is(.metadata-property-icon, .metadata-property-key .clickable-icon) {
+  display: none;
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) .metadata-property-key-input {
+  field-sizing: content;
+  width: auto;
+  min-width: 2ch;
+  flex-grow: 0;
+  padding-inline: 0 0.5ch;
+  color: var(--dso-star-faint);
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) .metadata-property-value {
+  flex: 0 0 auto;
+  border-bottom: none;
+}
+
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) .metadata-property-value :is(input, .metadata-input-longtext) {
+  field-sizing: content;
+  width: auto;
+  min-width: 2ch;
+  padding-inline: 0;
+  color: var(--dso-accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 10px var(--dso-glow-soft);
+}
+
+/* The separating dot. */
+body:not(.dso-no-log-strip) .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+) ~ .metadata-property:is(
+  [data-property-key="entry" i],
+  [data-property-key="sector" i],
+  [data-property-key="epoch" i],
+  [data-property-key="date" i]
+)::before {
+  content: "·";
+  padding-inline: 0.2em 0.7em;
+  font-family: var(--dso-font-mono);
+  color: var(--dso-line-hi);
+}
+
+
+/* ==========================================================================
+   06. HEADINGS
+   Starlight for the title levels, the instrument colours below, and the
+   smallest levels as uppercase labels.
+   ========================================================================== */
+
+body {
+  --h1-font: var(--dso-font-heading);
+  --h2-font: var(--dso-font-heading);
+  --h3-font: var(--dso-font-heading);
+  --h4-font: var(--dso-font-heading);
+  --h5-font: var(--dso-font-mono);
+  --h6-font: var(--dso-font-mono);
+
+  --h1-size: 1.85em;
+  --h2-size: 1.45em;
+  --h3-size: 1.2em;
+  --h4-size: 1.05em;
+  --h5-size: 0.78em;
+  --h6-size: 0.72em;
+
+  --h1-weight: 650;
+  --h2-weight: 620;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 500;
+
+  --h1-letter-spacing: -0.015em;
+  --h2-letter-spacing: -0.01em;
+  --h5-letter-spacing: var(--dso-label-tracking);
+  --h6-letter-spacing: var(--dso-label-tracking);
+
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+}
+
+.theme-dark,
+.theme-light {
+  --h1-color: var(--dso-star);
+  --h2-color: var(--dso-star);
+  --h3-color: var(--dso-accent);
+  --h4-color: var(--dso-second);
+  --h5-color: var(--dso-star-dim);
+  --h6-color: var(--dso-star-faint);
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  text-shadow: 0 0 22px var(--dso-glow-soft);
+}
+
+/* H2 sits on a hairline whose first stretch is lit, like a progress bar. */
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding-block-end: 0.3em;
+  background-image:
+    linear-gradient(90deg, var(--dso-accent) 0 2.5rem, var(--dso-line) 2.5rem 100%);
+  background-size: 100% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header-5,
+.HyperMD-header-6 {
+  text-transform: uppercase;
+}
+
+/* H3 carries a small lit marker, like a channel indicator. */
+.markdown-rendered h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-end: 0.55em;
+  vertical-align: 0.2em;
+  background-color: var(--dso-accent);
+  box-shadow: 0 0 8px var(--dso-glow);
+}
+
+
+/* ==========================================================================
+   07. LINKS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --link-color: var(--dso-accent);
+  --link-color-hover: var(--dso-accent-bright);
+  --link-external-color: var(--dso-second);
+  --link-external-color-hover: var(--dso-second-bright);
+  --link-unresolved-color: var(--dso-star-dim);
+  --link-unresolved-decoration-color: var(--dso-line-hi);
+  --link-unresolved-opacity: 1;
+}
+
+body {
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-unresolved-decoration-style: dashed;
+}
+
+.markdown-rendered a,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url {
+  text-underline-offset: 0.22em;
+}
+
+/* The directory's review flags text-decoration-color, so a link marks its
+   hover with a glow rather than a brighter underline. */
+.markdown-rendered a:hover,
+.cm-s-obsidian .cm-hmd-internal-link:hover,
+.cm-s-obsidian .cm-link:hover {
+  text-shadow: 0 0 10px var(--dso-glow);
+}
+
+
+/* ==========================================================================
+   08. EMPHASIS & HIGHLIGHTS
+   ========================================================================== */
+
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  color: var(--dso-star);
+  background-color: var(--text-highlight-bg);
+  box-shadow: inset 0 -1px 0 var(--dso-accent);
+  border-radius: 0;
+}
+
+.markdown-rendered del,
+.cm-s-obsidian span.cm-strikethrough {
+  color: var(--text-faint);
+}
+
+
+/* ==========================================================================
+   09. BLOCKQUOTES
+   Read as an incoming transmission: a violet carrier line and quieter text.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --blockquote-border-color: var(--dso-second);
+  --blockquote-color: var(--dso-star-dim);
+  --blockquote-background-color: color-mix(in srgb, var(--dso-second) 5%, transparent);
+}
+
+body {
+  --blockquote-border-thickness: 2px;
+  --blockquote-font-style: normal;
+}
+
+.markdown-rendered blockquote {
+  padding-block: 0.4em;
+  box-shadow: -4px 0 14px -10px var(--dso-second);
+}
+
+
+/* ==========================================================================
+   10. CALLOUTS
+   Instrument panels. A lit edge on the left, the title as a mono label.
+   ========================================================================== */
+
+body {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.28;
+  --callout-radius: 2px;
+  --callout-padding: 0.85rem 1.1rem 0.85rem 1.2rem;
+  --callout-title-weight: 600;
+  --callout-title-size: 0.74rem;
+  --callout-blend-mode: normal;
+}
+
+.theme-dark,
+.theme-light {
+  --callout-default:   var(--dso-cyan-rgb);
+  --callout-info:      var(--dso-cyan-rgb);
+  --callout-summary:   var(--dso-cyan-rgb);
+  --callout-todo:      var(--dso-blue-rgb);
+  --callout-important: var(--dso-violet-rgb);
+  --callout-tip:       var(--dso-green-rgb);
+  --callout-success:   var(--dso-green-rgb);
+  --callout-question:  var(--dso-amber-rgb);
+  --callout-warning:   var(--dso-orange-rgb);
+  --callout-fail:      var(--dso-red-rgb);
+  --callout-error:     var(--dso-red-rgb);
+  --callout-bug:       var(--dso-red-rgb);
+  --callout-example:   var(--dso-violet-rgb);
+  --callout-quote:     var(--dso-grey-rgb);
+}
+
+.callout {
+  background-color: rgba(var(--callout-color), 0.06);
+  border-inline-start: 2px solid rgb(var(--callout-color));
+  box-shadow:
+    inset 1px 0 12px -6px rgba(var(--callout-color), calc(var(--dso-glow-strength) / 60)),
+    -3px 0 12px -6px rgba(var(--callout-color), calc(var(--dso-glow-strength) / 80));
+}
+
+.callout-title {
+  font-family: var(--dso-font-mono);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+  align-items: center;
+}
+
+.callout-content {
+  color: var(--dso-star);
+}
+
+
+/* ==========================================================================
+   11. CODE
+   Recessed wells, like the readout windows on a panel.
+   ========================================================================== */
+
+body {
+  --code-size: 0.86em;
+  --code-radius: 2px;
+  --code-border-width: 1px;
+  --code-inline-radius: 2px;
+  --code-padding-x: 1.1rem;
+  --code-padding-y: 0.9rem;
+}
+
+.theme-dark,
+.theme-light {
+  --code-background: var(--dso-hull);
+  --code-border-color: var(--dso-line);
+  --code-normal: var(--dso-star);
+  --code-comment: var(--dso-star-faint);
+  --code-function: var(--dso-cyan);
+  --code-keyword: var(--dso-violet);
+  --code-important: var(--dso-orange);
+  --code-operator: var(--dso-star-dim);
+  --code-property: var(--dso-blue);
+  --code-punctuation: var(--dso-star-faint);
+  --code-string: var(--dso-green);
+  --code-tag: var(--dso-pink);
+  --code-value: var(--dso-amber);
+}
+
+.markdown-rendered pre {
+  border-inline-start: 2px solid var(--dso-accent-deep);
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  color: var(--dso-accent-bright);
+  background-color: var(--dso-hull);
+  box-shadow: inset 0 0 0 1px var(--dso-line);
+}
+
+
+/* ==========================================================================
+   12. TABLES
+   Styled as instrument printouts: a mono uppercase header row with a lit
+   rule under it, hairlines between rows, tabular figures, registration
+   marks at the corners, and a lit edge on the row under the pointer.
+   ========================================================================== */
+
+body {
+  --table-header-font: var(--dso-font-mono);
+  --table-header-size: var(--dso-label-size);
+  --table-header-weight: 600;
+  --table-text-size: 0.92em;
+  --table-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --table-border-color: color-mix(in srgb, var(--dso-line) 80%, transparent);
+  --table-header-color: var(--dso-accent);
+  --table-header-background: color-mix(in srgb, var(--dso-accent) 5%, transparent);
+  --table-header-background-hover: var(--dso-tint);
+  --table-header-border-color: var(--dso-accent-deep);
+  --table-row-alt-background: transparent;
+  --table-row-background-hover: var(--dso-tint);
+  --table-text-color: var(--dso-star);
+  --table-selection: var(--dso-tint-strong);
+  --table-selection-border-color: var(--dso-accent);
+}
+
+.markdown-rendered table {
+  background: var(--dso-corners);
+  padding: 6px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.markdown-rendered th {
+  text-transform: uppercase;
+  letter-spacing: var(--dso-label-tracking);
+  border: none;
+  border-block-end: 1px solid var(--dso-accent-deep);
+  box-shadow: 0 1px 0 0 var(--dso-glow-soft);
+}
+
+.markdown-rendered td {
+  border: none;
+  border-block-end: 1px solid var(--table-border-color);
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.markdown-rendered tbody tr:hover td {
+  background-color: var(--table-row-background-hover);
+}
+
+.markdown-rendered tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--dso-accent);
+}
+
+
+/* ==========================================================================
+   13. LISTS & CHECKBOXES
+   Bullets are small square lamps; a checked box lights up.
+   ========================================================================== */
+
+body {
+  --list-bullet-size: 0.32em;
+  --list-bullet-radius: 0;
+  --checkbox-radius: 2px;
+  --checkbox-size: 0.95em;
+}
+
+.theme-dark,
+.theme-light {
+  --list-marker-color: var(--dso-accent-deep);
+  --list-marker-color-hover: var(--dso-accent);
+  --list-marker-color-collapsed: var(--dso-accent);
+  --checkbox-color: var(--dso-accent);
+  --checkbox-color-hover: var(--dso-accent-bright);
+  --checkbox-border-color: var(--dso-line-hi);
+  --checkbox-border-color-hover: var(--dso-accent);
+  --checkbox-marker-color: var(--dso-void);
+  --checklist-done-color: var(--dso-star-faint);
+  --indentation-guide-color: color-mix(in srgb, var(--dso-line) 80%, transparent);
+  --indentation-guide-color-active: var(--dso-accent-deep);
+}
+
+.markdown-rendered ol > li::marker,
+.cm-s-obsidian .cm-formatting-list-ol {
+  font-family: var(--dso-font-mono);
+  font-size: 0.85em;
+  color: var(--dso-accent);
+}
+
+input[type="checkbox"]:checked {
+  box-shadow: 0 0 10px var(--dso-glow);
+}
+
+/* Alternate task states, for the people who use them. Obsidian treats any
+   non-space marker as checked, so each one first drops the fill and the
+   tick, then draws its own lamp. */
+input[type="checkbox"]:is([data-task="/"], [data-task="-"], [data-task="!"]):checked {
+  background-color: transparent;
+}
+
+input[type="checkbox"]:is([data-task="/"], [data-task="-"], [data-task="!"]):checked::after {
+  display: none;
+}
+
+/* In progress: half lit. */
+input[type="checkbox"][data-task="/"]:checked {
+  border-color: var(--dso-accent);
+  background-image: linear-gradient(135deg, var(--dso-accent) 50%, transparent 50%);
+  box-shadow: 0 0 8px var(--dso-glow-soft);
+}
+
+/* Cancelled: dark, with a bar through it. */
+input[type="checkbox"][data-task="-"]:checked {
+  border-color: var(--dso-star-faint);
+  background-image: linear-gradient(var(--dso-star-faint), var(--dso-star-faint));
+  background-size: 60% 1px;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+/* Important: an amber warning lamp. */
+input[type="checkbox"][data-task="!"]:checked {
+  border-color: var(--dso-orange);
+  background-image: radial-gradient(circle, var(--dso-orange) 0 30%, transparent 34%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--dso-orange) 45%, transparent);
+}
+
+/* Only a finished task is struck through. */
+.markdown-rendered .task-list-item:is([data-task="/"], [data-task="!"]),
+.markdown-source-view.mod-cm6 .HyperMD-task-line:is([data-task="/"], [data-task="!"]) {
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.markdown-rendered .task-list-item[data-task="-"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"] {
+  color: var(--text-faint);
+}
+
+
+/* ==========================================================================
+   14. RULES, EMBEDS & IMAGES
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --hr-color: var(--dso-line-hi);
+  --embed-border-start: 2px solid var(--dso-accent-deep);
+  --embed-background: color-mix(in srgb, var(--dso-hull) 50%, transparent);
+}
+
+body {
+  --hr-thickness: 1px;
+}
+
+/* A rule fades out at both ends, with a lit centre tick. */
+.markdown-rendered hr {
+  border: none;
+  height: 5px;
+  background:
+    linear-gradient(var(--dso-accent), var(--dso-accent)) center / 1px 5px no-repeat,
+    linear-gradient(90deg, transparent, var(--hr-color) 20%, var(--hr-color) 80%, transparent) center / 100% 1px no-repeat;
+}
+
+/* Images get registration marks, like plates from a survey. */
+body:not(.dso-no-frames) .markdown-rendered .image-embed img,
+body:not(.dso-no-frames) .markdown-rendered p > img {
+  padding: 6px;
+  background: var(--dso-corners);
+  border-radius: 0;
+}
+
+.markdown-embed,
+.file-embed {
+  border-radius: 0;
+}
+
+.footnotes,
+.footnote-link,
+.footnote-backref {
+  font-family: var(--dso-font-mono);
+}
+
+
+/* ==========================================================================
+   15. NAVIGATION & SIDEBARS
+   ========================================================================== */
+
+body {
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-radius: 2px;
+  --nav-item-weight-active: 550;
+}
+
+.theme-dark,
+.theme-light {
+  --nav-item-color: var(--dso-star-dim);
+  --nav-item-color-hover: var(--dso-star);
+  --nav-item-color-active: var(--dso-accent-bright);
+  --nav-item-color-selected: var(--dso-star);
+  --nav-item-background-hover: color-mix(in srgb, var(--dso-accent) 6%, transparent);
+  --nav-item-background-active: var(--dso-tint);
+  --nav-item-background-selected: var(--dso-tint-strong);
+  --nav-collapse-icon-color: var(--dso-star-faint);
+  --nav-indentation-guide-color: color-mix(in srgb, var(--dso-line) 80%, transparent);
+}
+
+/* The open note is lit: an edge on the left and a soft glow around it. */
+.tree-item-self.is-active,
+.tree-item-self.is-active:hover {
+  box-shadow:
+    inset 2px 0 0 var(--dso-accent),
+    0 0 14px -6px var(--dso-glow);
+}
+
+.nav-folder-title {
+  color: var(--dso-star);
+}
+
+/* Section headers in the sidebars and settings speak in labels. */
+.tree-item.nav-folder.mod-root > .tree-item-self,
+.workspace-sidedock-vault-profile,
+.setting-item-heading .setting-item-name,
+.vertical-tab-header-group-title {
+  font-family: var(--dso-font-mono);
+  font-size: var(--dso-label-size);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  --background-primary: var(--dso-deep);
+}
+
+
+/* ==========================================================================
+   16. TABS & WINDOW FRAME
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --titlebar-background: var(--dso-void);
+  --titlebar-background-focused: var(--dso-void);
+  --titlebar-border-color: var(--dso-line);
+  --ribbon-background: var(--dso-void);
+  --ribbon-background-collapsed: var(--dso-void);
+  --tab-container-background: var(--dso-deep);
+  --tab-background-active: var(--dso-navy);
+  --tab-text-color: var(--dso-star-faint);
+  --tab-text-color-active: var(--dso-star-dim);
+  --tab-text-color-focused: var(--dso-star-dim);
+  --tab-text-color-focused-active: var(--dso-star);
+  --tab-text-color-focused-active-current: var(--dso-star);
+  --tab-text-color-focused-highlighted: var(--dso-accent);
+  --tab-outline-color: var(--dso-line);
+  --tab-divider-color: var(--dso-line);
+}
+
+body {
+  --tab-radius-active: 2px 2px 0 0;
+  --tab-font-size: var(--font-ui-small);
+}
+
+/* The active tab in the focused pane carries a lit top edge. */
+.workspace-tabs.mod-active .workspace-tab-header.is-active {
+  box-shadow:
+    inset 0 1px 0 var(--dso-accent),
+    0 -6px 14px -10px var(--dso-glow);
+}
+
+.workspace-ribbon {
+  border-inline-end: 1px solid var(--dso-line);
+}
+
+
+/* ==========================================================================
+   17. INPUTS, BUTTONS, MENUS & MODALS
+   ========================================================================== */
+
+body {
+  --input-radius: 2px;
+  --button-radius: 2px;
+  --modal-radius: 4px;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+}
+
+.theme-dark,
+.theme-light {
+  --modal-background: var(--dso-panel);
+  --modal-border-color: var(--dso-line-hi);
+  --prompt-border-color: var(--dso-line-hi);
+  --background-modifier-cover: color-mix(in srgb, var(--dso-void) 70%, transparent);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 1px var(--dso-accent), 0 0 12px var(--dso-glow);
+}
+
+button.mod-cta {
+  color: var(--text-on-accent);
+  background-color: var(--dso-accent);
+  font-weight: 600;
+}
+
+button.mod-cta:hover {
+  background-color: var(--dso-accent-bright);
+  box-shadow: 0 0 14px var(--dso-glow);
+}
+
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover {
+  box-shadow: var(--shadow-l), 0 0 30px -12px var(--dso-glow);
+}
+
+.menu,
+.suggestion-container {
+  background-color: var(--dso-panel);
+}
+
+/* The selected suggestion lights its edge, like a picked target. */
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--dso-tint);
+  box-shadow: inset 2px 0 0 var(--dso-accent);
+}
+
+.prompt-instructions,
+.modal-title,
+.setting-item-description {
+  letter-spacing: 0.01em;
+}
+
+.modal-title {
+  font-family: var(--dso-font-mono);
+  font-size: var(--font-ui-medium);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+}
+
+.checkbox-container.is-enabled {
+  box-shadow: 0 0 10px var(--dso-glow);
+}
+
+
+/* ==========================================================================
+   18. STATUS BAR
+   A telemetry strip, with an optional beacon.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --status-bar-background: var(--dso-void);
+  --status-bar-border-color: var(--dso-line);
+  --status-bar-text-color: var(--dso-star-faint);
+}
+
+.status-bar {
+  font-family: var(--dso-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.dso-beacon .status-bar::before {
+  content: var(--dso-beacon-text);
+  order: -1;
+  align-self: center;
+  margin-inline-end: auto;
+  padding-inline: calc(var(--size-4-2) + 10px) var(--size-4-2);
+  font-size: 0.92em;
+  color: var(--dso-green);
+  background:
+    radial-gradient(circle, var(--dso-green) 0 2.5px, transparent 3px) var(--size-4-2) center / 6px 6px no-repeat;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--dso-green) 50%, transparent);
+  animation: dso-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes dso-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+
+/* ==========================================================================
+   19. SCROLLBARS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--dso-line-hi) 70%, transparent);
+  --scrollbar-active-thumb-bg: var(--dso-accent-deep);
+}
+
+
+/* ==========================================================================
+   20. GRAPH VIEW
+   Nodes as stars, tags as violet, all on a polar grid.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --graph-node: var(--dso-star-dim);
+  --graph-node-focused: var(--dso-accent-bright);
+  --graph-node-tag: var(--dso-second);
+  --graph-node-attachment: var(--dso-amber);
+  --graph-node-unresolved: var(--dso-star-faint);
+  --graph-line: var(--dso-line-hi);
+  --graph-text: var(--dso-star-dim);
+}
+
+.workspace-leaf-content[data-type="graph"] > .view-content,
+.workspace-leaf-content[data-type="localgraph"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    repeating-radial-gradient(circle at center,
+      transparent 0 calc(var(--dso-grid-cell) * 5 - 1px),
+      var(--dso-grid-minor) calc(var(--dso-grid-cell) * 5 - 1px) calc(var(--dso-grid-cell) * 5)),
+    linear-gradient(var(--dso-grid-minor), var(--dso-grid-minor)),
+    linear-gradient(var(--dso-grid-minor), var(--dso-grid-minor));
+  background-size: 100% 100%, 1px 100%, 100% 1px;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+
+body.dso-no-grid .workspace-leaf-content[data-type="graph"] > .view-content,
+body.dso-no-grid .workspace-leaf-content[data-type="localgraph"] > .view-content {
+  background-image: none;
+}
+
+
+/* ==========================================================================
+   21. CANVAS
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --canvas-background: var(--dso-navy);
+  --canvas-dot-pattern: var(--dso-line-hi);
+  --canvas-color-1: var(--dso-red-rgb);
+  --canvas-color-2: var(--dso-orange-rgb);
+  --canvas-color-3: var(--dso-amber-rgb);
+  --canvas-color-4: var(--dso-green-rgb);
+  --canvas-color-5: var(--dso-cyan-rgb);
+  --canvas-color-6: var(--dso-violet-rgb);
+}
+
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  box-shadow: 0 0 16px -4px var(--dso-glow);
+}
+
+.canvas-node-label {
+  font-family: var(--dso-font-mono);
+  letter-spacing: 0.06em;
+}
+
+
+/* ==========================================================================
+   22. SEARCH
+   ========================================================================== */
+
+.search-result-file-matched-text {
+  color: var(--dso-star);
+  background-color: var(--text-highlight-bg);
+  box-shadow: inset 0 -1px 0 var(--dso-accent);
+}
+
+.search-result-file-title {
+  color: var(--dso-star);
+}
+
+.search-result-count,
+.tree-item-flair {
+  font-family: var(--dso-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   23. TAGS
+   Square-edged target labels, as on a sky chart.
+   ========================================================================== */
+
+body {
+  --tag-size: 0.74em;
+  --tag-radius: 2px;
+  --tag-border-width: 1px;
+  --tag-padding-x: 0.5em;
+  --tag-padding-y: 0.15em;
+  --tag-weight: 500;
+}
+
+.theme-dark,
+.theme-light {
+  --tag-color: var(--dso-second-bright);
+  --tag-color-hover: var(--dso-star);
+  --tag-background: var(--dso-second-tint);
+  --tag-background-hover: color-mix(in srgb, var(--dso-second) 20%, transparent);
+  --tag-border-color: color-mix(in srgb, var(--dso-second) 40%, transparent);
+  --tag-border-color-hover: var(--dso-second);
+}
+
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--dso-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+a.tag:hover {
+  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--dso-second) 50%, transparent);
+}
+
+
+/* ==========================================================================
+   24. EMPTY TAB
+   A patch of sky with a reticle at its centre, waiting for a target.
+   ========================================================================== */
+
+.workspace-leaf-content[data-type="empty"] > .view-content {
+  background-color: var(--background-primary);
+  background-image:
+    radial-gradient(circle at center, transparent 0 59px, var(--dso-bracket) 60px, transparent 61px),
+    radial-gradient(circle at center, transparent 0 139px, var(--dso-grid-major) 140px, transparent 141px),
+    radial-gradient(1px 1px at 12% 22%, var(--dso-star-dim), transparent),
+    radial-gradient(1px 1px at 78% 14%, var(--dso-star), transparent),
+    radial-gradient(1.5px 1.5px at 64% 72%, var(--dso-accent-bright), transparent),
+    radial-gradient(1px 1px at 31% 81%, var(--dso-star-dim), transparent),
+    radial-gradient(1px 1px at 88% 58%, var(--dso-star-faint), transparent),
+    radial-gradient(1.5px 1.5px at 22% 48%, var(--dso-second-bright), transparent),
+    radial-gradient(1px 1px at 47% 9%, var(--dso-star-faint), transparent),
+    radial-gradient(1px 1px at 93% 88%, var(--dso-star-dim), transparent),
+    radial-gradient(1px 1px at 6% 66%, var(--dso-star), transparent),
+    radial-gradient(1px 1px at 55% 37%, var(--dso-star-faint), transparent),
+    radial-gradient(1px 1px at 37% 28%, var(--dso-star-dim), transparent),
+    radial-gradient(1px 1px at 71% 93%, var(--dso-star-faint), transparent);
+  background-repeat: no-repeat;
+}
+
+.empty-state-title {
+  font-family: var(--dso-font-mono);
+  font-size: var(--font-ui-small);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dso-accent);
+}
+
+
+/* ==========================================================================
+   25. ACCENT BANDS
+   Chosen in Style Settings. Cyan is the default and needs nothing here.
+   ========================================================================== */
+
+.theme-dark.dso-band-violet,
+.theme-light.dso-band-violet {
+  --dso-accent:        var(--dso-violet);
+  --dso-accent-bright: var(--dso-violet-bright);
+  --dso-accent-deep:   var(--dso-violet-deep);
+  --dso-accent-rgb:    var(--dso-violet-rgb);
+  --dso-second:        var(--dso-cyan);
+  --dso-second-bright: var(--dso-cyan-bright);
+  --dso-second-deep:   var(--dso-cyan-deep);
+  --dso-second-rgb:    var(--dso-cyan-rgb);
+}
+
+.theme-dark.dso-band-violet {
+  --accent-h: 253;
+  --accent-s: 58%;
+  --accent-l: 71%;
+}
+
+.theme-light.dso-band-violet {
+  --accent-h: 253;
+  --accent-s: 40%;
+  --accent-l: 47%;
+}
+
+/* Red light. At night the whole station goes red and dim, so the eye keeps
+   its dark adaptation. Every palette entry is replaced, which is why this
+   reaches the whole interface without another rule. */
+.theme-dark.dso-band-red {
+  --dso-void:       #070303;
+  --dso-deep:       #0b0404;
+  --dso-navy:       #100606;
+  --dso-hull:       #160808;
+  --dso-panel:      #1c0b0b;
+  --dso-panel-hi:   #261010;
+  --dso-line:       #2c1212;
+  --dso-line-hi:    #431b1b;
+
+  --dso-star:       #d98a80;
+  --dso-star-dim:   #a8655e;
+  --dso-star-faint: #6f3f3b;
+
+  --dso-cyan:          #e05a4f;
+  --dso-cyan-bright:   #f07a6e;
+  --dso-cyan-deep:     #8f3029;
+  --dso-violet:        #b8524d;
+  --dso-violet-bright: #d06a63;
+  --dso-violet-deep:   #6e2a27;
+
+  --dso-green:  #c97a5a;
+  --dso-amber:  #d0754c;
+  --dso-orange: #d0684a;
+  --dso-red:    #f0584f;
+  --dso-blue:   #b2605a;
+  --dso-pink:   #c0566a;
+
+  --dso-cyan-rgb:   224, 90, 79;
+  --dso-violet-rgb: 184, 82, 77;
+  --dso-green-rgb:  201, 122, 90;
+  --dso-amber-rgb:  208, 117, 76;
+  --dso-orange-rgb: 208, 104, 74;
+  --dso-red-rgb:    240, 88, 79;
+  --dso-blue-rgb:   178, 96, 90;
+  --dso-pink-rgb:   192, 86, 106;
+  --dso-grey-rgb:   168, 101, 94;
+
+  --accent-h: 4;
+  --accent-s: 70%;
+  --accent-l: 59%;
+}
+
+.theme-light.dso-band-red {
+  --dso-accent:        var(--dso-red);
+  --dso-accent-bright: #962637;
+  --dso-accent-deep:   #e08a96;
+  --dso-accent-rgb:    var(--dso-red-rgb);
+  --accent-h: 352;
+  --accent-s: 56%;
+  --accent-l: 48%;
+}
+
+
+/* ==========================================================================
+   26. STATION CALLOUTS
+   Callout kinds for observing work:
+     > [!log]          a log entry
+     > [!observation]  something seen
+     > [!target]       what to point at
+     > [!telemetry]    a reading
+     > [!signal]       something received
+     > [!anomaly]      something unexplained
+     > [!orbit]        a recurring event
+   ========================================================================== */
+
+.callout[data-callout="log"] {
+  --callout-color: var(--dso-cyan-rgb);
+  --callout-icon: lucide-notebook-pen;
+}
+
+.callout[data-callout="observation"] {
+  --callout-color: var(--dso-cyan-rgb);
+  --callout-icon: lucide-telescope;
+}
+
+.callout[data-callout="target"] {
+  --callout-color: var(--dso-amber-rgb);
+  --callout-icon: lucide-crosshair;
+}
+
+.callout[data-callout="telemetry"] {
+  --callout-color: var(--dso-green-rgb);
+  --callout-icon: lucide-activity;
+}
+
+.callout[data-callout="signal"] {
+  --callout-color: var(--dso-violet-rgb);
+  --callout-icon: lucide-radio-tower;
+}
+
+.callout[data-callout="anomaly"] {
+  --callout-color: var(--dso-red-rgb);
+  --callout-icon: lucide-radar;
+}
+
+.callout[data-callout="orbit"] {
+  --callout-color: var(--dso-blue-rgb);
+  --callout-icon: lucide-orbit;
+}
+
+
+/* ==========================================================================
+   27. COMMUNITY PLUGINS
+   Light-touch, variable-first, so a plugin's own update rarely breaks it.
+   ========================================================================== */
+
+/* Dataview: its tables inherit section 12; the key column reads as a label. */
+.dataview.inline-field-key {
+  font-family: var(--dso-font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dso-star-faint);
+  background-color: var(--dso-hull);
+}
+
+.dataview.inline-field-value {
+  font-family: var(--dso-font-mono);
+  font-size: 0.85em;
+  color: var(--dso-accent);
+  background-color: var(--dso-tint);
+}
+
+.dataview .table-view-table > thead > tr > th {
+  font-family: var(--dso-font-mono);
+}
+
+/* Tasks */
+.tasks-list-text .task-due,
+.tasks-list-text .task-scheduled,
+.tasks-list-text .task-start,
+.task-extras {
+  font-family: var(--dso-font-mono);
+  font-size: 0.82em;
+}
+
+/* Kanban */
+.kanban-plugin {
+  --kanban-lane-background: var(--dso-hull);
+}
+
+.kanban-plugin__lane-title-text {
+  font-family: var(--dso-font-mono);
+  letter-spacing: var(--dso-label-tracking);
+  text-transform: uppercase;
+  font-size: var(--dso-label-size);
+}
+
+.kanban-plugin__item {
+  border-radius: 2px;
+}
+
+/* Calendar */
+#calendar-container {
+  --color-background-heading: transparent;
+  --color-background-day: transparent;
+  --color-dot: var(--dso-accent);
+  --color-text-day: var(--dso-star-dim);
+  --color-text-today: var(--dso-accent-bright);
+  --color-text-title: var(--dso-star);
+  --color-arrow: var(--dso-star-faint);
+}
+
+#calendar-container .day,
+#calendar-container .week-num {
+  font-family: var(--dso-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   28. MOBILE
+   ========================================================================== */
+
+body.is-mobile {
+  --file-margins: 1.4rem 1.1rem 5rem;
+  --dso-label-size: 0.72rem;
+}
+
+body.is-mobile .markdown-rendered table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Phones are dark-adapted already; a grid and glow cost battery for little. */
+body.is-phone .workspace-leaf-content[data-type="markdown"] > .view-content {
+  background-image: none;
+}
+
+
+/* ==========================================================================
+   29. PRINT
+   On paper the station drops the night: black ink, no grid, no glow.
+   ========================================================================== */
+
+@media print {
+  .theme-dark,
+  .theme-light {
+    --dso-glow-strength: 0;
+    --background-primary: #ffffff;
+    --text-normal: #111111;
+    --text-muted: #333333;
+    --text-faint: #666666;
+    --h1-color: #000000;
+    --h2-color: #000000;
+    --h3-color: #111111;
+    --h4-color: #222222;
+    --link-color: #111111;
+    --code-background: #f4f4f4;
+    --dso-bracket: #888888;
+  }
+
+  .markdown-rendered h1,
+  .inline-title::before,
+  .markdown-rendered a {
+    text-shadow: none;
+  }
+
+  .markdown-rendered h2 {
+    background-image: linear-gradient(#999999, #999999);
+  }
+
+  .callout {
+    box-shadow: none;
+  }
+
+  .workspace-leaf-content[data-type="markdown"] > .view-content {
+    background-image: none;
+  }
+}
+
+
+/* ==========================================================================
+   30. MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body.dso-beacon .status-bar::before {
+    animation: none;
+  }
+}
