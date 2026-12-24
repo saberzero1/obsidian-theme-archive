@@ -60,7 +60,7 @@
 | [Amethyst](themes/amethyst) | [cotemaxime/obsidian-amethyst](https://github.com/cotemaxime/obsidian-amethyst) | 11 | legacy-20210812 | listed | [view](themes/amethyst/screenshot.png) |
 | [Ametrine](themes/ametrine) | [abhaymettu/obsidian-ametrine](https://github.com/abhaymettu/obsidian-ametrine) | 12 | 1.2.0 | listed | [view](themes/ametrine/screenshot.png) |
 | [AMOLED Black](themes/amoled-black) | [romanlivik/obsidian-amoled-black](https://github.com/romanlivik/obsidian-amoled-black) | 1 | 1.0.0 | unlisted | [view](themes/amoled-black/screenshot.png) |
-| [AMOLED Serenity](themes/amoled-serenity) | [darthdemono/AMOLED-Serenity](https://github.com/darthdemono/AMOLED-Serenity) | 4 | 1.5.0 | delisted | [view](themes/amoled-serenity/screenshot.png) |
+| [AMOLED Serenity](themes/amoled-serenity) | [darthdemono/AMOLED-Serenity](https://github.com/darthdemono/AMOLED-Serenity) | 4 | 1.5.0 | listed | [view](themes/amoled-serenity/screenshot.png) |
 | [An Old Hope](themes/an-old-hope) | [banastas/an-old-hope-obsidian-theme](https://github.com/banastas/an-old-hope-obsidian-theme) | 5 | 1.2.0 | listed | [view](themes/an-old-hope/screenshot.png) |
 | [Anarchy](themes/anarchy) | [niedzielawieczur/Anarchy](https://github.com/niedzielawieczur/Anarchy) | 1 | 0.0.1 | listed | [view](themes/anarchy/screenshot.png) |
 | [Anatomy Nocturne](themes/anatomy-nocturne) | [cosmicseafox/anatomy-nocturne](https://github.com/cosmicseafox/anatomy-nocturne) | 1 | 1.0.0 | listed | [view](themes/anatomy-nocturne/screenshot.png) |
@@ -1101,7 +1101,7 @@
 | [RaggioProietto](themes/raggioproietto) | [martinopiaggi/raggioproietto](https://github.com/martinopiaggi/raggioproietto) | 4 | 1.0.4 | listed | [view](themes/raggioproietto/screenshot.png) |
 | [Rail](themes/rail) | [minos-chertsfield/rail-obsidian-theme](https://github.com/minos-chertsfield/rail-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/rail/screenshot.png) |
 | [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed | [view](themes/rain-washed-sky/screenshot.png) |
-| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 3 | 1.0.2 | delisted | [view](themes/rainbow/screenshot.png) |
+| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 3 | 1.0.2 | listed | [view](themes/rainbow/screenshot.png) |
 | [Rainveil](themes/rainveil) | [the-time-forever/rainveil](https://github.com/the-time-forever/rainveil) | 2 | 1.0.1 | listed | [view](themes/rainveil/screenshot.jpg) |
 | [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 1 | 2.0.0 | listed | [view](themes/rationale/screenshot.png) |
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 5 | 1.1.0 | listed | [view](themes/raunak-noir/screenshot.png) |

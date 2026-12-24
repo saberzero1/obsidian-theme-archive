@@ -91,7 +91,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/ametrine"><img src="../themes/ametrine/screenshot.png" alt="Ametrine" width="100%" loading="lazy"></a><br><a href="../themes/ametrine"><b>Ametrine</b></a></td>
 <td width="33%" valign="top"><a href="../themes/amoled-black"><img src="../themes/amoled-black/screenshot.png" alt="AMOLED Black" width="100%" loading="lazy"></a><br><a href="../themes/amoled-black"><b>AMOLED Black</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/amoled-serenity"><img src="../themes/amoled-serenity/screenshot.png" alt="AMOLED Serenity" width="100%" loading="lazy"></a><br><a href="../themes/amoled-serenity"><b>AMOLED Serenity</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/amoled-serenity"><img src="../themes/amoled-serenity/screenshot.png" alt="AMOLED Serenity" width="100%" loading="lazy"></a><br><a href="../themes/amoled-serenity"><b>AMOLED Serenity</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/an-old-hope"><img src="../themes/an-old-hope/screenshot.png" alt="An Old Hope" width="100%" loading="lazy"></a><br><a href="../themes/an-old-hope"><b>An Old Hope</b></a></td>
