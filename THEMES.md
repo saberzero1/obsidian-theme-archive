@@ -4,7 +4,7 @@
 
 | Theme | Repository | Versions | Latest | Status | Screenshot |
 | --- | --- | ---: | --- | --- | --- |
-| [1-bit](themes/1-bit) | [chandlertee/obsidian-theme-1bit](https://github.com/chandlertee/obsidian-theme-1bit) | 1 | 1.0.0 | listed | [view](themes/1-bit/screenshot.webp) |
+| [1-bit](themes/1-bit) | [chandlertee/obsidian-theme-1bit](https://github.com/chandlertee/obsidian-theme-1bit) | 1 | 1.0.0 | listed | [view](themes/1-bit/screenshot.png) |
 | [734](themes/734) | [734theme/734obsidian](https://github.com/734theme/734obsidian) | 2 | 1.1.0 | listed | [view](themes/734/screenshot.png) |
 | [80s Neon](themes/80s-neon) | [deathau/80s-Neon-for-Obsidian.md](https://github.com/deathau/80s-Neon-for-Obsidian.md) | 12 | 1.0.0 | delisted | [view](themes/80s-neon/screenshot.jpg) |
 | [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed | [view](themes/aaaa/screenshot.png) |
