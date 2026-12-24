@@ -59,7 +59,7 @@
 <td width="33%" valign="top"><a href="../themes/forest-phosphor"><img src="../themes/forest-phosphor/screenshot.png" alt="Forest Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/forest-phosphor"><b>Forest Phosphor</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/forestrest"><img src="../themes/forestrest/screenshot.png" alt="ForestRest" width="100%" loading="lazy"></a><br><a href="../themes/forestrest"><b>ForestRest</b></a></td>
+<td width="33%" valign="top"><a href="../themes/forestrest"><img src="../themes/forestrest/screenshot.webp" alt="ForestRest" width="100%" loading="lazy"></a><br><a href="../themes/forestrest"><b>ForestRest</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forgotten-golden-sanctuary"><img src="../themes/forgotten-golden-sanctuary/screenshot.png" alt="Forgotten Golden Sanctuary" width="100%" loading="lazy"></a><br><a href="../themes/forgotten-golden-sanctuary"><b>Forgotten Golden Sanctuary</b></a></td>
 <td width="33%" valign="top"><a href="../themes/foundation"><img src="../themes/foundation/screenshot.png" alt="Foundation" width="100%" loading="lazy"></a><br><a href="../themes/foundation"><b>Foundation</b></a></td>
 </tr>

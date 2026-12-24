@@ -536,7 +536,7 @@
 | [Forest After Dark](themes/forest-after-dark) | [kaveeshagimw/forest-after-dark-obsidian-theme](https://github.com/kaveeshagimw/forest-after-dark-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/forest-after-dark/screenshot.png) |
 | [Forest and Cream](themes/forest-and-cream) | [gryg/obsidian-forest-cream](https://github.com/gryg/obsidian-forest-cream) | 3 | 1.1.1 | listed | [view](themes/forest-and-cream/screenshot.png) |
 | [Forest Phosphor](themes/forest-phosphor) | [steven-theuerl/forest-phosphor-obsidian](https://github.com/steven-theuerl/forest-phosphor-obsidian) | 4 | 1.0.0 | listed | [view](themes/forest-phosphor/screenshot.png) |
-| [ForestRest](themes/forestrest) | [fengmz/ForestRest](https://github.com/fengmz/ForestRest) | 4 | 1.0.3 | listed | [view](themes/forestrest/screenshot.png) |
+| [ForestRest](themes/forestrest) | [fengmz/ForestRest](https://github.com/fengmz/ForestRest) | 4 | 1.0.3 | listed | [view](themes/forestrest/screenshot.webp) |
 | [Forgotten Golden Sanctuary](themes/forgotten-golden-sanctuary) | [cosmicseafox/Forgotten-Golden-Sanctuary](https://github.com/cosmicseafox/Forgotten-Golden-Sanctuary) | 3 | 1.0.2 | listed | [view](themes/forgotten-golden-sanctuary/screenshot.png) |
 | [Foundation](themes/foundation) | [cosmicseafox/foundation](https://github.com/cosmicseafox/foundation) | 1 | 1.0.0 | listed | [view](themes/foundation/screenshot.png) |
 | [Fox Suite](themes/fox-suite) | [bojordan/obsidian-fox-suite](https://github.com/bojordan/obsidian-fox-suite) | 2 | 0.2.0 | listed | [view](themes/fox-suite/screenshot.png) |
