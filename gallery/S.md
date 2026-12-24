@@ -90,7 +90,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/simply-colorful"><img src="../themes/simply-colorful/screenshot.png" alt="Simply Colorful" width="100%" loading="lazy"></a><br><a href="../themes/simply-colorful"><b>Simply Colorful</b></a></td>
-<td width="33%" valign="top"><a href="../themes/skepvox"><img src="../themes/skepvox/screenshot.webp" alt="skepvox" width="100%" loading="lazy"></a><br><a href="../themes/skepvox"><b>skepvox</b></a></td>
+<td width="33%" valign="top"><a href="../themes/skepvox"><img src="../themes/skepvox/screenshot.png" alt="skepvox" width="100%" loading="lazy"></a><br><a href="../themes/skepvox"><b>skepvox</b></a></td>
 <td width="33%" valign="top"><a href="../themes/skyfall"><img src="../themes/skyfall/screenshot.png" alt="Skyfall" width="100%" loading="lazy"></a><br><a href="../themes/skyfall"><b>Skyfall</b></a></td>
 </tr>
 <tr>
