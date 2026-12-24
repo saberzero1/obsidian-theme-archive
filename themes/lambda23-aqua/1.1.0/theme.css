@@ -1,0 +1,2891 @@
+/* ============================================================
+   Lambda23 Aqua — a tribute to classic Mac OS X (Tiger era, c. 2005)
+   Pure CSS. No Apple artwork, fonts or assets are bundled.
+   Not affiliated with or endorsed by Apple Inc.
+   Author: lambda23kimi · GPL-3.0
+   ============================================================ */
+
+/* @settings
+name: Lambda23 Aqua
+id: aqua
+settings:
+    -
+        id: aqua-appearance
+        title: Appearance
+        title.zh: 外观
+        description: Blue is the classic Aqua accent; Graphite is the alternate appearance Mac OS X offered in System Preferences. Obsidian's own accent colour setting has no effect in this theme — these two are the whole choice, as they were in 2005.
+        description.zh: Blue 是经典 Aqua 蓝；Graphite 是当年系统偏好设置里的石墨外观。Obsidian 自带的强调色设置在本主题下不生效——和 2005 年一样，只有这两个选择。
+        type: class-select
+        allowEmpty: false
+        default: aqua-blue
+        options:
+            -
+                label: Blue
+                label.zh: 蓝色
+                value: aqua-blue
+            -
+                label: Graphite
+                label.zh: 石墨
+                value: aqua-graphite
+    -
+        id: aqua-page
+        title: Document page
+        title.zh: 文档页面
+        description: Sheet places the note on a white page over a grey desk (Tiger Preview style); Flat fills the pane edge to edge.
+        description.zh: Sheet 是灰桌子上一张白纸（Tiger 预览风格）；Flat 铺满整个窗格。
+        type: class-select
+        allowEmpty: false
+        default: aqua-page-sheet
+        options:
+            -
+                label: Sheet
+                label.zh: 纸面
+                value: aqua-page-sheet
+            -
+                label: Flat
+                label.zh: 铺满
+                value: aqua-page-flat
+    -
+        id: aqua-pinstripe
+        title: Pinstripe intensity
+        title.zh: 细条纹强度
+        description: How visible the pinstriped window chrome is.
+        description.zh: 窗口外壳细条纹的明显程度。
+        type: class-select
+        allowEmpty: false
+        default: aqua-pinstripe-normal
+        options:
+            -
+                label: Normal
+                label.zh: 正常
+                value: aqua-pinstripe-normal
+            -
+                label: Subtle
+                label.zh: 淡
+                value: aqua-pinstripe-subtle
+            -
+                label: "Off"
+                label.zh: 关
+                value: aqua-pinstripe-off
+    -
+        id: aqua-editor-font
+        title: Typeface
+        title.zh: 字体
+        description: Lucida Grande style for interface and notes, or your system default. Lucida Grande ships with macOS; elsewhere the stack falls back gracefully.
+        description.zh: 界面与笔记用 Lucida Grande 风格，或系统默认字体。Lucida Grande 随 macOS 提供，其他平台自动回退。
+        type: class-select
+        allowEmpty: false
+        default: aqua-font-lucida
+        options:
+            -
+                label: Lucida Grande style
+                label.zh: Lucida Grande 风格
+                value: aqua-font-lucida
+            -
+                label: System default
+                label.zh: 系统默认
+                value: aqua-font-system
+    -
+        id: aqua-font-size
+        title: Interface font size
+        title.zh: 界面字号
+        type: variable-number-slider
+        default: 13
+        min: 11
+        max: 16
+        step: 1
+        format: px
+*/
+
+/* ---------- Design tokens ---------- */
+body {
+  --aqua-font-ui: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --aqua-font-text: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --aqua-font-mono: Monaco, Menlo, "SF Mono", Consolas, "Courier New", monospace;
+  --font-interface-theme: var(--aqua-font-ui);
+  --font-text-theme: var(--aqua-font-text);
+  --font-monospace-theme: var(--aqua-font-mono);
+  /* Structural code-border vars live at body level (both modes need
+     them — app-drawn borders read them in Live Preview). Defaults are
+     0px in the app. */
+  --code-border-width: 1px;
+  --code-inline-border-width: 1px;
+  --code-inline-radius: var(--aqua-radius-s);
+  --code-inline-padding-y: 0.1em;
+  --code-inline-padding-x: 0.35em;
+  --code-inline-size: 0.88em;
+  --font-ui-small: calc(var(--aqua-font-size, 13px) - 1px);
+  --font-ui-medium: var(--aqua-font-size, 13px);
+  --font-ui-large: calc(var(--aqua-font-size, 13px) + 2px);
+
+  /* Radius ladder (Tiger was squarer than modern macOS; keep that).
+     xs: keycaps/tooltip/menu-inner · s: list rows/inline code ·
+     m: controls/icon buttons · panel: cards/callouts/code/embeds ·
+     l: windows (modal/prompt/notice), tag pills · xl: mobile sheets ·
+     capsule: crystal push buttons & search fields (Aqua identity).
+     Nested rule: outer = inner + padding (menu panel 8 = item 4 + pad 4). */
+  --aqua-radius-xs: 3px;
+  --aqua-radius-s: 4px;
+  --aqua-radius-m: 6px;
+  --aqua-radius-panel: 8px;
+  --aqua-radius-l: 10px;
+  --aqua-radius-xl: 14px;
+  --aqua-radius-capsule: 999px;
+  /* Apple-style continuous corners (superellipse) — used by the command
+     palette ladder (sheet 14 → field 10 → row 8 → keycap 6). */
+  --aqua-corner: superellipse(1.75);
+  --hotkey-radius: var(--aqua-radius-m);
+  --hotkey-corner-shape: var(--aqua-corner);
+  --radius-s: var(--aqua-radius-s);
+  --radius-m: var(--aqua-radius-m);
+  --radius-l: var(--aqua-radius-l);
+  --radius-xl: var(--aqua-radius-xl);
+  --input-radius: var(--aqua-radius-m);
+  --tab-radius: var(--aqua-radius-m) var(--aqua-radius-m) 0 0;
+  --checkbox-radius: var(--aqua-radius-xs);
+  --toggle-radius: var(--aqua-radius-l);
+  --slider-thumb-radius: 50%;
+  --callout-radius: var(--aqua-radius-panel);
+  --callout-border-width: 1px;
+  --callout-padding: 12px 14px;
+  --tag-radius: var(--aqua-radius-l);
+  --tag-padding-x: 0.55em;
+  --tag-padding-y: 0.12em;
+  /* Structural (mode-independent): heading weights live here, not light-only */
+  --h1-weight: 700; --h2-weight: 700; --h3-weight: 600;
+  /* Gloss highlight: strong on light chrome, faint on graphite (see .theme-dark) */
+  --aqua-highlight: rgba(255, 255, 255, 0.65);
+  --aqua-highlight-strong: rgba(255, 255, 255, 0.85);
+
+  /* Aqua blue (default appearance) */
+  --aqua-accent: #2b6fe0;
+  --aqua-accent-deep: #1c4fa3;
+  --aqua-selection: #2b6fe0;
+  --aqua-selection-soft: #d3e5fb;
+  --aqua-crystal-top: #cfe9ff;
+  --aqua-crystal-mid: #6db3f7;
+  --aqua-crystal-low: #2f7de9;
+  --aqua-crystal-bottom: #8fc6ff;
+  --aqua-desk: #edf0f4;
+
+  --aqua-stripe-a: #f7f7f7;
+  --aqua-stripe-b: #ececec;
+  --aqua-chrome: repeating-linear-gradient(
+    to bottom, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px,
+    var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  --aqua-button-face: linear-gradient(to bottom,
+    #ffffff 0%, #f2f2f2 45%, #dcdcdc 50%, #efefef 100%);
+  --aqua-button-face-hover: linear-gradient(to bottom,
+    #ffffff 0%, #f7f7f7 45%, #e4e4e4 50%, #f4f4f4 100%);
+  --aqua-button-face-active: linear-gradient(to bottom,
+    #d8d8d8 0%, #c4c4c4 50%, #d0d0d0 100%);
+  --aqua-default-button: linear-gradient(to bottom,
+    var(--aqua-crystal-top) 0%, var(--aqua-crystal-mid) 42%,
+    var(--aqua-crystal-low) 52%, var(--aqua-crystal-bottom) 100%);
+  --aqua-default-button-active: linear-gradient(to bottom,
+    #9fd0ff 0%, #4a97ef 45%, #1f63cc 55%, #5ea9f5 100%);
+  --aqua-jelly: linear-gradient(to right,
+    #bfe2ff 0%, #6db3f7 35%, #2f7de9 60%, #9fd0ff 100%);
+  --aqua-jelly-h: linear-gradient(to bottom,
+    #bfe2ff 0%, #6db3f7 35%, #2f7de9 60%, #9fd0ff 100%);
+  --aqua-inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  --aqua-window-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body.aqua-graphite {
+  --color-accent-hsl: 210, 11%, 42%;
+  --interactive-accent-hsl: 210, 11%, 42%;
+  --scrollbar-thumb-bg: #a9b6c2;
+  --aqua-default-button-active: linear-gradient(to bottom,
+    #d7dee6 0%, #a9b6c2 45%, #71808f 55%, #c3cdd6 100%);
+  --aqua-accent: #5a6a7a;
+  --metadata-property-background-hover: rgba(90, 106, 122, 0.10);
+  --aqua-accent-deep: #3d4a57;
+  --aqua-selection: #5a6a7a;
+  --aqua-selection-soft: #dde3e9;
+  --aqua-crystal-top: #e8edf1;
+  --aqua-crystal-mid: #a9b6c2;
+  --aqua-crystal-low: #71808f;
+  --aqua-crystal-bottom: #c3cdd6;
+  --aqua-desk: #e9ebee;
+}
+body.aqua-pinstripe-subtle { --aqua-stripe-a: #f6f6f6; --aqua-stripe-b: #efefef; }
+body.aqua-pinstripe-off { --aqua-stripe-a: #f0f0f0; --aqua-stripe-b: #f0f0f0; --aqua-chrome: linear-gradient(#f0f0f0, #e8e8e8); }
+body.aqua-font-system {
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- Light (Aqua proper) ---------- */
+.theme-light {
+  --color-base-00: #ffffff;
+  --color-base-05: #fbfbfb;
+  --color-base-10: #f4f4f4;
+  --color-base-20: #ececec;
+  --color-base-25: #e2e2e2;
+  --color-base-30: #d4d4d4;
+  --color-base-35: #c2c2c2;
+  --color-base-40: #a8a8a8;
+  --color-base-50: #8a8a8a;
+  --color-base-60: #6e6e6e;
+  --color-base-70: #4a4a4a;
+  --color-base-100: #1a1a1a;
+
+  --color-accent-hsl: 214, 74%, 52%;
+  --color-accent: var(--aqua-accent);
+  --color-accent-1: var(--aqua-accent);
+  --color-accent-2: var(--aqua-accent-deep);
+
+  --background-primary: #ffffff;
+  --background-primary-alt: #f7f7f7;
+  --background-secondary: #e8edf3;
+  --background-secondary-alt: #dde5ee;
+  --background-modifier-border: #b8b8b8;
+  --background-modifier-border-hover: #9a9a9a;
+  --background-modifier-border-focus: var(--aqua-accent);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-hover: rgba(56, 117, 215, 0.10);
+  --background-modifier-active-hover: rgba(56, 117, 215, 0.16);
+  --background-modifier-message: #333333;
+  --background-modifier-error: #c0392b;
+  --background-modifier-error-hover: #a93226;
+  --background-modifier-success: #2e7d32;
+  --background-modifier-cover: rgba(240, 240, 240, 0.75);
+
+  --text-normal: #1a1a1a;
+  --text-muted: #555555;
+  --text-faint: #767676;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #1a1a1a;
+  --text-accent: var(--aqua-accent-deep);
+  --text-accent-hover: var(--aqua-accent);
+  --text-selection: var(--aqua-selection-soft);
+  --text-highlight-bg: #fff3a6;
+  --text-highlight-bg-active: #ffe45e;
+  --text-error: #c0392b;
+  --text-warning: #b26a00;
+  --text-success: #2e7d32;
+
+  --interactive-normal: #f0f0f0;
+  --interactive-hover: #e4e4e4;
+  --interactive-accent: var(--aqua-accent);
+  --interactive-accent-hover: var(--aqua-accent-deep);
+  --interactive-accent-hsl: 214, 74%, 52%;
+
+  --link-color: var(--aqua-accent-deep);
+  --link-color-hover: var(--aqua-accent);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--aqua-accent-deep);
+  --link-external-color-hover: var(--aqua-accent);
+  --link-unresolved-color: #9a6a2f;
+  --link-unresolved-opacity: 0.85;
+
+  --h1-color: #1a1a1a; --h2-color: #222222; --h3-color: #2c2c2c;
+  --h4-color: #383838; --h5-color: #444444; --h6-color: #555555;
+  --bold-color: #111111;
+  --italic-color: #333333;
+  --blockquote-color: #444444;
+  --blockquote-border-color: #b9c9dd;
+  --hr-color: #cccccc;
+
+  --code-background: #f4f6f9;
+  --code-border-color: color-mix(in srgb, var(--background-modifier-border) 78%, var(--aqua-accent));
+  --code-inline-border-color: color-mix(in srgb, var(--background-modifier-border) 82%, var(--aqua-accent));
+  --code-normal: #243447;
+  --code-comment: #7a8699;
+  --code-function: #1c4fa3;
+  --code-important: #c0392b;
+  --code-keyword: #7b2d8b;
+  --code-operator: #555555;
+  --code-property: #0e6b7a;
+  --code-punctuation: #666666;
+  --code-string: #2e7d32;
+  --code-tag: #1c4fa3;
+  --code-value: #b26a00;
+
+  --tag-background: #dbe9fa;
+  --tag-background-hover: #c3dcf7;
+  --tag-color: var(--aqua-accent-deep);
+  --tag-color-hover: var(--aqua-accent-deep);
+  --tag-border-color: #a9c8ee;
+
+  --checkbox-color: var(--aqua-accent);
+  --checkbox-color-hover: var(--aqua-accent-deep);
+  --checkbox-border-color: #9a9a9a;
+  --checkbox-border-color-hover: #6e6e6e;
+  --checkbox-marker-color: #ffffff;
+  --checklist-done-color: #8a8a8a;
+
+  --table-background: #ffffff;
+  --table-header-background: linear-gradient(to bottom, #fdfdfd, #dcdcdc);
+  --table-header-color: #1a1a1a;
+  --table-border-color: #c8c8c8;
+  --table-row-alt-background: #eef3fa;
+  --table-row-background-hover: var(--aqua-selection-soft);
+  --table-selection: var(--aqua-selection-soft);
+
+  --input-shadow: var(--aqua-inset-shadow);
+  --input-shadow-hover: var(--aqua-inset-shadow);
+
+  --tab-background-active: #ffffff;
+  --tab-inner-background-hover: transparent;
+  --tab-text-color: #555555;
+  --tab-text-color-active: #1a1a1a;
+  --tab-text-color-focused: #555555;
+  --tab-text-color-focused-active: #1a1a1a;
+  --tab-divider-color: #b8b8b8;
+  --tab-outline-color: #b8b8b8;
+  --tab-container-background: var(--aqua-stripe-b);
+
+  --titlebar-background: var(--aqua-stripe-b);
+  --titlebar-background-focused: var(--aqua-stripe-b);
+  --titlebar-text-color: #333333;
+  --titlebar-text-color-focused: #111111;
+
+  --ribbon-background: var(--aqua-stripe-b);
+  --ribbon-background-collapsed: var(--aqua-stripe-b);
+  --icon-color: #555555;
+  --icon-color-hover: #111111;
+  --icon-color-active: var(--aqua-accent-deep);
+  --icon-color-focused: #111111;
+
+  --status-bar-background: var(--aqua-stripe-b);
+  --status-bar-text-color: #444444;
+  --status-bar-border-color: #b8b8b8;
+
+  --nav-item-color: #222222;
+  --nav-item-color-hover: #111111;
+  --nav-item-color-active: #ffffff;
+  --nav-item-color-selected: #ffffff;
+  --nav-item-background-hover: rgba(56, 117, 215, 0.12);
+  --nav-item-background-active: var(--aqua-selection);
+  --nav-item-background-selected: var(--aqua-selection);
+  --nav-heading-color: #5f6b78;
+  --nav-collapse-icon-color: #7a8699;
+
+  --graph-line: #c4cfdb;
+  --graph-node: #6b7c8d;
+  --graph-node-unresolved: #c9a86a;
+  --graph-node-focused: var(--aqua-accent);
+  --graph-node-tag: #2e7d32;
+  --graph-node-attachment: #b26a00;
+  --graph-text: #333333;
+
+  --canvas-background: #f2f2f2;
+  --canvas-dot-pattern: #c8c8c8;
+  --canvas-card-label-color: #6e6e6e;
+
+  --metadata-label-text-color: #6e7a88;
+  --metadata-input-text-color: #1a1a1a;
+  --metadata-divider-color: #d4d4d4;
+  --metadata-property-background-hover: rgba(56, 117, 215, 0.08);
+  --metadata-property-background-active: var(--aqua-selection-soft);
+
+  --prompt-border-color: #9a9a9a;
+  --modal-background: #f4f4f4;
+  --modal-border-color: #9a9a9a;
+  --menu-background: rgba(248, 248, 248, 0.97);
+  --menu-border-color: #b8b8b8;
+  --menu-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: #7db8f5;
+  --scrollbar-active-thumb-bg: var(--aqua-accent);
+
+  --divider-color: #b8b8b8;
+  --divider-color-hover: var(--aqua-accent);
+  --shadow-s: 0 1px 4px rgba(0, 0, 0, 0.18);
+  --shadow-l: var(--aqua-window-shadow);
+}
+
+/* ---------- Dark (Graphite Aqua) ----------
+   Classic Aqua had no dark mode; this is a graphite-window
+   interpretation that keeps the crystal controls readable. */
+.theme-dark {
+  --aqua-stripe-a: #3a3a3e;
+  --aqua-stripe-b: #323236;
+  --aqua-chrome: repeating-linear-gradient(
+    to bottom, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px,
+    var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  --aqua-button-face: linear-gradient(to bottom,
+    #5c5c61 0%, #4c4c51 45%, #3c3c41 50%, #4a4a4f 100%);
+  --aqua-button-face-hover: linear-gradient(to bottom,
+    #66666c 0%, #55555b 45%, #45454b 50%, #53535a 100%);
+  --aqua-button-face-active: linear-gradient(to bottom,
+    #3a3a3f 0%, #2e2e33 50%, #38383e 100%);
+  --aqua-selection-soft: #2c4a73;
+  --aqua-inset-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  --aqua-window-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --aqua-highlight: rgba(255, 255, 255, 0.14);
+  --aqua-highlight-strong: rgba(255, 255, 255, 0.22);
+
+  --color-base-00: #1e1e20;
+  --color-base-05: #232326;
+  --color-base-10: #28282c;
+  --color-base-20: #303035;
+  --color-base-25: #38383e;
+  --color-base-30: #44444b;
+  --color-base-35: #52525b;
+  --color-base-40: #686872;
+  --color-base-50: #8a8a94;
+  --color-base-60: #a8a8b2;
+  --color-base-70: #c8c8d0;
+  --color-base-100: #f2f2f4;
+
+  --color-accent-hsl: 212, 80%, 62%;
+  --color-accent: #4a97ef;
+  --color-accent-1: #4a97ef;
+  --color-accent-2: #7db8f5;
+
+  --background-primary: #26262a;
+  --background-primary-alt: #2c2c30;
+  --background-secondary: #2e333b;
+  --background-secondary-alt: #353b45;
+  --background-modifier-border: #4a4a52;
+  --background-modifier-border-hover: #5e5e68;
+  --background-modifier-border-focus: #4a97ef;
+  --background-modifier-form-field: #1e1e20;
+  --background-modifier-hover: rgba(109, 179, 247, 0.14);
+  --background-modifier-active-hover: rgba(109, 179, 247, 0.22);
+  --background-modifier-message: #111111;
+  --background-modifier-error: #e06c5c;
+  --background-modifier-error-hover: #c0392b;
+  --background-modifier-success: #57a85c;
+  --background-modifier-cover: rgba(30, 30, 32, 0.75);
+
+  --text-normal: #ececf0;
+  --text-muted: #b8b8c0;
+  --text-faint: #8a8a94;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #1a1a1a;
+  --text-accent: #7db8f5;
+  --text-accent-hover: #a8d4ff;
+  --text-selection: #2c4a73;
+  --text-highlight-bg: rgba(255, 212, 59, 0.35);
+  --text-highlight-bg-active: rgba(255, 212, 59, 0.55);
+  --text-error: #ff8a7a;
+  --text-warning: #ffb84d;
+  --text-success: #7ed491;
+
+  --interactive-normal: #3c3c41;
+  --interactive-hover: #4a4a51;
+  --interactive-accent: #2f7de9;
+  --interactive-accent-hover: #4a97ef;
+  --interactive-accent-hsl: 212, 80%, 55%;
+
+  --link-color: #7db8f5;
+  --link-color-hover: #a8d4ff;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: #7db8f5;
+  --link-external-color-hover: #a8d4ff;
+  --link-unresolved-color: #d8b078;
+  --link-unresolved-opacity: 0.9;
+
+  --h1-color: #f6f6f8; --h2-color: #f0f0f3; --h3-color: #e8e8ec;
+  --h4-color: #dedee4; --h5-color: #d2d2da; --h6-color: #bcbcc6;
+  --bold-color: #ffffff;
+  --italic-color: #dcdce2;
+  --blockquote-color: #c8c8d0;
+  --blockquote-border-color: #4a5a6e;
+  --hr-color: #4a4a52;
+
+  --aqua-desk: #131315;
+  --code-background: #1e2126;
+  --code-border-color: color-mix(in srgb, var(--background-modifier-border) 78%, var(--aqua-accent));
+  --code-inline-border-color: color-mix(in srgb, var(--background-modifier-border) 82%, var(--aqua-accent));
+  --code-normal: #d6e4f5;
+  --code-comment: #8a97a8;
+  --code-function: #7db8f5;
+  --code-important: #ff8a7a;
+  --code-keyword: #d8a8e8;
+  --code-operator: #b8b8c0;
+  --code-property: #6fd3e0;
+  --code-punctuation: #a8a8b2;
+  --code-string: #9ed69e;
+  --code-tag: #7db8f5;
+  --code-value: #ffb84d;
+
+  --tag-background: #2c4a73;
+  --tag-background-hover: #35598c;
+  --tag-color: #cfe9ff;
+  --tag-color-hover: #ffffff;
+  --tag-border-color: #4a6a94;
+
+  --checkbox-color: #2f7de9;
+  --checkbox-color-hover: #4a97ef;
+  --checkbox-border-color: #686872;
+  --checkbox-border-color-hover: #8a8a94;
+  --checkbox-marker-color: #ffffff;
+  --checklist-done-color: #8a8a94;
+
+  --table-background: #26262a;
+  --table-header-background: linear-gradient(to bottom, #4c4c51, #38383e);
+  --table-header-color: #f2f2f4;
+  --table-border-color: #4a4a52;
+  --table-row-alt-background: #2c3138;
+  --table-row-background-hover: #2c4a73;
+  --table-selection: #2c4a73;
+
+  --input-shadow: var(--aqua-inset-shadow);
+  --input-shadow-hover: var(--aqua-inset-shadow);
+
+  --tab-background-active: #26262a;
+  --tab-inner-background-hover: transparent;
+  --tab-text-color: #b8b8c0;
+  --tab-text-color-active: #ffffff;
+  --tab-text-color-focused: #b8b8c0;
+  --tab-text-color-focused-active: #ffffff;
+  --tab-divider-color: #4a4a52;
+  --tab-outline-color: #4a4a52;
+  --tab-container-background: var(--aqua-stripe-b);
+
+  --titlebar-background: var(--aqua-stripe-b);
+  --titlebar-background-focused: var(--aqua-stripe-b);
+  --titlebar-text-color: #c8c8d0;
+  --titlebar-text-color-focused: #ffffff;
+
+  --ribbon-background: var(--aqua-stripe-b);
+  --ribbon-background-collapsed: var(--aqua-stripe-b);
+  --icon-color: #b8b8c0;
+  --icon-color-hover: #ffffff;
+  --icon-color-active: #7db8f5;
+  --icon-color-focused: #ffffff;
+
+  --status-bar-background: var(--aqua-stripe-b);
+  --status-bar-text-color: #c8c8d0;
+  --status-bar-border-color: #4a4a52;
+
+  --nav-item-color: #ececf0;
+  --nav-item-color-hover: #ffffff;
+  --nav-item-color-active: #ffffff;
+  --nav-item-color-selected: #ffffff;
+  --nav-item-background-hover: rgba(109, 179, 247, 0.16);
+  --nav-item-background-active: #2f6fd0;
+  --nav-item-background-selected: #2f6fd0;
+  --nav-heading-color: #9aa8b8;
+  --nav-collapse-icon-color: #8a97a8;
+
+  --graph-line: #4a5566;
+  --graph-node: #a8b6c6;
+  --graph-node-unresolved: #d8b078;
+  --graph-node-focused: #4a97ef;
+  --graph-node-tag: #7ed491;
+  --graph-node-attachment: #ffb84d;
+  --graph-text: #dcdce2;
+
+  --canvas-background: #222226;
+  --canvas-dot-pattern: #3c3c44;
+  --canvas-card-label-color: #9a9aa4;
+
+  --metadata-label-text-color: #9aa8b8;
+  --metadata-input-text-color: #ececf0;
+  --metadata-divider-color: #44444b;
+  --metadata-property-background-hover: rgba(109, 179, 247, 0.12);
+  --metadata-property-background-active: #2c4a73;
+
+  --prompt-border-color: #5e5e68;
+  --modal-background: #323236;
+  --modal-border-color: #5e5e68;
+  --menu-background: rgba(48, 48, 52, 0.97);
+  --menu-border-color: #5e5e68;
+  --menu-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: #4a7ab5;
+  --scrollbar-active-thumb-bg: #6db3f7;
+
+  --divider-color: #4a4a52;
+  --divider-color-hover: #4a97ef;
+  --shadow-s: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-l: var(--aqua-window-shadow);
+}
+body.aqua-graphite.theme-dark {
+  --color-accent: #8b99a8; --color-accent-1: #8b99a8; --color-accent-2: #a9b6c2;
+  --color-accent-hsl: 210, 11%, 60%;
+  --background-modifier-border-focus: #8b99a8;
+  --text-accent: #a9b6c2; --text-accent-hover: #c3cdd6;
+  --interactive-accent: #5a6a7a; --interactive-accent-hover: #6b7c8d;
+  --interactive-accent-hsl: 210, 11%, 42%;
+  --link-color: #a9b6c2; --link-color-hover: #c3cdd6;
+  --link-external-color: #a9b6c2; --link-external-color-hover: #c3cdd6;
+  --tag-color: #c3cdd6;
+  --checkbox-color: #5a6a7a; --checkbox-color-hover: #6b7c8d;
+  --icon-color-active: #a9b6c2;
+  --graph-node-focused: #8b99a8;
+  --scrollbar-thumb-bg: #5a6a7a; --scrollbar-active-thumb-bg: #7c8b9b;
+  --divider-color-hover: #8b99a8;
+  --aqua-selection-soft: #3d4652;
+  --text-selection: #3d4652;
+  --table-row-background-hover: #3d4652;
+  --table-selection: #3d4652;
+  --metadata-property-background-active: #3d4652;
+  --nav-item-background-active: #5a6a7a;
+  --nav-item-background-selected: #5a6a7a;
+}
+
+/* ---------- Window chrome: pinstripes everywhere Aqua had them ---------- */
+.titlebar,
+.workspace-ribbon,
+.status-bar,
+.workspace-tab-header-container,
+.view-header,
+.modal-header,
+.prompt-input-container,
+.setting-item-heading,
+.workspace-leaf-content[data-type="file-explorer"] .nav-header,
+.workspace-leaf-content[data-type="search"] .nav-header,
+.workspace-leaf-content[data-type="tag"] .nav-header,
+.workspace-leaf-content[data-type="backlink"] .nav-header,
+.workspace-leaf-content[data-type="outgoing-link"] .nav-header,
+.workspace-leaf-content[data-type="outline"] .nav-header,
+.workspace-leaf-content[data-type="bookmarks"] .nav-header {
+  background: var(--aqua-chrome);
+}
+.titlebar { border-bottom: 1px solid var(--background-modifier-border); }
+.titlebar-text { font-weight: 600; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+.theme-dark .titlebar-text { text-shadow: 0 -1px 0 rgba(0,0,0,0.6); }
+.view-header { border-bottom: 1px solid var(--background-modifier-border); }
+.view-header-title { font-weight: 600; }
+.status-bar { border-top: 1px solid var(--status-bar-border-color); }
+.workspace-ribbon { border-right: 1px solid var(--background-modifier-border); }
+.workspace-ribbon.mod-right { border-right: none; border-left: 1px solid var(--background-modifier-border); }
+
+/* Traffic-light window buttons where Obsidian draws its own frame.
+   (With the native macOS frame, the real buttons are used instead.) */
+.titlebar-button-container .titlebar-button {
+  width: 12px; height: 12px; border-radius: 50%;
+  margin: 0 4px; padding: 0; align-self: center;
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.75), inset 0 -2px 3px rgba(0,0,0,0.18);
+  color: transparent;
+}
+.titlebar-button-container .titlebar-button svg { display: none; }
+.titlebar-button-container .titlebar-button.mod-close {
+  background: radial-gradient(circle at 35% 30%, #ffb3ab, #ff5f57 55%, #d93a31);
+}
+.titlebar-button-container .titlebar-button.mod-minimize {
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #febc2e 55%, #d99a16);
+}
+.titlebar-button-container .titlebar-button.mod-maximize {
+  background: radial-gradient(circle at 35% 30%, #b8f0c0, #28c840 55%, #1a9e30);
+}
+body.is-focused .titlebar-button-container .titlebar-button { filter: none; }
+body:not(.is-focused) .titlebar-button-container .titlebar-button {
+  background: radial-gradient(circle at 35% 30%, #f2f2f2, #d4d4d4 60%, #b8b8b8);
+}
+
+/* ---------- Tabs: Aqua tab wells ---------- */
+.workspace-tab-header-container { border-bottom: 1px solid var(--tab-divider-color); }
+.workspace-tab-header {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.55), rgba(0,0,0,0.06));
+  border: 1px solid var(--tab-outline-color);
+  border-bottom: none;
+  margin-top: 4px;
+}
+.theme-dark .workspace-tab-header {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(0,0,0,0.18));
+}
+.workspace-tab-header.is-active {
+  background: var(--tab-background-active);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong);
+}
+.workspace-tab-header-inner-title { font-size: var(--font-ui-small); }
+.workspace-tab-header-status-icon,
+.workspace-tab-header-inner-close-button { border-radius: 50%; }
+/* Tab close: quiet round target — the app's neutral hover tint instead
+   of the glossy red ball, with a finer × glyph. */
+.workspace-tab-header-inner-close-button svg { width: 14px; height: 14px; }
+
+/* ---------- Sidebar / file tree: Finder source list ---------- */
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content {
+  background: var(--background-secondary);
+}
+.nav-files-container { padding: 4px 6px; }
+.nav-file-title, .nav-folder-title {
+  border-radius: var(--aqua-radius-s); padding: 2px 6px; margin: 0;
+}
+.nav-file-title.is-active, .nav-folder-title.is-active,
+.nav-file-title.is-selected, .nav-folder-title.is-selected {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff; text-shadow: 0 1px 1px rgba(0,0,0,0.35);
+}
+.theme-dark .nav-file-title.is-active, .theme-dark .nav-folder-title.is-active,
+.theme-dark .nav-file-title.is-selected, .theme-dark .nav-folder-title.is-selected {
+  background: linear-gradient(to bottom, #4a86d8, #2f6fd0);
+}
+.nav-file-title.is-active .nav-file-tag,
+.nav-file-title.is-selected .nav-file-tag { color: #dbe9fa; }
+.nav-folder-collapse-indicator { color: var(--nav-collapse-icon-color); }
+/* File explorer: Aqua Finder folder icons in the caret's own gutter
+   slot. The app pulls .collapse-icon out of flow (absolute + negative
+   inline margin), so the folder label stays aligned with file names.
+   Hide the triangle and paint the folder icon (open/closed) in it. */
+.nav-folder-title .collapse-icon {
+  background: center / 12px 10px no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2026'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'a'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%237cc2fb'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%232f7cde'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'b'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23b7e1ff'%2F%3E%3Cstop%20offset%3D'0.5'%20stop-color%3D'%2366b3f9'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%233a8be5'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M2%206%20Q2%203.5%204.5%203.5%20H12%20L14.5%206.2%20H27.3%20Q29.8%206.2%2029.8%208.7%20V12%20H2%20Z'%20fill%3D'url(%23a)'%20stroke%3D'%231e5fb8'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M1.6%2011.2%20H30.4%20Q31.4%2011.2%2031.1%2012.2%20L28%2023.3%20Q27.6%2024.6%2026.2%2024.6%20H3.6%20Q2.2%2024.6%201.9%2023.3%20L0.9%2012.2%20Q0.7%2011.2%201.6%2011.2%20Z'%20fill%3D'url(%23b)'%20stroke%3D'%231e5fb8'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M4%2013.5%20H28'%20stroke%3D'%23fff'%20stroke-opacity%3D'.5'%2F%3E%3C%2Fsvg%3E");
+}
+.nav-folder-title .collapse-icon svg.svg-icon { visibility: hidden; }
+body.aqua-graphite .nav-folder-title .collapse-icon { filter: grayscale(1); }
+.nav-folder.is-collapsed > .nav-folder-title .collapse-icon {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2026'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'a'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%239fd8ff'%2F%3E%3Cstop%20offset%3D'0.45'%20stop-color%3D'%235fb0f8'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%232d7de0'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D'M2%206%20Q2%203.5%204.5%203.5%20H12%20L14.5%206.2%20H27.3%20Q29.8%206.2%2029.8%208.7%20V21.5%20Q29.8%2024%2027.3%2024%20H4.5%20Q2%2024%202%2021.5%20Z'%20fill%3D'url(%23a)'%20stroke%3D'%231e5fb8'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M4%209.2%20H28'%20stroke%3D'%23fff'%20stroke-opacity%3D'0.55'%20stroke-width%3D'1'%2F%3E%3C%2Fsvg%3E");
+}
+.tree-item-self.is-clickable:hover { background: var(--nav-item-background-hover); }
+.tree-item-self.is-active, .tree-item-self.is-selected {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active { color: #ffffff; }
+.search-result-file-title { font-weight: 600; }
+.search-result-file-matched-text {
+  background: var(--text-highlight-bg); border-radius: var(--aqua-radius-xs); padding: 0 1px;
+}
+.tag-pane-tag { border-radius: var(--aqua-radius-s); }
+.tag-pane-tag:hover { background: var(--nav-item-background-hover); }
+
+/* ---------- Buttons: crystal ---------- */
+button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.35);
+  border-radius: var(--aqua-radius-capsule);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 2px rgba(0,0,0,0.18);
+  color: var(--text-normal);
+  padding: 3px 16px;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+.theme-dark button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  border-color: rgba(0,0,0,0.6);
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+}
+button:where(:not(.clickable-icon):not(.titlebar-button)):hover { background: var(--aqua-button-face-hover); }
+button:where(:not(.clickable-icon):not(.titlebar-button)):active { background: var(--aqua-button-face-active); }
+button.mod-cta {
+  background: var(--aqua-default-button);
+  border-color: rgba(20, 70, 150, 0.65);
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.55);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9),
+    inset 0 -6px 10px rgba(255,255,255,0.35), 0 1px 3px rgba(0,0,0,0.3);
+}
+button.mod-cta:hover { background: var(--aqua-default-button); filter: brightness(1.06); }
+button.mod-cta:active { background: var(--aqua-default-button-active); }
+button.mod-warning {
+  background: linear-gradient(to bottom, #f2a49c, #e06a5f 45%, #c93a30 55%, #e88a80);
+  border-color: rgba(140, 30, 20, 0.6); color: #ffffff; font-weight: 600;
+  text-shadow: 0 1px 2px rgba(110, 10, 0, 0.5);
+}
+button.mod-warning:hover { filter: brightness(1.05); }
+.clickable-icon { border-radius: var(--aqua-radius-m); }
+.clickable-icon:hover { background: var(--background-modifier-hover); }
+.clickable-icon.is-active {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff;
+}
+.clickable-icon.is-active svg { color: #ffffff; }
+
+/* Segmented / toolbar buttons keep a squarer Aqua well */
+.view-actions .clickable-icon, .nav-buttons-container .clickable-icon { border-radius: var(--aqua-radius-m); }
+
+/* ---------- Inputs: inset wells, capsule search ---------- */
+input[type="text"], input[type="search"], input[type="email"],
+input[type="password"], input[type="number"], textarea, select, .dropdown {
+  background: var(--background-modifier-form-field);
+  border: 1px solid #9a9a9a;
+  border-radius: var(--aqua-radius-m);
+  box-shadow: var(--aqua-inset-shadow);
+  color: var(--text-normal);
+}
+.theme-dark input[type="text"], .theme-dark input[type="search"],
+.theme-dark input[type="email"], .theme-dark input[type="password"],
+.theme-dark input[type="number"], .theme-dark textarea,
+.theme-dark select, .theme-dark .dropdown { border-color: #5e5e68; }
+input:focus, textarea:focus, select:focus, .dropdown:focus {
+  border-color: var(--aqua-accent);
+  outline: none;
+}
+.search-input-container input,
+.workspace-leaf-content[data-type="search"] input[type="search"] {
+  border-radius: var(--aqua-radius-capsule); padding-left: 26px;
+}
+select, .dropdown {
+  background: var(--aqua-button-face);
+  border-radius: var(--aqua-radius-m); box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* Toggle switch: Aqua jelly pill */
+.checkbox-container {
+  background: linear-gradient(to bottom, #c8c8c8, #e2e2e2);
+  border: 1px solid rgba(0,0,0,0.3);
+  box-shadow: var(--aqua-inset-shadow);
+}
+.checkbox-container.is-enabled {
+  background: var(--aqua-default-button);
+  border-color: rgba(20, 70, 150, 0.6);
+}
+.checkbox-container::after {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #e8e8e8 60%, #c8c8c8);
+  border: 1px solid rgba(0,0,0,0.3);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+
+/* Slider: jelly track, crystal thumb */
+input[type="range"] { background: transparent; }
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: var(--aqua-radius-xs);
+  background: linear-gradient(to bottom, #b8b8b8, #e0e0e0);
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffffff, #dfeaf5 45%, #a9c8ee 80%, #7db8f5);
+  border: 1px solid rgba(20, 70, 150, 0.55);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+
+/* ---------- Scrollbars: blue jelly ---------- */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(to right, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px, var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  border-left: 1px solid #c8c8c8;
+}
+::-webkit-scrollbar-track:horizontal {
+  background: repeating-linear-gradient(to bottom, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px, var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  border-left: none; border-top: 1px solid #c8c8c8;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--aqua-jelly);
+  border-radius: var(--aqua-radius-capsule);
+  border: 1px solid rgba(20, 70, 150, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset 0 -4px 6px rgba(255,255,255,0.35);
+  min-height: 32px; min-width: 32px;
+}
+::-webkit-scrollbar-thumb:horizontal { background: var(--aqua-jelly-h); }
+::-webkit-scrollbar-thumb:hover { filter: brightness(1.07); }
+::-webkit-scrollbar-corner { background: #ececec; }
+.theme-dark ::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(to right, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px, var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  border-left-color: #1e1e20;
+}
+.theme-dark ::-webkit-scrollbar-track:horizontal {
+  background: repeating-linear-gradient(to bottom, var(--aqua-stripe-a) 0, var(--aqua-stripe-a) 1px, var(--aqua-stripe-b) 1px, var(--aqua-stripe-b) 2px);
+  border-top-color: #1e1e20;
+}
+.theme-dark ::-webkit-scrollbar-corner { background: #2c2c31; }
+body.aqua-graphite ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #e8edf1, #a9b6c2 35%, #71808f 60%, #c3cdd6);
+  border-color: rgba(40, 55, 70, 0.5);
+}
+body.aqua-graphite ::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(to bottom, #e8edf1, #a9b6c2 35%, #71808f 60%, #c3cdd6);
+}
+
+/* ---------- Menus, popovers, modals, notices ---------- */
+.menu, .suggestion-container, .popover {
+  background: var(--menu-background);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--aqua-radius-panel);
+  box-shadow: var(--menu-shadow);
+  padding: 4px;
+}
+.menu-item { border-radius: var(--aqua-radius-s); padding: 3px 10px; }
+.menu-item:hover, .menu-item.is-selected, .suggestion-item.is-selected {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff;
+}
+.menu-item:hover .menu-item-icon, .menu-item.is-selected .menu-item-icon,
+.suggestion-item.is-selected .suggestion-icon { color: #ffffff; }
+.menu-separator { border-top: 1px solid var(--background-modifier-border); margin: 4px 8px; }
+.modal {
+  background: var(--aqua-chrome);
+  border: 1px solid var(--modal-border-color);
+  border-radius: var(--aqua-radius-l);
+  box-shadow: var(--aqua-window-shadow);
+}
+.theme-dark .modal { background: var(--aqua-chrome); }
+.modal-title { font-weight: 700; text-align: center; }
+.modal-close-button {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3ab, #ff5f57 55%, #d93a31);
+  border: 1px solid rgba(0,0,0,0.25); color: transparent;
+  top: 10px; left: 12px; right: auto;
+}
+.modal-close-button:hover { color: rgba(90, 10, 5, 0.8); }
+.notice {
+  background: rgba(40, 40, 44, 0.92); color: #ffffff;
+  border-radius: var(--aqua-radius-l); border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+.tooltip {
+  background: #ffffcc; color: #333333;
+  border: 1px solid #c8c8a0; border-radius: var(--aqua-radius-xs);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  font-size: 11px; padding: 2px 6px;
+}
+.theme-dark .tooltip { background: #4a4a3a; color: #f2f2e4; border-color: #6e6e55; }
+
+/* Command palette / quick switcher: Spotlight-era sheet */
+.prompt {
+  background: var(--aqua-chrome);
+  border: 1px solid var(--prompt-border-color);
+  border-radius: var(--aqua-radius-l);
+  box-shadow: var(--aqua-window-shadow);
+}
+.prompt-input {
+  background: #ffffff; border-radius: var(--aqua-radius-capsule); margin: 10px;
+  border: 1px solid #9a9a9a; box-shadow: var(--aqua-inset-shadow);
+  font-size: 16px; padding: 6px 16px;
+}
+.theme-dark .prompt-input { background: #1e1e20; border-color: #5e5e68; }
+.prompt-results { padding: 4px 6px 8px; }
+.suggestion-item { border-radius: var(--aqua-radius-s); padding: 4px 10px; }
+.prompt-instructions { border-top: 1px solid var(--background-modifier-border); color: var(--text-muted); }
+
+/* Settings: System Preferences panes */
+.modal.mod-settings .vertical-tab-header {
+  background: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+}
+.vertical-tab-nav-item { border-radius: var(--aqua-radius-s); margin: 1px 6px; padding: 4px 10px; }
+.vertical-tab-nav-item.is-active {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff; text-shadow: 0 1px 1px rgba(0,0,0,0.35);
+}
+.vertical-tab-content { background: var(--background-primary); }
+.setting-item { border-top: 1px solid var(--background-modifier-border); padding: 12px 0; }
+.setting-item-heading {
+  border-radius: var(--aqua-radius-m); padding: 6px 10px; margin-top: 18px;
+  border: 1px solid var(--background-modifier-border);
+}
+.setting-item-heading .setting-item-name { font-weight: 700; font-size: 13px; }
+.setting-item-name { font-weight: 600; }
+.setting-item-description { color: var(--text-muted); }
+.hotkey-list-item, .setting-hotkey {
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.3); border-radius: var(--aqua-radius-s);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight);
+  padding: 1px 7px;
+}
+
+/* ---------- Editor & reading view ---------- */
+.markdown-source-view, .markdown-preview-view { background: var(--background-primary); }
+.markdown-preview-view, .cm-editor { font-family: var(--font-text-theme); }
+.inline-title { font-weight: 700; letter-spacing: -0.01em; }
+.cm-line, .markdown-preview-view p { line-height: 1.55; }
+
+.markdown-preview-view h1, .HyperMD-header-1, .cm-header-1 { letter-spacing: -0.015em; }
+.markdown-preview-view h2, .HyperMD-header-2, .cm-header-2 {
+  border-bottom: 1px solid var(--hr-color); padding-bottom: 0.25em;
+}
+.markdown-preview-view h6, .cm-header-6 { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85em; }
+
+a, .cm-link, .cm-url { color: var(--link-color); }
+a:hover { color: var(--link-color-hover); text-decoration: underline; }
+a.internal-link.is-unresolved { color: var(--link-unresolved-color); }
+.cm-formatting-link, .cm-formatting-link-string { color: var(--text-faint); }
+
+mark, .cm-highlight {
+  background: linear-gradient(to bottom, #fff8c9, var(--text-highlight-bg));
+  border-radius: var(--aqua-radius-xs); padding: 0 1px; color: inherit;
+}
+
+/* Tags: Aqua label pills */
+a.tag, .cm-hashtag {
+  background: var(--tag-background);
+  border: 1px solid var(--tag-border-color);
+  border-radius: var(--tag-radius);
+  color: var(--tag-color);
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  text-decoration: none;
+}
+a.tag:hover { background: var(--tag-background-hover); }
+.cm-hashtag-begin { border-right: none; border-radius: var(--tag-radius) 0 0 var(--tag-radius); padding-right: 0; }
+.cm-hashtag-end { border-left: none; border-radius: 0 var(--tag-radius) var(--tag-radius) 0; padding-left: 0; }
+
+/* Blockquote: inset well with Aqua rule. Editor quote lines are separate
+   elements with no first/last marker, so per-line radius scallops the right
+   edge — square there, rounded only in reading view. */
+.markdown-preview-view blockquote, .HyperMD-quote {
+  border-left: 3px solid var(--blockquote-border-color);
+  background: var(--background-primary-alt);
+  border-radius: 0 var(--aqua-radius-m) var(--aqua-radius-m) 0;
+  color: var(--blockquote-color);
+  padding: 6px 14px;
+}
+.markdown-preview-view blockquote { margin: 0.8em 0; }
+
+/* Horizontal rule: etched groove */
+.markdown-preview-view hr, .cm-hr {
+  border: none; height: 2px;
+  background: linear-gradient(to bottom, #b8b8b8, #ffffff);
+}
+.theme-dark .markdown-preview-view hr { background: linear-gradient(to bottom, #1a1a1c, #55555e); }
+
+/* Lists & tasks */
+.markdown-preview-view ul, .markdown-preview-view ol { padding-left: 1.6em; }
+li::marker { color: var(--text-muted); }
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 15px; height: 15px; border-radius: var(--checkbox-radius);
+  border: 1px solid var(--checkbox-border-color);
+  background: linear-gradient(to bottom, #ffffff, #e2e2e2);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15), 0 1px 0 rgba(255,255,255,0.7);
+  vertical-align: -2px; cursor: pointer; position: relative;
+}
+.theme-dark input[type="checkbox"] { background: linear-gradient(to bottom, #4c4c51, #34343a); }
+input[type="checkbox"]:checked {
+  background: var(--aqua-default-button);
+  border-color: rgba(20, 70, 150, 0.65);
+}
+input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 4px; top: 1px;
+  width: 4px; height: 8px;
+  border: solid #ffffff; border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  filter: drop-shadow(0 1px 1px rgba(0,40,110,0.6));
+}
+.task-list-item.is-checked, li[data-task="x"], li[data-task="X"] { color: var(--checklist-done-color); }
+
+/* Tables: Finder list view */
+.markdown-preview-view table, .cm-table-widget table {
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--aqua-radius-panel); border-collapse: separate; border-spacing: 0;
+}
+.markdown-preview-view table { overflow: hidden; }
+/* Editor tables must NOT clip: the 1.16 table drag handles/buttons sit
+   outside the table box (in the widget's padding gutter). Corner radii
+   are carried by the corner cells below. */
+.markdown-preview-view th, .cm-table-widget th {
+  background: var(--table-header-background);
+  color: var(--table-header-color);
+  font-weight: 700; font-size: 0.92em;
+  border-bottom: 1px solid var(--table-border-color);
+  padding: 5px 10px; text-align: left;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+.theme-dark .markdown-preview-view th, .theme-dark .cm-table-widget th {
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.6);
+}
+.markdown-preview-view td, .cm-table-widget td {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 4px 10px;
+}
+.markdown-preview-view tr:nth-child(even) td { background: var(--table-row-alt-background); }
+.markdown-preview-view tr:hover td { background: var(--table-row-background-hover); }
+
+/* Code: inset well, Monaco */
+.markdown-preview-view code, .markdown-rendered code, .cm-inline-code {
+  border-radius: var(--aqua-radius-s); padding: 0.1em 0.35em;
+  font-family: var(--font-monospace-theme); font-size: 0.88em;
+  color: var(--code-normal);
+}
+.markdown-preview-view pre, .markdown-rendered pre, .HyperMD-codeblock {
+  background: var(--code-background);
+  font-family: var(--font-monospace-theme);
+}
+.markdown-preview-view pre, .markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel); box-shadow: var(--aqua-inset-shadow);
+  padding: 12px 14px;
+}
+.markdown-preview-view pre code, .markdown-rendered pre code { background: transparent; border: none; padding: 0; }
+.copy-code-button {
+  background: var(--aqua-button-face) !important;
+  border: 1px solid rgba(0,0,0,0.3); border-radius: var(--aqua-radius-capsule);
+  color: var(--text-normal); font-size: 11px; padding: 1px 10px;
+}
+.code-block-flair { color: var(--text-faint); font-size: 11px; }
+
+/* Callouts: glossy Aqua panels, one hue per family */
+.callout {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--callout-radius);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 3px rgba(0,0,0,0.12);
+  mix-blend-mode: normal;
+}
+.theme-dark .callout { box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 3px rgba(0,0,0,0.35); }
+.callout-title { font-weight: 700; }
+.callout[data-callout="note"] { --callout-color: 43, 111, 224; }
+.callout[data-callout="abstract"], .callout[data-callout="summary"],
+.callout[data-callout="tldr"] { --callout-color: 14, 107, 122; }
+.callout[data-callout="info"] { --callout-color: 43, 111, 224; }
+.callout[data-callout="todo"] { --callout-color: 56, 117, 215; }
+.callout[data-callout="tip"], .callout[data-callout="hint"],
+.callout[data-callout="important"] { --callout-color: 18, 138, 122; }
+.callout[data-callout="success"], .callout[data-callout="check"],
+.callout[data-callout="done"] { --callout-color: 46, 125, 50; }
+.callout[data-callout="question"], .callout[data-callout="help"],
+.callout[data-callout="faq"] { --callout-color: 178, 106, 0; }
+.callout[data-callout="warning"], .callout[data-callout="caution"],
+.callout[data-callout="attention"] { --callout-color: 217, 119, 6; }
+.callout[data-callout="failure"], .callout[data-callout="fail"],
+.callout[data-callout="missing"] { --callout-color: 192, 57, 43; }
+.callout[data-callout="danger"], .callout[data-callout="error"] { --callout-color: 192, 57, 43; }
+.callout[data-callout="bug"] { --callout-color: 183, 28, 74; }
+.callout[data-callout="example"] { --callout-color: 123, 45, 139; }
+.callout[data-callout="quote"], .callout[data-callout="cite"] { --callout-color: 110, 122, 136; }
+.callout { background: rgba(var(--callout-color), 0.09); border-color: rgba(var(--callout-color), 0.4); }
+.callout-title { color: rgb(var(--callout-color)); }
+.theme-dark .callout { background: rgba(var(--callout-color), 0.16); }
+.theme-dark .callout-title { color: rgb(var(--callout-color)); filter: brightness(1.55); }
+
+/* Embeds & images: photo-frame */
+.markdown-embed, .internal-embed {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel); background: var(--background-primary-alt);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight);
+  padding: 8px 14px;
+}
+.markdown-preview-view img, .cm-content img {
+  border-radius: var(--aqua-radius-m);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.pdf-embed, .media-embed { border-radius: var(--aqua-radius-panel); }
+
+/* Properties (frontmatter): brushed-metal plate — the same pinstripe
+   as the window chrome under a soft top-lit sheen, so the panel reads
+   like a machined Aqua info pane instead of a flat grey box. */
+.metadata-container {
+  background:
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%,
+      rgba(0, 0, 0, 0.045) 100%),
+    var(--aqua-chrome);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel); padding: 8px 12px;
+  box-shadow: inset 0 1px 0 var(--aqua-highlight),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+/* Graphite Aqua keeps the brushed plate but with a dark sheen, not a
+   white wash. */
+.theme-dark .metadata-container {
+  background:
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 40%,
+      rgba(0, 0, 0, 0.22) 100%),
+    var(--aqua-chrome);
+}
+.metadata-property { border-radius: var(--aqua-radius-s); }
+.metadata-property-key { color: var(--metadata-label-text-color); font-weight: 600; }
+.multi-select-pill {
+  background: var(--tag-background); border: 1px solid var(--tag-border-color);
+  border-radius: var(--tag-radius); color: var(--tag-color);
+}
+/* List properties (multitext, aliases): the app zeroes --pill-padding-x/y
+   here and only tag properties map them to --tag-padding-*; with our
+   bordered pill the label then touches the left border and sits
+   off-centre. Restore tag-like padding so the text is centred. */
+.metadata-property-value[data-property-type="multitext"] .multi-select-pill,
+.metadata-property-value[data-property-type="aliases"] .multi-select-pill {
+  --pill-padding-x: var(--tag-padding-x);
+  --pill-padding-y: var(--tag-padding-y);
+}
+
+/* ---------- Canvas ---------- */
+.canvas-wrapper { background: var(--canvas-background); }
+.canvas-node-content {
+  border-radius: var(--aqua-radius-panel);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.22), inset 0 1px 0 var(--aqua-highlight);
+}
+.canvas-node.is-selected .canvas-node-content,
+.canvas-node.is-focused .canvas-node-content {
+  box-shadow: 0 0 0 2px var(--aqua-accent), 0 4px 14px rgba(0,0,0,0.25);
+}
+.canvas-card-menu, .canvas-controls {
+  background: var(--aqua-chrome);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel); box-shadow: var(--shadow-s);
+}
+.canvas-menu {
+  background: var(--menu-background); border: 1px solid var(--menu-border-color);
+  border-radius: var(--aqua-radius-panel); box-shadow: var(--menu-shadow);
+}
+/* control groups clip their items: outer radius must exceed the item's */
+.canvas-control-group { border-radius: var(--aqua-radius-m); overflow: hidden; }
+.canvas-control-item, .canvas-card-menu-button { border-radius: var(--aqua-radius-s); }
+
+/* ---------- Bases ---------- */
+.bases-view, .bases-table-container { background: var(--background-primary); }
+.bases-table-header, .bases-cards-header {
+  background: var(--aqua-chrome);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.bases-table-cell, .bases-table-header-cell {
+  border-color: var(--background-modifier-border);
+}
+.bases-table-row:nth-child(even) { background: var(--table-row-alt-background); }
+.bases-table-row:hover { background: var(--table-row-background-hover); }
+.bases-cards-item {
+  border: 1px solid var(--background-modifier-border); border-radius: var(--aqua-radius-panel);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 4px rgba(0,0,0,0.12);
+  background: var(--background-primary);
+}
+.bases-toolbar { background: var(--aqua-chrome); border-bottom: 1px solid var(--background-modifier-border); }
+
+/* ---------- Graph ---------- */
+.graph-view.color-fill { color: var(--graph-node); }
+.graph-view.color-fill-focused { color: var(--graph-node-focused); }
+.graph-view.color-line { color: var(--graph-line); }
+.graph-view.color-text { color: var(--graph-text); }
+.graph-controls {
+  background: var(--aqua-chrome);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel); box-shadow: var(--shadow-s);
+}
+
+/* ---------- Empty state / misc panes ---------- */
+.empty-state-action {
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.3); border-radius: var(--aqua-radius-capsule);
+  padding: 4px 18px; color: var(--text-normal);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 2px rgba(0,0,0,0.18);
+}
+.empty-state-action:hover { background: var(--aqua-button-face-hover); }
+.workspace-leaf-resize-handle { background: transparent; }
+.workspace-leaf-resize-handle:hover { background: var(--aqua-selection-soft); }
+.mod-root .workspace-leaf-content { background: var(--background-primary); }
+.view-content { background: var(--background-primary); }
+.workspace-split.mod-left-split .view-content,
+.workspace-split.mod-right-split .view-content { background: var(--background-secondary); }
+
+/* ---------- Mobile: Aqua in the hand ----------
+   Same crystal controls, touch-sized. Drawers keep the Finder
+   source-list look; the toolbar is a pinstriped Aqua bar. */
+body.is-mobile {
+  --font-ui-small: 13px;
+  --font-ui-medium: 15px;
+  --nav-item-size: 16px;
+  --tab-radius: var(--aqua-radius-panel);
+}
+body.is-mobile .mobile-navbar {
+  background: var(--aqua-chrome);
+  border-top: 1px solid var(--background-modifier-border);
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+}
+body.is-mobile .mobile-navbar-action { border-radius: var(--aqua-radius-panel); min-width: 44px; min-height: 44px; }
+body.is-mobile .mobile-navbar-action.is-active {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+  color: #ffffff;
+}
+body.is-mobile .mobile-toolbar {
+  background: var(--aqua-chrome);
+  border-top: 1px solid var(--background-modifier-border);
+}
+body.is-mobile .mobile-toolbar-option { border-radius: var(--aqua-radius-panel); min-width: 44px; min-height: 44px; }
+.status-bar { border-radius: 0; }
+body.is-mobile .workspace-drawer {
+  background: var(--background-secondary);
+}
+/* 1.16 drawer-inner / active-tab / view-content paint an opaque sheet over
+   the source-list background (white in light mode, matching in dark) */
+body.is-mobile .workspace-drawer-inner,
+body.is-mobile .workspace-drawer-active-tab-container,
+body.is-mobile .workspace-drawer .workspace-leaf-content,
+body.is-mobile .workspace-drawer .view-content,
+body.is-mobile .workspace-drawer .nav-files-container {
+  background: var(--background-secondary);
+}
+body.is-mobile .workspace-drawer-header { background: var(--aqua-chrome); }
+/* Nav-title padding-inline-start must stay at the app's collapse-icon
+   gutter, var(--size-4-6) (the start component of --nav-item-padding):
+   the app's virtual list measures the computed inline-start padding and
+   stamps it back as inline !important per depth. A padding shorthand
+   here outranks .tree-item-self.mod-collapsible, shrinks the gutter,
+   and rows jump left (folder icon off the edge) when re-measured on
+   expand; leaving it unset lets the desktop 6px file rule leak in and
+   file labels misalign with folder labels. */
+body.is-mobile .nav-file-title, body.is-mobile .nav-folder-title {
+  padding-block: 9px; padding-inline-start: var(--size-4-6);
+  padding-inline-end: 10px;
+  border-radius: var(--aqua-radius-m); font-size: 16px;
+}
+body.is-mobile .tree-item-self { padding-top: 8px; padding-bottom: 8px; }
+body.is-mobile .view-header { background: var(--aqua-chrome); min-height: 48px; }
+body.is-mobile .view-action { min-width: 44px; min-height: 44px; }
+body.is-mobile button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  min-height: 44px; padding: 6px 20px; font-size: 15px;
+}
+body.is-mobile input[type="text"], body.is-mobile input[type="search"],
+body.is-mobile input[type="email"], body.is-mobile input[type="password"],
+body.is-mobile input[type="number"],
+body.is-mobile textarea { font-size: 16px; min-height: 44px; }
+body.is-mobile .search-input-container input { border-radius: var(--aqua-radius-capsule); }
+body.is-mobile input[type="checkbox"] { width: 20px; height: 20px; }
+body.is-mobile input[type="checkbox"]:checked::after { left: 6px; top: 2px; width: 5px; height: 10px; }
+body.is-mobile .menu-item { padding: 10px 14px; font-size: 15px; }
+body.is-mobile .modal { border-radius: var(--aqua-radius-xl) var(--aqua-radius-xl) 0 0; }
+body.is-mobile .prompt { border-radius: var(--aqua-radius-xl); background: var(--background-primary); }
+body.is-mobile .prompt-input { font-size: 17px; border-radius: var(--aqua-radius-l); corner-shape: var(--aqua-corner); min-height: 44px; }
+body.is-mobile .suggestion-item { padding: 10px 12px; font-size: 15px; }
+body.is-mobile .setting-item { padding: 14px 0; }
+body.is-mobile .vertical-tab-nav-item { padding: 10px 12px; font-size: 15px; }
+body.is-mobile ::-webkit-scrollbar { width: 0; height: 0; }
+body.is-mobile .callout { border-radius: var(--aqua-radius-l); }
+body.is-mobile .markdown-preview-view table { font-size: 0.92em; }
+body.is-phone .workspace-tab-header-container { background: var(--aqua-chrome); }
+body.is-tablet .workspace-split.mod-left-split .workspace-leaf-content {
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+/* Reduced motion / transparency respect */
+@media (prefers-reduced-motion: reduce) {
+  button, .clickable-icon, .menu-item, .nav-file-title, .nav-folder-title {
+    transition: none !important;
+  }
+}
+
+/* ---------- Audit fixes (adversarial review round 1) ---------- */
+/* Graphite must re-tint every selection surface, not just tokens */
+body { --aqua-selection-top: #2f6fd0; }
+body.aqua-graphite { --aqua-selection-top: #5f6f80; }
+.theme-dark { --aqua-selection-top: #2f6fd0; }
+body.aqua-graphite.theme-dark { --aqua-selection-top: #5f6f80; }
+.nav-file-title.is-active, .nav-folder-title.is-active,
+.nav-file-title.is-selected, .nav-folder-title.is-selected,
+.tree-item-self.is-active, .tree-item-self.is-selected,
+.clickable-icon.is-active, .menu-item:hover, .menu-item.is-selected,
+.suggestion-item.is-selected, .vertical-tab-nav-item.is-active,
+body.is-mobile .mobile-navbar-action.is-active {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+}
+body.aqua-graphite {
+  --background-modifier-hover: rgba(90, 106, 122, 0.10);
+  --background-modifier-active-hover: rgba(90, 106, 122, 0.16);
+  --nav-item-background-hover: rgba(90, 106, 122, 0.12);
+  --tag-background: #e2e8ee; --tag-background-hover: #d2dbe3;
+  --tag-border-color: #b3c0cc; --table-row-alt-background: #eef1f4;
+  --blockquote-border-color: #b9c4cf;
+}
+body.aqua-graphite.theme-dark {
+  --tag-background: #3d4652; --tag-background-hover: #4a5563;
+  --tag-border-color: #5a6a7a; --table-row-alt-background: #2c3138;
+  --aqua-desk: #101012;
+  --blockquote-border-color: #4a5563;
+}
+body.aqua-graphite input[type="range"]::-webkit-slider-thumb {
+  background: radial-gradient(circle at 35% 28%, #ffffff, #e8edf1 45%, #b3c0cc 80%, #8b99a8);
+  border-color: rgba(40, 55, 70, 0.55);
+}
+
+/* Pinstripe options must not lighten dark chrome */
+body.aqua-pinstripe-subtle.theme-dark { --aqua-stripe-a: #36363b; --aqua-stripe-b: #323237; }
+body.aqua-pinstripe-off.theme-dark { --aqua-stripe-a: #343439; --aqua-stripe-b: #343439; --aqua-chrome: linear-gradient(#36363b, #2e2e33); }
+
+/* Dropdown keeps its chevron (Aqua popup button) */
+select, .dropdown {
+  appearance: none; -webkit-appearance: none;
+  background-image: var(--aqua-button-face),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M4 1 L7 5 L1 5 Z M4 11 L1 7 L7 7 Z' fill='%23555555'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0 0, right 8px center;
+  background-size: auto, 8px 12px;
+  padding-right: 24px;
+}
+.theme-dark select, .theme-dark .dropdown {
+  background-image: var(--aqua-button-face),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M4 1 L7 5 L1 5 Z M4 11 L1 7 L7 7 Z' fill='%23c8c8d0'/%3E%3C/svg%3E");
+}
+/* Search panel sort control: the app right-aligns the label inside a
+   wide select (text-align-last: end), leaving a blank left half once the
+   theme paints it as a popup button. Centre it like an Aqua popup. */
+.search-results-info .dropdown {
+  text-align-last: center;
+  padding-inline: 10px 22px;
+}
+
+/* Jelly scrollbars: beat app.css specificity, add Tiger arrow buttons */
+body.styled-scrollbars ::-webkit-scrollbar,
+.cm-scroller::-webkit-scrollbar, .markdown-preview-view::-webkit-scrollbar,
+.prompt-results::-webkit-scrollbar, .nav-files-container::-webkit-scrollbar,
+.vertical-tab-content::-webkit-scrollbar, .menu::-webkit-scrollbar {
+  width: 14px; height: 14px;
+}
+body.styled-scrollbars ::-webkit-scrollbar-thumb {
+  background: var(--aqua-jelly); border-radius: var(--aqua-radius-capsule);
+  border: 1px solid rgba(20, 70, 150, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset 0 -4px 6px rgba(255,255,255,0.35);
+}
+body.styled-scrollbars ::-webkit-scrollbar-thumb:horizontal { background: var(--aqua-jelly-h); }
+body.aqua-graphite.styled-scrollbars ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #e8edf1, #a9b6c2 35%, #71808f 60%, #c3cdd6);
+  border-color: rgba(40, 55, 70, 0.5);
+}
+body.styled-scrollbars ::-webkit-scrollbar-button {
+  display: block; height: 14px; width: 14px;
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.25);
+}
+body:not(.is-focused).styled-scrollbars ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #f0f0f0, #c8c8c8 55%, #e2e2e2);
+  border-color: rgba(0,0,0,0.3);
+}
+
+/* Traffic lights: Mac order, hover glyphs, bigger hit area */
+.titlebar-button-container { display: flex; align-items: center; }
+.titlebar-button-container .titlebar-button.mod-close { order: 1; }
+.titlebar-button-container .titlebar-button.mod-minimize { order: 2; }
+.titlebar-button-container .titlebar-button.mod-maximize { order: 3; }
+.titlebar-button-container .titlebar-button {
+  position: relative; box-sizing: content-box;
+  border-width: 4px; border-style: solid; border-color: transparent;
+  background-clip: padding-box;
+}
+.titlebar-button-container:hover .titlebar-button::after {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: rgba(0,0,0,0.55); line-height: 1;
+}
+.titlebar-button-container:hover .titlebar-button.mod-close::after { content: "×"; }
+.titlebar-button-container:hover .titlebar-button.mod-minimize::after { content: "−"; }
+.titlebar-button-container:hover .titlebar-button.mod-maximize::after { content: "+"; }
+
+/* Command palette: real capsule, Aqua clear button + key caps */
+.prompt { background: var(--background-primary); }
+.prompt-input-container { background: var(--aqua-chrome); border-radius: var(--aqua-radius-l) var(--aqua-radius-l) 0 0; }
+.prompt .prompt-input {
+  border-radius: var(--aqua-radius-capsule); background: #ffffff;
+  border: 1px solid #9a9a9a; box-shadow: var(--aqua-inset-shadow);
+}
+.theme-dark .prompt .prompt-input { background: #1e1e20; border-color: #5e5e68; }
+/* Clear button: was a big glossy white ball that dominated the field.
+   Make it a quiet small circle that only tints on hover. */
+.search-input-clear-button {
+  --search-clear-button-size: 11px;
+  background: transparent; border-radius: 50%;
+  color: var(--text-faint);
+  width: 22px; height: 22px; top: 50%; bottom: auto;
+  transform: translateY(-50%);
+}
+.search-input-clear-button:hover {
+  background: var(--background-modifier-hover); color: var(--text-normal);
+}
+.suggestion-hotkey, .prompt-instruction-command {
+  background: var(--aqua-button-face); border: 1px solid rgba(0,0,0,0.28);
+  border-radius: var(--aqua-radius-s); box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 1px rgba(0,0,0,0.15);
+  color: var(--text-muted); padding: 0 6px;
+}
+.suggestion-item.is-selected .suggestion-hotkey { color: #333333; }
+
+/* Live Preview parity */
+.cm-s-obsidian span.cm-inline-code {
+  border-radius: var(--aqua-radius-s); padding: 0.05em 0.3em; color: var(--code-normal);
+}
+.cm-s-obsidian .HyperMD-quote { background: var(--background-primary-alt); }
+.cm-s-obsidian .HyperMD-codeblock {
+  background: var(--code-background);
+  border-left: 1px solid var(--background-modifier-border);
+  border-right: 1px solid var(--background-modifier-border);
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-panel) var(--aqua-radius-panel) 0 0;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0 0 var(--aqua-radius-panel) var(--aqua-radius-panel);
+}
+.cm-embed-block { border-radius: var(--aqua-radius-panel); }
+.cm-cursor { border-left-color: var(--aqua-accent); }
+.cm-selectionBackground, .cm-content ::selection { background: var(--text-selection) !important; }
+.cm-activeLine { background: color-mix(in srgb, var(--aqua-accent) 5%, transparent); }
+.theme-dark .cm-activeLine { background: color-mix(in srgb, var(--aqua-accent) 9%, transparent); }
+.cm-gutters { background: var(--background-primary-alt); color: var(--text-faint); border-right: 1px solid var(--background-modifier-border); }
+.cm-searchMatch { background: var(--text-highlight-bg); border-radius: var(--aqua-radius-xs); }
+.cm-searchMatch-selected { background: var(--text-highlight-bg-active); }
+.is-flashing { background: var(--text-highlight-bg) !important; }
+
+/* Properties: labels are labels, not buttons */
+.metadata-property-key-input, .metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"] {
+  border: 1px solid transparent; box-shadow: none; background: transparent;
+  font-weight: 600; color: var(--metadata-label-text-color);
+}
+.metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"] { font-weight: 400; color: var(--text-normal); }
+.metadata-property:hover .metadata-property-key-input,
+.metadata-property:focus-within .metadata-property-key-input,
+.metadata-property:hover .metadata-property-value input,
+.metadata-property:focus-within .metadata-property-value input {
+  border-color: var(--background-modifier-border);
+  background: var(--background-modifier-form-field);
+  box-shadow: var(--aqua-inset-shadow);
+}
+.metadata-add-button { color: var(--text-muted); border-radius: var(--aqua-radius-capsule); }
+
+/* Sidebar foot, status bar, tabs */
+.workspace-sidedock-vault-profile, .vault-switcher {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+}
+.status-bar-item { border-radius: var(--aqua-radius-s); padding: 1px 6px; }
+.status-bar-item:hover { background: var(--background-modifier-hover); }
+.workspace-tab-header-new-tab, .workspace-tab-header-tab-list { border-radius: 50%; }
+.workspace-tab-header:not(.is-active) {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(0,0,0,0.10));
+}
+
+/* Buttons: softer crystal, states, radio, focus */
+button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  background: linear-gradient(to bottom, #ffffff 0%, #f4f4f4 38%, #e2e2e2 52%, #f2f2f2 100%);
+}
+.theme-dark button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  background: linear-gradient(to bottom, #5e5e63 0%, #4e4e54 38%, #404047 52%, #4c4c52 100%);
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, a:focus-visible, .menu-item:focus-visible,
+.clickable-icon:focus-visible {
+  outline: 2px solid var(--aqua-accent); outline-offset: 1px;
+}
+@keyframes aqua-pulse {
+  0%, 100% { outline-color: color-mix(in srgb, var(--aqua-accent) 0%, transparent); }
+  50% { outline-color: color-mix(in srgb, var(--aqua-accent) 35%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modal button.mod-cta {
+    outline: 3px solid color-mix(in srgb, var(--aqua-accent) 0%, transparent);
+    outline-offset: 1px;
+    animation: aqua-pulse 1.6s ease-in-out infinite;
+  }
+}
+input[type="radio"] {
+  appearance: none; -webkit-appearance: none;
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 1px solid var(--checkbox-border-color);
+  background: linear-gradient(to bottom, #ffffff, #e2e2e2);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
+  vertical-align: -2px; cursor: pointer; position: relative;
+}
+input[type="radio"]:checked { background: var(--aqua-default-button); border-color: rgba(20,70,150,0.65); }
+input[type="radio"]:checked::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #dbe9fa);
+  box-shadow: 0 1px 1px rgba(0,40,110,0.5);
+}
+/* Colour well: a compact rounded-square swatch (the old 44×24 pill
+   frame turned the inner swatch into a neon capsule). */
+input[type="color"] {
+  border: 1px solid color-mix(in srgb, var(--text-normal) 28%, transparent);
+  border-radius: var(--aqua-radius-panel); padding: 2px;
+  background: var(--aqua-button-face);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight);
+  height: 26px; width: 26px;
+  corner-shape: var(--aqua-corner);
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch {
+  width: 100%; height: 100%;
+  border-radius: var(--aqua-radius-m);
+  border: 1px solid rgba(0,0,0,0.18);
+}
+
+/* Callout gloss + icon colour; settings/community/menu leftovers */
+.callout {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%);
+}
+.theme-dark .callout {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.09), rgba(255,255,255,0) 42%);
+}
+.callout-icon { color: rgb(var(--callout-color)); }
+.theme-dark .callout-icon { filter: brightness(1.5); }
+.vertical-tab-header-group-title {
+  color: var(--nav-heading-color); font-weight: 700; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 16px 4px;
+}
+.community-item {
+  border: 1px solid var(--background-modifier-border); border-radius: var(--aqua-radius-panel);
+  background: var(--background-primary);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 3px rgba(0,0,0,0.1);
+}
+.community-item.is-selected { border-color: var(--aqua-accent); box-shadow: 0 0 0 2px var(--aqua-selection-soft); }
+.menu-item.is-disabled { color: var(--text-faint); }
+.menu-item.is-disabled:hover { background: transparent; color: var(--text-faint); }
+.tooltip-arrow { border-color: #ffffcc; }
+.theme-dark .tooltip-arrow { border-color: #4a4a3a; }
+.canvas-node-label { color: var(--canvas-card-label-color); font-size: 11px; }
+.canvas-selection { border: 1.5px solid var(--aqua-accent); background: rgba(56,117,215,0.12); border-radius: var(--aqua-radius-s); }
+.search-empty-state { color: var(--text-muted); }
+.graph-controls .setting-item { border-top: none; padding: 6px 0; }
+
+/* Mobile touch targets (inline-start pinned to gutter -- see note above) */
+body.is-mobile .nav-file-title, body.is-mobile .nav-folder-title {
+  padding-block: 12px; padding-inline-start: var(--size-4-6);
+  padding-inline-end: 12px;
+}
+body.is-mobile .tree-item-self { padding-top: 11px; padding-bottom: 11px; }
+body.is-mobile .menu-item { padding: 13px 16px; }
+body.is-mobile .view-header .view-action {
+  min-width: 40px; min-height: 40px; border-radius: 50%;
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 3px rgba(0,0,0,0.2);
+}
+body.is-mobile .workspace-drawer-ribbon { background: var(--aqua-chrome); }
+body.is-mobile .mobile-tab-switcher { background: var(--background-secondary); }
+.metadata-property-key input, .metadata-property-key .metadata-property-key-input {
+  border: 1px solid transparent; box-shadow: none; background: transparent;
+}
+body.is-mobile ::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Dark highlight + editor hr */
+.theme-dark mark, .theme-dark .cm-highlight {
+  background: linear-gradient(to bottom, rgba(255,212,59,0.45), rgba(255,190,40,0.35));
+  color: #fff6d8;
+}
+.theme-dark .cm-hr { border-color: rgba(255,255,255,0.18); }
+
+/* ---------- Radius & light/dark parity audit ----------
+   Frame bars (titlebar, ribbon, status bar, view header, workspace splits,
+   mobile drawer/navbar/toolbar, Bases table) stay square: they meet the
+   window edge, rounding them would open gaps. Everything floating or
+   inset follows the ladder defined in body. */
+
+/* Tabs: top-only radius is the Aqua tab-well identity, both modes.
+   (Mobile keeps full panel radius: tabs there are cards, not wells.) */
+.workspace-tab-header { border-radius: var(--tab-radius); }
+.workspace-tab-header-inner {
+  border-radius: calc(var(--aqua-radius-m) - 1px) calc(var(--aqua-radius-m) - 1px) 0 0;
+}
+body.is-mobile .workspace-tab-header-inner {
+  border-radius: calc(var(--aqua-radius-panel) - 1px);
+}
+
+/* Tree rows everywhere (outline, backlinks, search, tags) match file list;
+   previously only nav titles were rounded, active rows elsewhere were square */
+.tree-item-self { border-radius: var(--aqua-radius-s); }
+.search-result-file-match { border-radius: var(--aqua-radius-s); }
+
+/* Toggle: pill track + round thumb (relied on native fallback before) */
+.checkbox-container { border-radius: var(--toggle-radius); }
+.checkbox-container::after { border-radius: 50%; }
+
+/* Editor quote lines: no per-line radius (scalloped edge), see blockquote rule */
+.cm-s-obsidian .HyperMD-quote { border-radius: 0; }
+
+/* Tables: clip + explicit corner cells so header/alt-row backgrounds
+   cannot poke past the rounded frame */
+.cm-table-widget {
+  border-radius: var(--aqua-radius-panel);
+}
+.markdown-preview-view thead th:first-child, .cm-table-widget thead th:first-child {
+  border-top-left-radius: calc(var(--aqua-radius-panel) - 1px);
+}
+.markdown-preview-view thead th:last-child, .cm-table-widget thead th:last-child {
+  border-top-right-radius: calc(var(--aqua-radius-panel) - 1px);
+}
+.markdown-preview-view tbody tr:last-child td:first-child,
+.cm-table-widget tbody tr:last-child td:first-child {
+  border-bottom-left-radius: calc(var(--aqua-radius-panel) - 1px);
+}
+.markdown-preview-view tbody tr:last-child td:last-child,
+.cm-table-widget tbody tr:last-child td:last-child {
+  border-bottom-right-radius: calc(var(--aqua-radius-panel) - 1px);
+}
+
+/* Embeds & media: frame clips its contents */
+.pdf-embed, .media-embed { overflow: hidden; }
+.markdown-preview-view video, .markdown-preview-view iframe,
+.cm-content video, .cm-content iframe,
+.internal-embed img, .internal-embed video, .internal-embed iframe {
+  border-radius: var(--aqua-radius-m);
+}
+.markdown-embed .callout {
+  border-radius: var(--aqua-radius-m);
+}
+.callout pre, .callout table { border-radius: var(--aqua-radius-m); }
+
+/* Properties: inputs sit inside s-radius rows, not m-radius wells */
+.metadata-property-key-input,
+.metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"] {
+  border-radius: var(--aqua-radius-s);
+}
+
+/* Canvas / Bases / community cards: content clipped to the panel radius */
+.canvas-node-content { overflow: hidden; }
+.bases-cards-item { overflow: hidden; }
+.bases-cards-item img { border-radius: var(--aqua-radius-s); }
+.community-item { overflow: hidden; }
+
+/* Settings & modal panes: inner square corners must not poke past l */
+.modal-header { border-radius: var(--aqua-radius-l) var(--aqua-radius-l) 0 0; }
+.modal-content { border-radius: 0 0 var(--aqua-radius-l) var(--aqua-radius-l); }
+.modal.mod-settings .vertical-tab-header {
+  border-radius: var(--aqua-radius-l) 0 0 var(--aqua-radius-l);
+}
+.modal.mod-settings .vertical-tab-content {
+  border-radius: 0 var(--aqua-radius-l) var(--aqua-radius-l) 0;
+}
+.prompt-results { border-radius: 0 0 var(--aqua-radius-l) var(--aqua-radius-l); }
+
+/* Mobile: sheet corners follow xl; larger rows take s, not xs */
+body.is-mobile .modal-header {
+  border-radius: var(--aqua-radius-xl) var(--aqua-radius-xl) 0 0;
+}
+body.is-mobile .prompt-input-container {
+  border-radius: var(--aqua-radius-xl) var(--aqua-radius-xl) 0 0;
+}
+body.is-mobile .prompt-results {
+  border-radius: 0 0 var(--aqua-radius-xl) var(--aqua-radius-xl);
+}
+body.is-mobile .menu-item, body.is-mobile .suggestion-item,
+body.is-mobile .vertical-tab-nav-item {
+  border-radius: var(--aqua-radius-s);
+}
+body.is-mobile .prompt .suggestion-item {
+  border-radius: var(--aqua-radius-panel);
+  corner-shape: var(--aqua-corner);
+  min-height: 44px; padding-block: 12px;
+}
+
+/* --- Dark parity: fixed light colours that had no dark counterpart --- */
+/* Inactive tab gradient (audit rule above outranked the dark tab rule) */
+.theme-dark .workspace-tab-header:not(.is-active) {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(0,0,0,0.18));
+}
+/* Toggle & slider tracks were light-grey wells on graphite */
+.theme-dark .checkbox-container {
+  background: linear-gradient(to bottom, #2c2c30, #3c3c41);
+}
+.theme-dark input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to bottom, #26262a, #3c3c41);
+}
+/* Radio face (checkbox had a dark face, radio did not) */
+.theme-dark input[type="radio"] {
+  background: linear-gradient(to bottom, #4c4c51, #34343a);
+}
+/* Editor hr groove (reading view had a dark groove, editor did not) */
+.theme-dark .cm-hr {
+  background: linear-gradient(to bottom, #1a1a1c, #55555e);
+}
+/* Canvas selection tint follows mode/appearance like other selections */
+.theme-dark .canvas-selection { background: rgba(109, 179, 247, 0.16); }
+body.aqua-graphite .canvas-selection { background: rgba(90, 106, 122, 0.14); }
+/* Crystal button outer shadow stays deeper on graphite */
+.theme-dark button:where(:not(.clickable-icon):not(.titlebar-button)) {
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* corner clipping parity with Arc */
+.metadata-container, .markdown-embed, .internal-embed, .callout { overflow: hidden; }
+kbd { border-radius: var(--aqua-radius-s); }
+.nav-file-tag { border-radius: var(--aqua-radius-capsule); }
+.canvas-group-label { border-radius: var(--aqua-radius-s); }
+.bases-toolbar-item, .bases-toolbar .clickable-icon { border-radius: var(--aqua-radius-s); }
+.theme-light .callout-title { color: color-mix(in srgb, rgb(var(--callout-color)) 68%, black); }
+
+/* ============================================================
+   Polish round 2026-12-24 — "a more refined 2005 crystal"
+   Judged against the Style Lab corpus in real Obsidian.
+   Design stance: Tiger Aqua was milled, not flat — inset wells
+   with a top shadow and a bottom highlight (etched), gloss
+   concentrated in a thin band at the top edge instead of a fog
+   over the whole surface, Finder list discipline (white first
+   row, blue-grey zebra, gradient column headers), and Lucida-era
+   type rhythm (tighter heading ladder, airier body leading).
+   Nothing here moves toward modern minimalism or toward Arc:
+   pinstripes, capsules and jelly stay; they just get machined.
+   ============================================================ */
+
+/* ---------- Type rhythm (structural: same both modes) ---------- */
+body {
+  --inline-title-size: 1.85em;
+  --h1-size: 1.72em; --h2-size: 1.42em; --h3-size: 1.24em;
+  --h4-size: 1.12em; --h5-size: 1em; --h6-size: 0.85em;
+  --h1-line-height: 1.22; --h2-line-height: 1.28; --h3-line-height: 1.32;
+  --h4-weight: 600; --h5-weight: 600; --h6-weight: 700;
+  --p-spacing: 0.9rem;
+  /* Code well: a milled text-field, scaled up. Gloss lives in the
+     top 26px; the body of the well is a quiet blue-grey gradient. */
+  --aqua-code-well: linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(255,255,255,0) 26px),
+    linear-gradient(to bottom, #fcfdff, #edf2f8);
+  --aqua-code-well-shadow: inset 0 2px 5px rgba(28, 58, 105, 0.13),
+    inset 0 -1px 0 rgba(255,255,255,0.85), 0 1px 0 rgba(255,255,255,0.7);
+  --aqua-code-well-flat: #f2f5fa;
+  --aqua-code-border: color-mix(in srgb, var(--background-modifier-border) 78%, var(--aqua-accent));
+  --aqua-etched: inset 0 1px 0 var(--aqua-highlight);
+}
+.theme-dark {
+  --aqua-code-well: linear-gradient(to bottom, rgba(255,255,255,0.07), rgba(255,255,255,0) 26px),
+    linear-gradient(to bottom, #22262d, #1b1e24);
+  --aqua-code-well-shadow: inset 0 2px 5px rgba(0,0,0,0.45),
+    inset 0 -1px 0 rgba(255,255,255,0.06);
+  --aqua-code-well-flat: #1f2329;
+}
+/* Chinese body text breathes at 1.62; headings sit closer to what
+   follows than to what precedes (the ladder reads as sections). */
+.cm-line, .markdown-preview-view p, .markdown-rendered p { line-height: 1.62; }
+.markdown-preview-view h1, .markdown-preview-view h2,
+.markdown-preview-view h3, .markdown-preview-view h4 {
+  margin-top: 1.35em; margin-bottom: 0.55em;
+}
+.markdown-preview-view h1:first-child, .markdown-preview-view h2:first-child { margin-top: 0.4em; }
+.inline-title { margin-bottom: 0.35em; }
+::selection { background: var(--text-selection); }
+
+/* ---------- Links, footnotes, tags, highlight, kbd ---------- */
+a.internal-link, a.external-link { text-underline-offset: 2px; }
+a.internal-link:hover, a.external-link:hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link-color) 55%, transparent);
+}
+/* Unresolved = the classic dashed affordance, not just a colour shift */
+a.internal-link.is-unresolved {
+  text-decoration: underline dashed;
+  text-decoration-color: color-mix(in srgb, var(--link-unresolved-color) 60%, transparent);
+  text-underline-offset: 3px;
+}
+.external-link-icon { opacity: 0.55; }
+/* Footnote refs as tiny crystal beads; the footnote block itself
+   steps back (smaller, muted, etched rule above). */
+.footnote-ref, .cm-footref {
+  background: var(--aqua-selection-soft);
+  border-radius: var(--aqua-radius-capsule);
+  padding: 0 0.38em; font-size: 0.72em; font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none; color: var(--text-accent);
+}
+/* Obsidian wraps the number in a.footnote-link and paints its own grey
+   pill — neutralise that so only the Aqua bead shows (no double pill). */
+.footnote-ref a.footnote-link,
+.footnote-ref a {
+  background: transparent; border: none; box-shadow: none;
+  padding: 0; margin: 0; border-radius: inherit;
+  color: inherit; font: inherit; line-height: inherit;
+  text-decoration: none;
+}
+.footnote-ref a.footnote-link:hover { text-decoration: none; }
+.footnotes { font-size: 0.88em; color: var(--text-muted); }
+.footnotes hr { margin: 1.4em 0 0.8em; }
+.footnote-backref { color: var(--text-accent); text-decoration: none; }
+/* A tag pill must never break across lines (it split mid-word in
+   narrow columns and inside Canvas nodes). */
+a.tag, .multi-select-pill { white-space: nowrap; }
+a.tag { font-weight: 500; transition: background-color 0.12s ease, box-shadow 0.12s ease; }
+a.tag:hover { box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 3px rgba(0,0,0,0.16); }
+mark, .cm-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+kbd {
+  background: var(--aqua-button-face);
+  border: 1px solid rgba(0,0,0,0.3); border-bottom-width: 2px;
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong);
+  font-family: var(--font-interface-theme); font-size: 0.85em;
+  padding: 0 6px; color: var(--text-normal);
+}
+.theme-dark kbd { border-color: rgba(0,0,0,0.6); }
+
+/* ---------- Lists & tasks ---------- */
+/* 1.6em compounding made level 4 start near mid-note; 1.45em keeps
+   the guide lines but returns width to the text. */
+.markdown-preview-view ul, .markdown-preview-view ol { padding-left: 1.45em; }
+.markdown-preview-view li { margin-block: 0.16em; }
+li::marker { color: color-mix(in srgb, var(--aqua-accent) 55%, var(--text-faint)); }
+.markdown-preview-view ol > li::marker { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Checked crystal was too pale at the top for its white tick:
+   deepen the face, thicken the tick, add the etched highlight. */
+input[type="checkbox"]:checked {
+  background: linear-gradient(to bottom, #7db8f5 0%, #3f8bef 45%, #1f63cc 58%, #5ea9f5 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), inset 0 -3px 5px rgba(255,255,255,0.3);
+}
+body.aqua-graphite input[type="checkbox"]:checked {
+  background: linear-gradient(to bottom, #a9b6c2 0%, #71808f 45%, #4c5a68 58%, #8b99a8 100%);
+}
+/* The app draws the tick as a masked ::after; our rotated-border
+   tick fought the mask and collapsed to a dash. Feed the mask a
+   white fill at full size instead — same glyph, crystal face. */
+body input[type="checkbox"]:checked::after {
+  background-color: #ffffff;
+  border: none; transform: none;
+  width: 11px; height: 11px; left: 1px; top: 1px;
+  -webkit-mask-size: contain; mask-size: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,40,110,0.55));
+}
+body.is-mobile input[type="checkbox"]:checked::after {
+  width: 15px; height: 15px; left: 1.5px; top: 1.5px;
+}
+input[type="checkbox"]:hover { border-color: var(--aqua-accent); }
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible {
+  outline: 2px solid var(--aqua-accent); outline-offset: 2px;
+}
+/* Done means done: grey alone read as "disabled", not completed. */
+.task-list-item.is-checked, li[data-task="x"], li[data-task="X"] {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--checklist-done-color) 70%, transparent);
+}
+li[data-task="-"] { color: var(--text-faint); text-decoration: line-through; }
+
+/* ---------- Quote & rule: etched, tint-aware ---------- */
+/* Translucent well so a quote inside a callout takes the callout's
+   hue instead of punching a white bar through it. */
+.markdown-preview-view blockquote, .cm-s-obsidian .HyperMD-quote {
+  background: color-mix(in srgb, var(--background-primary-alt) 62%, transparent);
+}
+.markdown-preview-view blockquote { padding: 8px 16px; }
+.markdown-preview-view blockquote p { margin-block: 0.4em; }
+.markdown-preview-view blockquote blockquote { margin: 0.5em 0; }
+.markdown-preview-view hr { margin: 1.7em 0; }
+
+/* ---------- Tables: Finder list discipline ----------
+   The app paints even columns white, which turned our row zebra
+   into column stripes. Cells go transparent; the row owns colour. */
+.markdown-preview-view td, .cm-table-widget td { background: transparent; }
+/* The app also stripes odd rows at the <tr> level; left alone it
+   shows through transparent cells as column bands. Rows stay
+   colourless, cells carry the zebra (white first, then alt). */
+.markdown-preview-view tbody tr, .cm-table-widget tbody tr { background: transparent; }
+.markdown-preview-view tbody tr:nth-child(odd) td,
+.cm-table-widget tbody tr:nth-child(odd) td { background: var(--table-background); }
+.markdown-preview-view tbody tr:nth-child(even) td,
+.cm-table-widget tbody tr:nth-child(even) td { background: var(--table-row-alt-background); }
+.markdown-preview-view tbody tr:hover td,
+.cm-table-widget tbody tr:hover td { background: var(--table-row-background-hover); }
+.markdown-preview-view table, .cm-table-widget table {
+  font-variant-numeric: tabular-nums; margin-block: 1em;
+}
+.markdown-preview-view th, .cm-table-widget th {
+  padding: 6px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--table-border-color) 72%, var(--text-faint));
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong);
+}
+.markdown-preview-view td, .cm-table-widget td {
+  padding: 5px 10px;
+  border-right: 1px solid color-mix(in srgb, var(--table-border-color) 55%, transparent);
+}
+.markdown-preview-view td:last-child, .cm-table-widget td:last-child { border-right: none; }
+.markdown-preview-view tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- Code: the milled well ---------- */
+.markdown-preview-view pre, .markdown-rendered pre {
+  background: var(--aqua-code-well);
+  border-color: color-mix(in srgb, var(--background-modifier-border) 78%, var(--aqua-accent));
+  box-shadow: var(--aqua-code-well-shadow);
+  padding: 13px 15px; line-height: 1.55;
+}
+.cm-s-obsidian .HyperMD-codeblock { background: var(--code-background); }
+.markdown-preview-view code, .markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  background: var(--aqua-code-well);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 82%, var(--aqua-accent));
+  box-shadow: inset 0 1px 2px rgba(28, 58, 105, 0.10);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.theme-dark .markdown-preview-view code, .theme-dark .markdown-rendered code,
+.theme-dark .cm-s-obsidian span.cm-inline-code {
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.4);
+}
+.markdown-preview-view pre code, .markdown-rendered pre code { background: transparent; border: none; box-shadow: none; }
+/* Language flair becomes an Aqua crystal capsule on the code block's top
+   edge — tall enough to read, gloss across its upper half. */
+.markdown-source-view.mod-cm6 .code-block-flair,
+.code-block-flair {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 20px; padding: 2px 10px; line-height: 1.3;
+  background: linear-gradient(to bottom, #ffffff 0%, #f6f7f9 45%, #e4e7eb 55%, #f0f1f4 100%);
+  border: 1px solid rgba(0,0,0,0.24);
+  border-radius: var(--aqua-radius-capsule);
+  corner-shape: var(--aqua-corner);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 1px rgba(0,0,0,0.12);
+  color: var(--text-muted); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; text-align: center;
+}
+.theme-dark .markdown-source-view.mod-cm6 .code-block-flair,
+.theme-dark .code-block-flair {
+  background: linear-gradient(to bottom, #5b5b62 0%, #4b4b52 45%, #3a3a41 55%, #46464d 100%);
+  border-color: rgba(0,0,0,0.55);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 1px rgba(0,0,0,0.3);
+}
+.copy-code-button { transition: filter 0.12s ease, opacity 0.12s ease; }
+.copy-code-button:hover { filter: brightness(1.05); }
+.token.comment, .cm-comment { font-style: italic; }
+
+/* ---------- Callouts: gloss band, not fog ---------- */
+.callout {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.5), rgba(255,255,255,0) 26px);
+  border-color: rgba(var(--callout-color), 0.45);
+}
+.theme-dark .callout {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(255,255,255,0) 26px);
+}
+.callout-title { gap: 0.45em; }
+.callout-icon { flex: none; }
+.callout-content p { margin-block: 0.45em; }
+.callout .callout { margin-block: 0.6em; }
+.callout-fold { opacity: 0.65; }
+.callout.is-collapsible .callout-title { cursor: pointer; }
+
+/* ---------- Properties ---------- */
+.metadata-container { padding: 8px 12px 6px; }
+.metadata-properties-heading {
+  font-size: 0.92em; font-weight: 700; color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.metadata-property { min-height: 30px; }
+.metadata-property-icon { opacity: 0.6; }
+.multi-select-pill { max-width: 100%; }
+.metadata-property-value input::placeholder { color: var(--text-faint); font-style: italic; }
+.metadata-add-button { padding: 2px 10px; transition: background-color 0.12s ease, color 0.12s ease; }
+.metadata-add-button:hover { background: var(--background-modifier-hover); color: var(--text-accent); }
+/* Dark key inputs kept a visible box: the dark input border rule
+   outranked the transparent-label rule. Labels are labels again. */
+body .metadata-container input.metadata-property-key-input,
+body .metadata-container .metadata-property-value input[type="text"],
+body .metadata-container .metadata-property-value input[type="number"] {
+  border-color: transparent;
+}
+body .metadata-container .metadata-property:hover input.metadata-property-key-input,
+body .metadata-container .metadata-property:focus-within input.metadata-property-key-input,
+body .metadata-container .metadata-property:hover .metadata-property-value input,
+body .metadata-container .metadata-property:focus-within .metadata-property-value input {
+  border-color: var(--background-modifier-border);
+}
+
+/* ---------- Embeds & media: iPhoto frame, quiet titles ---------- */
+.markdown-embed, .internal-embed { padding: 10px 16px; }
+.markdown-embed-title {
+  font-size: 0.92em; font-weight: 700; color: var(--text-muted);
+  margin-bottom: 0.3em;
+}
+.markdown-preview-view p > img, .internal-embed img {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  padding: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22), inset 0 1px 0 var(--aqua-highlight);
+}
+.markdown-preview-view audio, .markdown-preview-view video {
+  border-radius: var(--aqua-radius-panel);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.pdf-toolbar { background: var(--aqua-chrome); border-bottom: 1px solid var(--background-modifier-border); }
+.file-embed-title { font-weight: 600; }
+
+/* ---------- Math & Mermaid follow the crystal ---------- */
+.math-block { padding-block: 0.55em; }
+.mermaid .node rect, .mermaid .node polygon, .mermaid .node circle,
+.mermaid .node path {
+  fill: var(--background-secondary) !important;
+  stroke: color-mix(in srgb, var(--aqua-accent) 65%, var(--background-modifier-border)) !important;
+}
+.mermaid .edgePath .path { stroke: var(--text-faint) !important; }
+.mermaid .edgeLabel { background-color: var(--background-primary) !important; color: var(--text-muted) !important; }
+.mermaid .actor { fill: var(--background-secondary) !important; stroke: var(--aqua-accent) !important; }
+
+/* ---------- Sidebar: Finder source list, machined ---------- */
+.nav-file-title, .nav-folder-title, .tree-item-self {
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.nav-folder-title { font-weight: 600; }
+.nav-file-title, .nav-folder-title { padding-block: 3px; line-height: 1.45; }
+.tree-item-children {
+  border-left: 1px solid color-mix(in srgb, var(--background-modifier-border) 50%, transparent);
+}
+.nav-file-title.is-active, .nav-folder-title.is-active,
+.tree-item-self.is-active, .tree-item-self.is-selected {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+}
+/* Graphite+dark leaked blue here: the old .theme-dark nav gradient
+   outranked the variable-driven selection rule. Grey stays grey. */
+body.aqua-graphite.theme-dark .nav-file-title.is-active,
+body.aqua-graphite.theme-dark .nav-folder-title.is-active,
+body.aqua-graphite.theme-dark .nav-file-title.is-selected,
+body.aqua-graphite.theme-dark .nav-folder-title.is-selected,
+body.aqua-graphite.theme-dark .tree-item-self.is-active,
+body.aqua-graphite.theme-dark .tree-item-self.is-selected {
+  background: linear-gradient(to bottom, var(--aqua-selection-top), var(--aqua-selection));
+}
+.nav-file-title input, .nav-folder-title input {
+  background: var(--background-modifier-form-field);
+  border: 1px solid var(--aqua-accent); border-radius: var(--aqua-radius-s);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--aqua-accent) 35%, transparent);
+  padding: 1px 5px;
+}
+.is-being-dragged-over {
+  background: var(--aqua-selection-soft) !important;
+  box-shadow: inset 0 0 0 2px var(--aqua-accent);
+  border-radius: var(--aqua-radius-s);
+}
+/* Backlinks file titles rendered white on the source list */
+.workspace-leaf-content[data-type="backlink"] .search-result-file-title,
+.workspace-leaf-content[data-type="search"] .search-result-file-title {
+  color: var(--text-normal);
+}
+.search-result-file-match {
+  background: var(--background-primary);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
+  margin: 4px 8px; padding: 6px 9px; line-height: 1.5;
+  box-shadow: var(--aqua-etched);
+}
+.search-result-container { padding: 4px 2px; }
+.workspace-leaf-content[data-type="outline"] .tree-item-self,
+.workspace-leaf-content[data-type="tag"] .tree-item-self { padding-block: 2.5px; }
+.tag-pane-tag-count, .tree-item-flair { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+/* ---------- Shell: tabs, ribbon, status, view header ---------- */
+.workspace-tab-header { transition: background-color 0.12s ease, color 0.12s ease; }
+.workspace-tab-header:not(.is-active):hover { color: var(--text-normal); }
+.workspace-tab-header.is-active { border-bottom: 1px solid var(--tab-background-active); }
+.view-header-title-container .view-header-breadcrumb { color: var(--text-faint); }
+.view-header-breadcrumb-separator { opacity: 0.55; }
+.workspace-ribbon .clickable-icon { margin-block: 2px; }
+.status-bar {
+  font-size: 11.5px;
+  box-shadow: inset 0 1px 0 var(--aqua-highlight);
+}
+.workspace-leaf-resize-handle { transition: background-color 0.15s ease; }
+
+/* ---------- Controls: press, focus, disabled ---------- */
+button:where(:not(.clickable-icon):not(.titlebar-button)),
+.clickable-icon, .menu-item, .suggestion-item, .vertical-tab-nav-item {
+  transition: background-color 0.12s ease, color 0.12s ease, filter 0.12s ease;
+}
+button:where(:not(.clickable-icon):not(.titlebar-button)):active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+button:disabled { filter: saturate(0.55); }
+/* Focus ring: Aqua's glow, one notch quieter than the 3px slab */
+input:focus, textarea:focus, select:focus, .dropdown:focus {
+  box-shadow: var(--aqua-inset-shadow), 0 0 0 2px color-mix(in srgb, var(--aqua-accent) 45%, transparent);
+}
+body.aqua-graphite input:focus, body.aqua-graphite textarea:focus,
+body.aqua-graphite select:focus, body.aqua-graphite .dropdown:focus {
+  box-shadow: var(--aqua-inset-shadow), 0 0 0 2px rgba(90, 106, 122, 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.mod-cta { animation-duration: 2.4s; }
+}
+
+/* ---------- Palette, menus, tooltip, notice, settings ---------- */
+/* The raised input container left the capsule transparent, so the
+   pinstripes showed through the search field. It is a well again. */
+.prompt .prompt-input-container .prompt-input,
+body .prompt input.prompt-input {
+  background: var(--background-modifier-form-field);
+}
+.prompt .prompt-input:focus {
+  box-shadow: var(--aqua-inset-shadow), 0 0 0 2px color-mix(in srgb, var(--aqua-accent) 45%, transparent);
+}
+.suggestion-item { padding-block: 5px; }
+.suggestion-hotkey, .prompt-instruction-command {
+  font-size: 11px; font-variant-numeric: tabular-nums; line-height: 1.5;
+}
+.suggestion-item.is-selected .suggestion-hotkey {
+  background: rgba(255,255,255,0.92); border-color: rgba(0,0,0,0.2);
+}
+.prompt-instructions { font-size: 11px; padding-block: 6px; }
+.menu { padding: 5px; }
+.menu-item { padding-block: 4.5px; }
+.menu-item-icon { opacity: 0.72; }
+.menu-item:hover .menu-item-icon, .menu-item.is-selected .menu-item-icon { opacity: 1; }
+.menu-separator {
+  border-top-color: color-mix(in srgb, var(--background-modifier-border) 75%, transparent);
+  box-shadow: 0 1px 0 var(--aqua-highlight);
+}
+.menu-item.is-warning { color: var(--text-error); }
+.menu-item.is-warning:hover, .menu-item.is-warning.is-selected {
+  background: linear-gradient(to bottom, #e88a80, #c93a30);
+  color: #ffffff;
+}
+.tooltip { line-height: 1.4; max-width: 320px; padding: 3px 8px; }
+.notice {
+  background: linear-gradient(to bottom, rgba(74,74,82,0.96), rgba(38,38,44,0.96));
+  padding: 10px 15px; font-size: 13px; line-height: 1.45;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 28px rgba(0,0,0,0.42);
+}
+.setting-item-heading .setting-item-name {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.setting-group .setting-items {
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 65%, transparent);
+  box-shadow: var(--aqua-etched);
+}
+.setting-item-description { line-height: 1.5; }
+
+/* ---------- Bases & Canvas (live class names) ---------- */
+.bases-table-header {
+  background: var(--table-header-background);
+  border-bottom: 1px solid color-mix(in srgb, var(--table-border-color) 72%, var(--text-faint));
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong);
+  font-weight: 600; font-size: 12.5px;
+}
+.bases-tbody .bases-tr:nth-child(even) { background: var(--table-row-alt-background); }
+.bases-tbody .bases-tr:hover { background: var(--table-row-background-hover); }
+.bases-td { font-variant-numeric: tabular-nums; }
+.bases-toolbar-item { transition: background-color 0.12s ease; }
+.bases-search-row input { border-radius: var(--aqua-radius-capsule); }
+.canvas-node-content {
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 80%, transparent);
+  box-shadow: 0 3px 14px rgba(0,0,0,0.18), inset 0 1px 0 var(--aqua-highlight);
+}
+.canvas-group-label { font-weight: 600; padding: 1px 8px; }
+.canvas-edge-label { background: var(--background-primary); border-radius: var(--aqua-radius-s); padding: 0 5px; }
+.graph-controls { padding: 6px 10px; }
+
+/* ---------- Mobile: same crystal, touch-sized, calmer ---------- */
+/* Header buttons were 40px crystal balls on a thin stripe; 44px is
+   the touch floor, so soften the face instead of shrinking them. */
+body.is-mobile .view-header .view-action {
+  min-width: 44px; min-height: 44px;
+  border-color: rgba(0,0,0,0.18);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight-strong), 0 1px 4px rgba(0,0,0,0.16);
+}
+.theme-dark.is-mobile .view-header .view-action { border-color: rgba(0,0,0,0.55); }
+body.is-mobile .mobile-navbar {
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.16), inset 0 1px 0 var(--aqua-highlight);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body.is-mobile .mobile-toolbar {
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.14);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+body.is-mobile .workspace-drawer-header { padding-top: env(safe-area-inset-top); }
+body.is-mobile .workspace-sidedock-vault-profile { background: var(--aqua-chrome); }
+/* Menu sheet takes the source-list tint so its white groups read
+   as Finder cards, not as a modern grey sheet. */
+body.is-mobile .menu.mod-sheet {
+  background: color-mix(in srgb, var(--background-secondary) 88%, var(--background-primary));
+}
+body.is-mobile .menu-group {
+  background: var(--background-primary);
+  border-radius: var(--aqua-radius-xl);
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10), var(--aqua-etched);
+}
+/* Clear button stretched into a vertical egg by top/bottom:0 */
+body.is-mobile .search-input-clear-button {
+  width: 44px; height: 44px; top: 50%; bottom: auto;
+  transform: translateY(-50%);
+  --search-clear-button-size: 16px;
+}
+body.is-mobile .search-input-container input { padding-inline-end: 46px; }
+body.is-mobile .workspace-tab-header-inner-close-button {
+  min-width: 44px; min-height: 44px; padding: 12px;
+}
+body.is-mobile .modal.mod-settings .setting-item-control input[type="color"] {
+  width: 44px; height: 44px; flex: 0 0 44px; padding: 4px;
+}
+body.is-mobile .prompt-input { min-height: 48px; }
+body.is-mobile select, body.is-mobile .dropdown { font-size: 16px; min-height: 44px; }
+body.is-phone {
+  --h1-size: 1.58em; --h2-size: 1.34em; --inline-title-size: 1.68em;
+}
+body.is-mobile .callout { padding: 10px 13px; }
+body.is-mobile .markdown-preview-view td,
+body.is-mobile .markdown-preview-view th { padding: 4px 7px; }
+body.is-mobile .markdown-preview-view pre { padding: 10px 12px; font-size: 0.88em; }
+body.is-mobile .markdown-embed, body.is-mobile .internal-embed { padding: 8px 11px; }
+body.is-mobile .metadata-container { padding: 8px 11px 6px; }
+
+/* ---------- Reduced motion: cover everything that now moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  button, .clickable-icon, .menu-item, .suggestion-item,
+  .nav-file-title, .nav-folder-title, .tree-item-self,
+  .workspace-tab-header, .vertical-tab-nav-item, a.tag,
+  .copy-code-button, .metadata-add-button, .bases-toolbar-item,
+  .workspace-leaf-resize-handle {
+    transition: none !important;
+  }
+  button.mod-cta { animation: none !important; }
+}
+
+/* ---------- Audit fixes round 2 (adversarial review of the polish) ---------- */
+
+/* Done-task strikethrough must not bleed into nested subtasks. A
+   line-through on the parent <li> propagates to every descendant and
+   a child's text-decoration:none cannot cancel it — but decorations
+   do not propagate into atomic inline-level boxes, so the nested
+   list becomes one (full width, same box geometry). The done grey
+   likewise stops at the nested list: unfinished children keep the
+   normal text colour, finished ones keep their own done styling. */
+li[data-task] > ul, li[data-task] > ol {
+  display: inline-block; width: 100%; vertical-align: top;
+}
+li[data-task="x"] li:not([data-task="x"]):not([data-task="X"]):not([data-task="-"]),
+li[data-task="X"] li:not([data-task="x"]):not([data-task="X"]):not([data-task="-"]),
+li[data-task="-"] li:not([data-task="x"]):not([data-task="X"]):not([data-task="-"]) {
+  color: var(--text-normal);
+}
+
+/* Media embeds lose the tray: the panel padding/background/border
+   stuck out wider than the picture and doubled the iPhoto frame.
+   The media element itself is the frame now. Note/heading/block,
+   Canvas and Bases embeds keep their panel. PDF keeps a single
+   hairline frame around the viewer, minus the tray padding. */
+.internal-embed.media-embed,
+body.is-mobile .internal-embed.media-embed {
+  padding: 0; background: transparent; border: none; box-shadow: none;
+}
+.internal-embed.image-embed {
+  display: inline-block; border-radius: 0; vertical-align: top;
+}
+.internal-embed.pdf-embed,
+body.is-mobile .internal-embed.pdf-embed {
+  padding: 0; background: transparent; box-shadow: none;
+}
+
+/* Graphite: the light code well was blue-tinted (#edf2f8, navy
+   inset shadow) under a grey appearance. Same milled well, grey
+   stock. Dark was already neutral. Crystal control borders and
+   the CTA text shadow follow the grey crystal too. */
+body.aqua-graphite.theme-light {
+  --aqua-code-well: linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(255,255,255,0) 26px),
+    linear-gradient(to bottom, #fcfcfd, #edf0f3);
+  --aqua-code-well-shadow: inset 0 2px 5px rgba(40, 55, 70, 0.13),
+    inset 0 -1px 0 rgba(255,255,255,0.85), 0 1px 0 rgba(255,255,255,0.7);
+  --aqua-code-well-flat: #f2f3f6;
+}
+body.aqua-graphite.theme-light .markdown-preview-view code,
+body.aqua-graphite.theme-light .markdown-rendered code,
+body.aqua-graphite.theme-light .cm-s-obsidian span.cm-inline-code {
+  box-shadow: inset 0 1px 2px rgba(40, 55, 70, 0.10);
+}
+body.aqua-graphite button.mod-cta,
+body.aqua-graphite .checkbox-container.is-enabled,
+body.aqua-graphite input[type="checkbox"]:checked,
+body.aqua-graphite input[type="radio"]:checked {
+  border-color: rgba(40, 55, 70, 0.6);
+}
+body.aqua-graphite button.mod-cta { text-shadow: 0 1px 2px rgba(30, 42, 54, 0.55); }
+
+/* Settings headings speak the left column's language: a quiet
+   uppercase group label, not a pinstriped capsule bar. */
+.setting-item-heading {
+  background: transparent; border: none; border-radius: 0;
+  padding: 0; margin-top: 24px;
+}
+.setting-item-heading .setting-item-name {
+  font-size: 11px; letter-spacing: 0.05em; color: var(--nav-heading-color);
+}
+
+/* Bases: the app paints empty cells --background-primary-alt on the
+   inner cell, covering the row zebra; the file-name column stayed
+   transparent and showed the blue zebra — a checkerboard. Cells go
+   transparent, the row owns the colour (Finder list discipline). */
+.bases-tbody .bases-table-cell { background-color: transparent; }
+
+/* Dark code blocks carried a second inset shadow on the inner
+   <code>: the dark inline-code rule outranked pre code's reset. */
+.theme-dark .markdown-preview-view pre code, .theme-dark .markdown-rendered pre code { box-shadow: none; }
+
+/* Tables: header verticals match the body cells (the app's full-
+   strength header rule read as a different grid), no rule after
+   the last column, and the editor table's last row drops its
+   bottom rule like reading view. */
+.markdown-preview-view thead tr > th, .cm-table-widget thead tr > th {
+  border-right: 1px solid color-mix(in srgb, var(--table-border-color) 55%, transparent);
+}
+.markdown-preview-view thead tr > th:last-child,
+.cm-table-widget thead tr > th:last-child { border-right: none; }
+.cm-table-widget tbody tr:last-child td { border-bottom: none; }
+
+
+/* ---------- Live Preview code fences: the reading-view well ---------- */
+/* CM paints each fence line on its own plate, so a block-level gradient
+   can't span lines: flat stock per line, the gloss band + top inset on
+   the first line, bottom highlight on the last. Padding/line-height
+   match the reading view pre (13px 15px, 1.55 at 16px). */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
+  padding-inline: 15px;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock {
+  background-color: var(--aqua-code-well-flat);
+  border-color: var(--aqua-code-border);
+  /* the app's div.HyperMD-codeblock-bg rule zeroes the side borders */
+  border-left: 1px solid var(--aqua-code-border);
+  border-right: 1px solid var(--aqua-code-border);
+}
+/* Content lines carry the 24.8px leading; the opening/closing fence
+   rows collapse to the 13px block padding (unless the cursor is in
+   them), so Live Preview blocks match the reading view's height. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end) {
+  line-height: 24.8px;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin:not(.cm-active) {
+  line-height: 0; padding-block: 0;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-end:not(.cm-active) {
+  line-height: 0; padding-block: 0;
+}
+/* Editing inside a code block makes Obsidian reveal the raw ```js /
+   ``` text in the fence rows (span.cm-formatting-code-block) while only
+   the cursor's line carries .cm-active. Restore their normal line box so
+   the fence text sits on its own row instead of collapsing into code. */
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin:not(.cm-active):has(> .cm-formatting-code-block),
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-end:not(.cm-active):has(> .cm-formatting-code-block) {
+  line-height: 22.68px;
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(255,255,255,0) 26px);
+  box-shadow: inset 0 2px 5px rgba(28, 58, 105, 0.13);
+}
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-end {
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.85), 0 1px 0 rgba(255,255,255,0.7);
+}
+.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin {
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.07), rgba(255,255,255,0) 26px);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.45);
+}
+.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-end {
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,0.06);
+}
+body.aqua-graphite.theme-light .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-codeblock-begin {
+  box-shadow: inset 0 2px 5px rgba(40, 55, 70, 0.13);
+}
+
+
+/* ---------- Command palette: one Apple-style corner family ---------- */
+/* Every level of the sheet uses superellipse (continuous) corners with a
+   concentric 14 → 10 → 8 → 6 ladder: sheet, search field, result row,
+   keycap badge. */
+.prompt {
+  border-radius: var(--aqua-radius-xl);
+  corner-shape: var(--aqua-corner);
+}
+.prompt .prompt-input-container {
+  border-radius: var(--aqua-radius-xl) var(--aqua-radius-xl) 0 0;
+  corner-shape: var(--aqua-corner);
+}
+.prompt .prompt-input-container input.prompt-input,
+.prompt input.prompt-input {
+  border-radius: var(--aqua-radius-l);
+  corner-shape: var(--aqua-corner);
+}
+.prompt .prompt-results {
+  border-radius: 0 0 var(--aqua-radius-xl) var(--aqua-radius-xl);
+  corner-shape: var(--aqua-corner);
+}
+.prompt .suggestion-item {
+  border-radius: var(--aqua-radius-panel);
+  corner-shape: var(--aqua-corner);
+}
+.prompt .suggestion-hotkey,
+.prompt .prompt-instruction-command {
+  border-radius: var(--aqua-radius-m);
+  corner-shape: var(--aqua-corner);
+}
+
+
+/* ---------- Main tabs: glossy tab wells with real depth ---------- */
+/* Inactive tabs sit recessed in the chrome bar; the active tab lifts one
+   step higher (margin-top 2px vs 4px) — glossy white face, crisp top
+   highlight and a soft drop shadow onto the strip below. */
+.mod-root .workspace-tab-header-container .workspace-tab-header {
+  border: 1px solid #9ea4ad;
+  border-bottom: none;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(to bottom, #e4e7eb 0%, #d2d6dc 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.75),
+    inset 0 -3px 4px rgba(0,0,0,0.08);
+  transition: background 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+.mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(to bottom, #eef0f3 0%, #dce0e4 100%);
+}
+.mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  margin-top: 2px;
+  border-color: #8d949e;
+  background:
+    linear-gradient(to bottom, #e9eef5 0%, #ffffff 42%, var(--tab-background-active) 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 2px 0 rgba(255,255,255,0.55),
+    0 -1px 0 rgba(255,255,255,0.7),
+    0 2px 4px rgba(0,0,0,0.14);
+}
+.theme-dark .mod-root .workspace-tab-header-container .workspace-tab-header {
+  border-color: #1d1d21;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(to bottom, #3a3a41 0%, #2e2e34 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 -3px 4px rgba(0,0,0,0.35);
+}
+.theme-dark .mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(to bottom, #44444c 0%, #34343a 100%);
+}
+.theme-dark .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  border-color: #111114;
+  background:
+    linear-gradient(to bottom, #4a4a53 0%, #33333a 45%, var(--tab-background-active) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.24),
+    inset 0 2px 0 rgba(255,255,255,0.08),
+    0 -1px 0 rgba(255,255,255,0.08),
+    0 2px 4px rgba(0,0,0,0.5);
+}
+
+
+/* ---------- Audit round-2 fixes ---------- */
+/* Light mode .prompt input keeps its 1px border on focus (app rule
+   repaints the bottom edge with a light grey). */
+body.theme-light .prompt .prompt-input:hover,
+body.theme-light .prompt .prompt-input:focus,
+body.theme-light .prompt .prompt-input:focus-visible { border-bottom-color: #9a9a9a; }
+/* Active tab border and shoulder ::before/::after outlines share one
+   colour (they were #8d949e vs #b8b8b8 and #111114 vs #4a4a52). */
+body.theme-light .mod-root .workspace-tab-header-container { --tab-outline-color: #8d949e; }
+body.theme-dark .mod-root .workspace-tab-header-container { --tab-outline-color: #111114; }
+
+
+/* ============================================================
+   Deep-polish round: window state, chrome, motion, extras
+   ============================================================ */
+
+/* ---------- Window key state: unfocused windows drop to graphite ---------- */
+body.theme-light:not(.is-focused) {
+  --aqua-selection-top: #6a7581;
+  --aqua-selection: #616b77;
+  --text-selection: #d8dde3;
+  --aqua-stripe-a: #fafafa;
+  --aqua-stripe-b: #f0f0f0;
+}
+body.theme-dark:not(.is-focused) {
+  --aqua-selection-top: #5a6470;
+  --aqua-selection: #515b66;
+  --text-selection: #3a4149;
+  --aqua-stripe-a: #333338;
+  --aqua-stripe-b: #303035;
+}
+
+/* ---------- Sidebar view switcher: Aqua segmented capsule ---------- */
+.workspace-split.mod-left-split .workspace-tab-header-container-inner,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner {
+  height: 30px; box-sizing: border-box; align-items: center;
+  padding: 3px; gap: 2px; margin-top: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: linear-gradient(to bottom, #e5e8eb, #f4f5f7);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header {
+  width: 28px; height: 24px; margin: 0; padding: 0;
+  border: none; border-radius: 999px;
+  background: transparent; box-shadow: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner {
+  padding: 0; gap: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner-icon,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner-icon {
+  width: 16px; height: 16px; margin: 0; padding: 0; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner-icon svg,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header .workspace-tab-header-inner-icon svg {
+  width: 16px; height: 16px; display: block;
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-active):hover,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-active):hover {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header.is-active {
+  background: linear-gradient(to bottom, var(--aqua-crystal-top) 0%, var(--aqua-crystal-mid) 45%, var(--aqua-crystal-low) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: #ffffff; opacity: 1;
+}
+.theme-dark .workspace-split.mod-left-split .workspace-tab-header-container-inner,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-header-container-inner {
+  border-color: #151518;
+  background: linear-gradient(to bottom, #29292f, #3a3a41);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.theme-dark .workspace-split.mod-left-split .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-active):hover,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-active):hover {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Document search: brushed-metal Find panel ---------- */
+.document-search-container,
+.workspace-leaf.mod-active .document-search-container {
+  background-color: transparent; padding: 6px 10px 8px;
+  border-bottom: none;
+}
+.document-search {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 26px),
+    var(--aqua-chrome);
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 80%, #7f8a97);
+  border-radius: var(--aqua-radius-l);
+  box-shadow: inset 0 1px 0 var(--aqua-highlight), 0 1px 3px rgba(0, 0, 0, 0.14);
+  padding: 5px 8px; gap: 6px;
+}
+.theme-dark .document-search {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 26px),
+    var(--aqua-chrome);
+}
+.document-search-input { border-radius: var(--aqua-radius-capsule); }
+.document-search-button, .document-search-close-button { border-radius: var(--aqua-radius-m); }
+.document-search-buttons {
+  gap: 0; padding: 1px; border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: linear-gradient(to bottom, #e6e8eb, #f5f6f8);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+.document-search-buttons .document-search-button {
+  width: 26px; height: 22px; padding: 2px; border-radius: 999px;
+}
+.document-search-buttons .document-search-button[aria-pressed="true"] {
+  background: linear-gradient(to bottom, var(--aqua-crystal-top), var(--aqua-crystal-low));
+  color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.document-search-count { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.theme-dark .document-search-buttons {
+  border-color: #141417; background: linear-gradient(to bottom, #2a2a30, #3a3a41);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Document page: white sheet on a grey desk ---------- */
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .view-content,
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .markdown-preview-view {
+  background: var(--aqua-desk);
+}
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .cm-scroller { background: transparent; }
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .cm-sizer,
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer {
+  max-width: calc(var(--file-line-width) + 80px);
+  box-sizing: border-box; margin-inline: auto;
+  padding: 26px clamp(16px, 5%, 40px) 96px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--aqua-radius-s);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.13);
+}
+body:not(.is-mobile):not(.aqua-page-flat) .workspace-leaf-content[data-type="markdown"] .cm-content { padding-bottom: 0; }
+.theme-dark .workspace-leaf-content[data-type="markdown"] .cm-sizer,
+.theme-dark .workspace-leaf-content[data-type="markdown"] .markdown-preview-sizer {
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Settings navigation: System Preferences icon tiles ---------- */
+.modal.mod-settings .vertical-tab-nav-item-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; flex: 0 0 22px;
+  border-radius: var(--aqua-radius-m); corner-shape: var(--aqua-corner);
+  border: 1px solid rgba(90, 110, 135, 0.32);
+  background: linear-gradient(to bottom, #ffffff, #e8eef5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 1px rgba(0, 0, 0, 0.06);
+  color: var(--aqua-accent-deep);
+}
+.modal.mod-settings .vertical-tab-nav-item-icon svg { width: 14px; height: 14px; }
+.modal.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.theme-dark .modal.mod-settings .vertical-tab-nav-item-icon {
+  border-color: #16191d;
+  background: linear-gradient(to bottom, #3c454f, #2b333c);
+  color: #a8c6ea;
+}
+body.theme-light .modal.mod-settings .vertical-tab-nav-item:not(.is-active)[data-setting-id="appearance"] .vertical-tab-nav-item-icon { color: #2b6fe0; }
+body.theme-light .modal.mod-settings .vertical-tab-nav-item:not(.is-active)[data-setting-id="editor"] .vertical-tab-nav-item-icon { color: #0e6b7a; }
+body.theme-light .modal.mod-settings .vertical-tab-nav-item:not(.is-active)[data-setting-id="files-links"] .vertical-tab-nav-item-icon { color: #2e7d32; }
+body.theme-light .modal.mod-settings .vertical-tab-nav-item:not(.is-active)[data-setting-id="hotkeys"] .vertical-tab-nav-item-icon { color: #7b2d8b; }
+body.theme-light .modal.mod-settings .vertical-tab-nav-item:not(.is-active)[data-setting-id="core-plugins"] .vertical-tab-nav-item-icon { color: #b26a00; }
+.modal.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon { color: #ffffff !important; }
+
+/* ---------- Sheet motion ---------- */
+@keyframes aqua-sheet-in {
+  from { opacity: 0; translate: 0 -10px; scale: 0.985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes aqua-menu-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .prompt, .modal { animation: aqua-sheet-in 170ms ease-out both; }
+  .menu, .suggestion-container, .popover { animation: aqua-menu-in 90ms ease-out both; }
+}
+
+/* ---------- Progress bars: Aqua candy stripes ---------- */
+@keyframes aqua-stripes { from { background-position: 0 0; } to { background-position: 24px 0; } }
+.progress-bar-indicator {
+  height: 6px; border-radius: 999px; overflow: hidden;
+  background: linear-gradient(to bottom, #d9dee5, #f2f4f7);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.progress-bar-line, .progress-bar-subline, .setting-progress-bar-inner, .progress-bar-inner {
+  border-radius: 999px;
+  background: repeating-linear-gradient(45deg, #5a9bf0 0 6px, #2f7de9 6px 12px);
+  background-size: 24px 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress-bar-line, .progress-bar-subline, .setting-progress-bar-inner, .progress-bar-inner {
+    animation: aqua-stripes 1.1s linear infinite;
+  }
+}
+.theme-dark .progress-bar-indicator {
+  background: linear-gradient(to bottom, #191b1f, #2b2e34);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.theme-dark .progress-bar-line, .theme-dark .progress-bar-subline,
+.theme-dark .setting-progress-bar-inner, .theme-dark .progress-bar-inner {
+  background: repeating-linear-gradient(45deg, #6aa4e8 0 6px, #3f76b8 6px 12px);
+  background-size: 24px 100%;
+}
+body.aqua-graphite .progress-bar-line, body.aqua-graphite .progress-bar-subline,
+body.aqua-graphite .setting-progress-bar-inner, body.aqua-graphite .progress-bar-inner {
+  background: repeating-linear-gradient(45deg, #a3afbc 0 6px, #7f8d9b 6px 12px);
+  background-size: 24px 100%;
+}
+
+/* ---------- Canvas group labels: Finder tab on the folder ---------- */
+.canvas-group-label {
+  border-radius: var(--aqua-radius-m) var(--aqua-radius-m) 0 0;
+  corner-shape: var(--aqua-corner);
+  padding: 2px 10px 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 -1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Status bar: window resize grip ---------- */
+.status-bar { position: relative; }
+.status-bar::after {
+  content: ""; position: absolute; right: 2px; bottom: 2px;
+  width: 10px; height: 10px; pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, var(--status-bar-text-color) 2px 3px, transparent 3px 4px);
+  opacity: 0.4;
+}
+body.is-fullscreen .status-bar::after,
+body.is-mobile .status-bar::after { display: none; }
+
+/* ---------- Tags pane: plain hierarchy list ----------
+   Kimi rejected the crystal-chip treatment (2026-12-24): keep it a
+   simple Finder source-list — plain rows, nested indent with a thin
+   guide line, collapse caret, count as a quiet right-aligned number.
+   Rows stay distinguishable through row height/spacing, hover and
+   aligned counts, not through decoration. */
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag {
+  align-items: center;
+  border-radius: var(--aqua-radius-s);
+  margin: 0 6px;
+  min-height: 26px;
+  padding-block: 3px;
+  padding-inline-end: 8px;
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag .tree-item-inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  line-height: 1.45;
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag .tree-item-inner-text {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag .tag-pane-tag-parent {
+  color: var(--text-muted);
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag-count {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  min-width: 2ch;
+  padding: 0;
+  text-align: end;
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag:hover {
+  background: var(--nav-item-background-hover);
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-active .tag-pane-tag-parent,
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-selected .tag-pane-tag-parent,
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-active .tag-pane-tag-count,
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-selected .tag-pane-tag-count,
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-active .collapse-icon,
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag.is-selected .collapse-icon {
+  color: #ffffff;
+}
+.workspace-leaf-content[data-type="tag"] .tag-pane-tag:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--aqua-accent) 55%, transparent);
+  outline-offset: -2px;
+}
+.workspace-leaf-content[data-type="tag"] .tree-item-children {
+  border-left: 1px solid color-mix(in srgb, var(--background-modifier-border) 65%, transparent);
+}
+.workspace-leaf-content[data-type="tag"] .collapse-icon {
+  color: var(--nav-collapse-icon-color);
+}
+body.is-mobile .workspace-leaf-content[data-type="tag"] .tag-pane-tag {
+  min-height: 44px;
+  padding-block: 10px;
+}
+
+/* ---------- Release polish (two-agent review round) ---------- */
+/* Properties: quiet inset well, not a striped toolbar. The stripe
+   stays on window chrome; the plate every note opens with calms down. */
+.metadata-container {
+  background:
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 42%,
+      rgba(0, 0, 0, 0.03) 100%),
+    var(--background-secondary);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.10),
+    inset 0 -1px 0 var(--aqua-highlight);
+  padding: 6px 10px 4px;
+}
+.theme-dark .metadata-container {
+  background:
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 40%,
+      rgba(0, 0, 0, 0.18) 100%),
+    var(--background-secondary);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 var(--aqua-highlight);
+}
+body:not(.is-mobile) .metadata-add-button { opacity: 0.55; }
+body:not(.is-mobile) .metadata-container:hover .metadata-add-button,
+body:not(.is-mobile) .metadata-container:focus-within .metadata-add-button {
+  opacity: 1;
+}
+/* Mobile: pinstripes one notch subtler (1px lines moire on dense
+   screens); Off stays Off, dark keeps its own values. */
+body.is-mobile:not(.aqua-pinstripe-off) {
+  --aqua-stripe-a: #f6f6f6; --aqua-stripe-b: #efefef;
+}
+body.is-mobile.theme-dark:not(.aqua-pinstripe-off) {
+  --aqua-stripe-a: #36363b; --aqua-stripe-b: #323237;
+}
+.cm-hashtag { white-space: nowrap; }
+/* Aqua caret, follows Appearance (Graphite greys it automatically) */
+.cm-content, input, textarea { caret-color: var(--aqua-accent); }
+/* Dark scrollbar rests quieter, full jelly on hover */
+.theme-dark ::-webkit-scrollbar-thumb { filter: saturate(0.72) brightness(0.94); }
+.theme-dark ::-webkit-scrollbar-thumb:hover { filter: saturate(1) brightness(1.07); }
+/* Settings icon tiles: dark gets lifted colours, Graphite greys them */
+body.theme-dark .modal.mod-settings .vertical-tab-nav-item:not(.is-active) .vertical-tab-nav-item-icon {
+  background: linear-gradient(to bottom, #4a4a52, #38383e);
+  color: #a8c6ea;
+}
+body.aqua-graphite .modal.mod-settings .vertical-tab-nav-item-icon {
+  filter: grayscale(1);
+}
+/* Mobile properties: app draws a grouped white slab inside the plate;
+   flatten it into the well so it reads as one surface. */
+body.is-mobile .metadata-content {
+  background: transparent;
+  border-radius: var(--aqua-radius-panel);
+}
