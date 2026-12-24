@@ -175,7 +175,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/crumbs-journal"><img src="../themes/crumbs-journal/screenshot.webp" alt="Crumbs Journal" width="100%" loading="lazy"></a><br><a href="../themes/crumbs-journal"><b>Crumbs Journal</b></a></td>
+<td width="33%" valign="top"><a href="../themes/crumbs-journal"><img src="../themes/crumbs-journal/screenshot.png" alt="Crumbs Journal" width="100%" loading="lazy"></a><br><a href="../themes/crumbs-journal"><b>Crumbs Journal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cupertino"><img src="../themes/cupertino/screenshot.png" alt="Cupertino" width="100%" loading="lazy"></a><br><a href="../themes/cupertino"><b>Cupertino</b></a></td>
 </tr>
 <tr>

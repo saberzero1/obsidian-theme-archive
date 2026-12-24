@@ -56,7 +56,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/woodtype"><img src="../themes/woodtype/screenshot.png" alt="Woodtype" width="100%" loading="lazy"></a><br><a href="../themes/woodtype"><b>Woodtype</b></a></td>
 <td width="33%" valign="top"><a href="../themes/word-2019"><img src="../themes/word-2019/screenshot.png" alt="word_2019" width="100%" loading="lazy"></a><br><a href="../themes/word-2019"><b>word_2019</b></a></td>
-<td width="33%" valign="top"><a href="../themes/work-notebook"><img src="../themes/work-notebook/screenshot.webp" alt="Work Notebook" width="100%" loading="lazy"></a><br><a href="../themes/work-notebook"><b>Work Notebook</b></a></td>
+<td width="33%" valign="top"><a href="../themes/work-notebook"><img src="../themes/work-notebook/screenshot.png" alt="Work Notebook" width="100%" loading="lazy"></a><br><a href="../themes/work-notebook"><b>Work Notebook</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/workbench"><img src="../themes/workbench/screenshot.png" alt="Workbench" width="100%" loading="lazy"></a><br><a href="../themes/workbench"><b>Workbench</b></a></td>
