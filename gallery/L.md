@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/lagom"><img src="../themes/lagom/screenshot.jpg" alt="Lagom" width="100%" loading="lazy"></a><br><a href="../themes/lagom"><b>Lagom</b></a></td>
-<td width="33%" valign="top"><a href="../themes/lambda23-aqua"><img src="../themes/lambda23-aqua/screenshot.webp" alt="Lambda23 Aqua" width="100%" loading="lazy"></a><br><a href="../themes/lambda23-aqua"><b>Lambda23 Aqua</b></a></td>
+<td width="33%" valign="top"><a href="../themes/lambda23-aqua"><img src="../themes/lambda23-aqua/screenshot.png" alt="Lambda23 Aqua" width="100%" loading="lazy"></a><br><a href="../themes/lambda23-aqua"><b>Lambda23 Aqua</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lamplit"><img src="../themes/lamplit/screenshot.png" alt="Lamplit" width="100%" loading="lazy"></a><br><a href="../themes/lamplit"><b>Lamplit</b></a></td>
 </tr>
 <tr>

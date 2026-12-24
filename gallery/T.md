@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/tabbed-dividers"><img src="../themes/tabbed-dividers/screenshot.webp" alt="Tabbed Dividers" width="100%" loading="lazy"></a><br><a href="../themes/tabbed-dividers"><b>Tabbed Dividers</b></a></td>
+<td width="33%" valign="top"><a href="../themes/tabbed-dividers"><img src="../themes/tabbed-dividers/screenshot.png" alt="Tabbed Dividers" width="100%" loading="lazy"></a><br><a href="../themes/tabbed-dividers"><b>Tabbed Dividers</b></a></td>
 <td width="33%" valign="top"><a href="../themes/tahoe"><img src="../themes/tahoe/screenshot.png" alt="Tahoe" width="100%" loading="lazy"></a><br><a href="../themes/tahoe"><b>Tahoe</b></a></td>
 <td width="33%" valign="top"><a href="../themes/tangerine-neue"><img src="../themes/tangerine-neue/screenshot.png" alt="Tangerine Neue" width="100%" loading="lazy"></a><br><a href="../themes/tangerine-neue"><b>Tangerine Neue</b></a></td>
 </tr>
