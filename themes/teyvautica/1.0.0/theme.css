@@ -1,0 +1,2616 @@
+/* @settings
+name: Teyvautica
+id: teyvautica-style-settings
+settings:
+  - id: colors
+    title: Colors
+    type: heading
+    level: 1
+  - id: ta-global-palette
+    title: Color scheme
+    description: Choose the vault-wide Teyvautica or national color palette.
+    type: class-select
+    allowEmpty: true
+    default: none
+    options:
+      - label: Teyvautica (Default)
+        value: none
+      - label: Mondstadt
+        value: mondstadt
+      - label: Liyue
+        value: liyue
+      - label: Inazuma
+        value: inazuma
+      - label: Sumeru
+        value: sumeru
+      - label: Fontaine
+        value: fontaine
+      - label: Natlan
+        value: natlan
+      - label: Snezhnaya
+        value: snezhnaya
+  - id: canvas
+    title: Canvas
+    type: heading
+    level: 1
+  - id: ta-canvas-dot-color
+    title: Canvas dot color
+    description: Leave unchanged to use the selected color scheme's dot color.
+    type: variable-color
+    format: hex
+    default: '#'
+  - id: heading-ornaments
+    title: Heading ornaments
+    type: heading
+    level: 1
+  - id: ta-h1-ornament
+    title: H1 ornament
+    description: Enter a symbol or icon. Leave empty for no ornament.
+    type: variable-text
+    quotes: true
+    default: ""
+  - id: ta-h2-ornament
+    title: H2 ornament
+    description: Enter a symbol or icon. The four-point star is the default; leave empty for none.
+    type: variable-text
+    quotes: true
+    default: "✦"
+  - id: ta-h3-ornament
+    title: H3 ornament
+    description: Enter a symbol or icon. Leave empty for no ornament.
+    type: variable-text
+    quotes: true
+    default: ""
+  - id: ta-h4-ornament
+    title: H4 ornament
+    description: Enter a symbol or icon. Leave empty for no ornament.
+    type: variable-text
+    quotes: true
+    default: ""
+  - id: ta-h5-ornament
+    title: H5 ornament
+    description: Enter a symbol or icon. Leave empty for no ornament.
+    type: variable-text
+    quotes: true
+    default: ""
+  - id: ta-h6-ornament
+    title: H6 ornament
+    description: Enter a symbol or icon. Leave empty for no ornament.
+    type: variable-text
+    quotes: true
+    default: ""
+  - id: heading-separators
+    title: Heading separators
+    type: heading
+    level: 1
+  - id: ta-separator-h1
+    title: H1 separator
+    type: class-toggle
+    default: true
+  - id: ta-separator-h2
+    title: H2 separator
+    type: class-toggle
+    default: true
+  - id: ta-separator-h3
+    title: H3 separator
+    type: class-toggle
+    default: false
+  - id: ta-separator-h4
+    title: H4 separator
+    type: class-toggle
+    default: false
+  - id: ta-separator-h5
+    title: H5 separator
+    type: class-toggle
+    default: false
+  - id: ta-separator-h6
+    title: H6 separator
+    type: class-toggle
+    default: false
+  - id: separators
+    title: Separators
+    type: heading
+    level: 1
+  - id: ta-divider-symbol
+    title: Divider ornament
+    description: Symbol displayed at the center of ornamental dividers.
+    type: variable-text
+    quotes: true
+    default: "✦"
+  - id: ta-divider-line-style
+    title: Divider line style
+    type: variable-select
+    default: solid
+    options:
+      - label: Solid
+        value: solid
+      - label: Dashed
+        value: dashed
+      - label: Dotted
+        value: dotted
+      - label: Double
+        value: double
+  - id: tables
+    title: Tables
+    type: heading
+    level: 1
+  - id: ta-table-frame-width
+    title: Outer table frame width (px)
+    type: variable-number-slider
+    format: px
+    min: 1
+    max: 4
+    step: 0.5
+    default: 2
+  - id: ta-table-corner-radius
+    title: Table corner radius (px)
+    type: variable-number-slider
+    format: px
+    min: 0
+    max: 18
+    step: 1
+    default: 9
+  - id: ta-hide-table-ornaments
+    title: Hide Reading View corner ornaments
+    type: class-toggle
+    default: false
+*/
+/*
+Teyvautica — unified parchment, antique-gold and regional palettes.
+Regional styling can be applied per note with cssclasses in frontmatter:
+fontaine, mondstadt, liyue, inazuma, sumeru, natlan, snezhnaya.
+*/
+
+body {
+  --font-interface-theme: var(--ta-font-interface, "Aptos", "Segoe UI", sans-serif);
+  --font-text-theme: var(--ta-font-reading, "Palatino Linotype", "Book Antiqua", Georgia, serif);
+  --font-monospace-theme: var(--ta-font-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace);
+  --font-text-size: var(--ta-font-size, 17px);
+  --line-height-normal: var(--ta-line-height, 1.65);
+  --line-height-tight: 1.35;
+  --radius-s: 5px;
+  --radius-m: var(--ta-radius, 9px);
+  --radius-l: 14px;
+  --input-radius: 7px;
+  --button-radius: 7px;
+  --tab-radius-active: 7px 7px 0 0;
+  --nav-item-size: 0.92em;
+  --nav-item-weight: 500;
+  --h1-weight: 650;
+  --h2-weight: 650;
+  --h3-weight: 650;
+  --blockquote-border-thickness: 2px;
+  --callout-radius: 10px;
+  --callout-border-width: 1px;
+  --table-border-width: 1px;
+  --hr-thickness: 1px;
+  --ta-table-frame-width: 2px;
+  --ta-table-corner-radius: 9px;
+  --ta-graph-line-opacity: .24;
+}
+
+/* Warm parchment and antique-gold palette. Shared Obsidian color tokens coordinate the editor,
+   file explorer, settings, dialogs and plugin surfaces. */
+.theme-light {
+  /* Default Teyvautica multitone palette. Regional schemes override these roles. */
+  --ta-light-bg-primary: #F7F2E7;
+  --ta-light-bg-primary-alt: #F1E9D9;
+  --ta-light-bg-secondary: #EAE1D1;
+  --ta-light-bg-secondary-alt: #E1D5C2;
+  --ta-light-border: #D4C7B0;
+  --ta-light-border-hover: #BFAE8E;
+  --ta-light-text: #3D382F;
+  --ta-light-text-muted: #756B59;
+  --ta-light-text-faint: #A69A83;
+  --ta-light-text-on-accent: #FFFDF7;
+  --ta-light-accent: #A98245;
+  --ta-light-accent-hover: #795D32;
+  --ta-light-accent-soft: #E7D8B8;
+  --ta-light-text-accent: #795D32;
+  --ta-light-text-accent-hover: #604725;
+  --ta-light-gold: #B39455;
+  --ta-light-gold-soft: #E8D9B9;
+  --ta-light-jade: #788B70;
+  --ta-light-jade-deep: #526B4C;
+  --ta-light-blue: #7898A6;
+  --ta-light-blue-deep: #4F7180;
+  --ta-light-h1: #8A6B35;
+  --ta-light-h3: #637B62;
+  --ta-light-h4: #688995;
+  --ta-light-h5: #A0784C;
+  --ta-light-h6: #766B5C;
+  --ta-light-link: #55765F;
+  --ta-light-link-hover: #3E5F49;
+  --ta-light-link-external: #96713F;
+  --ta-light-code-bg: #EEE6D6;
+  --ta-light-code-text: #66583F;
+  --ta-light-tag-bg: #E8E7D9;
+  --ta-light-tag-text: #5E7054;
+  --ta-light-tag-border: #D0D3BB;
+  --ta-light-table-head: #E9E2D1;
+  --ta-light-table-alt: #F0EADB;
+  --ta-light-canvas-dot-pattern: #C9BEA9;
+  --ta-light-accent-rgb: 169, 130, 69;
+
+  /* Shared signature color for H2 and table perimeter ornaments; follows the selected vault palette. */
+  --ta-palette-primary: var(--ta-light-accent, var(--ta-light-gold, #A98245));
+  color-scheme: light;
+  --canvas-dot-pattern: var(--ta-canvas-dot-color, var(--ta-light-canvas-dot-pattern, #c9bea9));
+  --color-base-00: var(--ta-light-bg-primary, #fbf7ee); --color-base-05: var(--ta-light-bg-primary-alt, #f8f3e8); --color-base-10: var(--ta-light-bg-primary-alt, #f5efe2);
+  --color-base-20: var(--ta-light-bg-secondary, #f0eadc); --color-base-25: var(--ta-light-bg-secondary-alt, #e9e1d1); --color-base-30: var(--ta-light-border, #ded5c3);
+  --color-base-35: var(--ta-light-border, #d2c8b4); --color-base-40: var(--ta-light-border-hover, #c2b79f); --color-base-50: var(--ta-light-text-faint, #a69b84);
+  --color-base-60: var(--ta-light-text-muted, #887f6c); --color-base-70: var(--ta-light-text-muted, #6b6455); --color-base-100: var(--ta-light-text, #332f27);
+  --background-primary: var(--ta-light-bg-primary, #fbf7ee); --background-primary-alt: var(--ta-light-bg-primary-alt, #f5efe2);
+  --background-secondary: var(--ta-light-bg-secondary, #f0eadc); --background-secondary-alt: var(--ta-light-bg-secondary-alt, #e9e1d1);
+  --background-modifier-hover: color-mix(in srgb, var(--ta-light-accent, #648a6e) 10%, transparent);
+  --background-modifier-active-hover: color-mix(in srgb, var(--ta-light-accent, #648a6e) 16%, transparent);
+  --background-modifier-border: var(--ta-light-border, #d9d0bd); --background-modifier-border-hover: var(--ta-light-border-hover, #a9b99e);
+  --background-modifier-form-field: var(--ta-light-bg-primary-alt, #f3eee3); --background-modifier-box-shadow: rgba(55, 47, 32, .10);
+  --text-normal: var(--ta-light-text, #39372f); --text-muted: var(--ta-light-text-muted, #777365); --text-faint: var(--ta-light-text-faint, #a29b89); --text-on-accent: var(--ta-light-text-on-accent, #fffdf7);
+  --interactive-normal: var(--ta-light-bg-secondary, #f0eadc); --interactive-hover: var(--ta-light-bg-secondary-alt, #e8e4d7);
+  --interactive-accent: var(--ta-light-accent, #b78e4e); --interactive-accent-hover: var(--ta-light-accent-hover, #96713b); --interactive-accent-rgb: var(--ta-light-accent-rgb, 169, 130, 69);
+  --color-accent: var(--ta-light-accent, #b78e4e); --color-accent-1: var(--ta-light-accent-hover, #96713b); --color-accent-2: var(--ta-light-accent-soft, #d8c69e);
+  --text-accent: var(--ta-light-text-accent, #8a6b35); --text-accent-hover: var(--ta-light-text-accent-hover, #70552e);
+  --h1-color: var(--ta-light-h1, #8a6b35); --h2-color: var(--ta-palette-primary, var(--color-gold)); --h3-color: var(--ta-light-h3, #52765d); --h4-color: var(--ta-light-h4, #668b91); --h5-color: var(--ta-light-h5, #9a7046); --h6-color: var(--ta-light-h6, #82745f);
+  --link-color: var(--ta-light-link, #52765d); --link-color-hover: var(--ta-light-link-hover, #3f6049); --link-external-color: var(--ta-light-link-external, #8a7045);
+  --code-background: var(--ta-light-code-bg, #eee8da); --code-normal: var(--ta-light-code-text, #66583f);
+  --tag-background: var(--ta-light-tag-bg, #e8eee3); --tag-color: var(--ta-light-tag-text, #4e6f56); --tag-border-color: var(--ta-light-tag-border, #cbd9c4);
+  --table-header-background: var(--ta-light-table-head, #eee9dc); --table-row-alt-background: color-mix(in srgb, var(--ta-light-accent, #648a6e) 5.5%, transparent);
+  --hr-color: var(--ta-light-hr, #d9d0bd); --scrollbar-thumb-bg: color-mix(in srgb, var(--ta-light-accent, #648a6e) 25%, transparent); --scrollbar-active-thumb-bg: color-mix(in srgb, var(--ta-light-accent, #648a6e) 42%, transparent);
+  --color-blue: var(--ta-light-blue, #719caf); --color-blue-deep: var(--ta-light-blue-deep, #426d82);
+  --color-gold: var(--ta-light-gold, #b78e4e); --color-gold-soft: var(--ta-light-gold-soft, #d8c69e); --color-jade: var(--ta-light-jade, #648a6e); --color-jade-deep: var(--ta-light-jade-deep, #4b6d55);
+  --ta-accent: var(--ta-light-accent, #648a6e); --ta-accent-hover: var(--ta-light-accent-hover, #4b6d55); --ta-accent-soft: color-mix(in srgb, var(--ta-light-accent, #648a6e) 15%, transparent); --ta-gold: var(--ta-light-gold, #b78e4e);
+  --pill-background: var(--ta-light-tag-bg, #e8eee3); --pill-color: var(--ta-light-tag-text, #4e6f56);
+  /* Celestial Archive graph palette */
+  --graph-text: var(--text-muted);
+  --graph-line: rgba(133, 111, 75, var(--ta-graph-line-opacity, .24));
+  --graph-node: var(--color-jade-deep);
+  --graph-node-focused: var(--color-gold);
+  --graph-node-tag: var(--color-blue);
+  --graph-node-attachment: var(--color-accent);
+  --graph-node-unresolved: var(--text-faint);
+}
+
+.theme-dark {
+  /* Default Teyvautica multitone palette. Regional schemes override these roles. */
+  --ta-light-bg-primary: #20211E;
+  --ta-light-bg-primary-alt: #272821;
+  --ta-light-bg-secondary: #303128;
+  --ta-light-bg-secondary-alt: #393A2F;
+  --ta-light-border: #4B4A3C;
+  --ta-light-border-hover: #69644D;
+  --ta-light-text: #E9E4D7;
+  --ta-light-text-muted: #BDB5A2;
+  --ta-light-text-faint: #88816F;
+  --ta-light-text-on-accent: #211F1A;
+  --ta-light-accent: #C2A36A;
+  --ta-light-accent-hover: #DEC48F;
+  --ta-light-accent-soft: #65573D;
+  --ta-light-text-accent: #D8BB83;
+  --ta-light-text-accent-hover: #E8D7B4;
+  --ta-light-gold: #D1B477;
+  --ta-light-gold-soft: #776543;
+  --ta-light-jade: #A5B995;
+  --ta-light-jade-deep: #78916B;
+  --ta-light-blue: #91B5C2;
+  --ta-light-blue-deep: #B6CFD6;
+  --ta-light-h1: #D7B573;
+  --ta-light-h3: #B4CE9C;
+  --ta-light-h4: #9FC5C7;
+  --ta-light-h5: #D5A96D;
+  --ta-light-h6: #B8AA91;
+  --ta-light-link: #B4CE9C;
+  --ta-light-link-hover: #D1E2BF;
+  --ta-light-link-external: #D7B573;
+  --ta-light-code-bg: #303128;
+  --ta-light-code-text: #E0D0A7;
+  --ta-light-tag-bg: #35392E;
+  --ta-light-tag-text: #C5D9AE;
+  --ta-light-tag-border: #59624A;
+  --ta-light-table-head: #393A2F;
+  --ta-light-table-alt: #303128;
+  --ta-light-canvas-dot-pattern: #625B4D;
+  --ta-light-accent-rgb: 194, 163, 106;
+
+  /* Shared signature color for H2 and table perimeter ornaments; follows the selected vault palette. */
+  --ta-palette-primary: var(--ta-light-accent, var(--ta-light-gold, #C2A36A));
+  color-scheme: dark;
+  --canvas-dot-pattern: var(--ta-canvas-dot-color, var(--ta-light-canvas-dot-pattern, #625b4d));
+  --color-base-00: var(--ta-light-bg-primary, #1d1b17); --color-base-05: var(--ta-light-bg-primary-alt, #211e19); --color-base-10: var(--ta-light-bg-primary-alt, #242119);
+  --color-base-20: var(--ta-light-bg-secondary, #29251d); --color-base-25: var(--ta-light-bg-secondary-alt, #332d22); --color-base-30: var(--ta-light-border, #3b3428);
+  --color-base-35: var(--ta-light-border, #443c2e); --color-base-40: var(--ta-light-border-hover, #5a5040); --color-base-50: var(--ta-light-text-faint, #766b57);
+  --color-base-60: var(--ta-light-text-muted, #9a8f79); --color-base-70: var(--ta-light-text-muted, #b9b09d); --color-base-100: var(--ta-light-text, #e8e2d4);
+  --background-primary: var(--ta-light-bg-primary, #1d1b17); --background-primary-alt: var(--ta-light-bg-primary-alt, #242119);
+  --background-secondary: var(--ta-light-bg-secondary, #29251d); --background-secondary-alt: var(--ta-light-bg-secondary-alt, #332d22);
+  --background-modifier-hover: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 9%, transparent); --background-modifier-active-hover: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 15%, transparent);
+  --background-modifier-border: var(--ta-light-border, #443e30); --background-modifier-border-hover: var(--ta-light-border-hover, #667451);
+  --background-modifier-form-field: var(--ta-light-bg-primary-alt, #242119); --background-modifier-box-shadow: rgba(0, 0, 0, .25);
+  --text-normal: var(--ta-light-text, #e4e2d8); --text-muted: var(--ta-light-text-muted, #b2ad9e); --text-faint: var(--ta-light-text-faint, #817d70); --text-on-accent: var(--ta-light-text-on-accent, #1d1b17);
+  --interactive-normal: var(--ta-light-bg-secondary, #29251d); --interactive-hover: var(--ta-light-bg-secondary-alt, #332d22);
+  --interactive-accent: var(--ta-light-accent, #c6a56a); --interactive-accent-hover: var(--ta-light-accent-hover, #dfc28b); --interactive-accent-rgb: var(--ta-light-accent-rgb, 194, 163, 106);
+  --color-accent: var(--ta-light-accent, #c6a56a); --color-accent-1: var(--ta-light-accent-hover, #dfc28b); --color-accent-2: var(--ta-light-accent-soft, #806e4c);
+  --text-accent: var(--ta-light-text-accent, #d7b573); --text-accent-hover: var(--ta-light-text-accent-hover, #ead6ad);
+  --h1-color: var(--ta-light-h1, #d7b573); --h2-color: var(--ta-palette-primary, var(--color-gold)); --h3-color: var(--ta-light-h3, #b4ce9c); --h4-color: var(--ta-light-h4, #9fc5c7); --h5-color: var(--ta-light-h5, #d5a96d); --h6-color: var(--ta-light-h6, #b8aa91);
+  --link-color: var(--ta-light-link, #b4ce9c); --link-color-hover: var(--ta-light-link-hover, #d1e2bf); --link-external-color: var(--ta-light-link-external, #d7b573);
+  --code-background: var(--ta-light-code-bg, #29251d); --code-normal: var(--ta-light-code-text, #e0d0a7);
+  --tag-background: var(--ta-light-tag-bg, #303827); --tag-color: var(--ta-light-tag-text, #c5d9ae); --tag-border-color: var(--ta-light-tag-border, #4b5940);
+  --table-header-background: var(--ta-light-table-head, #303027); --table-row-alt-background: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 4.5%, transparent);
+  --hr-color: var(--ta-light-hr, #514a38); --scrollbar-thumb-bg: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 18%, transparent); --scrollbar-active-thumb-bg: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 34%, transparent);
+  --color-blue: var(--ta-light-blue, #91b9c9); --color-blue-deep: var(--ta-light-blue-deep, #b5d1dc);
+  --color-gold: var(--ta-light-gold, #d7b573); --color-gold-soft: var(--ta-light-gold-soft, #806e4c); --color-jade: var(--ta-light-jade, #a6c18d); --color-jade-deep: var(--ta-light-jade-deep, #7f9b69);
+  --ta-accent: var(--ta-light-accent, #a6c18d); --ta-accent-hover: var(--ta-light-accent-hover, #c5d9b3); --ta-accent-soft: color-mix(in srgb, var(--ta-light-accent, #a6c18d) 14%, transparent); --ta-gold: var(--ta-light-gold, #d7b573);
+  --pill-background: var(--ta-light-tag-bg, #303827); --pill-color: var(--ta-light-tag-text, #c5d9ae);
+  /* Celestial Archive graph palette */
+  --graph-text: var(--text-muted);
+  --graph-line: rgba(215, 181, 115, var(--ta-graph-line-opacity, .24));
+  --graph-node: var(--color-jade);
+  --graph-node-focused: var(--color-gold);
+  --graph-node-tag: var(--color-blue);
+  --graph-node-attachment: var(--color-accent);
+  --graph-node-unresolved: var(--text-faint);
+}
+
+/* Shared app surfaces inherit Obsidian's tokens. Never paint markdown wrappers:
+   Pixel Banner relies on transparent note layers above the .view-content canvas. */
+.theme-light {
+  --ribbon-background: var(--background-secondary);
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --tab-container-background: var(--background-secondary);
+  --nav-item-background-hover: color-mix(in srgb, var(--ta-light-accent, #648a6e) 10%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--ta-light-accent, #648a6e) 16%, transparent);
+  --background-modifier-cover: rgba(45, 48, 37, .42);
+  --background-modifier-message: #e8eee3;
+  --background-modifier-error: #f1ddd6;
+  --background-modifier-success: #e0eadb;
+  --background-modifier-warning: #efe5c9;
+}
+
+/* Reading surface and editorial typography */
+.markdown-reading-view, .markdown-source-view { --file-line-width: var(--ta-reading-width, 800px); }
+.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content {
+  font-family: var(--font-text-theme);
+  letter-spacing: .004em;
+}
+.markdown-preview-view p, .markdown-source-view .cm-line { line-height: var(--line-height-normal); }
+.markdown-preview-view h1, .markdown-preview-view h2, .markdown-preview-view h3,
+.markdown-preview-view h4, .markdown-source-view .HyperMD-header { letter-spacing: -.018em; }
+.markdown-preview-view h1 {
+  color: var(--h1-color); font-family: var(--font-text-theme); font-size: 2.1em;
+  line-height: 1.16; font-weight: 700; padding-bottom: .38em;
+  border-bottom: 0;
+}
+.markdown-preview-view h2 {
+  display: flex; align-items: baseline; gap: .38em; position: relative;
+  margin-top: 1.7em; padding: .08em 0 .28em;
+  color: var(--ta-palette-primary, var(--color-gold)); border-bottom: 0;
+}
+.markdown-preview-view h2::before {
+  content: none; flex: 0 0 auto; color: var(--ta-palette-primary, var(--color-gold));
+  font-family: var(--font-interface-theme); font-size: .7em;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--color-gold) 24%, transparent);
+}
+.markdown-preview-view h1, .markdown-preview-view h3, .markdown-preview-view h4,
+.markdown-preview-view h5, .markdown-preview-view h6 { position: relative; }
+.markdown-preview-view h1::before, .markdown-preview-view h3::before,
+.markdown-preview-view h4::before, .markdown-preview-view h5::before,
+.markdown-preview-view h6::before {
+  display: inline; white-space: pre; color: currentColor; font-family: var(--font-interface-theme); font-size: .72em;
+}
+.markdown-preview-view h1::before, .markdown-preview-view h3::before,
+.markdown-preview-view h4::before, .markdown-preview-view h5::before,
+.markdown-preview-view h6::before { content: none; }
+.markdown-preview-view h1::before { content: var(--ta-h1-ornament, ""); }
+.markdown-preview-view h2::before { content: var(--ta-h2-ornament, "✦"); }
+.markdown-preview-view h3::before { content: var(--ta-h3-ornament, ""); }
+.markdown-preview-view h4::before { content: var(--ta-h4-ornament, ""); }
+.markdown-preview-view h5::before { content: var(--ta-h5-ornament, ""); }
+.markdown-preview-view h6::before { content: var(--ta-h6-ornament, ""); }
+.markdown-preview-view h3 { margin-top: 1.4em; color: var(--h3-color); font-weight: 700; }
+.markdown-preview-view h4 { color: var(--h4-color); }
+.markdown-preview-view h5 { color: var(--h5-color); }
+.markdown-preview-view h6 { color: var(--h6-color); }
+body.ta-separator-h1 .markdown-preview-view h1,
+body.ta-separator-h2 .markdown-preview-view h2,
+body.ta-separator-h3 .markdown-preview-view h3,
+body.ta-separator-h4 .markdown-preview-view h4,
+body.ta-separator-h5 .markdown-preview-view h5,
+body.ta-separator-h6 .markdown-preview-view h6 {
+  padding-bottom: .28em;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 38%, var(--background-modifier-border));
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 .cm-formatting-header { color: var(--h1-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-formatting-header { color: var(--h2-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-formatting-header { color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 .cm-formatting-header { color: var(--h4-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5 .cm-formatting-header { color: var(--h5-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 .cm-header, .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 .cm-formatting-header { color: var(--h6-color); }
+.markdown-preview-view h4, .markdown-preview-view h5, .markdown-preview-view h6 {
+  font-family: var(--font-interface-theme); letter-spacing: .012em;
+}
+.markdown-source-view.mod-cm6 .HyperMD-header-2 .cm-formatting-header { color: var(--ta-palette-primary, var(--color-gold)); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1::before { white-space: pre; content: none; color: var(--h1-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1::before { content: var(--ta-h1-ornament, ""); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2::before { white-space: pre; content: none; color: var(--ta-palette-primary, var(--color-gold)); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2::before { content: var(--ta-h2-ornament, "✦"); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before { white-space: pre; content: none; color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before { content: var(--ta-h3-ornament, ""); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4::before { white-space: pre; content: none; color: var(--h4-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4::before { content: var(--ta-h4-ornament, ""); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5::before { white-space: pre; content: none; color: var(--h5-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5::before { content: var(--ta-h5-ornament, ""); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6::before { white-space: pre; content: none; color: var(--h6-color); }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6::before { content: var(--ta-h6-ornament, ""); }
+body.ta-separator-h1 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+body.ta-separator-h2 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2,
+body.ta-separator-h3 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3,
+body.ta-separator-h4 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
+body.ta-separator-h5 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
+body.ta-separator-h6 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 38%, var(--background-modifier-border)); }
+
+/* Links, quotes, highlights and dividers */
+.markdown-preview-view a.internal-link, .markdown-preview-view a.external-link {
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.markdown-preview-view strong { color: var(--h2-color); }
+.markdown-preview-view mark {
+  background: color-mix(in srgb, var(--color-gold) 24%, transparent);
+  color: inherit; padding: .05em .2em; border-radius: 3px;
+}
+.markdown-preview-view hr { border: 0; border-top: 1px solid var(--hr-color); margin: 2em 0; }
+.markdown-preview-view blockquote {
+  background: color-mix(in srgb, var(--background-secondary) 78%, transparent);
+  border-left: 2px solid var(--color-gold); border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  padding: .8em 1em;
+}
+
+/* Callouts: visible, restrained type-specific surfaces.
+   Obsidian stores --callout-color as RGB channel values, so wrap it in rgb()
+   before using it in color-mix(). This explicitly paints both the callout body
+   and title instead of relying on core fallback styling. */
+.callout {
+  --ta-callout-rgb: var(--callout-color, 183, 142, 78);
+  margin: 1.1em 0;
+  overflow: hidden;
+  background-color: color-mix(in srgb, rgb(var(--ta-callout-rgb)) 9%, var(--background-secondary));
+  border: 1px solid color-mix(in srgb, rgb(var(--ta-callout-rgb)) 38%, var(--background-modifier-border));
+  border-radius: var(--callout-radius, 10px);
+  box-shadow: 0 2px 10px var(--background-modifier-box-shadow);
+}
+.callout .callout-title {
+  margin: .5em .6em 0;
+  padding: .55em .8em;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, rgb(var(--ta-callout-rgb)) 17%, var(--background-secondary));
+  font-family: var(--font-interface-theme);
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+.callout .callout-content { padding: .65em .9em .8em; line-height: 1.6; background: transparent; }
+.callout .callout-content > :first-child { margin-top: 0; }
+.callout .callout-content > :last-child { margin-bottom: 0; }
+.callout[data-callout="lore"] { --callout-color: 179, 148, 85; --callout-icon: book-open; }
+.callout[data-callout="character"] { --callout-color: 102, 141, 163; --callout-icon: user-round; }
+.callout[data-callout="history"] { --callout-color: 164, 129, 83; --callout-icon: scroll; }
+.callout[data-callout="region"] { --callout-color: 105, 139, 166; --callout-icon: map-pinned; }
+.callout[data-callout="source"] { --callout-color: 132, 139, 145; --callout-icon: library; }
+.callout[data-callout="quote"] { --callout-color: 145, 133, 174; --callout-icon: quote; }
+.callout[data-callout="important"] { --callout-color: 177, 103, 76; --callout-icon: alert-circle; }
+.callout[data-callout="archive"] { --callout-color: 179, 148, 85; --callout-icon: archive; }
+.callout[data-callout="theory"] { --callout-color: 151, 126, 177; --callout-icon: lightbulb; }
+
+/* Tables and metadata */
+.markdown-preview-view table {
+  width: 100%; font-size: .94em; border-collapse: separate; border-spacing: 0;
+  border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); overflow: hidden;
+}
+.markdown-preview-view th { background: var(--table-header-background); color: var(--h2-color); font-family: var(--font-interface-theme); font-weight: 650; }
+.markdown-preview-view th, .markdown-preview-view td { padding: .55em .7em; border-color: var(--background-modifier-border); }
+.markdown-preview-view tr:nth-child(even) td { background: var(--table-row-alt-background); }
+.metadata-container { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: .7em; }
+.metadata-property { border-radius: 6px; }
+.tag { border: 1px solid var(--tag-border-color); padding: .12em .5em; border-radius: 999px; font-size: .82em; }
+.markdown-preview-view code { border: 1px solid var(--background-modifier-border); border-radius: 4px; padding: .08em .28em; }
+
+/* Navigation, tabs and controls */
+.nav-folder-title, .nav-file-title { border-radius: 7px; transition: background-color 120ms ease, color 120ms ease; }
+.nav-folder-title:hover, .nav-file-title:hover { background: var(--background-modifier-hover); }
+.nav-file-title.is-active {
+  background: color-mix(in srgb, var(--color-blue) 16%, var(--background-secondary));
+  color: var(--text-normal); box-shadow: inset 2px 0 0 var(--color-blue);
+}
+.nav-folder-title-content { font-weight: 550; }
+.nav-header { border-bottom: 1px solid var(--background-modifier-border); }
+.workspace-tab-header.is-active .workspace-tab-header-inner-title { color: var(--text-normal); font-weight: 650; }
+/* ======================================================================
+   Teyvautica 1.6.1 — mobile-first Obsidian application interface
+   Target: Obsidian Mobile 1.15.1. Desktop selectors remain supported,
+   while phone-specific navigation, drawer, and menu components are styled
+   explicitly. Keep regional note classes out of global application chrome.
+   ====================================================================== */
+body {
+  --ta-ui-radius: var(--ta-interface-radius, 16px);
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--color-gold);
+  --icon-color-active: var(--color-gold);
+  --icon-color-focus: var(--color-gold);
+  --icon-color-focused: var(--color-gold);
+  --icon-opacity: .88;
+  --icon-opacity-hover: 1;
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-background-hover: color-mix(in srgb, var(--color-gold) 9%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--color-gold) 14%, var(--background-secondary));
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused: var(--text-normal);
+  --tab-text-color-active: var(--text-normal);
+  --tab-background-active: var(--background-primary);
+  --tab-outline-color: var(--background-modifier-border);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+}
+
+/* Shared workspace surfaces and desktop tabs. */
+.theme-light .workspace,
+.theme-light .workspace-split,
+.theme-light .workspace-leaf,
+.theme-light .workspace-tabs,
+.theme-light .workspace-tab-container,
+.theme-light .mod-root .workspace-leaf-content,
+.theme-light .workspace-tab-header-container,
+.theme-light .side-dock,
+.theme-light .mod-left-split,
+.theme-light .mod-right-split {
+  background-color: var(--background-primary);
+}
+.workspace, .workspace-split, .workspace-leaf, .workspace-tabs,
+.workspace-tab-container, .workspace-tab-header-container,
+.workspace-ribbon, .side-dock, .mod-left-split, .mod-right-split {
+  color: var(--text-normal);
+}
+.workspace-ribbon, .side-dock-ribbon, .workspace-tab-header-container {
+  background: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+.workspace-leaf { background: var(--background-primary); }
+.workspace-tab-header-container { border-bottom: 1px solid var(--background-modifier-border); }
+.workspace-tab-header { color: var(--tab-text-color); }
+.workspace-tab-header.is-active { color: var(--tab-text-color-active); }
+.workspace-tab-header-inner { border-radius: var(--tab-radius-active); }
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: var(--tab-background-active);
+  box-shadow: inset 0 -2px 0 var(--color-gold);
+}
+.workspace-tab-header-inner-title { color: inherit; }
+
+/* File explorer and mobile drawer: retain the existing gold selection, refine geometry. */
+.nav-folder-title, .nav-file-title {
+  color: var(--nav-item-color);
+  border-radius: var(--ta-ui-radius);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.nav-folder-title:hover, .nav-file-title:hover {
+  color: var(--nav-item-color-hover);
+  background: var(--nav-item-background-hover);
+}
+.nav-file-title.is-active {
+  position: relative;
+  padding-left: 20px;
+  color: var(--nav-item-color-selected);
+  background: var(--nav-item-background-active);
+  box-shadow: none;
+}
+.nav-file-title.is-active::before {
+  content: "\2726"; /* Same BLACK FOUR POINTED STAR used by the H2 ornament. */
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-52%);
+  display: block;
+  color: var(--color-gold);
+  font-family: var(--font-interface-theme);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+.nav-folder-title-content { font-weight: 550; }
+.nav-header, .view-header { border-color: var(--background-modifier-border); }
+.workspace-drawer, .workspace-drawer-inner, .workspace-drawer-tab-container {
+  color: var(--text-normal);
+  background-color: var(--background-secondary);
+}
+.workspace-drawer-tab-options,
+.workspace-drawer-active-tab-content,
+.workspace-drawer-tab-options-list {
+  color: var(--text-normal);
+}
+.workspace-drawer-tab-options .clickable-icon,
+.workspace-drawer-header .clickable-icon,
+.workspace-drawer-ribbon .clickable-icon,
+.workspace-drawer .nav-buttons-container .clickable-icon {
+  color: var(--icon-color);
+}
+.workspace-drawer-tab-options .clickable-icon.is-active,
+.workspace-drawer-tab-options .clickable-icon[aria-pressed="true"] {
+  color: var(--icon-color-active);
+}
+
+/* Shared icon hierarchy. SVG icons inherit the color of their Obsidian control. */
+.clickable-icon, .workspace-ribbon .clickable-icon,
+.side-dock-ribbon .clickable-icon, .view-header .clickable-icon,
+.workspace-drawer .clickable-icon {
+  color: var(--icon-color);
+  opacity: var(--icon-opacity);
+}
+.clickable-icon:hover, .workspace-ribbon .clickable-icon:hover,
+.side-dock-ribbon .clickable-icon:hover, .view-header .clickable-icon:hover,
+.workspace-drawer .clickable-icon:hover {
+  color: var(--icon-color-hover);
+  opacity: var(--icon-opacity-hover);
+}
+.clickable-icon.is-active, .clickable-icon[aria-pressed="true"] {
+  color: var(--icon-color-active);
+}
+.clickable-icon svg { color: inherit; }
+
+/* Phone navigation bar: Obsidian defines icon colors on .mobile-navbar-actions,
+   so override them there rather than only on body. */
+.is-mobile .mobile-navbar,
+.is-phone .mobile-navbar {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 22px;
+  box-shadow: 0 5px 20px var(--background-modifier-box-shadow);
+}
+.is-mobile .mobile-navbar-actions,
+.is-phone .mobile-navbar-actions {
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--color-gold);
+  --icon-color-active: var(--color-gold);
+  --icon-color-focus: var(--color-gold);
+  --icon-size: 23px;
+  color: var(--text-muted);
+}
+.mobile-navbar-action .clickable-icon,
+.mobile-navbar-action .clickable-icon svg {
+  color: var(--icon-color, var(--text-muted));
+}
+.mobile-navbar-action:active .clickable-icon,
+.mobile-navbar-action .clickable-icon:active,
+.mobile-navbar-action .clickable-icon.is-active {
+  color: var(--color-gold);
+}
+.mobile-navbar-text { color: var(--text-muted); }
+
+/* Phone ribbon drawer and its command actions. */
+.is-mobile .workspace-drawer-ribbon,
+.is-phone .workspace-drawer-ribbon {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+.workspace-drawer-ribbon .side-dock-actions,
+.workspace-drawer-ribbon .side-dock-ribbon-actions {
+  color: var(--text-muted);
+}
+.workspace-drawer-ribbon .side-dock-ribbon-action,
+.workspace-drawer-ribbon .side-dock-ribbon-action .clickable-icon {
+  color: var(--text-muted);
+}
+.workspace-drawer-ribbon .side-dock-ribbon-action:active,
+.workspace-drawer-ribbon .side-dock-ribbon-action.is-active,
+.workspace-drawer-ribbon .side-dock-ribbon-action:focus-visible,
+.workspace-drawer-ribbon .side-dock-ribbon-action:active .clickable-icon {
+  color: var(--color-gold);
+}
+
+/* Menus, including the mobile ribbon command menu. */
+.menu, .suggestion-container, .prompt, .popover, .hover-popover, .tooltip {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+  box-shadow: 0 8px 28px var(--background-modifier-box-shadow);
+}
+.menu { border-radius: 15px; padding: 5px; }
+.menu-item {
+  color: var(--text-normal);
+  border-radius: 10px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.menu-item:hover, .menu-item.selected, .menu-item.is-selected {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--color-blue) 12%, var(--background-secondary));
+}
+.menu-item-icon, .menu-item-icon svg { color: var(--text-muted); }
+.menu-item:hover .menu-item-icon,
+.menu-item.selected .menu-item-icon,
+.menu-item.is-selected .menu-item-icon { color: var(--color-gold); }
+.menu-separator { border-color: var(--background-modifier-border); }
+
+/* Settings sheets and controls. Keep sheet layout/positioning owned by Obsidian. */
+.modal, .modal-content, .vertical-tab-content {
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border-color: var(--background-modifier-border);
+}
+.modal { border-radius: 18px; }
+.modal-header, .modal-title, .vertical-tab-header-group-title {
+  color: var(--text-normal);
+}
+.vertical-tab-nav-item {
+  color: var(--text-muted);
+  border-radius: 12px;
+}
+.vertical-tab-nav-item:hover, .vertical-tab-nav-item.is-active {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--color-jade) 13%, var(--background-secondary));
+}
+.setting-item { border-color: var(--background-modifier-border); }
+.setting-item-name { color: var(--text-normal); }
+.setting-item-description, .setting-item-heading { color: var(--text-muted); }
+.setting-item-control .clickable-icon { color: var(--text-muted); }
+.setting-item-control .clickable-icon:hover { color: var(--color-gold); }
+.suggestion-item { color: var(--text-normal); border-radius: 10px; }
+.suggestion-item.is-selected {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--color-jade) 12%, var(--background-secondary));
+}
+.search-input-container, input, textarea, select {
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border);
+}
+.status-bar {
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+
+button, input, textarea, select { font-family: var(--font-interface-theme); }
+.search-input-container, .prompt { border-radius: var(--radius-l); }
+.markdown-preview-view img { border-radius: var(--radius-m); }
+.markdown-preview-view .image-embed img { box-shadow: 0 3px 14px var(--background-modifier-box-shadow); }
+::selection { background: color-mix(in srgb, var(--color-gold) 28%, transparent); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .clickable-icon:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Regional identity system.
+   Add exactly one regional cssclass to a note. Shared layout remains consistent;
+   each region controls accents, component surfaces, borders, and heading ornament; it never paints over the note canvas. */
+:root {
+  --region-accent: var(--color-blue);
+  --region-strong: var(--color-blue-deep);
+  --region-surface: var(--background-secondary);
+  --region-border: var(--background-modifier-border);
+  --region-ornament: "✦";
+}
+
+/* Light-mode regional palettes */
+:is(.markdown-preview-view, .markdown-source-view).mondstadt {
+  --region-accent: var(--ta-light-region-mondstadt-accent, #719caf); --region-strong: var(--ta-light-region-mondstadt-strong, #426d82); --region-callout-rgb: 113, 156, 175;
+  --region-surface: var(--ta-light-region-mondstadt-bg, #eaf2f3); --region-border: var(--ta-region-mondstadt-border, #c9dce0); --region-ornament: "✧";
+}
+:is(.markdown-preview-view, .markdown-source-view).liyue {
+  --region-accent: var(--ta-light-region-liyue-accent, #b58a43); --region-strong: var(--ta-light-region-liyue-strong, #80602e); --region-callout-rgb: 181, 138, 67;
+  --region-surface: #f3eddf; --region-border: var(--ta-region-liyue-border, #dfd0ae); --region-ornament: "❈";
+}
+:is(.markdown-preview-view, .markdown-source-view).inazuma {
+  --region-accent: var(--ta-light-region-inazuma-accent, #967bb2); --region-strong: var(--ta-light-region-inazuma-strong, #6d5689); --region-callout-rgb: 150, 123, 178;
+  --region-surface: var(--ta-light-region-inazuma-bg, #f0ebf4); --region-border: var(--ta-region-inazuma-border, #d9cde4); --region-ornament: "❖";
+}
+:is(.markdown-preview-view, .markdown-source-view).sumeru {
+  --region-accent: var(--ta-light-region-sumeru-accent, #718f65); --region-strong: var(--ta-light-region-sumeru-strong, #4d6c43); --region-callout-rgb: 113, 143, 101;
+  --region-surface: var(--ta-light-region-sumeru-bg, #edf1e7); --region-border: var(--ta-region-sumeru-border, #d1ddc6); --region-ornament: "❀";
+}
+:is(.markdown-preview-view, .markdown-source-view).fontaine {
+  --region-accent: var(--ta-light-region-fontaine-accent, #668fa8); --region-strong: var(--ta-light-region-fontaine-strong, #3e687f); --region-callout-rgb: 102, 143, 168;
+  --region-surface: var(--ta-light-region-fontaine-bg, #e8f0f3); --region-border: var(--ta-region-fontaine-border, #cbdde3); --region-ornament: "⚜";
+}
+:is(.markdown-preview-view, .markdown-source-view).natlan {
+  --region-accent: var(--ta-light-region-natlan-accent, #bd7048); --region-strong: var(--ta-light-region-natlan-strong, #884a2e); --region-callout-rgb: 189, 112, 72;
+  --region-surface: var(--ta-light-region-natlan-bg, #f5ebe4); --region-border: var(--ta-region-natlan-border, #e5cbbb); --region-ornament: "◆";
+}
+:is(.markdown-preview-view, .markdown-source-view).snezhnaya {
+  --region-accent: var(--ta-light-region-snezhnaya-accent, #829eae); --region-strong: var(--ta-light-region-snezhnaya-strong, #526f80); --region-callout-rgb: 130, 158, 174;
+  --region-surface: var(--ta-light-region-snezhnaya-bg, #edf2f4); --region-border: var(--ta-region-snezhnaya-border, #d0dce2); --region-ornament: "❄";
+}
+
+/* Dark-mode palettes: retain each region's identity without bright surfaces. */
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).mondstadt {
+  --region-accent: var(--ta-light-region-mondstadt-accent, #91b9c9); --region-strong: var(--ta-light-region-mondstadt-strong, #b5d1dc); --region-callout-rgb: 145, 185, 201;
+  --region-surface: var(--ta-light-region-mondstadt-bg, #263942); --region-border: var(--ta-region-mondstadt-border, #405a64);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).liyue {
+  --region-accent: var(--ta-light-region-liyue-accent, #d0ad70); --region-strong: var(--ta-light-region-liyue-strong, #e2c995); --region-callout-rgb: 208, 173, 112;
+  --region-surface: var(--ta-light-region-liyue-bg, #3a3428); --region-border: var(--ta-region-liyue-border, #62543b);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).inazuma {
+  --region-accent: var(--ta-light-region-inazuma-accent, #b49bce); --region-strong: var(--ta-light-region-inazuma-strong, #d0bee1); --region-callout-rgb: 180, 155, 206;
+  --region-surface: var(--ta-light-region-inazuma-bg, #342d3d); --region-border: var(--ta-region-inazuma-border, #574866);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).sumeru {
+  --region-accent: var(--ta-light-region-sumeru-accent, #9eb88e); --region-strong: var(--ta-light-region-sumeru-strong, #c0d2b3); --region-callout-rgb: 158, 184, 142;
+  --region-surface: var(--ta-light-region-sumeru-bg, #2d382d); --region-border: var(--ta-region-sumeru-border, #4a5b45);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).fontaine {
+  --region-accent: var(--ta-light-region-fontaine-accent, #91b7ca); --region-strong: var(--ta-light-region-fontaine-strong, #bad3df); --region-callout-rgb: 145, 183, 202;
+  --region-surface: var(--ta-light-region-fontaine-bg, #263943); --region-border: var(--ta-region-fontaine-border, #405c69);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).natlan {
+  --region-accent: var(--ta-light-region-natlan-accent, #d99770); --region-strong: var(--ta-light-region-natlan-strong, #edb796); --region-callout-rgb: 217, 151, 112;
+  --region-surface: var(--ta-light-region-natlan-bg, #402f29); --region-border: var(--ta-region-natlan-border, #67483a);
+}
+.theme-dark :is(.markdown-preview-view, .markdown-source-view).snezhnaya {
+  --region-accent: var(--ta-light-region-snezhnaya-accent, #a8c1ce); --region-strong: var(--ta-light-region-snezhnaya-strong, #d0dfe5); --region-callout-rgb: 168, 193, 206;
+  --region-surface: var(--ta-light-region-snezhnaya-bg, #29363d); --region-border: var(--ta-region-snezhnaya-border, #465b66);
+}
+
+
+/* Regional note canvases. Pixel Banner places its image behind transparent
+   markdown layers, so the parent .view-content is the only layer recolored. */
+.theme-light .view-content:has(.markdown-preview-view.mondstadt), .theme-light .view-content:has(.markdown-source-view.mondstadt) { background-color: var(--ta-light-region-mondstadt-bg, #eaf2f3); }
+.theme-light .view-content:has(.markdown-preview-view.liyue), .theme-light .view-content:has(.markdown-source-view.liyue) { background-color: var(--ta-light-region-liyue-bg, #f2e9d5); }
+.theme-light .view-content:has(.markdown-preview-view.inazuma), .theme-light .view-content:has(.markdown-source-view.inazuma) { background-color: var(--ta-light-region-inazuma-bg, #f0ebf4); }
+.theme-light .view-content:has(.markdown-preview-view.sumeru), .theme-light .view-content:has(.markdown-source-view.sumeru) { background-color: var(--ta-light-region-sumeru-bg, #edf1e7); }
+.theme-light .view-content:has(.markdown-preview-view.fontaine), .theme-light .view-content:has(.markdown-source-view.fontaine) { background-color: var(--ta-light-region-fontaine-bg, #e8f0f3); }
+.theme-light .view-content:has(.markdown-preview-view.natlan), .theme-light .view-content:has(.markdown-source-view.natlan) { background-color: var(--ta-light-region-natlan-bg, #f5ebe4); }
+.theme-light .view-content:has(.markdown-preview-view.snezhnaya), .theme-light .view-content:has(.markdown-source-view.snezhnaya) { background-color: var(--ta-light-region-snezhnaya-bg, #edf2f4); }
+.theme-dark .view-content:has(.markdown-preview-view.mondstadt), .theme-dark .view-content:has(.markdown-source-view.mondstadt) { background-color: var(--ta-light-region-mondstadt-bg, #263942); }
+.theme-dark .view-content:has(.markdown-preview-view.liyue), .theme-dark .view-content:has(.markdown-source-view.liyue) { background-color: var(--ta-light-region-liyue-bg, #3a3428); }
+.theme-dark .view-content:has(.markdown-preview-view.inazuma), .theme-dark .view-content:has(.markdown-source-view.inazuma) { background-color: var(--ta-light-region-inazuma-bg, #342d3d); }
+.theme-dark .view-content:has(.markdown-preview-view.sumeru), .theme-dark .view-content:has(.markdown-source-view.sumeru) { background-color: var(--ta-light-region-sumeru-bg, #2d382d); }
+.theme-dark .view-content:has(.markdown-preview-view.fontaine), .theme-dark .view-content:has(.markdown-source-view.fontaine) { background-color: var(--ta-light-region-fontaine-bg, #263943); }
+.theme-dark .view-content:has(.markdown-preview-view.natlan), .theme-dark .view-content:has(.markdown-source-view.natlan) { background-color: var(--ta-light-region-natlan-bg, #402f29); }
+.theme-dark .view-content:has(.markdown-preview-view.snezhnaya), .theme-dark .view-content:has(.markdown-source-view.snezhnaya) { background-color: var(--ta-light-region-snezhnaya-bg, #29363d); }
+
+/* Regional heading colors.
+   The global H2 remains antique gold. A regional cssclass intentionally
+   recolors the H2 text and its ornament to that region's accent, matching
+   the regional identity used by the earlier theme design. */
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] h2 {
+  color: var(--region-accent);
+}
+
+/* Regional H2 ornaments: each nation has its own motif and matching accent color.
+   The base Teyvautica scheme continues to use the customizable four-point star. */
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] h2::before {
+  content: var(--region-ornament);
+  color: var(--region-accent);
+}
+
+/* Regional headings: keep the signature ornament, vary its form by nation. */
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] h2,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] h2 {
+  border-bottom-color: color-mix(in srgb, var(--region-accent) 48%, var(--background-modifier-border));
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] h2::before,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] h2::before { color: var(--region-accent); }
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] h3,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] h3 { color: var(--region-strong); }
+
+/* Live Preview H2 text and ornament follow the regional palette too. */
+:is(.markdown-source-view.mod-cm6.mondstadt, .markdown-source-view.mod-cm6.liyue,
+    .markdown-source-view.mod-cm6.inazuma, .markdown-source-view.mod-cm6.sumeru,
+    .markdown-source-view.mod-cm6.fontaine, .markdown-source-view.mod-cm6.natlan,
+    .markdown-source-view.mod-cm6.snezhnaya) .cm-line.HyperMD-header-2 .cm-header,
+:is(.markdown-source-view.mod-cm6.mondstadt, .markdown-source-view.mod-cm6.liyue,
+    .markdown-source-view.mod-cm6.inazuma, .markdown-source-view.mod-cm6.sumeru,
+    .markdown-source-view.mod-cm6.fontaine, .markdown-source-view.mod-cm6.natlan,
+    .markdown-source-view.mod-cm6.snezhnaya) .cm-line.HyperMD-header-2 .cm-formatting-header {
+  color: var(--region-accent);
+}
+:is(.markdown-source-view.mod-cm6.mondstadt, .markdown-source-view.mod-cm6.liyue,
+    .markdown-source-view.mod-cm6.inazuma, .markdown-source-view.mod-cm6.sumeru,
+    .markdown-source-view.mod-cm6.fontaine, .markdown-source-view.mod-cm6.natlan,
+    .markdown-source-view.mod-cm6.snezhnaya) .cm-line.HyperMD-header-2::before {
+  content: var(--region-ornament);
+  color: var(--region-accent);
+}
+
+/* Regional components: a coherent palette across the entire note. */
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] .callout,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] .callout {
+  --callout-color: var(--region-callout-rgb);
+  border-color: color-mix(in srgb, var(--region-accent) 42%, var(--background-modifier-border));
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] .callout-title,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] .callout-title {
+  background: color-mix(in srgb, var(--region-accent) 11%, var(--background-secondary));
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] blockquote,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] blockquote {
+  border-left-color: var(--region-accent);
+  background: color-mix(in srgb, var(--region-surface) 70%, var(--background-secondary));
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] table,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] table { border-color: var(--region-border); }
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] th,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] th {
+  background: var(--region-surface); color: var(--region-strong);
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] hr,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] hr {
+  border-top-color: color-mix(in srgb, var(--region-accent) 48%, var(--background-modifier-border));
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] a,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] a { color: var(--region-strong); }
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] .tag,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] .tag {
+  color: var(--region-strong); border-color: var(--region-border);
+  background: color-mix(in srgb, var(--region-surface) 78%, transparent);
+}
+:is(.markdown-preview-view, .markdown-source-view)[class~="mondstadt"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="liyue"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="inazuma"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="sumeru"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="fontaine"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="natlan"] strong,
+:is(.markdown-preview-view, .markdown-source-view)[class~="snezhnaya"] strong { color: var(--region-strong); }
+
+/* Mobile: compact spacing, preserve tap targets and table usability. */
+.is-mobile .markdown-preview-view, .is-mobile .markdown-source-view { --file-line-width: 100%; }
+.is-mobile .markdown-preview-view h1 { font-size: 1.85em; }
+.is-mobile .markdown-preview-view h2 { margin-top: 1.4em; }
+.is-mobile .markdown-preview-view p { line-height: 1.62; }
+.is-mobile .nav-file-title, .is-mobile .nav-folder-title { min-height: 40px; }
+.is-mobile .markdown-preview-view table { font-size: .88em; }
+.is-mobile .markdown-preview-view th, .is-mobile .markdown-preview-view td { padding: .45em .5em; }
+.is-mobile .callout { margin: .9em 0; }
+
+
+
+/* Heading ornament and separator controls are exposed in Style Settings above. */
+
+
+/* ======================================================================
+   Teyvautica 1.5.0 — global visual identity system
+   Decorations are global and optional. Regional classes substitute motifs
+   and colors without painting over Pixel Banner's image-bearing layers.
+   ====================================================================== */
+body {
+  --ta-decoration-color: var(--color-gold);
+  --ta-decoration-soft: color-mix(in srgb, var(--ta-decoration-color) 42%, transparent);
+}
+
+/* Ornamental dividers: a restrained central emblem with balanced rules. */
+.markdown-preview-view hr {
+  position: relative;
+  height: 1.6em;
+  margin: 2.1em 0;
+  border: 0;
+  border-top: 1px var(--ta-divider-line-style, solid) var(--ta-decoration-soft);
+  overflow: visible;
+}
+.markdown-preview-view hr::before {
+  content: var(--ta-divider-symbol, "✦");
+  position: absolute;
+  left: 50%;
+  top: -0.78em;
+  transform: translateX(-50%);
+  padding: 0 .65em;
+  color: var(--ta-decoration-color);
+  background: var(--background-primary);
+  font-family: var(--font-interface-theme);
+  font-size: .95em;
+  line-height: 1.5;
+}
+
+/* Optional display typography for note titles; disabled by default. */
+body.ta-title-font-enabled .inline-title,
+body.ta-title-font-enabled .markdown-preview-view h1 {
+  font-family: var(--ta-title-font-family, "Palatino Linotype"), Georgia, serif;
+  letter-spacing: var(--ta-title-letter-spacing, 0.02em);
+  font-weight: 600;
+}
+
+/* Global fantasy treatment: regional classes only replace ornament glyphs
+   and accent color. The corner geometry remains deliberately consistent. */
+
+:is(.markdown-preview-view, .markdown-source-view).mondstadt {
+  --ta-decoration-color: #719caf; --ta-divider-symbol: "✧";
+}
+:is(.markdown-preview-view, .markdown-source-view).liyue {
+  --ta-decoration-color: #b58a43; --ta-divider-symbol: "❖";
+}
+:is(.markdown-preview-view, .markdown-source-view).inazuma {
+  --ta-decoration-color: #967bb2; --ta-divider-symbol: "❖";
+}
+:is(.markdown-preview-view, .markdown-source-view).sumeru {
+  --ta-decoration-color: #718f65; --ta-divider-symbol: "❀";
+}
+:is(.markdown-preview-view, .markdown-source-view).fontaine {
+  --ta-decoration-color: #668fa8; --ta-divider-symbol: "⚜";
+}
+:is(.markdown-preview-view, .markdown-source-view).natlan {
+  --ta-decoration-color: #bd7048; --ta-divider-symbol: "◆";
+}
+:is(.markdown-preview-view, .markdown-source-view).snezhnaya {
+  --ta-decoration-color: #829eae; --ta-divider-symbol: "❄";
+}
+
+/* Regional decoration variables are also reflected in Live Preview. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6 { text-decoration-color: var(--ta-decoration-color); }
+
+
+/* 1.6.6 mobile drawer surface unification. Keep the file list, ribbon, and vault footer on one parchment surface. */
+.theme-light.is-mobile .workspace-drawer,
+.theme-light.is-phone .workspace-drawer,
+.theme-light.is-mobile .workspace-drawer-inner,
+.theme-light.is-phone .workspace-drawer-inner,
+.theme-light.is-mobile .workspace-drawer-tab-container,
+.theme-light.is-phone .workspace-drawer-tab-container,
+.theme-light.is-mobile .workspace-drawer-ribbon,
+.theme-light.is-phone .workspace-drawer-ribbon,
+.theme-light.is-mobile .workspace-drawer-header,
+.theme-light.is-phone .workspace-drawer-header,
+.theme-light.is-mobile .workspace-drawer-tab-options,
+.theme-light.is-phone .workspace-drawer-tab-options,
+.theme-light.is-mobile .workspace-drawer-active-tab-content,
+.theme-light.is-phone .workspace-drawer-active-tab-content,
+.theme-light.is-mobile .workspace-drawer-tab-options-list,
+.theme-light.is-phone .workspace-drawer-tab-options-list {
+  background-color: var(--background-primary) !important;
+}
+
+
+/* 1.7.0 — Celestial Archive graph styling.
+   Obsidian's graph is canvas/WebGL rendered; these supported color classes are
+   translated by Obsidian into graph renderer colors. Keep this restrained so
+   dense vaults remain legible on mobile. */
+.graph-view {
+  background-color: var(--background-primary);
+  --graph-controls-width: 250px;
+}
+.graph-view.color-fill { color: var(--graph-node) !important; }
+.graph-view.color-fill-focused { color: var(--graph-node-focused) !important; }
+.graph-view.color-fill-tag { color: var(--graph-node-tag) !important; }
+.graph-view.color-fill-attachment { color: var(--graph-node-attachment) !important; }
+.graph-view.color-fill-unresolved { color: var(--graph-node-unresolved) !important; }
+.graph-view.color-fill-highlight { color: var(--graph-node-focused) !important; }
+.graph-view.color-line { color: var(--graph-line) !important; }
+.graph-view.color-line-highlight { color: color-mix(in srgb, var(--color-gold) 78%, transparent) !important; }
+.graph-view.color-line-connection { color: var(--graph-line) !important; }
+.graph-view.color-text { color: var(--graph-text) !important; }
+.graph-view.color-arrow { color: var(--graph-node-focused) !important; }
+.graph-view.color-circle { color: color-mix(in srgb, var(--color-gold) 48%, transparent) !important; }
+
+/* Graph controls use the same parchment surfaces and restrained gold focus state. */
+.graph-controls {
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--background-secondary) 96%, var(--color-gold) 4%);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  box-shadow: 0 5px 18px var(--background-modifier-box-shadow);
+}
+.graph-controls .setting-item,
+.graph-controls .setting-item-heading { border-color: var(--background-modifier-border); }
+.graph-controls input[type="range"] { accent-color: var(--color-gold); }
+.graph-controls .clickable-icon { color: var(--text-muted); }
+.graph-controls .clickable-icon:hover { color: var(--color-gold); }
+
+
+/* ======================================================================
+   Teyvautica 1.8.0 — note content refinement
+   Extends the existing archival styling without changing the palette,
+   heading ornaments, regional identities, graph palette, or app chrome.
+   ====================================================================== */
+
+/* Blockquotes: more deliberate editorial hierarchy in reading and editing. */
+.markdown-preview-view blockquote {
+  margin: 1.15em 0;
+  padding: .85em 1.05em;
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background: color-mix(in srgb, var(--background-secondary) 84%, transparent);
+  color: var(--text-normal);
+}
+.markdown-preview-view blockquote > :first-child { margin-top: 0; }
+.markdown-preview-view blockquote > :last-child { margin-bottom: 0; }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  border-left: 2px solid color-mix(in srgb, var(--color-gold) 76%, transparent);
+  background: color-mix(in srgb, var(--background-secondary) 62%, transparent);
+}
+
+/* Inline code: consistent token treatment in preview and the CM6 editor. */
+.markdown-preview-view code:not(pre code),
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  padding: .12em .36em;
+  border: 1px solid color-mix(in srgb, var(--color-gold) 22%, var(--background-modifier-border));
+  border-radius: 5px;
+  background: var(--code-background);
+  color: var(--code-normal);
+  font-size: .9em;
+}
+
+/* Fenced code: quiet framed panel; preserve syntax-highlighted token colors. */
+.markdown-preview-view pre {
+  margin: 1.15em 0;
+  padding: .95em 1em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--background-secondary) 82%, var(--background-primary));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-gold) 10%, transparent);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.markdown-preview-view pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-size: .88em;
+  line-height: 1.62;
+  white-space: pre;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  background: color-mix(in srgb, var(--background-secondary) 72%, transparent);
+  font-size: .9em;
+  line-height: 1.6;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  background: color-mix(in srgb, var(--background-secondary) 86%, transparent);
+}
+
+/* Tables: retain the existing palette while allowing wide tables to scroll. */
+.markdown-preview-view .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--ta-table-corner-radius, var(--radius-m));
+  -webkit-overflow-scrolling: touch;
+}
+.markdown-preview-view table {
+  min-width: 100%;
+  margin: .9em 0;
+}
+.markdown-preview-view th {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 38%, var(--background-modifier-border));
+}
+.markdown-preview-view td { vertical-align: top; }
+
+/* Embeds and transclusions: visually separate nested notes without heavy cards. */
+.markdown-preview-view .markdown-embed,
+.markdown-preview-view .file-embed,
+.markdown-preview-view .internal-embed:not(.image-embed) {
+  margin: 1.1em 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--background-secondary) 58%, transparent);
+}
+.markdown-preview-view .markdown-embed .markdown-embed-content,
+.markdown-preview-view .internal-embed:not(.image-embed) .markdown-embed-content {
+  padding: .7em .85em;
+}
+.markdown-preview-view .markdown-embed-title {
+  color: var(--text-accent);
+  font-family: var(--font-interface-theme);
+  font-weight: 650;
+}
+.markdown-preview-view .markdown-embed-link {
+  color: var(--text-muted);
+}
+
+/* Properties/frontmatter: clearer key-value distinction with restrained chrome. */
+.metadata-container {
+  margin-bottom: 1.25em;
+  padding: .35em 0 .85em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.metadata-property {
+  min-height: 30px;
+  padding: 2px 5px;
+  border-radius: 7px;
+}
+.metadata-property:hover {
+  background: color-mix(in srgb, var(--color-gold) 6%, transparent);
+}
+.metadata-property-key {
+  color: var(--text-muted);
+  font-family: var(--font-interface-theme);
+  font-size: .88em;
+  font-weight: 600;
+}
+.metadata-property-value {
+  color: var(--text-normal);
+}
+.metadata-property-value .multi-select-pill,
+.metadata-property-value .metadata-input-longtext {
+  border-radius: 6px;
+}
+.metadata-container .metadata-add-button {
+  color: var(--text-muted);
+}
+.metadata-container .metadata-add-button:hover {
+  color: var(--color-gold);
+}
+
+/* Properties alignment: vertically center text within colored property-value pills.
+   Keep the native Tags row untouched as the alignment reference. */
+.metadata-property:not([data-property-key="tags"]) .metadata-property-value .multi-select-pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+/* Keep nested content margins predictable on narrow phone screens. */
+@media (max-width: 600px) {
+  .markdown-preview-view pre { padding: .8em .85em; }
+  .markdown-preview-view blockquote { padding: .7em .85em; }
+  .markdown-preview-view .markdown-embed .markdown-embed-content,
+  .markdown-preview-view .internal-embed:not(.image-embed) .markdown-embed-content { padding: .55em .65em; }
+  .markdown-preview-view table { font-size: .9em; }
+}
+
+
+/* ==========================================================================
+   Teyvautica — table perimeter and Reading View corner ornaments
+   Outer frame applies in Reading + Live Preview.
+   Corner ornaments apply in Reading View only.
+   ========================================================================== */
+
+/* Shared rounded perimeter. Outline thickens the outside edge without
+   changing the internal borders between table cells. */
+.markdown-preview-view .el-table,
+.markdown-reading-view .el-table,
+.markdown-rendered .el-table {
+  position: relative;
+  border-radius: var(--ta-table-corner-radius, var(--radius-m, 10px));
+  outline: var(--ta-table-frame-width, 2px) solid var(--ta-palette-primary, var(--color-gold, #b08a52));
+  outline-offset: -2px;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget > .table-wrapper {
+  border-radius: var(--ta-table-corner-radius, var(--radius-m, 10px));
+  outline: var(--ta-table-frame-width, 2px) solid var(--ta-palette-primary, var(--color-gold, #b08a52));
+  outline-offset: -2px;
+}
+
+/* Reading View only: two diagonally opposed geometric corner ornaments.
+   A monochrome SVG mask is tinted by the active palette's gold token. */
+.markdown-preview-view .el-table::before,
+.markdown-preview-view .el-table::after,
+.markdown-reading-view .el-table::before,
+.markdown-reading-view .el-table::after,
+.markdown-rendered .el-table::before,
+.markdown-rendered .el-table::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 3.25rem;
+  height: 3.25rem;
+  background-color: var(--ta-palette-primary, var(--color-gold));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Cg%20fill%3D'none'%20stroke%3D'white'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20stroke-width%3D'3.2'%20d%3D'M3%20112V3H112'%2F%3E%3Cpath%20stroke-width%3D'2'%20d%3D'M14%20112V14H112'%2F%3E%3Cpath%20stroke-width%3D'2.5'%20d%3D'M3%2039H39V75H75V39H112'%2F%3E%3Cpath%20stroke-width%3D'2'%20d%3D'M39%203V39H75V75H39V112'%2F%3E%3Cpath%20stroke-width%3D'2.5'%20d%3D'M3%203H21V21H3Z'%2F%3E%3Cpath%20stroke-width%3D'1.6'%20d%3D'M8%208H16V16H8Z'%2F%3E%3Cpath%20stroke-width%3D'2.4'%20d%3D'M54%203C54%20-17%2083%20-17%2083%202C83%2017%2066%2019%2061%209C58%202%2066%20-4%2072%200'%2F%3E%3Cpath%20stroke-width%3D'1.8'%20d%3D'M39%2075C17%2075%2017%20103%2037%20103C51%20103%2054%2086%2043%2082C35%2079%2030%2087%2035%2092'%2F%3E%3Cpath%20stroke-width%3D'1.8'%20d%3D'M112%20-2L118%203L112%208L106%203Z'%2F%3E%3Ccircle%20cx%3D'3'%20cy%3D'112'%20r%3D'2.7'%20fill%3D'white'%20stroke%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20120%20120'%3E%3Cg%20fill%3D'none'%20stroke%3D'white'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20stroke-width%3D'3.2'%20d%3D'M3%20112V3H112'%2F%3E%3Cpath%20stroke-width%3D'2'%20d%3D'M14%20112V14H112'%2F%3E%3Cpath%20stroke-width%3D'2.5'%20d%3D'M3%2039H39V75H75V39H112'%2F%3E%3Cpath%20stroke-width%3D'2'%20d%3D'M39%203V39H75V75H39V112'%2F%3E%3Cpath%20stroke-width%3D'2.5'%20d%3D'M3%203H21V21H3Z'%2F%3E%3Cpath%20stroke-width%3D'1.6'%20d%3D'M8%208H16V16H8Z'%2F%3E%3Cpath%20stroke-width%3D'2.4'%20d%3D'M54%203C54%20-17%2083%20-17%2083%202C83%2017%2066%2019%2061%209C58%202%2066%20-4%2072%200'%2F%3E%3Cpath%20stroke-width%3D'1.8'%20d%3D'M39%2075C17%2075%2017%20103%2037%20103C51%20103%2054%2086%2043%2082C35%2079%2030%2087%2035%2092'%2F%3E%3Cpath%20stroke-width%3D'1.8'%20d%3D'M112%20-2L118%203L112%208L106%203Z'%2F%3E%3Ccircle%20cx%3D'3'%20cy%3D'112'%20r%3D'2.7'%20fill%3D'white'%20stroke%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  opacity: .96;
+  pointer-events: none;
+}
+
+.markdown-preview-view .el-table::before,
+.markdown-reading-view .el-table::before,
+.markdown-rendered .el-table::before {
+  top: 0;
+  left: 0;
+}
+
+.markdown-preview-view .el-table::after,
+.markdown-reading-view .el-table::after,
+.markdown-rendered .el-table::after {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+/* No pseudo-elements are assigned to CodeMirror table widgets:
+   editing view intentionally remains free of corner ornaments. */
+
+@media (min-width: 601px) {
+  .markdown-preview-view .el-table::before,
+  .markdown-preview-view .el-table::after,
+  .markdown-reading-view .el-table::before,
+  .markdown-reading-view .el-table::after,
+  .markdown-rendered .el-table::before,
+  .markdown-rendered .el-table::after {
+    width: 3.9rem;
+    height: 3.9rem;
+  }
+}
+
+/* Style Settings opt-out for the Reading View table ornaments. */
+body.ta-hide-table-ornaments .markdown-preview-view .el-table::before,
+body.ta-hide-table-ornaments .markdown-preview-view .el-table::after,
+body.ta-hide-table-ornaments .markdown-reading-view .el-table::before,
+body.ta-hide-table-ornaments .markdown-reading-view .el-table::after,
+body.ta-hide-table-ornaments .markdown-rendered .el-table::before,
+body.ta-hide-table-ornaments .markdown-rendered .el-table::after {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Teyvautica 1.9.4 — consolidated multitone palette system
+   Each regional identity has independently art-directed light and dark tokens.
+   Components consume semantic roles through the existing Obsidian variable map.
+   -------------------------------------------------------------------------- */
+body.theme-light {
+  --ta-light-bg-primary: #F0E7D6;
+  --ta-light-bg-primary-alt: #E7DBC5;
+  --ta-light-bg-secondary: #F6EFE2;
+  --ta-light-bg-secondary-alt: #DDD0B8;
+  --ta-light-border: #D7CBB5;
+  --ta-light-border-hover: #AFA084;
+  --ta-light-text: #342F27;
+  --ta-light-text-muted: #675F51;
+  --ta-light-text-faint: #7C7365;
+  --ta-light-text-on-accent: #FFFDF7;
+  --ta-light-accent: #765A32;
+  --ta-light-accent-hover: #684F2C;
+  --ta-light-accent-soft: #E8D9BA;
+  --ta-light-text-accent: #765A32;
+  --ta-light-text-accent-hover: #5F472A;
+  --ta-light-gold: #B18B4D;
+  --ta-light-gold-soft: #E8D9BA;
+  --ta-light-jade: #82977A;
+  --ta-light-jade-deep: #5F7659;
+  --ta-light-blue: #7897A8;
+  --ta-light-blue-deep: #4F7080;
+  --ta-light-h1: #B18B4D;
+  --ta-light-h3: #657D68;
+  --ta-light-h4: #668995;
+  --ta-light-h5: #A8794D;
+  --ta-light-h6: #776D5C;
+  --ta-light-link: #765A32;
+  --ta-light-link-hover: #5F472A;
+  --ta-light-link-external: #B18B4D;
+  --ta-light-code-bg: #EEE7D8;
+  --ta-light-code-text: #65583F;
+  --ta-light-tag-bg: #E9E2D3;
+  --ta-light-tag-text: #526B52;
+  --ta-light-tag-border: #D2C6B0;
+  --ta-light-table-head: #E8E0CF;
+  --ta-light-table-alt: #F0EADD;
+  --ta-light-canvas-dot-pattern: #C9BDA7;
+  --ta-light-hr: #CBBDA5;
+  --ta-light-accent-rgb: 118, 90, 50;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark {
+  --ta-light-bg-primary: #20211E;
+  --ta-light-bg-primary-alt: #292A25;
+  --ta-light-bg-secondary: #30312B;
+  --ta-light-bg-secondary-alt: #191A18;
+  --ta-light-border: #414137;
+  --ta-light-border-hover: #65604F;
+  --ta-light-text: #EAE3D5;
+  --ta-light-text-muted: #BEB5A2;
+  --ta-light-text-faint: #BBB29F;
+  --ta-light-text-on-accent: #211F1A;
+  --ta-light-accent: #C2A36A;
+  --ta-light-accent-hover: #DFC48F;
+  --ta-light-accent-soft: #65573D;
+  --ta-light-text-accent: #D8BB83;
+  --ta-light-text-accent-hover: #E8D7B4;
+  --ta-light-gold: #D1B477;
+  --ta-light-gold-soft: #776543;
+  --ta-light-jade: #A5B995;
+  --ta-light-jade-deep: #78916B;
+  --ta-light-blue: #91B5C2;
+  --ta-light-blue-deep: #B6CFD6;
+  --ta-light-h1: #D1B477;
+  --ta-light-h3: #B4CE9C;
+  --ta-light-h4: #9FC5C7;
+  --ta-light-h5: #D5A96D;
+  --ta-light-h6: #B8AA91;
+  --ta-light-link: #D8BB83;
+  --ta-light-link-hover: #E8D7B4;
+  --ta-light-link-external: #D1B477;
+  --ta-light-code-bg: #30312B;
+  --ta-light-code-text: #E0D0A7;
+  --ta-light-tag-bg: #35392E;
+  --ta-light-tag-text: #C5D9AE;
+  --ta-light-tag-border: #59624A;
+  --ta-light-table-head: #393A2F;
+  --ta-light-table-alt: #292A25;
+  --ta-light-canvas-dot-pattern: #625B4D;
+  --ta-light-hr: #514A38;
+  --ta-light-accent-rgb: 194, 163, 106;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.mondstadt {
+  --ta-light-bg-primary: #E7EFEC;
+  --ta-light-bg-primary-alt: #DCE8E4;
+  --ta-light-bg-secondary: #F0F4EF;
+  --ta-light-bg-secondary-alt: #D2E1DD;
+  --ta-light-border: #C7D8D4;
+  --ta-light-border-hover: #9CB6B2;
+  --ta-light-text: #303B3A;
+  --ta-light-text-muted: #5D6D69;
+  --ta-light-text-faint: #72807D;
+  --ta-light-text-on-accent: #F8FBF8;
+  --ta-light-accent: #496F7D;
+  --ta-light-accent-hover: #40626E;
+  --ta-light-accent-soft: #D4E4E5;
+  --ta-light-text-accent: #496F7D;
+  --ta-light-text-accent-hover: #365966;
+  --ta-light-gold: #B99A62;
+  --ta-light-gold-soft: #E8D9B8;
+  --ta-light-jade: #88A18A;
+  --ta-light-jade-deep: #607C65;
+  --ta-light-blue: #6F96A8;
+  --ta-light-blue-deep: #496F82;
+  --ta-light-h1: #B99A62;
+  --ta-light-h3: #66866B;
+  --ta-light-h4: #648C9A;
+  --ta-light-h5: #A17B58;
+  --ta-light-h6: #6D776F;
+  --ta-light-link: #496F7D;
+  --ta-light-link-hover: #365966;
+  --ta-light-link-external: #B99A62;
+  --ta-light-code-bg: #E5EEEB;
+  --ta-light-code-text: #4D6870;
+  --ta-light-tag-bg: #E2ECEA;
+  --ta-light-tag-text: #4C756A;
+  --ta-light-tag-border: #C4D8D5;
+  --ta-light-table-head: #E1EBE8;
+  --ta-light-table-alt: #EAF1EF;
+  --ta-light-canvas-dot-pattern: #B7CBC8;
+  --ta-light-hr: #C4D8D5;
+  --ta-light-accent-rgb: 73, 111, 125;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.mondstadt {
+  --ta-light-bg-primary: #1B282C;
+  --ta-light-bg-primary-alt: #223239;
+  --ta-light-bg-secondary: #293D43;
+  --ta-light-bg-secondary-alt: #172328;
+  --ta-light-border: #3B535A;
+  --ta-light-border-hover: #607A80;
+  --ta-light-text: #E2ECEB;
+  --ta-light-text-muted: #B4C7C8;
+  --ta-light-text-faint: #B1C5C6;
+  --ta-light-text-on-accent: #18262A;
+  --ta-light-accent: #91B8C9;
+  --ta-light-accent-hover: #B6D0DA;
+  --ta-light-accent-soft: #405A64;
+  --ta-light-text-accent: #A8C9D5;
+  --ta-light-text-accent-hover: #C7DCE3;
+  --ta-light-gold: #D0B477;
+  --ta-light-gold-soft: #6B5A3D;
+  --ta-light-jade: #A7BE99;
+  --ta-light-jade-deep: #79956D;
+  --ta-light-blue: #91B8C9;
+  --ta-light-blue-deep: #B6D0DA;
+  --ta-light-h1: #D0B477;
+  --ta-light-h3: #B4CE9C;
+  --ta-light-h4: #9FC5C7;
+  --ta-light-h5: #D5A96D;
+  --ta-light-h6: #B8AA91;
+  --ta-light-link: #A8C9D5;
+  --ta-light-link-hover: #C7DCE3;
+  --ta-light-link-external: #D0B477;
+  --ta-light-code-bg: #293D43;
+  --ta-light-code-text: #D2E0E2;
+  --ta-light-tag-bg: #29383D;
+  --ta-light-tag-text: #B4CE9C;
+  --ta-light-tag-border: #4B626A;
+  --ta-light-table-head: #303D41;
+  --ta-light-table-alt: #25363B;
+  --ta-light-canvas-dot-pattern: #3B5158;
+  --ta-light-hr: #405A64;
+  --ta-light-accent-rgb: 145, 184, 201;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.liyue {
+  --ta-light-bg-primary: #F0E5D0;
+  --ta-light-bg-primary-alt: #E7D8BC;
+  --ta-light-bg-secondary: #F6EEDD;
+  --ta-light-bg-secondary-alt: #DCC9A5;
+  --ta-light-border: #D8C7A5;
+  --ta-light-border-hover: #B9A27A;
+  --ta-light-text: #3D352A;
+  --ta-light-text-muted: #6D604D;
+  --ta-light-text-faint: #817461;
+  --ta-light-text-on-accent: #FFF9E9;
+  --ta-light-accent: #805A27;
+  --ta-light-accent-hover: #714F22;
+  --ta-light-accent-soft: #E8D5AE;
+  --ta-light-text-accent: #805A27;
+  --ta-light-text-accent-hover: #65451F;
+  --ta-light-gold: #B58A43;
+  --ta-light-gold-soft: #EAD9B4;
+  --ta-light-jade: #87936C;
+  --ta-light-jade-deep: #63744E;
+  --ta-light-blue: #7896A0;
+  --ta-light-blue-deep: #526F78;
+  --ta-light-h1: #B58A43;
+  --ta-light-h3: #718064;
+  --ta-light-h4: #718B91;
+  --ta-light-h5: #A87949;
+  --ta-light-h6: #7C6B58;
+  --ta-light-link: #805A27;
+  --ta-light-link-hover: #65451F;
+  --ta-light-link-external: #B58A43;
+  --ta-light-code-bg: #EEE4D1;
+  --ta-light-code-text: #6C5737;
+  --ta-light-tag-bg: #EAE3D3;
+  --ta-light-tag-text: #65744E;
+  --ta-light-tag-border: #D5C9AE;
+  --ta-light-table-head: #E9DFC9;
+  --ta-light-table-alt: #F1E8D8;
+  --ta-light-canvas-dot-pattern: #C8B895;
+  --ta-light-hr: #C9B894;
+  --ta-light-accent-rgb: 128, 90, 39;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.liyue {
+  --ta-light-bg-primary: #29251F;
+  --ta-light-bg-primary-alt: #332D24;
+  --ta-light-bg-secondary: #3D352A;
+  --ta-light-bg-secondary-alt: #211E19;
+  --ta-light-border: #504536;
+  --ta-light-border-hover: #76664D;
+  --ta-light-text: #EEE3D0;
+  --ta-light-text-muted: #C7B79D;
+  --ta-light-text-faint: #C4B49A;
+  --ta-light-text-on-accent: #261F17;
+  --ta-light-accent: #D0AD70;
+  --ta-light-accent-hover: #E2C995;
+  --ta-light-accent-soft: #62543B;
+  --ta-light-text-accent: #E0C48D;
+  --ta-light-text-accent-hover: #F0DDB8;
+  --ta-light-gold: #E0BD7D;
+  --ta-light-gold-soft: #75613C;
+  --ta-light-jade: #B6C39A;
+  --ta-light-jade-deep: #82956B;
+  --ta-light-blue: #A4C2C4;
+  --ta-light-blue-deep: #C3D6D4;
+  --ta-light-h1: #E0BD7D;
+  --ta-light-h3: #B9C39A;
+  --ta-light-h4: #A4C2C4;
+  --ta-light-h5: #D4A66E;
+  --ta-light-h6: #C2AD91;
+  --ta-light-link: #E0C48D;
+  --ta-light-link-hover: #F0DDB8;
+  --ta-light-link-external: #E0BD7D;
+  --ta-light-code-bg: #3D352A;
+  --ta-light-code-text: #E3D1A8;
+  --ta-light-tag-bg: #3A352B;
+  --ta-light-tag-text: #C6D0A7;
+  --ta-light-tag-border: #665A42;
+  --ta-light-table-head: #453D30;
+  --ta-light-table-alt: #332D24;
+  --ta-light-canvas-dot-pattern: #665A43;
+  --ta-light-hr: #5B503D;
+  --ta-light-accent-rgb: 208, 173, 112;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.inazuma {
+  --ta-light-bg-primary: #EDE6F1;
+  --ta-light-bg-primary-alt: #E2D8EA;
+  --ta-light-bg-secondary: #F4EFF6;
+  --ta-light-bg-secondary-alt: #D8C9E3;
+  --ta-light-border: #D4C3D2;
+  --ta-light-border-hover: #B49CAF;
+  --ta-light-text: #3D303D;
+  --ta-light-text-muted: #705D70;
+  --ta-light-text-faint: #837283;
+  --ta-light-text-on-accent: #FFF8FC;
+  --ta-light-accent: #6F527A;
+  --ta-light-accent-hover: #62486B;
+  --ta-light-accent-soft: #E5D6E8;
+  --ta-light-text-accent: #6F527A;
+  --ta-light-text-accent-hover: #573D63;
+  --ta-light-gold: #B18B68;
+  --ta-light-gold-soft: #E9D9C8;
+  --ta-light-jade: #8D9A91;
+  --ta-light-jade-deep: #69796F;
+  --ta-light-blue: #899CB0;
+  --ta-light-blue-deep: #657B91;
+  --ta-light-h1: #B18B68;
+  --ta-light-h3: #7B7E91;
+  --ta-light-h4: #7B91A4;
+  --ta-light-h5: #A87585;
+  --ta-light-h6: #776878;
+  --ta-light-link: #6F527A;
+  --ta-light-link-hover: #573D63;
+  --ta-light-link-external: #B18B68;
+  --ta-light-code-bg: #EAE1E8;
+  --ta-light-code-text: #6B526D;
+  --ta-light-tag-bg: #EEE5ED;
+  --ta-light-tag-text: #80617E;
+  --ta-light-tag-border: #D8C8D8;
+  --ta-light-table-head: #E8DFE8;
+  --ta-light-table-alt: #F0E9EF;
+  --ta-light-canvas-dot-pattern: #C9B8C8;
+  --ta-light-hr: #C9B8C8;
+  --ta-light-accent-rgb: 111, 82, 122;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.inazuma {
+  --ta-light-bg-primary: #29232C;
+  --ta-light-bg-primary-alt: #342B38;
+  --ta-light-bg-secondary: #403444;
+  --ta-light-bg-secondary-alt: #211D25;
+  --ta-light-border: #514353;
+  --ta-light-border-hover: #79677D;
+  --ta-light-text: #EEE5EF;
+  --ta-light-text-muted: #C8B9CB;
+  --ta-light-text-faint: #C6B6C9;
+  --ta-light-text-on-accent: #241D29;
+  --ta-light-accent: #B49BCE;
+  --ta-light-accent-hover: #D0BEE1;
+  --ta-light-accent-soft: #574866;
+  --ta-light-text-accent: #C9B3D9;
+  --ta-light-text-accent-hover: #E1D2E9;
+  --ta-light-gold: #D2B18A;
+  --ta-light-gold-soft: #715B48;
+  --ta-light-jade: #B4C1B8;
+  --ta-light-jade-deep: #82978C;
+  --ta-light-blue: #A6C0D3;
+  --ta-light-blue-deep: #C6D7E3;
+  --ta-light-h1: #D2B18A;
+  --ta-light-h3: #B7B4D0;
+  --ta-light-h4: #A6C0D3;
+  --ta-light-h5: #D7A5B5;
+  --ta-light-h6: #C5B1C5;
+  --ta-light-link: #C9B3D9;
+  --ta-light-link-hover: #E1D2E9;
+  --ta-light-link-external: #D2B18A;
+  --ta-light-code-bg: #403444;
+  --ta-light-code-text: #E1D2E4;
+  --ta-light-tag-bg: #3D3242;
+  --ta-light-tag-text: #D0B8D8;
+  --ta-light-tag-border: #65536C;
+  --ta-light-table-head: #473B4A;
+  --ta-light-table-alt: #342B38;
+  --ta-light-canvas-dot-pattern: #65546A;
+  --ta-light-hr: #5A4A60;
+  --ta-light-accent-rgb: 180, 155, 206;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.sumeru {
+  --ta-light-bg-primary: #E8EEDC;
+  --ta-light-bg-primary-alt: #DDE7CE;
+  --ta-light-bg-secondary: #F1F4E8;
+  --ta-light-bg-secondary-alt: #D1DFC0;
+  --ta-light-border: #C9D4B6;
+  --ta-light-border-hover: #A5B28A;
+  --ta-light-text: #33392D;
+  --ta-light-text-muted: #626B52;
+  --ta-light-text-faint: #767F67;
+  --ta-light-text-on-accent: #FBFCEB;
+  --ta-light-accent: #526A38;
+  --ta-light-accent-hover: #485D31;
+  --ta-light-accent-soft: #DCE5C8;
+  --ta-light-text-accent: #526A38;
+  --ta-light-text-accent-hover: #3F542C;
+  --ta-light-gold: #B28A4D;
+  --ta-light-gold-soft: #E5D8B7;
+  --ta-light-jade: #829B60;
+  --ta-light-jade-deep: #5B7442;
+  --ta-light-blue: #6E9B9A;
+  --ta-light-blue-deep: #4E7775;
+  --ta-light-h1: #B28A4D;
+  --ta-light-h3: #6F8958;
+  --ta-light-h4: #5E8C87;
+  --ta-light-h5: #A17B4D;
+  --ta-light-h6: #77735D;
+  --ta-light-link: #526A38;
+  --ta-light-link-hover: #3F542C;
+  --ta-light-link-external: #B28A4D;
+  --ta-light-code-bg: #E6EBD9;
+  --ta-light-code-text: #596847;
+  --ta-light-tag-bg: #E5EBD9;
+  --ta-light-tag-text: #5C7545;
+  --ta-light-tag-border: #C9D6B7;
+  --ta-light-table-head: #E1E8D5;
+  --ta-light-table-alt: #EBF0E2;
+  --ta-light-canvas-dot-pattern: #B9C8A4;
+  --ta-light-hr: #C1CDAE;
+  --ta-light-accent-rgb: 82, 106, 56;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.sumeru {
+  --ta-light-bg-primary: #202820;
+  --ta-light-bg-primary-alt: #293329;
+  --ta-light-bg-secondary: #323E31;
+  --ta-light-bg-secondary-alt: #192119;
+  --ta-light-border: #414F3D;
+  --ta-light-border-hover: #657657;
+  --ta-light-text: #E4EBD9;
+  --ta-light-text-muted: #B9C8A8;
+  --ta-light-text-faint: #B6C5A6;
+  --ta-light-text-on-accent: #20291F;
+  --ta-light-accent: #A7BD8B;
+  --ta-light-accent-hover: #C4D5B1;
+  --ta-light-accent-soft: #46583D;
+  --ta-light-text-accent: #BED09E;
+  --ta-light-text-accent-hover: #D8E4C7;
+  --ta-light-gold: #D5B477;
+  --ta-light-gold-soft: #6F6241;
+  --ta-light-jade: #B9C99D;
+  --ta-light-jade-deep: #879C70;
+  --ta-light-blue: #A5C7BE;
+  --ta-light-blue-deep: #C6DCD3;
+  --ta-light-h1: #D5B477;
+  --ta-light-h3: #C4D5A7;
+  --ta-light-h4: #A5C7BE;
+  --ta-light-h5: #D7B17A;
+  --ta-light-h6: #C3B89B;
+  --ta-light-link: #BED09E;
+  --ta-light-link-hover: #D8E4C7;
+  --ta-light-link-external: #D5B477;
+  --ta-light-code-bg: #323E31;
+  --ta-light-code-text: #D6E1C5;
+  --ta-light-tag-bg: #303A2D;
+  --ta-light-tag-text: #C5D8A9;
+  --ta-light-tag-border: #53634A;
+  --ta-light-table-head: #384332;
+  --ta-light-table-alt: #293329;
+  --ta-light-canvas-dot-pattern: #56654A;
+  --ta-light-hr: #4B5942;
+  --ta-light-accent-rgb: 167, 189, 139;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.fontaine {
+  --ta-light-bg-primary: #E3EDF0;
+  --ta-light-bg-primary-alt: #D7E5E9;
+  --ta-light-bg-secondary: #EEF4F5;
+  --ta-light-bg-secondary-alt: #C9DCE2;
+  --ta-light-border: #C4D5D8;
+  --ta-light-border-hover: #9BB4BA;
+  --ta-light-text: #303A3E;
+  --ta-light-text-muted: #5B6B70;
+  --ta-light-text-faint: #6F7E83;
+  --ta-light-text-on-accent: #F8FCFC;
+  --ta-light-accent: #416B7C;
+  --ta-light-accent-hover: #395E6D;
+  --ta-light-accent-soft: #D1E3E8;
+  --ta-light-text-accent: #416B7C;
+  --ta-light-text-accent-hover: #315565;
+  --ta-light-gold: #B89B69;
+  --ta-light-gold-soft: #E8DDC7;
+  --ta-light-jade: #7F9F91;
+  --ta-light-jade-deep: #5C7D70;
+  --ta-light-blue: #6F9CAD;
+  --ta-light-blue-deep: #496F80;
+  --ta-light-h1: #B89B69;
+  --ta-light-h3: #668A83;
+  --ta-light-h4: #5D899A;
+  --ta-light-h5: #A17C68;
+  --ta-light-h6: #6F7D7D;
+  --ta-light-link: #416B7C;
+  --ta-light-link-hover: #315565;
+  --ta-light-link-external: #B89B69;
+  --ta-light-code-bg: #E3ECEC;
+  --ta-light-code-text: #4D6872;
+  --ta-light-tag-bg: #E0EBEC;
+  --ta-light-tag-text: #4E7774;
+  --ta-light-tag-border: #C2D7DA;
+  --ta-light-table-head: #DFE9E9;
+  --ta-light-table-alt: #EAF1F1;
+  --ta-light-canvas-dot-pattern: #B8CED0;
+  --ta-light-hr: #BDD0D3;
+  --ta-light-accent-rgb: 65, 107, 124;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.fontaine {
+  --ta-light-bg-primary: #1D292F;
+  --ta-light-bg-primary-alt: #24343B;
+  --ta-light-bg-secondary: #2D4148;
+  --ta-light-bg-secondary-alt: #182329;
+  --ta-light-border: #3B535B;
+  --ta-light-border-hover: #607A80;
+  --ta-light-text: #E2ECEE;
+  --ta-light-text-muted: #B5C9CC;
+  --ta-light-text-faint: #B2C7CA;
+  --ta-light-text-on-accent: #19262B;
+  --ta-light-accent: #91B7CA;
+  --ta-light-accent-hover: #BAD3DF;
+  --ta-light-accent-soft: #405C69;
+  --ta-light-text-accent: #A9C9D7;
+  --ta-light-text-accent-hover: #D0E1E7;
+  --ta-light-gold: #D6C093;
+  --ta-light-gold-soft: #6B6048;
+  --ta-light-jade: #A6C8B9;
+  --ta-light-jade-deep: #76978A;
+  --ta-light-blue: #A4CEDB;
+  --ta-light-blue-deep: #C9E0E5;
+  --ta-light-h1: #D6C093;
+  --ta-light-h3: #A6C8B9;
+  --ta-light-h4: #A4CEDB;
+  --ta-light-h5: #D9B49B;
+  --ta-light-h6: #B8C5C4;
+  --ta-light-link: #A9C9D7;
+  --ta-light-link-hover: #D0E1E7;
+  --ta-light-link-external: #D6C093;
+  --ta-light-code-bg: #2D4148;
+  --ta-light-code-text: #D4E3E5;
+  --ta-light-tag-bg: #293B41;
+  --ta-light-tag-text: #B2D2D1;
+  --ta-light-tag-border: #49636A;
+  --ta-light-table-head: #34474D;
+  --ta-light-table-alt: #24343B;
+  --ta-light-canvas-dot-pattern: #49636A;
+  --ta-light-hr: #43575E;
+  --ta-light-accent-rgb: 145, 183, 202;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.natlan {
+  --ta-light-bg-primary: #F1E4D9;
+  --ta-light-bg-primary-alt: #E8D5C5;
+  --ta-light-bg-secondary: #F6EEE6;
+  --ta-light-bg-secondary-alt: #DDC3AE;
+  --ta-light-border: #DCC0AA;
+  --ta-light-border-hover: #BE967D;
+  --ta-light-text: #403129;
+  --ta-light-text-muted: #725849;
+  --ta-light-text-faint: #856D5F;
+  --ta-light-text-on-accent: #FFF8F0;
+  --ta-light-accent: #80432F;
+  --ta-light-accent-hover: #713B29;
+  --ta-light-accent-soft: #EBD3C2;
+  --ta-light-text-accent: #80432F;
+  --ta-light-text-accent-hover: #663322;
+  --ta-light-gold: #B58A50;
+  --ta-light-gold-soft: #E9D4B1;
+  --ta-light-jade: #87906C;
+  --ta-light-jade-deep: #66734F;
+  --ta-light-blue: #B47B60;
+  --ta-light-blue-deep: #89543F;
+  --ta-light-h1: #B58A50;
+  --ta-light-h3: #7C7959;
+  --ta-light-h4: #9A7868;
+  --ta-light-h5: #A85F3F;
+  --ta-light-h6: #76645A;
+  --ta-light-link: #80432F;
+  --ta-light-link-hover: #663322;
+  --ta-light-link-external: #B58A50;
+  --ta-light-code-bg: #EFE1D5;
+  --ta-light-code-text: #704C3A;
+  --ta-light-tag-bg: #F0E0D3;
+  --ta-light-tag-text: #8A5138;
+  --ta-light-tag-border: #DCC1AE;
+  --ta-light-table-head: #EAD8CA;
+  --ta-light-table-alt: #F2E7DC;
+  --ta-light-canvas-dot-pattern: #C9A48B;
+  --ta-light-hr: #C9A48B;
+  --ta-light-accent-rgb: 128, 67, 47;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.natlan {
+  --ta-light-bg-primary: #2D2421;
+  --ta-light-bg-primary-alt: #382B26;
+  --ta-light-bg-secondary: #45332B;
+  --ta-light-bg-secondary-alt: #241C1A;
+  --ta-light-border: #594237;
+  --ta-light-border-hover: #805F4D;
+  --ta-light-text: #F0E3D8;
+  --ta-light-text-muted: #CBB5A5;
+  --ta-light-text-faint: #C9B2A3;
+  --ta-light-text-on-accent: #281D19;
+  --ta-light-accent: #D99770;
+  --ta-light-accent-hover: #EDB796;
+  --ta-light-accent-soft: #67483A;
+  --ta-light-text-accent: #E5A984;
+  --ta-light-text-accent-hover: #F0C8AE;
+  --ta-light-gold: #E5B77F;
+  --ta-light-gold-soft: #76583E;
+  --ta-light-jade: #B7C39B;
+  --ta-light-jade-deep: #84936D;
+  --ta-light-blue: #D6A58F;
+  --ta-light-blue-deep: #E7C0AD;
+  --ta-light-h1: #E5B77F;
+  --ta-light-h3: #C5C49A;
+  --ta-light-h4: #D6A58F;
+  --ta-light-h5: #E5A17E;
+  --ta-light-h6: #C8B2A1;
+  --ta-light-link: #E5A984;
+  --ta-light-link-hover: #F0C8AE;
+  --ta-light-link-external: #E5B77F;
+  --ta-light-code-bg: #45332B;
+  --ta-light-code-text: #E9CDB9;
+  --ta-light-tag-bg: #40302A;
+  --ta-light-tag-text: #E3B195;
+  --ta-light-tag-border: #6B4B3D;
+  --ta-light-table-head: #4B3930;
+  --ta-light-table-alt: #382B26;
+  --ta-light-canvas-dot-pattern: #735442;
+  --ta-light-hr: #65463A;
+  --ta-light-accent-rgb: 217, 151, 112;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-light.snezhnaya {
+  --ta-light-bg-primary: #E5EBF0;
+  --ta-light-bg-primary-alt: #D8E2EA;
+  --ta-light-bg-secondary: #F0F4F7;
+  --ta-light-bg-secondary-alt: #C9D7E2;
+  --ta-light-border: #C4D0DA;
+  --ta-light-border-hover: #9BAAB9;
+  --ta-light-text: #303944;
+  --ta-light-text-muted: #5D6A78;
+  --ta-light-text-faint: #717D8A;
+  --ta-light-text-on-accent: #F8FBFF;
+  --ta-light-accent: #4C657C;
+  --ta-light-accent-hover: #43596D;
+  --ta-light-accent-soft: #D7E2EA;
+  --ta-light-text-accent: #4C657C;
+  --ta-light-text-accent-hover: #374E64;
+  --ta-light-gold: #B59A78;
+  --ta-light-gold-soft: #E7DCCB;
+  --ta-light-jade: #829A9C;
+  --ta-light-jade-deep: #627B7D;
+  --ta-light-blue: #7899AE;
+  --ta-light-blue-deep: #526F83;
+  --ta-light-h1: #B59A78;
+  --ta-light-h3: #71899A;
+  --ta-light-h4: #638A9B;
+  --ta-light-h5: #A17B86;
+  --ta-light-h6: #707D8A;
+  --ta-light-link: #4C657C;
+  --ta-light-link-hover: #374E64;
+  --ta-light-link-external: #B59A78;
+  --ta-light-code-bg: #E3E9ED;
+  --ta-light-code-text: #526779;
+  --ta-light-tag-bg: #E2E9EF;
+  --ta-light-tag-text: #596F86;
+  --ta-light-tag-border: #C5D3DE;
+  --ta-light-table-head: #DFE7ED;
+  --ta-light-table-alt: #EAF0F4;
+  --ta-light-canvas-dot-pattern: #B7C5D0;
+  --ta-light-hr: #C2CFD8;
+  --ta-light-accent-rgb: 76, 101, 124;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+body.theme-dark.snezhnaya {
+  --ta-light-bg-primary: #202A32;
+  --ta-light-bg-primary-alt: #28343E;
+  --ta-light-bg-secondary: #32414C;
+  --ta-light-bg-secondary-alt: #1A2229;
+  --ta-light-border: #414F5C;
+  --ta-light-border-hover: #687988;
+  --ta-light-text: #E4ECF1;
+  --ta-light-text-muted: #B9C8D2;
+  --ta-light-text-faint: #B6C5D0;
+  --ta-light-text-on-accent: #1B252D;
+  --ta-light-accent: #A8C1CE;
+  --ta-light-accent-hover: #D0DFE5;
+  --ta-light-accent-soft: #465B66;
+  --ta-light-text-accent: #BDD3DD;
+  --ta-light-text-accent-hover: #DCE8EC;
+  --ta-light-gold: #D4B58B;
+  --ta-light-gold-soft: #6C5945;
+  --ta-light-jade: #B0C5C3;
+  --ta-light-jade-deep: #829B98;
+  --ta-light-blue: #A4C7D5;
+  --ta-light-blue-deep: #C9DFE5;
+  --ta-light-h1: #D4B58B;
+  --ta-light-h3: #A9C0C9;
+  --ta-light-h4: #A4C7D5;
+  --ta-light-h5: #D0A5B2;
+  --ta-light-h6: #B8C4CC;
+  --ta-light-link: #BDD3DD;
+  --ta-light-link-hover: #DCE8EC;
+  --ta-light-link-external: #D4B58B;
+  --ta-light-code-bg: #32414C;
+  --ta-light-code-text: #D7E3E8;
+  --ta-light-tag-bg: #2D3B45;
+  --ta-light-tag-text: #C0D5DE;
+  --ta-light-tag-border: #4D626D;
+  --ta-light-table-head: #394752;
+  --ta-light-table-alt: #28343E;
+  --ta-light-canvas-dot-pattern: #536977;
+  --ta-light-hr: #465B66;
+  --ta-light-accent-rgb: 168, 193, 206;
+  --ta-palette-primary: var(--ta-light-accent);
+}
+
+/* Shared semantic roles: consistent surfaces and accents across native Obsidian UI. */
+body.theme-light, body.theme-dark {
+  --ta-surface-base: var(--ta-light-bg-primary);
+  --ta-surface-panel: var(--ta-light-bg-secondary);
+  --ta-surface-raised: var(--ta-light-bg-primary-alt);
+  --ta-surface-recessed: var(--ta-light-bg-secondary-alt);
+  --ta-accent-primary: var(--ta-light-accent);
+  --ta-accent-secondary: var(--ta-light-jade);
+  --ta-accent-tertiary: var(--ta-light-blue);
+  --ta-ornament-color: var(--ta-palette-primary);
+  --ta-panel-gradient: linear-gradient(145deg, var(--ta-light-bg-primary-alt), var(--ta-light-bg-secondary));
+}
+
+/* Teyvautica 1.9.6 focused right-sidebar correction.
+   Based on the uploaded 1.9.5 stylesheet. These rules color only the
+   sidebar's structural surfaces and leave Obsidian's native geometry intact. */
+.theme-light .mod-right-split,
+.theme-dark .mod-right-split,
+.theme-light .mod-right-split .workspace-tabs,
+.theme-dark .mod-right-split .workspace-tabs,
+.theme-light .mod-right-split .workspace-tab-container,
+.theme-dark .mod-right-split .workspace-tab-container,
+.theme-light .mod-right-split .workspace-leaf,
+.theme-dark .mod-right-split .workspace-leaf,
+.theme-light .mod-right-split .workspace-leaf-content,
+.theme-dark .mod-right-split .workspace-leaf-content,
+.theme-light .mod-right-split .view-header,
+.theme-dark .mod-right-split .view-header,
+.theme-light .mod-right-split .view-content,
+.theme-dark .mod-right-split .view-content,
+.theme-light .mod-right-split .workspace-tab-header-container,
+.theme-dark .mod-right-split .workspace-tab-header-container,
+.theme-light .mod-right-split .workspace-tab-header-container-inner,
+.theme-dark .mod-right-split .workspace-tab-header-container-inner {
+  background-color: var(--background-secondary);
+}
+
+/* Active right-sidebar controls get only a quiet background highlight.
+   No strip, border, shadow, pseudo-element, radius, or geometry override. */
+.theme-light .mod-right-split .workspace-tab-header.is-active,
+.theme-dark .mod-right-split .workspace-tab-header.is-active,
+.theme-light .mod-right-split .view-actions .clickable-icon.is-active,
+.theme-dark .mod-right-split .view-actions .clickable-icon.is-active,
+.theme-light .mod-right-split .view-actions .clickable-icon[aria-pressed="true"],
+.theme-dark .mod-right-split .view-actions .clickable-icon[aria-pressed="true"],
+.theme-light .workspace-drawer-tab-options .clickable-icon.is-active,
+.theme-dark .workspace-drawer-tab-options .clickable-icon.is-active,
+.theme-light .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"],
+.theme-dark .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"] {
+  background-color: var(--interactive-hover);
+  box-shadow: none;
+}
+
+/* Teyvautica 1.9.6 transparent surface layer.
+   Independent implementation inspired by Transparent's transparent workspace
+   and translucent panel approach; no Transparent CSS is copied. */
+.theme-light,
+.theme-dark {
+  --ta-transparent-base: var(--background-primary);
+  --ta-transparent-surface: color-mix(in srgb, var(--background-primary) 74%, transparent);
+  --ta-transparent-panel: color-mix(in srgb, var(--background-secondary) 66%, transparent);
+  --ta-transparent-active: color-mix(in srgb, var(--interactive-hover) 78%, transparent);
+}
+
+/* Put the palette behind the application, then let workspace and note layers
+   reveal it through translucent surfaces like Transparent does. */
+body .app-container {
+  background-color: var(--ta-transparent-base);
+}
+body.theme-light .workspace,
+body.theme-dark .workspace,
+body.theme-light .workspace-split,
+body.theme-dark .workspace-split,
+body.theme-light .workspace-leaf,
+body.theme-dark .workspace-leaf,
+body.theme-light .workspace-leaf-content,
+body.theme-dark .workspace-leaf-content,
+body.theme-light .view-content,
+body.theme-dark .view-content,
+body.theme-light .markdown-reading-view,
+body.theme-dark .markdown-reading-view,
+body.theme-light .markdown-source-view,
+body.theme-dark .markdown-source-view {
+  background-color: transparent;
+}
+
+/* Notes and both desktop sidebars share the same translucent color family. */
+body.theme-light .markdown-preview-view,
+body.theme-dark .markdown-preview-view,
+body.theme-light .markdown-source-view.mod-cm6 .cm-scroller,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
+body.theme-light .mod-left-split,
+body.theme-dark .mod-left-split,
+body.theme-light .mod-right-split,
+body.theme-dark .mod-right-split,
+body.theme-light .mod-left-split .workspace-tabs,
+body.theme-dark .mod-left-split .workspace-tabs,
+body.theme-light .mod-right-split .workspace-tabs,
+body.theme-dark .mod-right-split .workspace-tabs,
+body.theme-light .mod-left-split .workspace-tab-container,
+body.theme-dark .mod-left-split .workspace-tab-container,
+body.theme-light .mod-right-split .workspace-tab-container,
+body.theme-dark .mod-right-split .workspace-tab-container,
+body.theme-light .mod-left-split .workspace-leaf-content,
+body.theme-dark .mod-left-split .workspace-leaf-content,
+body.theme-light .mod-right-split .workspace-leaf-content,
+body.theme-dark .mod-right-split .workspace-leaf-content,
+body.theme-light .mod-left-split .view-content,
+body.theme-dark .mod-left-split .view-content,
+body.theme-light .mod-right-split .view-content,
+body.theme-dark .mod-right-split .view-content {
+  background-color: var(--ta-transparent-surface);
+}
+
+/* Headers remain translucent panels, without changing their native borders,
+   radii, padding, or tab geometry. */
+body.theme-light .workspace-tab-header-container,
+body.theme-dark .workspace-tab-header-container,
+body.theme-light .view-header,
+body.theme-dark .view-header,
+body.theme-light .workspace-ribbon,
+body.theme-dark .workspace-ribbon,
+body.theme-light .side-dock,
+body.theme-dark .side-dock,
+body.theme-light .workspace-drawer,
+body.theme-dark .workspace-drawer,
+body.theme-light .workspace-drawer-inner,
+body.theme-dark .workspace-drawer-inner,
+body.theme-light .workspace-drawer-tab-container,
+body.theme-dark .workspace-drawer-tab-container {
+  background-color: var(--ta-transparent-panel);
+}
+
+/* Mobile uses the same note/sidebar surface family, with no added indicators
+   and no expensive backdrop blur on continuously repainted containers. */
+body.is-mobile.theme-light .workspace,
+body.is-mobile.theme-dark .workspace,
+body.is-mobile.theme-light .workspace-split,
+body.is-mobile.theme-dark .workspace-split,
+body.is-mobile.theme-light .workspace-leaf-content,
+body.is-mobile.theme-dark .workspace-leaf-content,
+body.is-mobile.theme-light .view-content,
+body.is-mobile.theme-dark .view-content,
+body.is-mobile.theme-light .workspace-drawer,
+body.is-mobile.theme-dark .workspace-drawer,
+body.is-mobile.theme-light .workspace-drawer-inner,
+body.is-mobile.theme-dark .workspace-drawer-inner {
+  background-color: var(--ta-transparent-surface);
+}
+
+/* Keep the requested active state as a simple highlight after the surface
+   layer is applied. Native rounded geometry remains inherited. */
+body.theme-light .mod-right-split .workspace-tab-header.is-active,
+body.theme-dark .mod-right-split .workspace-tab-header.is-active,
+body.theme-light .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-dark .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-light .mod-right-split .view-actions .clickable-icon[aria-pressed="true"],
+body.theme-dark .mod-right-split .view-actions .clickable-icon[aria-pressed="true"],
+body.theme-light .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-dark .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-light .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"],
+body.theme-dark .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"] {
+  background-color: var(--ta-transparent-active);
+  box-shadow: none;
+}
+
+/* Final sidebar surface correction.
+   Sidebars intentionally use the exact same computed surface as the note.
+   Do not use the separate panel token here: it creates visible bands. */
+body.theme-light .mod-left-split,
+body.theme-dark .mod-left-split,
+body.theme-light .mod-right-split,
+body.theme-dark .mod-right-split,
+body.theme-light .mod-left-split .workspace-tabs,
+body.theme-dark .mod-left-split .workspace-tabs,
+body.theme-light .mod-right-split .workspace-tabs,
+body.theme-dark .mod-right-split .workspace-tabs,
+body.theme-light .mod-left-split .workspace-tab-container,
+body.theme-dark .mod-left-split .workspace-tab-container,
+body.theme-light .mod-right-split .workspace-tab-container,
+body.theme-dark .mod-right-split .workspace-tab-container,
+body.theme-light .mod-left-split .workspace-leaf,
+body.theme-dark .mod-left-split .workspace-leaf,
+body.theme-light .mod-right-split .workspace-leaf,
+body.theme-dark .mod-right-split .workspace-leaf,
+body.theme-light .mod-left-split .workspace-leaf-content,
+body.theme-dark .mod-left-split .workspace-leaf-content,
+body.theme-light .mod-right-split .workspace-leaf-content,
+body.theme-dark .mod-right-split .workspace-leaf-content,
+body.theme-light .mod-left-split .view-content,
+body.theme-dark .mod-left-split .view-content,
+body.theme-light .mod-right-split .view-content,
+body.theme-dark .mod-right-split .view-content,
+body.theme-light .mod-left-split .view-header,
+body.theme-dark .mod-left-split .view-header,
+body.theme-light .mod-right-split .view-header,
+body.theme-dark .mod-right-split .view-header,
+body.theme-light .mod-left-split .workspace-tab-header-container,
+body.theme-dark .mod-left-split .workspace-tab-header-container,
+body.theme-light .mod-right-split .workspace-tab-header-container,
+body.theme-dark .mod-right-split .workspace-tab-header-container,
+body.theme-light .mod-left-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-left-split .workspace-tab-header-container-inner,
+body.theme-light .mod-right-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-right-split .workspace-tab-header-container-inner,
+body.theme-light .workspace-drawer,
+body.theme-dark .workspace-drawer,
+body.theme-light .workspace-drawer-inner,
+body.theme-dark .workspace-drawer-inner,
+body.theme-light .workspace-drawer-tab-container,
+body.theme-dark .workspace-drawer-tab-container,
+body.theme-light .workspace-drawer-header,
+body.theme-dark .workspace-drawer-header,
+body.theme-light .workspace-drawer-tab-options,
+body.theme-dark .workspace-drawer-tab-options,
+body.theme-light .workspace-drawer-active-tab-content,
+body.theme-dark .workspace-drawer-active-tab-content,
+body.theme-light .workspace-drawer-tab-options-list,
+body.theme-dark .workspace-drawer-tab-options-list {
+  background-color: var(--ta-transparent-surface);
+}
+
+/* Mobile sidebar shells use the same note surface, not the panel surface. */
+body.is-mobile.theme-light .workspace-drawer,
+body.is-mobile.theme-dark .workspace-drawer,
+body.is-mobile.theme-light .workspace-drawer-inner,
+body.is-mobile.theme-dark .workspace-drawer-inner,
+body.is-mobile.theme-light .workspace-drawer-tab-container,
+body.is-mobile.theme-dark .workspace-drawer-tab-container,
+body.is-mobile.theme-light .workspace-drawer-header,
+body.is-mobile.theme-dark .workspace-drawer-header,
+body.is-mobile.theme-light .workspace-drawer-tab-options,
+body.is-mobile.theme-dark .workspace-drawer-tab-options,
+body.is-mobile.theme-light .workspace-drawer-active-tab-content,
+body.is-mobile.theme-dark .workspace-drawer-active-tab-content,
+body.is-mobile.theme-light .workspace-drawer-tab-options-list,
+body.is-mobile.theme-dark .workspace-drawer-tab-options-list {
+  background-color: var(--ta-transparent-surface);
+}
+
+/* Final layering fix: one surface per sidebar, transparent descendants.
+   Repeated translucent backgrounds on nested panes stack alpha and cause the
+   discoloration seen in earlier revisions. */
+body.theme-light .mod-left-split,
+body.theme-dark .mod-left-split,
+body.theme-light .mod-right-split,
+body.theme-dark .mod-right-split {
+  background-color: var(--ta-transparent-surface) !important;
+  background-image: none;
+}
+
+body.theme-light .mod-left-split .workspace-tabs,
+body.theme-dark .mod-left-split .workspace-tabs,
+body.theme-light .mod-right-split .workspace-tabs,
+body.theme-dark .mod-right-split .workspace-tabs,
+body.theme-light .mod-left-split .workspace-tab-container,
+body.theme-dark .mod-left-split .workspace-tab-container,
+body.theme-light .mod-right-split .workspace-tab-container,
+body.theme-dark .mod-right-split .workspace-tab-container,
+body.theme-light .mod-left-split .workspace-leaf,
+body.theme-dark .mod-left-split .workspace-leaf,
+body.theme-light .mod-right-split .workspace-leaf,
+body.theme-dark .mod-right-split .workspace-leaf,
+body.theme-light .mod-left-split .workspace-leaf-content,
+body.theme-dark .mod-left-split .workspace-leaf-content,
+body.theme-light .mod-right-split .workspace-leaf-content,
+body.theme-dark .mod-right-split .workspace-leaf-content,
+body.theme-light .mod-left-split .view-content,
+body.theme-dark .mod-left-split .view-content,
+body.theme-light .mod-right-split .view-content,
+body.theme-dark .mod-right-split .view-content,
+body.theme-light .mod-left-split .view-header,
+body.theme-dark .mod-left-split .view-header,
+body.theme-light .mod-right-split .view-header,
+body.theme-dark .mod-right-split .view-header,
+body.theme-light .mod-left-split .workspace-tab-header-container,
+body.theme-dark .mod-left-split .workspace-tab-header-container,
+body.theme-light .mod-right-split .workspace-tab-header-container,
+body.theme-dark .mod-right-split .workspace-tab-header-container,
+body.theme-light .mod-left-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-left-split .workspace-tab-header-container-inner,
+body.theme-light .mod-right-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-right-split .workspace-tab-header-container-inner {
+  background-color: transparent !important;
+  background-image: none;
+}
+
+/* Mobile drawer: one translucent root surface, with no nested alpha stacking. */
+body.theme-light .workspace-drawer,
+body.theme-dark .workspace-drawer {
+  background-color: var(--ta-transparent-surface) !important;
+  background-image: none;
+}
+body.theme-light .workspace-drawer-inner,
+body.theme-dark .workspace-drawer-inner,
+body.theme-light .workspace-drawer-tab-container,
+body.theme-dark .workspace-drawer-tab-container,
+body.theme-light .workspace-drawer-header,
+body.theme-dark .workspace-drawer-header,
+body.theme-light .workspace-drawer-tab-options,
+body.theme-dark .workspace-drawer-tab-options,
+body.theme-light .workspace-drawer-active-tab-content,
+body.theme-dark .workspace-drawer-active-tab-content,
+body.theme-light .workspace-drawer-tab-options-list,
+body.theme-dark .workspace-drawer-tab-options-list,
+body.theme-light .workspace-drawer-ribbon,
+body.theme-dark .workspace-drawer-ribbon {
+  background-color: transparent !important;
+  background-image: none;
+}
+
+/* Keep active controls as the only highlighted sidebar descendants. */
+body.theme-light .mod-left-split .workspace-tab-header.is-active,
+body.theme-dark .mod-left-split .workspace-tab-header.is-active,
+body.theme-light .mod-right-split .workspace-tab-header.is-active,
+body.theme-dark .mod-right-split .workspace-tab-header.is-active,
+body.theme-light .mod-left-split .view-actions .clickable-icon.is-active,
+body.theme-dark .mod-left-split .view-actions .clickable-icon.is-active,
+body.theme-light .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-dark .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-light .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-dark .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-light .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"],
+body.theme-dark .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"] {
+  background-color: var(--ta-transparent-active) !important;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Transparent-style floating UI: blur is limited to elevated overlays and
+   floating navigation, never to the continuously repainted sidebars. */
+body.theme-light .mobile-navbar,
+body.theme-dark .mobile-navbar,
+body.theme-light .mobile-toolbar,
+body.theme-dark .mobile-toolbar,
+body.theme-light .menu,
+body.theme-dark .menu,
+body.theme-light .suggestion-container,
+body.theme-dark .suggestion-container,
+body.theme-light .popover,
+body.theme-dark .popover,
+body.theme-light .prompt,
+body.theme-dark .prompt,
+body.theme-light .modal {
+  background-color: var(--ta-transparent-panel);
+  background-image: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+body.theme-dark .modal {
+  background-color: var(--ta-transparent-panel);
+}
+body.theme-light .modal-container,
+body.theme-dark .modal-container,
+body.theme-light .modal-content,
+body.theme-dark .modal-content,
+body.theme-light .vertical-tab-content,
+body.theme-dark .vertical-tab-content {
+  background-color: transparent;
+}
+body.theme-light .mobile-navbar,
+body.theme-dark .mobile-navbar {
+  border-color: color-mix(in srgb, var(--background-modifier-border) 62%, transparent);
+}
+
+/* FINAL SIDEBAR FIX
+   Keep the Transparent-inspired note and floating UI surfaces, but make each
+   sidebar one opaque palette-derived color. This prevents alpha stacking while
+   following every one of Teyvautica's eight color schemes. */
+body.theme-light,
+body.theme-dark {
+  --ta-sidebar-solid: color-mix(in srgb, var(--background-primary) 92%, #000 8%);
+}
+
+body.theme-light .mod-left-split,
+body.theme-dark .mod-left-split,
+body.theme-light .mod-right-split,
+body.theme-dark .mod-right-split,
+body.theme-light .workspace-drawer,
+body.theme-dark .workspace-drawer {
+  background-color: var(--ta-sidebar-solid) !important;
+  background-image: none;
+}
+
+/* Keep all nested sidebar panes transparent so the root color is the only
+   sidebar surface being painted. */
+body.theme-light .mod-left-split .workspace-tabs,
+body.theme-dark .mod-left-split .workspace-tabs,
+body.theme-light .mod-right-split .workspace-tabs,
+body.theme-dark .mod-right-split .workspace-tabs,
+body.theme-light .mod-left-split .workspace-tab-container,
+body.theme-dark .mod-left-split .workspace-tab-container,
+body.theme-light .mod-right-split .workspace-tab-container,
+body.theme-dark .mod-right-split .workspace-tab-container,
+body.theme-light .mod-left-split .workspace-leaf,
+body.theme-dark .mod-left-split .workspace-leaf,
+body.theme-light .mod-right-split .workspace-leaf,
+body.theme-dark .mod-right-split .workspace-leaf,
+body.theme-light .mod-left-split .workspace-leaf-content,
+body.theme-dark .mod-left-split .workspace-leaf-content,
+body.theme-light .mod-right-split .workspace-leaf-content,
+body.theme-dark .mod-right-split .workspace-leaf-content,
+body.theme-light .mod-left-split .view-content,
+body.theme-dark .mod-left-split .view-content,
+body.theme-light .mod-right-split .view-content,
+body.theme-dark .mod-right-split .view-content,
+body.theme-light .mod-left-split .view-header,
+body.theme-dark .mod-left-split .view-header,
+body.theme-light .mod-right-split .view-header,
+body.theme-dark .mod-right-split .view-header,
+body.theme-light .mod-left-split .workspace-tab-header-container,
+body.theme-dark .mod-left-split .workspace-tab-header-container,
+body.theme-light .mod-right-split .workspace-tab-header-container,
+body.theme-dark .mod-right-split .workspace-tab-header-container,
+body.theme-light .mod-left-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-left-split .workspace-tab-header-container-inner,
+body.theme-light .mod-right-split .workspace-tab-header-container-inner,
+body.theme-dark .mod-right-split .workspace-tab-header-container-inner,
+body.theme-light .workspace-drawer-inner,
+body.theme-dark .workspace-drawer-inner,
+body.theme-light .workspace-drawer-tab-container,
+body.theme-dark .workspace-drawer-tab-container,
+body.theme-light .workspace-drawer-header,
+body.theme-dark .workspace-drawer-header,
+body.theme-light .workspace-drawer-tab-options,
+body.theme-dark .workspace-drawer-tab-options,
+body.theme-light .workspace-drawer-active-tab-content,
+body.theme-dark .workspace-drawer-active-tab-content,
+body.theme-light .workspace-drawer-tab-options-list,
+body.theme-dark .workspace-drawer-tab-options-list,
+body.theme-light .workspace-drawer-ribbon,
+body.theme-dark .workspace-drawer-ribbon {
+  background-color: transparent !important;
+  background-image: none;
+}
+
+/* The only sidebar descendant with a colored surface is the active control. */
+body.theme-light .mod-left-split .workspace-tab-header.is-active,
+body.theme-dark .mod-left-split .workspace-tab-header.is-active,
+body.theme-light .mod-right-split .workspace-tab-header.is-active,
+body.theme-dark .mod-right-split .workspace-tab-header.is-active,
+body.theme-light .mod-left-split .view-actions .clickable-icon.is-active,
+body.theme-dark .mod-left-split .view-actions .clickable-icon.is-active,
+body.theme-light .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-dark .mod-right-split .view-actions .clickable-icon.is-active,
+body.theme-light .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-dark .workspace-drawer-tab-options .clickable-icon.is-active,
+body.theme-light .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"],
+body.theme-dark .workspace-drawer-tab-options .clickable-icon[aria-pressed="true"] {
+  background-color: var(--ta-transparent-active) !important;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Sidebar unification: left, right and mobile sidebars match the note background.
+   Appended last; touches sidebar chrome only. */
+body {
+  --ta-sidebar-solid: var(--background-primary) !important;
+}
+body .mod-left-split,
+body .mod-right-split,
+body .workspace-ribbon,
+body .workspace-drawer {
+  --background-secondary-alt: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --ribbon-background: var(--background-primary);
+  --ribbon-background-collapsed: var(--background-primary);
+  background-color: var(--background-primary) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body :is(.mod-left-split, .mod-right-split, .workspace-drawer)
+:is(.workspace-tabs, .workspace-tab-container, .workspace-leaf, .workspace-leaf-content,
+    .view-header, .view-content, .nav-header, .workspace-tab-header-container,
+    .workspace-tab-header-container-inner, .workspace-sidedock-vault-profile,
+    .workspace-drawer-inner, .workspace-drawer-header, .workspace-drawer-tab-container,
+    .workspace-drawer-active-tab-content, .workspace-drawer-tab-options,
+    .workspace-drawer-tab-options-list, .workspace-drawer-ribbon,
+    .workspace-drawer-vault-switcher, .search-result-container, .tag-container,
+    .outline, .backlink-pane, .outgoing-link-pane) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Strips, dividers and pseudo-element fills on sidebar chrome. */
+body .workspace-ribbon,
+body .workspace-ribbon::before,
+body :is(.mod-left-split, .mod-right-split) .workspace-tab-header-inner {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body .workspace-ribbon::before {
+  background: var(--background-primary) !important;
+}
+
+/* Sidebar surface, catch-all: one color over the whole drawer, whatever the
+   element names. Interactive chips and the active-note highlight are excluded. */
+body { --ta-note-bg: var(--background-primary); }
+body .workspace-drawer.workspace-drawer,
+body .mod-left-split.mod-left-split,
+body .mod-right-split.mod-right-split {
+  --background-primary: var(--ta-note-bg);
+  --background-secondary: var(--ta-note-bg);
+  --background-secondary-alt: var(--ta-note-bg);
+  --metadata-background: transparent;
+  background: var(--ta-note-bg) !important;
+}
+body :is(.workspace-drawer.workspace-drawer, .mod-left-split.mod-left-split, .mod-right-split.mod-right-split)
+*:not(.nav-file-title, .nav-folder-title, .tree-item-self, .multi-select-pill, .tag,
+      .clickable-icon, button, input, select, textarea, .checkbox-container,
+      .callout, .callout *, svg, svg *) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+body :is(.workspace-drawer.workspace-drawer, .mod-left-split.mod-left-split, .mod-right-split.mod-right-split)
+*:not(input, .checkbox-container, .callout, .callout *)::before,
+body :is(.workspace-drawer.workspace-drawer, .mod-left-split.mod-left-split, .mod-right-split.mod-right-split)
+*:not(input, .checkbox-container, .callout, .callout *)::after {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
