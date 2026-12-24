@@ -31,7 +31,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/terminal2k"><img src="../themes/terminal2k/screenshot.png" alt="Terminal2K" width="100%" loading="lazy"></a><br><a href="../themes/terminal2k"><b>Terminal2K</b></a></td>
 <td width="33%" valign="top"><a href="../themes/terraflow"><img src="../themes/terraflow/screenshot.png" alt="TerraFlow" width="100%" loading="lazy"></a><br><a href="../themes/terraflow"><b>TerraFlow</b></a></td>
-<td width="33%" valign="top"><a href="../themes/teyvautica"><img src="../themes/teyvautica/screenshot.webp" alt="Teyvautica" width="100%" loading="lazy"></a><br><a href="../themes/teyvautica"><b>Teyvautica</b></a></td>
+<td width="33%" valign="top"><a href="../themes/teyvautica"><img src="../themes/teyvautica/screenshot.png" alt="Teyvautica" width="100%" loading="lazy"></a><br><a href="../themes/teyvautica"><b>Teyvautica</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/the-grid"><img src="../themes/the-grid/screenshot.png" alt="The Grid" width="100%" loading="lazy"></a><br><a href="../themes/the-grid"><b>The Grid</b></a></td>

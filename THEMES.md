@@ -1294,7 +1294,7 @@
 | [Terminal Workbench](themes/terminal-workbench) | [real-fruit-snacks/terminal-workbench](https://github.com/real-fruit-snacks/terminal-workbench) | 1 | 1.3.0 | delisted, repo gone | [view](themes/terminal-workbench/screenshot.png) |
 | [Terminal2K](themes/terminal2k) | [isax785/Terminal2K](https://github.com/isax785/Terminal2K) | 3 | 1.0.2 | listed | [view](themes/terminal2k/screenshot.png) |
 | [TerraFlow](themes/terraflow) | [dubefab/obsidian-TerraFlow](https://github.com/dubefab/obsidian-TerraFlow) | 189 | 4.33.2 | listed | [view](themes/terraflow/screenshot.png) |
-| [Teyvautica](themes/teyvautica) | [abdulrahman-hedaya/Teyvautica-theme-for-obsidian-](https://github.com/abdulrahman-hedaya/Teyvautica-theme-for-obsidian-) | 3 | 1.0.2 | listed | [view](themes/teyvautica/screenshot.webp) |
+| [Teyvautica](themes/teyvautica) | [abdulrahman-hedaya/Teyvautica-theme-for-obsidian-](https://github.com/abdulrahman-hedaya/Teyvautica-theme-for-obsidian-) | 3 | 1.0.2 | listed | [view](themes/teyvautica/screenshot.png) |
 | [The Grid](themes/the-grid) | [mkenway01-cloud/obsidian-the-grid](https://github.com/mkenway01-cloud/obsidian-the-grid) | 3 | 1.0.2 | listed | [view](themes/the-grid/screenshot.png) |
 | [Theme-That-Shall-Not-Be-Named](themes/theme-that-shall-not-be-named) | [choptv/Obsidian-Theme-That-Shall-Not-Be-Named](https://github.com/choptv/Obsidian-Theme-That-Shall-Not-Be-Named) | 4 | 0.0.0 | listed | [view](themes/theme-that-shall-not-be-named/screenshot.png) |
 | [TheWonderSpace](themes/thewonderspace) | [qays3/TheWonderSpace](https://github.com/qays3/TheWonderSpace) | 3 | 1.0.1 | listed | [view](themes/thewonderspace/screenshot.png) |
