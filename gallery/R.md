@@ -10,7 +10,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/rain-washed-sky"><img src="../themes/rain-washed-sky/screenshot.png" alt="Rain-Washed Sky" width="100%" loading="lazy"></a><br><a href="../themes/rain-washed-sky"><b>Rain-Washed Sky</b></a></td>
-<td width="33%" valign="top"><a href="../themes/rainbow"><img src="../themes/rainbow/screenshot.png" alt="Rainbow" width="100%" loading="lazy"></a><br><a href="../themes/rainbow"><b>Rainbow</b></a></td>
+<td width="33%" valign="top"><a href="../themes/rainbow"><img src="../themes/rainbow/screenshot.png" alt="Rainbow" width="100%" loading="lazy"></a><br><a href="../themes/rainbow"><b>Rainbow</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/rainveil"><img src="../themes/rainveil/screenshot.jpg" alt="Rainveil" width="100%" loading="lazy"></a><br><a href="../themes/rainveil"><b>Rainveil</b></a></td>
 </tr>
 <tr>
