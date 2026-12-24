@@ -1,0 +1,478 @@
+/*
+Tabbed Dividers - a light, colorful theme for Obsidian, with a dark mode
+
+Every top-level folder has its own color, and the active note takes it on.
+
+HOW THE COLOR IS CHOSEN
+- The first letter of the folder name decides (section 2). Files at the root of
+  the vault are slate.
+- The active note is found through the file explorer. If its folder is collapsed,
+  or if it is scrolled far out of view, the note goes back to slate. The file
+  explorer option "Auto-reveal current file" avoids this.
+- To set the color of one note whatever happens, add the cssclasses property with
+  one of: folder-color-coral, folder-color-yellow, folder-color-turquoise,
+  folder-color-violet, folder-color-blue or folder-color-slate.
+
+SETTING THE COLOR OF A FOLDER
+Copy the two "Reference" rules (end of section 2) into a CSS snippet, then change
+the folder name and the color name.
+*/
+
+/* 1. Palette ------------------------------------------------------------- */
+
+body {
+  --ink: #23263a; /* text on the bright fills, in both modes */
+  --coral-bright: #ff9480; --coral-strong: #a62914; --coral-pale: #ffe4de;
+  --yellow-bright: #ffc93c; --yellow-strong: #754e00; --yellow-pale: #ffefc2;
+  --turquoise-bright: #4fd0c0; --turquoise-strong: #00645b; --turquoise-pale: #d5f4ef;
+  --violet-bright: #b99dff; --violet-strong: #6238b8; --violet-pale: #ebe3ff;
+  --blue-bright: #86b8ff; --blue-strong: #1a55b0; --blue-pale: #dfebff;
+  --slate-bright: #b4bed6; --slate-strong: #3d4a73; --slate-pale: #e6eaf3;
+
+  /* Fonts that ship with both Windows and macOS, generic elsewhere. They only
+     have two weights, 400 and 700, so the theme never asks for another one. */
+  --font-interface-theme: "Trebuchet MS", sans-serif;
+  --font-text-theme: "Trebuchet MS", sans-serif;
+  --font-monospace-theme: "Courier New", monospace;
+}
+
+.theme-light {
+  --mono-100: #23263a; /* hovers, tooltips: ink rather than pure black */
+  --mono-rgb-100: 35, 38, 58;
+  --background-modifier-message: color-mix(in srgb, #23263a 94%, transparent);
+  --scrollbar-thumb-bg: color-mix(in srgb, #23263a 52%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, #23263a 68%, transparent);
+  --color-base-00: #ffffff;
+  --color-base-05: #fbfcfe;
+  --color-base-10: #f6f7fb;
+  --color-base-20: #f1f3f8;
+  --color-base-25: #e8ebf3;
+  --color-base-30: #d9dce6;
+  --color-base-35: #c6cbd9;
+  --color-base-40: #a5abbf;
+  --color-base-50: #61677f;
+  --color-base-60: #5a5f78;
+  --color-base-70: #4e546d;
+  --color-base-100: #23263a;
+
+  /* Strong shades: they are also used as text colors */
+  --color-red: #a8241b;       --color-red-rgb: 168, 36, 27;
+  --color-orange: #8f4300;    --color-orange-rgb: 143, 67, 0;
+  --color-yellow: #754e00;    --color-yellow-rgb: 117, 78, 0;
+  --color-green: #14603a;     --color-green-rgb: 20, 96, 58;
+  --color-cyan: #00645b;      --color-cyan-rgb: 0, 100, 91;
+  --color-blue: #1a55b0;      --color-blue-rgb: 26, 85, 176;
+  --color-purple: #6238b8;    --color-purple-rgb: 98, 56, 184;
+  --color-pink: #9c2563;      --color-pink-rgb: 156, 37, 99;
+
+  --text-highlight-bg: #ffe58a;
+  --highlight-background-red: #ffd0c7;
+  --highlight-background-orange: #ffdcae;
+  --highlight-background-yellow: #ffe58a;
+  --highlight-background-green: #c3efd0;
+  --highlight-background-blue: #cfe2ff;
+  --highlight-background-purple: #e0d3ff;
+  --text-error: #a8241b;
+  --text-warning: #8f4300;
+  --text-success: #14603a;
+  --callout-mix: #ffffff;
+}
+
+.theme-dark {
+  --coral-strong: color-mix(in srgb, #ff9480 80%, white); --coral-pale: color-mix(in srgb, #ff9480 22%, #1f2233);
+  --yellow-strong: color-mix(in srgb, #ffc93c 80%, white); --yellow-pale: color-mix(in srgb, #ffc93c 22%, #1f2233);
+  --turquoise-strong: color-mix(in srgb, #4fd0c0 80%, white); --turquoise-pale: color-mix(in srgb, #4fd0c0 22%, #1f2233);
+  --violet-strong: color-mix(in srgb, #b99dff 80%, white); --violet-pale: color-mix(in srgb, #b99dff 22%, #1f2233);
+  --blue-strong: color-mix(in srgb, #86b8ff 80%, white); --blue-pale: color-mix(in srgb, #86b8ff 22%, #1f2233);
+  --slate-strong: color-mix(in srgb, #b4bed6 80%, white); --slate-pale: color-mix(in srgb, #b4bed6 22%, #1f2233);
+  --color-base-00: #1a1c29;
+  --color-base-05: #1d1f2e;
+  --color-base-10: #212333;
+  --color-base-20: #242738;
+  --color-base-25: #2b2e42;
+  --color-base-30: #383c53;
+  --color-base-35: #454a64;
+  --color-base-40: #5d6380;
+  --color-base-50: #979db6;
+  --color-base-60: #a3a9c0;
+  --color-base-70: #b9bed1;
+  --color-base-100: #e6e8f0;
+  --color-red: #ff7277; --color-red-rgb: 255, 114, 119;
+  --text-highlight-bg: #665418;
+  --selection-mix: 26%; /* any higher and selected secondary text becomes unreadable */
+  --hover-mix: 12%; /* below the active note, which is at 22% */
+  --code-background: #2b2e42;
+  --background-modifier-message: #454a64;
+  --scrollbar-thumb-bg: color-mix(in srgb, #e6e8f0 42%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, #e6e8f0 62%, transparent);
+  --callout-mix: #1a1c29;
+}
+
+/* 2. One color per folder ------------------------------------------------- */
+
+.nav-folder-title:is([data-path^="a" i], [data-path^="f" i], [data-path^="k" i], [data-path^="p" i], [data-path^="w" i], [data-path^="1" i], [data-path^="6" i], [data-path^="à" i], [data-path^="â" i]),
+.nav-file-title[data-path*="/"]:is([data-path^="a" i], [data-path^="f" i], [data-path^="k" i], [data-path^="p" i], [data-path^="w" i], [data-path^="1" i], [data-path^="6" i], [data-path^="à" i], [data-path^="â" i]) { --td-bright: var(--coral-bright); --td-strong: var(--coral-strong); --td-pale: var(--coral-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="a" i], [data-path^="f" i], [data-path^="k" i], [data-path^="p" i], [data-path^="w" i], [data-path^="1" i], [data-path^="6" i], [data-path^="à" i], [data-path^="â" i])) { --note-bright: var(--coral-bright); --note-strong: var(--coral-strong); --note-pale: var(--coral-pale); }
+.nav-folder-title:is([data-path^="b" i], [data-path^="g" i], [data-path^="m" i], [data-path^="r" i], [data-path^="x" i], [data-path^="2" i], [data-path^="7" i]),
+.nav-file-title[data-path*="/"]:is([data-path^="b" i], [data-path^="g" i], [data-path^="m" i], [data-path^="r" i], [data-path^="x" i], [data-path^="2" i], [data-path^="7" i]) { --td-bright: var(--yellow-bright); --td-strong: var(--yellow-strong); --td-pale: var(--yellow-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="b" i], [data-path^="g" i], [data-path^="m" i], [data-path^="r" i], [data-path^="x" i], [data-path^="2" i], [data-path^="7" i])) { --note-bright: var(--yellow-bright); --note-strong: var(--yellow-strong); --note-pale: var(--yellow-pale); }
+.nav-folder-title:is([data-path^="c" i], [data-path^="h" i], [data-path^="n" i], [data-path^="s" i], [data-path^="v" i], [data-path^="3" i], [data-path^="8" i], [data-path^="ç" i]),
+.nav-file-title[data-path*="/"]:is([data-path^="c" i], [data-path^="h" i], [data-path^="n" i], [data-path^="s" i], [data-path^="v" i], [data-path^="3" i], [data-path^="8" i], [data-path^="ç" i]) { --td-bright: var(--turquoise-bright); --td-strong: var(--turquoise-strong); --td-pale: var(--turquoise-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="c" i], [data-path^="h" i], [data-path^="n" i], [data-path^="s" i], [data-path^="v" i], [data-path^="3" i], [data-path^="8" i], [data-path^="ç" i])) { --note-bright: var(--turquoise-bright); --note-strong: var(--turquoise-strong); --note-pale: var(--turquoise-pale); }
+.nav-folder-title:is([data-path^="d" i], [data-path^="i" i], [data-path^="l" i], [data-path^="q" i], [data-path^="t" i], [data-path^="y" i], [data-path^="4" i], [data-path^="9" i], [data-path^="î" i], [data-path^="ï" i]),
+.nav-file-title[data-path*="/"]:is([data-path^="d" i], [data-path^="i" i], [data-path^="l" i], [data-path^="q" i], [data-path^="t" i], [data-path^="y" i], [data-path^="4" i], [data-path^="9" i], [data-path^="î" i], [data-path^="ï" i]) { --td-bright: var(--violet-bright); --td-strong: var(--violet-strong); --td-pale: var(--violet-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="d" i], [data-path^="i" i], [data-path^="l" i], [data-path^="q" i], [data-path^="t" i], [data-path^="y" i], [data-path^="4" i], [data-path^="9" i], [data-path^="î" i], [data-path^="ï" i])) { --note-bright: var(--violet-bright); --note-strong: var(--violet-strong); --note-pale: var(--violet-pale); }
+.nav-folder-title:is([data-path^="e" i], [data-path^="j" i], [data-path^="o" i], [data-path^="u" i], [data-path^="z" i], [data-path^="0" i], [data-path^="5" i], [data-path^="é" i], [data-path^="è" i], [data-path^="ê" i], [data-path^="œ" i]),
+.nav-file-title[data-path*="/"]:is([data-path^="e" i], [data-path^="j" i], [data-path^="o" i], [data-path^="u" i], [data-path^="z" i], [data-path^="0" i], [data-path^="5" i], [data-path^="é" i], [data-path^="è" i], [data-path^="ê" i], [data-path^="œ" i]) { --td-bright: var(--blue-bright); --td-strong: var(--blue-strong); --td-pale: var(--blue-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="e" i], [data-path^="j" i], [data-path^="o" i], [data-path^="u" i], [data-path^="z" i], [data-path^="0" i], [data-path^="5" i], [data-path^="é" i], [data-path^="è" i], [data-path^="ê" i], [data-path^="œ" i])) { --note-bright: var(--blue-bright); --note-strong: var(--blue-strong); --note-pale: var(--blue-pale); }
+.nav-folder-title:is([data-path^="01"], [data-path^="06"]),
+.nav-file-title[data-path*="/"]:is([data-path^="01"], [data-path^="06"]) { --td-bright: var(--coral-bright); --td-strong: var(--coral-strong); --td-pale: var(--coral-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="01"], [data-path^="06"])) { --note-bright: var(--coral-bright); --note-strong: var(--coral-strong); --note-pale: var(--coral-pale); }
+.nav-folder-title:is([data-path^="02"], [data-path^="07"]),
+.nav-file-title[data-path*="/"]:is([data-path^="02"], [data-path^="07"]) { --td-bright: var(--yellow-bright); --td-strong: var(--yellow-strong); --td-pale: var(--yellow-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="02"], [data-path^="07"])) { --note-bright: var(--yellow-bright); --note-strong: var(--yellow-strong); --note-pale: var(--yellow-pale); }
+.nav-folder-title:is([data-path^="03"], [data-path^="08"]),
+.nav-file-title[data-path*="/"]:is([data-path^="03"], [data-path^="08"]) { --td-bright: var(--turquoise-bright); --td-strong: var(--turquoise-strong); --td-pale: var(--turquoise-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="03"], [data-path^="08"])) { --note-bright: var(--turquoise-bright); --note-strong: var(--turquoise-strong); --note-pale: var(--turquoise-pale); }
+.nav-folder-title:is([data-path^="04"], [data-path^="09"]),
+.nav-file-title[data-path*="/"]:is([data-path^="04"], [data-path^="09"]) { --td-bright: var(--violet-bright); --td-strong: var(--violet-strong); --td-pale: var(--violet-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="04"], [data-path^="09"])) { --note-bright: var(--violet-bright); --note-strong: var(--violet-strong); --note-pale: var(--violet-pale); }
+.nav-folder-title:is([data-path^="05"], [data-path^="00"]),
+.nav-file-title[data-path*="/"]:is([data-path^="05"], [data-path^="00"]) { --td-bright: var(--blue-bright); --td-strong: var(--blue-strong); --td-pale: var(--blue-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="05"], [data-path^="00"])) { --note-bright: var(--blue-bright); --note-strong: var(--blue-strong); --note-pale: var(--blue-pale); }
+.nav-folder-title:is([data-path="Reference"], [data-path^="Reference/"], [data-path="References"], [data-path^="References/"], [data-path="Resources"], [data-path^="Resources/"], [data-path="Référence"], [data-path^="Référence/"], [data-path="Références"], [data-path^="Références/"], [data-path="Ressources"], [data-path^="Ressources/"]),
+.nav-file-title[data-path*="/"]:is([data-path="Reference"], [data-path^="Reference/"], [data-path="References"], [data-path^="References/"], [data-path="Resources"], [data-path^="Resources/"], [data-path="Référence"], [data-path^="Référence/"], [data-path="Références"], [data-path^="Références/"], [data-path="Ressources"], [data-path^="Ressources/"]) { --td-bright: var(--blue-bright); --td-strong: var(--blue-strong); --td-pale: var(--blue-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path="Reference"], [data-path^="Reference/"], [data-path="References"], [data-path^="References/"], [data-path="Resources"], [data-path^="Resources/"], [data-path="Référence"], [data-path^="Référence/"], [data-path="Références"], [data-path^="Références/"], [data-path="Ressources"], [data-path^="Ressources/"])) { --note-bright: var(--blue-bright); --note-strong: var(--blue-strong); --note-pale: var(--blue-pale); }
+.nav-folder-title:is([data-path^="_"], [data-path="Attachments"], [data-path^="Attachments/"], [data-path="Assets"], [data-path^="Assets/"], [data-path="Pièces jointes"], [data-path^="Pièces jointes/"]),
+.nav-file-title[data-path*="/"]:is([data-path^="_"], [data-path="Attachments"], [data-path^="Attachments/"], [data-path="Assets"], [data-path^="Assets/"], [data-path="Pièces jointes"], [data-path^="Pièces jointes/"]) { --td-bright: var(--slate-bright); --td-strong: var(--slate-strong); --td-pale: var(--slate-pale); }
+.workspace:has(.nav-file-title.is-active[data-path*="/"]:is([data-path^="_"], [data-path="Attachments"], [data-path^="Attachments/"], [data-path="Assets"], [data-path^="Assets/"], [data-path="Pièces jointes"], [data-path^="Pièces jointes/"])) { --note-bright: var(--slate-bright); --note-strong: var(--slate-strong); --note-pale: var(--slate-pale); }
+
+/* 3. The note takes the color of its folder ------------------------------ */
+
+body { --td-bright: var(--slate-bright); --td-strong: var(--slate-strong); --td-pale: var(--slate-pale); }
+
+/* Only the active pane is affected, or the only pane when there is just one */
+.mod-root .workspace-tabs.mod-active:not(.mod-stacked),
+.mod-root:not(:has(.workspace-tabs ~ .workspace-tabs, .workspace-split)) > .workspace-tabs:not(.mod-stacked),
+.mod-root .workspace-tabs.mod-stacked > .workspace-tab-container > .workspace-leaf.mod-active {
+  --td-bright: var(--note-bright, var(--slate-bright));
+  --td-strong: var(--note-strong, var(--slate-strong));
+  --td-pale: var(--note-pale, var(--slate-pale));
+}
+
+/* Override through the cssclasses property: wins over the folder */
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-coral),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-coral),
+.workspace .workspace-leaf .folder-color-coral.folder-color-coral { --td-bright: var(--coral-bright); --td-strong: var(--coral-strong); --td-pale: var(--coral-pale); }
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-yellow),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-yellow),
+.workspace .workspace-leaf .folder-color-yellow.folder-color-yellow { --td-bright: var(--yellow-bright); --td-strong: var(--yellow-strong); --td-pale: var(--yellow-pale); }
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-turquoise),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-turquoise),
+.workspace .workspace-leaf .folder-color-turquoise.folder-color-turquoise { --td-bright: var(--turquoise-bright); --td-strong: var(--turquoise-strong); --td-pale: var(--turquoise-pale); }
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-violet),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-violet),
+.workspace .workspace-leaf .folder-color-violet.folder-color-violet { --td-bright: var(--violet-bright); --td-strong: var(--violet-strong); --td-pale: var(--violet-pale); }
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-blue),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-blue),
+.workspace .workspace-leaf .folder-color-blue.folder-color-blue { --td-bright: var(--blue-bright); --td-strong: var(--blue-strong); --td-pale: var(--blue-pale); }
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .folder-color-slate),
+.workspace-tabs:not(.mod-stacked):has(> .workspace-tab-container > .workspace-leaf:not([style*="display: none"]) > .workspace-leaf-content > .view-content > .markdown-reading-view > .folder-color-slate),
+.workspace .workspace-leaf .folder-color-slate.folder-color-slate { --td-bright: var(--slate-bright); --td-strong: var(--slate-strong); --td-pale: var(--slate-pale); }
+
+/* 4. Variables that depend on this color ---------------------------------- */
+
+body,
+.theme-dark, /* Obsidian sets its purple again here: match its specificity */
+.mod-root .workspace-tabs,
+.mod-root .workspace-leaf,
+.workspace-leaf [class*="folder-color-"] {
+  --color-accent: var(--td-strong);
+  --color-accent-1: var(--td-strong);
+  --color-accent-2: var(--td-strong);
+  --interactive-accent: var(--td-strong);
+  --interactive-accent-hover: color-mix(in srgb, var(--td-strong) 86%, var(--text-normal));
+  --text-accent: var(--td-strong);
+  --text-accent-hover: color-mix(in srgb, var(--td-strong) 70%, var(--text-normal));
+  --text-selection: color-mix(in srgb, var(--td-bright) var(--selection-mix, 42%), transparent);
+  --caret-color: var(--td-strong);
+  --background-modifier-border-focus: var(--td-strong);
+
+  --h1-color: var(--td-strong);
+  --h2-color: var(--td-strong);
+  --h3-color: var(--td-strong);
+  --h6-color: var(--text-muted);
+  --inline-title-color: var(--td-strong);
+
+  --link-color: var(--td-strong);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--td-strong);
+  --link-external-color-hover: var(--text-accent-hover);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-decoration-color: var(--text-muted);
+
+  --tag-color: var(--td-strong);
+  --tag-color-hover: var(--td-strong);
+  --tag-background: var(--td-pale);
+  --tag-background-hover: color-mix(in srgb, var(--td-bright) 45%, var(--td-pale));
+  --pill-color: var(--td-strong);
+  --pill-color-hover: var(--td-strong);
+  --pill-color-remove: var(--td-strong);
+  --pill-color-remove-hover: var(--text-normal);
+  --pill-background: var(--td-pale);
+  --pill-background-hover: var(--tag-background-hover);
+
+  --checkbox-color: var(--td-strong);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: var(--td-strong);
+  --checkbox-border-color-hover: var(--td-strong);
+  --list-marker-color: var(--td-strong);
+  --list-marker-color-collapsed: var(--td-strong);
+  --collapse-icon-color-collapsed: var(--td-strong);
+  --footnote-ref-color: var(--td-strong);
+  --footnote-ref-background: var(--td-pale);
+  --footnote-ref-background-hover: var(--tag-background-hover);
+
+  --table-header-background: var(--td-pale);
+  --table-header-background-hover: var(--td-pale);
+  --table-header-color: var(--text-normal);
+  --table-selection: color-mix(in srgb, var(--td-bright) 18%, transparent);
+  --table-selection-border-color: var(--td-strong);
+  --table-drag-handle-background-active: var(--td-strong);
+  --bases-table-header-background: var(--td-pale);
+  --bases-table-header-background-hover: var(--tag-background-hover);
+  --bases-table-header-color: var(--text-normal);
+  --bases-table-cell-shadow-active: 0 0 0 2px var(--td-strong);
+  --bases-table-cell-shadow-focus: 0 0 0 2px var(--td-strong);
+
+  --blockquote-background-color: color-mix(in srgb, var(--td-pale) 55%, transparent);
+  --icon-color-active: var(--td-strong);
+  --graph-node-focused: var(--td-strong);
+  --divider-color-hover: var(--td-bright);
+
+  /* Obsidian computes these on body: unless repeated here, they stay slate */
+  --metadata-property-box-shadow-focus: 0 0 0 2px var(--td-strong);
+  --bases-table-cell-background-selected: var(--table-selection);
+  --bases-kanban-card-shadow-focus: 0 0 0 2px var(--td-strong);
+  --date-picker-day-selected-background: var(--td-strong);
+  --slider-fill-background: var(--td-strong);
+  --footnote-ref-color-hover: var(--text-accent-hover);
+  --background-modifier-active-hover: color-mix(in srgb, var(--td-bright) 22%, transparent);
+}
+
+/* 5. General settings ------------------------------------------------------ */
+
+body {
+  --text-on-accent: #ffffff;
+  --bold-modifier: 300;
+  --code-size: .95em; /* Courier New looks smaller than the text at the same size */
+
+  --h1-size: 2.1em;   --h1-weight: 700; --h1-line-height: 1.18;
+  --h2-size: 1.6em;   --h2-weight: 700; --h2-line-height: 1.22;
+  --h3-size: 1.32em;  --h3-weight: 700;
+  --h4-size: 1.15em;  --h4-weight: 700;
+  --h5-size: 1.03em;  --h5-weight: 700;
+  --h6-size: 1em;     --h6-weight: 700;
+
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --tag-radius: 6px;
+  --tag-weight: 700;
+  --tag-border-width: 0px;
+  --tag-padding-x: .55em;
+  --tag-padding-y: .2em;
+  --pill-radius: 6px;
+  --pill-weight: 700;
+  --pill-border-width: 0px;
+  --list-bullet-size: .36em;
+  --checkbox-radius: 4px;
+
+  --blockquote-border-thickness: 0px;
+  --blockquote-font-style: italic;
+  --embed-border-start: 1px solid var(--background-modifier-border);
+  --embed-border-end: 1px solid var(--background-modifier-border);
+  --embed-border-top: 1px solid var(--background-modifier-border);
+  --embed-border-bottom: 1px solid var(--background-modifier-border);
+  --embed-padding: var(--size-4-2) var(--size-4-4);
+
+  --table-header-weight: 700;
+  --table-header-border-width: 0px;
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-column-max-width: none;
+
+  /* Callouts: bright fill for the title, pale version for the body */
+  --callout-default: #9db9ff;
+  --callout-info: #86b8ff;
+  --callout-todo: #7fd0f0;
+  --callout-summary: #4fd0c0;
+  --callout-tip: #7fdca0;
+  --callout-important: #7fdca0;
+  --callout-success: #aedb62;
+  --callout-question: #ffdc73;
+  --callout-warning: #ffc93c;
+  --callout-fail: #ffb08f;
+  --callout-error: #ff9480;
+  --callout-bug: #ff9fbd;
+  --callout-example: #b99dff;
+  --callout-quote: #c3c9da;
+  --callout-padding: 0;
+  --callout-title-padding: 8px 16px;
+  --callout-content-padding: 4px 16px 12px;
+  --callout-content-indent: 16px;
+  --callout-title-color: var(--ink);
+  --callout-title-weight: 700;
+  --callout-border-width: 0px;
+  --callout-radius: 8px;
+  --callout-blend-mode: normal;
+
+  --canvas-color-1: #ff9480;
+  --canvas-color-2: #ffb35c;
+  --canvas-color-3: #ffc93c;
+  --canvas-color-4: #7fdca0;
+  --canvas-color-5: #4fd0c0;
+  --canvas-color-6: #b99dff;
+  --canvas-card-label-color: var(--text-muted);
+
+  --tab-container-background: var(--background-secondary);
+  --tab-text-color: var(--text-muted);
+  --modal-radius: 12px;
+  --graph-node: var(--slate-strong);
+  --graph-node-tag: #2f9b8d;
+  --graph-node-attachment: #b98500;
+}
+
+.theme-light {
+  --code-normal: var(--ink);
+  --code-comment: #5a5f78;
+  --code-function: #1a55b0;
+  --code-important: #8f4300;
+  --code-keyword: #9c2563;
+  --code-operator: #a8241b;
+  --code-property: #00645b;
+  --code-punctuation: #4e546d;
+  --code-string: #14603a;
+  --code-tag: #a8241b;
+  --code-value: #6238b8;
+  --code-background: #f1f3f8;
+}
+
+.theme-dark { --text-on-accent: #1a1c29; }
+.theme-dark .checkbox-container.is-enabled { --toggle-thumb-color: var(--ink); }
+
+/* 6. File explorer --------------------------------------------------------- */
+
+.nav-folder-title:not([data-path*="/"]) {
+  --nav-collapse-icon-color: var(--ink);
+  --nav-collapse-icon-color-collapsed: var(--ink);
+  --collapse-icon-color: var(--ink);
+  --collapse-icon-color-collapsed: var(--ink);
+  --td-shade: var(--td-strong);
+  color: var(--ink);
+  background-color: var(--td-bright);
+  font-weight: 700;
+  margin-block: 4px;
+  padding-block: 6px;
+}
+
+/* In dark mode the strong shade is light: hovering clearly brightens */
+.theme-dark .nav-folder-title:not([data-path*="/"]) { --td-shade: white; }
+.theme-dark .nav-folder-title:not([data-path*="/"]):is(:hover, .has-focus) { --folder-mix: 76%; }
+
+body:not(.is-grabbing) .nav-folder-title:not([data-path*="/"]):hover,
+.nav-folder-title:not([data-path*="/"]).has-focus {
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--td-bright) var(--folder-mix, 88%), var(--td-shade));
+  font-weight: 700;
+}
+
+.nav-folder-title[data-path*="/"],
+body:not(.is-grabbing) .nav-folder-title[data-path*="/"]:hover { color: var(--text-normal); font-weight: 700; }
+
+/* Hover and selection: the folder color, lighter than the active note */
+.nav-file-title,
+.nav-folder-title[data-path*="/"] {
+  --nav-item-background-hover: color-mix(in srgb, var(--td-bright) var(--hover-mix, 20%), transparent);
+  --nav-item-background-selected: color-mix(in srgb, var(--td-bright) 34%, transparent);
+}
+
+.nav-file-title.is-active,
+body:not(.is-grabbing) .nav-file-title.is-active:hover {
+  color: var(--text-normal);
+  background-color: var(--td-pale);
+  font-weight: 700;
+}
+
+/* 7. Tab: the tab of the binder divider ------------------------------------ */
+
+.mod-root .workspace-tabs {
+  --tab-background-active: var(--td-bright);
+  --tab-text-color-active: var(--ink);
+  --tab-text-color-focused-active: var(--ink);
+  --tab-text-color-focused-active-current: var(--ink);
+  --tab-outline-width: 0px;
+}
+
+.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container { border-top: 5px solid var(--td-bright); }
+
+/* Stacked tabs: the spine of the active note carries the color */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header.is-active { background-color: var(--tab-background-active); }
+.mod-root .workspace-tabs.mod-stacked.mod-active .workspace-tab-header.is-active { --tab-background-active: var(--note-bright, var(--slate-bright)); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-coral) { --tab-background-active: var(--coral-bright); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-yellow) { --tab-background-active: var(--yellow-bright); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-turquoise) { --tab-background-active: var(--turquoise-bright); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-violet) { --tab-background-active: var(--violet-bright); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-blue) { --tab-background-active: var(--blue-bright); }
+.mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active:has(+ .workspace-leaf .folder-color-slate) { --tab-background-active: var(--slate-bright); }
+
+.theme-dark .workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button) { color: var(--ink); }
+
+.mod-root .workspace-tab-header.is-active {
+  --icon-color: var(--ink);
+  font-weight: 700;
+}
+
+/* 8. Content ---------------------------------------------------------------- */
+
+.callout {
+  background-color: color-mix(in srgb, var(--callout-color) 26%, var(--callout-mix));
+  overflow: hidden;
+}
+
+.callout-title { background-color: var(--callout-color); }
+.callout-title .callout-icon .svg-icon,
+.callout-title .callout-fold .svg-icon,
+.callout-title a { color: var(--ink); }
+.callout-content .callout { margin-block: 12px; }
+
+/* Inside a callout, tables follow the callout and not the note */
+.callout-content {
+  --table-header-background: color-mix(in srgb, var(--callout-color) 46%, var(--callout-mix));
+  --table-header-background-hover: var(--table-header-background);
+  --table-border-color: color-mix(in srgb, var(--callout-color) 70%, var(--callout-mix));
+}
+
+/* Obsidian spaces headings after a paragraph, but not after a callout or a formula */
+.markdown-rendered .el-div + div > :is(h1, h2, h3, h4, h5, h6),
+.markdown-rendered .callout + :is(h1, h2, h3, h4, h5, h6) { margin-top: var(--heading-spacing); }
+.markdown-rendered :is(h1, h2, h3), .inline-title { text-wrap: balance; }
+.markdown-rendered table, .bases-table-container { font-variant-numeric: tabular-nums; }
+
+/* Properties: Obsidian removes the padding of the pills, but here they have a fill */
+.metadata-property-value .multi-select-pill { --pill-padding-x: .55em; }
+
+.markdown-rendered blockquote { border-radius: 8px; padding-block: 10px; padding-inline-end: 16px; }
+.markdown-embed { border-radius: 8px; }
+
+input[data-task="/"]:checked, li[data-task="/"] > input:checked, li[data-task="/"] > p > input:checked {
+  background-color: transparent;
+  background-image: linear-gradient(90deg, var(--checkbox-color) 50%, transparent 50%);
+  border-color: var(--checkbox-color);
+}
+input[data-task="/"]:checked::after, li[data-task="/"] > input:checked::after, li[data-task="/"] > p > input:checked::after { display: none; }
+input[data-task="-"]:checked, li[data-task="-"] > input:checked, li[data-task="-"] > p > input:checked { background-color: var(--text-faint); border-color: var(--text-faint); }
+input[data-task="-"]:checked::after, li[data-task="-"] > input:checked::after, li[data-task="-"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
+input[data-task=">"]:checked::after, li[data-task=">"] > input:checked::after, li[data-task=">"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
+input[data-task="!"]:checked::after, li[data-task="!"] > input:checked::after, li[data-task="!"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v8M12 19v.1'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
+input[data-task="?"]:checked::after, li[data-task="?"] > input:checked::after, li[data-task="?"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9a4 4 0 1 1 5 4c-1 .4-1 1-1 2M12 20v.1'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
+input[data-task="*"]:checked::after, li[data-task="*"] > input:checked::after, li[data-task="*"] > p > input:checked::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 8l14 8M19 8 5 16'/%3E%3C/svg%3E"); -webkit-mask-size: 78%; }
