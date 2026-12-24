@@ -339,7 +339,7 @@
 | [Compline](themes/compline) | [baileylu121/obsidian-compline](https://github.com/baileylu121/obsidian-compline) | 3 | 1.0.3 | listed | [view](themes/compline/screenshot.png) |
 | [Composed](themes/composed) | [zjie-wang/obsidian-composed](https://github.com/zjie-wang/obsidian-composed) | 5 | 1.1.1 | listed | [view](themes/composed/screenshot.png) |
 | [Composer](themes/composer) | [vran-dev/obsidian-composer](https://github.com/vran-dev/obsidian-composer) | 18 | 1.0.0 | listed | [view](themes/composer/screenshot.png) |
-| [Composure](themes/composure) | [rztaylor/Composure](https://github.com/rztaylor/Composure) | 3 | 1.0.1 | listed | [view](themes/composure/screenshot.png) |
+| [Composure](themes/composure) | [rztaylor/Composure](https://github.com/rztaylor/Composure) | 3 | 1.0.1 | delisted | [view](themes/composure/screenshot.png) |
 | [Connect Da Dots](themes/connect-da-dots) | [kevork-nexacrawl-dev/obsidian-theme-Connect-Da-Dots](https://github.com/kevork-nexacrawl-dev/obsidian-theme-Connect-Da-Dots) | 2 | 1.0.1 | unlisted | [view](themes/connect-da-dots/screenshot.png) |
 | [Consolas](themes/consolas) | [pinei/obsidian-consolas-theme](https://github.com/pinei/obsidian-consolas-theme) | 12 | 1.0.13 | delisted | [view](themes/consolas/screenshot.png) |
 | [Contemporary](themes/contemporary) | [jsmorabito/obsidian-contemporary](https://github.com/jsmorabito/obsidian-contemporary) | 3 | 0.1.2 | listed | [view](themes/contemporary/screenshot.png) |

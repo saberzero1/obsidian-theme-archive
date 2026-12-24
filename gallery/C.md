@@ -136,7 +136,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/composed"><img src="../themes/composed/screenshot.png" alt="Composed" width="100%" loading="lazy"></a><br><a href="../themes/composed"><b>Composed</b></a></td>
 <td width="33%" valign="top"><a href="../themes/composer"><img src="../themes/composer/screenshot.png" alt="Composer" width="100%" loading="lazy"></a><br><a href="../themes/composer"><b>Composer</b></a></td>
-<td width="33%" valign="top"><a href="../themes/composure"><img src="../themes/composure/screenshot.png" alt="Composure" width="100%" loading="lazy"></a><br><a href="../themes/composure"><b>Composure</b></a></td>
+<td width="33%" valign="top"><a href="../themes/composure"><img src="../themes/composure/screenshot.png" alt="Composure" width="100%" loading="lazy"></a><br><a href="../themes/composure"><b>Composure</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/connect-da-dots"><img src="../themes/connect-da-dots/screenshot.png" alt="Connect Da Dots" width="100%" loading="lazy"></a><br><a href="../themes/connect-da-dots"><b>Connect Da Dots</b></a> <sub>(no longer listed)</sub></td>
