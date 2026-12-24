@@ -41,11 +41,14 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/knurl"><img src="../themes/knurl/screenshot.png" alt="Knurl" width="100%" loading="lazy"></a><br><a href="../themes/knurl"><b>Knurl</b></a></td>
 <td width="33%" valign="top"><a href="../themes/konban"><img src="../themes/konban/screenshot.png" alt="Konban" width="100%" loading="lazy"></a><br><a href="../themes/konban"><b>Konban</b></a></td>
-<td width="33%" valign="top"><a href="../themes/kuangjing"><img src="../themes/kuangjing/screenshot.jpg" alt="KuangJing" width="100%" loading="lazy"></a><br><a href="../themes/kuangjing"><b>KuangJing</b></a></td>
+<td width="33%" valign="top"><a href="../themes/kraft-paper"><img src="../themes/kraft-paper/screenshot.webp" alt="Kraft Paper" width="100%" loading="lazy"></a><br><a href="../themes/kraft-paper"><b>Kraft Paper</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/kuangjing"><img src="../themes/kuangjing/screenshot.jpg" alt="KuangJing" width="100%" loading="lazy"></a><br><a href="../themes/kuangjing"><b>KuangJing</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kuniklo-truo"><img src="../themes/kuniklo-truo/screenshot.png" alt="Kuniklo-Truo" width="100%" loading="lazy"></a><br><a href="../themes/kuniklo-truo"><b>Kuniklo-Truo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/kurokula"><img src="../themes/kurokula/screenshot.png" alt="Kurokula" width="100%" loading="lazy"></a><br><a href="../themes/kurokula"><b>Kurokula</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/kxc-cipher"><img src="../themes/kxc-cipher/screenshot.png" alt="KXC Cipher" width="100%" loading="lazy"></a><br><a href="../themes/kxc-cipher"><b>KXC Cipher</b></a></td>
 </tr>
 </table>
