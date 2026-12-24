@@ -150,7 +150,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/starfield"><img src="../themes/starfield/screenshot.png" alt="Starfield" width="100%" loading="lazy"></a><br><a href="../themes/starfield"><b>Starfield</b></a></td>
-<td width="33%" valign="top"><a href="../themes/starfold"><img src="../themes/starfold/screenshot.webp" alt="Starfold" width="100%" loading="lazy"></a><br><a href="../themes/starfold"><b>Starfold</b></a></td>
+<td width="33%" valign="top"><a href="../themes/starfold"><img src="../themes/starfold/screenshot.png" alt="Starfold" width="100%" loading="lazy"></a><br><a href="../themes/starfold"><b>Starfold</b></a></td>
 <td width="33%" valign="top"><a href="../themes/starlit-abyss"><img src="../themes/starlit-abyss/screenshot.png" alt="Starlit Abyss" width="100%" loading="lazy"></a><br><a href="../themes/starlit-abyss"><b>Starlit Abyss</b></a></td>
 </tr>
 <tr>

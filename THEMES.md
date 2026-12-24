@@ -1239,7 +1239,7 @@
 | [Srcery](themes/srcery) | [soykindabored/srcery-obsidian](https://github.com/soykindabored/srcery-obsidian) | 7 | 0.1.6 | listed | [view](themes/srcery/screenshot.png) |
 | [Standard Plus](themes/standard-plus) | [adamkdean/standard-plus-obsidian-theme](https://github.com/adamkdean/standard-plus-obsidian-theme) | 1 | 0.1.0 | listed | [view](themes/standard-plus/screenshot.png) |
 | [Starfield](themes/starfield) | [nickmilo/Starfield](https://github.com/nickmilo/Starfield) | 4 | 1.0.3 | listed | [view](themes/starfield/screenshot.png) |
-| [Starfold](themes/starfold) | [yknightmare-ctrl/starfold-theme](https://github.com/yknightmare-ctrl/starfold-theme) | 1 | 1.2.1 | listed | [view](themes/starfold/screenshot.webp) |
+| [Starfold](themes/starfold) | [yknightmare-ctrl/starfold-theme](https://github.com/yknightmare-ctrl/starfold-theme) | 1 | 1.2.1 | listed | [view](themes/starfold/screenshot.png) |
 | [Starlit Abyss](themes/starlit-abyss) | [jpcranford/obsidian-theme-StarlitAbyss](https://github.com/jpcranford/obsidian-theme-StarlitAbyss) | 11 | 1.3.3 | listed | [view](themes/starlit-abyss/screenshot.png) |
 | [Starship Helm Console](themes/starship-helm-console) | [anthonyfitzpatrick/obsidian-theme-lcars](https://github.com/anthonyfitzpatrick/obsidian-theme-lcars) | 14 | 1.0.3 | listed | [view](themes/starship-helm-console/screenshot.png) |
 | [Static Aurora](themes/static-aurora) | [ashotis/aurora-theme](https://github.com/ashotis/aurora-theme) | 5 | 1.1.0 | listed | [view](themes/static-aurora/screenshot.png) |
