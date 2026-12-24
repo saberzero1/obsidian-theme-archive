@@ -140,7 +140,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/astrum"><img src="../themes/astrum/screenshot.png" alt="Astrum" width="100%" loading="lazy"></a><br><a href="../themes/astrum"><b>Astrum</b></a></td>
-<td width="33%" valign="top"><a href="../themes/astryx"><img src="../themes/astryx/screenshot.webp" alt="Astryx" width="100%" loading="lazy"></a><br><a href="../themes/astryx"><b>Astryx</b></a></td>
+<td width="33%" valign="top"><a href="../themes/astryx"><img src="../themes/astryx/screenshot.png" alt="Astryx" width="100%" loading="lazy"></a><br><a href="../themes/astryx"><b>Astryx</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atelier"><img src="../themes/atelier/screenshot.png" alt="Atelier" width="100%" loading="lazy"></a><br><a href="../themes/atelier"><b>Atelier</b></a></td>
 </tr>
 <tr>
