@@ -1328,7 +1328,7 @@
 | [Typora-Vue](themes/typora-vue) | [zekunc/Obsidian-Typora-Vue-Theme](https://github.com/zekunc/Obsidian-Typora-Vue-Theme) | 7 | 1.0.4 | delisted | [view](themes/typora-vue/screenshot.png) |
 | [Tyrone Neon](themes/tyrone-neon) | [tyronejosee/tyrone-neon](https://github.com/tyronejosee/tyrone-neon) | 2 | 1.0.1 | listed | [view](themes/tyrone-neon/screenshot.png) |
 | [Ukiyo](themes/ukiyo) | [technerium/obsidian-ukiyo](https://github.com/technerium/obsidian-ukiyo) | 11 | 2.3.2 | listed | [view](themes/ukiyo/screenshot.png) |
-| [Ultra Lobster](themes/ultra-lobster) | [ble-ss/Ultra-Lobster](https://github.com/ble-ss/Ultra-Lobster) | 27 | 3.1.5 | delisted | [view](themes/ultra-lobster/screenshot.png) |
+| [Ultra Lobster](themes/ultra-lobster) | [ble-ss/Ultra-Lobster](https://github.com/ble-ss/Ultra-Lobster) | 27 | 3.1.5 | listed | [view](themes/ultra-lobster/screenshot.png) |
 | [Ultra Minimal](themes/ultra-minimal) | [tcrouzet/obsidian-ultra-minimal](https://github.com/tcrouzet/obsidian-ultra-minimal) | 38 | 0.0.38 | listed | [view](themes/ultra-minimal/screenshot.png) |
 | [Umbra](themes/umbra) | [kebl3541/Obsidian-Umbra](https://github.com/kebl3541/Obsidian-Umbra) | 7 | 1.1.5 | listed | [view](themes/umbra/screenshot.png) |
 | [Umbria](themes/umbria) | [cmdhertel/obsidian-umbria](https://github.com/cmdhertel/obsidian-umbria) | 4 | 1.2.0 | listed | [view](themes/umbria/screenshot.png) |
