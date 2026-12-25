@@ -211,7 +211,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/brainhack"><img src="../themes/brainhack/screenshot.png" alt="Brainhack" width="100%" loading="lazy"></a><br><a href="../themes/brainhack"><b>Brainhack</b></a></td>
 <td width="33%" valign="top"><a href="../themes/breadbox"><img src="../themes/breadbox/screenshot.png" alt="Breadbox" width="100%" loading="lazy"></a><br><a href="../themes/breadbox"><b>Breadbox</b></a></td>
-<td width="33%" valign="top"><a href="../themes/bruma"><img src="../themes/bruma/screenshot.webp" alt="Bruma" width="100%" loading="lazy"></a><br><a href="../themes/bruma"><b>Bruma</b></a></td>
+<td width="33%" valign="top"><a href="../themes/bruma"><img src="../themes/bruma/screenshot.png" alt="Bruma" width="100%" loading="lazy"></a><br><a href="../themes/bruma"><b>Bruma</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/brutal-gum"><img src="../themes/brutal-gum/screenshot.png" alt="Brutal Gum" width="100%" loading="lazy"></a><br><a href="../themes/brutal-gum"><b>Brutal Gum</b></a></td>
