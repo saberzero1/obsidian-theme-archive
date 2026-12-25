@@ -150,7 +150,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/atom-darker"><img src="../themes/atom-darker/screenshot.png" alt="Atom-Darker" width="100%" loading="lazy"></a><br><a href="../themes/atom-darker"><b>Atom-Darker</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/atreides"><img src="../themes/atreides/screenshot.webp" alt="Atreides" width="100%" loading="lazy"></a><br><a href="../themes/atreides"><b>Atreides</b></a></td>
+<td width="33%" valign="top"><a href="../themes/atreides"><img src="../themes/atreides/screenshot.png" alt="Atreides" width="100%" loading="lazy"></a><br><a href="../themes/atreides"><b>Atreides</b></a></td>
 <td width="33%" valign="top"><a href="../themes/aubade"><img src="../themes/aubade/screenshot.png" alt="Aubade" width="100%" loading="lazy"></a><br><a href="../themes/aubade"><b>Aubade</b></a></td>
 </tr>
 <tr>

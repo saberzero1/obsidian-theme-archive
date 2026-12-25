@@ -97,7 +97,7 @@
 | [Atom-Darker](themes/atom-darker) | [henriquemanduca/atom-darker-theme](https://github.com/henriquemanduca/atom-darker-theme) | 2 | 1.0.0 | delisted | [view](themes/atom-darker/screenshot.png) |
 | [Atom One Pro](themes/atom-one-pro) | [devabdallahabdelrahim/atom-one-pro-obsidian](https://github.com/devabdallahabdelrahim/atom-one-pro-obsidian) | 4 | 2.0.1 | listed | [view](themes/atom-one-pro/screenshot.png) |
 | [Dust](themes/atomus-ph17) | [ph17/Dust](https://github.com/ph17/Dust) | 27 | 1.3.1 | removed | [view](themes/atomus-ph17/screenshot.png) |
-| [Atreides](themes/atreides) | [keylimevi/obsidian-atreides-theme](https://github.com/keylimevi/obsidian-atreides-theme) | 1 | 1.0.0 | listed | [view](themes/atreides/screenshot.webp) |
+| [Atreides](themes/atreides) | [keylimevi/obsidian-atreides-theme](https://github.com/keylimevi/obsidian-atreides-theme) | 1 | 1.0.0 | listed | [view](themes/atreides/screenshot.png) |
 | [Aubade](themes/aubade) | [ducktapekiller/obsidian-aubade](https://github.com/ducktapekiller/obsidian-aubade) | 9 | 1.0.8 | listed | [view](themes/aubade/screenshot.png) |
 | [Auger](themes/auger) | [davidgolding/obsidian-auger](https://github.com/davidgolding/obsidian-auger) | 23 | 1.4.4 | delisted | [view](themes/auger/screenshot.png) |
 | [Aura](themes/aura) | [shadowash8/obsidian-aura](https://github.com/shadowash8/obsidian-aura) | 34 | 2.3.5 | listed | [view](themes/aura/screenshot.png) |
