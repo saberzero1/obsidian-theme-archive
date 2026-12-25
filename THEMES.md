@@ -374,7 +374,7 @@
 | [CyberDynalSynth](themes/cyberdynalsynth) | [nickmilo/CyberDynalSynth](https://github.com/nickmilo/CyberDynalSynth) | 1 | legacy-20200523 | delisted | [view](themes/cyberdynalsynth/screenshot.png) |
 | [CyberGlow](themes/cyberglow) | [devm0nk3y/CyberGlow](https://github.com/devm0nk3y/CyberGlow) | 5 | 2.0.0 | listed | [view](themes/cyberglow/screenshot.png) |
 | [Cyberpunk](themes/cyberpunk) | [nxxxsooo/obsidian-cyberpunk-theme](https://github.com/nxxxsooo/obsidian-cyberpunk-theme) | 3 | 1.1.1 | listed | [view](themes/cyberpunk/screenshot.png) |
-| [Cyberpunk OS](themes/cyberpunk-os) | [white-wolf-dv/Cyberpunk-OS](https://github.com/white-wolf-dv/Cyberpunk-OS) | 2 | 1.1.2 | listed | [view](themes/cyberpunk-os/screenshot.webp) |
+| [Cyberpunk OS](themes/cyberpunk-os) | [white-wolf-dv/Cyberpunk-OS](https://github.com/white-wolf-dv/Cyberpunk-OS) | 2 | 1.1.2 | listed | [view](themes/cyberpunk-os/screenshot.png) |
 | [CyberRust](themes/cyberrust) | [michalspirko/cyberrust-obsidian-theme](https://github.com/michalspirko/cyberrust-obsidian-theme) | 2 | 0.2.0 | listed | [view](themes/cyberrust/screenshot.png) |
 | [Cybertron](themes/cybertron) | [nickmilo/Cybertron](https://github.com/nickmilo/Cybertron) | 49 | 2.3.0 | listed | [view](themes/cybertron/screenshot.png) |
 | [Cybertron 3](themes/cybertron-3) | [igor2c/cybertron-3](https://github.com/igor2c/cybertron-3) | 5 | 1.0.4 | delisted | [view](themes/cybertron-3/screenshot.png) |
@@ -899,7 +899,7 @@
 | [Nibble](themes/nibble) | [n3xtb1te/Nibble](https://github.com/n3xtb1te/Nibble) | 2 | 0.2.0 | listed | [view](themes/nibble/screenshot.png) |
 | [NichNeumor](themes/nichneumor) | [nichtigott/NichNeumor](https://github.com/nichtigott/NichNeumor) | 26 | 2.7.4 | delisted | [view](themes/nichneumor/screenshot.jpg) |
 | [Nier](themes/nier) | [exloseur3d/nier-theme](https://github.com/exloseur3d/nier-theme) | 22 | 0.1.055 | listed | [view](themes/nier/screenshot.png) |
-| [Night City Edgerunners](themes/night-city-edgerunners) | [white-wolf-dv/Night-City-Edgerunners](https://github.com/white-wolf-dv/Night-City-Edgerunners) | 1 | 1.0.0 | listed | [view](themes/night-city-edgerunners/screenshot.webp) |
+| [Night City Edgerunners](themes/night-city-edgerunners) | [white-wolf-dv/Night-City-Edgerunners](https://github.com/white-wolf-dv/Night-City-Edgerunners) | 1 | 1.0.0 | listed | [view](themes/night-city-edgerunners/screenshot.png) |
 | [Night Owl](themes/night-owl) | [AstroAir/obsidian-night-owl](https://github.com/AstroAir/obsidian-night-owl) | 5 | 1.0.0 | delisted, repo gone |  |
 | [Night Owl Classic](themes/night-owl-classic) | [mspirek/night-owl-classic](https://github.com/mspirek/night-owl-classic) | 2 | 1.0.4 | listed | [view](themes/night-owl-classic/screenshot.png) |
 | [Night Owl Native](themes/night-owl-native) | [huydnd/night-owl-obsidian-theme](https://github.com/huydnd/night-owl-obsidian-theme) | 2 | 1.0.0 | listed |  |

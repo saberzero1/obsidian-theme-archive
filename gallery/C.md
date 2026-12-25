@@ -190,7 +190,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cyberpunk-os"><img src="../themes/cyberpunk-os/screenshot.webp" alt="Cyberpunk OS" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk-os"><b>Cyberpunk OS</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberpunk-os"><img src="../themes/cyberpunk-os/screenshot.png" alt="Cyberpunk OS" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk-os"><b>Cyberpunk OS</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.png" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
 </tr>
 <tr>

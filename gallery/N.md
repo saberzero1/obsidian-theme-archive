@@ -54,7 +54,7 @@
 <td width="33%" valign="top"><a href="../themes/nier"><img src="../themes/nier/screenshot.png" alt="Nier" width="100%" loading="lazy"></a><br><a href="../themes/nier"><b>Nier</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/night-city-edgerunners"><img src="../themes/night-city-edgerunners/screenshot.webp" alt="Night City Edgerunners" width="100%" loading="lazy"></a><br><a href="../themes/night-city-edgerunners"><b>Night City Edgerunners</b></a></td>
+<td width="33%" valign="top"><a href="../themes/night-city-edgerunners"><img src="../themes/night-city-edgerunners/screenshot.png" alt="Night City Edgerunners" width="100%" loading="lazy"></a><br><a href="../themes/night-city-edgerunners"><b>Night City Edgerunners</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night-owl-classic"><img src="../themes/night-owl-classic/screenshot.png" alt="Night Owl Classic" width="100%" loading="lazy"></a><br><a href="../themes/night-owl-classic"><b>Night Owl Classic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night-ridge"><img src="../themes/night-ridge/screenshot.png" alt="Night Ridge" width="100%" loading="lazy"></a><br><a href="../themes/night-ridge"><b>Night Ridge</b></a></td>
 </tr>
