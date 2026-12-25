@@ -1,0 +1,993 @@
+/* Fluent Islands: Windows Fluent styling, floating islands and a raised note page. */
+
+/* @settings
+
+name: Fluent Islands
+id: fluent-islands
+settings:
+  - id: fi-window
+    title: Window and islands
+    type: heading
+    level: 1
+  - id: fi-tint
+    title: Mica tint
+    description: Strength of the window background colour
+    type: variable-number-slider
+    default: 50
+    min: 0
+    max: 100
+    step: 5
+  - id: fi-gap
+    title: Island gap
+    description: Space between the islands
+    type: variable-number-slider
+    default: 10
+    min: 4
+    max: 20
+    step: 1
+    format: px
+  - id: fi-radius
+    title: Island corners
+    description: Corner rounding on the islands
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  - id: fi-hide-title
+    title: Hide the window title
+    description: Leave the strip beside the window buttons empty
+    type: class-toggle
+  - id: fi-note
+    title: Note page
+    type: heading
+    level: 1
+  - id: fi-no-page
+    title: Turn off the page
+    description: Show notes straight on the island. Obsidian's Readable line length then sets the width
+    type: class-toggle
+  - id: fi-contrast
+    title: Page contrast
+    description: Difference between the page and the desk behind it
+    type: variable-number-slider
+    default: 40
+    min: 0
+    max: 100
+    step: 5
+  - id: fi-page-width
+    title: Page width
+    description: Widest the page can grow. Available while the page is on
+    type: variable-number-slider
+    default: 950
+    min: 560
+    max: 1200
+    step: 10
+    format: px
+  - id: fi-files
+    title: File explorer
+    type: heading
+    level: 1
+  - id: fi-density
+    title: Row density
+    description: Height of file and folder rows
+    type: class-select
+    allowEmpty: false
+    default: fi-density-comfortable
+    options:
+      - label: Compact
+        value: fi-density-compact
+      - label: Comfortable
+        value: fi-density-comfortable
+      - label: Spacious
+        value: fi-density-spacious
+  - id: fi-no-file-icons
+    title: Hide file and folder icons
+    description: Only needed if you want no icons at all. Files that get an icon from Iconize or Icon Palette already skip the theme's
+    type: class-toggle
+  - id: fi-plugins
+    title: Plugins
+    type: heading
+    level: 1
+  - id: fi-admonition
+    title: Admonition style
+    description: Applies to callouts as well
+    type: class-select
+    allowEmpty: false
+    default: fi-admonition-card
+    options:
+      - label: Tinted card
+        value: fi-admonition-card
+      - label: Outline
+        value: fi-admonition-outline
+      - label: Title only
+        value: fi-admonition-title
+  - id: fi-no-guides
+    title: Hide nested property guides
+    description: Remove the lines that show each level
+    type: class-toggle
+    default: true
+  - id: fi-pet-original
+    title: Keep Vault Pet's own colours
+    description: By default the pet's tab is recoloured to match. This works best with the pet's Auto theme
+    type: class-toggle
+
+*/
+
+/* ---------- Tokens ---------- */
+
+body {
+  --accent-h: 199;
+  --accent-s: 100%;
+  --accent-l: 69%;
+
+  --fi-tint: 50;
+  --fi-gap: 10px;
+  --fi-radius: 8px;
+  --fi-contrast: 40;
+  --fi-page-width: 950px;
+  --fi-page-pad: clamp(18px, 7cqi, 56px);
+  --fi-strip: 40px;
+  --fi-file-row-pad: 7px;
+
+  --font-interface-theme: "Segoe UI Variable Text", "Segoe UI";
+  --font-text-theme: "Segoe UI Variable Text", "Segoe UI";
+  --font-monospace-theme: "Cascadia Code", "Cascadia Mono", Consolas;
+  --fi-font-display: "Segoe UI Variable Display", var(--font-text);
+
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --input-radius: 4px;
+  --icon-stroke-width: 1.5px;
+  --icon-xs-stroke-width: 1.75px;
+  --icon-s-stroke-width: 1.5px;
+  --icon-m-stroke-width: 1.5px;
+  --icon-l-stroke-width: 1.5px;
+
+  --header-height: 44px;
+  --ribbon-width: 48px;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --divider-color: transparent;
+
+  --file-header-border: 1px solid var(--fi-seam);
+  --file-header-background: var(--fi-island);
+  --file-header-background-focused: var(--fi-island);
+
+  --tab-container-background: var(--fi-island-header);
+  --sidebar-tab-container-background: var(--fi-island-header);
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --tab-outline-color: var(--fi-seam);
+  --tab-curve: 0px;
+  --tab-radius: 4px;
+  --tab-radius-active: 6px;
+  --tab-width: 240px;
+  --tab-background-active: transparent;
+  --tab-divider-color: transparent;
+
+  --nav-item-radius: 4px;
+  --nav-item-color: var(--fi-text-2);
+  --nav-item-background-active: var(--fi-selected);
+  --nav-item-background-selected: var(--fi-selected);
+  --nav-item-weight-active: inherit;
+
+  --status-bar-position: relative;
+  --status-bar-background: transparent;
+  --status-bar-border-width: 0;
+  --status-bar-radius: 0;
+
+  --menu-background: var(--fi-flyout);
+  --menu-radius: 8px;
+  --modal-background: var(--fi-island);
+  --modal-sidebar-background: var(--fi-island-header);
+  --prompt-background: var(--fi-flyout);
+  --setting-items-background: var(--fi-card);
+  --setting-items-radius: 6px;
+
+  --h1-size: 1.75em;
+  --h2-size: 1.5em;
+  --h3-size: 1.25em;
+  --h4-size: 1.125em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h1-font: var(--fi-font-display);
+  --h2-font: var(--fi-font-display);
+  --h3-font: var(--fi-font-display);
+  --inline-title-size: 2.125em;
+  --inline-title-weight: 600;
+  --hr-thickness: 1px;
+
+  --link-decoration-thickness: 1px;
+  --blockquote-border-thickness: 0px;
+  --blockquote-background-color: var(--fi-subtle);
+  --code-background: var(--fi-well);
+  --code-border-width: 1px;
+  --table-header-background: var(--fi-subtle);
+  --tag-background: color-mix(in srgb, var(--interactive-accent) 16%, transparent);
+  --tag-background-hover: color-mix(in srgb, var(--interactive-accent) 26%, transparent);
+  --checkbox-radius: 4px;
+  --checkbox-size: 18px;
+
+  --metadata-background: var(--fi-card);
+  --metadata-border-width: 1px;
+  --metadata-border-color: var(--background-modifier-border);
+  --metadata-border-radius: 6px;
+  --metadata-padding: 10px 14px;
+
+  --callout-radius: 6px;
+  --callout-padding: 12px 16px;
+  --callout-blend-mode: normal;
+  --callout-title-color: var(--text-normal);
+  --callout-info: var(--interactive-accent);
+  --callout-default: var(--interactive-accent);
+  --callout-todo: var(--interactive-accent);
+  --callout-summary: var(--color-cyan);
+  --callout-tip: var(--color-green);
+  --callout-important: var(--color-purple);
+  --callout-success: var(--color-green);
+  --callout-question: var(--color-purple);
+  --callout-warning: var(--color-yellow);
+  --callout-fail: var(--color-red);
+  --callout-error: var(--color-red);
+  --callout-bug: var(--color-red);
+  --callout-example: var(--color-purple);
+  --callout-quote: var(--text-muted);
+
+  /* Dark text on light accents, light text on dark ones. */
+  --text-on-accent: oklch(from var(--interactive-accent) clamp(0.2, (0.62 - l) * 1000, 0.98) 0.02 h);
+}
+
+.theme-dark {
+  --fi-mica: #1b1d21;
+  --fi-mica-a: #2f4054;
+  --fi-mica-b: #35344f;
+  --fi-island: #292b30;
+  --fi-island-header: #24262a;
+  --fi-island-stroke: rgba(255, 255, 255, 0.075);
+  --fi-island-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+  --fi-seam: rgba(0, 0, 0, 0.3);
+  --fi-desk: color-mix(in srgb, #0b0b0c calc(var(--fi-contrast) * 1%), #1f2125);
+  --fi-page: color-mix(in srgb, #3c3e43 calc(var(--fi-contrast) * 1%), #23252a);
+  --fi-page-stroke: rgba(255, 255, 255, 0.09);
+  --fi-page-shadow: 0 8px 20px rgba(0, 0, 0, 0.34), 0 0 2px rgba(0, 0, 0, 0.4);
+  --fi-card: rgba(255, 255, 255, 0.04);
+  --fi-well: rgba(0, 0, 0, 0.28);
+  --fi-subtle: rgba(255, 255, 255, 0.045);
+  --fi-selected: rgba(255, 255, 255, 0.085);
+  --fi-flyout: #303238;
+  --fi-tab: #383a40;
+  --fi-tab-stroke: rgba(255, 255, 255, 0.13);
+  --fi-control: rgba(255, 255, 255, 0.065);
+  --fi-control-hover: rgba(255, 255, 255, 0.095);
+  --fi-control-stroke: rgba(255, 255, 255, 0.09);
+  --fi-control-line: rgba(255, 255, 255, 0.5);
+  --fi-text-2: #cfd1d7;
+
+  --color-red: #ff99a4;
+  --color-orange: #ffb36b;
+  --color-yellow: #fce100;
+  --color-green: #6ccb5f;
+  --color-cyan: #5fd4d0;
+  --color-blue: #60cdff;
+  --color-purple: #b4a0ff;
+  --color-pink: #f2a5d0;
+  --color-red-rgb: 255, 153, 164;
+  --color-orange-rgb: 255, 179, 107;
+  --color-yellow-rgb: 252, 225, 0;
+  --color-green-rgb: 108, 203, 95;
+  --color-cyan-rgb: 95, 212, 208;
+  --color-blue-rgb: 96, 205, 255;
+  --color-purple-rgb: 180, 160, 255;
+  --color-pink-rgb: 242, 165, 208;
+
+  --color-base-00: #2d2f34;
+  --color-base-05: #2b2d32;
+  --color-base-10: #26282c;
+  --color-base-20: #292b30;
+  --color-base-25: #33353b;
+  --color-base-30: #3d4047;
+  --color-base-35: #484b53;
+  --color-base-40: #5d616b;
+  --color-base-50: #9a9da6;
+  --color-base-60: #a6a9b1;
+  --color-base-70: #b9bcc4;
+  --color-base-100: #e9eaee;
+
+  --background-primary: var(--fi-page);
+  --background-secondary: var(--fi-island);
+  --background-modifier-border: rgba(255, 255, 255, 0.09);
+  --background-modifier-border-hover: rgba(255, 255, 255, 0.14);
+  --background-modifier-hover: rgba(255, 255, 255, 0.06);
+  --background-modifier-form-field: rgba(255, 255, 255, 0.055);
+  --background-modifier-cover: rgba(0, 0, 0, 0.45);
+  --interactive-normal: var(--fi-control);
+  --interactive-hover: var(--fi-control-hover);
+  --text-accent: var(--color-accent);
+  --text-highlight-bg: rgba(252, 225, 0, 0.24);
+  --highlight-mix-blend-mode: normal;
+  --text-highlight-color: #fff6b0;
+  --code-keyword: #c3a6ff;
+  --code-string: #f2b48a;
+  --shadow-s: 0 8px 16px rgba(0, 0, 0, 0.3), 0 0 2px rgba(0, 0, 0, 0.4);
+  --shadow-l: 0 24px 48px rgba(0, 0, 0, 0.4);
+  --input-shadow: inset 0 0 0 1px var(--fi-control-stroke);
+  --input-shadow-hover: inset 0 0 0 1px var(--fi-control-stroke);
+}
+
+.theme-light {
+  --accent-h: 209;
+  --accent-s: 100%;
+  --accent-l: 36%;
+
+  --fi-mica: #e9edf2;
+  --fi-mica-a: #b9d6f2;
+  --fi-mica-b: #d3cdf0;
+  --fi-island: #fafbfc;
+  --fi-island-header: #f1f4f7;
+  --fi-island-stroke: rgba(20, 34, 54, 0.11);
+  --fi-island-shadow: 0 2px 4px rgba(20, 34, 54, 0.06);
+  --fi-seam: rgba(20, 34, 54, 0.09);
+  --fi-desk: color-mix(in srgb, #c3cad4 calc(var(--fi-contrast) * 1%), #f5f7f9);
+  --fi-page: #ffffff;
+  --fi-page-stroke: rgba(20, 34, 54, 0.1);
+  --fi-page-shadow: 0 8px 20px rgba(20, 34, 54, 0.12), 0 0 2px rgba(20, 34, 54, 0.14);
+  --fi-card: #f6f8fa;
+  --fi-well: #f3f5f8;
+  --fi-subtle: rgba(20, 34, 54, 0.035);
+  --fi-selected: rgba(20, 34, 54, 0.07);
+  --fi-flyout: #fcfdfe;
+  --fi-tab: #ffffff;
+  --fi-tab-stroke: rgba(20, 34, 54, 0.14);
+  --fi-control: #ffffff;
+  --fi-control-hover: #f3f6f9;
+  --fi-control-stroke: rgba(20, 34, 54, 0.14);
+  --fi-control-line: rgba(20, 34, 54, 0.5);
+  --fi-text-2: #34383f;
+
+  --color-red: #c42b1c;
+  --color-orange: #b34700;
+  --color-yellow: #856400;
+  --color-green: #0f7b0f;
+  --color-cyan: #0a7580;
+  --color-blue: #005fb8;
+  --color-purple: #6b4fc8;
+  --color-pink: #b02a76;
+  --color-red-rgb: 196, 43, 28;
+  --color-orange-rgb: 179, 71, 0;
+  --color-yellow-rgb: 133, 100, 0;
+  --color-green-rgb: 15, 123, 15;
+  --color-cyan-rgb: 10, 117, 128;
+  --color-blue-rgb: 0, 95, 184;
+  --color-purple-rgb: 107, 79, 200;
+  --color-pink-rgb: 176, 42, 118;
+
+  --color-base-00: #ffffff;
+  --color-base-05: #fafbfc;
+  --color-base-10: #f6f8fa;
+  --color-base-20: #f1f4f7;
+  --color-base-25: #e6eaef;
+  --color-base-30: #d9dee5;
+  --color-base-35: #c8cfd8;
+  --color-base-40: #a9b1bc;
+  --color-base-50: #636973;
+  --color-base-60: #5f656f;
+  --color-base-70: #535963;
+  --color-base-100: #1b1d21;
+
+  --background-primary: var(--fi-page);
+  --background-secondary: var(--fi-island);
+  --background-modifier-border: rgba(20, 34, 54, 0.12);
+  --background-modifier-border-hover: rgba(20, 34, 54, 0.2);
+  --background-modifier-hover: rgba(20, 34, 54, 0.05);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-cover: rgba(20, 28, 40, 0.3);
+  --interactive-normal: var(--fi-control);
+  --interactive-hover: var(--fi-control-hover);
+  --text-accent: var(--color-accent);
+  --text-highlight-bg: rgba(255, 213, 0, 0.42);
+  --code-keyword: #6b4fc8;
+  --code-string: #a33a00;
+  --shadow-s: 0 8px 16px rgba(20, 34, 54, 0.14), 0 0 2px rgba(20, 34, 54, 0.16);
+  --shadow-l: 0 24px 48px rgba(20, 34, 54, 0.2);
+  --input-shadow: inset 0 0 0 1px var(--fi-control-stroke);
+  --input-shadow-hover: inset 0 0 0 1px var(--fi-control-stroke);
+}
+
+/* ---------- Window ---------- */
+
+.app-container {
+  background:
+    radial-gradient(900px 520px at 6% 0%, color-mix(in srgb, var(--fi-mica-a) calc(var(--fi-tint) * 1%), transparent), transparent 75%),
+    radial-gradient(900px 600px at 100% 100%, color-mix(in srgb, var(--fi-mica-b) calc(var(--fi-tint) * 1%), transparent), transparent 75%),
+    var(--fi-mica);
+}
+
+body:not(.is-mobile) .horizontal-main-container,
+body:not(.is-mobile) .workspace,
+body:not(.is-mobile) .workspace-split,
+body:not(.is-mobile) .workspace-split.mod-root {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace {
+  padding: var(--fi-gap) var(--fi-gap) 0;
+  padding-inline-start: 0;
+}
+
+body:not(.is-mobile, .show-ribbon) .workspace {
+  padding-inline-start: var(--fi-gap);
+}
+
+/* The hidden window frame gets a strip of its own above the islands. */
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .workspace {
+  padding-top: var(--fi-strip);
+}
+
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--fi-strip);
+  -webkit-app-region: drag;
+}
+
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .sidebar-toggle-button {
+  position: fixed;
+  top: 0;
+  height: var(--fi-strip);
+  z-index: var(--layer-cover);
+  background-color: transparent;
+  border: 0;
+  -webkit-app-region: no-drag;
+}
+
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .sidebar-toggle-button.mod-left {
+  inset-inline-start: var(--frame-left-space, 0px);
+}
+
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .sidebar-toggle-button.mod-right {
+  inset-inline-end: calc(var(--frame-right-space, 0px) + 4px);
+}
+
+body.is-hidden-frameless:not(.starter, .is-popout-modal, .is-fullscreen, .is-mobile) .titlebar {
+  height: var(--fi-strip);
+  background-color: transparent;
+}
+
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile) .titlebar-button-container.mod-right,
+body.is-hidden-frameless:not(.is-fullscreen, .is-mobile).is-focused .titlebar-button-container.mod-right {
+  height: var(--fi-strip);
+  background-color: transparent;
+}
+
+body.mod-windows .titlebar-button-container.mod-right .titlebar-button.mod-close:hover {
+  background-color: #c42b1c;
+  color: #fff;
+}
+
+body.is-hidden-frameless.obsidian-app:not(.is-fullscreen, .is-mobile, .fi-hide-title):not(.starter, .is-popout-modal) .titlebar-text {
+  display: flex;
+  justify-content: flex-start;
+  padding-inline: calc(var(--frame-left-space, 0px) + var(--ribbon-width) + 8px) 200px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-normal);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.is-hidden-frameless:not(.is-fullscreen) .workspace-tabs.mod-top-left-space .workspace-tab-header-container,
+.is-hidden-frameless:not(.is-fullscreen) .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-inline: var(--size-2-3);
+}
+
+/* Ribbon */
+.workspace-ribbon.mod-primary {
+  margin-top: 0;
+  padding-block: 4px;
+  border-inline-end: 0;
+}
+
+body:not(.is-hidden-frameless) .workspace-ribbon.mod-primary,
+body.is-fullscreen .workspace-ribbon.mod-primary {
+  margin-top: var(--header-height);
+}
+
+.workspace-ribbon.mod-primary::before {
+  display: none;
+}
+
+.side-dock-ribbon-action {
+  width: 32px;
+  height: 32px;
+  --icon-m: 18px;
+}
+
+/* ---------- Islands ---------- */
+
+body:not(.is-mobile) .workspace-tabs {
+  border: 1px solid var(--fi-island-stroke);
+  border-radius: var(--fi-radius);
+  background-color: var(--fi-island);
+  box-shadow: var(--fi-island-shadow);
+}
+
+body:not(.is-mobile) .workspace-split:not(.is-sidedock-collapsed) {
+  gap: var(--fi-gap);
+}
+
+body:not(.is-mobile) .workspace-split.mod-left-split:not(.is-sidedock-collapsed) {
+  margin-inline-end: var(--fi-gap);
+}
+
+body:not(.is-mobile) .workspace-split.mod-right-split:not(.is-sidedock-collapsed) {
+  margin-inline-start: var(--fi-gap);
+}
+
+/* Drag handles sit in the gap between the islands. */
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle {
+  inset-inline-end: calc(var(--fi-gap) / -2 - 2px);
+  height: 100%;
+}
+
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle {
+  inset-inline-start: calc(var(--fi-gap) / -2 - 2px);
+  height: 100%;
+}
+
+.workspace-sidedock-vault-profile {
+  border: 1px solid var(--fi-island-stroke);
+  border-radius: var(--fi-radius);
+  background-color: var(--fi-island);
+  box-shadow: var(--fi-island-shadow);
+}
+
+body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon {
+  order: 2;
+  margin-inline-start: auto;
+}
+
+/* Settings sits at the foot of the ribbon, below the ribbon's own buttons. */
+@supports (anchor-name: --fi) {
+  body.show-ribbon:not(.is-mobile) .workspace-ribbon.mod-primary {
+    anchor-name: --fi-ribbon;
+    padding-bottom: 44px;
+  }
+
+  body.show-ribbon:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-actions > .clickable-icon:last-child {
+    position: fixed;
+    position-anchor: --fi-ribbon;
+    bottom: calc(anchor(bottom) + 5px);
+    inset-inline-start: calc(anchor(start) + 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    --icon-size: 18px;
+    z-index: var(--layer-sidedock);
+  }
+
+  /* Obsidian hides a collapsed sidebar with an inline style, which would take the settings
+     button with it. Keep an empty, zero-width sidebar so the button stays in the ribbon. */
+  body.show-ribbon:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed {
+    display: flex !important;
+    visibility: hidden;
+  }
+
+  body.show-ribbon:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed > :not(.workspace-sidedock-vault-profile) {
+    display: none;
+  }
+
+  body.show-ribbon:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed > .workspace-sidedock-vault-profile {
+    position: absolute;
+  }
+
+  body.show-ribbon:not(.is-mobile) .workspace-split.mod-left-split.is-sidedock-collapsed .workspace-drawer-vault-actions > .clickable-icon:last-child {
+    visibility: visible;
+  }
+}
+
+/* ---------- Tabs ---------- */
+
+.workspace-tab-header-container .workspace-tab-header::before {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 5px 0;
+  gap: 4px;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container .workspace-tab-header {
+  padding: 0;
+  border: 1px solid transparent;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: var(--fi-tab);
+  border-color: var(--fi-tab-stroke);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --tab-font-weight: 600;
+}
+
+.workspace .mod-root .workspace-tab-header-inner {
+  padding-inline: 12px 6px;
+}
+
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+/* The accent line: a share of the tab's width in the editor, short under sidebar icons. */
+.workspace-tab-header-container .workspace-tab-header.is-active::after,
+.workspace .mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto 12% 0;
+  width: auto;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--interactive-accent);
+  box-shadow: none;
+  clip-path: none;
+}
+
+.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active::after {
+  inset: auto calc(50% - 8px) 0;
+  height: 3px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header-container-inner {
+  margin: 0;
+  padding: 5px 0;
+  gap: 4px;
+}
+
+body:not(.is-mobile) .mod-sidedock .workspace-tab-header-container .workspace-tab-header {
+  width: 36px;
+}
+
+.mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--text-normal);
+}
+
+.workspace-tab-header-new-tab,
+.workspace-tab-header-tab-list {
+  padding-block: 0;
+}
+
+/* ---------- Note header ---------- */
+
+.view-header-title-parent {
+  font-size: var(--font-ui-small);
+}
+
+.is-focused .workspace-leaf.mod-active .view-header-title,
+.view-header-title {
+  font-weight: 600;
+}
+
+/* ---------- Sidebar content ---------- */
+
+.workspace-split:not(.mod-root) .nav-header {
+  padding: 6px 8px;
+}
+
+.tree-item-self.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(50% - 8px);
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: var(--interactive-accent);
+}
+
+.workspace-leaf-content[data-type="file-explorer"] {
+  --nav-item-padding: var(--fi-file-row-pad) var(--size-4-2) var(--fi-file-row-pad) var(--size-4-6);
+  --nav-item-parent-padding: var(--nav-item-padding);
+}
+
+.fi-density-compact {
+  --fi-file-row-pad: 4px;
+}
+
+.fi-density-spacious {
+  --fi-file-row-pad: 10px;
+}
+
+.nav-folder-title {
+  color: var(--text-normal);
+}
+
+/* File and folder icons, skipped where an icon plugin already added one. */
+body:not(.fi-no-file-icons) .nav-files-container .nav-folder-title:not(:has(.iconize-icon, .icon-palette-icon)) .nav-folder-title-content::before,
+body:not(.fi-no-file-icons) .nav-files-container .nav-file-title:not(:has(.iconize-icon, .icon-palette-icon)) .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 8px;
+  vertical-align: -3px;
+  background-color: var(--text-faint);
+  -webkit-mask: var(--fi-icon) center / contain no-repeat;
+  --fi-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5'/%3E%3C/svg%3E");
+}
+
+body:not(.fi-no-file-icons) .nav-files-container .nav-folder-title:not(:has(.iconize-icon, .icon-palette-icon)) .nav-folder-title-content::before {
+  background-color: var(--interactive-accent);
+  --fi-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+}
+
+body:not(.fi-no-file-icons) .nav-files-container .nav-file-title.is-active .nav-file-title-content::before {
+  background-color: var(--interactive-accent);
+}
+
+.search-result-file-match {
+  border-radius: 4px;
+}
+
+/* ---------- Note page ---------- */
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-leaf,
+body:not(.is-mobile) .workspace-split.mod-root .view-content {
+  background-color: var(--fi-island);
+}
+
+.workspace-leaf-content[data-type="markdown"] {
+  container-type: inline-size;
+}
+
+body:not(.is-mobile, .fi-no-page) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content,
+body:not(.is-mobile) .mod-root .workspace-leaf-content:is([data-type="graph"], [data-type="canvas"], [data-type="localgraph"]) > .view-content {
+  background-color: var(--fi-desk);
+}
+
+body:not(.is-mobile, .fi-no-page) .mod-root .workspace-leaf-content[data-type="markdown"] {
+  /* The page sets the width itself, whether or not Readable line length is on. */
+  --file-line-width: calc(var(--fi-page-width) - 2 * var(--fi-page-pad));
+  --file-margins-y: 28px;
+  --file-margins-x: clamp(8px, 3cqi, 32px);
+}
+
+body:not(.is-mobile) .mod-root .markdown-reading-view > .markdown-preview-view {
+  background-color: transparent;
+}
+
+body:not(.is-mobile, .fi-no-page) .mod-root .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer,
+body:not(.is-mobile, .fi-no-page) .mod-root .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer {
+  padding: clamp(18px, 6cqi, 44px) var(--fi-page-pad) 56px;
+  background-color: var(--fi-page);
+  border: 1px solid var(--fi-page-stroke);
+  border-radius: 4px;
+  box-shadow: var(--fi-page-shadow);
+}
+
+body:not(.is-mobile, .fi-no-page) .mod-root .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer {
+  box-sizing: border-box;
+  max-width: var(--fi-page-width);
+  margin-inline: auto;
+}
+
+/* Reading view sets its content height itself, so padding has to be added outside it. */
+body:not(.is-mobile, .fi-no-page) .mod-root .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer {
+  box-sizing: content-box;
+  max-width: calc(var(--file-line-width) - 2px);
+  margin-inline: auto;
+}
+
+/* ---------- Note content ---------- */
+
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container {
+  transform: none;
+}
+
+.metadata-container {
+  margin-block-end: 1.6rem;
+}
+
+.markdown-rendered blockquote {
+  padding: 12px 18px;
+  border-radius: 6px;
+}
+
+body.theme-dark .markdown-rendered mark,
+body.theme-dark .cm-s-obsidian span.cm-highlight {
+  color: var(--text-highlight-color);
+  border-radius: 3px;
+}
+
+.markdown-rendered table {
+  font-size: 0.94em;
+}
+
+.markdown-rendered th,
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  padding: 8px 12px;
+}
+
+/* A header row with nothing in it shrinks to a thin strip. */
+.markdown-rendered thead:not(:has(th:not(:empty))) th {
+  height: 6px;
+  padding: 0;
+  line-height: 0;
+}
+
+/* Live preview keeps a lone line break in empty cells. Each empty cell gives up its height,
+   so the row only shrinks when all of them are empty, and opens up while one is edited. */
+.markdown-source-view.mod-cm6 .cm-table-widget th:has(> .table-cell-wrapper > br:only-child),
+.markdown-source-view.mod-cm6 .cm-table-widget th > .table-cell-wrapper:has(> br:only-child) {
+  height: 6px;
+  min-height: 0;
+  padding: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget th > .table-cell-wrapper > br:only-child {
+  display: none;
+}
+
+/* ---------- Callouts and Admonition ---------- */
+
+.callout-title {
+  font-weight: 600;
+}
+
+.fi-admonition-outline .callout {
+  background-color: transparent;
+  --callout-border-opacity: 0.55;
+}
+
+.fi-admonition-title .callout {
+  background-color: transparent;
+  border-color: transparent;
+  padding-inline: 0;
+}
+
+/* Admonition adds a drop shadow, which would draw a box around title-only callouts. */
+body.fi-admonition-title .callout.callout {
+  box-shadow: none;
+}
+
+.callout {
+  --callout-border-opacity: 0.26;
+}
+
+/* The dark yellow that keeps the icon readable makes a muddy tint, so light mode tints with a brighter one. */
+body.theme-light:not(.fi-admonition-outline, .fi-admonition-title) .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  background-color: #fff6d1;
+  border-color: #ecd98a;
+}
+
+/* ---------- Nested Properties ---------- */
+
+/* Off by default, also when Style Settings is not installed. */
+body.css-settings-manager:not(.fi-no-guides) .nested-properties-container {
+  border-inline-start: 1px solid var(--background-modifier-border-hover);
+  padding-inline-start: 6px;
+}
+
+[class*="nested-properties-"],
+.nested-properties-container input {
+  font-family: var(--font-interface);
+}
+
+/* ---------- Pretty Properties ---------- */
+
+/* The plugin's cover grid has room for the heading and the list only. Nested Properties adds a row of
+   buttons between them, which pushes the list under the cover, so give every part a fixed place. */
+.metadata-container.has-cover:is(.left, .right) {
+  grid-template-rows: auto auto 1fr;
+}
+
+.metadata-container.has-cover.left > :not(.pp-cover) {
+  grid-column: 2;
+}
+
+.metadata-container.has-cover.right > :not(.pp-cover) {
+  grid-column: 1;
+}
+
+.metadata-container.has-cover:is(.in-canvas, .in-popover) > .pp-cover:is(.left, .right) {
+  grid-row: 1 / span 3;
+}
+
+@container metadata (width >= 600px) {
+  .metadata-container.has-cover > .pp-cover:is(.left, .right) {
+    grid-row: 1 / span 3;
+  }
+}
+
+.metadata-container.has-cover > .pp-cover.bottom {
+  grid-row: auto;
+  order: 1;
+}
+
+/* Once the cover stacks on top, let the cover and the properties use the full width.
+   The plugin keeps its narrow cover column for card widths just above its breakpoint. */
+@container metadata (width < 600px) {
+  .metadata-container.has-cover:is(.left, .right):not(.in-canvas, .in-popover) > * {
+    grid-column: 1 / -1;
+  }
+}
+
+.metadata-container progress,
+.metadata-container progress.metadata-progress {
+  appearance: none;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--background-modifier-border-hover);
+}
+
+.metadata-container progress::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+.metadata-container progress::-webkit-progress-value {
+  border-radius: 2px;
+  background-color: var(--interactive-accent);
+}
+
+/* ---------- Vault Pet ---------- */
+
+/* The pet's tab is a separate embedded page, so its colours are remapped from outside:
+   brown to the island greys and orange to the accent blue, with greens left green. */
+body.theme-dark:not(.fi-pet-original) .kitcommit-house-view iframe.kitcommit-frame {
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='0.149 0.078 0.772 0 0.027 0.361 1.779 -1.132 0 -0.003 1.069 0.618 -0.695 0 0.002 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#f");
+}
+
+/* Light mode: cream to cool white, orange to the accent blue. */
+body.theme-light:not(.fi-pet-original) .kitcommit-house-view iframe.kitcommit-frame {
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix values='-0.046 -0.993 2.068 0 0.019 0.066 0.618 0.347 0 -0.019 0.901 0.039 0.156 0 -0.090 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#f");
+}
+
+/* ---------- Controls ---------- */
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+  border-bottom-color: var(--fi-control-line);
+}
+
+.metadata-container input {
+  border-bottom-color: transparent;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus {
+  border-bottom-color: var(--interactive-accent);
+}
+
+.modal,
+.prompt,
+.menu,
+.suggestion-container {
+  box-shadow: var(--shadow-s);
+}
+
+/* ---------- Style Settings ---------- */
+
+/* Page width does nothing while the page is off. */
+.fi-no-page .style-settings-container .setting-item[data-id="fi-page-width"] {
+  opacity: 0.4;
+  interactivity: inert;
+}
+
+/* ---------- Status bar ---------- */
+
+body:not(.is-mobile) .status-bar {
+  min-height: 28px;
+  padding: 2px calc(var(--fi-gap) + 2px);
+}

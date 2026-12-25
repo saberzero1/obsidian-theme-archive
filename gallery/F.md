@@ -40,42 +40,45 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/fluent-2"><img src="../themes/fluent-2/screenshot.png" alt="Fluent 2" width="100%" loading="lazy"></a><br><a href="../themes/fluent-2"><b>Fluent 2</b></a></td>
+<td width="33%" valign="top"><a href="../themes/fluent-islands"><img src="../themes/fluent-islands/screenshot.webp" alt="Fluent Islands" width="100%" loading="lazy"></a><br><a href="../themes/fluent-islands"><b>Fluent Islands</b></a></td>
 <td width="33%" valign="top"><a href="../themes/flynt"><img src="../themes/flynt/screenshot.png" alt="Flynt" width="100%" loading="lazy"></a><br><a href="../themes/flynt"><b>Flynt</b></a></td>
-<td width="33%" valign="top"><a href="../themes/focus"><img src="../themes/focus/screenshot.png" alt="Focus" width="100%" loading="lazy"></a><br><a href="../themes/focus"><b>Focus</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/focus"><img src="../themes/focus/screenshot.png" alt="Focus" width="100%" loading="lazy"></a><br><a href="../themes/focus"><b>Focus</b></a></td>
 <td width="33%" valign="top"><a href="../themes/foggy-sage-glass"><img src="../themes/foggy-sage-glass/screenshot.png" alt="Foggy Sage Glass" width="100%" loading="lazy"></a><br><a href="../themes/foggy-sage-glass"><b>Foggy Sage Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/fokus"><img src="../themes/fokus/screenshot.png" alt="Fokus" width="100%" loading="lazy"></a><br><a href="../themes/fokus"><b>Fokus</b></a></td>
-<td width="33%" valign="top"><a href="../themes/folio"><img src="../themes/folio/screenshot.png" alt="Folio" width="100%" loading="lazy"></a><br><a href="../themes/folio"><b>Folio</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/folio"><img src="../themes/folio/screenshot.png" alt="Folio" width="100%" loading="lazy"></a><br><a href="../themes/folio"><b>Folio</b></a></td>
 <td width="33%" valign="top"><a href="../themes/folio-and-rag"><img src="../themes/folio-and-rag/screenshot.png" alt="Folio and Rag" width="100%" loading="lazy"></a><br><a href="../themes/folio-and-rag"><b>Folio and Rag</b></a></td>
 <td width="33%" valign="top"><a href="../themes/football-notes"><img src="../themes/football-notes/screenshot.png" alt="Football Notes" width="100%" loading="lazy"></a><br><a href="../themes/football-notes"><b>Football Notes</b></a></td>
-<td width="33%" valign="top"><a href="../themes/foreglow"><img src="../themes/foreglow/screenshot.png" alt="Foreglow" width="100%" loading="lazy"></a><br><a href="../themes/foreglow"><b>Foreglow</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/foreglow"><img src="../themes/foreglow/screenshot.png" alt="Foreglow" width="100%" loading="lazy"></a><br><a href="../themes/foreglow"><b>Foreglow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forest-after-dark"><img src="../themes/forest-after-dark/screenshot.png" alt="Forest After Dark" width="100%" loading="lazy"></a><br><a href="../themes/forest-after-dark"><b>Forest After Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forest-and-cream"><img src="../themes/forest-and-cream/screenshot.png" alt="Forest and Cream" width="100%" loading="lazy"></a><br><a href="../themes/forest-and-cream"><b>Forest and Cream</b></a></td>
-<td width="33%" valign="top"><a href="../themes/forest-phosphor"><img src="../themes/forest-phosphor/screenshot.png" alt="Forest Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/forest-phosphor"><b>Forest Phosphor</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/forest-phosphor"><img src="../themes/forest-phosphor/screenshot.png" alt="Forest Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/forest-phosphor"><b>Forest Phosphor</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forestrest"><img src="../themes/forestrest/screenshot.webp" alt="ForestRest" width="100%" loading="lazy"></a><br><a href="../themes/forestrest"><b>ForestRest</b></a></td>
 <td width="33%" valign="top"><a href="../themes/forgotten-golden-sanctuary"><img src="../themes/forgotten-golden-sanctuary/screenshot.png" alt="Forgotten Golden Sanctuary" width="100%" loading="lazy"></a><br><a href="../themes/forgotten-golden-sanctuary"><b>Forgotten Golden Sanctuary</b></a></td>
-<td width="33%" valign="top"><a href="../themes/foundation"><img src="../themes/foundation/screenshot.png" alt="Foundation" width="100%" loading="lazy"></a><br><a href="../themes/foundation"><b>Foundation</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/foundation"><img src="../themes/foundation/screenshot.png" alt="Foundation" width="100%" loading="lazy"></a><br><a href="../themes/foundation"><b>Foundation</b></a></td>
 <td width="33%" valign="top"><a href="../themes/fox-suite"><img src="../themes/fox-suite/screenshot.png" alt="Fox Suite" width="100%" loading="lazy"></a><br><a href="../themes/fox-suite"><b>Fox Suite</b></a></td>
 <td width="33%" valign="top"><a href="../themes/framer"><img src="../themes/framer/screenshot.png" alt="Framer" width="100%" loading="lazy"></a><br><a href="../themes/framer"><b>Framer</b></a></td>
-<td width="33%" valign="top"><a href="../themes/freecolors"><img src="../themes/freecolors/screenshot.png" alt="FreeColors" width="100%" loading="lazy"></a><br><a href="../themes/freecolors"><b>FreeColors</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/freecolors"><img src="../themes/freecolors/screenshot.png" alt="FreeColors" width="100%" loading="lazy"></a><br><a href="../themes/freecolors"><b>FreeColors</b></a></td>
 <td width="33%" valign="top"><a href="../themes/friendly"><img src="../themes/friendly/screenshot.png" alt="Friendly" width="100%" loading="lazy"></a><br><a href="../themes/friendly"><b>Friendly</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/frost"><img src="../themes/frost/screenshot.png" alt="Frost" width="100%" loading="lazy"></a><br><a href="../themes/frost"><b>Frost</b></a></td>
-<td width="33%" valign="top"><a href="../themes/frozen-kingdom"><img src="../themes/frozen-kingdom/screenshot.png" alt="Frozen Kingdom" width="100%" loading="lazy"></a><br><a href="../themes/frozen-kingdom"><b>Frozen Kingdom</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/frozen-kingdom"><img src="../themes/frozen-kingdom/screenshot.png" alt="Frozen Kingdom" width="100%" loading="lazy"></a><br><a href="../themes/frozen-kingdom"><b>Frozen Kingdom</b></a></td>
 <td width="33%" valign="top"><a href="../themes/frutiger"><img src="../themes/frutiger/screenshot.jpg" alt="Frutiger" width="100%" loading="lazy"></a><br><a href="../themes/frutiger"><b>Frutiger</b></a></td>
 <td width="33%" valign="top"><a href="../themes/fusion"><img src="../themes/fusion/screenshot.png" alt="Fusion" width="100%" loading="lazy"></a><br><a href="../themes/fusion"><b>Fusion</b></a> <sub>(no longer listed)</sub></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/future"><img src="../themes/future/screenshot.jpg" alt="Future" width="100%" loading="lazy"></a><br><a href="../themes/future"><b>Future</b></a></td>
 </tr>
 </table>
