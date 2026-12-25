@@ -34,8 +34,8 @@
 <td width="33%" valign="top"><a href="../themes/sanguine"><img src="../themes/sanguine/screenshot.png" alt="Sanguine" width="100%" loading="lazy"></a><br><a href="../themes/sanguine"><b>Sanguine</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/saori-neobrutalism"><img src="../themes/saori-neobrutalism/screenshot.webp" alt="Saori Neobrutalism" width="100%" loading="lazy"></a><br><a href="../themes/saori-neobrutalism"><b>Saori Neobrutalism</b></a></td>
-<td width="33%" valign="top"><a href="../themes/saori-sticky"><img src="../themes/saori-sticky/screenshot.webp" alt="Saori Sticky" width="100%" loading="lazy"></a><br><a href="../themes/saori-sticky"><b>Saori Sticky</b></a></td>
+<td width="33%" valign="top"><a href="../themes/saori-neobrutalism"><img src="../themes/saori-neobrutalism/screenshot.png" alt="Saori Neobrutalism" width="100%" loading="lazy"></a><br><a href="../themes/saori-neobrutalism"><b>Saori Neobrutalism</b></a></td>
+<td width="33%" valign="top"><a href="../themes/saori-sticky"><img src="../themes/saori-sticky/screenshot.png" alt="Saori Sticky" width="100%" loading="lazy"></a><br><a href="../themes/saori-sticky"><b>Saori Sticky</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sazure-glass"><img src="../themes/sazure-glass/screenshot.png" alt="SAzure Glass" width="100%" loading="lazy"></a><br><a href="../themes/sazure-glass"><b>SAzure Glass</b></a></td>
 </tr>
 <tr>

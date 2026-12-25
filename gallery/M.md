@@ -51,7 +51,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/meridian"><img src="../themes/meridian/screenshot.png" alt="Meridian" width="100%" loading="lazy"></a><br><a href="../themes/meridian"><b>Meridian</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/merry-christmas"><img src="../themes/merry-christmas/screenshot.png" alt="Merry Christmas" width="100%" loading="lazy"></a><br><a href="../themes/merry-christmas"><b>Merry Christmas</b></a></td>
-<td width="33%" valign="top"><a href="../themes/mex"><img src="../themes/mex/screenshot.png" alt="Mex" width="100%" loading="lazy"></a><br><a href="../themes/mex"><b>Mex</b></a></td>
+<td width="33%" valign="top"><a href="../themes/mex"><img src="../themes/mex/screenshot.png" alt="Mex" width="100%" loading="lazy"></a><br><a href="../themes/mex"><b>Mex</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/mia"><img src="../themes/mia/screenshot.png" alt="Mia" width="100%" loading="lazy"></a><br><a href="../themes/mia"><b>Mia</b></a></td>

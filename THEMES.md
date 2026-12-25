@@ -787,7 +787,7 @@
 | [Memphis Suite](themes/memphis-suite) | [dlsdgj/Memphis-Suite](https://github.com/dlsdgj/Memphis-Suite) | 2 | 0.3.0 | listed | [view](themes/memphis-suite/screenshot.png) |
 | [Meridian](themes/meridian) | [mvahaste/meridian](https://github.com/mvahaste/meridian) | 31 | 1.19.1 | delisted | [view](themes/meridian/screenshot.png) |
 | [Merry Christmas](themes/merry-christmas) | [mack-yilman/obsidian-merry-christmas](https://github.com/mack-yilman/obsidian-merry-christmas) | 2 | 1.0.1 | listed | [view](themes/merry-christmas/screenshot.png) |
-| [Mex](themes/mex) | [emanon4/obsidian-mex-theme](https://github.com/emanon4/obsidian-mex-theme) | 8 | 2.5.1 | listed, repo gone | [view](themes/mex/screenshot.png) |
+| [Mex](themes/mex) | [emanon4/obsidian-mex-theme](https://github.com/emanon4/obsidian-mex-theme) | 8 | 2.5.1 | delisted, repo gone | [view](themes/mex/screenshot.png) |
 | [Mia](themes/mia) | [playerofgames/obsidian-mia-theme](https://github.com/playerofgames/obsidian-mia-theme) | 13 | 1.1.6 | listed | [view](themes/mia/screenshot.png) |
 | [Miami Sunset (Inspired by GTA VI)](themes/miami-sunset-inspired-by-gta-vi) | [nikitakozin/obsidian-miami-sunset](https://github.com/nikitakozin/obsidian-miami-sunset) | 2 | 1.0.1 | listed | [view](themes/miami-sunset-inspired-by-gta-vi/screenshot.png) |
 | [Miami Wind](themes/miami-wind) | [hanakin/miami-wind-obsidian-theme](https://github.com/hanakin/miami-wind-obsidian-theme) | 6 | 1.3.0 | listed | [view](themes/miami-wind/screenshot.png) |
@@ -1168,8 +1168,8 @@
 | [Sandstorm](themes/sandstorm) | [jaysan0/obsidian-sandstorm](https://github.com/jaysan0/obsidian-sandstorm) | 8 | 1.3.0 | listed |  |
 | [Sangreal](themes/sangreal) | [white0dry/obsidian-sangreal](https://github.com/white0dry/obsidian-sangreal) | 6 | 1.0.5 | listed | [view](themes/sangreal/screenshot.png) |
 | [Sanguine](themes/sanguine) | [satchelmouth/Obsidian-Theme-Sanguine](https://github.com/satchelmouth/Obsidian-Theme-Sanguine) | 1 | 1.0.0 | delisted | [view](themes/sanguine/screenshot.png) |
-| [Saori Neobrutalism](themes/saori-neobrutalism) | [innerwork-saori/obsidian-saori-neobrutalism](https://github.com/innerwork-saori/obsidian-saori-neobrutalism) | 1 | 1.0.0 | listed | [view](themes/saori-neobrutalism/screenshot.webp) |
-| [Saori Sticky](themes/saori-sticky) | [innerwork-saori/obsidian-saori-sticky](https://github.com/innerwork-saori/obsidian-saori-sticky) | 1 | 1.0.0 | listed | [view](themes/saori-sticky/screenshot.webp) |
+| [Saori Neobrutalism](themes/saori-neobrutalism) | [innerwork-saori/obsidian-saori-neobrutalism](https://github.com/innerwork-saori/obsidian-saori-neobrutalism) | 1 | 1.0.0 | listed | [view](themes/saori-neobrutalism/screenshot.png) |
+| [Saori Sticky](themes/saori-sticky) | [innerwork-saori/obsidian-saori-sticky](https://github.com/innerwork-saori/obsidian-saori-sticky) | 1 | 1.0.0 | listed | [view](themes/saori-sticky/screenshot.png) |
 | [SAzure Glass](themes/sazure-glass) | [sasecurityn/SAzure-Glass](https://github.com/sasecurityn/SAzure-Glass) | 2 | 1.0.1 | listed | [view](themes/sazure-glass/screenshot.png) |
 | [Scanline](themes/scanline) | [vforge/obsidian-scanline](https://github.com/vforge/obsidian-scanline) | 2 | 1.0.1 | listed | [view](themes/scanline/screenshot.png) |
 | [Scratch Buffer](themes/scratch-buffer) | [jsanzdev/obsidian-scratch-buffer](https://github.com/jsanzdev/obsidian-scratch-buffer) | 8 | 1.0.7 | listed | [view](themes/scratch-buffer/screenshot.png) |
