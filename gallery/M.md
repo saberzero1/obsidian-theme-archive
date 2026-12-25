@@ -146,7 +146,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/monolith-terminal"><img src="../themes/monolith-terminal/screenshot.png" alt="Monolith Terminal" width="100%" loading="lazy"></a><br><a href="../themes/monolith-terminal"><b>Monolith Terminal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/monospace-dark"><img src="../themes/monospace-dark/screenshot.png" alt="Monospace Dark" width="100%" loading="lazy"></a><br><a href="../themes/monospace-dark"><b>Monospace Dark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/moonbloom"><img src="../themes/moonbloom/screenshot.png" alt="Moonbloom" width="100%" loading="lazy"></a><br><a href="../themes/moonbloom"><b>Moonbloom</b></a></td>
+<td width="33%" valign="top"><a href="../themes/moonbloom"><img src="../themes/moonbloom/screenshot.png" alt="Moonbloom" width="100%" loading="lazy"></a><br><a href="../themes/moonbloom"><b>Moonbloom</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/moonlight"><img src="../themes/moonlight/screenshot.png" alt="Moonlight" width="100%" loading="lazy"></a><br><a href="../themes/moonlight"><b>Moonlight</b></a></td>
