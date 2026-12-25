@@ -56,7 +56,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/blue-ribbon"><img src="../themes/blue-ribbon/screenshot.png" alt="Blue Ribbon" width="100%" loading="lazy"></a><br><a href="../themes/blue-ribbon"><b>Blue Ribbon</b></a></td>
 <td width="33%" valign="top"><a href="../themes/blue-topaz"><img src="../themes/blue-topaz/screenshot.png" alt="Blue Topaz" width="100%" loading="lazy"></a><br><a href="../themes/blue-topaz"><b>Blue Topaz</b></a></td>
-<td width="33%" valign="top"><a href="../themes/blue-topaz-x-its"><img src="../themes/blue-topaz-x-its/screenshot.webp" alt="Blue Topaz x ITS" width="100%" loading="lazy"></a><br><a href="../themes/blue-topaz-x-its"><b>Blue Topaz x ITS</b></a></td>
+<td width="33%" valign="top"><a href="../themes/blue-topaz-x-its"><img src="../themes/blue-topaz-x-its/screenshot.png" alt="Blue Topaz x ITS" width="100%" loading="lazy"></a><br><a href="../themes/blue-topaz-x-its"><b>Blue Topaz x ITS</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/bluefin"><img src="../themes/bluefin/screenshot.png" alt="Bluefin" width="100%" loading="lazy"></a><br><a href="../themes/bluefin"><b>Bluefin</b></a> <sub>(no longer listed)</sub></td>
