@@ -34,9 +34,9 @@
 <td width="33%" valign="top"><a href="../themes/sanguine"><img src="../themes/sanguine/screenshot.png" alt="Sanguine" width="100%" loading="lazy"></a><br><a href="../themes/sanguine"><b>Sanguine</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/saori-green-bubble"><img src="../themes/saori-green-bubble/screenshot.webp" alt="Saori Green Bubble" width="100%" loading="lazy"></a><br><a href="../themes/saori-green-bubble"><b>Saori Green Bubble</b></a></td>
+<td width="33%" valign="top"><a href="../themes/saori-green-bubble"><img src="../themes/saori-green-bubble/screenshot.png" alt="Saori Green Bubble" width="100%" loading="lazy"></a><br><a href="../themes/saori-green-bubble"><b>Saori Green Bubble</b></a></td>
 <td width="33%" valign="top"><a href="../themes/saori-neobrutalism"><img src="../themes/saori-neobrutalism/screenshot.png" alt="Saori Neobrutalism" width="100%" loading="lazy"></a><br><a href="../themes/saori-neobrutalism"><b>Saori Neobrutalism</b></a></td>
-<td width="33%" valign="top"><a href="../themes/saori-retro-messenger"><img src="../themes/saori-retro-messenger/screenshot.webp" alt="Saori Retro Messenger" width="100%" loading="lazy"></a><br><a href="../themes/saori-retro-messenger"><b>Saori Retro Messenger</b></a></td>
+<td width="33%" valign="top"><a href="../themes/saori-retro-messenger"><img src="../themes/saori-retro-messenger/screenshot.png" alt="Saori Retro Messenger" width="100%" loading="lazy"></a><br><a href="../themes/saori-retro-messenger"><b>Saori Retro Messenger</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/saori-sticky"><img src="../themes/saori-sticky/screenshot.png" alt="Saori Sticky" width="100%" loading="lazy"></a><br><a href="../themes/saori-sticky"><b>Saori Sticky</b></a></td>
