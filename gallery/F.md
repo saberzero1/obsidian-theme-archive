@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/fluent-2"><img src="../themes/fluent-2/screenshot.png" alt="Fluent 2" width="100%" loading="lazy"></a><br><a href="../themes/fluent-2"><b>Fluent 2</b></a></td>
-<td width="33%" valign="top"><a href="../themes/fluent-islands"><img src="../themes/fluent-islands/screenshot.webp" alt="Fluent Islands" width="100%" loading="lazy"></a><br><a href="../themes/fluent-islands"><b>Fluent Islands</b></a></td>
+<td width="33%" valign="top"><a href="../themes/fluent-islands"><img src="../themes/fluent-islands/screenshot.png" alt="Fluent Islands" width="100%" loading="lazy"></a><br><a href="../themes/fluent-islands"><b>Fluent Islands</b></a></td>
 <td width="33%" valign="top"><a href="../themes/flynt"><img src="../themes/flynt/screenshot.png" alt="Flynt" width="100%" loading="lazy"></a><br><a href="../themes/flynt"><b>Flynt</b></a></td>
 </tr>
 <tr>
