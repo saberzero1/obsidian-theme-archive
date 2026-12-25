@@ -211,24 +211,25 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/brainhack"><img src="../themes/brainhack/screenshot.png" alt="Brainhack" width="100%" loading="lazy"></a><br><a href="../themes/brainhack"><b>Brainhack</b></a></td>
 <td width="33%" valign="top"><a href="../themes/breadbox"><img src="../themes/breadbox/screenshot.png" alt="Breadbox" width="100%" loading="lazy"></a><br><a href="../themes/breadbox"><b>Breadbox</b></a></td>
-<td width="33%" valign="top"><a href="../themes/brutal-gum"><img src="../themes/brutal-gum/screenshot.png" alt="Brutal Gum" width="100%" loading="lazy"></a><br><a href="../themes/brutal-gum"><b>Brutal Gum</b></a></td>
+<td width="33%" valign="top"><a href="../themes/bruma"><img src="../themes/bruma/screenshot.webp" alt="Bruma" width="100%" loading="lazy"></a><br><a href="../themes/bruma"><b>Bruma</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/brutal-gum"><img src="../themes/brutal-gum/screenshot.png" alt="Brutal Gum" width="100%" loading="lazy"></a><br><a href="../themes/brutal-gum"><b>Brutal Gum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/brutalgarden"><img src="../themes/brutalgarden/screenshot.png" alt="BrutalGarden" width="100%" loading="lazy"></a><br><a href="../themes/brutalgarden"><b>BrutalGarden</b></a></td>
 <td width="33%" valign="top"><a href="../themes/brutalism"><img src="../themes/brutalism/screenshot.png" alt="Brutalism" width="100%" loading="lazy"></a><br><a href="../themes/brutalism"><b>Brutalism</b></a></td>
-<td width="33%" valign="top"><a href="../themes/brutalist"><img src="../themes/brutalist/screenshot.png" alt="Brutalist" width="100%" loading="lazy"></a><br><a href="../themes/brutalist"><b>Brutalist</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/brutalist"><img src="../themes/brutalist/screenshot.png" alt="Brutalist" width="100%" loading="lazy"></a><br><a href="../themes/brutalist"><b>Brutalist</b></a></td>
 <td width="33%" valign="top"><a href="../themes/brutato"><img src="../themes/brutato/screenshot.png" alt="Brutato" width="100%" loading="lazy"></a><br><a href="../themes/brutato"><b>Brutato</b></a></td>
 <td width="33%" valign="top"><a href="../themes/buba"><img src="../themes/buba/screenshot.png" alt="Buba" width="100%" loading="lazy"></a><br><a href="../themes/buba"><b>Buba</b></a></td>
-<td width="33%" valign="top"><a href="../themes/bubble-space"><img src="../themes/bubble-space/screenshot.png" alt="Bubble Space" width="100%" loading="lazy"></a><br><a href="../themes/bubble-space"><b>Bubble Space</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/bubble-space"><img src="../themes/bubble-space/screenshot.png" alt="Bubble Space" width="100%" loading="lazy"></a><br><a href="../themes/bubble-space"><b>Bubble Space</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/buena-vista"><img src="../themes/buena-vista/screenshot.png" alt="Buena Vista" width="100%" loading="lazy"></a><br><a href="../themes/buena-vista"><b>Buena Vista</b></a></td>
 <td width="33%" valign="top"><a href="../themes/buisson"><img src="../themes/buisson/screenshot.png" alt="Buisson" width="100%" loading="lazy"></a><br><a href="../themes/buisson"><b>Buisson</b></a></td>
-<td width="33%" valign="top"><a href="../themes/bumblebee"><img src="../themes/bumblebee/screenshot.png" alt="Bumblebee" width="100%" loading="lazy"></a><br><a href="../themes/bumblebee"><b>Bumblebee</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/bumblebee"><img src="../themes/bumblebee/screenshot.png" alt="Bumblebee" width="100%" loading="lazy"></a><br><a href="../themes/bumblebee"><b>Bumblebee</b></a></td>
 <td width="33%" valign="top"><a href="../themes/bureau"><img src="../themes/bureau/screenshot.webp" alt="Bureau" width="100%" loading="lazy"></a><br><a href="../themes/bureau"><b>Bureau</b></a></td>
 <td width="33%" valign="top"><a href="../themes/byrcen-breathe"><img src="../themes/byrcen-breathe/screenshot.png" alt="Byrcen Breathe" width="100%" loading="lazy"></a><br><a href="../themes/byrcen-breathe"><b>Byrcen Breathe</b></a></td>
 </tr>
