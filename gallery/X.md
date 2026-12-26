@@ -6,5 +6,6 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/xeno-clinic"><img src="../themes/xeno-clinic/screenshot.png" alt="Xeno Clinic" width="100%" loading="lazy"></a><br><a href="../themes/xeno-clinic"><b>Xeno Clinic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/xscriptor"><img src="../themes/xscriptor/screenshot.png" alt="Xscriptor" width="100%" loading="lazy"></a><br><a href="../themes/xscriptor"><b>Xscriptor</b></a></td>
+<td width="33%" valign="top"><a href="../themes/xuan"><img src="../themes/xuan/screenshot.webp" alt="Xuan" width="100%" loading="lazy"></a><br><a href="../themes/xuan"><b>Xuan</b></a></td>
 </tr>
 </table>
