@@ -44,7 +44,7 @@
 <td width="33%" valign="top"><a href="../themes/vignelli"><img src="../themes/vignelli/screenshot.png" alt="Vignelli" width="100%" loading="lazy"></a><br><a href="../themes/vignelli"><b>Vignelli</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/vignette"><img src="../themes/vignette/screenshot.png" alt="Vignette" width="100%" loading="lazy"></a><br><a href="../themes/vignette"><b>Vignette</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/vignette"><img src="../themes/vignette/screenshot.png" alt="Vignette" width="100%" loading="lazy"></a><br><a href="../themes/vignette"><b>Vignette</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vileplume"><img src="../themes/vileplume/screenshot.png" alt="Vileplume" width="100%" loading="lazy"></a><br><a href="../themes/vileplume"><b>Vileplume</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/vinho"><img src="../themes/vinho/screenshot.png" alt="Vinho" width="100%" loading="lazy"></a><br><a href="../themes/vinho"><b>Vinho</b></a></td>
 </tr>
