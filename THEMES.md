@@ -1382,7 +1382,7 @@
 | [Vibrant](themes/vibrant) | [jameslemony/obsidian_vibrant](https://github.com/jameslemony/obsidian_vibrant) | 2 | 1.0.0 | listed | [view](themes/vibrant/screenshot.png) |
 | [Vicious](themes/vicious) | [zaheralmajed/vicious-theme-obsidian](https://github.com/zaheralmajed/vicious-theme-obsidian) | 11 | 1.1.3 | delisted, repo gone | [view](themes/vicious/screenshot.png) |
 | [Vignelli](themes/vignelli) | [wesellis/vignelli-obsidian-theme](https://github.com/wesellis/vignelli-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/vignelli/screenshot.png) |
-| [Vignette](themes/vignette) | [mistadikay/vignette-theme](https://github.com/mistadikay/vignette-theme) | 2 | 0.6.4 | listed | [view](themes/vignette/screenshot.webp) |
+| [Vignette](themes/vignette) | [mistadikay/vignette-theme](https://github.com/mistadikay/vignette-theme) | 2 | 0.6.4 | listed | [view](themes/vignette/screenshot.png) |
 | [Vileplume](themes/vileplume) | [hungsu/vileplume-obsidian](https://github.com/hungsu/vileplume-obsidian) | 11 | 1.0.2 | removed | [view](themes/vileplume/screenshot.png) |
 | [Vinho](themes/vinho) | [rillmind/obsidian-vinho](https://github.com/rillmind/obsidian-vinho) | 2 | 1.0.1 | listed | [view](themes/vinho/screenshot.png) |
 | [Vintage Computer](themes/vintage-computer) | [pakcli/Vintage-Computer](https://github.com/pakcli/Vintage-Computer) | 30 | 3.1.1 | listed | [view](themes/vintage-computer/screenshot.png) |
