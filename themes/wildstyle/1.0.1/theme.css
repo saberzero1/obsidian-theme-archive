@@ -1,0 +1,2963 @@
+/* ==========================================================================
+   WILDSTYLE  ::  a graffiti paste-up for Obsidian
+   Neon crew colours sprayed on a night wall, or slapped on chrome paper.
+
+   Wildstyle for Obsidian 1.0.1. Copyright (c) 2026 HexRelic.
+   MIT License: see LICENSE next to this file.
+   Colours: palette/palette.json in https://github.com/HexRelic/wildstyle
+   The Wildstyle name and logo are not covered by the license (TRADEMARKS.md).
+   Privacy policy, terms of use and legal notice (English and Italian):
+   docs/legal/PRIVACY.md, TERMS.md and LEGAL-NOTICE.md in the repository.
+   This theme loads nothing from the network and collects no data.
+   --------------------------------------------------------------------------
+   Chrome architecture is PASTE-UP: every region is a sticker with a hard
+   2px ink keyline and a hard, blur-free offset shadow. Nothing is soft.
+   Accent logic is a CREW of eight hues that rotate by role and by depth,
+   with lime as the captain; each hue is split into fill / rule / deep so the
+   saturated form is never used as type on paper.
+   --------------------------------------------------------------------------
+   Structure
+     01  Fonts and global non-color tokens
+     02  Raw palette (dark)  ::  NIGHT YARD
+     03  Raw palette (light) ::  CHROME WALL
+     04  Semantic mapping (shared)
+     05  Window chrome: titlebar, ribbon, status bar, splits, scrollbars
+     06  Tabs and workspace
+     07  Navigation: file explorer, folders, tag pane, outline, backlinks
+     08  Search and quick switcher
+     09  Editor typography: headings, inline title, text formatting
+     10  Links, tags, footnotes
+     11  Lists, blockquotes, rules, tables
+     12  Code: inline, blocks, syntax
+     13  Callouts
+     14  Properties / frontmatter, embeds, file header
+     15  Modals, menus, suggestions, settings, notices, tooltips
+     16  Form controls: buttons, inputs, toggles, sliders, checkboxes
+     17  Core plugins: graph, canvas, bookmarks
+     18  Community plugins: Dataview, Mermaid, charts, Kanban
+     19  Opt-in cssclasses
+     20  Motion, focus, print
+     21  Light mode legibility overrides
+
+   No remote assets are loaded: no stylesheet imports, no font CDN, no image
+   URL. Every texture is a layered CSS gradient; fonts resolve from the system.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01  FONTS AND GLOBAL NON-COLOR TOKENS
+   Scheme-independent only. Anything with a colour lives in 02 or 03.
+   ========================================================================== */
+
+body {
+  --font-interface-theme: "Poppins", "Nunito Sans", "Avenir Next", "Futura",
+    "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  --font-text-theme: "Nunito", "Poppins", "Avenir Next", "Segoe UI",
+    Inter, Roboto, system-ui, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "Fira Code", "Cascadia Code",
+    "IBM Plex Mono", "Roboto Mono", "DejaVu Sans Mono", "SF Mono", Menlo,
+    Consolas, monospace;
+
+  /* The display face is the whole point: a condensed heavy grotesque reads
+     as a spraycan throw-up. Every candidate below is a system-installable
+     face; if none are present the generic sans keeps the layout intact. */
+  --gf-font-display: "Anton", "Bebas Neue", "Oswald", "Archivo Black",
+    "Arial Black", "Haettenschweiler", "Franklin Gothic Heavy", Impact,
+    "Arial Narrow Bold", sans-serif;
+  --gf-font-marker: "Permanent Marker", "Caveat Brush", "Marker Felt",
+    "Comic Neue", "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive;
+
+  --font-text-size: 16px;
+  --line-height-normal: 1.62;
+  --font-ui-smaller: 11px;
+  --font-ui-small: 12px;
+  --font-ui-medium: 14px;
+  --font-ui-large: 17px;
+  --bold-weight: 800;
+
+  /* One multiplier drives every radius. Retune roundness in a snippet. */
+  --gf-round: 1;
+  --radius-s: calc(5px * var(--gf-round));
+  --radius-m: calc(9px * var(--gf-round));
+  --radius-l: calc(14px * var(--gf-round));
+  --radius-xl: calc(20px * var(--gf-round));
+  --gf-radius-pill: calc(999px * var(--gf-round));
+
+  /* A hand-cut sticker is never symmetrical. This is the theme signature. */
+  --gf-radius-cut: calc(14px * var(--gf-round)) calc(5px * var(--gf-round))
+    calc(16px * var(--gf-round)) calc(7px * var(--gf-round));
+  --gf-radius-cut-alt: calc(6px * var(--gf-round)) calc(15px * var(--gf-round))
+    calc(6px * var(--gf-round)) calc(17px * var(--gf-round));
+
+  /* Architecture primitives */
+  --gf-hair: 1px;
+  --gf-rail: 2px;
+  --gf-keyline: 2px;
+  --gf-slap-x: 5px;
+  --gf-slap-y: 5px;
+  --gf-pane-radius: var(--radius-l);
+  --gf-pane-gap: 9px;
+  --gf-pane-top: 6px;
+
+  --input-radius: var(--radius-m);
+  --button-radius: var(--radius-m);
+  --modal-radius: var(--radius-xl);
+  --tag-radius: var(--gf-radius-pill);
+  --pill-radius: var(--gf-radius-pill);
+  --checkbox-radius: var(--radius-s);
+  --toggle-radius: var(--gf-radius-pill);
+  --code-radius: var(--radius-m);
+  --callout-radius: var(--radius-m);
+  --tab-radius: calc(10px * var(--gf-round));
+  --tab-radius-active: calc(10px * var(--gf-round));
+  --tab-curve: 0px;
+
+  --divider-width: 1px;
+  --divider-width-hover: 3px;
+  --border-width: 2px;
+
+  --file-line-width: 760px;
+  --file-margins: 34px 30px 46px 30px;
+  --file-header-font-weight: 800;
+  --file-header-justify: flex-start;
+
+  --nav-item-padding: 5px 10px 5px 14px;
+  --nav-item-size: var(--font-ui-small);
+  --nav-item-weight: 600;
+  --nav-item-weight-active: 800;
+  --nav-indentation-guide-width: 2px;
+
+  --tab-font-size: var(--font-ui-small);
+  --tab-font-weight: 700;
+  --tab-width: 200px;
+  --tab-max-width: 320px;
+
+  --callout-border-width: var(--gf-keyline);
+  --callout-border-opacity: 1;
+  --callout-padding: 14px 16px 14px 16px;
+  --callout-title-size: var(--font-ui-medium);
+  --callout-title-weight: 800;
+
+  --blockquote-border-thickness: 6px;
+  --hr-thickness: 8px;
+  --footnote-size: 0.84em;
+
+  --icon-stroke: 2.1px;
+  --icon-size: 17px;
+
+  --h1-size: 2.35em;
+  --h2-size: 1.72em;
+  --h3-size: 1.36em;
+  --h4-size: 1.12em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
+  --h1-weight: 900;
+  --h2-weight: 900;
+  --h3-weight: 800;
+  --h4-weight: 800;
+  --h5-weight: 800;
+  --h6-weight: 800;
+  --h1-line-height: 1.12;
+  --h2-line-height: 1.18;
+  --inline-title-size: 2.5em;
+  --inline-title-weight: 900;
+  --inline-title-font: var(--gf-font-display);
+
+  /* Theme-private knobs, all documented in the README */
+  --gf-glow-strength: 0.55;   /* neon halo on dark surfaces */
+  --gf-texture-strength: 1;   /* halftone + spray backdrop */
+  --gf-slap-strength: 1;      /* hard offset shadow depth */
+  --gf-tracking-ui: 0.04em;
+  --gf-tracking-display: 0.02em;
+  --gf-outline-width: 2px;    /* the black keyline around display type */
+}
+
+
+/* ==========================================================================
+   02  RAW PALETTE (DARK)  ::  NIGHT YARD
+   The night side of the reference art: a deep navy-teal city sky with neon
+   thrown across it. Surfaces step in one blue-violet family so the eight
+   crew hues stay the only saturated thing on screen. Captain is lime.
+   ========================================================================== */
+
+.theme-dark {
+  --gf-void: #0B1026;        /* furthest surface, the wall */
+  --gf-night: #0F1533;       /* sidebars */
+  --gf-panel: #141B3F;
+  --gf-panel-alt: #1A2350;
+  --gf-elevated: #212C5E;
+  --gf-line: #2E3B78;        /* hairlines */
+  --gf-line-hot: #4655A8;    /* chrome outline, the second keyline */
+
+  --gf-ink: #05070F;         /* the hard black every sticker is cut with */
+  --gf-shadow: #05070F;      /* blur-free slap shadow */
+
+  --gf-text: #F2F5FF;
+  --gf-text-dim: #B9C3E8;
+  --gf-text-faint: #8892C4;
+
+  /* THE CREW -- eight hues lifted from the reference art. On the dark wall
+     every one clears 4.5:1 against the void, so all eight may be used as
+     type here. On paper they become fills only; see section 21. */
+  --gf-lime: #C6FF3D;        /* 15.92:1 on void */
+  --gf-cyan: #22E6F2;        /* 12.24:1 */
+  --gf-mint: #3BF0A5;        /* 12.71:1 */
+  --gf-sun: #FFD84D;         /* 13.60:1 */
+  --gf-coral: #FF7A45;       /*  7.28:1 */
+  --gf-blue: #5B8CFF;        /*  5.95:1 */
+  --gf-magenta: #FF3D9E;     /*  5.74:1 */
+  --gf-purple: #A45CFF;      /*  4.97:1 */
+
+  --gf-lime-rgb: 198, 255, 61;
+  --gf-cyan-rgb: 34, 230, 242;
+  --gf-mint-rgb: 59, 240, 165;
+  --gf-sun-rgb: 255, 216, 77;
+  --gf-coral-rgb: 255, 122, 69;
+  --gf-blue-rgb: 91, 140, 255;
+  --gf-magenta-rgb: 255, 61, 158;
+  --gf-purple-rgb: 164, 92, 255;
+
+  /* The three accent roles. On dark, fill and deep may be the same hue
+     because the wall carries it; the split still exists so shared rules in
+     section 04 can reference one name in both schemes. */
+  --gf-accent: var(--gf-lime);
+  --gf-accent-rule: var(--gf-lime);
+  --gf-accent-deep: var(--gf-lime);
+  --gf-accent-hot: var(--gf-magenta);
+  --gf-accent-rgb: var(--gf-lime-rgb);
+  --gf-on-accent: var(--gf-ink);
+  --gf-link-external: var(--gf-cyan);
+
+  /* Backdrop ingredients, tinted to the wall's own family */
+  --gf-dot: rgba(255, 255, 255, 0.055);
+  --gf-grain: rgba(255, 255, 255, 0.022);
+  --gf-spray-1: rgba(255, 61, 158, 0.17);
+  --gf-spray-2: rgba(34, 230, 242, 0.15);
+  --gf-spray-3: rgba(198, 255, 61, 0.13);
+  --gf-spray-4: rgba(164, 92, 255, 0.16);
+  --gf-wash: rgba(255, 255, 255, 0.04);
+  --gf-wash-strong: rgba(255, 255, 255, 0.08);
+
+  color-scheme: dark;
+
+  --color-base-00: var(--gf-void);
+  --color-base-05: var(--gf-night);
+  --color-base-10: var(--gf-panel);
+  --color-base-20: var(--gf-panel-alt);
+  --color-base-25: var(--gf-elevated);
+  --color-base-30: var(--gf-line);
+  --color-base-35: var(--gf-line-hot);
+  --color-base-40: #5A69BE;
+  --color-base-50: var(--gf-text-faint);
+  --color-base-60: #A2ACD8;
+  --color-base-70: var(--gf-text-dim);
+  --color-base-100: var(--gf-text);
+
+  --mono-rgb-0: 0, 0, 0;
+  --mono-rgb-100: 255, 255, 255;
+
+  --color-red: var(--gf-magenta);
+  --color-red-rgb: var(--gf-magenta-rgb);
+  --color-orange: var(--gf-coral);
+  --color-orange-rgb: var(--gf-coral-rgb);
+  --color-yellow: var(--gf-sun);
+  --color-yellow-rgb: var(--gf-sun-rgb);
+  --color-green: var(--gf-lime);
+  --color-green-rgb: var(--gf-lime-rgb);
+  --color-cyan: var(--gf-cyan);
+  --color-cyan-rgb: var(--gf-cyan-rgb);
+  --color-blue: var(--gf-blue);
+  --color-blue-rgb: var(--gf-blue-rgb);
+  --color-purple: var(--gf-purple);
+  --color-purple-rgb: var(--gf-purple-rgb);
+  --color-pink: var(--gf-magenta);
+  --color-pink-rgb: var(--gf-magenta-rgb);
+
+  /* True HSL of #C6FF3D. Obsidian derives hover and focus from these. */
+  --accent-h: 78;
+  --accent-s: 100%;
+  --accent-l: 62%;
+
+  --background-primary: var(--gf-void);
+  --background-primary-alt: var(--gf-night);
+  --background-secondary: var(--gf-night);
+  --background-secondary-alt: var(--gf-panel);
+
+  --background-modifier-hover: rgba(var(--gf-lime-rgb), 0.09);
+  --background-modifier-active-hover: rgba(var(--gf-lime-rgb), 0.16);
+  --background-modifier-border: var(--gf-line);
+  --background-modifier-border-hover: var(--gf-line-hot);
+  --background-modifier-border-focus: var(--gf-lime);
+  --background-modifier-error: rgba(var(--gf-magenta-rgb), 0.2);
+  --background-modifier-error-hover: rgba(var(--gf-magenta-rgb), 0.32);
+  --background-modifier-success: rgba(var(--gf-mint-rgb), 0.22);
+  --background-modifier-message: var(--gf-panel-alt);
+  --background-modifier-form-field: var(--gf-panel);
+  --background-modifier-box-shadow: rgba(0, 0, 0, 0.55);
+  --background-modifier-cover: rgba(5, 7, 15, 0.72);
+
+  --text-normal: var(--gf-text);
+  --text-muted: var(--gf-text-dim);
+  --text-faint: var(--gf-text-faint);
+  --text-on-accent: var(--gf-on-accent);
+  --text-on-accent-inverted: var(--gf-on-accent);
+  --text-error: var(--gf-magenta);
+  --text-warning: var(--gf-sun);
+  --text-success: var(--gf-mint);
+  --text-accent: var(--gf-lime);
+  --text-accent-hover: var(--gf-mint);
+  --text-selection: rgba(var(--gf-magenta-rgb), 0.3);
+  --text-highlight-bg: rgba(var(--gf-sun-rgb), 0.32);
+  --text-highlight-bg-active: rgba(var(--gf-coral-rgb), 0.4);
+  --text-blockquote: var(--gf-text-dim);
+
+  --interactive-normal: var(--gf-panel-alt);
+  --interactive-hover: var(--gf-elevated);
+  --interactive-accent: var(--gf-lime);
+  --interactive-accent-hover: var(--gf-mint);
+
+  --shadow-s: var(--gf-slap-x) var(--gf-slap-y) 0 0 var(--gf-shadow);
+  --shadow-l: 7px 7px 0 0 var(--gf-shadow);
+
+  --gf-glow: 0 0 calc(16px * var(--gf-glow-strength))
+    rgba(var(--gf-accent-rgb), 0.5);
+  --gf-slap: calc(var(--gf-slap-x) * var(--gf-slap-strength))
+    calc(var(--gf-slap-y) * var(--gf-slap-strength)) 0 0 var(--gf-shadow);
+  --gf-slap-sm: calc(3px * var(--gf-slap-strength))
+    calc(3px * var(--gf-slap-strength)) 0 0 var(--gf-shadow);
+  --gf-edge: var(--gf-ink);
+  --gf-glint: var(--gf-line-hot);
+  --gf-scroll-thumb: #303E82;
+  --gf-scroll-thumb-hot: var(--gf-lime);
+}
+
+
+/* ==========================================================================
+   03  RAW PALETTE (LIGHT)  ::  CHROME WALL
+   "Chrome" is the writers' word for a silver piece, and this is the paper
+   version of it: a cool blue-white concrete, stepped inside one family, so
+   the neon crew reads as paint sitting ON the wall rather than staining it.
+   The ramp is built upward from the paper hue, not by darkening a white.
+   ========================================================================== */
+
+.theme-light {
+  --gf-void: #F7F9FF;        /* the lit editor sheet */
+  --gf-night: #E9EDFB;       /* sidebars, the shaded side of the wall */
+  --gf-panel: #EFF2FE;
+  --gf-panel-alt: #E1E7F8;
+  --gf-elevated: #FFFFFF;
+  --gf-line: #C6CFEC;
+  --gf-line-hot: #9EAAD8;
+
+  --gf-ink: #0B1026;         /* every keyline, every sticker cut */
+  --gf-shadow: #161B42;      /* inky navy, not pure black, so it reads as ink */
+
+  --gf-text: #14183A;
+  --gf-text-dim: #464F80;
+  --gf-text-faint: #5A6394;  /* 5.47:1 on paper, 4.93:1 on sidebar */
+
+  /* THE CREW as FILLS. Slightly deepened against paper so a lime sticker
+     still separates from the sheet. None of these is ever set as a color. */
+  --gf-lime: #B6F224;
+  --gf-cyan: #16D2E0;
+  --gf-mint: #22DE96;
+  --gf-sun: #FFC91F;
+  --gf-coral: #FF6524;
+  --gf-blue: #3F72FF;
+  --gf-magenta: #FF2E93;
+  --gf-purple: #8E42F5;
+
+  --gf-lime-rgb: 182, 242, 36;
+  --gf-cyan-rgb: 22, 210, 224;
+  --gf-mint-rgb: 34, 222, 150;
+  --gf-sun-rgb: 255, 201, 31;
+  --gf-coral-rgb: 255, 101, 36;
+  --gf-blue-rgb: 63, 114, 255;
+  --gf-magenta-rgb: 255, 46, 147;
+  --gf-purple-rgb: 142, 66, 245;
+
+  /* THE CREW as TYPE. Each one measured against both paper and sidebar;
+     the worst case is lime-deep at 5.50:1 on the sidebar. */
+  --gf-lime-deep: #446900;
+  --gf-cyan-deep: #08657B;
+  --gf-mint-deep: #0A6E4A;
+  --gf-sun-deep: #7E5A00;
+  --gf-coral-deep: #B23A00;
+  --gf-blue-deep: #2549C9;
+  --gf-magenta-deep: #B3005E;
+  --gf-purple-deep: #6B2ECF;
+
+  /* THE CREW as RULES. 2 to 6px lines: no text requirement, but each one
+     clears 2:1 against paper so a rail is never invisible. */
+  --gf-lime-rule: #7FB400;
+  --gf-cyan-rule: #0FA3B8;
+  --gf-mint-rule: #10AE73;
+  --gf-sun-rule: #D19A00;
+  --gf-coral-rule: #E64A00;
+  --gf-blue-rule: #3160E8;
+  --gf-magenta-rule: #E00077;
+  --gf-purple-rule: #7A34E0;
+
+  --gf-accent: var(--gf-lime);
+  --gf-accent-rule: var(--gf-lime-rule);
+  --gf-accent-deep: var(--gf-lime-deep);
+  --gf-accent-hot: var(--gf-magenta);
+  --gf-accent-rgb: var(--gf-lime-rgb);
+  --gf-on-accent: var(--gf-ink);
+  --gf-link-external: var(--gf-cyan-deep);
+
+  /* Backdrop ingredients, tinted to the paper's own blue-white family so
+     nothing reads as dirt. */
+  --gf-dot: rgba(11, 16, 38, 0.055);
+  --gf-grain: rgba(11, 16, 38, 0.02);
+  --gf-spray-1: rgba(255, 46, 147, 0.11);
+  --gf-spray-2: rgba(22, 210, 224, 0.12);
+  --gf-spray-3: rgba(182, 242, 36, 0.13);
+  --gf-spray-4: rgba(142, 66, 245, 0.1);
+  --gf-wash: rgba(11, 16, 38, 0.045);
+  --gf-wash-strong: rgba(11, 16, 38, 0.09);
+
+  color-scheme: light;
+
+  --color-base-00: var(--gf-void);
+  --color-base-05: var(--gf-night);
+  --color-base-10: var(--gf-panel);
+  --color-base-20: var(--gf-panel-alt);
+  --color-base-25: #D4DCF3;
+  --color-base-30: var(--gf-line);
+  --color-base-35: var(--gf-line-hot);
+  --color-base-40: #8592CB;
+  --color-base-50: var(--gf-text-faint);
+  --color-base-60: #4E5788;
+  --color-base-70: var(--gf-text-dim);
+  --color-base-100: var(--gf-text);
+
+  --mono-rgb-0: 255, 255, 255;
+  --mono-rgb-100: 0, 0, 0;
+
+  --color-red: var(--gf-magenta-deep);
+  --color-red-rgb: 179, 0, 94;
+  --color-orange: var(--gf-coral-deep);
+  --color-orange-rgb: 178, 58, 0;
+  --color-yellow: var(--gf-sun-deep);
+  --color-yellow-rgb: 126, 90, 0;
+  --color-green: var(--gf-lime-deep);
+  --color-green-rgb: 68, 105, 0;
+  --color-cyan: var(--gf-cyan-deep);
+  --color-cyan-rgb: 8, 101, 123;
+  --color-blue: var(--gf-blue-deep);
+  --color-blue-rgb: 37, 73, 201;
+  --color-purple: var(--gf-purple-deep);
+  --color-purple-rgb: 107, 46, 207;
+  --color-pink: var(--gf-magenta-deep);
+  --color-pink-rgb: 179, 0, 94;
+
+  /* True HSL of #B6F224, the light-scheme accent fill. */
+  --accent-h: 78;
+  --accent-s: 89%;
+  --accent-l: 55%;
+
+  --background-primary: var(--gf-void);
+  --background-primary-alt: var(--gf-night);
+  --background-secondary: var(--gf-night);
+  --background-secondary-alt: var(--gf-panel-alt);
+
+  --background-modifier-hover: rgba(var(--gf-purple-rgb), 0.1);
+  --background-modifier-active-hover: rgba(var(--gf-purple-rgb), 0.17);
+  --background-modifier-border: var(--gf-line);
+  --background-modifier-border-hover: var(--gf-line-hot);
+  --background-modifier-border-focus: var(--gf-lime-rule);
+  --background-modifier-error: rgba(var(--gf-magenta-rgb), 0.16);
+  --background-modifier-error-hover: rgba(var(--gf-magenta-rgb), 0.26);
+  --background-modifier-success: rgba(var(--gf-mint-rgb), 0.24);
+  --background-modifier-message: var(--gf-panel-alt);
+  --background-modifier-form-field: var(--gf-elevated);
+  --background-modifier-box-shadow: rgba(22, 27, 66, 0.2);
+  --background-modifier-cover: rgba(22, 27, 66, 0.42);
+
+  --text-normal: var(--gf-text);
+  --text-muted: var(--gf-text-dim);
+  --text-faint: var(--gf-text-faint);
+  --text-on-accent: var(--gf-on-accent);
+  --text-on-accent-inverted: var(--gf-on-accent);
+  --text-error: var(--gf-magenta-deep);
+  --text-warning: var(--gf-sun-deep);
+  --text-success: var(--gf-mint-deep);
+  --text-accent: var(--gf-purple-deep);
+  --text-accent-hover: var(--gf-magenta-deep);
+  --text-selection: rgba(var(--gf-cyan-rgb), 0.35);
+  --text-highlight-bg: rgba(var(--gf-sun-rgb), 0.55);
+  --text-highlight-bg-active: rgba(var(--gf-coral-rgb), 0.45);
+  --text-blockquote: var(--gf-text-dim);
+
+  --interactive-normal: var(--gf-elevated);
+  --interactive-hover: var(--gf-panel-alt);
+  --interactive-accent: var(--gf-lime);
+  --interactive-accent-hover: var(--gf-mint);
+
+  --shadow-s: var(--gf-slap-x) var(--gf-slap-y) 0 0 var(--gf-shadow);
+  --shadow-l: 7px 7px 0 0 var(--gf-shadow);
+
+  --gf-glow: 0 0 0 rgba(0, 0, 0, 0);
+  --gf-slap: calc(var(--gf-slap-x) * var(--gf-slap-strength))
+    calc(var(--gf-slap-y) * var(--gf-slap-strength)) 0 0 var(--gf-shadow);
+  --gf-slap-sm: calc(3px * var(--gf-slap-strength))
+    calc(3px * var(--gf-slap-strength)) 0 0 var(--gf-shadow);
+  --gf-edge: var(--gf-ink);
+  --gf-glint: var(--gf-line-hot);
+  --gf-scroll-thumb: #AFBBE4;
+  --gf-scroll-thumb-hot: var(--gf-magenta);
+}
+
+
+/* ==========================================================================
+   04  SEMANTIC MAPPING (SHARED)
+   Everything identical across schemes, expressed only in tokens.
+   ========================================================================== */
+
+body {
+  --divider-color: var(--gf-line);
+  --divider-color-hover: var(--gf-accent-rule);
+
+  --titlebar-background: var(--gf-night);
+  --titlebar-background-focused: var(--gf-panel);
+  --titlebar-border-width: 0px;
+  --titlebar-border-color: var(--gf-line);
+  --titlebar-text-color: var(--gf-text-dim);
+  --titlebar-text-color-focused: var(--gf-text);
+  --titlebar-text-weight: 800;
+
+  --ribbon-background: var(--gf-night);
+  --ribbon-background-collapsed: var(--gf-night);
+  --ribbon-width: 46px;
+  --ribbon-padding: 12px 6px 10px 6px;
+
+  --status-bar-background: var(--gf-night);
+  --status-bar-border-color: var(--gf-line);
+  --status-bar-border-width: 0px;
+  --status-bar-font-size: var(--font-ui-smaller);
+  --status-bar-text-color: var(--gf-text-dim);
+
+  --tab-container-background: var(--gf-night);
+  --tab-background-active: var(--gf-panel-alt);
+  --tab-divider-color: transparent;
+  --tab-outline-color: transparent;
+  --tab-outline-width: 0px;
+  --tab-text-color: var(--gf-text-faint);
+  --tab-text-color-active: var(--gf-text-dim);
+  --tab-text-color-focused: var(--gf-text-dim);
+  --tab-text-color-focused-active: var(--gf-text);
+  --tab-text-color-focused-highlighted: var(--gf-text);
+  --tab-text-color-focused-active-current: var(--gf-text);
+
+  --nav-item-color: var(--gf-text-dim);
+  --nav-item-color-hover: var(--gf-text);
+  --nav-item-color-active: var(--gf-text);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: transparent;
+  --nav-heading-color: var(--gf-text-faint);
+  --nav-collapse-icon-color: var(--gf-text-faint);
+  --nav-collapse-icon-color-collapsed: var(--gf-accent-rule);
+  --nav-indentation-guide-color: var(--gf-line);
+
+  --icon-color: var(--gf-text-dim);
+  --icon-color-hover: var(--gf-text);
+  --icon-color-active: var(--gf-ink);
+  --icon-color-focused: var(--gf-text);
+  --icon-opacity: 0.9;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--gf-scroll-thumb);
+  --scrollbar-active-thumb-bg: var(--gf-scroll-thumb-hot);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-color: var(--gf-link-external);
+  --link-external-decoration: none;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--gf-line-hot);
+
+  --tag-size: 0.82em;
+  --tag-weight: 800;
+  --tag-padding-x: 9px;
+  --tag-padding-y: 2px;
+  --tag-border-width: 0px;
+  --tag-decoration: none;
+  --tag-decoration-hover: none;
+
+  --table-border-width: 2px;
+  --table-border-color: var(--gf-ink);
+  --table-header-background: transparent;
+  --table-header-border-color: var(--gf-ink);
+  --table-header-weight: 800;
+  --table-column-alt-background: transparent;
+  --table-row-alt-background: var(--gf-wash);
+  --table-row-background-hover: rgba(var(--gf-accent-rgb), 0.14);
+  --table-selection: rgba(var(--gf-cyan-rgb), 0.22);
+  --table-cell-padding: 7px 12px;
+
+  --list-indent: 1.6em;
+  --list-spacing: 0.12em;
+  --checkbox-color: var(--gf-lime);
+  --checkbox-color-hover: var(--gf-mint);
+  --checkbox-border-color: var(--gf-ink);
+  --checkbox-border-color-hover: var(--gf-accent-rule);
+  --checkbox-marker-color: var(--gf-ink);
+  --checklist-done-color: var(--gf-text-faint);
+  --checklist-done-decoration: line-through;
+
+  --embed-background: transparent;
+  --embed-border-left: 6px solid var(--gf-accent-rule);
+  --embed-padding: 0 0 0 16px;
+  --embed-font-style: normal;
+
+  --metadata-label-text-color: var(--gf-text-faint);
+  --metadata-label-font-weight: 800;
+  --metadata-label-font-size: var(--font-ui-smaller);
+  --metadata-divider-color: var(--gf-line);
+  --metadata-input-text-color: var(--gf-text);
+  --metadata-property-padding: 3px 0;
+  --metadata-sidebar-label-font-size: var(--font-ui-smaller);
+
+  --modal-background: var(--gf-panel);
+  --modal-border-color: var(--gf-ink);
+  --modal-border-width: var(--gf-keyline);
+  --modal-width: 700px;
+  --modal-max-height: 82vh;
+  --prompt-width: 660px;
+  --prompt-border-color: var(--gf-ink);
+  --prompt-border-width: var(--gf-keyline);
+
+  --input-height: 32px;
+  --toggle-thumb-color: #FFFFFF;
+  --toggle-border-width: 2px;
+  --slider-track-background: var(--gf-line);
+  --slider-track-height: 6px;
+  --slider-thumb-border-color: var(--gf-ink);
+  --slider-thumb-border-width: 2px;
+  --slider-thumb-height: 16px;
+  --slider-thumb-width: 16px;
+  --slider-thumb-radius: var(--gf-radius-pill);
+
+  --graph-line: var(--gf-line);
+  --graph-node: var(--gf-text-dim);
+  --graph-node-focused: var(--gf-lime);
+  --graph-node-tag: var(--gf-magenta);
+  --graph-node-attachment: var(--gf-cyan);
+  --graph-node-unresolved: var(--gf-line-hot);
+  --graph-text: var(--gf-text);
+  --graph-controls-width: 220px;
+
+  --canvas-background: var(--background-primary);
+  --canvas-card-label-color: var(--gf-text-faint);
+  --canvas-dot-pattern: var(--gf-line);
+  --canvas-color-1: var(--gf-magenta-rgb);
+  --canvas-color-2: var(--gf-coral-rgb);
+  --canvas-color-3: var(--gf-sun-rgb);
+  --canvas-color-4: var(--gf-lime-rgb);
+  --canvas-color-5: var(--gf-cyan-rgb);
+  --canvas-color-6: var(--gf-purple-rgb);
+
+  --code-background: var(--gf-panel);
+  --code-white-space: pre-wrap;
+  --code-size: 0.88em;
+
+  /* Never ink: if any build renders an hr this theme has not reached, the
+     fallback should still look painted rather than like a black keyline. */
+  --hr-color: var(--gf-accent-rule);
+  --blockquote-border-color: var(--gf-accent-rule);
+  --blockquote-background-color: var(--gf-wash);
+  --list-marker-color: var(--gf-magenta);
+  --list-marker-color-hover: var(--gf-coral);
+  --list-marker-color-collapsed: var(--gf-sun);
+
+  --heading-formatting: var(--gf-text-faint);
+  --inline-title-color: var(--h1-color);
+
+  --bold-color: var(--gf-text);
+  --italic-color: inherit;
+
+  --collapse-icon-color: var(--gf-text-faint);
+  --collapse-icon-color-collapsed: var(--gf-accent-rule);
+
+  --indentation-guide-color: var(--gf-line);
+  --indentation-guide-color-active: var(--gf-accent-rule);
+  --indentation-guide-width: 2px;
+
+  --cursor-line-highlight: rgba(var(--gf-accent-rgb), 0.06);
+}
+
+
+/* ==========================================================================
+   05  WINDOW CHROME
+   PASTE-UP: the wall is textured, the panes are stickers slapped on it with
+   a 2px ink keyline and a hard, blur-free offset shadow.
+   ========================================================================== */
+
+/* --- the wall ------------------------------------------------------------ */
+
+.app-container {
+  background-color: var(--background-primary);
+  background-image:
+    /* halftone screen, the comic-print layer under everything */
+    radial-gradient(var(--gf-dot) 1px, transparent 1.3px),
+    /* four cans emptied into the corners */
+    radial-gradient(58% 46% at 10% 6%, var(--gf-spray-1), transparent 70%),
+    radial-gradient(54% 40% at 90% 3%, var(--gf-spray-2), transparent 72%),
+    radial-gradient(52% 46% at 80% 94%, var(--gf-spray-3), transparent 70%),
+    radial-gradient(46% 40% at 4% 90%, var(--gf-spray-4), transparent 72%),
+    /* fence grain, raked across the wall */
+    repeating-linear-gradient(122deg,
+      var(--gf-grain) 0 2px, transparent 2px 19px);
+  background-size:
+    calc(19px / var(--gf-texture-strength)) calc(19px / var(--gf-texture-strength)),
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+.horizontal-main-container,
+.workspace {
+  background-color: transparent;
+}
+
+/* --- titlebar ------------------------------------------------------------ */
+
+.titlebar,
+.workspace .titlebar-inner {
+  background-color: transparent;
+}
+
+.titlebar-text {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+}
+
+/* The window buttons sit on the tab bar itself, without a box of their own */
+.is-hidden-frameless:not(.is-fullscreen) .titlebar-button-container.mod-right,
+.is-hidden-frameless:not(.is-fullscreen).is-focused .titlebar-button-container.mod-right {
+  background-color: transparent;
+}
+
+.titlebar-button:hover {
+  background-color: rgba(var(--gf-magenta-rgb), 0.22);
+  color: var(--gf-text);
+}
+
+/* --- ribbon: the rack of cans ------------------------------------------- */
+
+.workspace-ribbon {
+  background-color: var(--gf-night);
+  border: none;
+  box-shadow: inset -2px 0 0 0 var(--gf-line);
+}
+
+.workspace-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(180deg,
+    var(--gf-grain) 0 1px, transparent 1px 7px);
+}
+
+.side-dock-ribbon-action,
+.workspace-ribbon .clickable-icon {
+  border-radius: var(--radius-m);
+  margin: 2px 0;
+  position: relative;
+}
+
+.side-dock-ribbon-action:hover,
+.workspace-ribbon .clickable-icon:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.16);
+  color: var(--gf-text);
+}
+
+/* Active tool: a colour chip with a keyline, plus a rail on the outer edge */
+.side-dock-ribbon-action.is-active,
+.workspace-ribbon .clickable-icon.is-active {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+  box-shadow: 0 0 0 2px var(--gf-edge), var(--gf-slap-sm);
+}
+
+.side-dock-ribbon-action.is-active::after,
+.workspace-ribbon .clickable-icon.is-active::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: var(--gf-radius-pill);
+  background-color: var(--gf-accent-hot);
+}
+
+/* --- status bar: the marker on the fence -------------------------------- */
+
+.status-bar {
+  background-color: var(--gf-night);
+  border-top: 2px solid var(--gf-line);
+  font-family: var(--font-monospace-theme);
+  letter-spacing: var(--gf-tracking-ui);
+}
+
+.status-bar-item {
+  padding: 0 10px;
+}
+
+.status-bar-item.mod-clickable:hover {
+  color: var(--gf-accent-deep);
+}
+
+/* --- splits: the paste-up ----------------------------------------------- */
+
+.workspace-split.mod-root {
+  padding: var(--gf-pane-top) var(--gf-pane-gap) var(--gf-pane-gap) 6px;
+}
+
+.workspace-split.mod-root .workspace-tabs {
+  border-radius: var(--gf-pane-radius);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 var(--gf-keyline) var(--gf-edge),
+    0 0 0 calc(var(--gf-keyline) + 1px) var(--gf-glint),
+    var(--gf-slap);
+}
+
+.workspace-split.mod-root .workspace-leaf-content {
+  background-color: var(--background-primary);
+}
+
+.workspace-leaf-resize-handle {
+  width: var(--gf-pane-gap);
+  background-color: transparent;
+}
+
+.workspace-leaf-resize-handle:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.35);
+}
+
+/* Sidebars sit flush against the wall, edgeless, so the note pane is the
+   only thing that looks pasted on. */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  background-color: var(--gf-night);
+  box-shadow: none;
+}
+
+.workspace-split.mod-left-split {
+  border-right: 2px solid var(--gf-line);
+}
+
+.workspace-split.mod-right-split {
+  border-left: 2px solid var(--gf-line);
+}
+
+.workspace-split.mod-left-split .workspace-leaf,
+.workspace-split.mod-right-split .workspace-leaf {
+  background-color: transparent;
+}
+
+/* Drop overlay: spray a lime rectangle where the pane will land */
+.workspace .mod-highlight,
+.workspace-drop-overlay::before {
+  background-color: rgba(var(--gf-accent-rgb), 0.16);
+  border: 3px dashed var(--gf-accent);
+  border-radius: var(--gf-pane-radius);
+}
+
+/* --- scrollbars ---------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gf-scroll-thumb);
+  border-radius: var(--gf-radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gf-scroll-thumb-hot);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+
+/* ==========================================================================
+   06  TABS AND WORKSPACE
+   Inactive tabs are unpainted. The active tab is a sticker slapped forward.
+   ========================================================================== */
+
+/* Obsidian places the window buttons on its own, centred in the default tab bar,
+   so the icons here must keep the default heights to stay level with them. That is
+   why only 1px of the 2px line is border. */
+.workspace-tab-header-container {
+  background-color: var(--gf-night);
+  border-bottom: 1px solid var(--gf-line);
+  box-shadow: inset 0 -1px 0 0 var(--gf-line);
+}
+
+/* The note panes start --gf-pane-top lower than the sidebars: take that off the
+   height of their tab bar, and lift what's in it back to the level of the rest. */
+.workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-header-container {
+  height: calc(var(--header-height) - var(--gf-pane-top));
+}
+
+.workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-header-container > * {
+  margin-top: calc(-1 * var(--gf-pane-top));
+}
+
+.workspace-split.mod-root .workspace-tabs.mod-top:not(.mod-stacked)
+  > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  margin-top: 0;
+}
+
+/* On macOS Obsidian fixes this one to the window, outside the pane */
+.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile)
+  .workspace-split.mod-root .workspace-tabs.mod-top > .workspace-tab-header-container
+  > .sidebar-toggle-button.mod-secondary {
+  margin-top: 0;
+  background-color: transparent;
+}
+
+.workspace-tab-header {
+  border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+  margin-right: 3px;
+  position: relative;
+}
+
+.workspace-tab-header-inner {
+  border-radius: inherit;
+  padding: 0 10px;
+}
+
+.workspace-tab-header-inner-title {
+  font-weight: var(--tab-font-weight);
+  letter-spacing: 0.01em;
+}
+
+.workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: rgba(var(--gf-accent-rgb), 0.1);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--tab-background-active);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+}
+
+/* The paint stripe under the active tab, cycling to the hot accent when the
+   pane itself has focus. */
+.workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -2px;
+  height: calc(var(--gf-rail) + 1px);
+  border-radius: var(--gf-radius-pill);
+  background-color: var(--gf-line-hot);
+}
+
+.workspace-split.mod-root .workspace-tabs.mod-active
+  .workspace-tab-header.is-active::after,
+.workspace-tab-header.is-active.mod-active::after {
+  background-color: var(--gf-accent);
+  box-shadow: var(--gf-glow);
+}
+
+.workspace-tab-header .workspace-tab-header-status-icon {
+  color: var(--gf-magenta);
+}
+
+/* Stacked mode: each collapsed spine gets its own ink keyline */
+.workspace-tabs.mod-stacked .workspace-tab-header {
+  box-shadow: -2px 0 0 0 var(--gf-edge);
+  border-radius: var(--tab-radius) 0 0 var(--tab-radius);
+}
+
+.workspace-tabs.mod-stacked .workspace-tab-header.is-active {
+  background-color: var(--background-primary);
+}
+
+/* New-tab button and the tab-header nav buttons */
+.workspace-tab-header-new-tab .clickable-icon,
+.workspace-tab-header-tab-list .clickable-icon,
+.sidebar-toggle-button .clickable-icon {
+  border-radius: var(--radius-s);
+}
+
+.workspace-tab-header-new-tab .clickable-icon:hover {
+  background-color: rgba(var(--gf-mint-rgb), 0.22);
+  color: var(--gf-text);
+}
+
+/* Sidebar tab strips read as small colour chips, not as tabs */
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container {
+  background-color: transparent;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header.is-active {
+  background-color: rgba(var(--gf-accent-rgb), 0.18);
+  border-radius: var(--radius-m);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header.is-active::after,
+.workspace-split.mod-right-split .workspace-tab-header.is-active::after {
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--gf-accent-rule);
+}
+
+/* Focused pane gets a corner bracket, top-left, in the hot accent */
+.workspace-split.mod-root .workspace-leaf.mod-active
+  > .workspace-leaf-content::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 16px;
+  height: 16px;
+  border-top: 3px solid var(--gf-accent-hot);
+  border-left: 3px solid var(--gf-accent-hot);
+  border-top-left-radius: calc(8px * var(--gf-round));
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.85;
+}
+
+
+/* ==========================================================================
+   07  NAVIGATION: explorer, folders, tag pane, outline, backlinks
+   The active file is a marker swipe, not a pill: a wash that falls off to
+   the right with an ink tick in the margin.
+   ========================================================================== */
+
+.nav-header {
+  padding: 6px 6px 2px 6px;
+}
+
+/* The explorer toolbar is one recessed well; the terminal action (collapse)
+   is parked at the far end so it never gets hit by accident. */
+.nav-buttons-container {
+  background-color: var(--gf-wash-strong);
+  border: 2px solid var(--gf-line);
+  border-radius: var(--gf-radius-pill);
+  padding: 3px 5px;
+  gap: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-buttons-container .clickable-icon {
+  border-radius: var(--gf-radius-pill);
+  padding: 4px;
+}
+
+.nav-buttons-container .clickable-icon:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.22);
+  color: var(--gf-text);
+}
+
+.nav-buttons-container .clickable-icon.is-active {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+}
+
+.nav-buttons-container .clickable-icon[aria-label*="ollapse"] {
+  margin-left: auto;
+}
+
+.nav-files-container {
+  padding-bottom: 24px;
+}
+
+.tree-item-self {
+  border-radius: var(--radius-s);
+  position: relative;
+}
+
+.nav-file-title,
+.nav-folder-title {
+  border-radius: var(--radius-s);
+}
+
+.nav-file-title-content,
+.nav-folder-title-content {
+  letter-spacing: 0.005em;
+}
+
+/* Folder rows: label, then a hairline running out to the pane edge */
+.nav-folder-title-content {
+  font-weight: 800;
+  color: var(--gf-text-dim);
+}
+
+.nav-folder > .tree-item-self {
+  text-transform: none;
+}
+
+.nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content {
+  color: var(--gf-text);
+}
+
+.nav-folder-children {
+  border-left: 2px solid var(--gf-line);
+  margin-left: 14px;
+  padding-left: 4px;
+}
+
+.nav-folder-collapse-indicator {
+  color: var(--nav-collapse-icon-color);
+}
+
+/* Active file: the swipe */
+.nav-file-title.is-active,
+.tree-item-self.is-active,
+.tree-item-self.has-focus {
+  background-image: linear-gradient(90deg,
+    rgba(var(--gf-accent-rgb), 0.34) 0%,
+    rgba(var(--gf-accent-rgb), 0.14) 55%,
+    rgba(var(--gf-accent-rgb), 0) 100%);
+  background-color: transparent;
+  color: var(--gf-text);
+  font-weight: var(--nav-item-weight-active);
+}
+
+.nav-file-title.is-active::before,
+.tree-item-self.is-active::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: var(--gf-radius-pill);
+  background-color: var(--gf-accent-rule);
+}
+
+.tree-item-self.is-selected {
+  background-color: rgba(var(--gf-cyan-rgb), 0.2);
+}
+
+.tree-item-self.is-being-renamed input,
+.nav-file-title-content[contenteditable="true"] {
+  background-color: var(--background-modifier-form-field);
+  border-radius: var(--radius-s);
+  box-shadow: 0 0 0 2px var(--gf-accent-rule);
+  padding: 0 4px;
+}
+
+/* Drag target */
+.nav-file-title.is-being-dragged-over,
+.nav-folder-title.is-being-dragged-over,
+.tree-item-self.is-being-dragged-over {
+  background-color: rgba(var(--gf-magenta-rgb), 0.2);
+  box-shadow: inset 0 0 0 2px var(--gf-magenta);
+  border-radius: var(--radius-s);
+}
+
+/* Flair counts read as spray-dot badges */
+.tree-item-flair,
+.tree-item-flair-outer .tree-item-flair {
+  background-color: rgba(var(--gf-accent-rgb), 0.2);
+  color: var(--text-muted);
+  border-radius: var(--gf-radius-pill);
+  padding: 1px 7px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 800;
+  font-family: var(--font-monospace-theme);
+}
+
+/* Pane titles, in the display face */
+.nav-header .nav-buttons-container,
+.workspace-leaf-content[data-type] .view-header-title,
+.tree-item-self.mod-collapsible .tree-item-inner {
+  letter-spacing: var(--gf-tracking-ui);
+}
+
+.view-header-title,
+.workspace-leaf-content .view-header-title-container {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  font-weight: 400;
+}
+
+/* Tag pane */
+.tag-pane-tag-count {
+  background-color: rgba(var(--gf-magenta-rgb), 0.2);
+  color: var(--text-muted);
+  border-radius: var(--gf-radius-pill);
+  font-family: var(--font-monospace-theme);
+  font-weight: 800;
+  padding: 1px 7px;
+}
+
+.tag-pane-tag.is-active .tag-pane-tag-text {
+  color: var(--gf-accent-deep);
+}
+
+/* Outline, backlinks, outgoing links */
+.outline .tree-item-self,
+.backlink-pane .tree-item-self {
+  border-radius: var(--radius-s);
+}
+
+.backlink-pane > .tree-item > .tree-item-self,
+.outgoing-link-pane > .tree-item > .tree-item-self {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--gf-text-dim);
+}
+
+.search-result-file-matched-text {
+  background-color: rgba(var(--gf-sun-rgb), 0.42);
+  color: var(--text-normal);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Vault switcher: a slapped sticker at the foot of the sidebar.
+   UNVERIFIED selector set, see the README. */
+.workspace-sidedock-vault-profile,
+.workspace-drawer-vault-switcher,
+.workspace-drawer-active-tab-header {
+  background-color: var(--gf-panel);
+  border-top: 2px solid var(--gf-line);
+  padding: 8px 10px;
+}
+
+.workspace-sidedock-vault-profile:hover,
+.workspace-drawer-vault-switcher:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.14);
+}
+
+.workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+.workspace-drawer-vault-name {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--gf-text);
+  font-weight: 400;
+}
+
+
+/* ==========================================================================
+   08  SEARCH AND QUICK SWITCHER
+   ========================================================================== */
+
+.search-input-container input,
+.search-input-container > input {
+  border-radius: var(--gf-radius-pill);
+  border: 2px solid var(--gf-line);
+  background-color: var(--background-modifier-form-field);
+  font-weight: 600;
+}
+
+.search-input-container input:focus {
+  border-color: var(--gf-accent-rule);
+  box-shadow: var(--gf-slap-sm);
+}
+
+.search-result-container .tree-item-self {
+  border-radius: var(--radius-s);
+}
+
+.search-result-file-title {
+  font-weight: 800;
+  color: var(--gf-text);
+}
+
+.search-result-file-match {
+  border-left: 3px solid var(--gf-line);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  background-color: var(--gf-wash);
+}
+
+.search-result-file-match:hover {
+  border-left-color: var(--gf-accent-rule);
+  background-color: rgba(var(--gf-accent-rgb), 0.1);
+}
+
+.search-empty-state {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-display);
+  color: var(--gf-text-faint);
+}
+
+
+/* ==========================================================================
+   09  EDITOR TYPOGRAPHY
+   Headings are painted letters: an ink outline built from an eight-way
+   text-shadow, plus one hard colour drop. Every rule below is written for
+   BOTH reading view and Live Preview, because they are different elements.
+   Nothing here uses padding, margin or transform on a Live Preview line, so
+   the text cursor never moves.
+   ========================================================================== */
+
+body {
+  --h1-color: var(--gf-lime);
+  --h2-color: var(--gf-magenta);
+  --h3-color: var(--gf-cyan);
+  --h4-color: var(--gf-sun);
+  --h5-color: var(--gf-purple);
+  --h6-color: var(--gf-mint);
+  --gf-h1-drop: var(--gf-magenta);
+  --gf-h2-drop: var(--gf-cyan);
+  --gf-h3-drop: var(--gf-purple);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6 .HyperMD-header,
+.cm-s-obsidian .cm-header,
+.inline-title:not([data-level]) {
+  font-family: var(--gf-font-display);
+  letter-spacing: var(--gf-tracking-display);
+  text-transform: uppercase;
+}
+
+/* H1 and the inline title: the full piece. Outline plus hard drop. */
+.markdown-rendered h1,
+.HyperMD-header-1,
+.cm-s-obsidian .cm-header-1,
+.inline-title {
+  color: var(--h1-color);
+  font-weight: var(--h1-weight);
+  text-shadow:
+    var(--gf-outline-width) 0 0 var(--gf-ink),
+    calc(-1 * var(--gf-outline-width)) 0 0 var(--gf-ink),
+    0 var(--gf-outline-width) 0 var(--gf-ink),
+    0 calc(-1 * var(--gf-outline-width)) 0 var(--gf-ink),
+    var(--gf-outline-width) var(--gf-outline-width) 0 var(--gf-ink),
+    calc(-1 * var(--gf-outline-width)) var(--gf-outline-width) 0 var(--gf-ink),
+    var(--gf-outline-width) calc(-1 * var(--gf-outline-width)) 0 var(--gf-ink),
+    calc(-1 * var(--gf-outline-width)) calc(-1 * var(--gf-outline-width)) 0 var(--gf-ink),
+    6px 6px 0 var(--gf-h1-drop);
+}
+
+/* The tag under the piece: a short two-tone rule, reading view only so the
+   Live Preview line box is untouched. */
+.markdown-rendered h1::after {
+  content: "";
+  display: block;
+  margin-top: 0.34em;
+  height: 6px;
+  width: 116px;
+  border-radius: var(--gf-radius-pill);
+  background-image: linear-gradient(90deg,
+    var(--gf-lime) 0 46%, var(--gf-magenta) 46% 100%);
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+/* H2: filled bar letters with a rail down the left */
+.markdown-rendered h2,
+.HyperMD-header-2,
+.cm-s-obsidian .cm-header-2 {
+  color: var(--h2-color);
+  font-weight: var(--h2-weight);
+  text-shadow:
+    1.5px 0 0 var(--gf-ink), -1.5px 0 0 var(--gf-ink),
+    0 1.5px 0 var(--gf-ink), 0 -1.5px 0 var(--gf-ink),
+    4px 4px 0 var(--gf-h2-drop);
+}
+
+.markdown-rendered h2::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 0.06em;
+  width: 8px;
+  height: 0.78em;
+  margin-right: 0.36em;
+  border-radius: calc(3px * var(--gf-round));
+  background-color: var(--gf-magenta);
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+/* H3: a spray tick before the text */
+.markdown-rendered h3,
+.HyperMD-header-3,
+.cm-s-obsidian .cm-header-3 {
+  color: var(--h3-color);
+  font-weight: var(--h3-weight);
+  text-shadow: 1.5px 0 0 var(--gf-ink), -1.5px 0 0 var(--gf-ink),
+    0 1.5px 0 var(--gf-ink), 0 -1.5px 0 var(--gf-ink),
+    3px 3px 0 var(--gf-h3-drop);
+}
+
+.markdown-rendered h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.4em;
+  vertical-align: 0.08em;
+  border-radius: 50%;
+  background-color: var(--gf-cyan);
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+.markdown-rendered h4,
+.HyperMD-header-4,
+.cm-s-obsidian .cm-header-4 {
+  color: var(--h4-color);
+  font-weight: var(--h4-weight);
+  text-shadow: 1px 1px 0 var(--gf-ink);
+}
+
+.markdown-rendered h5,
+.HyperMD-header-5,
+.cm-s-obsidian .cm-header-5 {
+  color: var(--h5-color);
+  font-weight: var(--h5-weight);
+  text-shadow: 1px 1px 0 var(--gf-ink);
+}
+
+.markdown-rendered h6,
+.HyperMD-header-6,
+.cm-s-obsidian .cm-header-6 {
+  color: var(--h6-color);
+  font-weight: var(--h6-weight);
+  text-shadow: 1px 1px 0 var(--gf-ink);
+  letter-spacing: 0.1em;
+}
+
+.markdown-rendered h4::before,
+.markdown-rendered h5::before,
+.markdown-rendered h6::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.5em;
+  vertical-align: 0.22em;
+  border-radius: 1px;
+  background-color: currentColor;
+}
+
+.cm-s-obsidian .cm-formatting-header {
+  color: var(--heading-formatting);
+  text-shadow: none;
+  font-weight: 400;
+}
+
+/* Text formatting */
+.markdown-rendered strong,
+.cm-s-obsidian .cm-strong {
+  font-weight: var(--bold-weight);
+  color: var(--bold-color);
+  text-decoration: underline;
+  text-decoration-color: var(--gf-accent-rule);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+
+.markdown-rendered em,
+.cm-s-obsidian .cm-em {
+  color: var(--gf-coral);
+  font-style: italic;
+}
+
+.markdown-rendered del,
+.markdown-rendered s,
+.cm-s-obsidian .cm-strikethrough {
+  color: var(--gf-text-faint);
+  text-decoration-color: var(--gf-magenta);
+  text-decoration-thickness: 2px;
+}
+
+/* Highlight: a marker swipe with soft, uneven ends */
+.markdown-rendered mark,
+.cm-s-obsidian .cm-highlight {
+  background-color: transparent;
+  background-image: linear-gradient(100deg,
+    rgba(var(--gf-sun-rgb), 0) 0%,
+    rgba(var(--gf-sun-rgb), 0.85) 3%,
+    rgba(var(--gf-sun-rgb), 0.75) 96%,
+    rgba(var(--gf-sun-rgb), 0) 100%);
+  color: var(--text-normal);
+  border-radius: calc(4px * var(--gf-round)) calc(11px * var(--gf-round))
+    calc(6px * var(--gf-round)) calc(13px * var(--gf-round));
+  padding: 0.04em 0.24em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Selection and caret */
+.markdown-source-view.mod-cm6 .cm-selectionBackground,
+.cm-s-obsidian .cm-selectionBackground,
+::selection {
+  background-color: var(--text-selection);
+}
+
+.markdown-source-view.mod-cm6 .cm-cursor,
+.cm-s-obsidian .cm-cursor {
+  border-left-color: var(--gf-accent-hot);
+  border-left-width: 3px;
+}
+
+.cm-active.cm-line {
+  background-color: var(--cursor-line-highlight);
+}
+
+
+/* ==========================================================================
+   10  LINKS, TAGS, FOOTNOTES
+   ========================================================================== */
+
+.markdown-rendered a.internal-link,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link {
+  color: var(--link-color);
+  font-weight: 700;
+  text-decoration: none;
+  background-image: linear-gradient(90deg,
+    var(--gf-accent-rule) 0 100%);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+}
+
+.markdown-rendered a.internal-link:hover,
+.cm-s-obsidian .cm-hmd-internal-link:hover {
+  color: var(--link-color-hover);
+  background-size: 100% 5px;
+}
+
+.markdown-rendered a.external-link,
+.cm-s-obsidian .cm-url {
+  color: var(--link-external-color);
+  font-weight: 700;
+  background-image: linear-gradient(90deg,
+    var(--gf-cyan) 0 100%);
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 6px 2px;
+}
+
+.markdown-rendered a.internal-link.is-unresolved,
+.cm-s-obsidian .is-unresolved {
+  color: var(--gf-text-faint);
+  background-image: none;
+  border-bottom: 2px dashed var(--link-unresolved-decoration-color);
+}
+
+/* Tags are stickers. Ink cut, hard slap, colour cycles on hover. */
+.markdown-rendered a.tag,
+.cm-s-obsidian .cm-hashtag,
+.tag {
+  background-color: var(--gf-lime);
+  color: var(--gf-ink);
+  font-weight: var(--tag-weight);
+  font-size: var(--tag-size);
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: var(--gf-radius-pill);
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  box-shadow: 0 0 0 2px var(--gf-ink), var(--gf-slap-sm);
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.markdown-rendered a.tag:hover,
+.tag:hover {
+  background-color: var(--gf-magenta);
+  color: #FFFFFF;
+}
+
+/* Live Preview splits the hashtag into three spans; keep the pill intact */
+.cm-s-obsidian .cm-hashtag-begin {
+  border-radius: var(--gf-radius-pill) 0 0 var(--gf-radius-pill);
+  padding-left: var(--tag-padding-x);
+  box-shadow: 0 -2px 0 0 var(--gf-ink), 0 2px 0 0 var(--gf-ink),
+    -2px 0 0 0 var(--gf-ink);
+}
+
+.cm-s-obsidian .cm-hashtag-end {
+  border-radius: 0 var(--gf-radius-pill) var(--gf-radius-pill) 0;
+  padding-right: var(--tag-padding-x);
+  box-shadow: 0 -2px 0 0 var(--gf-ink), 0 2px 0 0 var(--gf-ink),
+    2px 0 0 0 var(--gf-ink);
+}
+
+.cm-s-obsidian .cm-hashtag-middle {
+  box-shadow: 0 -2px 0 0 var(--gf-ink), 0 2px 0 0 var(--gf-ink);
+  border-radius: 0;
+}
+
+/* Footnotes */
+.markdown-rendered .footnote-ref a,
+sup.footnote-ref a {
+  color: var(--gf-ink);
+  background-color: var(--gf-cyan);
+  border-radius: var(--gf-radius-pill);
+  padding: 0 6px;
+  font-weight: 800;
+  font-size: var(--footnote-size);
+  text-decoration: none;
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+.markdown-rendered .footnotes {
+  border-top: 3px solid var(--gf-line);
+  font-size: 0.92em;
+  color: var(--text-muted);
+}
+
+.markdown-rendered .footnote-backref {
+  color: var(--gf-accent-deep);
+}
+
+
+/* ==========================================================================
+   11  LISTS, BLOCKQUOTES, RULES, TABLES
+   ========================================================================== */
+
+/* Bullets are spray dots that change colour by depth */
+.markdown-rendered ul > li::marker {
+  color: var(--gf-magenta);
+  font-size: 1.15em;
+}
+
+.markdown-rendered ul ul > li::marker { color: var(--gf-cyan); }
+.markdown-rendered ul ul ul > li::marker { color: var(--gf-sun); }
+.markdown-rendered ul ul ul ul > li::marker { color: var(--gf-mint); }
+
+.markdown-rendered ol > li::marker {
+  color: var(--gf-accent-deep);
+  font-weight: 800;
+}
+
+.cm-s-obsidian .cm-formatting-list-ul {
+  color: var(--gf-magenta);
+}
+
+.cm-s-obsidian .cm-formatting-list-ol {
+  color: var(--gf-accent-deep);
+  font-weight: 800;
+}
+
+/* Task lists: ink-cut boxes, lime fill when done */
+input[type="checkbox"] {
+  border: 2px solid var(--checkbox-border-color);
+  border-radius: var(--checkbox-radius);
+  background-color: transparent;
+  width: 17px;
+  height: 17px;
+  position: relative;
+  top: 0;
+}
+
+/* An ink box disappears on the night wall */
+.theme-dark input[type="checkbox"]:not(:checked, :hover) {
+  border-color: var(--gf-text-faint);
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--gf-accent-rule);
+  background-color: rgba(var(--gf-accent-rgb), 0.16);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--gf-lime);
+  border-color: var(--gf-ink);
+  box-shadow: var(--gf-slap-sm);
+}
+
+input[type="checkbox"]:checked::after {
+  filter: none;
+  background-color: var(--gf-ink);
+}
+
+.markdown-rendered ul > li.task-list-item.is-checked,
+.markdown-source-view .task-list-item.is-checked {
+  color: var(--checklist-done-color);
+  text-decoration: var(--checklist-done-decoration);
+  text-decoration-color: var(--gf-magenta);
+  text-decoration-thickness: 2px;
+}
+
+/* Blockquote: a paint-roller stripe with a wash */
+.markdown-rendered blockquote,
+.cm-s-obsidian .HyperMD-quote {
+  border-left: var(--blockquote-border-thickness) solid var(--gf-accent-rule);
+  background-color: var(--blockquote-background-color);
+  color: var(--text-blockquote);
+  font-style: normal;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.markdown-rendered blockquote {
+  padding: 10px 16px;
+  position: relative;
+  background-image: linear-gradient(90deg,
+    rgba(var(--gf-accent-rgb), 0.1) 0%, transparent 62%);
+}
+
+.markdown-rendered blockquote::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--blockquote-border-thickness));
+  bottom: -7px;
+  width: var(--blockquote-border-thickness);
+  height: 12px;
+  border-radius: 0 0 var(--gf-radius-pill) var(--gf-radius-pill);
+  background-color: var(--gf-accent-rule);
+}
+
+/* HR: a fat colour bar with paint drips under it */
+/* Live Preview draws the rule as its own <hr class="cm-hr"> inside a .cm-line,
+   which .cm-s-obsidian .cm-hr alone did not reach on current builds. Cast the
+   net over every container an hr can appear in, in both views. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr,
+.markdown-source-view hr,
+.cm-editor hr,
+.cm-s-obsidian .cm-hr,
+hr.cm-hr {
+  border: none;
+  height: var(--hr-thickness);
+  margin: 2.3em 0;
+  /* The UA stylesheet sets hr { overflow: hidden }, which clips the drips. */
+  overflow: visible;
+  border-radius: var(--gf-radius-pill);
+  background-image: linear-gradient(90deg,
+    var(--gf-magenta) 0 17%,
+    var(--gf-coral) 17% 34%,
+    var(--gf-sun) 34% 50%,
+    var(--gf-lime) 50% 67%,
+    var(--gf-mint) 67% 84%,
+    var(--gf-cyan) 84% 100%);
+  box-shadow: 0 0 0 2px var(--gf-ink), var(--gf-slap-sm);
+  position: relative;
+}
+
+/* The drips. Chromium renders these; not guaranteed elsewhere, and purely
+   decorative either way. The 2.3em rule margin above is wider than the 20px
+   drip, so nothing collides with the following line in Live Preview. */
+.markdown-rendered hr::after,
+.markdown-source-view.mod-cm6 hr::after,
+.markdown-source-view hr::after,
+.cm-editor hr::after,
+.cm-s-obsidian .cm-hr::after,
+hr.cm-hr::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 100%;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(7px 15px at 12% 0, var(--gf-magenta) 97%, transparent 100%),
+    radial-gradient(6px 10px at 33% 0, var(--gf-sun) 97%, transparent 100%),
+    radial-gradient(7px 19px at 58% 0, var(--gf-lime) 97%, transparent 100%),
+    radial-gradient(6px 12px at 81% 0, var(--gf-cyan) 97%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Tables: ink-cut grid, header on a tape strip */
+.markdown-rendered table,
+.markdown-source-view table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--gf-glint), var(--gf-slap-sm);
+}
+
+/* The header is a strip of tape laid across the top of the grid */
+.markdown-rendered th,
+.markdown-rendered thead tr > th:nth-child(2n+2) {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+  font-family: var(--gf-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  border-bottom: 2px solid var(--gf-ink);
+}
+
+.markdown-rendered td,
+.markdown-rendered th {
+  border-right: var(--gf-hair) solid var(--gf-line);
+  padding: var(--table-cell-padding);
+}
+
+.markdown-rendered td:last-child,
+.markdown-rendered th:last-child {
+  border-right: none;
+}
+
+.markdown-rendered tr:nth-child(even) td {
+  background-color: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover td {
+  background-color: var(--table-row-background-hover);
+}
+
+
+/* ==========================================================================
+   12  CODE: inline, blocks, syntax
+   The code block is a stencil sheet: ink-cut, halftone-screened, with
+   registration marks in two corners.
+   ========================================================================== */
+
+body {
+  --code-normal: var(--gf-text-dim);
+  --code-comment: var(--gf-text-faint);
+  --code-function: var(--gf-cyan);
+  --code-important: var(--gf-coral);
+  --code-keyword: var(--gf-magenta);
+  --code-operator: var(--gf-coral);
+  --code-property: var(--gf-purple);
+  --code-punctuation: var(--gf-text-faint);
+  --code-string: var(--gf-lime);
+  --code-tag: var(--gf-magenta);
+  --code-value: var(--gf-sun);
+}
+
+.markdown-rendered code,
+.cm-s-obsidian .cm-inline-code {
+  background-color: rgba(var(--gf-magenta-rgb), 0.16);
+  color: var(--gf-text);
+  font-family: var(--font-monospace-theme);
+  font-size: var(--code-size);
+  font-weight: 600;
+  border-radius: calc(5px * var(--gf-round));
+  padding: 0.1em 0.36em;
+  box-shadow: 0 0 0 1.5px rgba(var(--gf-magenta-rgb), 0.5);
+}
+
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg,
+.cm-s-obsidian .HyperMD-codeblock {
+  background-color: var(--code-background);
+}
+
+.markdown-rendered pre {
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--code-radius);
+  box-shadow: 0 0 0 1px var(--gf-glint), var(--gf-slap-sm);
+  padding: 16px 18px;
+  position: relative;
+  background-image: radial-gradient(var(--gf-dot) 1px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  color: var(--code-normal);
+  font-weight: 500;
+}
+
+/* Registration marks, top-right and bottom-left */
+.markdown-rendered pre::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  border-top: 2px solid var(--gf-accent-rule);
+  border-right: 2px solid var(--gf-accent-rule);
+  border-top-right-radius: calc(6px * var(--gf-round));
+  pointer-events: none;
+}
+
+.markdown-rendered pre::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  width: 13px;
+  height: 13px;
+  border-bottom: 2px solid var(--gf-accent-hot);
+  border-left: 2px solid var(--gf-accent-hot);
+  border-bottom-left-radius: calc(6px * var(--gf-round));
+  pointer-events: none;
+}
+
+/* Live Preview code fences: the same sheet, drawn line by line */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  border-left: 2px solid var(--gf-ink);
+  border-right: 2px solid var(--gf-ink);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-top: 2px solid var(--gf-ink);
+  border-radius: var(--code-radius) var(--code-radius) 0 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-bottom: 2px solid var(--gf-ink);
+  border-radius: 0 0 var(--code-radius) var(--code-radius);
+}
+
+.code-block-flair,
+.markdown-rendered pre .copy-code-button {
+  background-color: var(--gf-panel-alt);
+  color: var(--text-muted);
+  border-radius: var(--gf-radius-pill);
+  border: 2px solid var(--gf-line);
+  font-family: var(--font-monospace-theme);
+  font-size: var(--font-ui-smaller);
+  font-weight: 700;
+}
+
+.markdown-rendered pre .copy-code-button:hover {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+  border-color: var(--gf-ink);
+}
+
+
+/* ==========================================================================
+   13  CALLOUTS
+   Every callout is a slapped sticker: ink cut, hard drop, and a title bar
+   painted in the callout's own crew colour.
+   ========================================================================== */
+
+body {
+  --callout-info: var(--gf-cyan-rgb);
+  --callout-tip: var(--gf-mint-rgb);
+  --callout-summary: var(--gf-blue-rgb);
+  --callout-todo: var(--gf-blue-rgb);
+  --callout-abstract: var(--gf-cyan-rgb);
+  --callout-success: var(--gf-lime-rgb);
+  --callout-question: var(--gf-purple-rgb);
+  --callout-warning: var(--gf-sun-rgb);
+  --callout-failure: var(--gf-magenta-rgb);
+  --callout-danger: var(--gf-magenta-rgb);
+  --callout-bug: var(--gf-coral-rgb);
+  --callout-example: var(--gf-purple-rgb);
+  --callout-quote: var(--gf-text-faint);
+  --callout-important: var(--gf-coral-rgb);
+  --callout-note: var(--gf-lime-rgb);
+}
+
+.callout {
+  border: var(--callout-border-width) solid var(--gf-ink);
+  border-radius: var(--gf-radius-cut);
+  background-color: rgba(var(--callout-color), 0.1);
+  /* Ink cut, then the callout's own hue as a forcefield, then the slap */
+  box-shadow: 0 0 0 1px rgba(var(--callout-color), 0.55), var(--gf-slap-sm);
+  mix-blend-mode: normal;
+  overflow: hidden;
+}
+
+.callout-title {
+  background-color: rgba(var(--callout-color), 0.26);
+  border-bottom: 2px solid var(--gf-ink);
+  padding: 8px 14px;
+  margin: -14px -16px 12px -16px;
+  font-family: var(--gf-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  gap: 9px;
+}
+
+.callout-title-inner {
+  color: var(--text-normal);
+}
+
+.callout-icon {
+  color: rgb(var(--callout-color));
+}
+
+.theme-light .callout-icon {
+  color: var(--text-normal);
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+.callout[data-callout-fold] .callout-fold {
+  color: var(--text-muted);
+}
+
+/* Quote callout keeps the roller stripe instead of a fill */
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+  background-color: var(--gf-wash);
+  border-left-width: 6px;
+  border-left-color: var(--gf-accent-rule);
+}
+
+
+/* ==========================================================================
+   14  PROPERTIES, EMBEDS, FILE HEADER
+   ========================================================================== */
+
+.metadata-container {
+  background-color: var(--gf-wash);
+  border: 2px solid var(--gf-line);
+  border-radius: var(--gf-radius-cut-alt);
+  padding: 10px 14px;
+  margin-bottom: 22px;
+}
+
+.metadata-properties-heading {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.metadata-property {
+  border-radius: var(--radius-s);
+}
+
+.metadata-property:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.09);
+}
+
+.metadata-property-key {
+  color: var(--metadata-label-text-color);
+  font-weight: 800;
+  letter-spacing: var(--gf-tracking-ui);
+  text-transform: uppercase;
+}
+
+.metadata-property-icon {
+  color: var(--gf-accent-rule);
+}
+
+.multi-select-pill {
+  background-color: var(--gf-cyan);
+  color: var(--gf-ink);
+  border: none;
+  border-radius: var(--gf-radius-pill);
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+.multi-select-pill-remove-button {
+  color: var(--gf-ink);
+}
+
+/* Frontmatter block in source mode */
+.cm-s-obsidian .HyperMD-frontmatter {
+  background-color: var(--gf-wash);
+  font-family: var(--font-monospace-theme);
+  font-size: 0.88em;
+}
+
+.cm-s-obsidian .cm-hmd-frontmatter {
+  color: var(--gf-text-dim);
+}
+
+/* Embeds and block references */
+.markdown-embed,
+.internal-embed.markdown-embed {
+  border-left: var(--embed-border-left);
+  background-color: transparent;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.markdown-embed-title {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.markdown-rendered .block-language-none,
+span.markdown-rendered .cm-blockid,
+.cm-s-obsidian .cm-blockid {
+  color: var(--gf-text-faint);
+  font-family: var(--font-monospace-theme);
+}
+
+/* File header */
+.view-header {
+  background-color: transparent;
+  border-bottom: 2px solid var(--gf-line);
+}
+
+.view-actions .clickable-icon {
+  border-radius: var(--radius-s);
+}
+
+.view-actions .clickable-icon:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.18);
+}
+
+.view-actions .clickable-icon.is-active {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+}
+
+/* Images get cut like stickers too */
+.markdown-rendered img:not(.emoji):not([src$=".svg"]) {
+  border-radius: var(--gf-radius-cut);
+  border: 2px solid var(--gf-ink);
+  box-shadow: var(--gf-slap-sm);
+}
+
+
+/* ==========================================================================
+   15  MODALS, MENUS, SUGGESTIONS, SETTINGS, NOTICES, TOOLTIPS
+   ========================================================================== */
+
+.modal,
+.prompt {
+  background-color: var(--modal-background);
+  border: var(--modal-border-width) solid var(--gf-ink);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--gf-slap), 0 0 0 3px var(--gf-glint);
+}
+
+.modal-bg,
+.prompt-bg {
+  backdrop-filter: blur(2px);
+}
+
+.modal-title {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-display);
+  color: var(--text-normal);
+  font-weight: 400;
+}
+
+.modal-close-button:hover {
+  background-color: rgba(var(--gf-magenta-rgb), 0.25);
+  border-radius: var(--gf-radius-pill);
+}
+
+.prompt-input {
+  font-weight: 700;
+  font-size: var(--font-ui-large);
+}
+
+.prompt-input-container::after {
+  display: none;
+}
+
+.suggestion-item,
+.suggestion-item.mod-complex {
+  border-radius: var(--radius-s);
+  padding: 6px 11px;
+}
+
+.suggestion-item.is-selected {
+  background-image: linear-gradient(90deg,
+    rgba(var(--gf-accent-rgb), 0.34) 0%,
+    rgba(var(--gf-accent-rgb), 0.12) 70%,
+    rgba(var(--gf-accent-rgb), 0) 100%);
+  background-color: transparent;
+  box-shadow: inset 3px 0 0 0 var(--gf-accent-rule);
+  color: var(--text-normal);
+}
+
+.suggestion-highlight,
+.suggestion-content .suggestion-highlight {
+  color: var(--gf-accent-deep);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.suggestion-flair,
+.suggestion-hotkey,
+.suggestion-aux .suggestion-hotkey {
+  font-family: var(--font-monospace-theme);
+  background-color: var(--gf-wash);
+  border: 1px solid var(--gf-line);
+  border-radius: var(--radius-s);
+  padding: 1px 5px;
+  color: var(--text-muted);
+}
+
+.menu {
+  background-color: var(--gf-panel);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--gf-slap);
+  padding: 5px;
+}
+
+.menu-item {
+  border-radius: var(--radius-s);
+}
+
+.menu-item:hover,
+.menu-item.selected {
+  background-color: rgba(var(--gf-accent-rgb), 0.2);
+  color: var(--text-normal);
+}
+
+.menu-item.is-warning:hover {
+  background-color: rgba(var(--gf-magenta-rgb), 0.28);
+}
+
+.menu-separator {
+  border-top: 2px solid var(--gf-line);
+}
+
+/* Settings: the vertical tab rail is a rack of chips */
+.modal.mod-settings .vertical-tab-header {
+  background-color: var(--gf-night);
+  border-right: 2px solid var(--gf-line);
+}
+
+.vertical-tab-header-group-title {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--radius-s);
+  font-weight: 700;
+}
+
+.vertical-tab-nav-item:hover {
+  background-color: rgba(var(--gf-accent-rgb), 0.12);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-image: linear-gradient(90deg,
+    rgba(var(--gf-accent-rgb), 0.34), rgba(var(--gf-accent-rgb), 0.06));
+  background-color: transparent;
+  box-shadow: inset 3px 0 0 0 var(--gf-accent-rule);
+  color: var(--text-normal);
+}
+
+.setting-item {
+  border-top: 2px solid var(--gf-line);
+  padding: 15px 0;
+}
+
+.setting-item-name {
+  font-weight: 800;
+}
+
+.setting-item-heading .setting-item-name {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--gf-accent-deep);
+  font-weight: 400;
+}
+
+.setting-item-description {
+  color: var(--text-muted);
+}
+
+/* Notices are slapped in the corner */
+.notice {
+  background-color: var(--gf-panel);
+  color: var(--text-normal);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--gf-radius-cut);
+  box-shadow: var(--gf-slap);
+  font-weight: 700;
+  border-left: 6px solid var(--gf-accent-rule);
+}
+
+.tooltip {
+  background-color: var(--gf-ink);
+  color: #FFFFFF;
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  font-size: var(--font-ui-smaller);
+  letter-spacing: var(--gf-tracking-ui);
+  box-shadow: var(--gf-slap-sm);
+}
+
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--gf-ink);
+}
+
+.popover.hover-popover {
+  background-color: var(--gf-panel);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--gf-slap);
+}
+
+
+/* ==========================================================================
+   16  FORM CONTROLS
+   ========================================================================== */
+
+button,
+.clickable-icon.mod-cta,
+input[type="button"],
+input[type="submit"] {
+  font-weight: 800;
+  letter-spacing: var(--gf-tracking-ui);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--button-radius);
+  box-shadow: var(--gf-slap-sm);
+  background-color: var(--interactive-normal);
+  color: var(--text-normal);
+}
+
+button:hover {
+  background-color: var(--interactive-hover);
+  box-shadow: var(--gf-slap);
+}
+
+button:active {
+  box-shadow: 0 0 0 0 var(--gf-shadow);
+  transform: translate(3px, 3px);
+}
+
+button.mod-cta {
+  background-color: var(--interactive-accent);
+  color: var(--gf-ink);
+}
+
+button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  color: var(--gf-ink);
+}
+
+button.mod-warning {
+  background-color: var(--gf-magenta);
+  color: #FFFFFF;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select,
+.dropdown {
+  background-color: var(--background-modifier-form-field);
+  border: 2px solid var(--gf-line);
+  border-radius: var(--input-radius);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus,
+.dropdown:focus {
+  border-color: var(--gf-accent-rule);
+  box-shadow: var(--gf-slap-sm);
+  outline: none;
+}
+
+.checkbox-container {
+  background-color: var(--gf-line);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--toggle-radius);
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--gf-lime);
+}
+
+.checkbox-container::after {
+  background-color: var(--toggle-thumb-color);
+  box-shadow: 0 0 0 2px var(--gf-ink);
+}
+
+input[type="range"] {
+  background-color: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background-color: var(--slider-track-background);
+  height: var(--slider-track-height);
+  border-radius: var(--gf-radius-pill);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--gf-accent);
+  border: var(--slider-thumb-border-width) solid var(--slider-thumb-border-color);
+  border-radius: var(--slider-thumb-radius);
+  height: var(--slider-thumb-height);
+  width: var(--slider-thumb-width);
+}
+
+.color-swatch,
+input[type="color"] {
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-s);
+  box-shadow: var(--gf-slap-sm);
+}
+
+
+/* ==========================================================================
+   17  CORE PLUGINS: graph, canvas, bookmarks
+   ========================================================================== */
+
+.graph-view.color-fill { color: var(--gf-lime); }
+.graph-view.color-fill-focused { color: var(--gf-magenta); }
+.graph-view.color-fill-tag { color: var(--gf-magenta); }
+.graph-view.color-fill-attachment { color: var(--gf-cyan); }
+.graph-view.color-fill-unresolved { color: var(--gf-line-hot); }
+.graph-view.color-arrow { color: var(--gf-text-faint); }
+.graph-view.color-line { color: var(--gf-line); }
+.graph-view.color-text { color: var(--text-normal); }
+.graph-view.color-circle { color: var(--gf-purple); }
+
+.graph-controls {
+  background-color: var(--gf-panel);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-l);
+  box-shadow: var(--gf-slap-sm);
+}
+
+.canvas-node-container,
+.canvas-node-content-blocker {
+  border-radius: var(--radius-m);
+}
+
+.canvas-node {
+  border-radius: var(--radius-m);
+}
+
+.canvas-node-container {
+  border: 2px solid var(--gf-ink);
+  box-shadow: var(--gf-slap-sm);
+}
+
+.canvas-node.is-focused .canvas-node-container {
+  box-shadow: 0 0 0 3px var(--gf-accent), var(--gf-slap-sm);
+}
+
+.canvas-edge .canvas-path {
+  stroke: var(--gf-accent-rule);
+  stroke-width: 3px;
+}
+
+.canvas-control-item {
+  border-radius: var(--radius-s);
+}
+
+.bookmark-pane .tree-item-self,
+.bookmark .tree-item-self {
+  border-radius: var(--radius-s);
+}
+
+
+/* ==========================================================================
+   18  COMMUNITY PLUGINS: Dataview, Mermaid, charts, Kanban
+   Mermaid inlines its own styles, so !important is required there and only
+   there. These selectors are UNVERIFIED against current plugin builds.
+   ========================================================================== */
+
+table.dataview,
+.block-language-dataview table {
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.block-language-dataview th,
+table.dataview th {
+  background-color: var(--gf-accent);
+  color: var(--gf-ink);
+  font-family: var(--gf-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  border-bottom: 2px solid var(--gf-ink);
+}
+
+.dataview.inline-field-key {
+  background-color: var(--gf-wash);
+  color: var(--text-muted);
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  font-weight: 800;
+  padding: 0 5px;
+}
+
+.dataview.inline-field-value {
+  background-color: rgba(var(--gf-accent-rgb), 0.2);
+  color: var(--text-normal);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 0 5px;
+}
+
+.dataview-error-box,
+.dataview.dataview-error {
+  border: 2px solid var(--gf-magenta);
+  border-radius: var(--radius-m);
+  background-color: rgba(var(--gf-magenta-rgb), 0.14);
+}
+
+.mermaid .node rect,
+.mermaid .node circle,
+.mermaid .node polygon,
+.mermaid .node path {
+  fill: var(--gf-panel-alt) !important;
+  stroke: var(--gf-accent-rule) !important;
+  stroke-width: 2px !important;
+}
+
+.mermaid .edgePath .path,
+.mermaid .flowchart-link {
+  stroke: var(--gf-accent-hot) !important;
+  stroke-width: 2px !important;
+}
+
+.mermaid .edgeLabel rect,
+.mermaid .edgeLabel {
+  fill: var(--gf-panel) !important;
+  background-color: var(--gf-panel) !important;
+  color: var(--text-normal) !important;
+}
+
+.mermaid .cluster rect {
+  fill: var(--gf-wash) !important;
+  stroke: var(--gf-line) !important;
+}
+
+.mermaid .actor {
+  fill: var(--gf-panel-alt) !important;
+  stroke: var(--gf-accent-rule) !important;
+}
+
+.mermaid text,
+.mermaid .nodeLabel,
+.mermaid .actor-line + text {
+  fill: var(--text-normal) !important;
+  color: var(--text-normal) !important;
+  font-family: var(--font-interface-theme) !important;
+  font-weight: 700 !important;
+}
+
+.block-language-chart,
+.block-language-chartsview {
+  background-color: var(--gf-wash);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-m);
+  padding: 12px;
+}
+
+.kanban-plugin__board {
+  background-color: transparent;
+}
+
+.kanban-plugin__lane {
+  background-color: var(--gf-panel);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--gf-radius-cut);
+  box-shadow: var(--gf-slap-sm);
+}
+
+.kanban-plugin__lane-title {
+  font-family: var(--gf-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--gf-tracking-ui);
+  color: var(--text-normal);
+  font-weight: 400;
+}
+
+.kanban-plugin__item {
+  background-color: var(--gf-panel-alt);
+  border: 2px solid var(--gf-ink);
+  border-radius: var(--radius-m);
+  box-shadow: var(--gf-slap-sm);
+}
+
+
+/* ==========================================================================
+   19  OPT-IN CSSCLASSES
+   Escape hatches first, then the thematic ones.
+   ========================================================================== */
+
+body.gf-sharp { --gf-round: 0; }
+body.gf-soft { --gf-round: 1.9; }
+
+.gf-flat,
+body.gf-flat {
+  --gf-glow-strength: 0;
+  --gf-slap-strength: 0;
+  --gf-outline-width: 0px;
+}
+
+.gf-flat *,
+body.gf-flat * {
+  text-shadow: none !important;
+}
+
+body.gf-no-texture .app-container { background-image: none; }
+body.gf-no-texture .markdown-rendered pre { background-image: none; }
+body.gf-quiet { --gf-texture-strength: 0.55; --gf-slap-strength: 0.6; }
+
+.gf-wide .markdown-preview-sizer,
+.gf-wide .cm-sizer,
+.gf-wide .cm-contentContainer { max-width: none !important; }
+
+/* gf-piece: the full spraycan treatment on every heading, not just H1 */
+.gf-piece .markdown-rendered h2,
+.gf-piece .markdown-rendered h3,
+.gf-piece .HyperMD-header-2,
+.gf-piece .HyperMD-header-3 {
+  text-shadow:
+    var(--gf-outline-width) 0 0 var(--gf-ink),
+    calc(-1 * var(--gf-outline-width)) 0 0 var(--gf-ink),
+    0 var(--gf-outline-width) 0 var(--gf-ink),
+    0 calc(-1 * var(--gf-outline-width)) 0 var(--gf-ink),
+    var(--gf-outline-width) var(--gf-outline-width) 0 var(--gf-ink),
+    calc(-1 * var(--gf-outline-width)) var(--gf-outline-width) 0 var(--gf-ink),
+    6px 6px 0 var(--gf-h2-drop);
+}
+
+/* gf-tag: body copy in a marker hand, for scrappy notes */
+.gf-tag .markdown-rendered p,
+.gf-tag .markdown-rendered li,
+.gf-tag .cm-line {
+  font-family: var(--gf-font-marker);
+  font-size: 1.08em;
+  letter-spacing: 0.01em;
+}
+
+/* gf-blackbook: the note pane turns into a sketchbook page, ruled and inset */
+.gf-blackbook .markdown-preview-sizer,
+.gf-blackbook .cm-sizer {
+  background-image: repeating-linear-gradient(180deg,
+    transparent 0 30px, var(--gf-wash) 30px 31px);
+}
+
+/* gf-sticker: every top-level block in the note gets cut and slapped */
+.gf-sticker .markdown-rendered > p,
+.gf-sticker .markdown-rendered > ul,
+.gf-sticker .markdown-rendered > ol {
+  background-color: var(--gf-wash);
+  border: 2px solid var(--gf-line);
+  border-radius: var(--gf-radius-cut);
+  padding: 10px 14px;
+  box-shadow: var(--gf-slap-sm);
+}
+
+
+/* ==========================================================================
+   20  MOTION, FOCUS, PRINT, MOBILE
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--gf-accent-hot);
+  outline-offset: 2px;
+}
+
+/* No animation anywhere in this theme; this only tames Obsidian's own. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  button:active { transform: none; }
+}
+
+/* Mobile has no chassis to seat a pane in: revert insets, radii and slaps. */
+.is-mobile {
+  --gf-pane-gap: 0px;
+  --gf-pane-top: 0px;
+  --gf-slap-strength: 0;
+  --gf-pane-radius: 0px;
+  --file-margins: 20px 16px 40px 16px;
+}
+
+.is-mobile .workspace-split.mod-root { padding: 0; }
+
+.is-mobile .workspace-split.mod-root .workspace-tabs {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.is-mobile .app-container { background-attachment: scroll; }
+
+.is-mobile .workspace-split.mod-root .workspace-leaf.mod-active
+  > .workspace-leaf-content::before { display: none; }
+
+@media print {
+  body {
+    --gf-glow-strength: 0;
+    --gf-slap-strength: 0;
+    --gf-texture-strength: 0;
+    --gf-outline-width: 0px;
+  }
+  .app-container { background-image: none; }
+  .markdown-preview-view,
+  .markdown-rendered { color: #000000; background: #FFFFFF; }
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4,
+  .markdown-rendered h5,
+  .markdown-rendered h6 {
+    color: #000000;
+    text-shadow: none;
+  }
+  .markdown-rendered pre,
+  .callout { box-shadow: none; }
+}
+
+
+/* ==========================================================================
+   21  LIGHT MODE LEGIBILITY OVERRIDES
+   Last, so .theme-light beats the shared body block. The rule is mechanical:
+   a FILL keeps the crew hue, a RULE drops to the -rule tone, and anything
+   that is TYPE drops to the -deep tone. No saturated hue is a color here.
+   ========================================================================== */
+
+.theme-light {
+  --h1-color: var(--gf-text);
+  --h2-color: var(--gf-magenta-deep);
+  --h3-color: var(--gf-cyan-deep);
+  --h4-color: var(--gf-sun-deep);
+  --h5-color: var(--gf-purple-deep);
+  --h6-color: var(--gf-mint-deep);
+  --gf-h1-drop: var(--gf-lime);
+  --gf-h2-drop: var(--gf-cyan);
+  --gf-h3-drop: var(--gf-purple);
+
+  --list-marker-color: var(--gf-magenta-deep);
+  --list-marker-color-hover: var(--gf-coral-deep);
+  --list-marker-color-collapsed: var(--gf-sun-deep);
+
+  --blockquote-border-color: var(--gf-lime-rule);
+  --divider-color-hover: var(--gf-lime-rule);
+  --nav-collapse-icon-color-collapsed: var(--gf-lime-rule);
+  --collapse-icon-color-collapsed: var(--gf-lime-rule);
+  --indentation-guide-color-active: var(--gf-lime-rule);
+  --embed-border-left: 6px solid var(--gf-lime-rule);
+
+  --code-normal: var(--gf-text);
+  --code-comment: var(--gf-text-faint);
+  --code-function: var(--gf-cyan-deep);
+  --code-important: var(--gf-coral-deep);
+  --code-keyword: var(--gf-magenta-deep);
+  --code-operator: var(--gf-coral-deep);
+  --code-property: var(--gf-purple-deep);
+  --code-punctuation: var(--gf-text-dim);
+  --code-string: var(--gf-mint-deep);
+  --code-tag: var(--gf-magenta-deep);
+  --code-value: var(--gf-sun-deep);
+
+  --graph-node: var(--gf-text-dim);
+  --graph-node-focused: var(--gf-lime-rule);
+  --graph-node-tag: var(--gf-magenta-rule);
+  --graph-node-attachment: var(--gf-cyan-rule);
+  --graph-node-unresolved: var(--gf-line-hot);
+
+  --checkbox-color: var(--gf-lime);
+  --checkbox-color-hover: var(--gf-mint);
+  --checkbox-border-color-hover: var(--gf-mint-rule);
+  --indentation-guide-color-active: var(--gf-blue-rule);
+}
+
+/* Bullets are small type, not fills. Every depth drops to a -deep tone. */
+.theme-light .markdown-rendered ul > li::marker { color: var(--gf-magenta-deep); }
+.theme-light .markdown-rendered ul ul > li::marker { color: var(--gf-cyan-deep); }
+.theme-light .markdown-rendered ul ul ul > li::marker { color: var(--gf-sun-deep); }
+.theme-light .markdown-rendered ul ul ul ul > li::marker { color: var(--gf-mint-deep); }
+.theme-light .cm-s-obsidian .cm-formatting-list-ul { color: var(--gf-magenta-deep); }
+.theme-light .markdown-rendered ol > li::marker,
+.theme-light .cm-s-obsidian .cm-formatting-list-ol { color: var(--gf-lime-deep); }
+
+/* Caret and the unsaved-changes dot are rules, so they take -rule tones. */
+.theme-light .markdown-source-view.mod-cm6 .cm-cursor,
+.theme-light .cm-s-obsidian .cm-cursor {
+  border-left-color: var(--gf-magenta-rule);
+}
+
+.theme-light .workspace-tab-header .workspace-tab-header-status-icon {
+  color: var(--gf-magenta-rule);
+}
+
+/* The rule bar and its drips: on paper the fills wash out, so the whole
+   ornament steps up to the -rule tones. */
+.theme-light .markdown-rendered hr,
+.theme-light .markdown-source-view.mod-cm6 hr,
+.theme-light .markdown-source-view hr,
+.theme-light .cm-editor hr,
+.theme-light .cm-s-obsidian .cm-hr,
+.theme-light hr.cm-hr {
+  background-image: linear-gradient(90deg,
+    var(--gf-magenta-rule) 0 17%,
+    var(--gf-coral-rule) 17% 34%,
+    var(--gf-sun-rule) 34% 50%,
+    var(--gf-lime-rule) 50% 67%,
+    var(--gf-mint-rule) 67% 84%,
+    var(--gf-cyan-rule) 84% 100%);
+}
+
+.theme-light .markdown-rendered hr::after,
+.theme-light .markdown-source-view.mod-cm6 hr::after,
+.theme-light .markdown-source-view hr::after,
+.theme-light .cm-editor hr::after,
+.theme-light .cm-s-obsidian .cm-hr::after,
+.theme-light hr.cm-hr::after {
+  background-image:
+    radial-gradient(7px 15px at 12% 0, var(--gf-magenta-rule) 97%, transparent 100%),
+    radial-gradient(6px 10px at 33% 0, var(--gf-sun-rule) 97%, transparent 100%),
+    radial-gradient(7px 19px at 58% 0, var(--gf-lime-rule) 97%, transparent 100%),
+    radial-gradient(6px 12px at 81% 0, var(--gf-cyan-rule) 97%, transparent 100%);
+}
+
+/* H1 on paper: black block letters with a lime hard drop. The outline is
+   dropped because the ink IS the letter now. */
+.theme-light .markdown-rendered h1,
+.theme-light .HyperMD-header-1,
+.theme-light .cm-s-obsidian .cm-header-1,
+.theme-light .inline-title {
+  color: var(--gf-text);
+  text-shadow: 5px 5px 0 var(--gf-lime), 8px 8px 0 var(--gf-magenta);
+}
+
+.theme-light .markdown-rendered h2,
+.theme-light .HyperMD-header-2,
+.theme-light .cm-s-obsidian .cm-header-2 {
+  text-shadow: 3px 3px 0 rgba(var(--gf-cyan-rgb), 0.55);
+}
+
+.theme-light .markdown-rendered h3,
+.theme-light .HyperMD-header-3,
+.theme-light .cm-s-obsidian .cm-header-3 {
+  text-shadow: 2px 2px 0 rgba(var(--gf-purple-rgb), 0.4);
+}
+
+.theme-light .markdown-rendered h4,
+.theme-light .markdown-rendered h5,
+.theme-light .markdown-rendered h6,
+.theme-light .HyperMD-header-4,
+.theme-light .HyperMD-header-5,
+.theme-light .HyperMD-header-6 {
+  text-shadow: none;
+}
+
+/* Italic was coral on the wall; on paper it needs the deep tone. */
+.theme-light .markdown-rendered em,
+.theme-light .cm-s-obsidian .cm-em {
+  color: var(--gf-coral-deep);
+}
+
+/* Bold underline is a rule, not type: -rule tone. */
+.theme-light .markdown-rendered strong,
+.theme-light .cm-s-obsidian .cm-strong {
+  text-decoration-color: var(--gf-lime-rule);
+}
+
+/* Inline code: the magenta wash is a fill, the text on it must be ink. */
+.theme-light .markdown-rendered code,
+.theme-light .cm-s-obsidian .cm-inline-code {
+  background-color: rgba(var(--gf-magenta-rgb), 0.13);
+  color: var(--gf-text);
+  box-shadow: 0 0 0 1.5px rgba(var(--gf-magenta-rgb), 0.45);
+}
+
+/* The rule above outranks the shared `pre > code` reset on specificity, so
+   fenced blocks need the wash taken back off them explicitly. */
+.theme-light .markdown-rendered pre > code {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--code-normal);
+}
+
+/* External links: cyan is a fill hue, so the type drops to cyan-deep and
+   only the dotted rule keeps the saturated form. */
+.theme-light .markdown-rendered a.external-link,
+.theme-light .cm-s-obsidian .cm-url {
+  color: var(--gf-cyan-deep);
+  background-image: linear-gradient(90deg, var(--gf-cyan-rule) 0 100%);
+}
+
+.theme-light .markdown-rendered a.internal-link,
+.theme-light .cm-s-obsidian .cm-hmd-internal-link {
+  background-image: linear-gradient(90deg, var(--gf-purple-rule) 0 100%);
+}
+
+/* Tag stickers stay lime fills with ink type, which is 15.9:1. Hover flips
+   to magenta with white, which is 3.27:1, so hover type is ink as well. */
+.theme-light .markdown-rendered a.tag:hover,
+.theme-light .tag:hover {
+  background-color: var(--gf-magenta);
+  color: var(--gf-ink);
+}
+
+.theme-light button.mod-warning {
+  color: var(--gf-ink);
+}
+
+/* Status bar, tag counts and Dataview values all painted the accent as
+   type in the dark scheme. Drop each to the deep tone. */
+.theme-light .status-bar-item.mod-clickable:hover,
+.theme-light .tag-pane-tag.is-active .tag-pane-tag-text,
+.theme-light .suggestion-highlight,
+.theme-light .setting-item-heading .setting-item-name,
+.theme-light .markdown-rendered .footnote-backref {
+  color: var(--gf-lime-deep);
+}
+
+.theme-light .metadata-property-icon {
+  color: var(--gf-purple-rule);
+}
+
+/* Graph nodes are small fills on a bright sheet, so the pale crew hues
+   disappear. Every one steps up to its -rule tone. */
+.theme-light .graph-view.color-fill { color: var(--gf-lime-rule); }
+.theme-light .graph-view.color-fill-focused { color: var(--gf-magenta-rule); }
+.theme-light .graph-view.color-fill-tag { color: var(--gf-magenta-rule); }
+.theme-light .graph-view.color-fill-attachment { color: var(--gf-cyan-rule); }
+.theme-light .graph-view.color-circle { color: var(--gf-purple-rule); }
+.theme-light .graph-view.color-fill-unresolved { color: var(--gf-line-hot); }
+.theme-light .graph-view.color-line { color: var(--gf-line); }
+
+/* Scrollbar and pane glint retint to the paper family */
+.theme-light .workspace-split.mod-root .workspace-tabs {
+  box-shadow:
+    0 0 0 var(--gf-keyline) var(--gf-ink),
+    var(--gf-slap);
+}
+
+.theme-light .modal,
+.theme-light .prompt {
+  box-shadow: var(--gf-slap);
+}
+
+/* The wall's white washes become ink washes on paper */
+.theme-light .workspace-ribbon::before {
+  opacity: 0.6;
+}
