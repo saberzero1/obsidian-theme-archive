@@ -80,7 +80,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/shrek-is-love"><img src="../themes/shrek-is-love/screenshot.png" alt="Shrek is Love" width="100%" loading="lazy"></a><br><a href="../themes/shrek-is-love"><b>Shrek is Love</b></a></td>
-<td width="33%" valign="top"><a href="../themes/shyam"><img src="../themes/shyam/screenshot.webp" alt="Shyam" width="100%" loading="lazy"></a><br><a href="../themes/shyam"><b>Shyam</b></a></td>
+<td width="33%" valign="top"><a href="../themes/shyam"><img src="../themes/shyam/screenshot.png" alt="Shyam" width="100%" loading="lazy"></a><br><a href="../themes/shyam"><b>Shyam</b></a></td>
 <td width="33%" valign="top"><a href="../themes/signal9"><img src="../themes/signal9/screenshot.png" alt="Signal9" width="100%" loading="lazy"></a><br><a href="../themes/signal9"><b>Signal9</b></a></td>
 </tr>
 <tr>

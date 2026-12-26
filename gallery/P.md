@@ -15,7 +15,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/panorama"><img src="../themes/panorama/screenshot.png" alt="Panorama" width="100%" loading="lazy"></a><br><a href="../themes/panorama"><b>Panorama</b></a></td>
-<td width="33%" valign="top"><a href="../themes/paper-and-ink"><img src="../themes/paper-and-ink/screenshot.webp" alt="Paper and Ink" width="100%" loading="lazy"></a><br><a href="../themes/paper-and-ink"><b>Paper and Ink</b></a></td>
+<td width="33%" valign="top"><a href="../themes/paper-and-ink"><img src="../themes/paper-and-ink/screenshot.png" alt="Paper and Ink" width="100%" loading="lazy"></a><br><a href="../themes/paper-and-ink"><b>Paper and Ink</b></a></td>
 <td width="33%" valign="top"><a href="../themes/paper-blue"><img src="../themes/paper-blue/screenshot.jpg" alt="Paper Blue" width="100%" loading="lazy"></a><br><a href="../themes/paper-blue"><b>Paper Blue</b></a></td>
 </tr>
 <tr>
@@ -51,7 +51,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/petalo"><img src="../themes/petalo/screenshot.png" alt="Petalo" width="100%" loading="lazy"></a><br><a href="../themes/petalo"><b>Petalo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/phantom-flow"><img src="../themes/phantom-flow/screenshot.png" alt="Phantom Flow" width="100%" loading="lazy"></a><br><a href="../themes/phantom-flow"><b>Phantom Flow</b></a></td>
-<td width="33%" valign="top"><a href="../themes/phiolet"><img src="../themes/phiolet/screenshot.webp" alt="Phiolet" width="100%" loading="lazy"></a><br><a href="../themes/phiolet"><b>Phiolet</b></a></td>
+<td width="33%" valign="top"><a href="../themes/phiolet"><img src="../themes/phiolet/screenshot.png" alt="Phiolet" width="100%" loading="lazy"></a><br><a href="../themes/phiolet"><b>Phiolet</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/phoenix"><img src="../themes/phoenix/screenshot.png" alt="Phoenix" width="100%" loading="lazy"></a><br><a href="../themes/phoenix"><b>Phoenix</b></a></td>

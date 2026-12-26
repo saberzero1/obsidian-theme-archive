@@ -1019,7 +1019,7 @@
 | [Panic Mode](themes/panic-mode) | [bcdavasconcelos/Obsidian-Panic_Mode](https://github.com/bcdavasconcelos/Obsidian-Panic_Mode) | 3 | 0.0.0 | listed | [view](themes/panic-mode/screenshot.png) |
 | [PannyAbsurdTheme](themes/pannyabsurdtheme) | [panny-absurdit45/PannyAbsurdTheme](https://github.com/panny-absurdit45/PannyAbsurdTheme) | 1 | 1.0.0 | listed | [view](themes/pannyabsurdtheme/screenshot.png) |
 | [Panorama](themes/panorama) | [magmabits/Panorama-Theme](https://github.com/magmabits/Panorama-Theme) | 6 | 1.1.1 | listed | [view](themes/panorama/screenshot.png) |
-| [Paper and Ink](themes/paper-and-ink) | [maxchoi528/paper-and-ink-theme](https://github.com/maxchoi528/paper-and-ink-theme) | 3 | 1.1.1 | listed | [view](themes/paper-and-ink/screenshot.webp) |
+| [Paper and Ink](themes/paper-and-ink) | [maxchoi528/paper-and-ink-theme](https://github.com/maxchoi528/paper-and-ink-theme) | 3 | 1.1.1 | listed | [view](themes/paper-and-ink/screenshot.png) |
 | [Paper Blue](themes/paper-blue) | [jaylinwang/paper-blue](https://github.com/jaylinwang/paper-blue) | 2 | 2.2.0 | listed | [view](themes/paper-blue/screenshot.jpg) |
 | [Paper Ember](themes/paper-ember) | [yeechak/paper-ember](https://github.com/yeechak/paper-ember) | 2 | 0.2.3 | delisted, repo gone |  |
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
@@ -1044,7 +1044,7 @@
 | [Perso](themes/perso) | [behrouze/obsidian-theme](https://github.com/behrouze/obsidian-theme) | 6 | 1.0.4 | listed | [view](themes/perso/screenshot.png) |
 | [Petalo](themes/petalo) | [maspkds/petalo-obsidian-theme](https://github.com/maspkds/petalo-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/petalo/screenshot.png) |
 | [Phantom Flow](themes/phantom-flow) | [robisonweb/phantom-flow](https://github.com/robisonweb/phantom-flow) | 3 | 1.0.2 | listed | [view](themes/phantom-flow/screenshot.png) |
-| [Phiolet](themes/phiolet) | [fzizzle/phiolet-obsidian](https://github.com/fzizzle/phiolet-obsidian) | 2 | 1.0.1 | listed | [view](themes/phiolet/screenshot.webp) |
+| [Phiolet](themes/phiolet) | [fzizzle/phiolet-obsidian](https://github.com/fzizzle/phiolet-obsidian) | 2 | 1.0.1 | listed | [view](themes/phiolet/screenshot.png) |
 | [Phoenix](themes/phoenix) | [ryzenfromfire/obsidian-phoenix](https://github.com/ryzenfromfire/obsidian-phoenix) | 32 | 2.3.3 | listed | [view](themes/phoenix/screenshot.png) |
 | [Phosphor](themes/phosphor) | [johanviberg/obsidian-phosphor](https://github.com/johanviberg/obsidian-phosphor) | 4 | 1.0.3 | listed | [view](themes/phosphor/screenshot.png) |
 | [Phosphor CRT](themes/phosphor-crt) | [jaminbrazil2/phosphor-crt](https://github.com/jaminbrazil2/phosphor-crt) | 1 | 1.0.0 | listed | [view](themes/phosphor-crt/screenshot.png) |
@@ -1209,7 +1209,7 @@
 | [Shimmering Focus](themes/shimmering-focus) | [chrisgrieser/shimmering-focus](https://github.com/chrisgrieser/shimmering-focus) | 347 | 5.88.0 | listed | [view](themes/shimmering-focus/screenshot.webp) |
 | [Shiqing Guanlan](themes/shiqing-guanlan) | [chuhc/obisidian_qinglv_theme](https://github.com/chuhc/obisidian_qinglv_theme) | 5 | 1.1.4 | listed | [view](themes/shiqing-guanlan/screenshot.png) |
 | [Shrek is Love](themes/shrek-is-love) | [andymdh/shrek-is-love](https://github.com/andymdh/shrek-is-love) | 1 | 1.0.0 | listed | [view](themes/shrek-is-love/screenshot.png) |
-| [Shyam](themes/shyam) | [its-bhupi/shyam-theme](https://github.com/its-bhupi/shyam-theme) | 1 | 1.0.0 | listed | [view](themes/shyam/screenshot.webp) |
+| [Shyam](themes/shyam) | [its-bhupi/shyam-theme](https://github.com/its-bhupi/shyam-theme) | 1 | 1.0.0 | listed | [view](themes/shyam/screenshot.png) |
 | [Signal9](themes/signal9) | [nishanthavva/obsidian-signal9](https://github.com/nishanthavva/obsidian-signal9) | 6 | 1.0.5 | listed | [view](themes/signal9/screenshot.png) |
 | [SIL-UI](themes/sil-ui) | [abdulkader-safi/obsidian-sil-ui-theme](https://github.com/abdulkader-safi/obsidian-sil-ui-theme) | 1 | 1.0.0 | listed | [view](themes/sil-ui/screenshot.png) |
 | [Silence](themes/silence) | [adoveil/obsidian-silence-theme](https://github.com/adoveil/obsidian-silence-theme) | 11 | 2.3.0 | listed | [view](themes/silence/screenshot.png) |
@@ -1389,7 +1389,7 @@
 | [Vibrant](themes/vibrant) | [jameslemony/obsidian_vibrant](https://github.com/jameslemony/obsidian_vibrant) | 2 | 1.0.0 | listed | [view](themes/vibrant/screenshot.png) |
 | [Vicious](themes/vicious) | [zaheralmajed/vicious-theme-obsidian](https://github.com/zaheralmajed/vicious-theme-obsidian) | 11 | 1.1.3 | delisted, repo gone | [view](themes/vicious/screenshot.png) |
 | [Vignelli](themes/vignelli) | [wesellis/vignelli-obsidian-theme](https://github.com/wesellis/vignelli-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/vignelli/screenshot.png) |
-| [Vignette](themes/vignette) | [mistadikay/vignette-theme](https://github.com/mistadikay/vignette-theme) | 8 | 0.10.0 | listed | [view](themes/vignette/screenshot.png) |
+| [Vignette](themes/vignette) | [mistadikay/vignette-theme](https://github.com/mistadikay/vignette-theme) | 8 | 0.10.0 | delisted | [view](themes/vignette/screenshot.png) |
 | [Vileplume](themes/vileplume) | [hungsu/vileplume-obsidian](https://github.com/hungsu/vileplume-obsidian) | 11 | 1.0.2 | removed | [view](themes/vileplume/screenshot.png) |
 | [Vinho](themes/vinho) | [rillmind/obsidian-vinho](https://github.com/rillmind/obsidian-vinho) | 2 | 1.0.1 | listed | [view](themes/vinho/screenshot.png) |
 | [Vintage Computer](themes/vintage-computer) | [pakcli/Vintage-Computer](https://github.com/pakcli/Vintage-Computer) | 30 | 3.1.1 | listed | [view](themes/vintage-computer/screenshot.png) |
@@ -1437,7 +1437,7 @@
 | [Wikipedia](themes/wikipedia) | [bluemoondragon07/Wikipedia-Theme](https://github.com/bluemoondragon07/Wikipedia-Theme) | 7 | 2.0.4 | delisted | [view](themes/wikipedia/screenshot.png) |
 | [Wikipedium](themes/wikipedium) | [jack2000-dev/wikipedium](https://github.com/jack2000-dev/wikipedium) | 2 | 1.0.1 | listed | [view](themes/wikipedium/screenshot.png) |
 | [WilcoxOne](themes/wilcoxone) | [MattWilcox/obsidian-wilcox-one](https://github.com/MattWilcox/obsidian-wilcox-one) | 3 | 0.0.0 | removed | [view](themes/wilcoxone/screenshot.png) |
-| [Wildstyle](themes/wildstyle) | [hexrelic/obsidian-wildstyle](https://github.com/hexrelic/obsidian-wildstyle) | 2 | 1.0.1 | listed | [view](themes/wildstyle/screenshot.webp) |
+| [Wildstyle](themes/wildstyle) | [hexrelic/obsidian-wildstyle](https://github.com/hexrelic/obsidian-wildstyle) | 2 | 1.0.1 | listed | [view](themes/wildstyle/screenshot.png) |
 | [Willemstad](themes/willemstad) | [tingmelvin/willemstad-x](https://github.com/tingmelvin/willemstad-x) | 84 | 1.11.1 | listed | [view](themes/willemstad/screenshot.png) |
 | [Winter Cafe](themes/winter-cafe) | [ramenofficialgovpatsy/Winter-Cafe](https://github.com/ramenofficialgovpatsy/Winter-Cafe) | 4 | 1.0.1 | listed | [view](themes/winter-cafe/screenshot.png) |
 | [Winter Spices](themes/winter-spices) | [incantatem2/Obsidian-winter-spices](https://github.com/incantatem2/Obsidian-winter-spices) | 6 | 1.0.5 | listed | [view](themes/winter-spices/screenshot.jpg) |

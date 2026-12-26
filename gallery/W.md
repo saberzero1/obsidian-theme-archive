@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/wikipedium"><img src="../themes/wikipedium/screenshot.png" alt="Wikipedium" width="100%" loading="lazy"></a><br><a href="../themes/wikipedium"><b>Wikipedium</b></a></td>
 <td width="33%" valign="top"><a href="../themes/wilcoxone"><img src="../themes/wilcoxone/screenshot.png" alt="WilcoxOne" width="100%" loading="lazy"></a><br><a href="../themes/wilcoxone"><b>WilcoxOne</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/wildstyle"><img src="../themes/wildstyle/screenshot.webp" alt="Wildstyle" width="100%" loading="lazy"></a><br><a href="../themes/wildstyle"><b>Wildstyle</b></a></td>
+<td width="33%" valign="top"><a href="../themes/wildstyle"><img src="../themes/wildstyle/screenshot.png" alt="Wildstyle" width="100%" loading="lazy"></a><br><a href="../themes/wildstyle"><b>Wildstyle</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/willemstad"><img src="../themes/willemstad/screenshot.png" alt="Willemstad" width="100%" loading="lazy"></a><br><a href="../themes/willemstad"><b>Willemstad</b></a></td>
