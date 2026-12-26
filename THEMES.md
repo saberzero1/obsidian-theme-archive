@@ -820,7 +820,7 @@
 | [Ministry](themes/ministry) | [rangellalo/obsidian-ministry](https://github.com/rangellalo/obsidian-ministry) | 0 | — | unlisted |  |
 | [Mint-Breeze](themes/mint-breeze) | [quinta0/Mint-Breeze](https://github.com/quinta0/Mint-Breeze) | 1 | 1.0.0 | listed | [view](themes/mint-breeze/screenshot.png) |
 | [Mirrored Pages](themes/mirrored-pages) | [shadowokami4/mirrored-pages](https://github.com/shadowokami4/mirrored-pages) | 3 | 1.0.0 | listed | [view](themes/mirrored-pages/screenshot.png) |
-| [mistpine](themes/mistpine) | [mistpine/mistpine.obsidian](https://github.com/mistpine/mistpine.obsidian) | 1 | 1.0.0 | listed | [view](themes/mistpine/screenshot.png) |
+| [mistpine](themes/mistpine) | [mistpine/mistpine.obsidian](https://github.com/mistpine/mistpine.obsidian) | 1 | 1.0.0 | listed, repo gone | [view](themes/mistpine/screenshot.png) |
 | [Misty](themes/misty) | [perinchiang/obsidian-misty-theme](https://github.com/perinchiang/obsidian-misty-theme) | 2 | 1.0.3 | listed | [view](themes/misty/screenshot.png) |
 | [MistyMauve](themes/mistymauve) | [ravesplash/obsidian-misty-mauve](https://github.com/ravesplash/obsidian-misty-mauve) | 1 | 1.0.0 | listed | [view](themes/mistymauve/screenshot.jpg) |
 | [MIT Dark](themes/mit-dark) | [mit-bach/mit-dark](https://github.com/mit-bach/mit-dark) | 1 | 1.0.2 | listed | [view](themes/mit-dark/screenshot.png) |
