@@ -34,7 +34,7 @@
 <td width="33%" valign="top"><a href="../themes/dashboard"><img src="../themes/dashboard/screenshot.jpg" alt="dashboard" width="100%" loading="lazy"></a><br><a href="../themes/dashboard"><b>dashboard</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/datum"><img src="../themes/datum/screenshot.webp" alt="Datum" width="100%" loading="lazy"></a><br><a href="../themes/datum"><b>Datum</b></a></td>
+<td width="33%" valign="top"><a href="../themes/datum"><img src="../themes/datum/screenshot.png" alt="Datum" width="100%" loading="lazy"></a><br><a href="../themes/datum"><b>Datum</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dawn"><img src="../themes/dawn/screenshot.png" alt="Dawn" width="100%" loading="lazy"></a><br><a href="../themes/dawn"><b>Dawn</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/dayspring"><img src="../themes/dayspring/screenshot.png" alt="Dayspring" width="100%" loading="lazy"></a><br><a href="../themes/dayspring"><b>Dayspring</b></a></td>
 </tr>

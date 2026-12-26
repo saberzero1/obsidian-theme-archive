@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/gallery-marginalia"><img src="../themes/gallery-marginalia/screenshot.jpg" alt="Gallery Marginalia" width="100%" loading="lazy"></a><br><a href="../themes/gallery-marginalia"><b>Gallery Marginalia</b></a></td>
+<td width="33%" valign="top"><a href="../themes/gallery-marginalia"><img src="../themes/gallery-marginalia/screenshot.jpg" alt="Gallery Marginalia" width="100%" loading="lazy"></a><br><a href="../themes/gallery-marginalia"><b>Gallery Marginalia</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/garden-gnome-adwaita-gtk"><img src="../themes/garden-gnome-adwaita-gtk/screenshot.png" alt="Garden Gnome (Adwaita, GTK)" width="100%" loading="lazy"></a><br><a href="../themes/garden-gnome-adwaita-gtk"><b>Garden Gnome (Adwaita, GTK)</b></a></td>
 <td width="33%" valign="top"><a href="../themes/gastown"><img src="../themes/gastown/screenshot.png" alt="Gastown" width="100%" loading="lazy"></a><br><a href="../themes/gastown"><b>Gastown</b></a></td>
 </tr>

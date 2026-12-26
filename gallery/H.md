@@ -15,7 +15,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/halftone"><img src="../themes/halftone/screenshot.png" alt="Halftone" width="100%" loading="lazy"></a><br><a href="../themes/halftone"><b>Halftone</b></a></td>
-<td width="33%" valign="top"><a href="../themes/halide"><img src="../themes/halide/screenshot.webp" alt="Halide" width="100%" loading="lazy"></a><br><a href="../themes/halide"><b>Halide</b></a></td>
+<td width="33%" valign="top"><a href="../themes/halide"><img src="../themes/halide/screenshot.png" alt="Halide" width="100%" loading="lazy"></a><br><a href="../themes/halide"><b>Halide</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hanabi"><img src="../themes/hanabi/screenshot.png" alt="Hanabi" width="100%" loading="lazy"></a><br><a href="../themes/hanabi"><b>Hanabi</b></a></td>
 </tr>
 <tr>

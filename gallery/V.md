@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vermilion"><img src="../themes/vermilion/screenshot.png" alt="Vermilion" width="100%" loading="lazy"></a><br><a href="../themes/vermilion"><b>Vermilion</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/vernier"><img src="../themes/vernier/screenshot.webp" alt="Vernier" width="100%" loading="lazy"></a><br><a href="../themes/vernier"><b>Vernier</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vernier"><img src="../themes/vernier/screenshot.png" alt="Vernier" width="100%" loading="lazy"></a><br><a href="../themes/vernier"><b>Vernier</b></a></td>
 <td width="33%" valign="top"><a href="../themes/verso"><img src="../themes/verso/screenshot.png" alt="Verso" width="100%" loading="lazy"></a><br><a href="../themes/verso"><b>Verso</b></a></td>
 </tr>
 <tr>
