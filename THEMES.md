@@ -1092,7 +1092,7 @@
 | [PRTS OS (Arknights)](themes/prts-os-arknights) | [kirilllordovskij/obsidian-prts-os-arknights](https://github.com/kirilllordovskij/obsidian-prts-os-arknights) | 6 | 1.0.5 | listed | [view](themes/prts-os-arknights/screenshot.png) |
 | [PRTS OS Full](themes/prts-os-full) | [kirilllordovskij/obsidian-prts-os](https://github.com/kirilllordovskij/obsidian-prts-os) | 6 | 1.0.5 | listed | [view](themes/prts-os-full/screenshot.webp) |
 | [Prussian Blue](themes/prussian-blue) | [eddietheed/Prussian-Blue](https://github.com/eddietheed/Prussian-Blue) | 2 | 1.0.1 | listed | [view](themes/prussian-blue/screenshot.png) |
-| [Prussian Ivory](themes/prussian-ivory) | [iiamchloechloe-pixel/obsidian-prussian-ivory](https://github.com/iiamchloechloe-pixel/obsidian-prussian-ivory) | 3 | 1.0.2 | listed | [view](themes/prussian-ivory/screenshot.webp) |
+| [Prussian Ivory](themes/prussian-ivory) | [iiamchloechloe-pixel/obsidian-prussian-ivory](https://github.com/iiamchloechloe-pixel/obsidian-prussian-ivory) | 3 | 1.0.2 | listed | [view](themes/prussian-ivory/screenshot.png) |
 | [Publisher](themes/publisher) | [aidanastridge/Publisher](https://github.com/aidanastridge/Publisher) | 1 | 1.0.0 | listed | [view](themes/publisher/screenshot.png) |
 | [Pure](themes/pure) | [lychileng/Obsidian-Theme-Pure](https://github.com/lychileng/Obsidian-Theme-Pure) | 8 | 0.1.7 | listed | [view](themes/pure/screenshot.png) |
 | [Pure OLED Black White](themes/pure-oled-black-white) | [tutivsoft-com/pure-oled-black-white](https://github.com/tutivsoft-com/pure-oled-black-white) | 5 | 3.5.1 | listed | [view](themes/pure-oled-black-white/screenshot.png) |

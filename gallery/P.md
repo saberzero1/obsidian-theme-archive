@@ -134,7 +134,7 @@
 <td width="33%" valign="top"><a href="../themes/prussian-blue"><img src="../themes/prussian-blue/screenshot.png" alt="Prussian Blue" width="100%" loading="lazy"></a><br><a href="../themes/prussian-blue"><b>Prussian Blue</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/prussian-ivory"><img src="../themes/prussian-ivory/screenshot.webp" alt="Prussian Ivory" width="100%" loading="lazy"></a><br><a href="../themes/prussian-ivory"><b>Prussian Ivory</b></a></td>
+<td width="33%" valign="top"><a href="../themes/prussian-ivory"><img src="../themes/prussian-ivory/screenshot.png" alt="Prussian Ivory" width="100%" loading="lazy"></a><br><a href="../themes/prussian-ivory"><b>Prussian Ivory</b></a></td>
 <td width="33%" valign="top"><a href="../themes/publisher"><img src="../themes/publisher/screenshot.png" alt="Publisher" width="100%" loading="lazy"></a><br><a href="../themes/publisher"><b>Publisher</b></a></td>
 <td width="33%" valign="top"><a href="../themes/pure"><img src="../themes/pure/screenshot.png" alt="Pure" width="100%" loading="lazy"></a><br><a href="../themes/pure"><b>Pure</b></a></td>
 </tr>
