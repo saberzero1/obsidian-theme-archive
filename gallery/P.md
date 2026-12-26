@@ -20,7 +20,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/paper-source"><img src="../themes/paper-source/screenshot.png" alt="Paper Source" width="100%" loading="lazy"></a><br><a href="../themes/paper-source"><b>Paper Source</b></a></td>
-<td width="33%" valign="top"><a href="../themes/paper-street"><img src="../themes/paper-street/screenshot.webp" alt="Paper Street" width="100%" loading="lazy"></a><br><a href="../themes/paper-street"><b>Paper Street</b></a></td>
+<td width="33%" valign="top"><a href="../themes/paper-street"><img src="../themes/paper-street/screenshot.png" alt="Paper Street" width="100%" loading="lazy"></a><br><a href="../themes/paper-street"><b>Paper Street</b></a></td>
 <td width="33%" valign="top"><a href="../themes/paper-lite"><img src="../themes/paper-lite/screenshot.png" alt="paper-lite" width="100%" loading="lazy"></a><br><a href="../themes/paper-lite"><b>paper-lite</b></a></td>
 </tr>
 <tr>

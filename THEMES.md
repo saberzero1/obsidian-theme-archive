@@ -1022,7 +1022,7 @@
 | [Paper feel](themes/paper-feel) | [raccoon-overlord-dev/obsidian-paper-theme](https://github.com/raccoon-overlord-dev/obsidian-paper-theme) | 1 | 1.0.0 | listed | [view](themes/paper-feel/screenshot.png) |
 | [paper-lite](themes/paper-lite) | [jrayas/paper-lite](https://github.com/jrayas/paper-lite) | 13 | 1.0.0 | listed | [view](themes/paper-lite/screenshot.png) |
 | [Paper Source](themes/paper-source) | [brightwav3/Paper-Source](https://github.com/brightwav3/Paper-Source) | 9 | 1.5.1 | listed | [view](themes/paper-source/screenshot.png) |
-| [Paper Street](themes/paper-street) | [samuelzhaoy/obsidian-paper-street](https://github.com/samuelzhaoy/obsidian-paper-street) | 2 | 0.1.1 | listed | [view](themes/paper-street/screenshot.webp) |
+| [Paper Street](themes/paper-street) | [samuelzhaoy/obsidian-paper-street](https://github.com/samuelzhaoy/obsidian-paper-street) | 2 | 0.1.1 | listed | [view](themes/paper-street/screenshot.png) |
 | [Paperback](themes/paperback) | [loltim/paperback-obisidian-theme](https://github.com/loltim/paperback-obisidian-theme) | 5 | 1.0.4 | delisted | [view](themes/paperback/screenshot.png) |
 | [Paperglow](themes/paperglow) | [cloudy-liu/Paperglow-Theme](https://github.com/cloudy-liu/Paperglow-Theme) | 5 | 0.3.2 | listed | [view](themes/paperglow/screenshot.png) |
 | [PaperK](themes/paperk) | [miqueiasklippel/obsidian-theme-paperk](https://github.com/miqueiasklippel/obsidian-theme-paperk) | 1 | 1.0.0 | listed | [view](themes/paperk/screenshot.png) |
