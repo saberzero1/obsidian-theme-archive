@@ -7,7 +7,7 @@
 | [1-bit](themes/1-bit) | [chandlertee/obsidian-theme-1bit](https://github.com/chandlertee/obsidian-theme-1bit) | 1 | 1.0.0 | listed | [view](themes/1-bit/screenshot.png) |
 | [734](themes/734) | [734theme/734obsidian](https://github.com/734theme/734obsidian) | 2 | 1.1.0 | listed | [view](themes/734/screenshot.png) |
 | [80s Neon](themes/80s-neon) | [deathau/80s-Neon-for-Obsidian.md](https://github.com/deathau/80s-Neon-for-Obsidian.md) | 12 | 1.0.0 | delisted | [view](themes/80s-neon/screenshot.jpg) |
-| [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed, repo gone | [view](themes/aaaa/screenshot.png) |
+| [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed | [view](themes/aaaa/screenshot.png) |
 | [Abate](themes/abate) | [kai-h1/Abate-theme](https://github.com/kai-h1/Abate-theme) | 2 | 1.0.1 | delisted | [view](themes/abate/screenshot.png) |
 | [Abecedarium](themes/abecedarium) | [zalenza/Abecedarium-theme](https://github.com/zalenza/Abecedarium-theme) | 22 | 1.0.22 | listed | [view](themes/abecedarium/screenshot.png) |
 | [AbsoluteGruv](themes/absolutegruv) | [kkyrusobad/AbsoluteGruv](https://github.com/kkyrusobad/AbsoluteGruv) | 8 | 2.0.3 | listed | [view](themes/absolutegruv/screenshot.png) |
