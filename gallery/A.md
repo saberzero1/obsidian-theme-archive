@@ -189,6 +189,7 @@
 <td width="33%" valign="top"><a href="../themes/azeroth"><img src="../themes/azeroth/screenshot.png" alt="Azeroth" width="100%" loading="lazy"></a><br><a href="../themes/azeroth"><b>Azeroth</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/azul-profundo"><img src="../themes/azul-profundo/screenshot.webp" alt="Azul Profundo" width="100%" loading="lazy"></a><br><a href="../themes/azul-profundo"><b>Azul Profundo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azulejo-brutalism"><img src="../themes/azulejo-brutalism/screenshot.png" alt="Azulejo Brutalism" width="100%" loading="lazy"></a><br><a href="../themes/azulejo-brutalism"><b>Azulejo Brutalism</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azure"><img src="../themes/azure/screenshot.png" alt="Azure" width="100%" loading="lazy"></a><br><a href="../themes/azure"><b>Azure</b></a> <sub>(no longer listed)</sub></td>
 </tr>
