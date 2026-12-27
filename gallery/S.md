@@ -104,7 +104,7 @@
 <td width="33%" valign="top"><a href="../themes/skepvox"><img src="../themes/skepvox/screenshot.png" alt="skepvox" width="100%" loading="lazy"></a><br><a href="../themes/skepvox"><b>skepvox</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/skeuomorphic"><img src="../themes/skeuomorphic/screenshot.webp" alt="Skeuomorphic" width="100%" loading="lazy"></a><br><a href="../themes/skeuomorphic"><b>Skeuomorphic</b></a></td>
+<td width="33%" valign="top"><a href="../themes/skeuomorphic"><img src="../themes/skeuomorphic/screenshot.png" alt="Skeuomorphic" width="100%" loading="lazy"></a><br><a href="../themes/skeuomorphic"><b>Skeuomorphic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/skyfall"><img src="../themes/skyfall/screenshot.png" alt="Skyfall" width="100%" loading="lazy"></a><br><a href="../themes/skyfall"><b>Skyfall</b></a></td>
 <td width="33%" valign="top"><a href="../themes/slate"><img src="../themes/slate/screenshot.png" alt="Slate" width="100%" loading="lazy"></a><br><a href="../themes/slate"><b>Slate</b></a></td>
 </tr>

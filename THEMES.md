@@ -1235,7 +1235,7 @@
 | [Simplicity](themes/simplicity) | [thiews/obsidian-simplicity](https://github.com/thiews/obsidian-simplicity) | 12 | 1.1.0 | listed | [view](themes/simplicity/screenshot.png) |
 | [Simply Colorful](themes/simply-colorful) | [lorenzopegorari/SimplyColorful](https://github.com/lorenzopegorari/SimplyColorful) | 13 | 0.6.0 | listed | [view](themes/simply-colorful/screenshot.png) |
 | [skepvox](themes/skepvox) | [skepvox/obsidian](https://github.com/skepvox/obsidian) | 7 | 1.0.6 | listed | [view](themes/skepvox/screenshot.png) |
-| [Skeuomorphic](themes/skeuomorphic) | [husicahusicahusica/Web2-FrutigerAero-Skeuomorphic](https://github.com/husicahusicahusica/Web2-FrutigerAero-Skeuomorphic) | 2 | 1.0.1 | listed | [view](themes/skeuomorphic/screenshot.webp) |
+| [Skeuomorphic](themes/skeuomorphic) | [husicahusicahusica/Web2-FrutigerAero-Skeuomorphic](https://github.com/husicahusicahusica/Web2-FrutigerAero-Skeuomorphic) | 2 | 1.0.1 | listed | [view](themes/skeuomorphic/screenshot.png) |
 | [Skyfall](themes/skyfall) | [leonardobalestrin/Theme-Skyfall-Obsidian](https://github.com/leonardobalestrin/Theme-Skyfall-Obsidian) | 5 | 1.0.4 | listed | [view](themes/skyfall/screenshot.png) |
 | [Slate](themes/slate) | [codingjinxx/obsidian-slate-theme](https://github.com/codingjinxx/obsidian-slate-theme) | 2 | 0.1.1 | listed | [view](themes/slate/screenshot.png) |
 | [Slatewave](themes/slatewave) | [kevinlangleyjr/obsidian-slatewave](https://github.com/kevinlangleyjr/obsidian-slatewave) | 4 | 0.1.0 | listed | [view](themes/slatewave/screenshot.png) |
