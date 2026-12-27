@@ -11,7 +11,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/vanta-black"><img src="../themes/vanta-black/screenshot.png" alt="Vanta Black" width="100%" loading="lazy"></a><br><a href="../themes/vanta-black"><b>Vanta Black</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vaporwave-void"><img src="../themes/vaporwave-void/screenshot.png" alt="Vaporwave Void" width="100%" loading="lazy"></a><br><a href="../themes/vaporwave-void"><b>Vaporwave Void</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vaultscape"><img src="../themes/vaultscape/screenshot.webp" alt="Vaultscape" width="100%" loading="lazy"></a><br><a href="../themes/vaultscape"><b>Vaultscape</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vaultscape"><img src="../themes/vaultscape/screenshot.png" alt="Vaultscape" width="100%" loading="lazy"></a><br><a href="../themes/vaultscape"><b>Vaultscape</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vaultvale-hearthwood"><img src="../themes/vaultvale-hearthwood/screenshot.png" alt="VaultVale Hearthwood" width="100%" loading="lazy"></a><br><a href="../themes/vaultvale-hearthwood"><b>VaultVale Hearthwood</b></a></td>
