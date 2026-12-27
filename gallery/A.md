@@ -145,7 +145,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/atlas-vtt"><img src="../themes/atlas-vtt/screenshot.png" alt="Atlas VTT" width="100%" loading="lazy"></a><br><a href="../themes/atlas-vtt"><b>Atlas VTT</b></a></td>
-<td width="33%" valign="top"><a href="../themes/atlaspuccin"><img src="../themes/atlaspuccin/screenshot.webp" alt="Atlaspuccin" width="100%" loading="lazy"></a><br><a href="../themes/atlaspuccin"><b>Atlaspuccin</b></a></td>
+<td width="33%" valign="top"><a href="../themes/atlaspuccin"><img src="../themes/atlaspuccin/screenshot.png" alt="Atlaspuccin" width="100%" loading="lazy"></a><br><a href="../themes/atlaspuccin"><b>Atlaspuccin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atom"><img src="../themes/atom/screenshot.png" alt="Atom" width="100%" loading="lazy"></a><br><a href="../themes/atom"><b>Atom</b></a></td>
 </tr>
 <tr>

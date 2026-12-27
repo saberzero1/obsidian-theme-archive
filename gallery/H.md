@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/hidden-grotto"><img src="../themes/hidden-grotto/screenshot.png" alt="Hidden Grotto" width="100%" loading="lazy"></a><br><a href="../themes/hidden-grotto"><b>Hidden Grotto</b></a></td>
 <td width="33%" valign="top"><a href="../themes/hidontknow"><img src="../themes/hidontknow/screenshot.png" alt="Hidontknow" width="100%" loading="lazy"></a><br><a href="../themes/hidontknow"><b>Hidontknow</b></a></td>
-<td width="33%" valign="top"><a href="../themes/hifi"><img src="../themes/hifi/screenshot.webp" alt="HiFi" width="100%" loading="lazy"></a><br><a href="../themes/hifi"><b>HiFi</b></a></td>
+<td width="33%" valign="top"><a href="../themes/hifi"><img src="../themes/hifi/screenshot.png" alt="HiFi" width="100%" loading="lazy"></a><br><a href="../themes/hifi"><b>HiFi</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/higlighter"><img src="../themes/higlighter/screenshot.png" alt="Higlighter" width="100%" loading="lazy"></a><br><a href="../themes/higlighter"><b>Higlighter</b></a></td>

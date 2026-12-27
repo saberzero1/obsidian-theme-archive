@@ -93,7 +93,7 @@
 | [Astryx](themes/astryx) | [brankoslavkov/astryx-obsidian](https://github.com/brankoslavkov/astryx-obsidian) | 13 | 0.2.7 | listed | [view](themes/astryx/screenshot.png) |
 | [Atelier](themes/atelier) | [bsbbera/atelier-obsidian](https://github.com/bsbbera/atelier-obsidian) | 8 | 2.0.1 | listed | [view](themes/atelier/screenshot.png) |
 | [Atlas VTT](themes/atlas-vtt) | [bytemirror/atlas-vtt-theme](https://github.com/bytemirror/atlas-vtt-theme) | 4 | 1.3.0 | listed | [view](themes/atlas-vtt/screenshot.png) |
-| [Atlaspuccin](themes/atlaspuccin) | [ayydany/obsidian-atlaspuccin](https://github.com/ayydany/obsidian-atlaspuccin) | 2 | 1.0.1 | listed | [view](themes/atlaspuccin/screenshot.webp) |
+| [Atlaspuccin](themes/atlaspuccin) | [ayydany/obsidian-atlaspuccin](https://github.com/ayydany/obsidian-atlaspuccin) | 2 | 1.0.1 | listed | [view](themes/atlaspuccin/screenshot.png) |
 | [Atom](themes/atom) | [kognise/obsidian-atom](https://github.com/kognise/obsidian-atom) | 18 | 0.0.0 | listed | [view](themes/atom/screenshot.png) |
 | [Atom-Darker](themes/atom-darker) | [henriquemanduca/atom-darker-theme](https://github.com/henriquemanduca/atom-darker-theme) | 2 | 1.0.0 | delisted | [view](themes/atom-darker/screenshot.png) |
 | [Atom One Pro](themes/atom-one-pro) | [devabdallahabdelrahim/atom-one-pro-obsidian](https://github.com/devabdallahabdelrahim/atom-one-pro-obsidian) | 4 | 2.0.1 | listed | [view](themes/atom-one-pro/screenshot.png) |
@@ -629,7 +629,7 @@
 | [Hermes Crystal](themes/hermes-crystal) | [faizulahasun-cloud/hermes-crystal](https://github.com/faizulahasun-cloud/hermes-crystal) | 4 | 1.0.3 | listed | [view](themes/hermes-crystal/screenshot.png) |
 | [Hidden Grotto](themes/hidden-grotto) | [hotandcold245/Hidden-Grotto](https://github.com/hotandcold245/Hidden-Grotto) | 89 | 2.2.0 | listed | [view](themes/hidden-grotto/screenshot.png) |
 | [Hidontknow](themes/hidontknow) | [hidontknow/obsidian-theme-hidontknow](https://github.com/hidontknow/obsidian-theme-hidontknow) | 6 | 1.0.5 | listed | [view](themes/hidontknow/screenshot.png) |
-| [HiFi](themes/hifi) | [cdevlyn/obsidian-hifi](https://github.com/cdevlyn/obsidian-hifi) | 6 | 1.3.0 | listed | [view](themes/hifi/screenshot.webp) |
+| [HiFi](themes/hifi) | [cdevlyn/obsidian-hifi](https://github.com/cdevlyn/obsidian-hifi) | 6 | 1.3.0 | listed | [view](themes/hifi/screenshot.png) |
 | [Higlighter](themes/higlighter) | [lukauskas/obsidian-highlighter-theme](https://github.com/lukauskas/obsidian-highlighter-theme) | 19 | 2.0.2 | listed | [view](themes/higlighter/screenshot.png) |
 | [Hipstersmoothie](themes/hipstersmoothie) | [hipstersmoothie/hipstersmoothie-obsidian-theme](https://github.com/hipstersmoothie/hipstersmoothie-obsidian-theme) | 5 | 0.0.0 | listed | [view](themes/hipstersmoothie/screenshot.png) |
 | [Hive](themes/hive) | [ptxmac/Hive-Obsidian-Theme](https://github.com/ptxmac/Hive-Obsidian-Theme) | 16 | 1.0.9 | listed | [view](themes/hive/screenshot.png) |
