@@ -1,0 +1,3672 @@
+/* ============================================================
+   ENTROPIC — the overall look of your vault
+   ============================================================
+
+   WHAT THIS FILE IS
+   Every color, spacing, and font choice you see in Obsidian is set
+   by hand, right here. Save this file and Obsidian redraws itself
+   immediately, so it's safe to try a value and see what happens.
+
+   TWO WAYS TO CHANGE THINGS
+   1. Settings -> Style Settings -> Entropic (needs the Style Settings
+      plugin). Sliders and color pickers for everything below. Each control has a small reset
+      arrow that puts it back to the value written in this file.
+   2. Edit this file directly. This is the source of truth — the
+      Style Settings panel only writes overrides on top of it.
+   Changing a value in the panel does NOT edit this file, so if you
+   want a change to be permanent, copy it back down here and hit the
+   reset arrow in the panel.
+
+   HOW TO READ IT
+   Everything is written as "variables" — a variable is just a nickname
+   (always starting with --) that stands in for a value, the same way a
+   label on a jar tells you what's inside without you having to remember
+   the recipe. Wherever you see var(--something), Obsidian looks up that
+   nickname and uses whatever value it was given. Change the value once,
+   and every place that uses the nickname updates together.
+
+   HOW LIGHT MODE / DARK MODE WORK
+   A few settings (sizes, spacing, font weight) look the same in both
+   modes, so they're defined once near the top. Colors are different —
+   warm cream in light mode, near-black in dark mode — so every color
+   is defined twice: once inside a block that starts with ".theme-light"
+   and once inside a block that starts with ".theme-dark". Obsidian
+   automatically uses whichever block matches whatever mode you're
+   currently in.
+
+   ONE IMPORTANT RULE: any color that should be different between light
+   and dark MUST live inside one of those two blocks — never in the
+   shared section at the top. A color placed at the top gets silently
+   ignored once Obsidian has picked a mode, which is a confusing thing
+   to debug, so all colors below already follow this rule — just keep
+   it in mind if you add a new one.
+
+   IF YOU ADD A NEW SETTING
+   Add the variable in the right section below, then add a matching
+   entry to the "@settings" block at the very bottom of this file if
+   you want a control for it. The "id:" in that block must be the
+   variable name without the leading "--". Nothing else links them.
+
+   TABLE OF CONTENTS
+    0. QUICK KNOBS: icon colour, border colour, line strengths
+    1. Accent color (the one color used for anything "active")
+    2. Sizes & spacing
+    3. Blockquotes
+    4. Callout boxes
+   4.5. Tags
+    5. Properties panel spacing
+    6. Indent guides (the faint vertical lines in lists/folders)
+    7. Bold & italic text weight
+    8. Headings (H1-H6)
+    9. Note title (the big filename above your notes)
+   10. Links
+   11. LIGHT MODE colors
+   12. DARK MODE colors
+   13. Connecting your colors to Obsidian's real settings
+   14. Popup windows (modals, dropdowns, title bar) per mode
+   15. Text weight - interface vs. note text
+   16. Icons
+   17. Tabs & side panel
+   18. Scrollbars
+   19. Note content details (quotes, callouts, tags, headings)
+   19.5. Tables
+   20. Canvas cards
+   21. The settings definition, written last in the file; 22 to 26 sit
+       just above it. The Style Settings plugin reads it.
+   22. Lines, frames, paper and gold
+   23. Local LLM Hub
+   24. Highlights: [!hl] callouts for source quotes
+   25. Code blocks and inline code
+   26. Formulas and images
+
+   Obsidian's own variable names:
+   https://docs.obsidian.md/Reference/CSS+variables/CSS+variables
+   ============================================================ */
+
+
+/* ============================================================
+   0. QUICK KNOBS: the things you are most likely to change
+   ============================================================
+   Change a value, save, and Obsidian redraws at once. Each one also
+   has a control in Style Settings > Entropic > "Lines, frames and
+   paper" (a value set there wins over this file until you press its
+   reset arrow).
+
+   Colours can be written any normal way: #042426, #042426e3, teal,
+   rgb(4 36 38). Each colour has one line for light mode and one for
+   dark mode.
+   ============================================================ */
+.theme-light {
+  /* ICONS: every interface icon (ribbon, sidebar tabs, file-tree
+     arrows, toolbar, menu, canvas and status-bar icons, Local LLM Hub
+     buttons). Callout icons keep their callout colour, and an active
+     icon still turns red. */
+  --vault-icon-colour: #042426;
+
+  /* INK: the teal of the note text, one step brighter so it still reads
+     as teal when it is laid on thinly. It draws everything that is
+     structure rather than a place to click: list numbers, folder and
+     indent lines, scrollbars, hover fills, selected text, tables.
+     Red is kept for links and for where you are. */
+  --vault-teal: #0a4a50;
+
+  /* BORDERS: every line in the interface. The panel dividers (between
+     the sidebars and the editor, under the tab bar) use it at
+     --vault-divider-strength; the faint outline around menus, buttons,
+     cards and fields uses it at --vault-line-opacity; the soft glow
+     round menus and dialogs uses it at --vault-glow-opacity. Default:
+     your note-text colour. */
+  --vault-border-colour: #042426;
+}
+.theme-dark {
+  --vault-icon-colour: #b19595;
+  --vault-border-colour: #ff0000;
+  --vault-teal: #8fb9b8;
+}
+
+:root {
+  /* Panel dividers: how strong the border colour shows. 0% = invisible,
+     100% = the full colour. */
+  --vault-divider-strength: 15%;
+
+  /* The faint outline around everything else. 0 = invisible, 1 = solid. */
+  --vault-line-opacity: 0.15;
+  --vault-line-strong-opacity: 0.25;   /* the same outline while you point at it */
+
+  /* How thick that outline is. 0.5px is a hairline on a Retina screen. */
+  --vault-outline-width: 1.5px;
+
+  /* The soft glow around menus, dialogs and the chat box. 0 = none. */
+  --vault-glow-opacity: 0.1;
+
+  /* Paper grain over the whole window. 0 = none, 0.25 = strong. */
+  --vault-paper-grain: 0.1;
+
+  /* Icons until you point at them. 1 = full strength. */
+  --vault-icon-rest-opacity: 0.81;
+
+  /* The soft red behind an ACTIVE icon: ribbon toggles, sidebar tabs,
+     toolbar buttons that are switched on. 0 = none. */
+  --vault-active-icon-opacity: 0.05;
+}
+
+
+/* ============================================================
+   1. ACCENT COLOR
+   The single color used everywhere something is "active" or
+   clickable: links, the line under the current tab, the mark beside
+   the open file, blockquote side-lines, bold on canvas cards. (List
+   numbers, folder lines, scrollbars and hover fills use the ink instead,
+   --vault-teal in section 0.) Change this one value and
+   the whole vault's "personality color" changes with it.
+   ============================================================ */
+:root {
+  --vault-accent: #ff0000;
+  /* Same color again, but written as three plain numbers instead of a
+     # code. Some effects below need to add transparency to the accent
+     color (a faint reddish tint instead of solid red), and that only
+     works with numbers, not # codes — this is just the same red kept
+     ready in that format.
+
+     If you change the accent by editing this file, change BOTH lines.
+     If you change it from the Style Settings panel, the panel keeps
+     the two in sync for you automatically. */
+  --vault-accent-rgb: 255, 0, 0;
+}
+
+/* List numbers and bullets: the ink, softened by mixing it toward the
+   page background. 100% = full ink,
+   lower = more muted. Hover and collapsed bullets get the full ink.
+   Scoped to .theme-light/.theme-dark because Obsidian sets the
+   --list-marker-* vars on <body>, where :root would lose. Covers notes
+   and canvas cards alike (Reading view ::marker / .list-bullet and the
+   Live Preview .cm-formatting-list markers all read these vars). */
+:root {
+  --vault-list-marker-strength: 70%;
+}
+.theme-light, .theme-dark {
+  --list-marker-color: color-mix(in srgb, var(--vault-teal) var(--vault-list-marker-strength), var(--vault-bg));
+  --list-marker-color-hover: var(--vault-teal);
+  --list-marker-color-collapsed: var(--vault-teal);
+}
+
+
+/* ============================================================
+   2. SIZES & SPACING
+   Layout numbers that stay the same in both light and dark mode.
+   ============================================================ */
+:root {
+  --vault-note-line-height: 1.6;     /* space between lines in notes (Obsidian's own is 1.5); canvas cards keep 1.5 */
+  --vault-line-width: 700px;         /* how wide a page of text is before it wraps */
+  --vault-header-height: 46px;       /* height of the tab bar at the top */
+  --vault-tab-radius: 10px;          /* how rounded tab corners are */
+  --vault-icon-size: 18px;           /* size of sidebar/ribbon icons */
+
+  --vault-interface-weight: 300;     /* boldness of interface text (menus, sidebar, etc.) */
+  --vault-editor-weight: 300;        /* boldness of the text inside your notes */
+  --vault-interface-font-size: 13px; /* fallback size for Settings and general UI */
+  --vault-nav-font-size: 13px;       /* file list in the sidebar */
+  --vault-tab-font-size: 13px;       /* text size on tabs */
+}
+
+
+/* ============================================================
+   3. BLOCKQUOTES
+   The indented, italic look for "> quoted text".
+   ============================================================ */
+:root {
+  --vault-blockquote-thickness: 2.1px;  /* thickness of the left-side line */
+  --vault-blockquote-indent: 20px;      /* extra indent, on top of Obsidian's own built-in ~12px */
+  --vault-blockquote-font-size: 0.95em;  /* quote text size, measured against surrounding note text */
+}
+
+
+/* ============================================================
+   4. CALLOUT BOXES
+   The colored ">[!note]"-style boxes.
+   ============================================================ */
+:root {
+  --vault-callout-radius: 14px;          /* how rounded the box corners are */
+  --vault-callout-title-size: 1.2em;     /* size of the callout's title text */
+  --vault-callout-title-weight: 700;     /* boldness of the callout's title text */
+  --vault-callout-title-gap: 21px;       /* space above the title, inside the box */
+  --vault-callout-title-only-gap: 21px;  /* bottom spacing when a callout has a title but no body text */
+  --vault-callout-icon-size: 25px;       /* the little symbol at the start of the title */
+  --vault-callout-icon-gap: 12px;        /* space between that symbol and the title text */
+  --vault-callout-side: 22px;            /* notes: card edge to text; highlights (section 24) use it too */
+  --vault-callout-bottom: 18px;          /* notes: space under the last line; looks equal to the title gap above */
+
+  /* FILL AND OUTLINE
+     Obsidian's stock callout is a soft wash of its own color with no
+     border: "background-color: rgba(var(--callout-color), 0.1)". Both
+     halves are re-stated below so notes and canvas cards can differ.
+
+     The three names without a suffix are what a callout actually reads.
+     :root seeds them with the values meant for notes; canvas cards
+     re-point them at the -canvas values in section 20. Same trick
+     already used for headings and links.
+
+     Opacity is 0 to 1, measured against the callout's own color — so
+     there is no separate color to pick here, and every callout type
+     keeps its own hue automatically. */
+  --vault-callout-bg-opacity: 0.05;             /* notes: no fill, outline only */
+  --vault-callout-outline-width: 1.5px;
+  --vault-callout-outline-opacity: 0.1;
+
+  --vault-callout-bg-opacity-canvas: 0.05;    /* canvas: Obsidian's stock 0.1 wash */
+  --vault-callout-outline-width-canvas: 3px; /* canvas: stock look has no border */
+  --vault-callout-outline-opacity-canvas: 0.2;
+}
+
+
+/* ============================================================
+   4.5. TAGS
+   The "#tag" pills.
+
+   Obsidian's stock pill is a soft wash of the accent colour with no
+   border at all, which reads as a coloured smudge behind the word
+   rather than as an object sitting in the line. Every part is
+   re-stated below, because a border and a fill trade against each
+   other: once an outline is drawing the edge, the fill only has to
+   tint the inside, and the old wash strength turns the pill into a
+   button. Turn one up and the other should come down.
+
+   Same arrangement as a callout in section 4 — outline, barely-there
+   fill — for the same reason, so a tag and a callout read as members
+   of one family rather than two unrelated decorations.
+
+   Colour comes from the accent, so there is nothing to pick here,
+   only how much of it each part gets. Tags are clickable, which is
+   what the accent means everywhere else.
+
+   Wired to Obsidian's real --tag-* settings in section 13.
+   ============================================================ */
+:root {
+  --vault-tag-radius: 1000px;         /* anything past half the pill height is a full pill; drop to ~4px for a rounded box */
+  --vault-tag-border-width: 1px;
+  --vault-tag-pad-x: 0.75em;
+  --vault-tag-pad-y: 0.25em;
+  --vault-tag-size: 0.88em;          /* measured against surrounding text */
+
+  /* Mirrors --vault-editor-weight (section 2), and must keep mirroring
+     it. Note text here is 300, so the 500 this started on was a jump of
+     exactly 200 — the vault's own --bold-modifier — and every tag came
+     out reading as bold. Obsidian's stock --tag-weight is 600, written
+     for themes whose body text is 400; against 300 it is heavier still.
+     A tag is an aside, not an emphasis: it should carry the same weight
+     as the prose it sits in and be found by its pill, not by its ink. */
+  --vault-tag-weight: 300;
+
+  /* Fill and outline, measured against the accent colour, 0 to 1 —
+     same scheme as the callout opacities above. */
+  --vault-tag-bg-opacity: 0.025;
+  --vault-tag-border-opacity: 0.4;
+  --vault-tag-bg-opacity-hover: 0.12;
+  --vault-tag-border-opacity-hover: 0.7;
+}
+
+
+/* ============================================================
+   5. PROPERTIES PANEL SPACING
+   The frontmatter box (tags, dates, etc.) at the top of a note.
+   ============================================================ */
+:root {
+  --vault-metadata-gap: 28px;   /* space between that box and the note text below it */
+}
+
+
+/* ============================================================
+   6. INDENT GUIDES
+   The faint vertical lines that show nesting in outlines, bullet
+   lists, and the folder tree.
+
+   These lines are the ink (--vault-teal) made see-through, so there's no
+   separate color to pick — just how see-through it is. 0 is fully
+   invisible, 1 is solid ink.
+   ============================================================ */
+:root {
+  --vault-indent-guide-width: 1px;
+  --vault-indent-guide-opacity: 0.25;         /* normal lines */
+  --vault-indent-guide-opacity-active: 0.75;   /* the line you're currently inside */
+  --vault-nav-indent-guide-width: 1px;
+  --vault-nav-indent-guide-opacity: 0.25;     /* the folder tree in the sidebar */
+}
+/* Assembled from the ink and the numbers above; you shouldn't need to
+   edit these. On the mode classes, not :root, because the ink differs
+   between light and dark. */
+.theme-light, .theme-dark {
+  --vault-indent-guide-color: color-mix(in srgb, var(--vault-teal) calc(var(--vault-indent-guide-opacity) * 100%), transparent);
+  --vault-indent-guide-color-active: color-mix(in srgb, var(--vault-teal) calc(var(--vault-indent-guide-opacity-active) * 100%), transparent);
+  --vault-nav-indent-guide-color: color-mix(in srgb, var(--vault-teal) calc(var(--vault-nav-indent-guide-opacity) * 100%), transparent);
+}
+
+
+/* ============================================================
+   7. BOLD & ITALIC TEXT WEIGHT
+   These control HOW BOLD bold text gets (a number added on top of
+   the normal text weight) — not colors. Bold/italic COLORS live in
+   the light/dark mode sections further down, since they need to
+   look different against a cream background vs. a dark one.
+   Canvas cards (the boxes on a Canvas) get their own separate
+   bold/italic settings, since they're a different reading context.
+   ============================================================ */
+:root {
+  --vault-bold-modifier-notes: 200;    /* added to the normal weight to make bold text bold, in notes */
+
+  --vault-bold-color-canvas: #ff0000;      /* bold text color on canvas cards — same red as the accent */
+  --vault-bold-modifier-canvas: 400;       /* bold weight boost on canvas cards (heavier than in notes) */
+  --vault-italic-color-canvas: #008b8b;    /* italic text color on canvas cards (this is "darkcyan") */
+
+  /* Thickness of the connector lines between canvas cards. Multiplied by
+     Obsidian's own --zoom-multiplier at the point of use, so a line keeps
+     its apparent thickness as you zoom the canvas in and out instead of
+     getting hairline-thin when zoomed out. */
+  --vault-canvas-edge-width: 4px;
+
+  /* The gold frame round a canvas group, kept at the same apparent
+     thickness at every zoom, like the lines above. */
+  --vault-group-border-width: 3px;
+}
+
+
+/* ============================================================
+   8. HEADINGS (H1-H6)
+   Size and boldness for each heading level. Notes and Canvas cards
+   are controlled separately, since canvas headings are meant to be
+   much larger (canvas cards are read from a distance, notes aren't).
+   Heading COLOR is deliberately just one shared setting rather than
+   one per level — headings should read as a size/weight hierarchy,
+   not turn into a rainbow of different colors.
+   ============================================================ */
+:root {
+  --vault-h1-size-notes: 1.9em;   --vault-h2-size-notes: 1.45em;  --vault-h3-size-notes: 1.15em;
+  --vault-h4-size-notes: 1em;     --vault-h5-size-notes: 1em;     --vault-h6-size-notes: 0.95em;
+  --vault-h1-weight-notes: 800;   --vault-h2-weight-notes: 700;   --vault-h3-weight-notes: 700;
+  --vault-h4-weight-notes: 700;   --vault-h5-weight-notes: 600;   --vault-h6-weight-notes: 600;
+  --vault-heading-color-notes: inherit;   /* "inherit" = just use the normal text color, no special tint */
+
+  --vault-h1-size-canvas: 3em;    --vault-h2-size-canvas: 2.5em;  --vault-h3-size-canvas: 2em;
+  --vault-h4-size-canvas: 1.5em;  --vault-h5-size-canvas: 1.25em; --vault-h6-size-canvas: 1em;
+  --vault-h1-weight-canvas: 800;  --vault-h2-weight-canvas: 700;  --vault-h3-weight-canvas: 700;
+  --vault-h4-weight-canvas: 700;  --vault-h5-weight-canvas: 600;  --vault-h6-weight-canvas: 600;
+  --vault-heading-color-canvas: inherit;
+}
+
+
+/* ============================================================
+   9. NOTE TITLE
+   The large filename shown above the Properties panel at the top
+   of a note — not a heading inside the note body, just the title.
+   ============================================================ */
+:root {
+  --vault-inline-title-size: 2.05em;   /* Obsidian's own default is about 1.875em */
+  --vault-inline-title-weight: 800;
+}
+
+
+/* ============================================================
+   10. LINKS
+   Colors for internal note links: a normal (resolved) link, one
+   you're hovering over, and a broken link that points nowhere.
+   Notes and Canvas cards are controlled separately.
+
+   These are text boxes rather than color pickers in the settings
+   panel, because their default values aren't fixed colors — they're
+   instructions ("use the accent color", "use whatever the normal
+   text color is"). A color picker can only produce a fixed color,
+   which would quietly cut the link to the accent. Type a # code
+   here if you do want to break that link on purpose.
+   ============================================================ */
+:root {
+  --vault-link-color-notes: var(--vault-accent);
+  --vault-link-color-hover-notes: color-mix(in srgb, var(--vault-accent) 70%, black);  /* accent, mixed with a bit of black for a hover "press" effect */
+  --vault-link-color-invalid-notes: inherit;   /* broken links just use the normal text color, no special warning tint */
+
+  --vault-link-color-canvas: var(--vault-accent);
+  --vault-link-color-hover-canvas: color-mix(in srgb, var(--vault-accent) 70%, black);
+  --vault-link-color-invalid-canvas: inherit;
+}
+
+
+/* ============================================================
+   11. LIGHT MODE COLORS
+   Everything here only applies when Obsidian is in light mode.
+   ============================================================ */
+.theme-light {
+  --vault-bg: #fffbf3;             /* main background — warm cream */
+  --vault-bg-secondary: #fffdf9;   /* sidebar/tab-bar background — same cream, no two-tier look in light mode */
+  --vault-text-interface: #042426;      /* base color for interface text (menus, sidebar) — not the "active" state */
+  --vault-text-editor: #042426e3;       /* base color for the text inside your notes — a dark teal, slightly see-through */
+
+  /* Lines, frames and the glow: one colour, --vault-border-colour,
+     in section 0 at the top of the file. */
+
+  /* Gold, for framing only: the Properties box, canvas groups, rules. */
+  --vault-gold: #d29810;
+
+  /* Bold text: same teal as the editor text, but pushed toward fully
+     solid, so it reads as more "present" than normal text. Italic:
+     the opposite — the same teal pulled toward see-through, so it
+     reads as quieter/softer than normal text. */
+  --vault-bold-color-notes: #042426f6;
+  --vault-italic-color-notes: #042426c4;
+
+  /* The highlighter wash behind ==marked== text. A soft yellow-green
+     on cream; dark mode uses a much stronger dose of the same hue,
+     because this strength goes muddy against near-black. */
+  --vault-highlight-bg: #a1b7002a;
+
+  /* The accent underline that appears when you point at an editor tab
+     (section 17). The resting line under the tab row is the ink line
+     from section 22; only this hover is red. */
+  --vault-chrome-divider-hover-opacity: 0.31;
+}
+
+
+/* ============================================================
+   12. DARK MODE COLORS
+   The dark-mode twin of section 11 above. Same roles, different
+   values — where light mode needed a color to look solid/dark, dark
+   mode usually needs the opposite (light/bright) to stay readable
+   against a near-black background, so these aren't just the light
+   values with the brightness flipped — each one was re-picked to
+   actually look right here.
+   ============================================================ */
+.theme-dark {
+  --vault-bg: #021314;             /* main background — near-black, slightly teal */
+  --vault-bg-secondary: #021314;   /* sidebar/tab-bar background — matches main background */
+  --vault-text-interface: #f0eee9;      /* base color for interface text — off-white */
+  --vault-text-editor: #f5f0e4;         /* base color for note text — warm off-white */
+
+  /* Gold for dark mode, a step lighter. */
+  --vault-gold: #e5b84a;
+
+  /* Same relationship as light mode, different numbers: note text is
+     already fully solid here (it can't get "more solid" the way dark
+     mode's near-black text could in light mode), so bold just stays
+     at full strength, and italic is the one that fades — toward
+     see-through, so it still reads as the quieter, softer style. */
+  --vault-bold-color-notes: #faf7f0f6;
+  --vault-italic-color-notes: #faf7f0b3;
+
+  /* Same yellow-green highlighter as light mode, turned up: the
+     light-mode strength nearly vanishes against near-black. */
+  --vault-highlight-bg: #a1b70059;
+
+  /* Same tab hover underline as light mode, stronger so it still shows
+     against near-black. */
+  --vault-chrome-divider-hover-opacity: 0.45;
+}
+
+
+/* ============================================================
+   13. CONNECTING YOUR COLORS TO OBSIDIAN'S REAL SETTINGS
+   Everything above (--vault-something) is a nickname Obsidian has
+   never heard of — it only exists in this file. This section is
+   where those nicknames get plugged into the actual setting names
+   Obsidian looks for internally (--background-primary, --text-normal,
+   and so on). You shouldn't need to touch this section — if you want
+   to change a color, change it in section 11 or 12 above and it will
+   flow through automatically.
+   ============================================================ */
+.theme-light, .theme-dark {
+  /* Backgrounds */
+  --background-primary: var(--vault-bg);
+  --background-secondary: var(--vault-bg-secondary);
+  --background-modifier-border: var(--vault-line);   /* section 22 */
+  /* Property key/value fields (Properties panel) paint themselves with
+     this on hover and focus. Left unset it falls back to Obsidian's
+     stock white, which flashes against the cream/near-black page
+     background instead of blending in. */
+  --background-modifier-form-field: var(--vault-bg);
+  --background-modifier-form-field-highlighted: var(--vault-bg);
+  --text-normal: var(--vault-text-interface);
+  --text-highlight-bg: var(--vault-highlight-bg);
+
+  /* The line under the editor tab row: a panel divider, so the same
+     teal as the lines between the sidebars (section 22). Hovering a
+     tab still shows the accent, since hover is emphasis. */
+  --vault-chrome-divider: var(--vault-divider);
+  --vault-chrome-divider-hover: rgba(var(--vault-accent-rgb), var(--vault-chrome-divider-hover-opacity));
+
+  /* Obsidian routes pane painting through this setting when the
+     "translucent window" appearance option is on. It's pointed at the
+     sidebar color so the vault looks the same either way — harmless
+     to leave set while translucency is off. */
+  --workspace-background-translucent: var(--vault-bg-secondary);
+
+  --ribbon-background: var(--vault-bg-secondary);
+  --ribbon-background-collapsed: var(--vault-bg-secondary);
+  --tab-container-background: var(--vault-bg-secondary);
+  --header-height: var(--vault-header-height);
+
+  /* Layout / sizing */
+  --file-line-width: var(--vault-line-width);
+  --font-ui-medium: var(--vault-interface-font-size);
+  --nav-item-size: var(--vault-nav-font-size);
+  --tab-font-size: var(--vault-tab-font-size);
+  --icon-size: var(--vault-icon-size);
+  --tab-radius: var(--vault-tab-radius);
+
+  /* Blockquotes / callouts */
+  --blockquote-border-thickness: var(--vault-blockquote-thickness);
+  --blockquote-border-color: var(--vault-accent);
+  --callout-radius: var(--vault-callout-radius);
+  --callout-title-size: var(--vault-callout-title-size);
+  --callout-title-weight: var(--vault-callout-title-weight);
+  /* Padding shorthand goes top, right, bottom, left — only the top
+     value is customized; right/bottom/left stay on Obsidian's own
+     built-in spacing scale. */
+  --callout-padding: var(--vault-callout-title-gap) var(--size-4-5) var(--size-4-2) var(--size-4-5);
+
+  /* Tags — knobs in section 4.5. --tag-border-width is 0 in Obsidian's
+     own defaults, which is why a stock tag has no outline; naming it
+     here is what turns the wash into a bordered pill. The underline is
+     switched off explicitly: a pill already reads as clickable, and an
+     underline inside one collides with the descenders the line-height
+     patch in section 19 exists to rescue. */
+  --tag-size: var(--vault-tag-size);
+  --tag-weight: var(--vault-tag-weight);
+  --tag-radius: var(--vault-tag-radius);
+  --tag-padding-x: var(--vault-tag-pad-x);
+  --tag-padding-y: var(--vault-tag-pad-y);
+  --tag-border-width: var(--vault-tag-border-width);
+  --tag-decoration: none;
+  --tag-decoration-hover: none;
+  --tag-color: var(--vault-accent);
+  --tag-color-hover: var(--vault-accent);
+  --tag-background: rgba(var(--vault-accent-rgb), var(--vault-tag-bg-opacity));
+  --tag-background-hover: rgba(var(--vault-accent-rgb), var(--vault-tag-bg-opacity-hover));
+  --tag-border-color: rgba(var(--vault-accent-rgb), var(--vault-tag-border-opacity));
+  --tag-border-color-hover: rgba(var(--vault-accent-rgb), var(--vault-tag-border-opacity-hover));
+
+  /* Nav / tab "active" highlighting */
+  /* The words stay ink so they can be read; the red is a mark beside or
+     under them (section 17). */
+  --vault-wash: color-mix(in srgb, var(--vault-teal) 9%, transparent);
+  --vault-wash-hover: color-mix(in srgb, var(--vault-teal) 6%, transparent);
+  --nav-item-color-active: var(--vault-text-interface);
+  --nav-item-color-selected: var(--vault-text-interface);
+  --nav-item-weight-active: 500;
+  --nav-item-background-active: var(--vault-wash);
+  --nav-item-background-selected: var(--vault-wash);
+  --nav-item-background-hover: var(--vault-wash-hover);
+  --nav-item-radius: 8px;
+  --tab-text-color-active: var(--vault-text-interface);
+  --tab-text-color-focused-active: var(--vault-text-interface);
+  --tab-text-color-focused-active-current: var(--vault-text-interface);
+  --tab-background-active: var(--vault-wash);
+  --text-selection: color-mix(in srgb, var(--vault-teal) 22%, transparent);
+  --background-modifier-hover: var(--vault-wash-hover);
+
+  /* One rounding for blocks, one for rows, buttons and fields. */
+  --code-radius: 14px;
+  --button-radius: 8px;
+  --input-radius: 8px;
+  --icon-color-active: var(--vault-accent);
+
+  /* Graph view — the little dots representing #tags default to green;
+     this makes them follow the accent color instead. */
+  --graph-node-tag: var(--vault-accent);
+
+  /* Indent guides, wired to section 6 */
+  --indentation-guide-width: var(--vault-indent-guide-width);
+  --indentation-guide-color: var(--vault-indent-guide-color);
+  --indentation-guide-color-active: var(--vault-indent-guide-color-active);
+  --nav-indentation-guide-width: var(--vault-nav-indent-guide-width);
+  --nav-indentation-guide-color: var(--vault-nav-indent-guide-color);
+
+  /* Bold / italic / headings / links for regular notes. Canvas cards
+     override these locally — see section 20. */
+  --font-weight: var(--vault-editor-weight);
+  --bold-color: var(--vault-bold-color-notes);
+  --bold-modifier: var(--vault-bold-modifier-notes);
+  --italic-color: var(--vault-italic-color-notes);
+
+  --h1-size: var(--vault-h1-size-notes);     --h2-size: var(--vault-h2-size-notes);     --h3-size: var(--vault-h3-size-notes);
+  --h4-size: var(--vault-h4-size-notes);     --h5-size: var(--vault-h5-size-notes);     --h6-size: var(--vault-h6-size-notes);
+  --h1-weight: var(--vault-h1-weight-notes); --h2-weight: var(--vault-h2-weight-notes); --h3-weight: var(--vault-h3-weight-notes);
+  --h4-weight: var(--vault-h4-weight-notes); --h5-weight: var(--vault-h5-weight-notes); --h6-weight: var(--vault-h6-weight-notes);
+  --h1-color: var(--vault-heading-color-notes); --h2-color: var(--vault-heading-color-notes); --h3-color: var(--vault-heading-color-notes);
+  --h4-color: var(--vault-heading-color-notes); --h5-color: var(--vault-heading-color-notes); --h6-color: var(--vault-heading-color-notes);
+
+  --link-color: var(--vault-link-color-notes);
+  --link-color-hover: var(--vault-link-color-hover-notes);
+  --link-unresolved-color: var(--vault-link-color-invalid-notes);
+}
+
+/* Italic blockquotes are NOT switched on through Obsidian's own
+   "--blockquote-font-style" variable, even though that is what the
+   variable is for.
+
+   Obsidian feeds that variable into the editor as well as the reading
+   view, and its editor rule has no carve-out for callouts in the state
+   where a callout has been un-rendered back to raw quote lines. Setting
+   it to italic therefore slants callouts while you are inside them, from
+   a rule inside app.css that no theme selector is fighting.
+
+   It is pinned to normal here and the slant is applied by hand in
+   section 19, where callouts can be excluded by name. */
+body {
+  --blockquote-font-style: normal;
+}
+
+
+/* ============================================================
+   14. POPUP WINDOWS (modals, dropdowns, title bar) PER MODE
+   Settings dialogs, dropdown menus, and the window title bar aren't
+   "note content" or plain "background" — they're their own surface,
+   so they get their own small color assignment, tied to the sidebar
+   color (section 11/12's --vault-bg-secondary) so they match the rest
+   of the interface instead of using Obsidian's defaults.
+
+   This used to be written out twice, once per mode. It doesn't need
+   to be: every value here just points at --vault-bg-secondary, which
+   is already different per mode, so one shared block gives the same
+   result with half the lines.
+   ============================================================ */
+.theme-light, .theme-dark {
+  --titlebar-background-focused: var(--vault-bg-secondary);
+  --modal-background: var(--vault-bg-secondary);
+  --dropdown-background: var(--vault-bg-secondary);
+  --setting-items-background: var(--background-secondary);
+}
+
+
+/* ============================================================
+   15. TEXT WEIGHT — INTERFACE VS. NOTE TEXT
+   Lets the boldness of menus/sidebar text and the boldness of your
+   note text be tuned separately.
+   ============================================================ */
+body {
+  font-weight: var(--vault-interface-weight);
+}
+
+/* A little more air between lines of a note: this serif is light and its
+   lines are long. Notes only. A canvas card has a fixed size in its file,
+   so a taller line there would push text out of the card. */
+.workspace-leaf-content[data-type="markdown"] {
+  --line-height-normal: var(--vault-note-line-height);
+}
+
+.markdown-source-view,
+.markdown-preview-view {
+  color: var(--vault-text-editor);
+  font-weight: var(--vault-editor-weight);
+}
+
+
+/* ============================================================
+   16. ICONS
+   ============================================================ */
+
+/* Ribbon icons (left-hand sidebar strip) have their size baked into
+   the icon's own file, not controlled by the usual size setting, so
+   it has to be forced here instead. */
+.side-dock-ribbon-action svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* Colors and highlight for an icon button while it's active or you're
+   hovering over it — Obsidian's own built-in settings for this don't
+   reach these particular buttons, so they're set directly. */
+.clickable-icon.is-active svg {
+  color: var(--vault-accent);
+}
+/* Active (switched-on) icons get the same very soft red as the active
+   sidebar tab, set by --vault-active-icon-opacity in section 0. Hover
+   stays a little stronger so you can see where the pointer is. */
+.clickable-icon:hover {
+  background-color: var(--vault-wash);
+}
+.clickable-icon.is-active,
+.workspace-ribbon .side-dock-ribbon-action.is-active {
+  background-color: rgba(var(--vault-accent-rgb), var(--vault-active-icon-opacity));
+}
+.clickable-icon.nav-action-button.is-active {
+  background-color: rgba(var(--vault-accent-rgb), var(--vault-active-icon-opacity)) !important;
+}
+
+/* Callout icon (the little symbol in a >[!note] box) — no built-in
+   setting exists for its spacing/size, so it's set directly, wired to
+   section 4. */
+.callout-icon {
+  margin-right: var(--vault-callout-icon-gap);
+}
+.callout-icon svg {
+  width: var(--vault-callout-icon-size);
+  height: var(--vault-callout-icon-size);
+}
+
+
+/* ============================================================
+   17. TABS & SIDE PANEL
+   ============================================================ */
+
+/* Sidebar tab strip (the Files/Search/Bookmarks tabs) needs its own
+   active-tab color and icon color set directly here, since Obsidian's
+   usual tab settings don't reach this particular strip. Kept separate
+   from the main editor tabs below it, which use their own underline
+   style instead. */
+.workspace-split:not(.mod-root) .workspace-tab-header.is-active {
+  background-color: rgba(var(--vault-accent-rgb), var(--vault-active-icon-opacity)) !important;
+}
+.workspace-split:not(.mod-root) .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+  color: var(--vault-accent) !important;
+}
+
+/* The ribbon and the left sidebar read as ONE panel: no line between
+   them, and none along the ribbon's top. The divider lines between the
+   panels themselves (sidebar edges) come from Obsidian's own resize
+   handles, which draw in --divider-color = the ink line (section 22).
+
+   Obsidian 1.15 renamed the ribbon's class from .mod-left to
+   .mod-primary. Both names are listed, so this works on either side of
+   the rename. */
+.workspace-ribbon:is(.mod-primary, .mod-left)::before {
+  border-bottom: 0;
+}
+.workspace-ribbon,
+.workspace-ribbon:is(.mod-primary, .mod-left).is-collapsed {
+  border-inline-end: 0;
+  border-top: 0;
+}
+
+/* Sidebar tab strips (Files/Search/Bookmarks and the right sidebar's
+   tabs): no line under them. Only the editor tabs in the middle get an
+   underline row (below), so there is one header line, not three
+   disconnected pieces of one. */
+.workspace-tab-header-container {
+  border-bottom: 0;
+}
+
+/* --- Underlined editor tabs -------------------------------------
+   Main editor tabs (across the top): an underline style instead of the
+   default card/pill look, after the Minimal theme by Stephan Ango (MIT licence), in this
+   theme's colours.
+
+   The whole block is wrapped in "body:not(.entropic-pill-tabs)" so the
+   "Pill tabs" switch in Style Settings can turn it off and hand the
+   tabs back to Obsidian's own default styling. Written as "not" on
+   purpose: with no switch set (or with Style Settings disabled
+   entirely) the class is absent, the rules apply, and you get the
+   underline look — the safe default is the one that survives.
+   ---------------------------------------------------------------- */
+body:not(.entropic-pill-tabs) .mod-root {
+  --tab-curve: 0;
+  --tab-radius: 0;
+  --tab-radius-active: 0;
+  --tab-outline-width: 0px;
+  --tab-background-active: transparent;
+}
+
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header-container {
+  border-bottom: 1px solid var(--vault-chrome-divider);
+}
+
+/* Tab row height: no built-in setting exists for this, so it's a
+   direct override. The tab itself is made a few pixels shorter than
+   the row around it, which leaves room for the underline border
+   without it getting clipped off. */
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header {
+  height: calc(var(--header-height) - 8px);
+  border-bottom: 0px solid transparent;
+}
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header:hover {
+  border-bottom: 2px solid var(--vault-chrome-divider-hover);
+}
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: transparent;
+}
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header.is-active {
+  border-bottom: 2px solid var(--vault-accent);
+}
+body:not(.entropic-pill-tabs) .mod-root .workspace-tab-header-inner:hover {
+  background-color: transparent;
+}
+
+/* WHERE YOU ARE. The open file: ink words on a thin ink
+   wash, with a short red mark at the left edge. The mark is painted as a
+   background so it takes no room and moves nothing. The current tab:
+   ink words, a red line under them (above). */
+.nav-file-title.is-active,
+.nav-file-title.is-active:hover {
+  background-image: linear-gradient(var(--vault-accent), var(--vault-accent));
+  background-repeat: no-repeat;
+  background-size: 2.5px 58%;
+  background-position: 0 50%;
+}
+/* Obsidian also outlines the row it last jumped to. On the open file
+   that is a second frame round the same row; any other row keeps it. */
+body:not(.is-phone) .workspace-leaf.mod-active .nav-file-title.is-active.has-focus {
+  box-shadow: none;
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 500;
+}
+/* The kind of file ("canvas", "pdf") beside its name: a quiet word, not
+   nine-pixel capitals. */
+.nav-file-tag {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: var(--vault-interface-weight);
+  background: none;
+  color: var(--text-muted);
+}
+
+
+/* ============================================================
+   18. SCROLLBARS
+   Scrollbars stay invisible until you hover over that area, then
+   fade in as a thin ink-colored line. This is the closest
+   approximation possible in CSS to the Mac's native auto-hiding
+   scrollbar — Obsidian doesn't let a theme reach that directly,
+   so this fades the color in/out by hand instead. Only applied to
+   the note editor, the file list, and the Settings panels.
+
+   Same "not" wrapper as the tabs above: the "Always show scrollbars"
+   switch in Style Settings adds the class, which switches this whole
+   block off and returns you to Obsidian's own scrollbars.
+   ============================================================ */
+body:not(.entropic-always-show-scrollbars) :is(
+  .cm-scroller,
+  .nav-files-container,
+  .vertical-tab-content,
+  .vertical-tab-header
+) {
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s ease-in-out;
+}
+body:not(.entropic-always-show-scrollbars) :is(
+  .cm-scroller,
+  .nav-files-container,
+  .vertical-tab-content,
+  .vertical-tab-header
+):hover {
+  scrollbar-color: color-mix(in srgb, var(--vault-teal) 35%, transparent) transparent;
+}
+body:not(.entropic-always-show-scrollbars) :is(
+  .cm-scroller,
+  .nav-files-container,
+  .vertical-tab-content,
+  .vertical-tab-header
+)::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+body:not(.entropic-always-show-scrollbars) :is(
+  .cm-scroller,
+  .nav-files-container,
+  .vertical-tab-content,
+  .vertical-tab-header
+)::-webkit-scrollbar-thumb {
+  background-color: transparent !important;
+  transition: background-color 0.2s ease-in-out !important;
+}
+body:not(.entropic-always-show-scrollbars) :is(
+  .cm-scroller,
+  .nav-files-container,
+  .vertical-tab-content,
+  .vertical-tab-header
+):hover::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--vault-teal) 35%, transparent) !important;
+}
+
+
+/* ============================================================
+   19. NOTE CONTENT DETAILS
+   Properties panel, blockquotes, callouts, tags, and heading layout.
+   ============================================================ */
+
+/* Space between the Properties panel (the frontmatter box) and the
+   note text below it, while editing. */
+.metadata-container {
+  margin-bottom: var(--vault-metadata-gap);
+}
+
+/* The big note title above the Properties panel — this is separate
+   from the H1 heading settings in section 8, since this is the title
+   chrome above a note, not a heading written inside it. */
+.inline-title {
+  --inline-title-size: var(--vault-inline-title-size);
+  --inline-title-weight: var(--vault-inline-title-weight);
+}
+
+/* Callout boxes (>[!note]) are technically also blockquotes under the
+   hood in Reading View, so the italic style meant for plain quotes has
+   to be explicitly turned back off for callouts, or it leaks in. */
+body:not(.entropic-plain-blockquotes) blockquote:not(.callout) {
+  padding-left: var(--vault-blockquote-indent);
+  font-style: italic;
+  font-size: var(--vault-blockquote-font-size);
+}
+.callout {
+  font-style: normal;
+  font-size: inherit;
+}
+
+/* Callout fill and outline, wired to section 4.
+
+   Written as a direct "background-color" rather than by feeding
+   Obsidian's own callout background variable, because this needs to
+   beat whatever app.css sets on ".callout" itself — a variable would
+   be read at the same strength and could lose. Theme CSS loads after
+   app.css, so at equal strength this wins on source order.
+
+   Uses color-mix(), not rgba(var(--callout-color), opacity) — that
+   older pattern needed --callout-color to be a bare "r, g, b" triplet,
+   which is what Obsidian and Callout Manager both used to provide.
+   Obsidian 1.13 changed the rule: --callout-color must now be a full
+   CSS color (rgb(...), a hex code, a named color...). Callout Manager
+   updated to match (see its calloutSettingsToCSS, which now emits
+   "--callout-color: rgb(r, g, b)" per custom type) — nesting that
+   inside rgba()'s argument list is invalid CSS, so the old pattern
+   silently drops the whole declaration. color-mix() takes any valid
+   color, so it works with both the new format and Obsidian's built-in
+   callout types, without needing to know or duplicate anyone's exact
+   RGB values here.
+
+   Notes get no fill and a thin outline; canvas cards get the stock
+   wash and no outline. Both sides are stated explicitly so neither
+   depends on an Obsidian default staying put. */
+.callout {
+  background-color: color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-bg-opacity) * 100%), transparent);
+  border: var(--vault-callout-outline-width) solid
+          color-mix(in srgb, var(--callout-color) calc(var(--vault-callout-outline-opacity) * 100%), transparent);
+}
+
+/* Same leak, different property: a callout's title is bold under the
+   hood, so the bold color and the +200 bold weight boost meant for
+   ordinary note text (section 7 / 11) get applied to it and override
+   Obsidian's own title styling — the title comes out teal at the
+   wrong weight instead of taking the color of its callout type.
+   Pin it back to the callout's own color and title weight.
+   Written out in three groups because the title is built differently
+   in Reading View, in Live Preview, and when a heading (## Tags) is
+   used as the title text.
+
+   Plain "var(--callout-color)", not "rgb(var(--callout-color))" — see
+   the color-mix() comment above section 19's callout fill rule for
+   why: --callout-color is a full color on its own since Obsidian
+   1.13, and wrapping it in rgb() again is invalid. */
+.callout-title,
+.callout-title-inner,
+.callout-title :is(h1, h2, h3, h4, h5, h6),
+.cm-callout .callout-title,
+.cm-callout .callout-title :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--vault-callout-title-colour, var(--callout-color));
+  font-weight: var(--vault-callout-title-weight);
+}
+
+/* Callout titles you can read on paper. On cream most of the
+   callout colours are too pale for words (1.8 to 4.1 to 1). The WORDS of
+   the title take the same hue a step darker; the icon, the fill and the
+   outline keep the exact colour, because the colour says what kind of
+   card it is. The paler the colour, the more it darkens, but the order is
+   kept, so types that differ only in lightness (idea and thing, quote and
+   reference) stay apart. Light mode only: dark mode already reads well.
+   "Original title colours" in the settings turns this off. */
+@supports (color: oklch(from red l c h)) {
+  body.theme-light:not(.entropic-original-callout-titles) .callout {
+    --vault-callout-title-colour: oklch(from var(--callout-color) min(l, calc(0.12 + 0.6 * l)) calc(c * 1.1) h);
+  }
+}
+.callout-title .callout-icon {
+  color: var(--callout-color);
+}
+
+/* No scrollbar inside a callout whose formula is a few pixels taller than
+   its line. Obsidian lets callouts scroll sideways for wide content, and
+   the browser then adds an up-down bar as well. This gives the overhang
+   room without moving anything; wide tables still scroll sideways. */
+.callout > .callout-content {
+  padding-bottom: 12px;
+  margin-bottom: -12px;
+}
+
+/* One left edge in notes. Obsidian indents the body of a callout by the
+   size of its own 18px icon, and this theme's icon is larger, so the body
+   would line up with nothing. Here the icon, the body and the text of a highlight stand on one line, and only
+   the title is set in, by its icon. The space under the last line also
+   matches the space above the title.
+   Notes only: canvas cards have fixed sizes, so nothing there moves.
+   The -2px puts the DRAWN edge of the icon on the line; the drawing has
+   that much empty room inside its box. Obsidian's own 8px between icon
+   and title is taken out, so "Space after icon" is the real distance.
+   :where() keeps the strength of a plain .callout rule, so section 24
+   (highlights) and the title-only rule below still win. */
+.callout:where(:not(.canvas-node-content *)) {
+  --callout-content-indent: 0px;
+  padding: var(--vault-callout-title-gap) var(--vault-callout-side) var(--vault-callout-bottom);
+}
+.callout-title:where(:not(.canvas-node-content *)) {
+  gap: 0;
+}
+.callout-icon:where(:not(.canvas-node-content *)) {
+  margin-left: -2px;
+}
+.callout-fold:where(:not(.canvas-node-content *)) {
+  margin-left: 8px;
+}
+
+/* Callout title size, set directly: --callout-title-size (section 4) is
+   not honoured by every version of Obsidian. The inner element inherits,
+   so a size put there cannot undercut it. A heading written inside a
+   title (> [!x] ####) keeps its own size, measured from this one. */
+.callout .callout-title {
+  font-size: var(--vault-callout-title-size);
+}
+.callout .callout-title-inner {
+  font-size: inherit;
+}
+
+/* Callout title text lined up with its icon.
+   The icon is a fixed pixel size (--vault-callout-icon-size) but the
+   title text scales with the card's font size, so on a small card the
+   icon is the taller of the two. Obsidian pins both to the TOP of the
+   title row, which leaves the text riding high with spare room under
+   it. That is most visible on a callout with no body: nothing else
+   fills the room, so the box looks lopsided even though the padding
+   above and below is equal.
+   This pushes the first line of text down by half the difference, so
+   its centre sits on the icon's centre. It is a top margin rather than
+   centring the whole row, so a long title that wraps keeps its icon
+   beside the FIRST line, as Obsidian does it. 1lh is the title text's
+   own line height; max() stops the margin going negative when the text
+   line is already taller than the icon (large titles in notes).
+   To undo: delete this block. */
+.callout-title-inner {
+  margin-top: max(0px, calc((var(--vault-callout-icon-size) - 1lh) / 2));
+}
+
+/* Bold and italic written inside a callout title (> [!note] **like this**)
+   should only ever change the weight or the slant — never the color. The
+   title rule above can't reach them on its own: Obsidian colors <strong>
+   and <em> directly, so the bold/italic colors from section 11 win over
+   the color the title is trying to pass down. "inherit" hands that color
+   back, whichever callout type it happens to be. Canvas cards opt back
+   out of this in section 20. */
+.callout-title :is(strong, b, em, i, .cm-strong, .cm-em) {
+  color: inherit;
+}
+
+/* Bold does still need to read as bolder than the title around it, so it
+   takes the same step-up ordinary bold text gets — just measured from the
+   title's weight instead of from the note text weight. */
+.callout-title :is(strong, b, .cm-strong) {
+  font-weight: calc(var(--vault-callout-title-weight) + var(--bold-modifier));
+}
+
+/* Give a callout that has a title but no body text some breathing room
+   at the bottom, so it doesn't sit flush against its own edge. */
+.callout:not(:has(.callout-content)),
+.callout:has(> .callout-content:empty) {
+  padding-bottom: var(--vault-callout-title-only-gap);
+}
+
+/* While editing, Obsidian builds quotes out of ".HyperMD-quote" lines
+   rather than a real <blockquote>, so the quote treatment has to be
+   restated to reach the editing view.
+
+   Callouts are made of quote lines too, so they are excluded by name.
+   "HyperMD-callout" sits on the SAME .cm-line element as "HyperMD-quote"
+   — it is not a wrapper around it — so the two are written together
+   with no space between them. An earlier version of this used
+   ".cm-callout .HyperMD-quote", a descendant selector, which matched
+   nothing at all and silently did nothing. */
+body:not(.entropic-plain-blockquotes) .cm-line.HyperMD-quote:not(.HyperMD-callout) {
+  margin-left: var(--vault-blockquote-indent);
+  font-size: var(--vault-blockquote-font-size);
+  font-style: italic;
+}
+
+/* Stated outright as well as excluded above, so a callout stays upright
+   even in the one state where Obsidian drops the marker class: while the
+   cursor is inside it and the whole box has reverted to raw source.
+   Genuine *emphasis* is untouched by this — that lives on a child span
+   of its own, which this rule never reaches. */
+body .cm-line.HyperMD-callout,
+body .cm-callout .HyperMD-quote {
+  margin-left: initial;
+  font-size: inherit;
+  font-style: normal;
+}
+
+/* Fixes tag pills (#tags) and the Properties panel's tag field
+   clipping off the bottom of letters like g/y/q/j/p. */
+.multi-select-pill,
+.multi-select-pill-content,
+a.tag,
+.cm-hashtag {
+  line-height: normal;
+  overflow: visible;
+}
+
+/* Center H2 headings in regular notes only (Canvas cards opt back out
+   of this in section 20 below). The "Left-align H2 headings" switch in
+   Style Settings turns this off.
+
+   Deliberately written as two separate lines rather than one :is(...).
+   :is() takes the strength of its strongest argument and applies it to
+   all of them, which would have quietly made the first line strong
+   enough to beat the canvas opt-out below it. Two plain lines keep each
+   one at its own strength, matched by its partner in section 20. */
+body:not(.entropic-left-align-h2) .markdown-preview-view h2,
+body:not(.entropic-left-align-h2) .HyperMD-header.HyperMD-header-2 {
+  text-align: center;
+}
+
+
+/* ============================================================
+   19.5. TABLES
+   Markdown tables ("| col | col |"). Obsidian draws them with its faint
+   general border and nothing that tells the header row from the body.
+   Here they get a stronger border of their own and a header fill.
+
+   Kept OFF the accent color on purpose: red is the "active/
+   clickable" signal (links and the current tab use it),
+   and a table isn't clickable, so tinting its grid lines red would
+   wrongly suggest otherwise. Instead these use a neutral ink tint —
+   the same base color as the interface text in each mode
+   (--vault-text-interface: near-black in light, off-white in dark)
+   made see-through, same technique, different source color.
+
+   The --table-* names below are Obsidian's own variables. The
+   --vault-table- names are this theme's knobs feeding into them, same pattern as callouts
+   in section 4.
+
+   The neutral tint's RGB numbers are set per-mode just below, in
+   .theme-light/.theme-dark rather than :root — required, not a
+   style choice: the color needs to differ by mode, and per the
+   scoping rule at the top of this file (see also the CSS variables
+   reference doc), anything that needs to differ by mode has to live
+   on the same selector Obsidian's own mode classes use, or the
+   assembled rgba() values below would be resolving a variable that
+   doesn't exist yet at :root and silently fail.
+   ============================================================ */
+:root {
+  --vault-table-border-opacity: 0.35;       /* table border, header rule, cell dividers */
+  --vault-table-header-bg-opacity: 0.12;    /* header row fill */
+  --vault-table-header-weight: 700;         /* header text boldness */
+  --vault-table-row-alt-opacity: 0.035;     /* zebra striping on alternate rows — subtle on purpose */
+  --vault-table-row-hover-opacity: 0.07;    /* row highlight on hover */
+  --vault-table-cell-padding-block: 8px;    /* top/bottom cell padding */
+  --vault-table-cell-padding-inline: 14px;  /* left/right cell padding */
+}
+
+.theme-light {
+  --vault-table-tint-rgb: 4, 36, 38;         /* #042426 — same ink as --vault-text-interface (light) */
+}
+.theme-dark {
+  --vault-table-tint-rgb: 240, 238, 233;     /* #f0eee9 — same neutral as --vault-text-interface (dark) */
+}
+
+.theme-light, .theme-dark {
+  /* Assembled from the neutral tint + opacities above. */
+  --vault-table-border-color: rgba(var(--vault-table-tint-rgb), var(--vault-table-border-opacity));
+  --vault-table-header-bg: rgba(var(--vault-table-tint-rgb), var(--vault-table-header-bg-opacity));
+  --vault-table-row-alt-bg: rgba(var(--vault-table-tint-rgb), var(--vault-table-row-alt-opacity));
+  --vault-table-row-hover-bg: rgba(var(--vault-table-tint-rgb), var(--vault-table-row-hover-opacity));
+
+  --table-border-width: 1px;
+  --table-border-color: var(--vault-table-border-color);
+  --table-background: transparent;
+
+  --table-header-background: var(--vault-table-header-bg);
+  --table-header-background-hover: var(--vault-table-header-bg);
+  --table-header-border-width: 1px;
+  --table-header-border-color: var(--vault-table-border-color);
+  --table-header-color: var(--vault-text-editor);
+  --table-header-weight: var(--vault-table-header-weight);
+
+  --table-text-color: var(--vault-text-editor);
+  --table-white-space: normal;
+  --table-column-max-width: 32em;
+
+  --table-row-background-hover: var(--vault-table-row-hover-bg);
+  --table-row-alt-background: var(--vault-table-row-alt-bg);
+  --table-row-alt-background-hover: var(--vault-table-row-hover-bg);
+}
+
+/* No --table-cell-padding variable exists, so this is a plain property
+   override instead. */
+:is(.markdown-source-view, .markdown-preview-view) table :is(th, td) {
+  padding: var(--vault-table-cell-padding-block) var(--vault-table-cell-padding-inline);
+}
+
+
+/* ============================================================
+   20. CANVAS CARDS
+   Canvas cards get their own heading sizes, bold/italic colors, and
+   link colors — separate from regular notes (section 8/10), since a
+   canvas card is read more like a poster or slide than a page of text.
+   ============================================================ */
+.canvas-node-content {
+  --h1-size: var(--vault-h1-size-canvas);
+  --h2-size: var(--vault-h2-size-canvas);
+  --h3-size: var(--vault-h3-size-canvas);
+  --h4-size: var(--vault-h4-size-canvas);
+  --h5-size: var(--vault-h5-size-canvas);
+  --h6-size: var(--vault-h6-size-canvas);
+
+  --h1-weight: var(--vault-h1-weight-canvas);
+  --h2-weight: var(--vault-h2-weight-canvas);
+  --h3-weight: var(--vault-h3-weight-canvas);
+  --h4-weight: var(--vault-h4-weight-canvas);
+  --h5-weight: var(--vault-h5-weight-canvas);
+  --h6-weight: var(--vault-h6-weight-canvas);
+
+  --h1-color: var(--vault-heading-color-canvas);
+  --h2-color: var(--vault-heading-color-canvas);
+  --h3-color: var(--vault-heading-color-canvas);
+  --h4-color: var(--vault-heading-color-canvas);
+  --h5-color: var(--vault-heading-color-canvas);
+  --h6-color: var(--vault-heading-color-canvas);
+
+  --bold-color: var(--vault-bold-color-canvas);
+  --bold-modifier: var(--vault-bold-modifier-canvas);
+  --italic-color: var(--vault-italic-color-canvas);
+
+  --link-color: var(--vault-link-color-canvas);
+  --link-color-hover: var(--vault-link-color-hover-canvas);
+  --link-unresolved-color: var(--vault-link-color-invalid-canvas);
+}
+
+/* The same heading values once more, on the wrappers that exist while a
+   card is being edited. A variable is taken from the NEAREST ancestor
+   that sets it, so if Obsidian sets --h1-size on the editor itself, the
+   rule above would lose and headings would change size as you click in. */
+.canvas-node-content .markdown-source-view,
+.canvas-node-content .cm-editor,
+.canvas-node-content .cm-content {
+  --h1-size: var(--vault-h1-size-canvas);
+  --h2-size: var(--vault-h2-size-canvas);
+  --h3-size: var(--vault-h3-size-canvas);
+  --h4-size: var(--vault-h4-size-canvas);
+  --h5-size: var(--vault-h5-size-canvas);
+  --h6-size: var(--vault-h6-size-canvas);
+
+  --h1-weight: var(--vault-h1-weight-canvas);
+  --h2-weight: var(--vault-h2-weight-canvas);
+  --h3-weight: var(--vault-h3-weight-canvas);
+  --h4-weight: var(--vault-h4-weight-canvas);
+  --h5-weight: var(--vault-h5-weight-canvas);
+  --h6-weight: var(--vault-h6-weight-canvas);
+
+  --h1-color: var(--vault-heading-color-canvas);
+  --h2-color: var(--vault-heading-color-canvas);
+  --h3-color: var(--vault-heading-color-canvas);
+  --h4-color: var(--vault-heading-color-canvas);
+  --h5-color: var(--vault-heading-color-canvas);
+  --h6-color: var(--vault-heading-color-canvas);
+}
+
+/* Hand callouts on canvas cards back the stock Obsidian look: a soft
+   wash of their own color, no outline. Notes keep the outline-only
+   treatment seeded in section 4.
+
+   This works by re-pointing the three unsuffixed names at their -canvas
+   twins. The values in section 4 arrive by inheritance from :root;
+   these are set directly on the callout element, and a direct value
+   always beats an inherited one, so no specificity fight is involved
+   and the rule below the section-19 one is not load-bearing. */
+.canvas-node-content .callout {
+  --vault-callout-bg-opacity: var(--vault-callout-bg-opacity-canvas);
+  --vault-callout-outline-width: var(--vault-callout-outline-width-canvas);
+  --vault-callout-outline-opacity: var(--vault-callout-outline-opacity-canvas);
+}
+
+/* Undo the note-only H2 centering from section 19 — without this, it
+   would leak into canvas cards too. "inherit" (not "left") keeps each
+   card's own left/center/right text alignment setting working for H2s
+   specifically, instead of forcing them all to one side.
+   The extra "body" at the front is only there to out-rank the centering
+   rule above, which had to gain a "body:not(...)" of its own to become
+   switchable. */
+body .canvas-node-content .markdown-preview-view h2,
+body .canvas-node-content .HyperMD-header.HyperMD-header-2 {
+  text-align: inherit;
+}
+
+.canvas-node-content :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.15;
+  margin-block: 0.35em 0.2em;
+}
+
+.canvas-node-content .callout-title :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0;
+}
+
+/* Undo the note-only callout-title rule from section 19 — there, bold and
+   italic inside a callout title deliberately give up their color so the
+   title stays one solid color. A canvas card is read like a poster, where
+   the red bold and faded italic are the point, so they're handed back
+   their own colors and their own heavier weight step here. */
+.canvas-node-content .callout-title :is(strong, b, .cm-strong) {
+  color: var(--bold-color);
+  font-weight: calc(var(--vault-callout-title-weight) + var(--bold-modifier));
+}
+.canvas-node-content .callout-title :is(em, i, .cm-em) {
+  color: var(--italic-color);
+  font-style: italic;
+}
+
+/* Callout text stays upright on a card while the cursor is inside it.
+   Section 19 says the same for notes; restated here for cards. */
+.canvas-node-content .cm-line.HyperMD-callout,
+.canvas-node-content .cm-callout .HyperMD-quote {
+  font-style: normal;
+}
+
+
+/* Canvas connector lines (the arrows between cards).
+
+   These are SVG <path>s and live in .canvas-edges, which is a sibling of
+   the cards rather than inside .canvas-node-content — so this needs its
+   own rule and cannot ride along on the card scope above. .canvas-edges
+   only exists on a canvas, so notes are unaffected by construction.
+
+   --zoom-multiplier is Obsidian's own: it sets it on the canvas as you
+   zoom so that strokes can hold their apparent width. Stock edges and the
+   Advanced Canvas plugin both build their widths as
+   calc(<px> * var(--zoom-multiplier)), so matching that pattern is what
+   keeps a thickened line behaving like a normal one at every zoom level.
+   The fallback of 1 only matters if a future Obsidian drops the variable.
+
+   The :not() spares the interaction path — a second, invisible, wider
+   path sitting under each visible one that exists purely as the mouse
+   hit-target. If that class name ever changes, the :not() quietly matches
+   nothing and the rule widens both; harmless, since the hit path draws no
+   ink either way.
+
+   !important because both Obsidian and Advanced Canvas set stroke-width
+   on these paths directly.
+
+   Not touched: the arrowhead itself. It is a <polygon> whose size comes
+   from point coordinates computed in Obsidian's JavaScript, not from CSS,
+   so it cannot be scaled here without transform()-ing it off the end of
+   its own line. At a moderate bump the mismatch is unnoticeable; if you
+   push the width far above stock the heads will start to look small for
+   their lines, and the fix is a plugin, not this file. */
+.canvas-edges path:not(.canvas-interaction-path) {
+  stroke-width: calc(var(--vault-canvas-edge-width) * var(--zoom-multiplier, 1)) !important;
+}
+
+
+/* ============================================================
+   22. LINES, FRAMES, PAPER AND GOLD
+   ============================================================
+
+   >>> THE KNOBS FOR THIS SECTION ARE IN SECTION 0, AT THE TOP OF THE
+   FILE (icon colour, border colour, strengths, grain). The gold is
+   --vault-gold in sections 11 (light) and 12 (dark).
+
+   What each colour is for:
+     cream    the page. It defines the space.
+     red      emphasis: links, the active tab, tags.
+     border   one colour (--vault-border-colour) for every line: the
+              panel dividers, the faint outline around menus, buttons,
+              cards and fields, and the soft glow round floating panels.
+     gold     framing for a few chosen things: the Properties box and
+              canvas groups.
+
+   Nothing here hides anything: ribbon icons, status bar items and
+   sidebar tabs are still chosen the normal Obsidian way.
+   ============================================================ */
+
+/* ---- the workings: you should not need to edit below this line ---- */
+
+/* WHY THE LINES ARE MIXED, NOT SEE-THROUGH: a see-through line doubles
+   up where two lines touch (a darker dot where a sidebar edge meets the
+   tab row). So each colour is MIXED into the page colour instead: it
+   looks the same, but is solid, so every line is one even colour. */
+
+/* Shadows: ink-tinted on paper (a black shadow reads grey and dirty on
+   cream), plain black on the dark page. */
+.theme-light {
+  --vault-depth-rgb: 4, 36, 38;
+  /* Paper grain: a tiny tile of random ink specks, drawn by the browser
+     from this SVG and repeated. Seamless, no image file. */
+  --vault-paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.14  0 0 0 0 0.15  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.theme-dark {
+  --vault-depth-rgb: 0, 0, 0;
+  --vault-paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.94  0 0 0 0 0.89  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.theme-light, .theme-dark {
+  --vault-ink: var(--vault-border-colour);
+  --vault-line: color-mix(in srgb, var(--vault-ink) calc(var(--vault-line-opacity) * 100%), var(--vault-bg));
+  --vault-line-strong: color-mix(in srgb, var(--vault-ink) calc(var(--vault-line-strong-opacity) * 100%), var(--vault-bg));
+  --vault-divider: color-mix(in srgb, var(--vault-border-colour) var(--vault-divider-strength), var(--vault-bg));
+  --vault-glow: color-mix(in srgb, var(--vault-gold) calc(var(--vault-glow-opacity) * 100%), transparent);
+
+  /* The glow: one wide soft halo, and a little real depth under it. */
+  --vault-frame-shadow:
+    0 0 22px var(--vault-glow),
+    0 12px 28px -12px rgba(var(--vault-depth-rgb), 0.22);
+
+  /* Panel dividers. */
+  --divider-color: var(--vault-divider);
+  --tab-outline-color: var(--vault-divider);
+  --status-bar-border-color: var(--vault-divider);
+
+  /* Everything else -> the faint outline, at hairline width. */
+  --border-width: var(--vault-outline-width);
+  --modal-border-color: var(--vault-line);
+  --modal-border-width: var(--vault-outline-width);
+  --prompt-border-color: var(--vault-line);
+  --prompt-border-width: var(--vault-outline-width);
+  --menu-border-color: var(--vault-line);
+  --background-modifier-border-hover: var(--vault-line-strong);
+  /* Keyboard focus rings: the border colour, half strength. */
+  --background-modifier-border-focus: color-mix(in srgb, var(--vault-border-colour) 45%, transparent);
+
+  /* Icons: one colour for all of them (section 0). Active stays red. */
+  --icon-color: var(--vault-icon-colour);
+  --icon-color-hover: var(--vault-icon-colour);
+  --icon-color-focused: var(--vault-icon-colour);
+  --nav-collapse-icon-color: var(--vault-icon-colour);
+  --nav-collapse-icon-color-collapsed: var(--vault-icon-colour);
+
+  /* Obsidian paints some panels (chat replies, code, alternate rows)
+     in "-alt" backgrounds that default to a cold near-white or grey.
+     These are now the page with a breath of ink in it. */
+  --background-primary-alt: color-mix(in srgb, var(--vault-ink) 3%, var(--vault-bg));
+  --background-secondary-alt: color-mix(in srgb, var(--vault-ink) 4%, var(--vault-bg));
+
+  /* Ordinary buttons. On a Mac, Obsidian paints a button with the
+     BORDER colour, so buttons get their own whisper of ink instead,
+     a little more on hover. Red call-to-action buttons are untouched. */
+  --interactive-normal: color-mix(in srgb, var(--vault-ink) 5%, var(--vault-bg));
+  --interactive-hover: color-mix(in srgb, var(--vault-ink) 9%, var(--vault-bg));
+
+  /* Obsidian's own small and large shadows, re-tinted. */
+  --shadow-s: 0 1px 2px rgba(var(--vault-depth-rgb), 0.05), 0 4px 12px -4px rgba(var(--vault-depth-rgb), 0.10);
+  --shadow-l: var(--vault-frame-shadow);
+}
+
+
+/* ---- frames: everything that floats over the page ----------------- */
+body:not(.entropic-no-glow) :is(
+  .modal:not(.mod-settings),
+  .prompt,
+  .menu,
+  .popover.hover-popover,
+  .suggestion-container,
+  .canvas-card-menu,
+  .canvas-control-group
+) {
+  border-color: var(--vault-line);
+  border-width: var(--vault-outline-width);
+  box-shadow: var(--vault-frame-shadow);
+}
+/* The Settings window is big enough that a halo looks like a vignette;
+   it keeps the ink line and a plain soft shadow. */
+body:not(.entropic-no-glow) .modal.mod-settings {
+  box-shadow: 0 18px 48px -18px rgba(var(--vault-depth-rgb), 0.35);
+}
+
+
+/* ---- stray lines ---------------------------------------------------
+   (The ribbon's own stray line is fixed in section 17.)
+   - The line over the vault switcher at the bottom of the left sidebar
+     stopped short at the sidebar edge and ran into the status bar.
+   - The status bar keeps Obsidian's own compact floating layout in the
+     bottom-right corner, but loses the border it drew on two sides
+     only (the box around "3 backlinks"). "Docked status bar" in Style
+     Settings makes it a full-width strip instead. */
+body:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  border-top: 0;
+}
+body:not(.is-mobile) {
+  --status-bar-border-width: 0;
+  --status-bar-background: var(--vault-bg);
+}
+/* It floats over the end of the note, where it used to slice a line of
+   text in half. The page colour now fades out around it instead. */
+body:not(.is-mobile):not(.entropic-docked-status-bar) .status-bar {
+  box-shadow: 0 0 10px 8px var(--vault-bg);
+}
+body.entropic-docked-status-bar:not(.is-mobile) {
+  --status-bar-position: relative;
+  --status-bar-radius: 0;
+  --status-bar-border-width: 1px 0 0 0;
+}
+body.entropic-docked-status-bar:not(.is-mobile) .status-bar {
+  justify-content: flex-end;
+}
+
+
+/* ---- one icon colour -----------------------------------------------
+   Icons Obsidian and the Local LLM Hub paint in "muted text" directly
+   instead of through the icon setting. Red states (active, warning,
+   delete) are more specific and still win. */
+body :is(.menu-item-icon, .status-bar-item .svg-icon, .status-bar-item-icon,
+         .canvas-card-menu .canvas-card-menu-button, .search-input-suggest-button,
+         .document-search-button, .text-icon-button, .input-button,
+         .file-embed-icon, .vertical-tab-nav-item-icon, .tree-item-icon,
+         .workspace-drawer-vault-switcher-icon, .workspace-tab-header-inner-icon,
+         .llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
+         .llm-hub-send-btn, .llm-hub-mic-btn, .llm-hub-expand-input-btn,
+         .llm-hub-shrink-input-btn, .llm-hub-skill-icon, .llm-hub-skill-add-btn) {
+  color: var(--vault-icon-colour);
+}
+
+
+/* ---- quieter chrome ------------------------------------------------
+   Icons sit back until you point at them; the active one keeps the
+   accent (section 16). Nothing is hidden. */
+.theme-light, .theme-dark {
+  --icon-opacity: var(--vault-icon-rest-opacity);
+  --icon-opacity-hover: 1;
+}
+.status-bar {
+  --status-bar-text-color: var(--text-muted);
+}
+.status-bar-item:hover {
+  color: var(--text-normal);
+}
+/* The number beside the slider of the Editor Width Slider plugin loses its
+   solid red box (the plugin paints it inline, hence !important). */
+.editor-width-slider-value {
+  color: var(--text-muted) !important;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 8px 0 4px !important;
+  font-variant-numeric: tabular-nums;
+}
+#editor-width-slider {
+  accent-color: var(--vault-accent);
+}
+
+
+/* ---- paper ---------------------------------------------------------
+   A fine grain over the whole window, so the cream reads as a sheet of
+   paper rather than a flat screen colour. One fixed layer that never
+   moves and never takes a click. Plain see-through, no blend mode: a
+   blend mode would make the whole window re-composite on every scroll
+   and canvas pan. Off for print/PDF export. Strength is
+   --vault-paper-grain at the top of this section (0 = off). */
+body:not(.entropic-flat-paper)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background-image: var(--vault-paper-texture);
+  background-size: 240px 240px;
+  opacity: var(--vault-paper-grain);
+}
+@media print {
+  body::after { display: none; }
+}
+
+
+/* ---- gold ----------------------------------------------------------
+   One thin gold line round the Properties box at the top of a note.
+   Notes only: the Properties panel in the sidebar and anything on a
+   canvas card is left alone. */
+body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.canvas-node-content *):not(:has(.metadata-properties:empty)) {
+  border: 1px solid color-mix(in srgb, var(--vault-gold) 55%, var(--vault-bg));
+  border-radius: 14px;
+  /* Extra room on the left: Obsidian draws the collapse arrow 22px to
+     the left of the "Properties" heading, which put it on the gold line. */
+  padding: 8px 14px 8px 30px;
+  /* Obsidian pulls this box 4px left so its text meets the note's edge.
+     With a frame it is the FRAME that has to meet it, like every callout. */
+  transform: none;
+}
+/* Closed: just the heading inside the rim, no gap underneath it. */
+body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-preview-view) .metadata-container.is-collapsed:not(.canvas-node-content *) .metadata-properties-heading {
+  margin-bottom: 0;
+}
+body:not(.entropic-plain-properties) :is(.markdown-source-view, .markdown-preview-view) .metadata-container.is-collapsed:not(.canvas-node-content *) :is(.metadata-add-button, .metadata-show-source-button) {
+  display: none;
+}
+
+/* Closer rows in Properties, so the note starts higher on the page. */
+.markdown-source-view .metadata-container,
+.markdown-preview-view .metadata-container {
+  --input-height: 26px;
+  --metadata-input-padding: 2px 8px;
+  --metadata-gap: 0px;
+}
+
+
+/* Tags in Properties: ink, because they describe the note rather than
+   point somewhere. Links in Properties stay red like every other link,
+   and #tags in the text of a note are unchanged. */
+.metadata-container .metadata-property-value[data-property-type="tags"] {
+  --tag-color: var(--vault-text-interface);
+  --tag-color-hover: var(--vault-text-interface);
+  --tag-background: color-mix(in srgb, var(--vault-teal) 5%, transparent);
+  --tag-background-hover: var(--vault-wash);
+  --tag-border-color: color-mix(in srgb, var(--vault-teal) 28%, transparent);
+  --tag-border-color-hover: color-mix(in srgb, var(--vault-teal) 45%, transparent);
+}
+
+/* Canvas groups without a colour of their own are framed in gold: the
+   frame and the name tag. Groups you have coloured keep their colour.
+   Obsidian also washes a group's inside with 7% of its colour; that is
+   turned off for gold groups, so a canvas does not turn yellow. */
+body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) {
+  --canvas-color: var(--vault-gold);
+}
+body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) .canvas-node-content {
+  background-color: transparent;
+}
+/* The frame is drawn as a soft ring instead of a border. A 1px border
+   on a zoomed canvas snaps to whole screen pixels, so one side could
+   come out 2px and the next 1px (the lopsided frame). A ring is
+   smoothed instead, so all four sides match at every zoom. */
+body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) .canvas-node-container {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 calc(var(--vault-group-border-width) * var(--zoom-multiplier, 1)) var(--vault-gold);
+}
+body:not(.entropic-plain-canvas-groups) .canvas-node-group:not(.is-themed) .canvas-group-label:not([contenteditable=true]) {
+  color: color-mix(in srgb, var(--vault-gold) 35%, var(--vault-text-interface));
+}
+
+
+/* ============================================================
+   23. LOCAL LLM HUB
+   For the community plugin of that name; without it, nothing here does
+   anything. The plugin draws almost everything from Obsidian's own colour
+   settings, so sections 13 and 22 already re-colour most of it. What
+   is left is its own furniture, brought into the theme's grammar:
+   - your messages: a faint red wash with a red hairline, like a tag,
+     instead of a solid red block (red is emphasis, and a whole chat
+     of solid red blocks is all emphasis and none);
+   - replies: a sheet of paper framed in the ink line;
+   - the input: framed in the ink line, glowing teal when you type.
+   Prefixed with "body" so it outranks the plugin's own stylesheet
+   whatever order the two load in. Delete this section for the
+   plugin's stock look.
+   ============================================================ */
+body .llm-hub-message {
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: var(--vault-outline-width) solid var(--vault-line);
+}
+body .llm-hub-message-user {
+  background: color-mix(in srgb, var(--vault-accent) 6%, var(--vault-bg));
+  border-color: color-mix(in srgb, var(--vault-accent) 26%, var(--vault-bg));
+  color: var(--vault-text-editor);
+  /* Undo the plugin's "links in white on red" now that the bubble is pale. */
+  --link-color: var(--vault-accent);
+  --link-color-hover: var(--vault-link-color-hover-notes);
+  --link-unresolved-color: inherit;
+  --link-external-color: var(--vault-accent);
+  --link-external-color-hover: var(--vault-link-color-hover-notes);
+  --text-on-accent: var(--vault-text-editor);
+}
+body .llm-hub-message-user .llm-hub-message-content a,
+body .llm-hub-message-user .llm-hub-message-content a:hover {
+  color: var(--vault-accent);
+}
+body .llm-hub-message-user :is(.llm-hub-message-role, .llm-hub-message-time, button) {
+  color: var(--text-muted);
+}
+body .llm-hub-message-assistant {
+  background: var(--background-primary-alt);
+  color: var(--vault-text-editor);
+}
+body .llm-hub-message-role {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+body .llm-hub-chat-header,
+body .llm-hub-input-container {
+  border-color: var(--vault-line);
+}
+body .llm-hub-input-container {
+  background: var(--vault-bg);
+  padding: 10px 12px 12px;
+}
+body .llm-hub-input {
+  border: var(--vault-outline-width) solid var(--vault-line);
+  border-radius: 12px;
+  background: var(--vault-bg);
+  color: var(--vault-text-editor);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+body .llm-hub-input:hover {
+  border-color: var(--vault-line-strong);
+}
+body .llm-hub-input:focus {
+  border-color: color-mix(in srgb, var(--vault-border-colour) 45%, var(--vault-bg));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--vault-border-colour) calc(var(--vault-glow-opacity) * 60%), transparent),
+    0 0 18px var(--vault-glow);
+}
+body .llm-hub-empty-dashboard,
+body .llm-hub-history-panel {
+  background: rgba(var(--vault-accent-rgb), 0.05);
+  border-color: rgba(var(--vault-accent-rgb), 0.1);
+}
+body .llm-hub-empty-dashboard {
+  border-radius: 15px;
+}
+
+/* Tabs (Chat / RAG search / Workflow): a quiet segmented control instead of three grey boxes with a
+   line under them. */
+body .llm-hub-tab-bar {
+  gap: 2px;
+  margin: 8px 10px 4px;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--background-modifier-hover);
+}
+body .llm-hub-tab {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 400;
+}
+body .llm-hub-tab.active {
+  background: var(--vault-bg);
+  color: var(--text-normal);
+  box-shadow: 0 1px 2px rgba(var(--vault-depth-rgb), 0.08), 0 0 0 1px var(--vault-line);
+}
+
+/* Icon buttons (header, attach, vault tools, send): the plugin asks for
+   no background, but Obsidian's own button rule outranks it, which is
+   what drew every one of them as a filled box. */
+body :is(.llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
+         .llm-hub-send-btn, .llm-hub-stop-btn, .llm-hub-mic-btn,
+         .llm-hub-expand-input-btn, .llm-hub-shrink-input-btn) {
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 8px;
+}
+body :is(.llm-hub-header-btn, .llm-hub-attachment-btn, .llm-hub-vault-tool-btn,
+         .llm-hub-send-btn, .llm-hub-mic-btn,
+         .llm-hub-expand-input-btn, .llm-hub-shrink-input-btn):hover {
+  background-color: var(--background-modifier-hover);
+}
+body .llm-hub-model-picker-trigger {
+  background: transparent;
+  box-shadow: none;
+  border: var(--vault-outline-width) solid var(--vault-line);
+  border-radius: 8px;
+}
+body .llm-hub-model-picker-trigger:hover {
+  border-color: var(--vault-line-strong);
+}
+body .llm-hub-skill-add-btn {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--vault-line-strong);
+}
+
+/* One line per region, not one per row: the header, the model row and
+   the two skill rows each drew their own rule, so the input area was
+   a stack of four lines. The single line along the top of the input
+   area is kept. */
+body .llm-hub-chat-header,
+body .llm-hub-model-selector,
+body .llm-hub-skill-selector {
+  border-bottom: 0;
+}
+
+/* Compact: smaller type and less empty space, so the chat itself gets
+   the room. Nothing is hidden. */
+body .llm-hub-chat-container { font-size: 12px; }
+body .llm-hub-tab-bar { margin: 6px 8px 2px; }
+body .llm-hub-tab { height: 24px; font-size: 12px; }
+body .llm-hub-chat-header { padding: 2px 8px; }
+body .llm-hub-messages { padding: 8px; }
+body .llm-hub-empty-state { padding: 8px 4px; }
+body .llm-hub-empty-hint { font-size: 11px; }
+body .llm-hub-empty-dashboard { margin-top: 8px; padding: 8px 10px; }
+body .llm-hub-empty-dashboard-heading { font-size: 12px; }
+body .llm-hub-empty-dashboard-description { margin-top: 4px; font-size: 11px; }
+body .llm-hub-empty-dashboard-actions { margin-top: 6px; }
+body .llm-hub-empty-dashboard-create { height: 24px; font-size: 11px; background-color: #ff00001a;}
+body .llm-hub-empty-tips { margin-top: 8px; gap: 4px; font-size: 11px; }
+body .llm-hub-message-content { font-size: 13px; }
+body .llm-hub-input { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+/* The model row and the two skill/knowledge rows each keep their own
+   full-width line (not merged onto one row): the skill and knowledge
+   "+" buttons open a popup whose WIDTH the plugin's own script copies
+   from this row's width at the moment you click it, so a
+   narrower row would make an unreadable popup. Only the padding
+   is trimmed, never the width, of .llm-hub-model-selector and
+   .llm-hub-skill-selector. */
+body .llm-hub-input-container { padding: 6px 8px; }
+body .llm-hub-model-selector { padding: 2px 12px; }
+body .llm-hub-skill-selector { padding: 2px 12px; }
+body .llm-hub-model-picker-trigger { min-width: 0; }
+body .llm-hub-model-picker-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* ============================================================
+   24. HIGHLIGHTS: [!hl] callouts for source quotes
+   ============================================================
+   All values are in 24.1 and 24.2. The most used ones also have a slider
+   in Style Settings, under Callouts, Highlights.
+
+   THE FORMAT
+
+       > [!hl] `loc 1589` [[concept]]
+       > The quote text.
+
+   The title row is metadata: a locator (`loc N` for Kindle, `p N` for
+   print or PDF) and as many concept tags as the quote earns. Both are
+   optional. Your own commentary goes underneath as ordinary prose.
+
+   The colour of the left line, and nothing else, shows the state:
+
+       grey             untagged       not yet placed in the vault
+       idea/red/green   PDF++ colour   captured from a PDF, not yet placed
+       accent           [[tagged]]     connected
+       gold             #spaced        in your spaced repetition
+
+   The PDF colour comes from the callout's metadata: `[!hl|idea]`,
+   `[!hl|important]` or `[!hl|concept]`. The PDF++ plugin can write it for
+   you with a copy template such as
+       > [!hl{{color ? "|"+color : ""}}] `p {{pageLabel}}` {{linkWithDisplay}}
+       > {{text}}
+   It is the lowest state: tagging or spacing a highlight overrides it,
+   since those are later steps than capture.
+
+   `#spaced` can stand anywhere in the card.
+
+   WHY IT IS BUILT THIS WAY
+
+   A callout, not a blockquote. In Live Preview every line of a
+   blockquote is a separate .cm-line with no shared parent, so nothing
+   can respond to "does this quote carry a tag?". A callout is one
+   element, so the whole card can react.
+
+   The tag sits inside the callout. The backlink pane shows the block
+   that contains a link, so opening a concept note shows the quotes
+   themselves instead of a column of loc numbers. That is the whole
+   payoff of the format; do not move the tag outside the card.
+
+   Quotes are upright. Long quotations are set upright by convention,
+   because a long run of italic reads slower. --hl-quote-style flips it.
+
+   Depth comes from a groove, not a bevel. The gradient is darkest
+   against the line and gone by the first letter, which turns the line
+   into the lip of a channel the quote sits in; --hl-inset applies the
+   same light to the other edges. Keep it felt rather than seen: if you
+   can point at the shadow, it has gone too far.
+
+   The separator is drawn, not typed. It never enters the markdown, so it
+   cannot reach a flashcard, a backlink preview or a search result.
+
+   TRAPS: things that already broke once
+
+   - Match on [data-callout="hl"], never on .callout as well: in Live
+     Preview the wrapper is .cm-callout.
+   - The gradient fades to the groove colour at zero alpha, never to
+     `transparent`, which some engines draw through grey.
+   - Two adjacent `>` lines are ONE callout. A highlight must never touch
+     the line above it in the markdown, or it is swallowed by it.
+   - The line is a border on one side, and a large radius bends it into a
+     hook. So only the right corners are round (--hl-corner).
+   - Section 19 gives every callout body 12px of bottom padding and takes
+     it back with a negative margin. Resetting only the padding cuts
+     through the last line of the quote. 24.6 sets both from one value.
+   - Values that read an Obsidian colour (--text-normal,
+     --background-primary) must be declared on body, not :root, where
+     they are still empty and fail with no error.
+   - The states in 24.4 are an ORDER, so their selectors must weigh the
+     same. :has() weighs as much as its heaviest argument; keep every
+     condition inside :where(), which weighs nothing.
+   - Section 19 colours every callout title from --callout-color and names
+     .callout-title-inner directly, so this card defines that colour and
+     sets the inner element as well as the row.
+   - Justified text opens rivers of white in a narrow quote; 24.7 keeps
+     quotes left even if a snippet of yours justifies paragraphs.
+
+   WHICH VALUE TO REACH FOR
+
+   Blocks blur into each other     --hl-meta-gap down, --hl-rhythm up. A
+                                   locator must sit closer to its own
+                                   quote than to the next highlight.
+   Column feels adrift             --hl-rhythm down
+   Depth invisible                 --hl-groove up; past about 0.10 in
+                                   light mode it becomes a button
+   Tag shouts over the prose       --hl-tag-opacity down
+   Page number too strong          --hl-meta-fade down (100% = note text)
+   Quote too strong                --hl-quote-fade down (100% = note text)
+   Square card                     --hl-corner to 0
+   Flat card                       --hl-groove and --hl-surface to
+                                   transparent, --hl-inset to none
+
+   NOT VERIFIED
+
+   - Whether Obsidian draws PDF++'s jump-to-source link (the small arrow
+     after the locator) with a data-href or href containing ".pdf", as
+     24.4 and 24.5 assume. That link alone must not count as a tag. If a
+     fresh capture without a concept shows the accent line, this is why.
+   ============================================================ */
+
+/* ---- 24.1 Values, and light mode colours (on body: see TRAPS) ------- */
+body {
+  /* the left rule */
+  --hl-rule-width: 2.7px;
+  --hl-rule-untagged: #d8d3c4;
+  --hl-rule-tagged: var(--vault-accent);
+  --hl-rule-spaced: #c9a227;
+
+  /* Colour given when a quote is captured from a PDF, left rule only;
+     see 24.4. If you use PDF++, give its colours the same names. */
+  --hl-rule-idea: #19b5b8;
+  --hl-rule-important: #ff0000;
+  --hl-rule-concept: #a4c115;
+
+  /* geometry */
+  --hl-indent: calc(var(--vault-callout-side, 22px) + var(--vault-callout-outline-width, 1.5px) - var(--hl-rule-width));  /* rule to text: puts it on the same line as the text of other callouts */
+  --hl-pad-y: 15px;               /* above the title row and below the quote; keep it at 12px or more */
+  --hl-pad-right: var(--vault-callout-side, 22px);
+  --hl-corner: var(--vault-callout-radius);  /* right corners, same as every other callout */
+  --hl-rule-end: 2px;             /* softens the two ends of the rule */
+  --hl-rhythm: 5rem;              /* between highlights; reading view only, Obsidian zeroes it in Live Preview */
+  --hl-meta-gap: 0px;             /* title row to its quote */
+  --hl-overhang: 12px;            /* room for tall formulas, taken back by a margin; see TRAPS */
+
+  /* ground and depth */
+  --hl-surface: rgba(120, 98, 60, 0.016);
+  --hl-groove: rgba(90, 70, 40, 0.055);
+  --hl-groove-fade: rgba(90, 70, 40, 0);
+  --hl-groove-width: var(--hl-indent);
+  --hl-inset:
+    inset 0 0 0 1px var(--hl-groove),      /* hairline, so the round corners can be seen */
+    inset 0 1px 1.5px rgba(90, 70, 40, 0.035),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+
+  /* title row */
+  --hl-meta-size: 0.9em;          /* a step below the quote, so the quote leads */
+  --hl-meta-weight: 400;
+  --hl-meta-fade: 100%;           /* 100% = note text colour, lower = quieter */
+  --hl-meta-color: color-mix(in srgb, var(--vault-text-editor, var(--text-normal)) var(--hl-meta-fade), var(--background-primary));
+  --hl-locator-weight: 500;       /* the page number; inline code elsewhere stays bold */
+  --hl-meta-tracking: 0.02em;     /* on the locator */
+  --hl-meta-spacing: 0px;         /* flex gap; the row holds one item */
+
+  /* concept tag */
+  --hl-tag-color: var(--vault-accent);
+  --hl-tag-underline: rgba(var(--vault-accent-rgb), 0.18);
+  --hl-tag-underline-width: 1px;
+  --hl-tag-opacity: 0.82;
+
+  /* separator */
+  --hl-separator: "\00B7";        /* · — try "\2022" •  "\2014" —  "\00A0" none */
+  --hl-separator-space: 0.45em;    /* match --hl-meta-spacing to centre it */
+  --hl-separator-opacity: 0.75;
+
+  /* #spaced tag. The pill's fill and border are mixed from this colour
+     at the vault-wide tag opacities (section 4.5), so the two
+     must be kept in step — rgba() cannot take a hex, hence the twin. */
+  --hl-spaced-color: #9a7b0a;
+  --hl-spaced-rgb: 154, 123, 10;
+
+  /* the quote */
+  --hl-quote-size: var(--vault-blockquote-font-size);
+  --hl-quote-style: normal;
+  --hl-quote-height: 1.62;
+  --hl-quote-fade: 100%;          /* 100% = note text colour, lower = quieter */
+  --hl-quote-color: color-mix(in srgb, var(--vault-text-editor, var(--text-normal)) var(--hl-quote-fade), var(--background-primary));
+  --hl-quote-align: left;         /* or `justify` */
+}
+
+/* ---- 24.2 Dark mode colours -----------------------------------------
+   Shadows stay dark, because a groove is an absence of light, but bite
+   harder to register on a dark ground. */
+.theme-dark {
+  --hl-rule-untagged: #3a3833;
+  --hl-rule-spaced: #b8961f;
+  --hl-spaced-color: #d4b445;
+  --hl-spaced-rgb: 212, 180, 69;
+  --hl-surface: rgba(255, 245, 220, 0.014);
+  --hl-groove: rgba(0, 0, 0, 0.15);
+  --hl-groove-fade: rgba(0, 0, 0, 0);
+  --hl-inset:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    inset 0 1px 1.5px rgba(0, 0, 0, 0.11);
+}
+
+/* ---- 24.3 The card -------------------------------------------------- */
+body [data-callout="hl"] {
+  /* Feeds the title-colour rule of section 19. The same in every state:
+     only the left line signals state. */
+  --callout-color: var(--hl-meta-color);
+  border: none;
+  border-left: var(--hl-rule-width) solid var(--hl-rule-untagged);
+  border-radius: var(--hl-rule-end) var(--hl-corner) var(--hl-corner) var(--hl-rule-end);
+  padding: var(--hl-pad-y) var(--hl-pad-right) var(--hl-pad-y) var(--hl-indent);
+  margin-bottom: var(--hl-rhythm);
+  background-color: var(--hl-surface);
+  background-image: linear-gradient(
+    to right,
+    var(--hl-groove) 0,
+    var(--hl-groove-fade) var(--hl-groove-width)
+  );
+  box-shadow: var(--hl-inset);
+  mix-blend-mode: normal;
+}
+
+/* ---- 24.4 States ----------------------------------------------------
+   Later rules win, so the order is the order of progress: PDF++ colour,
+   then tagged, then #spaced. To add a state, append it and wrap its
+   condition in :where() too, or it jumps the queue. */
+body [data-callout="hl"]:where([data-callout-metadata="idea"]) {
+  border-left-color: var(--hl-rule-idea);
+}
+
+body [data-callout="hl"]:where([data-callout-metadata="important"]) {
+  border-left-color: var(--hl-rule-important);
+}
+
+body [data-callout="hl"]:where([data-callout-metadata="concept"]) {
+  border-left-color: var(--hl-rule-concept);
+}
+
+body [data-callout="hl"]:where(:has(.callout-title a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"]))) {
+  border-left-color: var(--hl-rule-tagged);
+}
+
+body [data-callout="hl"]:where(:has(a.tag[href="#spaced"])) {
+  border-left-color: var(--hl-rule-spaced);
+}
+
+/* ---- 24.5 Title row ------------------------------------------------- */
+body [data-callout="hl"] .callout-title {
+  padding: 0;
+  gap: var(--hl-meta-spacing);
+  font-size: var(--hl-meta-size);
+  font-weight: var(--hl-meta-weight);
+  color: var(--hl-meta-color);
+  margin-bottom: var(--hl-meta-gap);
+}
+
+/* a highlight with only a title row: no quote below to keep a gap from,
+   and section 19's extra room for title-only callouts is not needed */
+body [data-callout="hl"]:not(:has(.callout-content)) {
+  padding-bottom: var(--hl-pad-y);
+}
+body [data-callout="hl"]:not(:has(.callout-content)) .callout-title {
+  margin-bottom: 0;
+}
+
+/* Section 19 colours and weights the inner element by name, and pushes it
+   down to centre it on an icon this card does not show. */
+body [data-callout="hl"] .callout-title-inner {
+  color: inherit;
+  font-weight: inherit;
+  margin-top: 0;
+}
+
+/* icon and fold arrow */
+body [data-callout="hl"] .callout-icon,
+body [data-callout="hl"] .callout-fold {
+  display: none;
+}
+
+/* locator */
+body [data-callout="hl"] .callout-title code {
+  background: none;
+  padding: 0;
+  letter-spacing: var(--hl-meta-tracking);
+  --vault-inline-code-weight: var(--hl-locator-weight);  /* section 25 sets the weight with !important, from this */
+  color: var(--hl-meta-color);
+}
+
+/* separator, tagged highlights only (PDF++'s own jump-to-source link
+   doesn't count as a tag; same exclusion as in 24.4) */
+body [data-callout="hl"] .callout-title:has(a.internal-link:not([data-href*=".pdf"]):not([href*=".pdf"])) code::after {
+  content: var(--hl-separator);
+  margin-left: var(--hl-separator-space);
+  font-family: var(--font-text);
+  letter-spacing: 0;
+  opacity: var(--hl-separator-opacity);
+}
+
+/* concept tag */
+body [data-callout="hl"] .callout-title a.internal-link {
+  color: var(--hl-tag-color);
+  opacity: var(--hl-tag-opacity);
+  text-decoration: none;
+  border-bottom: var(--hl-tag-underline-width) solid var(--hl-tag-underline);
+}
+
+/* #spaced tag: recolour only. Its shape comes from section 4.5, so it is
+   the same object as any other tag, in gold. Deliberately NOT limited to
+   highlights: #spaced is also written on plain lines, and a state marker
+   that changed colour with its place would be worse. */
+body a.tag[href="#spaced"] {
+  color: var(--hl-spaced-color);
+  background-color: rgba(var(--hl-spaced-rgb), var(--vault-tag-bg-opacity));
+  border-color: rgba(var(--hl-spaced-rgb), var(--vault-tag-border-opacity));
+}
+
+body a.tag[href="#spaced"]:hover {
+  color: var(--hl-spaced-color);
+  background-color: rgba(var(--hl-spaced-rgb), var(--vault-tag-bg-opacity-hover));
+  border-color: rgba(var(--hl-spaced-rgb), var(--vault-tag-border-opacity-hover));
+}
+
+/* ---- 24.6 The quote ------------------------------------------------- */
+body [data-callout="hl"] .callout-content {
+  padding: 0 0 var(--hl-overhang);
+  margin-bottom: calc(-1 * var(--hl-overhang));
+  font-size: var(--hl-quote-size);
+  font-style: var(--hl-quote-style);
+  line-height: var(--hl-quote-height);
+  color: var(--hl-quote-color);
+}
+
+/* the last paragraph's own margin would lengthen the rule past
+   the text it brackets; --hl-rhythm sits outside the border and
+   does the separating instead */
+body [data-callout="hl"] .callout-content > :last-child,
+body [data-callout="hl"] .callout-content > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---- 24.7 Alignment ------------------------------------------------- */
+body [data-callout="hl"] .callout-content,
+body [data-callout="hl"] .callout-content p,
+body .cm-callout [data-callout="hl"] .cm-line {
+  text-align: var(--hl-quote-align);
+  text-justify: auto;
+}
+
+
+/* ============================================================
+   25. CODE BLOCKS AND INLINE CODE
+   ============================================================
+   Obsidian has 13 colour slots for code (comment, string, keyword and so
+   on), whatever the language. It colours code with one engine while you
+   edit and another while you read, and the first knows fewer languages:
+   Julia and MATLAB can look flat while you edit. The plugin Julia &
+   MATLAB Live Highlight fills that gap and reads the --vault-code-*
+   colours below.
+   ============================================================ */
+
+
+/* ---- 25.1 Spacing and weight ---- */
+:root {
+  --vault-code-line-height: 1.75;   /* space between lines of code */
+  --vault-code-weight: 400;        /* boldness of code text */
+  --vault-code-padding-x: 30px;    /* left/right breathing room inside a code block */
+
+  /* Inline code has its own weight: a block is marked out by its box, but a
+     word in mid-sentence has only its weight and tint. 700, because most
+     mono fonts ship a real cut at that weight. */
+  --vault-inline-code-weight: 700;
+}
+/* Inline code looks the same in notes and on canvas cards. */
+
+
+/* ---- 25.2 Light mode colours ---- */
+.theme-light {
+  --vault-code-bg: #f4f1e8;   /* code block background — a touch darker than the note background, so it reads as its own box */
+
+  --vault-code-normal: #00474a;       /* plain code text and variable names */
+  --vault-code-comment: #77aaaaaa;    /* // comments and # comments */
+  --vault-code-function: #ff9c1a;    /* function names and function calls */
+  --vault-code-important: #e7a400;   /* Julia constants */
+  --vault-code-keyword: #c0548c;     /* control-flow keywords: if / for / def / class / return / self */
+  --vault-code-property: #00958f;    /* function parameters */
+  --vault-code-punctuation: #ff0000; /* punctuation and brackets */
+  --vault-code-operator: #ff2424;    /* operators like + - = (an unofficial slot Obsidian doesn't strictly guarantee, but it's harmless to set) */
+  --vault-code-string: #a4c60e;      /* "quoted text" */
+  --vault-code-tag: #009776;         /* imported modules / libraries / namespaces */
+  --vault-code-value: #00a19c;       /* numbers */
+}
+
+
+/* ---- 25.3 Dark mode colours ----
+   Re-picked for a near-black page, not inverted. Keywords, punctuation and
+   operators reach a contrast of 4.5 to 1 on the block background. */
+.theme-dark {
+  /* Worked out from the page colour (--vault-bg) with a little white, so a
+     block reads as a slightly raised surface and follows the page. */
+  --vault-code-bg: color-mix(in srgb, var(--vault-bg) 90%, white);
+
+  --vault-code-normal: #f5f0e4;
+  --vault-code-comment: #9fcfcfb3;
+  --vault-code-function: #ffa733;
+  --vault-code-important: #ffc233;
+
+  --vault-code-keyword: #e2669e;
+  --vault-code-property: #4fafaa;
+  --vault-code-punctuation: #ff5532;
+  --vault-code-operator: #ff5442;
+  --vault-code-string: #c3e600;
+  --vault-code-tag: #33c9a3;
+  --vault-code-value: #00e7e1;
+}
+
+
+/* ---- 25.4 Plugged into Obsidian's own names ---- */
+.theme-light, .theme-dark {
+  --code-background: var(--vault-code-bg);
+  --code-normal: var(--vault-code-normal);
+  --code-comment: var(--vault-code-comment);
+  --code-function: var(--vault-code-function);
+  --code-important: var(--vault-code-important);
+  --code-keyword: var(--vault-code-keyword);
+  --code-property: var(--vault-code-property);
+  --code-punctuation: var(--vault-code-punctuation);
+  --code-operator: var(--vault-code-operator);
+  --code-string: var(--vault-code-string);
+  --code-tag: var(--vault-code-tag);
+  --code-value: var(--vault-code-value);
+}
+
+
+/* ---- 25.5 Layout ----
+   Obsidian has no settings for the line height, weight and padding of
+   code, so they are set on the elements: once for reading, once for
+   editing. Canvas cards are left out, because full width and extra
+   padding could distort a block in a small card. */
+.markdown-rendered pre code:not(.canvas-node-content *) {
+  line-height: var(--vault-code-line-height);
+  font-weight: var(--vault-code-weight);
+  padding-left: var(--vault-code-padding-x) !important;
+  padding-right: var(--vault-code-padding-x) !important;
+}
+/* In Reading view, "pre" is the actual block box (the code text sits
+   inside it) — the width needs to be set here, or the padding above
+   would push the whole block wider than the page instead of just
+   giving the text room to breathe. */
+.markdown-rendered pre:not(.canvas-node-content *) {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.HyperMD-codeblock:not(.canvas-node-content *) {
+  line-height: var(--vault-code-line-height);
+  font-weight: var(--vault-code-weight);
+  padding-left: var(--vault-code-padding-x) !important;
+  padding-right: var(--vault-code-padding-x) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Weight cannot distort a card, so it applies there too. */
+.canvas-node-content .markdown-rendered pre code,
+.canvas-node-content .HyperMD-codeblock {
+  font-weight: var(--vault-code-weight);
+}
+/* Inline code (`like this`) is bold everywhere, through its own --vault-inline-code-weight (25.1).
+
+   Reading view uses a real <code> element, which is also what sits
+   inside a <pre> for block code, so block code has to be excluded or
+   this would fight the rule above at equal strength. Live Preview has
+   no <code> element at all: inline code there is a span carrying
+   ".cm-inline-code", which is why it needs naming separately. */
+/* Deliberately NOT excluding .canvas-node-content here, unlike the
+   geometry rules above: those could distort a block inside a small card,
+   but weight can't break a layout, and inline code should look the same
+   everywhere it appears — note body, table cell, callout, canvas card.
+   That's what "always bold" has to mean to be useful.
+
+   Headings are the one exception. A heading is already 700-800 (section 8), so forcing 700 here would make
+   `code` in an h1 *lighter* than the words beside it. Left unset, it
+   inherits the heading's own weight, which is bold by definition.
+
+   !important because community plugins that re-render inline code
+   (dataview inline fields, live-highlight, etc.) inject their own
+   font-weight at equal or higher specificity. */
+.markdown-rendered :not(pre) > code:not(:is(h1, h2, h3, h4, h5, h6) *),
+.cm-s-obsidian .cm-inline-code:not(.cm-header):not(:is(.HyperMD-header, .cm-header) *) {
+  font-weight: var(--vault-inline-code-weight) !important;
+}
+
+/* While editing, a code block's background is actually drawn as three
+   separate layered pieces (top cap / middle / bottom cap) rather than
+   one solid box — without this rule, the background color wouldn't
+   reach the very first and last lines, leaving a visible seam. */
+.cm-s-obsidian div.HyperMD-codeblock-begin-bg:not(.canvas-node-content *),
+.cm-s-obsidian div.HyperMD-codeblock-end-bg:not(.canvas-node-content *),
+.cm-s-obsidian div.HyperMD-codeblock-bg:not(.canvas-node-content *) {
+  background: var(--code-background);
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+
+/* ---- 25.6 Comments in italics ---- */
+.token.comment:not(.canvas-node-content *),
+.cm-comment:not(.canvas-node-content *) {
+  font-style: italic;
+}
+
+
+/* ============================================================
+   26. FORMULAS AND IMAGES
+   In notes only: larger formulas, and images with round corners.
+   ============================================================ */
+.math:not(.canvas-node-content *) {
+  font-size: 1.21em;
+  padding: 0.1em 0.2em;
+}
+img:not(.canvas-node-content *) {
+  border-radius: 14px;
+}
+
+
+/* ============================================================
+   21. THE STYLE SETTINGS CONTROL PANEL
+   ============================================================
+
+   Everything below is a comment — the browser ignores it entirely, so
+   it costs nothing to render. The Style Settings plugin reads it once
+   at startup and builds the panel at
+   Settings -> Style Settings -> Entropic.
+
+   THE ONE RULE: the "id:" of each control is the variable name with
+   the leading "--" removed. "id: vault-accent" drives "--vault-accent".
+   Get that wrong and the control appears but does nothing.
+
+   Two kinds of entry appear below:
+   - variable-* : writes a value for one variable.
+   - class-toggle : puts a class name on the page, which the "not"
+     wrappers in sections 13/17/18/19 watch for. These are all worded
+     as "turn this feature OFF", because that way the switch being
+     absent means the feature is on — so nothing breaks if the plugin
+     is ever disabled.
+   ============================================================ */
+
+/* @settings
+
+name: Entropic
+id: entropic
+settings:
+
+  - id: entropic-h-colour
+    title: Colour
+    description: "The accent, the ink, the page and the words, for light and dark."
+    icon: palette
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-1
+    title: Main colours
+    type: heading
+    level: 2
+
+  - id: vault-accent
+    title: Accent colour
+    description: "Links, bold on canvases, quote lines, and the mark that shows where you are."
+    type: variable-color
+    format: hex
+    opacity: false
+    alt-format:
+      - id: vault-accent-rgb
+        format: rgb-values
+    default: '#ff0000'
+
+  - id: vault-teal
+    title: Ink
+    description: "Folder lines, list numbers, scrollbars, tables, selected text and the fill behind the open file."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#0a4a50'
+    default-dark: '#8fb9b8'
+
+  - id: vault-gold
+    title: Gold
+    description: "Framing only: the Properties box and canvas groups."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#d29810'
+    default-dark: '#e5b84a'
+
+  - id: vault-highlight-bg
+    title: Highlighter
+    description: "The wash behind ==marked== text. Dark mode needs a much stronger dose of the same hue to stay visible."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#a1b7002a'
+    default-dark: '#a1b70059'
+
+  - id: entropic-s-2
+    title: Page
+    type: heading
+    level: 2
+
+  - id: vault-bg
+    title: Background
+    description: "Main page background."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#fffbf3'
+    default-dark: '#021314'
+
+  - id: vault-bg-secondary
+    title: Sidebar background
+    description: "Sidebar, tab bar, dropdowns, modals and the title bar. Set equal to Background for a flat, single-surface look."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-light: '#fffdf9'
+    default-dark: '#021314'
+
+  - id: vault-paper-grain
+    title: Paper grain
+    description: "0 = none, 0.05 = barely there, 0.25 = strong."
+    type: variable-number-slider
+    default: 0.1
+    min: 0
+    max: 0.3
+    step: 0.01
+
+  - id: entropic-flat-paper
+    title: Flat paper
+    description: "Turn off the paper grain."
+    type: class-toggle
+    default: false
+
+  - id: entropic-s-3
+    title: Words
+    type: heading
+    level: 2
+
+  - id: vault-text-editor
+    title: Note text
+    description: "The text inside your notes."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426e3'
+    default-dark: '#f5f0e4ff'
+
+  - id: vault-bold-color-notes
+    title: Bold text (notes)
+    description: "Should read as more present than normal note text."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426f6'
+    default-dark: '#faf7f0f6'
+
+  - id: vault-italic-color-notes
+    title: Italic text (notes)
+    description: "Should read as quieter than normal note text."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426c4'
+    default-dark: '#faf7f0b3'
+
+  - id: vault-text-interface
+    title: Interface text
+    description: "Menus, sidebar, settings — everything that is not note content."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426'
+    default-dark: '#f0eee9ff'
+
+  - id: entropic-h-type
+    title: Text
+    description: "Sizes, weights and line spacing of notes and of the interface."
+    icon: type
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-4
+    title: Notes
+    type: heading
+    level: 2
+
+  - id: vault-editor-weight
+    title: Note text weight
+    type: variable-number-slider
+    default: 300
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-bold-modifier-notes
+    title: Bold boost (notes)
+    description: "Added on top of the note text weight to make bold text bold. With note weight at 300, a boost of 200 gives bold a weight of 500."
+    type: variable-number-slider
+    default: 200
+    min: 0
+    max: 500
+    step: 50
+
+  - id: vault-note-line-height
+    title: Space between lines
+    description: "In notes only. Canvas cards keep their own, because their size is fixed."
+    type: variable-number-slider
+    default: 1.6
+    min: 1.2
+    max: 2
+    step: 0.05
+
+  - id: vault-line-width
+    title: Line width
+    description: "How wide a page of text gets before it wraps."
+    type: variable-number-slider
+    default: 700
+    min: 400
+    max: 1400
+    step: 10
+    format: px
+
+  - id: entropic-s-5
+    title: Interface
+    type: heading
+    level: 2
+
+  - id: vault-interface-font-size
+    title: Interface text size
+    description: "Settings panes and general UI."
+    type: variable-number-slider
+    default: 13
+    min: 9
+    max: 22
+    step: 1
+    format: px
+
+  - id: vault-nav-font-size
+    title: File list text size
+    type: variable-number-slider
+    default: 13
+    min: 9
+    max: 22
+    step: 1
+    format: px
+
+  - id: vault-tab-font-size
+    title: Tab text size
+    type: variable-number-slider
+    default: 13
+    min: 9
+    max: 22
+    step: 1
+    format: px
+
+  - id: vault-interface-weight
+    title: Interface text weight
+    type: variable-number-slider
+    default: 300
+    min: 100
+    max: 900
+    step: 100
+
+  - id: entropic-h-headings-notes
+    title: Title and headings
+    description: "The note title and headings one to six, in notes."
+    icon: heading
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-6
+    title: Note title
+    type: heading
+    level: 2
+
+  - id: vault-inline-title-size
+    title: Note title size
+    description: "The big filename above the Properties panel. Obsidian's own default is about 1.875."
+    type: variable-number-slider
+    default: 2.05
+    min: 1
+    max: 5
+    step: 0.05
+    format: em
+
+  - id: vault-inline-title-weight
+    title: Note title weight
+    type: variable-number-slider
+    default: 800
+    min: 100
+    max: 900
+    step: 100
+
+  - id: entropic-s-7
+    title: Headings
+    type: heading
+    level: 2
+
+  - id: vault-h1-size-notes
+    title: Heading 1 size
+    type: variable-number-slider
+    default: 1.9
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h1-weight-notes
+
+  - id: vault-h1-weight-notes
+    title: Heading 1 weight
+    type: variable-number-slider
+    default: 800
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h2-size-notes
+    title: Heading 2 size
+    type: variable-number-slider
+    default: 1.45
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h2-weight-notes
+
+  - id: vault-h2-weight-notes
+    title: Heading 2 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h3-size-notes
+    title: Heading 3 size
+    type: variable-number-slider
+    default: 1.15
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h3-weight-notes
+
+  - id: vault-h3-weight-notes
+    title: Heading 3 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h4-size-notes
+    title: Heading 4 size
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h4-weight-notes
+
+  - id: vault-h4-weight-notes
+    title: Heading 4 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h5-size-notes
+    title: Heading 5 size
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h5-weight-notes
+
+  - id: vault-h5-weight-notes
+    title: Heading 5 weight
+    type: variable-number-slider
+    default: 600
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h6-size-notes
+    title: Heading 6 size
+    type: variable-number-slider
+    default: 0.95
+    min: 0.8
+    max: 4
+    step: 0.05
+    format: em
+    beside: vault-h6-weight-notes
+
+  - id: vault-h6-weight-notes
+    title: Heading 6 weight
+    type: variable-number-slider
+    default: 600
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-heading-color-notes
+    title: Heading colour
+    description: "One colour for all six levels, on purpose — headings should read as a size and weight hierarchy, not a rainbow. Leave as `inherit` to use the normal note text colour, or type a # code."
+    type: variable-text
+    default: inherit
+
+  - id: entropic-left-align-h2
+    title: Left-align H2 headings
+    description: "Turn off centred H2s in notes. Canvas cards keep their own alignment either way."
+    type: class-toggle
+    default: false
+
+  - id: entropic-h-canvas
+    title: Canvas
+    description: "Groups, connecting lines and the text on cards."
+    icon: layout-dashboard
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-8
+    title: Groups and lines
+    type: heading
+    level: 2
+
+  - id: vault-group-border-width
+    title: Group border thickness
+    description: "The gold frame round a canvas group. It looks equally thick at every zoom."
+    type: variable-number-slider
+    default: 3
+    min: 1
+    max: 10
+    step: 0.5
+    format: px
+
+  - id: entropic-plain-canvas-groups
+    title: Plain canvas groups
+    description: "Turn off gold framing on canvas groups that have no colour of their own."
+    type: class-toggle
+    default: false
+
+  - id: vault-canvas-edge-width
+    title: Connector line thickness
+    description: "Thickness of the arrows between cards. Scales with canvas zoom. Arrowheads are drawn by Obsidian and stay their stock size."
+    type: variable-number-slider
+    default: 4
+    min: 1
+    max: 12
+    step: 0.5
+    format: px
+
+  - id: entropic-s-9
+    title: Text on cards
+    type: heading
+    level: 2
+
+  - id: vault-bold-color-canvas
+    title: Bold text colour
+    type: variable-color
+    format: hex
+    opacity: true
+    default: '#ff0000'
+
+  - id: vault-bold-modifier-canvas
+    title: Bold boost
+    description: "Heavier than in notes on purpose — canvas bold is meant to carry from a distance."
+    type: variable-number-slider
+    default: 400
+    min: 0
+    max: 500
+    step: 50
+
+  - id: vault-italic-color-canvas
+    title: Italic text colour
+    type: variable-color
+    format: hex
+    opacity: true
+    default: '#008b8b'
+
+  - id: entropic-s-10
+    title: Headings on cards
+    type: heading
+    level: 2
+
+  - id: vault-h1-size-canvas
+    title: Heading 1 size
+    type: variable-number-slider
+    default: 3
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h1-weight-canvas
+
+  - id: vault-h1-weight-canvas
+    title: Heading 1 weight
+    type: variable-number-slider
+    default: 800
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h2-size-canvas
+    title: Heading 2 size
+    type: variable-number-slider
+    default: 2.5
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h2-weight-canvas
+
+  - id: vault-h2-weight-canvas
+    title: Heading 2 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h3-size-canvas
+    title: Heading 3 size
+    type: variable-number-slider
+    default: 2
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h3-weight-canvas
+
+  - id: vault-h3-weight-canvas
+    title: Heading 3 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h4-size-canvas
+    title: Heading 4 size
+    type: variable-number-slider
+    default: 1.5
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h4-weight-canvas
+
+  - id: vault-h4-weight-canvas
+    title: Heading 4 weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h5-size-canvas
+    title: Heading 5 size
+    type: variable-number-slider
+    default: 1.25
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h5-weight-canvas
+
+  - id: vault-h5-weight-canvas
+    title: Heading 5 weight
+    type: variable-number-slider
+    default: 600
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-h6-size-canvas
+    title: Heading 6 size
+    type: variable-number-slider
+    default: 1
+    min: 0.8
+    max: 6
+    step: 0.05
+    format: em
+    beside: vault-h6-weight-canvas
+
+  - id: vault-h6-weight-canvas
+    title: Heading 6 weight
+    type: variable-number-slider
+    default: 600
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-heading-color-canvas
+    title: Heading colour
+    description: "Leave as `inherit` to use the card's normal text colour, or type a # code."
+    type: variable-text
+    default: inherit
+
+  - id: entropic-h-callouts
+    title: Callouts
+    description: "Shape, title and fill. Each type keeps its own colour, set in Callout Manager."
+    icon: message-square-quote
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-11
+    title: Shape
+    type: heading
+    level: 2
+
+  - id: vault-callout-radius
+    title: Corner rounding
+    type: variable-number-slider
+    default: 14
+    min: 0
+    max: 40
+    step: 1
+    format: px
+
+  - id: vault-callout-title-gap
+    title: Space above title
+    type: variable-number-slider
+    default: 21
+    min: 0
+    max: 48
+    step: 1
+    format: px
+
+  - id: vault-callout-bottom
+    title: Space below text
+    description: "Notes only. Canvas cards keep their own spacing."
+    type: variable-number-slider
+    default: 18
+    min: 0
+    max: 48
+    step: 1
+    format: px
+
+  - id: vault-callout-side
+    title: Space at the sides
+    description: "Notes only. The icon, the text and highlight callouts all start on this line."
+    type: variable-number-slider
+    default: 22
+    min: 8
+    max: 48
+    step: 1
+    format: px
+
+  - id: vault-callout-title-only-gap
+    title: Bottom space when title only
+    description: "Breathing room under a callout that has a title but no body text."
+    type: variable-number-slider
+    default: 21
+    min: 0
+    max: 48
+    step: 1
+    format: px
+
+  - id: vault-callout-icon-size
+    title: Icon size
+    type: variable-number-slider
+    default: 25
+    min: 10
+    max: 48
+    step: 1
+    format: px
+
+  - id: vault-callout-icon-gap
+    title: Space after icon
+    type: variable-number-slider
+    default: 12
+    min: 0
+    max: 32
+    step: 1
+    format: px
+
+  - id: entropic-s-12
+    title: Title
+    type: heading
+    level: 2
+
+  - id: vault-callout-title-size
+    title: Title size
+    type: variable-number-slider
+    default: 1.2
+    min: 0.8
+    max: 2.5
+    step: 0.05
+    format: em
+
+  - id: vault-callout-title-weight
+    title: Title weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: entropic-original-callout-titles
+    title: Original title colours
+    description: "In light mode, titles are a step darker than the callout colour so they can be read. On: the exact colour again."
+    type: class-toggle
+    default: false
+
+  - id: entropic-s-13
+    title: In notes
+    type: heading
+    level: 2
+
+  - id: vault-callout-bg-opacity
+    title: Fill strength (notes)
+    type: variable-number-slider
+    default: 0.05
+    min: 0
+    max: 1
+    step: 0.01
+
+  - id: vault-callout-outline-width
+    title: Outline width (notes)
+    type: variable-number-slider
+    default: 1.5
+    min: 0
+    max: 5
+    step: 0.5
+    format: px
+
+  - id: vault-callout-outline-opacity
+    title: Outline strength (notes)
+    type: variable-number-slider
+    default: 0.1
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: entropic-s-14
+    title: On canvas cards
+    type: heading
+    level: 2
+
+  - id: vault-callout-bg-opacity-canvas
+    title: Callout fill strength
+    description: "0.1 is Obsidian's stock wash. Set to 0 to match the outline-only look used in notes."
+    type: variable-number-slider
+    default: 0.05
+    min: 0
+    max: 1
+    step: 0.01
+
+  - id: vault-callout-outline-width-canvas
+    title: Callout outline width
+    type: variable-number-slider
+    default: 3
+    min: 0
+    max: 5
+    step: 0.5
+    format: px
+
+  - id: vault-callout-outline-opacity-canvas
+    title: Callout outline strength
+    description: "Has no visible effect while outline width is 0."
+    type: variable-number-slider
+    default: 0.2
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: entropic-s-25
+    title: Highlights
+    type: heading
+    level: 2
+
+  - id: hl-rule-width
+    title: Line thickness
+    description: "The line on the left. Its colour shows the state: untagged, captured from a PDF, tagged, or #spaced."
+    type: variable-number-slider
+    default: 2.7
+    min: 1
+    max: 6
+    step: 0.1
+    format: px
+
+  - id: hl-pad-y
+    title: Space above and below
+    description: "Inside the card."
+    type: variable-number-slider
+    default: 15
+    min: 12
+    max: 36
+    step: 1
+    format: px
+
+  - id: hl-rhythm
+    title: Space between highlights
+    description: "In reading view only. While you edit, the blank lines you type set the space."
+    type: variable-number-slider
+    default: 5
+    min: 0
+    max: 8
+    step: 0.5
+    format: rem
+
+  - id: hl-quote-fade
+    title: Quote strength
+    description: "100 is your note text colour. Lower lets the quote stand behind your own words."
+    type: variable-number-slider
+    default: 100
+    min: 50
+    max: 100
+    step: 1
+    format: '%'
+
+  - id: hl-meta-fade
+    title: Page number strength
+    description: "100 is your note text colour."
+    type: variable-number-slider
+    default: 100
+    min: 40
+    max: 100
+    step: 1
+    format: '%'
+
+  - id: entropic-h-tags
+    title: Properties and tags
+    description: "The box at the top of a note, and tags in the text."
+    icon: tags
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-15
+    title: Properties
+    type: heading
+    level: 2
+
+  - id: entropic-plain-properties
+    title: Plain Properties box
+    description: "Turn off the gold double rim around Properties at the top of a note."
+    type: class-toggle
+    default: false
+
+  - id: vault-metadata-gap
+    title: Space below Properties panel
+    type: variable-number-slider
+    default: 28
+    min: 0
+    max: 60
+    step: 1
+    format: px
+
+  - id: entropic-s-16
+    title: Tags
+    type: heading
+    level: 2
+
+  - id: vault-tag-size
+    title: Text size
+    type: variable-number-slider
+    default: 0.88
+    min: 0.6
+    max: 1.2
+    step: 0.01
+    format: em
+
+  - id: vault-tag-weight
+    title: Text weight
+    description: "Matches note text (300) so a tag reads as an aside rather than an emphasis. Pushing this to 500 or above lands on the bold weight of note text and every tag will read as bold."
+    type: variable-number-slider
+    default: 300
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-tag-bg-opacity
+    title: Fill strength
+    type: variable-number-slider
+    default: 0.025
+    min: 0
+    max: 1
+    step: 0.01
+
+  - id: vault-tag-border-opacity
+    title: Outline strength
+    type: variable-number-slider
+    default: 0.4
+    min: 0
+    max: 1
+    step: 0.01
+
+  - id: vault-tag-border-width
+    title: Outline width
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 4
+    step: 0.5
+    format: px
+
+  - id: vault-tag-radius
+    title: Corner rounding
+    description: "Anything past half the pill's height reads as a full pill. Drop to around 4 for a rounded box."
+    type: variable-number-slider
+    default: 1000
+    min: 0
+    max: 1000
+    step: 1
+    format: px
+
+  - id: vault-tag-pad-x
+    title: Side padding
+    type: variable-number-slider
+    default: 0.75
+    min: 0
+    max: 1.5
+    step: 0.02
+    format: em
+
+  - id: vault-tag-pad-y
+    title: Vertical padding
+    type: variable-number-slider
+    default: 0.25
+    min: 0
+    max: 1
+    step: 0.02
+    format: em
+
+  - id: entropic-h-quotes
+    title: Lists and quotes
+    description: "List numbers, indent lines and blockquotes."
+    icon: list
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-17
+    title: Lists
+    type: heading
+    level: 2
+
+  - id: vault-list-marker-strength
+    title: List number/bullet strength
+    description: "How much ink list numbers and bullets get. 100% is full ink, lower is quieter."
+    type: variable-number-slider
+    default: 70
+    min: 0
+    max: 100
+    step: 5
+    format: '%'
+
+  - id: vault-indent-guide-width
+    title: Line width (notes)
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 5
+    step: 1
+    format: px
+
+  - id: vault-indent-guide-opacity
+    title: Visibility (notes)
+    type: variable-number-slider
+    default: 0.25
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: vault-indent-guide-opacity-active
+    title: Visibility, current line (notes)
+    type: variable-number-slider
+    default: 0.75
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: entropic-s-18
+    title: Blockquotes
+    type: heading
+    level: 2
+
+  - id: vault-blockquote-thickness
+    title: Left line thickness
+    type: variable-number-slider
+    default: 2.1
+    min: 0
+    max: 8
+    step: 0.1
+    format: px
+
+  - id: vault-blockquote-indent
+    title: Extra indent
+    description: "On top of Obsidian's own built-in indent of roughly 12px."
+    type: variable-number-slider
+    default: 20
+    min: 0
+    max: 60
+    step: 1
+    format: px
+
+  - id: vault-blockquote-font-size
+    title: Text size
+    description: "Multiple of the surrounding note text. 1 matches it exactly."
+    type: variable-number-slider
+    default: 0.95
+    min: 0.6
+    max: 1.4
+    step: 0.05
+    format: em
+
+  - id: entropic-plain-blockquotes
+    title: Plain blockquotes
+    description: "Turn off the italic slant, the extra indent and the size reduction on `>` quotes. Callouts are unaffected either way."
+    type: class-toggle
+    default: false
+
+  - id: entropic-h-tables
+    title: Tables
+    description: "Lines, header, stripes and cell spacing."
+    icon: table
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: vault-table-border-opacity
+    title: Border strength
+    description: "Table border, header rule, and cell dividers — a neutral ink tint made see-through (not the accent colour, on purpose: tables aren't clickable)."
+    type: variable-number-slider
+    default: 0.35
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: vault-table-header-bg-opacity
+    title: Header fill strength
+    description: "Background wash behind the header row."
+    type: variable-number-slider
+    default: 0.12
+    min: 0
+    max: 1
+    step: 0.01
+
+  - id: vault-table-header-weight
+    title: Header text weight
+    type: variable-number-slider
+    default: 700
+    min: 100
+    max: 900
+    step: 100
+
+  - id: vault-table-row-alt-opacity
+    title: Zebra row strength
+    description: "Background wash on every other row. Set to 0 to turn off striping."
+    type: variable-number-slider
+    default: 0.035
+    min: 0
+    max: 0.3
+    step: 0.005
+
+  - id: vault-table-row-hover-opacity
+    title: Row hover strength
+    type: variable-number-slider
+    default: 0.07
+    min: 0
+    max: 0.3
+    step: 0.01
+
+  - id: vault-table-cell-padding-block
+    title: Cell padding (top/bottom)
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 24
+    step: 1
+    format: px
+
+  - id: vault-table-cell-padding-inline
+    title: Cell padding (left/right)
+    type: variable-number-slider
+    default: 14
+    min: 0
+    max: 32
+    step: 1
+    format: px
+
+  - id: entropic-h-links
+    title: Links
+    description: "Link colours in notes and on canvas cards. Any CSS colour works here."
+    icon: link
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-19
+    title: In notes
+    type: heading
+    level: 2
+
+  - id: vault-link-color-notes
+    title: Link colour (notes)
+    type: variable-text
+    default: var(--vault-accent)
+
+  - id: vault-link-color-hover-notes
+    title: Link colour on hover (notes)
+    type: variable-text
+    default: color-mix(in srgb, var(--vault-accent) 70%, black)
+
+  - id: vault-link-color-invalid-notes
+    title: Broken link colour (notes)
+    type: variable-text
+    default: inherit
+
+  - id: entropic-s-20
+    title: On canvas cards
+    type: heading
+    level: 2
+
+  - id: vault-link-color-canvas
+    title: Link colour
+    type: variable-text
+    default: var(--vault-accent)
+
+  - id: vault-link-color-hover-canvas
+    title: Link colour on hover
+    type: variable-text
+    default: color-mix(in srgb, var(--vault-accent) 70%, black)
+
+  - id: vault-link-color-invalid-canvas
+    title: Broken link colour
+    type: variable-text
+    default: inherit
+
+  - id: entropic-h-layout
+    title: Window
+    description: "Tabs, icons, folder tree, status bar and scrollbars."
+    icon: app-window
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: entropic-s-21
+    title: Tabs
+    type: heading
+    level: 2
+
+  - id: vault-header-height
+    title: Tab bar height
+    type: variable-number-slider
+    default: 46
+    min: 24
+    max: 80
+    step: 1
+    format: px
+
+  - id: entropic-pill-tabs
+    title: Pill tabs
+    description: "Restore Obsidian's default rounded tab look instead of the flat underlined tabs."
+    type: class-toggle
+    default: false
+
+  - id: vault-tab-radius
+    title: Tab corner rounding
+    description: "Only visible with pill tabs switched on, further down."
+    type: variable-number-slider
+    default: 10
+    min: 0
+    max: 24
+    step: 1
+    format: px
+
+  - id: entropic-s-22
+    title: Icons
+    type: heading
+    level: 2
+
+  - id: vault-icon-colour
+    title: Icon colour
+    description: "Every interface icon. Callout icons and active (red) icons are not affected."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426'
+    default-dark: '#b19595'
+
+  - id: vault-icon-size
+    title: Icon size
+    type: variable-number-slider
+    default: 18
+    min: 10
+    max: 32
+    step: 1
+    format: px
+
+  - id: vault-icon-rest-opacity
+    title: Icon strength at rest
+    description: "Icons until you point at them. 1 = full strength. Nothing is ever hidden."
+    type: variable-number-slider
+    default: 0.81
+    min: 0.3
+    max: 1
+    step: 0.05
+
+  - id: vault-active-icon-opacity
+    title: Active icon background
+    description: "The soft red behind a switched-on icon (ribbon, sidebar tabs, toolbars). 0 = none."
+    type: variable-number-slider
+    default: 0.05
+    min: 0
+    max: 0.3
+    step: 0.01
+
+  - id: entropic-s-23
+    title: Folder tree
+    type: heading
+    level: 2
+
+  - id: vault-nav-indent-guide-width
+    title: Line width (folder tree)
+    type: variable-number-slider
+    default: 1
+    min: 0
+    max: 5
+    step: 1
+    format: px
+
+  - id: vault-nav-indent-guide-opacity
+    title: Visibility (folder tree)
+    type: variable-number-slider
+    default: 0.25
+    min: 0
+    max: 1
+    step: 0.05
+
+  - id: entropic-s-24
+    title: Edges
+    type: heading
+    level: 2
+
+  - id: entropic-docked-status-bar
+    title: Docked status bar
+    description: "Make the status bar a full-width strip along the bottom of the window, instead of Obsidian's small floating bar in the corner."
+    type: class-toggle
+    default: false
+
+  - id: entropic-always-show-scrollbars
+    title: Always show scrollbars
+    description: "Turn off the fade-in-on-hover scrollbars and use Obsidian's own."
+    type: class-toggle
+    default: false
+
+  - id: entropic-h-lines
+    title: Lines and glow
+    description: "Dividers between panels, outlines round menus and fields, the soft glow."
+    icon: frame
+    type: heading
+    level: 1
+    collapsed: true
+
+  - id: vault-border-colour
+    title: Border colour
+    description: "Every line in the interface: panel dividers, outlines and the glow. The strengths below set how much of it shows."
+    type: variable-themed-color
+    format: hex
+    opacity: true
+    default-light: '#042426'
+    default-dark: '#ff0000'
+
+  - id: vault-divider-strength
+    title: Panel divider strength
+    description: "0 = invisible, 100 = the full border colour."
+    type: variable-number-slider
+    default: 15
+    min: 0
+    max: 100
+    step: 5
+    format: '%'
+
+  - id: vault-line-opacity
+    title: Outline strength
+    description: "The faint outline around menus, buttons, cards, fields and chat bubbles. 0.13 was the old strength."
+    type: variable-number-slider
+    default: 0.15
+    min: 0
+    max: 0.5
+    step: 0.01
+
+  - id: vault-line-strong-opacity
+    title: Outline strength on hover
+    type: variable-number-slider
+    default: 0.25
+    min: 0
+    max: 0.8
+    step: 0.01
+
+  - id: vault-outline-width
+    title: Outline thickness
+    description: "0.5 is a hairline on a Retina screen. 1 is Obsidian's usual."
+    type: variable-number-slider
+    default: 1.5
+    min: 0.5
+    max: 2
+    step: 0.5
+    format: px
+
+  - id: vault-glow-opacity
+    title: Glow strength
+    description: "The soft halo around menus, dialogs, the command palette and the chat box. 0 = none."
+    type: variable-number-slider
+    default: 0.1
+    min: 0
+    max: 0.5
+    step: 0.01
+
+  - id: entropic-no-glow
+    title: No glow
+    description: "Floating panels get Obsidian's plain shadow instead of the teal glow."
+    type: class-toggle
+    default: false
+
+*/
