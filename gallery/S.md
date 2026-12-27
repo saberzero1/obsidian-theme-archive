@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/sea-glass"><img src="../themes/sea-glass/screenshot.png" alt="Sea Glass" width="100%" loading="lazy"></a><br><a href="../themes/sea-glass"><b>Sea Glass</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/sea-salt-atlas"><img src="../themes/sea-salt-atlas/screenshot.webp" alt="Sea Salt Atlas" width="100%" loading="lazy"></a><br><a href="../themes/sea-salt-atlas"><b>Sea Salt Atlas</b></a></td>
+<td width="33%" valign="top"><a href="../themes/sea-salt-atlas"><img src="../themes/sea-salt-atlas/screenshot.png" alt="Sea Salt Atlas" width="100%" loading="lazy"></a><br><a href="../themes/sea-salt-atlas"><b>Sea Salt Atlas</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sea-slug"><img src="../themes/sea-slug/screenshot.jpg" alt="Sea Slug" width="100%" loading="lazy"></a><br><a href="../themes/sea-slug"><b>Sea Slug</b></a></td>
 </tr>
 <tr>

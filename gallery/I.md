@@ -39,7 +39,7 @@
 <td width="33%" valign="top"><a href="../themes/iridium"><img src="../themes/iridium/screenshot.png" alt="Iridium" width="100%" loading="lazy"></a><br><a href="../themes/iridium"><b>Iridium</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/iris-nocturne"><img src="../themes/iris-nocturne/screenshot.webp" alt="Iris Nocturne" width="100%" loading="lazy"></a><br><a href="../themes/iris-nocturne"><b>Iris Nocturne</b></a></td>
+<td width="33%" valign="top"><a href="../themes/iris-nocturne"><img src="../themes/iris-nocturne/screenshot.png" alt="Iris Nocturne" width="100%" loading="lazy"></a><br><a href="../themes/iris-nocturne"><b>Iris Nocturne</b></a></td>
 <td width="33%" valign="top"><a href="../themes/isinglass"><img src="../themes/isinglass/screenshot.png" alt="Isinglass" width="100%" loading="lazy"></a><br><a href="../themes/isinglass"><b>Isinglass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/islands"><img src="../themes/islands/screenshot.png" alt="Islands" width="100%" loading="lazy"></a><br><a href="../themes/islands"><b>Islands</b></a></td>
 </tr>

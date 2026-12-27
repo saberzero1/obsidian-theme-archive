@@ -85,7 +85,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/amber-cathode"><img src="../themes/amber-cathode/screenshot.png" alt="Amber Cathode" width="100%" loading="lazy"></a><br><a href="../themes/amber-cathode"><b>Amber Cathode</b></a></td>
-<td width="33%" valign="top"><a href="../themes/amber-folio"><img src="../themes/amber-folio/screenshot.webp" alt="Amber Folio" width="100%" loading="lazy"></a><br><a href="../themes/amber-folio"><b>Amber Folio</b></a></td>
+<td width="33%" valign="top"><a href="../themes/amber-folio"><img src="../themes/amber-folio/screenshot.png" alt="Amber Folio" width="100%" loading="lazy"></a><br><a href="../themes/amber-folio"><b>Amber Folio</b></a></td>
 <td width="33%" valign="top"><a href="../themes/amber-glass-phosphor"><img src="../themes/amber-glass-phosphor/screenshot.png" alt="Amber Glass Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/amber-glass-phosphor"><b>Amber Glass Phosphor</b></a></td>
 </tr>
 <tr>
