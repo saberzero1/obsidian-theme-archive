@@ -7,7 +7,7 @@
 | [1-bit](themes/1-bit) | [chandlertee/obsidian-theme-1bit](https://github.com/chandlertee/obsidian-theme-1bit) | 1 | 1.0.0 | listed | [view](themes/1-bit/screenshot.png) |
 | [734](themes/734) | [734theme/734obsidian](https://github.com/734theme/734obsidian) | 2 | 1.1.0 | listed | [view](themes/734/screenshot.png) |
 | [80s Neon](themes/80s-neon) | [deathau/80s-Neon-for-Obsidian.md](https://github.com/deathau/80s-Neon-for-Obsidian.md) | 12 | 1.0.0 | delisted | [view](themes/80s-neon/screenshot.jpg) |
-| [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed | [view](themes/aaaa/screenshot.png) |
+| [AAAA](themes/aaaa) | [austinsuun/obsidian-AAAA](https://github.com/austinsuun/obsidian-AAAA) | 1 | 1.0.0 | listed, repo gone | [view](themes/aaaa/screenshot.png) |
 | [Abate](themes/abate) | [kai-h1/Abate-theme](https://github.com/kai-h1/Abate-theme) | 2 | 1.0.1 | delisted | [view](themes/abate/screenshot.png) |
 | [Abecedarium](themes/abecedarium) | [zalenza/Abecedarium-theme](https://github.com/zalenza/Abecedarium-theme) | 22 | 1.0.22 | listed | [view](themes/abecedarium/screenshot.png) |
 | [AbsoluteGruv](themes/absolutegruv) | [kkyrusobad/AbsoluteGruv](https://github.com/kkyrusobad/AbsoluteGruv) | 8 | 2.0.3 | listed | [view](themes/absolutegruv/screenshot.png) |
@@ -120,7 +120,7 @@
 | [Ayu Palette](themes/ayu-palette) | [iodic/obsidian-ayu-theme](https://github.com/iodic/obsidian-ayu-theme) | 1 | 1.0.0 | delisted | [view](themes/ayu-palette/screenshot.png) |
 | [Ayu Simple](themes/ayu-simple) | [lobrenov/obsidian-theme-ayu](https://github.com/lobrenov/obsidian-theme-ayu) | 1 | 1.0.0 | listed | [view](themes/ayu-simple/screenshot.png) |
 | [Azeroth](themes/azeroth) | [shaktoth/WoW-Warcraft-UI-Obsidian-Theme](https://github.com/shaktoth/WoW-Warcraft-UI-Obsidian-Theme) | 3 | 1.0.2 | listed | [view](themes/azeroth/screenshot.png) |
-| [Azul Profundo](themes/azul-profundo) | [caetanofacco/azul-profundo-obsidian](https://github.com/caetanofacco/azul-profundo-obsidian) | 1 | 1.0.0 | listed | [view](themes/azul-profundo/screenshot.webp) |
+| [Azul Profundo](themes/azul-profundo) | [caetanofacco/azul-profundo-obsidian](https://github.com/caetanofacco/azul-profundo-obsidian) | 1 | 1.0.0 | listed | [view](themes/azul-profundo/screenshot.png) |
 | [Azulejo Brutalism](themes/azulejo-brutalism) | [verticalheretic/azulejo-brutalism-obsidian](https://github.com/verticalheretic/azulejo-brutalism-obsidian) | 2 | 1.0.1 | listed | [view](themes/azulejo-brutalism/screenshot.png) |
 | [Azure](themes/azure) | [annagracedev/obsidian-azure](https://github.com/annagracedev/obsidian-azure) | 3 | 1.1.0 | delisted | [view](themes/azure/screenshot.png) |
 | [Bamboo China](themes/bamboo-china) | [miaoziguan/obsidian-bamboo-china](https://github.com/miaoziguan/obsidian-bamboo-china) | 63 | 3.2.73 | listed | [view](themes/bamboo-china/screenshot.png) |
@@ -1090,7 +1090,7 @@
 | [Porcelain](themes/porcelain) | [shayher5525/obsidian-porcelain](https://github.com/shayher5525/obsidian-porcelain) | 12 | 0.3.7 | listed | [view](themes/porcelain/screenshot.png) |
 | [Powered by Lancer](themes/powered-by-lancer) | [sourtarte/Powered-By-Lancer](https://github.com/sourtarte/Powered-By-Lancer) | 3 | 1.1.0 | delisted | [view](themes/powered-by-lancer/screenshot.png) |
 | [Powered by Lancer - Retouched](themes/powered-by-lancer-retouched) | [cloopy/Powered-by-Lancer---Retouched](https://github.com/cloopy/Powered-by-Lancer---Retouched) | 1 | 1.0.1 | listed | [view](themes/powered-by-lancer-retouched/screenshot.jpg) |
-| [Practical PKM](themes/practical-pkm) | [bobbleheadjoe/practical-pkm-theme](https://github.com/bobbleheadjoe/practical-pkm-theme) | 2 | 1.0.1 | listed | [view](themes/practical-pkm/screenshot.webp) |
+| [Practical PKM](themes/practical-pkm) | [bobbleheadjoe/practical-pkm-theme](https://github.com/bobbleheadjoe/practical-pkm-theme) | 2 | 1.0.1 | listed | [view](themes/practical-pkm/screenshot.png) |
 | [Praxis](themes/praxis) | [voi-tech/obsidian-praxis](https://github.com/voi-tech/obsidian-praxis) | 12 | 26.6.111 | delisted | [view](themes/praxis/screenshot.png) |
 | [Precision](themes/precision) | [bilibilijojo/precision-obsidian](https://github.com/bilibilijojo/precision-obsidian) | 2 | 1.0.0 | listed | [view](themes/precision/screenshot.png) |
 | [Primary](themes/primary) | [primary-theme/obsidian](https://github.com/primary-theme/obsidian) | 49 | 2.10.0 | delisted | [view](themes/primary/screenshot.png) |

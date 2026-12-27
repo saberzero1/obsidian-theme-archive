@@ -110,7 +110,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/powered-by-lancer-retouched"><img src="../themes/powered-by-lancer-retouched/screenshot.jpg" alt="Powered by Lancer - Retouched" width="100%" loading="lazy"></a><br><a href="../themes/powered-by-lancer-retouched"><b>Powered by Lancer - Retouched</b></a></td>
-<td width="33%" valign="top"><a href="../themes/practical-pkm"><img src="../themes/practical-pkm/screenshot.webp" alt="Practical PKM" width="100%" loading="lazy"></a><br><a href="../themes/practical-pkm"><b>Practical PKM</b></a></td>
+<td width="33%" valign="top"><a href="../themes/practical-pkm"><img src="../themes/practical-pkm/screenshot.png" alt="Practical PKM" width="100%" loading="lazy"></a><br><a href="../themes/practical-pkm"><b>Practical PKM</b></a></td>
 <td width="33%" valign="top"><a href="../themes/praxis"><img src="../themes/praxis/screenshot.png" alt="Praxis" width="100%" loading="lazy"></a><br><a href="../themes/praxis"><b>Praxis</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
