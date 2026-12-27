@@ -171,21 +171,24 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/autotape"><img src="../themes/autotape/screenshot.png" alt="Autotape" width="100%" loading="lazy"></a><br><a href="../themes/autotape"><b>Autotape</b></a></td>
 <td width="33%" valign="top"><a href="../themes/avatar"><img src="../themes/avatar/screenshot.png" alt="Avatar" width="100%" loading="lazy"></a><br><a href="../themes/avatar"><b>Avatar</b></a></td>
-<td width="33%" valign="top"><a href="../themes/awareai"><img src="../themes/awareai/screenshot.png" alt="AwareAI" width="100%" loading="lazy"></a><br><a href="../themes/awareai"><b>AwareAI</b></a></td>
+<td width="33%" valign="top"><a href="../themes/avocado"><img src="../themes/avocado/screenshot.webp" alt="Avocado" width="100%" loading="lazy"></a><br><a href="../themes/avocado"><b>Avocado</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/awareai"><img src="../themes/awareai/screenshot.png" alt="AwareAI" width="100%" loading="lazy"></a><br><a href="../themes/awareai"><b>AwareAI</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu"><img src="../themes/ayu/screenshot.png" alt="Ayu" width="100%" loading="lazy"></a><br><a href="../themes/ayu"><b>Ayu</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu-dark"><img src="../themes/ayu-dark/screenshot.png" alt="Ayu Dark" width="100%" loading="lazy"></a><br><a href="../themes/ayu-dark"><b>Ayu Dark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/ayu-light-mirage"><img src="../themes/ayu-light-mirage/screenshot.png" alt="Ayu Light &amp; Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-light-mirage"><b>Ayu Light &amp; Mirage</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ayu-light-mirage"><img src="../themes/ayu-light-mirage/screenshot.png" alt="Ayu Light &amp; Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-light-mirage"><b>Ayu Light &amp; Mirage</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/ayu-mirage"><img src="../themes/ayu-mirage/screenshot.png" alt="Ayu Mirage" width="100%" loading="lazy"></a><br><a href="../themes/ayu-mirage"><b>Ayu Mirage</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ayu-palette"><img src="../themes/ayu-palette/screenshot.png" alt="Ayu Palette" width="100%" loading="lazy"></a><br><a href="../themes/ayu-palette"><b>Ayu Palette</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/ayu-simple"><img src="../themes/ayu-simple/screenshot.png" alt="Ayu Simple" width="100%" loading="lazy"></a><br><a href="../themes/ayu-simple"><b>Ayu Simple</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/ayu-simple"><img src="../themes/ayu-simple/screenshot.png" alt="Ayu Simple" width="100%" loading="lazy"></a><br><a href="../themes/ayu-simple"><b>Ayu Simple</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azeroth"><img src="../themes/azeroth/screenshot.png" alt="Azeroth" width="100%" loading="lazy"></a><br><a href="../themes/azeroth"><b>Azeroth</b></a></td>
 <td width="33%" valign="top"><a href="../themes/azulejo-brutalism"><img src="../themes/azulejo-brutalism/screenshot.png" alt="Azulejo Brutalism" width="100%" loading="lazy"></a><br><a href="../themes/azulejo-brutalism"><b>Azulejo Brutalism</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/azure"><img src="../themes/azure/screenshot.png" alt="Azure" width="100%" loading="lazy"></a><br><a href="../themes/azure"><b>Azure</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 </table>
