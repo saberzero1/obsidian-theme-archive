@@ -61,7 +61,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/night-ridge"><img src="../themes/night-ridge/screenshot.png" alt="Night Ridge" width="100%" loading="lazy"></a><br><a href="../themes/night-ridge"><b>Night Ridge</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night404"><img src="../themes/night404/screenshot.png" alt="Night404" width="100%" loading="lazy"></a><br><a href="../themes/night404"><b>Night404</b></a></td>
-<td width="33%" valign="top"><a href="../themes/nightcap"><img src="../themes/nightcap/screenshot.webp" alt="Nightcap" width="100%" loading="lazy"></a><br><a href="../themes/nightcap"><b>Nightcap</b></a></td>
+<td width="33%" valign="top"><a href="../themes/nightcap"><img src="../themes/nightcap/screenshot.png" alt="Nightcap" width="100%" loading="lazy"></a><br><a href="../themes/nightcap"><b>Nightcap</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/nightcity"><img src="../themes/nightcity/screenshot.png" alt="NightCity" width="100%" loading="lazy"></a><br><a href="../themes/nightcity"><b>NightCity</b></a> <sub>(no longer listed)</sub></td>
