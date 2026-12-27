@@ -24,7 +24,7 @@
 <td width="33%" valign="top"><a href="../themes/marathon"><img src="../themes/marathon/screenshot.png" alt="Marathon" width="100%" loading="lazy"></a><br><a href="../themes/marathon"><b>Marathon</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/marathon-os"><img src="../themes/marathon-os/screenshot.webp" alt="Marathon OS" width="100%" loading="lazy"></a><br><a href="../themes/marathon-os"><b>Marathon OS</b></a></td>
+<td width="33%" valign="top"><a href="../themes/marathon-os"><img src="../themes/marathon-os/screenshot.png" alt="Marathon OS" width="100%" loading="lazy"></a><br><a href="../themes/marathon-os"><b>Marathon OS</b></a></td>
 <td width="33%" valign="top"><a href="../themes/march"><img src="../themes/march/screenshot.png" alt="March" width="100%" loading="lazy"></a><br><a href="../themes/march"><b>March</b></a></td>
 <td width="33%" valign="top"><a href="../themes/margin"><img src="../themes/margin/screenshot.png" alt="Margin" width="100%" loading="lazy"></a><br><a href="../themes/margin"><b>Margin</b></a></td>
 </tr>
