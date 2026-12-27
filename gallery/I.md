@@ -39,11 +39,12 @@
 <td width="33%" valign="top"><a href="../themes/iridium"><img src="../themes/iridium/screenshot.png" alt="Iridium" width="100%" loading="lazy"></a><br><a href="../themes/iridium"><b>Iridium</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/iris-nocturne"><img src="../themes/iris-nocturne/screenshot.webp" alt="Iris Nocturne" width="100%" loading="lazy"></a><br><a href="../themes/iris-nocturne"><b>Iris Nocturne</b></a></td>
 <td width="33%" valign="top"><a href="../themes/isinglass"><img src="../themes/isinglass/screenshot.png" alt="Isinglass" width="100%" loading="lazy"></a><br><a href="../themes/isinglass"><b>Isinglass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/islands"><img src="../themes/islands/screenshot.png" alt="Islands" width="100%" loading="lazy"></a><br><a href="../themes/islands"><b>Islands</b></a></td>
-<td width="33%" valign="top"><a href="../themes/istari"><img src="../themes/istari/screenshot.png" alt="Istari" width="100%" loading="lazy"></a><br><a href="../themes/istari"><b>Istari</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/istari"><img src="../themes/istari/screenshot.png" alt="Istari" width="100%" loading="lazy"></a><br><a href="../themes/istari"><b>Istari</b></a></td>
 <td width="33%" valign="top"><a href="../themes/its-theme"><img src="../themes/its-theme/screenshot.png" alt="ITS Theme" width="100%" loading="lazy"></a><br><a href="../themes/its-theme"><b>ITS Theme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ivory-garden"><img src="../themes/ivory-garden/screenshot.png" alt="Ivory Garden" width="100%" loading="lazy"></a><br><a href="../themes/ivory-garden"><b>Ivory Garden</b></a></td>
 </tr>
