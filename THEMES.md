@@ -1371,7 +1371,7 @@
 | [Ultra Lobster](themes/ultra-lobster) | [ble-ss/Ultra-Lobster](https://github.com/ble-ss/Ultra-Lobster) | 27 | 3.1.5 | listed | [view](themes/ultra-lobster/screenshot.png) |
 | [Ultra Minimal](themes/ultra-minimal) | [tcrouzet/obsidian-ultra-minimal](https://github.com/tcrouzet/obsidian-ultra-minimal) | 38 | 0.0.38 | listed | [view](themes/ultra-minimal/screenshot.png) |
 | [Umbra](themes/umbra) | [kebl3541/Obsidian-Umbra](https://github.com/kebl3541/Obsidian-Umbra) | 7 | 1.1.5 | listed | [view](themes/umbra/screenshot.png) |
-| [Umbria](themes/umbria) | [cmdhertel/obsidian-umbria](https://github.com/cmdhertel/obsidian-umbria) | 4 | 1.2.0 | listed, repo gone | [view](themes/umbria/screenshot.png) |
+| [Umbria](themes/umbria) | [cmdhertel/obsidian-umbria](https://github.com/cmdhertel/obsidian-umbria) | 4 | 1.2.0 | listed | [view](themes/umbria/screenshot.png) |
 | [Undefined](themes/undefined) | [evan-guyot/obsidian-undefined](https://github.com/evan-guyot/obsidian-undefined) | 6 | 1.0.5 | listed | [view](themes/undefined/screenshot.png) |
 | [Underwater](themes/underwater) | [seniblue/Underwater](https://github.com/seniblue/Underwater) | 89 | 1.6.70 | listed | [view](themes/underwater/screenshot.png) |
 | [Universitario](themes/universitario) | [wulflo/obsidian-3Sumaq](https://github.com/wulflo/obsidian-3Sumaq) | 11 | 2.1.31 | listed | [view](themes/universitario/screenshot.png) |
