@@ -110,7 +110,7 @@
 | [Aurora-Twilight](themes/aurora-twilight) | [quinta0/Aurora-Twilight](https://github.com/quinta0/Aurora-Twilight) | 1 | 1.0.0 | listed | [view](themes/aurora-twilight/screenshot.png) |
 | [Autotape](themes/autotape) | [1612elphi/autotape-theme](https://github.com/1612elphi/autotape-theme) | 1 | 1.0 | listed | [view](themes/autotape/screenshot.png) |
 | [Avatar](themes/avatar) | [cxj05h/obsidian-avatar](https://github.com/cxj05h/obsidian-avatar) | 2 | 1.1.0 | listed | [view](themes/avatar/screenshot.png) |
-| [Avocado](themes/avocado) | [pietrzak-piotr/Obsidian-Avocado](https://github.com/pietrzak-piotr/Obsidian-Avocado) | 2 | 1.0.1 | listed | [view](themes/avocado/screenshot.webp) |
+| [Avocado](themes/avocado) | [pietrzak-piotr/Obsidian-Avocado](https://github.com/pietrzak-piotr/Obsidian-Avocado) | 2 | 1.0.1 | listed | [view](themes/avocado/screenshot.png) |
 | [AwareAI](themes/awareai) | [johncattrall/obsidian-awareai-theme](https://github.com/johncattrall/obsidian-awareai-theme) | 4 | 1.0.3 | listed | [view](themes/awareai/screenshot.png) |
 | [Ayu](themes/ayu) | [bcdavasconcelos/Obsidian-Ayu](https://github.com/bcdavasconcelos/Obsidian-Ayu) | 2 | legacy-20220213 | listed | [view](themes/ayu/screenshot.png) |
 | [Ayu Dark](themes/ayu-dark) | [adnan-malik-26/obsidian-ayu-dark](https://github.com/adnan-malik-26/obsidian-ayu-dark) | 1 | 0.1.0 | listed | [view](themes/ayu-dark/screenshot.png) |
@@ -936,7 +936,7 @@
 | [Nota Limonada Light](themes/nota-limonada-light) | [crishood/nota-limonada-light](https://github.com/crishood/nota-limonada-light) | 5 | 3.0.1 | listed | [view](themes/nota-limonada-light/screenshot.png) |
 | [Notation](themes/notation) | [deathau/Notation-for-Obsidian](https://github.com/deathau/Notation-for-Obsidian) | 15 | 0.0.0 | listed | [view](themes/notation/screenshot.jpg) |
 | [Notation 2](themes/notation-2) | [bluemoondragon07/obsidian-notation-2](https://github.com/bluemoondragon07/obsidian-notation-2) | 8 | 0.0.16 | listed | [view](themes/notation-2/screenshot.png) |
-| [Notebox](themes/notebox) | [ryder-computer/obsidian-notebox](https://github.com/ryder-computer/obsidian-notebox) | 3 | 1.2.0 | listed | [view](themes/notebox/screenshot.webp) |
+| [Notebox](themes/notebox) | [ryder-computer/obsidian-notebox](https://github.com/ryder-computer/obsidian-notebox) | 3 | 1.2.0 | listed | [view](themes/notebox/screenshot.png) |
 | [Notes Inspired](themes/notes-inspired) | [junaidanjum/obsidian-notes-inspired](https://github.com/junaidanjum/obsidian-notes-inspired) | 2 | 1.1.0 | listed | [view](themes/notes-inspired/screenshot.png) |
 | [Nothing](themes/nothing) | [dashedman/obsidian-nothing-theme](https://github.com/dashedman/obsidian-nothing-theme) | 1 | 1.0.0 | listed | [view](themes/nothing/screenshot.png) |
 | [Notion Style](themes/notion-style) | [chonnz/obsidian-notion-style](https://github.com/chonnz/obsidian-notion-style) | 1 | 1.1.0 | listed | [view](themes/notion-style/screenshot.png) |
@@ -1037,7 +1037,7 @@
 | [Paperglow](themes/paperglow) | [cloudy-liu/Paperglow-Theme](https://github.com/cloudy-liu/Paperglow-Theme) | 5 | 0.3.2 | listed | [view](themes/paperglow/screenshot.png) |
 | [PaperK](themes/paperk) | [miqueiasklippel/obsidian-theme-paperk](https://github.com/miqueiasklippel/obsidian-theme-paperk) | 1 | 1.0.0 | listed | [view](themes/paperk/screenshot.png) |
 | [Paperline](themes/paperline) | [candrapradipa/obsidian-paperline](https://github.com/candrapradipa/obsidian-paperline) | 1 | 1.0.0 | listed | [view](themes/paperline/screenshot.png) |
-| [Paperlive](themes/paperlive) | [hazenix/obsidian-paperlive-theme](https://github.com/hazenix/obsidian-paperlive-theme) | 8 | 0.1.7 | delisted | [view](themes/paperlive/screenshot.png) |
+| [Paperlive](themes/paperlive) | [hazenix/obsidian-paperlive-theme](https://github.com/hazenix/obsidian-paperlive-theme) | 8 | 0.1.7 | listed | [view](themes/paperlive/screenshot.png) |
 | [Papyrus Nox](themes/papyrus-nox) | [bkindler/papyrus-nox](https://github.com/bkindler/papyrus-nox) | 1 | 1.0.0 | listed | [view](themes/papyrus-nox/screenshot.png) |
 | [parfait](themes/parfait) | [incantatem2/Obsidian-parfait](https://github.com/incantatem2/Obsidian-parfait) | 2 | 1.0.1 | removed, repo gone |  |
 | [Pastel](themes/pastel) | [priyanshurnjn/Obsidian-Pastel](https://github.com/priyanshurnjn/Obsidian-Pastel) | 0 | — | unlisted, repo gone |  |
@@ -1167,7 +1167,7 @@
 | [Rubber Hose](themes/rubber-hose) | [zebbkira/rubber-hose-theme](https://github.com/zebbkira/rubber-hose-theme) | 4 | 1.0.3 | listed | [view](themes/rubber-hose/screenshot.png) |
 | [Ruby](themes/ruby) | [gracejoseph1236/obsidian-ruby](https://github.com/gracejoseph1236/obsidian-ruby) | 1 | legacy-20211027 | listed | [view](themes/ruby/screenshot.png) |
 | [Ruined Library](themes/ruined-library) | [zombieace/Obsidian-Library-of-Ruina-Theme](https://github.com/zombieace/Obsidian-Library-of-Ruina-Theme) | 1 | 1.0.0 | listed | [view](themes/ruined-library/screenshot.png) |
-| [Sablecourt](themes/sablecourt) | [priceds/obsidian-sablecourt](https://github.com/priceds/obsidian-sablecourt) | 2 | 1.0.1 | listed | [view](themes/sablecourt/screenshot.webp) |
+| [Sablecourt](themes/sablecourt) | [priceds/obsidian-sablecourt](https://github.com/priceds/obsidian-sablecourt) | 2 | 1.0.1 | listed | [view](themes/sablecourt/screenshot.png) |
 | [Sacred Geometry Systems](themes/sacred-geometry-systems) | [livastar/sacred-geometry-obsidian-theme](https://github.com/livastar/sacred-geometry-obsidian-theme) | 5 | 0.4.1 | listed | [view](themes/sacred-geometry-systems/screenshot.png) |
 | [Sad Machine Druid](themes/sad-machine-druid) | [halftroll0/Sad-Machine-Druid](https://github.com/halftroll0/Sad-Machine-Druid) | 2 | 1.0 | listed | [view](themes/sad-machine-druid/screenshot.jpg) |
 | [Saffron Ink](themes/saffron-ink) | [andrwj/obsidian-theme-saffron-ink](https://github.com/andrwj/obsidian-theme-saffron-ink) | 10 | 2.0.2 | listed | [view](themes/saffron-ink/screenshot.png) |
@@ -1362,7 +1362,7 @@
 | [Typora-Vue](themes/typora-vue) | [zekunc/Obsidian-Typora-Vue-Theme](https://github.com/zekunc/Obsidian-Typora-Vue-Theme) | 7 | 1.0.4 | delisted | [view](themes/typora-vue/screenshot.png) |
 | [Tyrone Neon](themes/tyrone-neon) | [tyronejosee/tyrone-neon](https://github.com/tyronejosee/tyrone-neon) | 2 | 1.0.1 | listed | [view](themes/tyrone-neon/screenshot.png) |
 | [Ukiyo](themes/ukiyo) | [technerium/obsidian-ukiyo](https://github.com/technerium/obsidian-ukiyo) | 11 | 2.3.2 | listed | [view](themes/ukiyo/screenshot.png) |
-| [Uling](themes/uling) | [andrianllmm/uling](https://github.com/andrianllmm/uling) | 1 | 1.0.0 | listed | [view](themes/uling/screenshot.webp) |
+| [Uling](themes/uling) | [andrianllmm/uling](https://github.com/andrianllmm/uling) | 1 | 1.0.0 | listed | [view](themes/uling/screenshot.png) |
 | [Ultra Lobster](themes/ultra-lobster) | [ble-ss/Ultra-Lobster](https://github.com/ble-ss/Ultra-Lobster) | 27 | 3.1.5 | listed | [view](themes/ultra-lobster/screenshot.png) |
 | [Ultra Minimal](themes/ultra-minimal) | [tcrouzet/obsidian-ultra-minimal](https://github.com/tcrouzet/obsidian-ultra-minimal) | 38 | 0.0.38 | listed | [view](themes/ultra-minimal/screenshot.png) |
 | [Umbra](themes/umbra) | [kebl3541/Obsidian-Umbra](https://github.com/kebl3541/Obsidian-Umbra) | 7 | 1.1.5 | listed | [view](themes/umbra/screenshot.png) |

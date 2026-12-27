@@ -171,7 +171,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/autotape"><img src="../themes/autotape/screenshot.png" alt="Autotape" width="100%" loading="lazy"></a><br><a href="../themes/autotape"><b>Autotape</b></a></td>
 <td width="33%" valign="top"><a href="../themes/avatar"><img src="../themes/avatar/screenshot.png" alt="Avatar" width="100%" loading="lazy"></a><br><a href="../themes/avatar"><b>Avatar</b></a></td>
-<td width="33%" valign="top"><a href="../themes/avocado"><img src="../themes/avocado/screenshot.webp" alt="Avocado" width="100%" loading="lazy"></a><br><a href="../themes/avocado"><b>Avocado</b></a></td>
+<td width="33%" valign="top"><a href="../themes/avocado"><img src="../themes/avocado/screenshot.png" alt="Avocado" width="100%" loading="lazy"></a><br><a href="../themes/avocado"><b>Avocado</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/awareai"><img src="../themes/awareai/screenshot.png" alt="AwareAI" width="100%" loading="lazy"></a><br><a href="../themes/awareai"><b>AwareAI</b></a></td>

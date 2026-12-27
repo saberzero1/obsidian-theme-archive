@@ -4,7 +4,7 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="../themes/sablecourt"><img src="../themes/sablecourt/screenshot.webp" alt="Sablecourt" width="100%" loading="lazy"></a><br><a href="../themes/sablecourt"><b>Sablecourt</b></a></td>
+<td width="33%" valign="top"><a href="../themes/sablecourt"><img src="../themes/sablecourt/screenshot.png" alt="Sablecourt" width="100%" loading="lazy"></a><br><a href="../themes/sablecourt"><b>Sablecourt</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sacred-geometry-systems"><img src="../themes/sacred-geometry-systems/screenshot.png" alt="Sacred Geometry Systems" width="100%" loading="lazy"></a><br><a href="../themes/sacred-geometry-systems"><b>Sacred Geometry Systems</b></a></td>
 <td width="33%" valign="top"><a href="../themes/sad-machine-druid"><img src="../themes/sad-machine-druid/screenshot.jpg" alt="Sad Machine Druid" width="100%" loading="lazy"></a><br><a href="../themes/sad-machine-druid"><b>Sad Machine Druid</b></a></td>
 </tr>

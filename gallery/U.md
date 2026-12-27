@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ukiyo"><img src="../themes/ukiyo/screenshot.png" alt="Ukiyo" width="100%" loading="lazy"></a><br><a href="../themes/ukiyo"><b>Ukiyo</b></a></td>
-<td width="33%" valign="top"><a href="../themes/uling"><img src="../themes/uling/screenshot.webp" alt="Uling" width="100%" loading="lazy"></a><br><a href="../themes/uling"><b>Uling</b></a></td>
+<td width="33%" valign="top"><a href="../themes/uling"><img src="../themes/uling/screenshot.png" alt="Uling" width="100%" loading="lazy"></a><br><a href="../themes/uling"><b>Uling</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ultra-lobster"><img src="../themes/ultra-lobster/screenshot.png" alt="Ultra Lobster" width="100%" loading="lazy"></a><br><a href="../themes/ultra-lobster"><b>Ultra Lobster</b></a></td>
 </tr>
 <tr>
