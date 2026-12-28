@@ -555,7 +555,7 @@
 | [Framer](themes/framer) | [theviviana/Obsidian-Theme-Framer](https://github.com/theviviana/Obsidian-Theme-Framer) | 15 | 1.3.4 | listed | [view](themes/framer/screenshot.png) |
 | [FreeColors](themes/freecolors) | [erulmu/freecolors](https://github.com/erulmu/freecolors) | 3 | 1.0.2 | listed | [view](themes/freecolors/screenshot.png) |
 | [Friendly](themes/friendly) | [firinael/obsidian-friendly-theme](https://github.com/firinael/obsidian-friendly-theme) | 16 | legacy-20220522 | delisted | [view](themes/friendly/screenshot.png) |
-| [Frontlight E Ink Reader](themes/frontlight-e-ink-reader) | [davidhurtadoai/frontlight-e-ink-reader](https://github.com/davidhurtadoai/frontlight-e-ink-reader) | 1 | 0.2.0 | listed | [view](themes/frontlight-e-ink-reader/screenshot.webp) |
+| [Frontlight E Ink Reader](themes/frontlight-e-ink-reader) | [davidhurtadoai/frontlight-e-ink-reader](https://github.com/davidhurtadoai/frontlight-e-ink-reader) | 1 | 0.2.0 | listed | [view](themes/frontlight-e-ink-reader/screenshot.png) |
 | [Frost](themes/frost) | [drkpxl/Frost](https://github.com/drkpxl/Frost) | 7 | 1.0.8 | listed | [view](themes/frost/screenshot.png) |
 | [Frozen Kingdom](themes/frozen-kingdom) | [sto3iv/obsidian-fancy-a-story-frozen](https://github.com/sto3iv/obsidian-fancy-a-story-frozen) | 11 | 1.2.2 | listed | [view](themes/frozen-kingdom/screenshot.png) |
 | [Frutiger](themes/frutiger) | [gelogonza/frutiger-obsidian-theme](https://github.com/gelogonza/frutiger-obsidian-theme) | 6 | 0.2.4 | listed | [view](themes/frutiger/screenshot.jpg) |
@@ -1479,7 +1479,7 @@
 | [Xscriptor](themes/xscriptor) | [xscriptor/obsidian](https://github.com/xscriptor/obsidian) | 2 | 2.0.0 | listed | [view](themes/xscriptor/screenshot.png) |
 | [Xuan](themes/xuan) | [tsukisic/obsidian-xuan](https://github.com/tsukisic/obsidian-xuan) | 1 | 1.0.0 | listed | [view](themes/xuan/screenshot.png) |
 | [Yin and Yang](themes/yin-and-yang) | [chetachiezikeuzor/Yin-and-Yang-Theme](https://github.com/chetachiezikeuzor/Yin-and-Yang-Theme) | 53 | legacy-20220104 | listed | [view](themes/yin-and-yang/screenshot.png) |
-| [Yomi Reading](themes/yomi-reading) | [yomilab/yomi-theme-obsidian](https://github.com/yomilab/yomi-theme-obsidian) | 2 | 1.0.0 | listed | [view](themes/yomi-reading/screenshot.webp) |
+| [Yomi Reading](themes/yomi-reading) | [yomilab/yomi-theme-obsidian](https://github.com/yomilab/yomi-theme-obsidian) | 2 | 1.0.0 | listed | [view](themes/yomi-reading/screenshot.png) |
 | [Yosuke Glass](themes/yosuke-glass) | [yosukedesign/yosuke-glass](https://github.com/yosukedesign/yosuke-glass) | 5 | 0.1.4 | listed | [view](themes/yosuke-glass/screenshot.png) |
 | [Yozakura](themes/yozakura) | [hiroyaiizuka/obsidian-theme-yozakura](https://github.com/hiroyaiizuka/obsidian-theme-yozakura) | 1 | 1.0.0 | listed | [view](themes/yozakura/screenshot.png) |
 | [Yue](themes/yue) | [gixoxyz/YueObsidian](https://github.com/gixoxyz/YueObsidian) | 73 | 2.1.9 | listed | [view](themes/yue/screenshot.png) |

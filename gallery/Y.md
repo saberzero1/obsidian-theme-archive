@@ -5,7 +5,7 @@
 <table>
 <tr>
 <td width="33%" valign="top"><a href="../themes/yin-and-yang"><img src="../themes/yin-and-yang/screenshot.png" alt="Yin and Yang" width="100%" loading="lazy"></a><br><a href="../themes/yin-and-yang"><b>Yin and Yang</b></a></td>
-<td width="33%" valign="top"><a href="../themes/yomi-reading"><img src="../themes/yomi-reading/screenshot.webp" alt="Yomi Reading" width="100%" loading="lazy"></a><br><a href="../themes/yomi-reading"><b>Yomi Reading</b></a></td>
+<td width="33%" valign="top"><a href="../themes/yomi-reading"><img src="../themes/yomi-reading/screenshot.png" alt="Yomi Reading" width="100%" loading="lazy"></a><br><a href="../themes/yomi-reading"><b>Yomi Reading</b></a></td>
 <td width="33%" valign="top"><a href="../themes/yosuke-glass"><img src="../themes/yosuke-glass/screenshot.png" alt="Yosuke Glass" width="100%" loading="lazy"></a><br><a href="../themes/yosuke-glass"><b>Yosuke Glass</b></a></td>
 </tr>
 <tr>
