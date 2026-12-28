@@ -982,7 +982,7 @@
 | [Odiwaita](themes/odiwaita) | [malvin555/Odiwaita](https://github.com/malvin555/Odiwaita) | 1 | 1.0.2 | unlisted | [view](themes/odiwaita/screenshot.png) |
 | [Oeconomicus](themes/oeconomicus) | [michaldulski/oeconomicus-obsidian](https://github.com/michaldulski/oeconomicus-obsidian) | 0 | — | delisted, repo gone |  |
 | [Office Mock](themes/office-mock) | [davidhurtadoai/obsidian-office-mock](https://github.com/davidhurtadoai/obsidian-office-mock) | 8 | 1.0.7 | listed | [view](themes/office-mock/screenshot.png) |
-| [Offprint](themes/offprint) | [cerob/offprint](https://github.com/cerob/offprint) | 8 | 1.0.7 | listed | [view](themes/offprint/screenshot.png) |
+| [Offprint](themes/offprint) | [cerob/offprint](https://github.com/cerob/offprint) | 8 | 1.0.7 | listed | [view](themes/offprint/screenshot.webp) |
 | [OINK Terminal](themes/oink-terminal) | [l0rnwizd7/oink-obsidian](https://github.com/l0rnwizd7/oink-obsidian) | 4 | 1.3.4 | listed | [view](themes/oink-terminal/screenshot.png) |
 | [OISTNB](themes/oistnb) | [omsandippatil/OISTNB](https://github.com/omsandippatil/OISTNB) | 1 | 0.0.0 | listed | [view](themes/oistnb/screenshot.png) |
 | [Okudagram](themes/okudagram) | [jalad25/Okudagram](https://github.com/jalad25/Okudagram) | 5 | 1.1.1 | listed | [view](themes/okudagram/screenshot.png) |

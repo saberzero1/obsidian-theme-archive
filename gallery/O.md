@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/office-mock"><img src="../themes/office-mock/screenshot.png" alt="Office Mock" width="100%" loading="lazy"></a><br><a href="../themes/office-mock"><b>Office Mock</b></a></td>
-<td width="33%" valign="top"><a href="../themes/offprint"><img src="../themes/offprint/screenshot.png" alt="Offprint" width="100%" loading="lazy"></a><br><a href="../themes/offprint"><b>Offprint</b></a></td>
+<td width="33%" valign="top"><a href="../themes/offprint"><img src="../themes/offprint/screenshot.webp" alt="Offprint" width="100%" loading="lazy"></a><br><a href="../themes/offprint"><b>Offprint</b></a></td>
 <td width="33%" valign="top"><a href="../themes/oink-terminal"><img src="../themes/oink-terminal/screenshot.png" alt="OINK Terminal" width="100%" loading="lazy"></a><br><a href="../themes/oink-terminal"><b>OINK Terminal</b></a></td>
 </tr>
 <tr>
