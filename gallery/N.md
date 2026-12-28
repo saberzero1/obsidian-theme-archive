@@ -70,7 +70,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/nightly-wolf"><img src="../themes/nightly-wolf/screenshot.png" alt="Nightly Wolf" width="100%" loading="lazy"></a><br><a href="../themes/nightly-wolf"><b>Nightly Wolf</b></a></td>
-<td width="33%" valign="top"><a href="../themes/nighttrain"><img src="../themes/nighttrain/screenshot.webp" alt="Nighttrain" width="100%" loading="lazy"></a><br><a href="../themes/nighttrain"><b>Nighttrain</b></a></td>
+<td width="33%" valign="top"><a href="../themes/nighttrain"><img src="../themes/nighttrain/screenshot.png" alt="Nighttrain" width="100%" loading="lazy"></a><br><a href="../themes/nighttrain"><b>Nighttrain</b></a></td>
 <td width="33%" valign="top"><a href="../themes/niltavi"><img src="../themes/niltavi/screenshot.png" alt="Niltavi" width="100%" loading="lazy"></a><br><a href="../themes/niltavi"><b>Niltavi</b></a></td>
 </tr>
 <tr>

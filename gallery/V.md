@@ -80,10 +80,11 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vs-code"><img src="../themes/vs-code/screenshot.png" alt="VS Code" width="100%" loading="lazy"></a><br><a href="../themes/vs-code"><b>VS Code</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vs-code-modern-islands"><img src="../themes/vs-code-modern-islands/screenshot.webp" alt="VS Code Modern Islands" width="100%" loading="lazy"></a><br><a href="../themes/vs-code-modern-islands"><b>VS Code Modern Islands</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vscode-2026"><img src="../themes/vscode-2026/screenshot.png" alt="VSCode 2026" width="100%" loading="lazy"></a><br><a href="../themes/vscode-2026"><b>VSCode 2026</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vscode-dark-modern"><img src="../themes/vscode-dark-modern/screenshot.png" alt="VSCode Dark Modern" width="100%" loading="lazy"></a><br><a href="../themes/vscode-dark-modern"><b>VSCode Dark Modern</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/vscode-dark-modern"><img src="../themes/vscode-dark-modern/screenshot.png" alt="VSCode Dark Modern" width="100%" loading="lazy"></a><br><a href="../themes/vscode-dark-modern"><b>VSCode Dark Modern</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vscode-light-modern"><img src="../themes/vscode-light-modern/screenshot.png" alt="VSCode Light Modern" width="100%" loading="lazy"></a><br><a href="../themes/vscode-light-modern"><b>VSCode Light Modern</b></a></td>
 </tr>
 </table>
