@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/rainveil"><img src="../themes/rainveil/screenshot.jpg" alt="Rainveil" width="100%" loading="lazy"></a><br><a href="../themes/rainveil"><b>Rainveil</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/rationale"><img src="../themes/rationale/screenshot.png" alt="Rationale" width="100%" loading="lazy"></a><br><a href="../themes/rationale"><b>Rationale</b></a></td>
+<td width="33%" valign="top"><a href="../themes/rationale"><img src="../themes/rationale/screenshot.png" alt="Rationale" width="100%" loading="lazy"></a><br><a href="../themes/rationale"><b>Rationale</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/raunak-noir"><img src="../themes/raunak-noir/screenshot.png" alt="Raunak Noir" width="100%" loading="lazy"></a><br><a href="../themes/raunak-noir"><b>Raunak Noir</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ravenloft"><img src="../themes/ravenloft/screenshot.png" alt="Ravenloft" width="100%" loading="lazy"></a><br><a href="../themes/ravenloft"><b>Ravenloft</b></a></td>
 </tr>

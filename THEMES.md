@@ -1135,7 +1135,7 @@
 | [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed | [view](themes/rain-washed-sky/screenshot.png) |
 | [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 17 | 1.3.4 | listed | [view](themes/rainbow/screenshot.png) |
 | [Rainveil](themes/rainveil) | [the-time-forever/rainveil](https://github.com/the-time-forever/rainveil) | 2 | 1.0.1 | listed | [view](themes/rainveil/screenshot.jpg) |
-| [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 2 | 2.1.0 | listed | [view](themes/rationale/screenshot.png) |
+| [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 2 | 2.1.0 | delisted | [view](themes/rationale/screenshot.png) |
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 6 | 1.2.0 | listed | [view](themes/raunak-noir/screenshot.png) |
 | [Ravenloft](themes/ravenloft) | [circkumflexx/obsidian-ravenloft-theme](https://github.com/circkumflexx/obsidian-ravenloft-theme) | 5 | 2.0.1 | listed | [view](themes/ravenloft/screenshot.png) |
 | [RBR](themes/rbr) | [amdhj22/rbr.obsidian](https://github.com/amdhj22/rbr.obsidian) | 1 | 0.1.0 | listed | [view](themes/rbr/screenshot.png) |
