@@ -71,14 +71,15 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/freecolors"><img src="../themes/freecolors/screenshot.png" alt="FreeColors" width="100%" loading="lazy"></a><br><a href="../themes/freecolors"><b>FreeColors</b></a></td>
 <td width="33%" valign="top"><a href="../themes/friendly"><img src="../themes/friendly/screenshot.png" alt="Friendly" width="100%" loading="lazy"></a><br><a href="../themes/friendly"><b>Friendly</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/frost"><img src="../themes/frost/screenshot.png" alt="Frost" width="100%" loading="lazy"></a><br><a href="../themes/frost"><b>Frost</b></a></td>
+<td width="33%" valign="top"><a href="../themes/frontlight-e-ink-reader"><img src="../themes/frontlight-e-ink-reader/screenshot.webp" alt="Frontlight E Ink Reader" width="100%" loading="lazy"></a><br><a href="../themes/frontlight-e-ink-reader"><b>Frontlight E Ink Reader</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/frost"><img src="../themes/frost/screenshot.png" alt="Frost" width="100%" loading="lazy"></a><br><a href="../themes/frost"><b>Frost</b></a></td>
 <td width="33%" valign="top"><a href="../themes/frozen-kingdom"><img src="../themes/frozen-kingdom/screenshot.png" alt="Frozen Kingdom" width="100%" loading="lazy"></a><br><a href="../themes/frozen-kingdom"><b>Frozen Kingdom</b></a></td>
 <td width="33%" valign="top"><a href="../themes/frutiger"><img src="../themes/frutiger/screenshot.jpg" alt="Frutiger" width="100%" loading="lazy"></a><br><a href="../themes/frutiger"><b>Frutiger</b></a></td>
-<td width="33%" valign="top"><a href="../themes/fusion"><img src="../themes/fusion/screenshot.png" alt="Fusion" width="100%" loading="lazy"></a><br><a href="../themes/fusion"><b>Fusion</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/fusion"><img src="../themes/fusion/screenshot.png" alt="Fusion" width="100%" loading="lazy"></a><br><a href="../themes/fusion"><b>Fusion</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/future"><img src="../themes/future/screenshot.jpg" alt="Future" width="100%" loading="lazy"></a><br><a href="../themes/future"><b>Future</b></a></td>
 </tr>
 </table>
