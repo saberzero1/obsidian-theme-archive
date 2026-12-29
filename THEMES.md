@@ -1093,7 +1093,7 @@
 | [Polar](themes/polar) | [paulvschaik/obsidian-polar](https://github.com/paulvschaik/obsidian-polar) | 5 | 1.1.2 | listed | [view](themes/polar/screenshot.png) |
 | [Polka](themes/polka) | [callumhackett/obsidian_polka_theme](https://github.com/callumhackett/obsidian_polka_theme) | 20 | 1.3.9 | listed | [view](themes/polka/screenshot.png) |
 | [Pomme Notes](themes/pomme-notes) | [mrparalloid/pomme-notes](https://github.com/mrparalloid/pomme-notes) | 31 | 2.1.1 | listed | [view](themes/pomme-notes/screenshot.jpg) |
-| [Pop-up Book](themes/pop-up-book) | [haza/pop-up-book](https://github.com/haza/pop-up-book) | 3 | 1.0.2 | listed | [view](themes/pop-up-book/screenshot.png) |
+| [Pop-up Book](themes/pop-up-book) | [haza/pop-up-book](https://github.com/haza/pop-up-book) | 3 | 1.0.2 | delisted | [view](themes/pop-up-book/screenshot.png) |
 | [Popcorn](themes/popcorn) | [chi-li-peppers/obsidian-popcorn](https://github.com/chi-li-peppers/obsidian-popcorn) | 4 | 1.1.1 | listed | [view](themes/popcorn/screenshot.png) |
 | [Porcelain](themes/porcelain) | [shayher5525/obsidian-porcelain](https://github.com/shayher5525/obsidian-porcelain) | 12 | 0.3.7 | listed | [view](themes/porcelain/screenshot.png) |
 | [Powered by Lancer](themes/powered-by-lancer) | [sourtarte/Powered-By-Lancer](https://github.com/sourtarte/Powered-By-Lancer) | 3 | 1.1.0 | delisted | [view](themes/powered-by-lancer/screenshot.png) |
