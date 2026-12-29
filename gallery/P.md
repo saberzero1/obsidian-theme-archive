@@ -104,7 +104,7 @@
 <td width="33%" valign="top"><a href="../themes/pomme-notes"><img src="../themes/pomme-notes/screenshot.jpg" alt="Pomme Notes" width="100%" loading="lazy"></a><br><a href="../themes/pomme-notes"><b>Pomme Notes</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/pop-up-book"><img src="../themes/pop-up-book/screenshot.png" alt="Pop-up Book" width="100%" loading="lazy"></a><br><a href="../themes/pop-up-book"><b>Pop-up Book</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/pop-up-book"><img src="../themes/pop-up-book/screenshot.png" alt="Pop-up Book" width="100%" loading="lazy"></a><br><a href="../themes/pop-up-book"><b>Pop-up Book</b></a></td>
 <td width="33%" valign="top"><a href="../themes/popcorn"><img src="../themes/popcorn/screenshot.png" alt="Popcorn" width="100%" loading="lazy"></a><br><a href="../themes/popcorn"><b>Popcorn</b></a></td>
 <td width="33%" valign="top"><a href="../themes/porcelain"><img src="../themes/porcelain/screenshot.png" alt="Porcelain" width="100%" loading="lazy"></a><br><a href="../themes/porcelain"><b>Porcelain</b></a></td>
 </tr>
