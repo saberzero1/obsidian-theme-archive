@@ -76,7 +76,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/transparentblur"><img src="../themes/transparentblur/screenshot.png" alt="transparentBlur" width="100%" loading="lazy"></a><br><a href="../themes/transparentblur"><b>transparentBlur</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/treatise"><img src="../themes/treatise/screenshot.png" alt="Treatise" width="100%" loading="lazy"></a><br><a href="../themes/treatise"><b>Treatise</b></a></td>
-<td width="33%" valign="top"><a href="../themes/true"><img src="../themes/true/screenshot.webp" alt="true" width="100%" loading="lazy"></a><br><a href="../themes/true"><b>true</b></a></td>
+<td width="33%" valign="top"><a href="../themes/true"><img src="../themes/true/screenshot.png" alt="true" width="100%" loading="lazy"></a><br><a href="../themes/true"><b>true</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/true-black"><img src="../themes/true-black/screenshot.png" alt="True Black" width="100%" loading="lazy"></a><br><a href="../themes/true-black"><b>True Black</b></a> <sub>(no longer listed)</sub></td>

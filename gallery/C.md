@@ -21,7 +21,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/canvas-and-cargo"><img src="../themes/canvas-and-cargo/screenshot.png" alt="Canvas And Cargo" width="100%" loading="lazy"></a><br><a href="../themes/canvas-and-cargo"><b>Canvas And Cargo</b></a></td>
 <td width="33%" valign="top"><a href="../themes/carbon"><img src="../themes/carbon/screenshot.png" alt="Carbon" width="100%" loading="lazy"></a><br><a href="../themes/carbon"><b>Carbon</b></a></td>
-<td width="33%" valign="top"><a href="../themes/cardigan"><img src="../themes/cardigan/screenshot.webp" alt="Cardigan" width="100%" loading="lazy"></a><br><a href="../themes/cardigan"><b>Cardigan</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cardigan"><img src="../themes/cardigan/screenshot.png" alt="Cardigan" width="100%" loading="lazy"></a><br><a href="../themes/cardigan"><b>Cardigan</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/cardinal"><img src="../themes/cardinal/screenshot.png" alt="Cardinal" width="100%" loading="lazy"></a><br><a href="../themes/cardinal"><b>Cardinal</b></a></td>

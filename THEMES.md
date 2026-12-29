@@ -274,7 +274,7 @@
 | [Camena](themes/camena) | [splendidissimemendax/Camena](https://github.com/splendidissimemendax/Camena) | 28 | 3.0.0 | listed | [view](themes/camena/screenshot.png) |
 | [Canvas And Cargo](themes/canvas-and-cargo) | [relks-00/Canvas-And-Cargo](https://github.com/relks-00/Canvas-And-Cargo) | 2 | 1.0.1 | listed | [view](themes/canvas-and-cargo/screenshot.png) |
 | [Carbon](themes/carbon) | [vhbelvadi/obsidian-carbon](https://github.com/vhbelvadi/obsidian-carbon) | 14 | 1.0.0 | listed | [view](themes/carbon/screenshot.png) |
-| [Cardigan](themes/cardigan) | [trongawesome/cardigan-obsidian-theme](https://github.com/trongawesome/cardigan-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/cardigan/screenshot.webp) |
+| [Cardigan](themes/cardigan) | [trongawesome/cardigan-obsidian-theme](https://github.com/trongawesome/cardigan-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/cardigan/screenshot.png) |
 | [Cardinal](themes/cardinal) | [jaysan0/cardinal](https://github.com/jaysan0/cardinal) | 2 | 1.0.0 | listed | [view](themes/cardinal/screenshot.png) |
 | [Cardstock](themes/cardstock) | [cassidoo/cardstock](https://github.com/cassidoo/cardstock) | 23 | 2.1.1 | listed | [view](themes/cardstock/screenshot.png) |
 | [Carnelian](themes/carnelian) | [gracejoseph1236/obsidian-carnelian](https://github.com/gracejoseph1236/obsidian-carnelian) | 1 | legacy-20211027 | listed | [view](themes/carnelian/screenshot.png) |
@@ -1363,7 +1363,7 @@
 | [Transparent](themes/transparent) | [oczko24/Obsidian-transparent](https://github.com/oczko24/Obsidian-transparent) | 185 | 2.5.189 | listed | [view](themes/transparent/screenshot.png) |
 | [transparentBlur](themes/transparentblur) | [ktonel475/TransparentBlur](https://github.com/ktonel475/TransparentBlur) | 2 | 1.0.1 | unlisted | [view](themes/transparentblur/screenshot.png) |
 | [Treatise](themes/treatise) | [koltensaccount/obsidian-treatise](https://github.com/koltensaccount/obsidian-treatise) | 3 | 1.0.2 | listed | [view](themes/treatise/screenshot.png) |
-| [true](themes/true) | [danieomai/true-obsidian-theme](https://github.com/danieomai/true-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/true/screenshot.webp) |
+| [true](themes/true) | [danieomai/true-obsidian-theme](https://github.com/danieomai/true-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/true/screenshot.png) |
 | [True Black](themes/true-black) | [kraasch/true-black](https://github.com/kraasch/true-black) | 1 | 1.0.0 | delisted | [view](themes/true-black/screenshot.png) |
 | [Tryworks](themes/tryworks) | [tiagojct/obsidian-tryworks-theme](https://github.com/tiagojct/obsidian-tryworks-theme) | 6 | 0.8.0 | listed | [view](themes/tryworks/screenshot.png) |
 | [Tsukuyomi](themes/tsukuyomi) | [kuguya-ai-app-develop/tsukuyomi-Obsidian-theme](https://github.com/kuguya-ai-app-develop/tsukuyomi-Obsidian-theme) | 17 | 1.2.0 | listed | [view](themes/tsukuyomi/screenshot.jpg) |
