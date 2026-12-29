@@ -114,11 +114,12 @@
 <td width="33%" valign="top"><a href="../themes/duotone"><img src="../themes/duotone/screenshot.png" alt="Duotone" width="100%" loading="lazy"></a><br><a href="../themes/duotone"><b>Duotone</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/dusk-glass"><img src="../themes/dusk-glass/screenshot.webp" alt="Dusk Glass" width="100%" loading="lazy"></a><br><a href="../themes/dusk-glass"><b>Dusk Glass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/duskstone"><img src="../themes/duskstone/screenshot.png" alt="Duskstone" width="100%" loading="lazy"></a><br><a href="../themes/duskstone"><b>Duskstone</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atomus-ph17"><img src="../themes/atomus-ph17/screenshot.png" alt="Dust" width="100%" loading="lazy"></a><br><a href="../themes/atomus-ph17"><b>Dust</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/dusty"><img src="../themes/dusty/screenshot.png" alt="Dusty" width="100%" loading="lazy"></a><br><a href="../themes/dusty"><b>Dusty</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/dusty"><img src="../themes/dusty/screenshot.png" alt="Dusty" width="100%" loading="lazy"></a><br><a href="../themes/dusty"><b>Dusty</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dynamic-color"><img src="../themes/dynamic-color/screenshot.png" alt="Dynamic Color" width="100%" loading="lazy"></a><br><a href="../themes/dynamic-color"><b>Dynamic Color</b></a></td>
 </tr>
 </table>
