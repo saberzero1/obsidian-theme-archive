@@ -119,7 +119,7 @@
 <td width="33%" valign="top"><a href="../themes/soft-paper"><img src="../themes/soft-paper/screenshot.png" alt="Soft Paper" width="100%" loading="lazy"></a><br><a href="../themes/soft-paper"><b>Soft Paper</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/soft-paper-redux"><img src="../themes/soft-paper-redux/screenshot.webp" alt="Soft Paper Redux" width="100%" loading="lazy"></a><br><a href="../themes/soft-paper-redux"><b>Soft Paper Redux</b></a></td>
+<td width="33%" valign="top"><a href="../themes/soft-paper-redux"><img src="../themes/soft-paper-redux/screenshot.png" alt="Soft Paper Redux" width="100%" loading="lazy"></a><br><a href="../themes/soft-paper-redux"><b>Soft Paper Redux</b></a></td>
 <td width="33%" valign="top"><a href="../themes/soft-slate-dark"><img src="../themes/soft-slate-dark/screenshot.png" alt="Soft Slate Dark" width="100%" loading="lazy"></a><br><a href="../themes/soft-slate-dark"><b>Soft Slate Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/solace"><img src="../themes/solace/screenshot.png" alt="Solace" width="100%" loading="lazy"></a><br><a href="../themes/solace"><b>Solace</b></a></td>
 </tr>
