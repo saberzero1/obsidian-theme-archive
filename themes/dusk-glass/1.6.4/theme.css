@@ -1,0 +1,1434 @@
+/* @settings
+name: Dusk Glass
+id: dusk-glass
+settings:
+  -
+    id: dg-h-wallpaper
+    title: Wallpaper
+    type: heading
+    level: 1
+    collapsed: false
+  -
+    id: dg-info-wallpaper
+    title: How to set your wallpaper
+    description: Install the companion plugin "Dusk Glass Wallpaper" from Community plugins, then use its command palette entries or settings page to upload an image or choose one from your uploads folder. With no wallpaper chosen, the built-in silk wallpaper is used.
+    type: info-text
+    markdown: false
+  -
+    id: dg-wp-dim
+    title: Wallpaper dimming
+    description: Darkens (or, in light mode, frosts) the wallpaper so text stays readable.
+    type: variable-number-slider
+    default: 28
+    min: 0
+    max: 85
+    step: 1
+    format: "%"
+  -
+    id: dg-wp-position
+    title: Wallpaper position
+    description: Any CSS background-position, for example "center", "top", "30% 70%".
+    type: variable-text
+    default: center
+    quotes: false
+  -
+    id: dg-h-glass
+    title: Glass and layout
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: dg-panel-opacity
+    title: Pane opacity
+    description: Lower shows more wallpaper through the panes. On very bright wallpapers the companion plugin raises this automatically so text stays readable (you can turn that off in the plugin).
+    type: variable-number-slider
+    default: 56
+    min: 25
+    max: 98
+    step: 1
+    format: "%"
+  -
+    id: dg-window-opacity
+    title: Window opacity
+    description: Menus, dialogs, settings, the command palette, hover previews and canvas cards. Separate from the panes, so these stay solid even when the panes are very clear.
+    type: variable-number-slider
+    default: 98
+    min: 70
+    max: 100
+    step: 1
+    format: "%"
+  -
+    id: dg-glass-blur
+    title: Pane blur
+    description: Blur behind panes on phones and tablets. Set to 0 if scrolling feels slow. Panes on the computer are not blurred, to save graphics memory.
+    type: variable-number-slider
+    default: 18
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  -
+    id: dg-window-blur
+    title: Window blur
+    description: Blur behind menus, dialogs and pop-ups. Separate from Pane blur, so windows stay readable with pane blur off.
+    type: variable-number-slider
+    default: 16
+    min: 0
+    max: 40
+    step: 1
+    format: px
+  -
+    id: dg-round
+    title: Rounded corners
+    description: Off is square. On rounds panes, tabs, windows, menus, buttons, fields and outlines.
+    type: class-toggle
+    default: false
+  -
+    id: dg-round-size
+    title: Rounded corner size
+    description: Size on panes and windows. Tabs, buttons and rows use smaller sizes in proportion. Only applies when rounded corners are on.
+    type: variable-number-slider
+    default: 12
+    min: 4
+    max: 20
+    step: 1
+    format: px
+  -
+    id: dg-gap
+    title: Gap between panes
+    description: Also the space between the panes and the window edges. Only applies when floating panes are on.
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 18
+    step: 1
+    format: px
+  -
+    id: dg-floating
+    title: Floating panes
+    description: Give every pane its own bordered window with a gap between them, like a tiling window manager. Desktop only.
+    type: class-toggle
+    default: true
+  -
+    id: dg-glow
+    title: Soft glow on the active pane
+    type: class-toggle
+    default: true
+  -
+    id: dg-pill-tabs
+    title: Pill tabs
+    type: class-toggle
+    default: true
+  -
+    id: dg-pill-status
+    title: Pill status bar items
+    type: class-toggle
+    default: true
+  -
+    id: dg-cursorline
+    title: Highlight the current editor line
+    type: class-toggle
+    default: true
+  -
+    id: dg-caps-labels
+    title: Spaced capitals for small labels
+    description: Status bar and other small labels.
+    type: class-toggle
+    default: true
+  -
+    id: dg-mono-ui
+    title: Monospace interface details
+    description: Status bar, tabs and file tree use the monospace font.
+    type: class-toggle
+    default: true
+  -
+    id: dg-h-colour
+    title: Colours
+    type: heading
+    level: 1
+    collapsed: true
+  -
+    id: dg-info-colour
+    title: Colours follow your wallpaper
+    description: With the companion plugin, the accent, second accent and link colours are picked from your wallpaper automatically. Choose a colour below only if you want to override that.
+    type: info-text
+    markdown: false
+  -
+    id: dg-accent
+    title: Accent
+    type: variable-color
+    format: hex
+    opacity: false
+    default: "#edb497"
+  -
+    id: dg-accent-2
+    title: Second accent
+    description: Level 1 headings, bold text, quote bars.
+    type: variable-color
+    format: hex
+    opacity: false
+    default: "#f599be"
+  -
+    id: dg-link
+    title: Links
+    type: variable-color
+    format: hex
+    opacity: false
+    default: "#cd93ec"
+  -
+    id: dg-panel
+    title: Pane tint
+    description: The colour of the glass in the main panes.
+    type: variable-color
+    format: hex
+    opacity: false
+    default: "#101a2e"
+  -
+    id: dg-panel-2
+    title: Sidebar tint
+    type: variable-color
+    format: hex
+    opacity: false
+    default: "#0b1324"
+*/
+
+/* ==========================================================================
+   DUSK GLASS
+   Translucent, rounded panes over a wallpaper. Built-in wallpaper: silk
+   folds in plum, rose and amber. Deep blue-black glass, peach accent, rose and lilac highlights.
+   ========================================================================== */
+
+/* ---------- 1. Palette and tokens ---------- */
+body {
+  --dg-wp-dim: 28%;
+  --dg-m-side-dim: 45%;
+  --dg-wp-position: center;
+  --dg-panel-opacity: 56%;
+  --dg-window-opacity: 98%;
+  --dg-window-blur: 16px;
+  --dg-glass-blur: 18px;
+  --dg-round-size: 12px;
+  --dg-r: 0px; /* the corner size in use: 0 when square, see body.dg-round */
+  --dg-gap: 8px;
+
+  /* Colours: the wallpaper plugin sets --dg-auto-*; Style Settings overrides win over them */
+  --dg-accent: var(--dg-auto-accent, #edb497);
+  --dg-accent-2: var(--dg-auto-accent-2, #f599be);
+  --dg-link: var(--dg-auto-link, #cd93ec);
+  --dg-panel: #101a2e;
+  --dg-panel-2: #0b1324;
+
+  /* Readability: the wallpaper plugin raises these for bright wallpapers */
+  --dg-readable: 0%;
+  --dg-dim-boost: 0%;
+  --dg-alpha: max(var(--dg-panel-opacity), var(--dg-readable));
+  --dg-dim: max(var(--dg-wp-dim), var(--dg-dim-boost));
+
+  --dg-pane: color-mix(in srgb, var(--dg-panel) var(--dg-alpha), transparent);
+  --dg-side: color-mix(in srgb, var(--dg-panel-2) var(--dg-alpha), transparent);
+  /* Windows that open on top of something else: never as clear as the panes */
+  --dg-win-alpha: max(var(--dg-window-opacity), var(--dg-alpha));
+  --dg-window: color-mix(in srgb, var(--dg-panel) var(--dg-win-alpha), transparent);
+  --dg-window-side: color-mix(in srgb, var(--dg-panel-2) var(--dg-win-alpha), transparent);
+  --dg-window-filter: blur(var(--dg-window-blur)) saturate(1.25);
+  --dg-window-line: color-mix(in srgb, var(--text-normal) 40%, transparent);
+  /* Button fills: solid colours, a step lighter than the pane tint */
+  --dg-button: color-mix(in srgb, var(--dg-panel) 87%, #becdff);
+  --dg-button-hover: color-mix(in srgb, var(--dg-panel) 78%, #becdff);
+  --dg-tint: color-mix(in srgb, var(--dg-accent) 14%, transparent);
+  --dg-tint-strong: color-mix(in srgb, var(--dg-accent) 26%, transparent);
+
+  --font-interface-theme: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-text-theme: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "FiraCode Nerd Font", "JetBrainsMono Nerd Font", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-s: calc(var(--dg-r) / 2);
+  --radius-m: calc(var(--dg-r) * 2 / 3);
+  --radius-l: var(--dg-r);
+  --radius-xl: calc(var(--dg-r) * 4 / 3);
+  --button-radius: var(--radius-m);
+  --dg-sheet-r: calc(var(--dg-r) * 4 / 3); /* phone sheets; Obsidian overrides --radius-xl on mobile */
+  --input-radius: var(--radius-m);
+  --checkbox-radius: 7px;
+  --tag-radius: 999px;
+  --tag-border-width: 1px;
+}
+
+body.theme-dark,
+body.theme-light {
+  color-scheme: dark;
+
+  --dg-bg: #070b16;
+  --dg-dim-color: #050813;
+  --dg-solid: #0f1729;
+  --dg-solid-2: #0b1222;
+  --dg-border: rgba(170, 188, 255, 0.16);
+  --dg-border-soft: rgba(170, 188, 255, 0.09);
+
+  --dg-wallpaper: url("data:image/webp;base64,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");
+
+  --color-red: #f08aa0;
+  --color-orange: #f2a47c;
+  --color-yellow: #f2d58a;
+  --color-green: #9bd3a6;
+  --color-cyan: #86d8e8;
+  --color-blue: #8fb4ff;
+  --color-purple: #b79cf0;
+  --color-pink: #eb8fb8;
+  --color-red-rgb: 240, 138, 160;
+  --color-orange-rgb: 242, 164, 124;
+  --color-yellow-rgb: 242, 213, 138;
+  --color-green-rgb: 155, 211, 166;
+  --color-cyan-rgb: 134, 216, 232;
+  --color-blue-rgb: 143, 180, 255;
+  --color-purple-rgb: 183, 156, 240;
+  --color-pink-rgb: 235, 143, 184;
+
+  --color-base-00: #070b16;
+  --color-base-05: #0a1020;
+  --color-base-10: #0d1526;
+  --color-base-20: #101a2e;
+  --color-base-25: #131e35;
+  --color-base-30: #1a2742;
+  --color-base-35: #22304f;
+  --color-base-40: #2d3d63;
+  --color-base-50: #44557f;
+  --color-base-60: #66779f;
+  --color-base-70: #929fc4;
+  --color-base-100: #e3e9fc;
+
+  --background-primary: var(--dg-solid);
+  --background-primary-alt: var(--dg-solid-2);
+  --background-secondary: var(--dg-solid-2);
+  --background-secondary-alt: #080e1b;
+  --background-modifier-hover: rgba(190, 205, 255, 0.07);
+  --background-modifier-active-hover: color-mix(in srgb, var(--dg-accent) 20%, transparent);
+  --background-modifier-border: var(--dg-border);
+  --background-modifier-border-hover: rgba(190, 205, 255, 0.26);
+  --background-modifier-border-focus: var(--dg-accent);
+  --background-modifier-error: #f08aa0;
+  --background-modifier-error-hover: #f4a0b2;
+  --background-modifier-success: #9bd3a6;
+  --background-modifier-message: rgba(10, 16, 32, 0.9);
+  --background-modifier-form-field: rgba(4, 8, 18, 0.6);
+  --background-modifier-cover: rgba(4, 7, 16, 0.62);
+
+  --text-normal: #dbe2f8;
+  --text-muted: #9aa6cc;
+  --text-faint: #6a789f;
+  --text-on-accent: #1a1230;
+  --text-on-accent-inverted: #1a1230;
+  --text-error: #f08aa0;
+  --text-success: #9bd3a6;
+  --text-warning: #f2d58a;
+  --text-accent: var(--dg-accent);
+  --text-accent-hover: color-mix(in srgb, var(--dg-accent) 80%, white);
+  --text-selection: color-mix(in srgb, var(--dg-accent) 32%, transparent);
+  --text-highlight-bg: rgba(242, 213, 138, 0.28);
+
+  --interactive-normal: var(--dg-button);
+  --interactive-hover: var(--dg-button-hover);
+  --interactive-accent: var(--dg-accent);
+  --interactive-accent-hover: color-mix(in srgb, var(--dg-accent) 82%, white);
+  --interactive-accent-hsl: 262, 74%, 78%;
+
+  --code-background: rgba(3, 6, 16, 0.34);
+  --code-normal: #c9d4f4;
+  --code-comment: #62709a;
+  --code-function: #8fb4ff;
+  --code-important: #f2a47c;
+  --code-keyword: #b79cf0;
+  --code-property: #86d8e8;
+  --code-punctuation: #8d9ac2;
+  --code-string: #9bd3a6;
+  --code-tag: #eb8fb8;
+  --code-value: #f2d58a;
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(170, 188, 255, 0.16);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--dg-accent) 50%, transparent);
+
+  --shadow-s: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-l: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Shared tokens */
+body {
+  --link-color: var(--dg-link);
+  --link-color-hover: color-mix(in srgb, var(--dg-link) 80%, white);
+  --link-external-color: var(--dg-link);
+  --link-external-color-hover: color-mix(in srgb, var(--dg-link) 80%, white);
+  --link-unresolved-color: color-mix(in srgb, var(--dg-link) 60%, var(--text-faint));
+  --link-unresolved-opacity: 0.8;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+
+  --h1-color: var(--dg-accent-2);
+  --h2-color: var(--dg-accent);
+  --h3-color: var(--dg-link);
+  --h4-color: color-mix(in srgb, var(--dg-accent) 55%, var(--dg-link));
+  --h5-color: color-mix(in srgb, var(--dg-accent-2) 60%, var(--dg-accent));
+  --h6-color: var(--text-muted);
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 650;
+  --bold-color: var(--dg-accent-2);
+  --bold-weight: 650;
+  --italic-color: var(--color-pink);
+
+  --tag-color: var(--dg-accent);
+  --tag-color-hover: var(--dg-accent);
+  --tag-background: var(--dg-tint);
+  --tag-background-hover: var(--dg-tint-strong);
+  --tag-border-color: color-mix(in srgb, var(--dg-accent) 30%, transparent);
+  --tag-border-color-hover: color-mix(in srgb, var(--dg-accent) 50%, transparent);
+
+  --blockquote-border-color: var(--dg-accent-2);
+  --blockquote-color: var(--text-muted);
+  --blockquote-background-color: color-mix(in srgb, var(--dg-accent-2) 7%, transparent);
+  --hr-color: var(--dg-border);
+  --list-marker-color: var(--dg-accent);
+  --list-marker-color-collapsed: var(--dg-accent-2);
+  --checkbox-color: var(--dg-accent);
+  --checkbox-color-hover: color-mix(in srgb, var(--dg-accent) 80%, white);
+  --checkbox-marker-color: var(--text-on-accent);
+  --checkbox-border-color: var(--text-faint);
+
+  --table-border-color: var(--dg-border);
+  --table-header-background: color-mix(in srgb, var(--dg-accent) 8%, transparent);
+  --table-header-background-hover: color-mix(in srgb, var(--dg-accent) 14%, transparent);
+  --table-row-alt-background: transparent;
+  --table-header-color: var(--text-normal);
+  --table-header-weight: 650;
+
+  --indentation-guide: var(--dg-border-soft);
+  --indentation-guide-active: color-mix(in srgb, var(--dg-accent) 40%, transparent);
+
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: var(--dg-tint);
+  --nav-item-background-selected: var(--dg-tint);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--dg-accent);
+  --nav-item-color-selected: var(--dg-accent);
+  --nav-indentation-guide-color: var(--dg-border-soft);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--dg-accent-2);
+
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--dg-accent);
+  --icon-color-focused: var(--dg-accent);
+
+  --slider-track-background: var(--background-modifier-border);
+  --slider-thumb-border-color: var(--dg-border);
+  --toggle-border-width: 0px;
+  --toggle-thumb-color: #ffffff;
+  --divider-color: var(--dg-border-soft);
+  --divider-color-hover: var(--dg-accent);
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+
+  --graph-line: var(--dg-border);
+  --graph-node: var(--dg-accent);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-node-focused: var(--dg-accent-2);
+  --graph-node-tag: var(--color-green);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-text: var(--text-normal);
+
+  /* Structure that must let the wallpaper through */
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --status-bar-background: transparent;
+  --status-bar-border-color: transparent;
+  --tab-container-background: transparent;
+  --tab-background-active: color-mix(in srgb, var(--dg-accent) 26%, transparent);
+  --tab-inner-background-active: transparent;
+  --tab-curve: 0px;
+  --tab-radius: var(--radius-m);
+  --tab-radius-active: var(--radius-m);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--dg-accent);
+  --tab-text-color-active: var(--dg-accent);
+  --tab-text-color-focused-active-current: var(--dg-accent);
+  --tab-outline-width: 0px;
+  --file-header-border: 0px solid transparent;
+  --header-height: 40px;
+
+  /* Dialogs, command palette, menus and suggestions: near-solid, set by Window opacity */
+  --modal-background: var(--dg-window);
+  --settings-background: var(--dg-window);
+  --modal-sidebar-background: var(--dg-window-side);
+  --prompt-background: var(--dg-window);
+  --menu-background: var(--dg-window);
+  --suggestion-background: var(--dg-window);
+  --modal-border-color: var(--dg-window-line);
+  --prompt-border-color: var(--dg-window-line);
+  --menu-border-color: var(--dg-window-line);
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+  --menu-border-width: 1px;
+  --modal-radius: var(--radius-l);
+  --prompt-radius: var(--radius-l);
+  --menu-radius: var(--radius-l);
+  --suggestion-radius: var(--radius-l);
+  --prompt-backdrop-filter: var(--dg-window-filter);
+  --menu-backdrop-filter: var(--dg-window-filter);
+  --suggestion-backdrop-filter: var(--dg-window-filter);
+}
+
+body.dg-round {
+  --dg-r: var(--dg-round-size);
+}
+
+/* ---------- 2. Wallpaper ---------- */
+html,
+body {
+  background-color: var(--dg-bg);
+}
+body {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-dim), transparent),
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-dim), transparent)
+    ),
+    var(--dg-wallpaper);
+  background-size: cover;
+  background-position: var(--dg-wp-position);
+  background-repeat: no-repeat;
+}
+
+/* About ":not(#dg)" in the selectors below: nothing has that id, so it changes nothing about what they
+   match. It makes them strong enough to win over Obsidian's own rules without !important, which means
+   a CSS snippet can still override any of them with !important. */
+/* Everything structural is see-through; only panes, menus and dialogs have glass */
+.app-container:not(#dg),
+.horizontal-main-container:not(#dg),
+.workspace:not(#dg),
+.workspace-split:not(#dg),
+.workspace-split:not(#dg).mod-root,
+.workspace-ribbon:not(#dg),
+.workspace-ribbon:not(#dg).mod-left,
+.workspace-ribbon:not(#dg).mod-right,
+.titlebar:not(#dg),
+.titlebar-inner:not(#dg),
+.status-bar:not(#dg),
+.workspace-tab-header-container:not(#dg),
+.workspace-tab-container:not(#dg),
+.workspace-leaf:not(#dg),
+.workspace-leaf-content:not(#dg),
+.workspace-leaf-content:not(#dg)[data-type],
+.view-content:not(#dg),
+.view-header:not(#dg),
+.sidebar-toggle-button:not(#dg),
+.workspace-sidedock-vault-actions:not(#dg) {
+  background: transparent;
+}
+
+/* ---------- 3. Panes (glass windows) ---------- */
+.workspace-tabs {
+  -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+}
+.workspace-tabs:not(#dg) {
+  background: var(--dg-pane);
+}
+:not(#dg):is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tabs {
+  background: var(--dg-side);
+}
+
+/* On the desktop the glass sits on its own layer behind the pane's content. A blur on the pane itself
+   stops blur from working on anything inside it, such as Media Library's search and filter bars.
+   The containment keeps Obsidian's pinned sidebar button inside its pane, as the blur used to. */
+body:not(.is-mobile) .workspace-tabs {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  contain: layout;
+}
+body:not(#dg):not(.is-mobile) .workspace-tabs {
+  background: transparent;
+}
+body:not(.is-mobile) .workspace-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--dg-pane);
+  -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+}
+body:not(.is-mobile) :is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) .workspace-tabs::before {
+  background: var(--dg-side);
+}
+
+body.dg-floating:not(.is-mobile) .workspace-tabs {
+  margin: calc(var(--dg-gap) / 2);
+  border: 1px solid var(--dg-border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow-s);
+}
+/* Obsidian sizes tab groups with width: 100% (in a sidebar) and height: 100% (in the main area).
+   With a margin on top of that they overflow their column by the margin, which squeezed the gap
+   between the left sidebar and the note. Let them stretch instead, so every gap is the same. */
+body.dg-floating:not(.is-mobile) .workspace-split.mod-horizontal > .workspace-tabs {
+  width: auto;
+  align-self: stretch;
+}
+body.dg-floating:not(.is-mobile) .workspace-split.mod-vertical > .workspace-tabs {
+  height: auto;
+  align-self: stretch;
+}
+/* Each floating pane has its own border, so the divider lines Obsidian draws inside it go. */
+body:not(#dg).dg-floating:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+body.dg-floating:not(.is-mobile) .workspace-ribbon.mod-left {
+  margin: calc(var(--dg-gap) / 2) 0 calc(var(--dg-gap) / 2) calc(var(--dg-gap) / 2);
+}
+body.dg-floating:not(.is-mobile) .status-bar {
+  margin: 0 calc(var(--dg-gap) * 1.5) var(--dg-gap);
+}
+body.dg-glow:not(.is-mobile).dg-floating .workspace-tabs.mod-active {
+  border-color: color-mix(in srgb, var(--dg-accent) 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--dg-accent) 22%, transparent),
+    0 10px 34px color-mix(in srgb, var(--dg-accent) 14%, transparent),
+    var(--shadow-s);
+}
+/* Each pane carries half the gap on every side, so two panes are one full gap apart. The window
+   edge gets the other half here, which makes it one full gap too. */
+body.dg-floating:not(.is-mobile) .horizontal-main-container {
+  box-sizing: border-box;
+  padding: calc(var(--dg-gap) / 2);
+}
+
+/* Declared as lengths so that Obsidian reads the worked-out number instead of the calc() text */
+@property --traffic-lights-offset-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 40px;
+}
+@property --traffic-lights-offset-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 40px;
+}
+/* macOS window buttons. They sit in the tab row, level with the tabs. They are wider than the
+   ribbon, so the ribbon and the panes beside it are joined into one sheet of glass: no gap or
+   border runs underneath the buttons. With the ribbon hidden they fit inside the first pane. */
+body.dg-floating.mod-macos.is-hidden-frameless:not(.is-mobile, .is-popout-modal, .starter) {
+  /* Obsidian centres the buttons in these sizes, so each is twice the distance to the middle */
+  --traffic-lights-offset-x: calc(var(--dg-gap) * 2 + 32px);
+  --traffic-lights-offset-y: calc(var(--dg-gap) * 2 + 52px);
+}
+body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  margin: calc(var(--dg-gap) / 2) 0 calc(var(--dg-gap) / 2) calc(var(--dg-gap) / 2);
+  padding-top: 58px; /* start the icons below the tab row */
+  -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  border: 1px solid var(--dg-border);
+  border-right: 0;
+  border-radius: var(--radius-l) 0 0 var(--radius-l);
+}
+body:not(#dg).dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background: var(--dg-side);
+}
+body:not(#dg).dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
+  background: var(--dg-pane);
+}
+/* With Obsidian's translucent window setting on, it clears the ribbon's colour, but not an image */
+body:not(#dg).is-translucent.dg-floating.mod-macos.show-ribbon:not(.is-mobile, .is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary) {
+  background-image: linear-gradient(var(--dg-side), var(--dg-side));
+}
+body:not(#dg).is-translucent.dg-floating.mod-macos.show-ribbon:not(.is-mobile, .is-fullscreen) .workspace-ribbon:is(.mod-left, .mod-primary).is-collapsed {
+  background-image: linear-gradient(var(--dg-pane), var(--dg-pane));
+}
+/* Pop-out windows have no ribbon to join, so their first pane keeps its left edge. */
+body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) :is(
+  :is(.mod-left-split, .mod-primary-split) .workspace-tabs,
+  .mod-root:where(:not(.workspace-window)) .workspace-tabs.mod-top-left-space,
+  .mod-root:where(:not(.workspace-window)) .workspace-split.mod-horizontal > .workspace-tabs.mod-top-left-space ~ .workspace-tabs
+) {
+  margin-left: 0;
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: none;
+}
+/* The vault name under the sidebar is the last piece of the same sheet, not a solid box */
+body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile {
+  width: auto;
+  align-self: stretch;
+  margin: 0 calc(var(--dg-gap) / 2) calc(var(--dg-gap) / 2) 0;
+  background: var(--dg-side);
+  -webkit-backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  backdrop-filter: blur(var(--dg-glass-blur)) saturate(1.25);
+  border: 1px solid var(--dg-border);
+  border-left: 0;
+  border-top-color: var(--dg-border-soft);
+  border-bottom-right-radius: var(--radius-l);
+}
+body.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-split.mod-primary-split > .workspace-tabs:nth-last-child(1 of .workspace-tabs) {
+  margin-bottom: 0;
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+}
+/* The outline of the active pane carries on around the ribbon it is joined to. The pane draws that
+   part itself, over the ribbon, and clicks pass through it. */
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-tabs.mod-top-left-space.mod-active {
+  z-index: calc(var(--layer-sidedock) + 1);
+}
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .workspace-tabs.mod-top-left-space.mod-active::after {
+  content: "";
+  position: absolute;
+  inset: -1px 100% -1px calc(var(--ribbon-width) * -1);
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--dg-accent) 55%, transparent);
+  border-width: 1px 0 0 1px;
+  border-radius: var(--radius-l) 0 0 0;
+}
+body.dg-glow.dg-floating.mod-macos.show-ribbon:not(.is-mobile) .mod-root .workspace-tabs.mod-top-left-space.mod-active:nth-last-child(1 of .workspace-tabs)::after {
+  border-bottom-width: 1px;
+  border-bottom-left-radius: var(--radius-l);
+}
+body:not(.dg-floating) .workspace-tabs {
+  border: 0;
+}
+body:not(.dg-floating) .workspace-split.mod-vertical > .workspace-tabs + .workspace-tabs,
+body:not(.dg-floating) :is(.mod-left-split, .mod-primary-split, .mod-right-split, .mod-secondary-split) {
+  border-color: var(--dg-border-soft);
+}
+.workspace-leaf-resize-handle {
+  background: transparent;
+}
+body:not(.is-mobile) .workspace-leaf-resize-handle:hover {
+  background: color-mix(in srgb, var(--dg-accent) 40%, transparent);
+}
+
+/* ---------- 4. Tabs, headers, ribbon, status bar ---------- */
+.workspace-tab-header-container {
+  --dg-tab-h: 36px;
+  height: calc(var(--dg-tab-h) + 14px);
+  padding: 6px 10px 6px;
+  border-bottom: 1px solid var(--dg-border-soft);
+  align-items: center;
+}
+.workspace-tab-header-container-inner {
+  gap: 4px;
+  align-items: center;
+}
+.workspace-tab-header {
+  height: var(--dg-tab-h);
+  padding: 0;
+}
+.workspace-tab-header-inner {
+  height: 100%;
+  align-items: center;
+}
+.mod-root .workspace-tab-header-inner {
+  padding: 0 14px;
+  gap: 8px;
+}
+.workspace-tab-header-inner-title {
+  font-size: var(--font-ui-small);
+}
+.workspace-tab-header,
+.workspace-tab-header-inner {
+  border-radius: var(--radius-m);
+}
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+  display: none;
+}
+.workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background: var(--background-modifier-hover);
+}
+/* The open tab: filled and outlined in the accent colour. Obsidian's own rule for it is more
+   specific than a plain selector, so this one is too (and the sidebars' tab icons get it as well). */
+.workspace-tab-header-container:not(#dg) .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--dg-accent) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 50%, transparent);
+}
+.workspace-tabs:not(#dg):not(.mod-active) .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: color-mix(in srgb, var(--dg-accent) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dg-accent) 26%, transparent);
+}
+.workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--dg-accent);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+body.dg-pill-tabs {
+  --tab-radius: 999px;
+  --tab-radius-active: 999px;
+}
+body.dg-pill-tabs .workspace-tab-header,
+body.dg-pill-tabs .workspace-tab-header-inner {
+  border-radius: 999px;
+}
+.view-header {
+  border-bottom: 0;
+}
+.view-header-title {
+  font-weight: 600;
+}
+.view-header-breadcrumb,
+.view-header-title-parent {
+  color: var(--text-faint);
+}
+.clickable-icon:hover,
+.view-action:hover,
+.nav-action-button:hover {
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-m);
+}
+.clickable-icon.is-active,
+.nav-action-button.is-active {
+  background: var(--dg-tint);
+  color: var(--dg-accent);
+}
+.workspace-ribbon .side-dock-ribbon-action:hover {
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-m);
+}
+
+.status-bar {
+  border: 0;
+  padding: 4px 8px;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+body.dg-pill-status .status-bar-item {
+  background: var(--dg-tint);
+  border-radius: 999px;
+  padding: 2px 11px;
+  color: var(--text-normal);
+}
+body.dg-pill-status .status-bar-item.mod-clickable:hover {
+  background: var(--dg-tint-strong);
+  color: var(--dg-accent);
+}
+body.dg-caps-labels .status-bar-item {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: calc(var(--font-ui-smaller) * 0.92);
+}
+body.dg-mono-ui .status-bar,
+body.dg-mono-ui .workspace-tab-header-inner-title,
+body.dg-mono-ui .nav-file-title-content,
+body.dg-mono-ui .nav-folder-title-content,
+body.dg-mono-ui .tree-item-inner {
+  font-family: var(--font-monospace);
+}
+body.dg-mono-ui .nav-file-title-content,
+body.dg-mono-ui .nav-folder-title-content,
+body.dg-mono-ui .tree-item-inner,
+body.dg-mono-ui .workspace-tab-header-inner-title {
+  font-size: calc(var(--font-ui-small) * 0.96);
+}
+
+/* ---------- 5. File tree and lists ---------- */
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+  border-radius: var(--radius-m);
+}
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  font-weight: 600;
+}
+.nav-header,
+.nav-buttons-container {
+  border-bottom: 0;
+}
+.search-input-container input,
+input[type="search"] {
+  border-radius: 999px;
+}
+
+/* ---------- 6. Editor and reading view ---------- */
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  caret-color: var(--dg-accent);
+}
+/* Links in notes, properties, Bases tables and Synapse's journal are underlined, so they read as
+   clickable. Not set for the whole app: plugins also use links for cards, posters and buttons. */
+.markdown-rendered,
+.markdown-source-view.mod-cm6,
+.metadata-container,
+.bases-table-container,
+.synapse-root .jr-body {
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --link-unresolved-decoration-style: dashed; /* the note does not exist yet */
+  --link-unresolved-decoration-color: currentColor;
+}
+:is(.markdown-rendered, .synapse-root .jr-body, .metadata-container, .bases-table-container) :is(.internal-link, .external-link, .metadata-link-inner),
+.markdown-source-view.mod-cm6 .cm-underline {
+  text-underline-offset: 0.2em;
+}
+.cm-s-obsidian .cm-formatting-header,
+.cm-s-obsidian .cm-formatting-quote {
+  color: var(--text-faint);
+}
+.cm-gutters,
+.cm-lineNumbers .cm-gutterElement {
+  color: var(--text-faint);
+}
+.cm-lineNumbers .cm-gutterElement.cm-active {
+  color: var(--dg-accent);
+}
+body.dg-cursorline .markdown-source-view.mod-cm6 .cm-line.cm-active {
+  background: color-mix(in srgb, var(--dg-accent) 7%, transparent);
+  border-radius: var(--radius-s);
+}
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  border-radius: var(--radius-m);
+}
+.markdown-rendered pre {
+  border: 1px solid var(--dg-border-soft);
+  background: var(--code-background);
+}
+.markdown-rendered code,
+.cm-s-obsidian span.cm-inline-code {
+  border-radius: var(--radius-s);
+}
+.markdown-rendered blockquote {
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  padding: 2px 14px;
+}
+.callout {
+  border-radius: var(--radius-m);
+  /* Clear glass: a light tint of the callout's colour, with the border marking the box */
+  border: 1px solid color-mix(in srgb, var(--callout-color) 45%, transparent);
+  background-color: color-mix(in srgb, var(--callout-color) 12%, transparent);
+  /* Older Obsidian versions and some custom callouts give the colour as "r, g, b". That makes the
+     two lines above invalid and this one valid; with a normal colour it is the other way round. */
+  background-image: linear-gradient(rgba(var(--callout-color), 0.12), rgba(var(--callout-color), 0.12));
+}
+.markdown-rendered img,
+.markdown-rendered .image-embed img {
+  border-radius: var(--radius-m);
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  border-color: var(--dg-border);
+}
+.internal-embed.markdown-embed {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--dg-border-soft);
+}
+.metadata-container {
+  border-radius: var(--radius-m);
+  --metadata-property-radius: var(--radius-s);
+  --metadata-property-radius-hover: var(--radius-s);
+  --metadata-property-radius-focus: var(--radius-s);
+}
+.canvas-node-container {
+  border-radius: var(--radius-m);
+  background: var(--dg-window);
+}
+
+/* ---------- 7. Menus, command palette, dialogs ---------- */
+/* Dialogs, the command palette, menus and suggestion lists get their fill from Obsidian's own
+   variables (see the tokens at the top): the pane tint, with their own opacity and blur.
+   Hover previews have no variable, so they are set here. */
+.popover {
+  background-color: var(--dg-window);
+  -webkit-backdrop-filter: var(--dg-window-filter);
+  backdrop-filter: var(--dg-window-filter);
+  border: 1px solid var(--dg-window-line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+.modal {
+  border-radius: var(--radius-l);
+  -webkit-backdrop-filter: var(--dg-window-filter);
+  backdrop-filter: var(--dg-window-filter);
+  box-shadow: var(--shadow-l);
+}
+.suggestion-container {
+  border: 1px solid var(--dg-window-line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+.tooltip,
+.notice {
+  background: color-mix(in srgb, var(--dg-solid) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--dg-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+.menu {
+  border-radius: var(--radius-l);
+}
+.menu-item {
+  border-radius: var(--radius-s);
+}
+.menu-item.selected,
+.menu-item:hover {
+  background: var(--dg-tint);
+  color: var(--dg-accent);
+}
+.menu-item.selected .menu-item-icon,
+.menu-item:hover .menu-item-icon {
+  color: var(--dg-accent);
+}
+.modal-bg {
+  background: var(--background-modifier-cover);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.modal-close-button:hover {
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-m);
+}
+/* Windows follow the corner setting; the sections inside them stay flush */
+:is(.modal, .modal-container .modal, .prompt, .suggestion-container, .popover, .menu) {
+  border-radius: var(--radius-l);
+}
+:is(.prompt-results, .prompt-instructions, .modal-header, .modal-content, .modal-title, .modal-button-container, .vertical-tab-header, .vertical-tab-content-container) {
+  border-radius: 0;
+}
+/* The search field is the top of the window: edge to edge, with one line under it */
+body .prompt-input-container {
+  border-radius: max(0px, var(--radius-l) - 1px) max(0px, var(--radius-l) - 1px) 0 0;
+}
+body input.prompt-input,
+body input.prompt-input:hover,
+body input.prompt-input:focus,
+body input.prompt-input:focus-visible {
+  border: 0 solid var(--dg-border);
+  border-bottom-width: 1px;
+  border-radius: max(0px, var(--radius-l) - 1px) max(0px, var(--radius-l) - 1px) 0 0;
+  background-color: var(--background-modifier-form-field);
+  box-shadow: none;
+  outline: none;
+}
+body input.prompt-input:focus,
+body input.prompt-input:focus-visible {
+  border-bottom-color: var(--dg-accent);
+}
+.suggestion-item {
+  border-radius: var(--radius-m);
+}
+.suggestion-item.is-selected {
+  background: var(--dg-tint);
+  box-shadow: inset 2px 0 0 0 var(--dg-accent);
+  color: var(--dg-accent);
+}
+/* On a rounded row the bar would bend round the corners, so it becomes a short straight one */
+body.dg-round .suggestion-item.is-selected {
+  box-shadow: none;
+  background-image: linear-gradient(var(--dg-accent), var(--dg-accent));
+  background-repeat: no-repeat;
+  background-position: 3px 50%;
+  background-size: 2px 55%;
+}
+.suggestion-item.is-selected .suggestion-icon,
+.suggestion-item.is-selected .suggestion-hotkey {
+  color: var(--dg-accent);
+}
+.prompt-instructions {
+  border-top: 1px solid var(--dg-border-soft);
+}
+.notice {
+  padding: 10px 16px;
+}
+.tooltip {
+  border-radius: var(--radius-m);
+}
+
+/* ---------- 8. Controls ---------- */
+:is(.modal, .setting-item, .vertical-tab-content, .prompt) button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not([class*="syn-"]):not([class*="jr-"]) {
+  background: var(--interactive-normal);
+  border: 1px solid var(--dg-border);
+  box-shadow: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+:is(.modal, .setting-item, .vertical-tab-content, .prompt) button:not(.clickable-icon):not(.mod-cta):not(.mod-warning):not([class*="syn-"]):not([class*="jr-"]):hover {
+  background: var(--interactive-hover);
+  border-color: var(--background-modifier-border-hover);
+}
+button.mod-cta {
+  background: var(--dg-accent);
+  color: var(--text-on-accent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--dg-accent) 28%, transparent);
+}
+button.mod-cta:hover {
+  background: var(--interactive-accent-hover);
+}
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="date"],
+textarea,
+select,
+.dropdown {
+  background-color: var(--background-modifier-form-field);
+  border: 1px solid var(--dg-border);
+}
+/* Dropdowns act as buttons, so they get the solid button fill */
+select,
+.dropdown {
+  background-color: var(--interactive-normal);
+}
+/* Obsidian draws the dropdown arrow as a background image (dark in light mode). Only the colour
+   of the image is changed here, never the repeat, size or position, which is what made the
+   arrow tile across the field before. */
+body.theme-dark .dropdown,
+body.theme-light .dropdown {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFF' opacity='0.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse, var(--dropdown-icon-background) 48%, transparent 50%);
+}
+input:focus,
+textarea:focus,
+select:focus,
+.dropdown:focus {
+  border-color: var(--dg-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dg-accent) 25%, transparent);
+}
+/* Properties are plain text on the pane: no box behind the names, no outline round the values.
+   The one being edited is still marked, by Obsidian's own highlight on its row. */
+body .metadata-property :is(input.metadata-property-key-input, .metadata-property-value input:not([type="checkbox"])),
+body .metadata-property :is(input.metadata-property-key-input, .metadata-property-value input:not([type="checkbox"])):is(:hover, :focus) {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.checkbox-container {
+  background: var(--background-modifier-border-hover);
+}
+.checkbox-container.is-enabled {
+  background: var(--dg-accent);
+}
+input[type="range"]::-webkit-slider-thumb {
+  background: var(--dg-accent);
+  border: 2px solid var(--text-on-accent);
+  box-shadow: none;
+}
+.setting-item {
+  border-color: var(--dg-border-soft);
+}
+.vertical-tab-nav-item {
+  border-radius: var(--radius-m);
+}
+.vertical-tab-nav-item.is-active {
+  background: var(--dg-tint);
+  color: var(--dg-accent);
+}
+.vertical-tab-header-group-title {
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+::selection {
+  background: var(--text-selection);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-active-thumb-bg);
+}
+
+/* ---------- 9. Synapse ----------
+   Synapse takes every colour from Obsidian's variables. Inside its view the surface
+   variables become faint tints, so cards and tiles read as frosted glass sitting on the
+   pane rather than as solid blocks, and the wallpaper stays visible through them. */
+body .synapse-root {
+  --background-primary: color-mix(in srgb, var(--dg-panel) 36%, transparent);
+  --background-secondary: color-mix(in srgb, var(--dg-panel-2) 50%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--dg-accent) 10%, transparent);
+  --syn-line: var(--dg-border);
+  --syn-soft: color-mix(in srgb, var(--dg-accent) 7%, transparent);
+  --syn-accent: var(--dg-accent);
+}
+/* The faint tints above are for cards, which sit on the pane. Anything that opens on top of
+   other content is a window: month and day pickers, the journal's search and month picker,
+   the enlarged chart, strip arrows and cards being dragged. */
+body .synapse-root :is(.syn-pop, .jr-picker, .syn-strip-nav, .syn-c.is-dragging, .syn-kpi.is-dragging),
+body .syn-overlay-panel {
+  background: var(--dg-window);
+  -webkit-backdrop-filter: var(--dg-window-filter);
+  backdrop-filter: var(--dg-window-filter);
+  border: 1px solid var(--dg-border);
+}
+body .synapse-root :is(.syn-pop, .jr-picker),
+body .syn-overlay-panel {
+  border-radius: var(--radius-l);
+}
+body:not(#dg) .synapse-root :is(.syn-pop, .jr-picker),
+body:not(#dg) .syn-overlay-panel {
+  border-color: var(--dg-window-line);
+}
+/* The journal's year page opens over the page you were reading and has the same glass. So that the
+   text underneath does not show through it, that page is hidden while the year is open. The year
+   is added after the page, so the page is then no longer the last thing in the journal. */
+body .synapse-root .jr-main > :is(.jr-paged, .jr-scroll):not(:last-child) {
+  visibility: hidden;
+}
+/* Headers that stay put while content scrolls underneath them */
+body .synapse-root .syn-top {
+  background: var(--dg-window);
+  -webkit-backdrop-filter: var(--dg-window-filter);
+  backdrop-filter: var(--dg-window-filter);
+}
+body .synapse-root :is(.syn-corr-corner, .syn-corr-band, .syn-corr-col, .syn-corr-grp, .syn-corr-row) {
+  background: var(--dg-window);
+}
+body .synapse-root .syn-card,
+body .synapse-root .syn-stats,
+body .synapse-root .syn-trend,
+body .synapse-root .syn-brief {
+  border-color: var(--dg-border);
+}
+body .synapse-root .syn-card {
+  box-shadow: 0 1px 0 color-mix(in srgb, white 5%, transparent) inset;
+}
+body .synapse-root .syn-stats {
+  background: var(--dg-border-soft);
+}
+body .synapse-root .syn-rail {
+  background: color-mix(in srgb, var(--dg-panel-2) 55%, transparent);
+  border-right-color: var(--dg-border-soft);
+}
+body .synapse-root .syn-rail-item.is-active {
+  background: var(--dg-tint);
+  box-shadow: inset 2px 0 0 var(--dg-accent);
+}
+body .synapse-root .syn-kpi:hover {
+  background: color-mix(in srgb, var(--dg-accent) 11%, transparent);
+}
+body .synapse-root .syn-kpi:hover .syn-kpi-label,
+body .synapse-root .syn-kpi:hover .syn-kpi-value {
+  color: var(--text-normal);
+}
+body.dg-caps-labels .synapse-root .syn-kpi-label,
+body.dg-caps-labels .synapse-root .syn-stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: calc(var(--font-ui-smaller) * 0.95);
+}
+body.dg-mono-ui .synapse-root .syn-kpi-value,
+body.dg-mono-ui .synapse-root .syn-stat-value {
+  font-family: var(--font-monospace);
+  letter-spacing: -0.02em;
+}
+body .synapse-root .syn-svg text {
+  fill: var(--text-faint);
+}
+
+/* ---------- 10. Phones and tablets ---------- */
+/* Obsidian thins menus and prompts by a further 10% on mobile; Window opacity already decides that. */
+body.is-mobile {
+  --blur-opacity-m: 100%;
+}
+/* Drawer glitch fix: iOS WebKit keeps stale compositing layers for backdrop-filter on
+   elements that slide in and out, and a blurred pane that slides over the drawer samples the
+   drawer's dark fill. So on phones the panes and drawers get NO backdrop-filter; their tint is
+   already a translucent colour. The drawers are also isolated on their own layer. */
+body:not(#dg).is-mobile .workspace-tabs {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* The drawer element itself paints nothing. Obsidian animates the drawer's contents, so the
+   fill lives on the inner element and moves with it instead of appearing at full size first.
+   (No transform on the drawer: that would override Obsidian's own slide animation.) */
+body.is-mobile .workspace-drawer {
+  border-color: var(--dg-border);
+}
+body:not(#dg).is-mobile .workspace-drawer {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.is-mobile .workspace-drawer-inner {
+  animation: dg-drawer-fill 260ms ease-out both;
+}
+body:not(#dg).is-mobile .workspace-drawer-inner {
+  /* Sidebar tint over an extra dimming layer */
+  background:
+    linear-gradient(var(--dg-side), var(--dg-side)),
+    linear-gradient(
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent),
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent)
+    );
+}
+@keyframes dg-drawer-fill {
+  from { background-color: transparent; opacity: 0; }
+  to { opacity: 1; }
+}
+body:not(#dg).is-mobile .workspace-drawer-backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:not(#dg).is-mobile .workspace-drawer-active-tab-container,
+body:not(#dg).is-mobile .workspace-drawer-tab-container,
+body:not(#dg).is-mobile .workspace-drawer-header,
+body:not(#dg).is-mobile .workspace-drawer-vault-actions,
+body:not(#dg).is-mobile .workspace-drawer .workspace-leaf,
+body:not(#dg).is-mobile .workspace-drawer .workspace-leaf-content,
+body:not(#dg).is-mobile .workspace-drawer .nav-header,
+body:not(#dg).is-mobile .workspace-drawer .nav-buttons-container,
+body:not(#dg).is-mobile .workspace-drawer .nav-files-container,
+body:not(#dg).is-mobile .workspace-drawer .view-content {
+  background-color: transparent;
+}
+body.is-mobile .mobile-navbar {
+  background: color-mix(in srgb, var(--dg-solid) 90%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  border-top: 1px solid var(--dg-border);
+}
+body.is-mobile .mobile-navbar-action:active,
+body.is-mobile .mobile-navbar-action.is-active {
+  background: var(--dg-tint);
+  border-radius: 999px;
+}
+body.is-mobile .view-header {
+  padding-inline: 8px;
+}
+/* Phone sheets run to the screen edge, where the rounded screen corners would cut a
+   square frame. No side or bottom borders there; only the top corners are rounded. */
+body.is-phone .modal,
+body.is-phone .prompt {
+  border-left-width: 0;
+  border-right-width: 0;
+  border-bottom-width: 0;
+  border-radius: var(--dg-sheet-r) var(--dg-sheet-r) 0 0;
+}
+
+/* Obsidian gives windows, rows and the search field its own touch sizes on phones and tablets.
+   They follow the corner setting instead. */
+body:not(#dg).is-mobile :is(.prompt, .suggestion-container, .menu, .popover) {
+  border-radius: var(--radius-l);
+}
+body:not(#dg).is-mobile :is(.prompt, .suggestion-container) .suggestion-item,
+body:not(#dg).is-mobile .menu .menu-group {
+  border-radius: var(--radius-m);
+}
+body:not(#dg).is-mobile :is(.menu .menu-scroll, .prompt .prompt-results) {
+  border-radius: 0;
+}
+body:not(#dg).is-tablet .menu .menu-item {
+  border-radius: var(--radius-m);
+}
+/* On phones the rows of a group are joined into one box, so only its outer corners are rounded */
+body:not(#dg).is-phone .menu .menu-item {
+  border-radius: 0;
+}
+body:not(#dg).is-phone .menu .menu-item:first-child {
+  border-top-left-radius: var(--radius-m);
+  border-top-right-radius: var(--radius-m);
+}
+body:not(#dg).is-phone .menu .menu-item:last-child {
+  border-bottom-left-radius: var(--radius-m);
+  border-bottom-right-radius: var(--radius-m);
+}
+body:not(#dg).is-tablet .prompt :is(.prompt-input-container, .prompt-input) {
+  border-radius: max(0px, var(--radius-l) - 1px) max(0px, var(--radius-l) - 1px) 0 0;
+}
+/* Phone sheets touch the bottom of the screen, so only their top corners are rounded */
+body:not(#dg).is-phone .prompt,
+body:not(#dg).is-mobile .menu.mod-sheet {
+  border-radius: var(--dg-sheet-r) var(--dg-sheet-r) 0 0;
+}
+body:not(#dg).is-phone .prompt :is(.prompt-input-container, .prompt-input) {
+  border-radius: var(--radius-m);
+}
+
+/* iPad fix: on tablets the sidebars are drawers too (is-mobile + is-tablet), but they are
+   often pinned beside the note instead of sliding over it, and the phone rule that paints the
+   fill on .workspace-drawer-inner did not reach them, leaving the sidebar see-through. Here the
+   same fill is painted on the drawer itself and its inner layers stay clear, so the tint is
+   applied exactly once. Phones are untouched (everything is scoped to body.is-tablet). */
+body.is-tablet {
+  /* iPad sidebar opacity: raise for more solid, lower for more see-through */
+  --dg-t-side-alpha: 74%;
+  /* iPad sidebar blur: 0px turns it off */
+  --dg-t-side-blur: 8px;
+}
+body.is-tablet .workspace-drawer {
+  border-color: var(--dg-border);
+}
+body:not(#dg).is-tablet .workspace-drawer {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--dg-panel-2) max(var(--dg-alpha), var(--dg-t-side-alpha)), transparent),
+      color-mix(in srgb, var(--dg-panel-2) max(var(--dg-alpha), var(--dg-t-side-alpha)), transparent)
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent),
+      color-mix(in srgb, var(--dg-dim-color) var(--dg-m-side-dim), transparent)
+    );
+  -webkit-backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--dg-t-side-blur)) saturate(1.2);
+}
+body.is-tablet .workspace-drawer-inner {
+  animation: none;
+}
+body:not(#dg).is-tablet .workspace-drawer-inner {
+  background: transparent;
+}
+body:not(#dg).is-tablet .workspace-drawer .workspace-tabs,
+body:not(#dg).is-tablet .workspace-drawer .workspace-split {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- 11. Accessibility fallbacks ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  body {
+    --dg-panel-opacity: 96%;
+    --dg-window-opacity: 100%;
+    --dg-glass-blur: 0px;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body {
+    --dg-panel-opacity: 90%;
+  }
+}
+
+/* ---------- Large windows on the computer: lighter effects ----------
+   Blurring a whole pane, and clipping it to round corners, each make the computer keep extra full-size copies of the window
+   (about 43 MB apiece on a 5K screen). They added up to well over 1 GB, and once graphics memory ran out, parts of the window
+   were left blank. The tint, borders, gaps, glow and round corners stay; the wallpaper just shows through unblurred.
+   Phones and tablets are not affected. */
+body:not(#dg):not(.is-mobile) .workspace-tabs::before,
+body:not(#dg):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary),
+body:not(#dg):not(.is-mobile) .workspace-split.mod-primary-split .workspace-sidedock-vault-profile,
+body:not(#dg):not(.is-mobile) .modal-bg {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.dg-floating:not(.is-mobile) .workspace-tabs { overflow: visible; }
+body.dg-floating:not(.is-mobile) .workspace-tabs::before { border-radius: inherit; }
