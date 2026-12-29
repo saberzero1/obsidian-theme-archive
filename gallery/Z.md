@@ -16,7 +16,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/zario"><img src="../themes/zario/screenshot.png" alt="Zario" width="100%" loading="lazy"></a><br><a href="../themes/zario"><b>Zario</b></a></td>
 <td width="33%" valign="top"><a href="../themes/zed-one-light-and-dark"><img src="../themes/zed-one-light-and-dark/screenshot.png" alt="Zed One Light and Dark" width="100%" loading="lazy"></a><br><a href="../themes/zed-one-light-and-dark"><b>Zed One Light and Dark</b></a></td>
-<td width="33%" valign="top"><a href="../themes/zen"><img src="../themes/zen/screenshot.png" alt="Zen" width="100%" loading="lazy"></a><br><a href="../themes/zen"><b>Zen</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/zen"><img src="../themes/zen/screenshot.png" alt="Zen" width="100%" loading="lazy"></a><br><a href="../themes/zen"><b>Zen</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/zen-forest"><img src="../themes/zen-forest/screenshot.png" alt="Zen Forest" width="100%" loading="lazy"></a><br><a href="../themes/zen-forest"><b>Zen Forest</b></a></td>

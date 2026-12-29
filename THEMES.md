@@ -1496,7 +1496,7 @@
 | [Zacess Warm](themes/zacess-warm) | [zacesshq/obsidian-theme-warm](https://github.com/zacesshq/obsidian-theme-warm) | 7 | 1.6.0 | listed | [view](themes/zacess-warm/screenshot.png) |
 | [Zario](themes/zario) | [nazarioricardo/zario-obsidian](https://github.com/nazarioricardo/zario-obsidian) | 1 | 1.0.0 | listed | [view](themes/zario/screenshot.png) |
 | [Zed One Light and Dark](themes/zed-one-light-and-dark) | [bilibilijojo/zed-one-light-and-dark](https://github.com/bilibilijojo/zed-one-light-and-dark) | 4 | 1.0.7 | listed | [view](themes/zed-one-light-and-dark/screenshot.png) |
-| [Zen](themes/zen) | [laughmaker/Zen](https://github.com/laughmaker/Zen) | 124 | 9.0.19 | delisted | [view](themes/zen/screenshot.png) |
+| [Zen](themes/zen) | [laughmaker/Zen](https://github.com/laughmaker/Zen) | 124 | 9.0.19 | listed | [view](themes/zen/screenshot.png) |
 | [Zen Forest](themes/zen-forest) | [hobbysoftwaredeveloper/Zen-Forest](https://github.com/hobbysoftwaredeveloper/Zen-Forest) | 3 | 1.0.2 | listed | [view](themes/zen-forest/screenshot.png) |
 | [Zenburn](themes/zenburn) | [danyim/obsidian-zenburn](https://github.com/danyim/obsidian-zenburn) | 22 | 1.5.2 | listed | [view](themes/zenburn/screenshot.png) |
 | [Zencode](themes/zencode) | [tmdautov/obsidian-zencode-theme](https://github.com/tmdautov/obsidian-zencode-theme) | 2 | 1.0.0 | listed | [view](themes/zencode/screenshot.png) |
