@@ -93,7 +93,7 @@
 | [Astrum](themes/astrum) | [serena-sheng/obsidian-astrum](https://github.com/serena-sheng/obsidian-astrum) | 2 | 1.0.1 | listed | [view](themes/astrum/screenshot.png) |
 | [Astryx](themes/astryx) | [brankoslavkov/astryx-obsidian](https://github.com/brankoslavkov/astryx-obsidian) | 13 | 0.2.7 | listed | [view](themes/astryx/screenshot.png) |
 | [Atelier](themes/atelier) | [bsbbera/atelier-obsidian](https://github.com/bsbbera/atelier-obsidian) | 8 | 2.0.1 | listed | [view](themes/atelier/screenshot.png) |
-| [Atlas VTT](themes/atlas-vtt) | [bytemirror/atlas-vtt-theme](https://github.com/bytemirror/atlas-vtt-theme) | 4 | 1.3.0 | listed, repo gone | [view](themes/atlas-vtt/screenshot.png) |
+| [Atlas VTT](themes/atlas-vtt) | [bytemirror/atlas-vtt-theme](https://github.com/bytemirror/atlas-vtt-theme) | 4 | 1.3.0 | listed | [view](themes/atlas-vtt/screenshot.png) |
 | [Atlaspuccin](themes/atlaspuccin) | [ayydany/obsidian-atlaspuccin](https://github.com/ayydany/obsidian-atlaspuccin) | 3 | 1.0.2 | listed | [view](themes/atlaspuccin/screenshot.png) |
 | [Atom](themes/atom) | [kognise/obsidian-atom](https://github.com/kognise/obsidian-atom) | 18 | 0.0.0 | listed | [view](themes/atom/screenshot.png) |
 | [Atom-Darker](themes/atom-darker) | [henriquemanduca/atom-darker-theme](https://github.com/henriquemanduca/atom-darker-theme) | 2 | 1.0.0 | delisted | [view](themes/atom-darker/screenshot.png) |
