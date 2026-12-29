@@ -116,7 +116,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/coding-agent"><img src="../themes/coding-agent/screenshot.png" alt="Coding Agent" width="100%" loading="lazy"></a><br><a href="../themes/coding-agent"><b>Coding Agent</b></a></td>
 <td width="33%" valign="top"><a href="../themes/coffee"><img src="../themes/coffee/screenshot.png" alt="Coffee" width="100%" loading="lazy"></a><br><a href="../themes/coffee"><b>Coffee</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/coffee-folio"><img src="../themes/coffee-folio/screenshot.webp" alt="Coffee Folio" width="100%" loading="lazy"></a><br><a href="../themes/coffee-folio"><b>Coffee Folio</b></a></td>
+<td width="33%" valign="top"><a href="../themes/coffee-folio"><img src="../themes/coffee-folio/screenshot.png" alt="Coffee Folio" width="100%" loading="lazy"></a><br><a href="../themes/coffee-folio"><b>Coffee Folio</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/coffee-gold"><img src="../themes/coffee-gold/screenshot.png" alt="Coffee Gold" width="100%" loading="lazy"></a><br><a href="../themes/coffee-gold"><b>Coffee Gold</b></a></td>
