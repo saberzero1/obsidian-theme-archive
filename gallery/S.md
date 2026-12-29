@@ -71,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/serika"><img src="../themes/serika/screenshot.png" alt="Serika" width="100%" loading="lazy"></a><br><a href="../themes/serika"><b>Serika</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/settled-ink"><img src="../themes/settled-ink/screenshot.png" alt="Settled Ink" width="100%" loading="lazy"></a><br><a href="../themes/settled-ink"><b>Settled Ink</b></a></td>
-<td width="33%" valign="top"><a href="../themes/seychelles-dusk"><img src="../themes/seychelles-dusk/screenshot.webp" alt="Seychelles Dusk" width="100%" loading="lazy"></a><br><a href="../themes/seychelles-dusk"><b>Seychelles Dusk</b></a></td>
+<td width="33%" valign="top"><a href="../themes/seychelles-dusk"><img src="../themes/seychelles-dusk/screenshot.png" alt="Seychelles Dusk" width="100%" loading="lazy"></a><br><a href="../themes/seychelles-dusk"><b>Seychelles Dusk</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/shade-sanctuary"><img src="../themes/shade-sanctuary/screenshot.png" alt="Shade Sanctuary" width="100%" loading="lazy"></a><br><a href="../themes/shade-sanctuary"><b>Shade Sanctuary</b></a></td>
