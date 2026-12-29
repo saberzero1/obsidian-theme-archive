@@ -116,7 +116,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/praxis"><img src="../themes/praxis/screenshot.png" alt="Praxis" width="100%" loading="lazy"></a><br><a href="../themes/praxis"><b>Praxis</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/precision"><img src="../themes/precision/screenshot.png" alt="Precision" width="100%" loading="lazy"></a><br><a href="../themes/precision"><b>Precision</b></a></td>
-<td width="33%" valign="top"><a href="../themes/preprint"><img src="../themes/preprint/screenshot.png" alt="Preprint" width="100%" loading="lazy"></a><br><a href="../themes/preprint"><b>Preprint</b></a></td>
+<td width="33%" valign="top"><a href="../themes/preprint"><img src="../themes/preprint/screenshot.webp" alt="Preprint" width="100%" loading="lazy"></a><br><a href="../themes/preprint"><b>Preprint</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/primary"><img src="../themes/primary/screenshot.png" alt="Primary" width="100%" loading="lazy"></a><br><a href="../themes/primary"><b>Primary</b></a> <sub>(no longer listed)</sub></td>
