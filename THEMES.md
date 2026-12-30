@@ -1207,7 +1207,7 @@
 | [Sangreal](themes/sangreal) | [white0dry/obsidian-sangreal](https://github.com/white0dry/obsidian-sangreal) | 6 | 1.0.5 | listed | [view](themes/sangreal/screenshot.png) |
 | [Sanguine](themes/sanguine) | [satchelmouth/Obsidian-Theme-Sanguine](https://github.com/satchelmouth/Obsidian-Theme-Sanguine) | 1 | 1.0.0 | delisted | [view](themes/sanguine/screenshot.png) |
 | [Saori Green Bubble](themes/saori-green-bubble) | [innerwork-saori/obsidian-saori-green-bubble](https://github.com/innerwork-saori/obsidian-saori-green-bubble) | 1 | 1.0.0 | listed | [view](themes/saori-green-bubble/screenshot.png) |
-| [Saori Neobrutalism](themes/saori-neobrutalism) | [innerwork-saori/obsidian-saori-neobrutalism](https://github.com/innerwork-saori/obsidian-saori-neobrutalism) | 4 | 1.0.3 | listed | [view](themes/saori-neobrutalism/screenshot.png) |
+| [Saori Neobrutalism](themes/saori-neobrutalism) | [innerwork-saori/obsidian-saori-neobrutalism](https://github.com/innerwork-saori/obsidian-saori-neobrutalism) | 4 | 1.0.3 | delisted | [view](themes/saori-neobrutalism/screenshot.png) |
 | [Saori Retro Messenger](themes/saori-retro-messenger) | [innerwork-saori/obsidian-saori-retro-messenger](https://github.com/innerwork-saori/obsidian-saori-retro-messenger) | 1 | 1.0.0 | listed | [view](themes/saori-retro-messenger/screenshot.png) |
 | [Saori Sticky](themes/saori-sticky) | [innerwork-saori/obsidian-saori-sticky](https://github.com/innerwork-saori/obsidian-saori-sticky) | 2 | 1.0.1 | listed | [view](themes/saori-sticky/screenshot.png) |
 | [SAzure Glass](themes/sazure-glass) | [sasecurityn/SAzure-Glass](https://github.com/sasecurityn/SAzure-Glass) | 2 | 1.0.1 | listed | [view](themes/sazure-glass/screenshot.png) |
