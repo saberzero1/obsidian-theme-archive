@@ -1400,7 +1400,7 @@
 | [Universitario](themes/universitario) | [wulflo/obsidian-3Sumaq](https://github.com/wulflo/obsidian-3Sumaq) | 11 | 2.1.31 | listed | [view](themes/universitario/screenshot.png) |
 | [unsent-letters](themes/unsent-letters) | [antonabbac/unsent-letters](https://github.com/antonabbac/unsent-letters) | 4 | 2.1.0 | listed | [view](themes/unsent-letters/screenshot.png) |
 | [Ursa](themes/ursa) | [obsidian-ezs/obsidian-ursa](https://github.com/obsidian-ezs/obsidian-ursa) | 2 | 0.0.0 | listed | [view](themes/ursa/screenshot.png) |
-| [Urushi](themes/urushi) | [matthew-pot/obsidian-urushi](https://github.com/matthew-pot/obsidian-urushi) | 1 | 0.8.6 | listed | [view](themes/urushi/screenshot.webp) |
+| [Urushi](themes/urushi) | [matthew-pot/obsidian-urushi](https://github.com/matthew-pot/obsidian-urushi) | 1 | 0.8.6 | listed | [view](themes/urushi/screenshot.png) |
 | [Utility Materials](themes/utility-materials) | [utility-materials/umi-obsidian-theme](https://github.com/utility-materials/umi-obsidian-theme) | 1 | 0.1.0 | listed | [view](themes/utility-materials/screenshot.png) |
 | [Vanilla AMOLED](themes/vanilla-amoled) | [sakuraisayeki/vanilla-amoled-theme](https://github.com/sakuraisayeki/vanilla-amoled-theme) | 1 | 1.0.0 | listed | [view](themes/vanilla-amoled/screenshot.png) |
 | [Vanilla AMOLED Color](themes/vanilla-amoled-color) | [sskki-exe/vanilla-amoled-theme-color](https://github.com/sskki-exe/vanilla-amoled-theme-color) | 1 | 1.0.0 | listed | [view](themes/vanilla-amoled-color/screenshot.png) |
