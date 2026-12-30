@@ -21,6 +21,9 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/unsent-letters"><img src="../themes/unsent-letters/screenshot.png" alt="unsent-letters" width="100%" loading="lazy"></a><br><a href="../themes/unsent-letters"><b>unsent-letters</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ursa"><img src="../themes/ursa/screenshot.png" alt="Ursa" width="100%" loading="lazy"></a><br><a href="../themes/ursa"><b>Ursa</b></a></td>
+<td width="33%" valign="top"><a href="../themes/urushi"><img src="../themes/urushi/screenshot.webp" alt="Urushi" width="100%" loading="lazy"></a><br><a href="../themes/urushi"><b>Urushi</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/utility-materials"><img src="../themes/utility-materials/screenshot.png" alt="Utility Materials" width="100%" loading="lazy"></a><br><a href="../themes/utility-materials"><b>Utility Materials</b></a></td>
 </tr>
 </table>
