@@ -1190,7 +1190,7 @@
 | [Safi-V2](themes/safi-v2) | [abdulkader-safi/obsidian-safi-theme-v2](https://github.com/abdulkader-safi/obsidian-safi-theme-v2) | 1 | 1.0.0 | listed | [view](themes/safi-v2/screenshot.png) |
 | [Saga](themes/saga) | [lobrenov/saga-theme](https://github.com/lobrenov/saga-theme) | 9 | 0.3.1 | listed | [view](themes/saga/screenshot.png) |
 | [Sageveil](themes/sageveil) | [sageveil/obsidian](https://github.com/sageveil/obsidian) | 4 | 0.2.8 | listed | [view](themes/sageveil/screenshot.png) |
-| [Sagewood](themes/sagewood) | [sagewood-theme/obsidian](https://github.com/sagewood-theme/obsidian) | 1 | 1.0.0 | listed | [view](themes/sagewood/screenshot.png) |
+| [Sagewood](themes/sagewood) | [s3xsi/obsidian](https://github.com/s3xsi/obsidian) | 1 | 1.0.0 | listed | [view](themes/sagewood/screenshot.png) |
 | [Saint Red Paper](themes/saint-red-paper) | [saint0721/saint-red-paper](https://github.com/saint0721/saint-red-paper) | 30 | 1.6.2 | listed | [view](themes/saint-red-paper/screenshot.png) |
 | [Sakurajima](themes/sakurajima) | [daiki48/sakurajima.obsidian](https://github.com/daiki48/sakurajima.obsidian) | 6 | 1.4.0 | listed | [view](themes/sakurajima/screenshot.png) |
 | [Salamander](themes/salamander) | [jasonpersinger/obsidian-salamander](https://github.com/jasonpersinger/obsidian-salamander) | 1 | 2.0.0 | listed | [view](themes/salamander/screenshot.png) |
