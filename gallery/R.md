@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/red-shadow"><img src="../themes/red-shadow/screenshot.png" alt="Red-Shadow" width="100%" loading="lazy"></a><br><a href="../themes/red-shadow"><b>Red-Shadow</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/redacted"><img src="../themes/redacted/screenshot.webp" alt="Redacted" width="100%" loading="lazy"></a><br><a href="../themes/redacted"><b>Redacted</b></a></td>
+<td width="33%" valign="top"><a href="../themes/redacted"><img src="../themes/redacted/screenshot.png" alt="Redacted" width="100%" loading="lazy"></a><br><a href="../themes/redacted"><b>Redacted</b></a></td>
 <td width="33%" valign="top"><a href="../themes/redshift-oled-blue-light-filter"><img src="../themes/redshift-oled-blue-light-filter/screenshot.png" alt="RedShift - OLED Blue Light Filter" width="100%" loading="lazy"></a><br><a href="../themes/redshift-oled-blue-light-filter"><b>RedShift - OLED Blue Light Filter</b></a></td>
 </tr>
 <tr>

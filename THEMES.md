@@ -729,7 +729,7 @@
 | [Lapfly](themes/lapfly) | [johncattrall/obsidian-lapfly](https://github.com/johncattrall/obsidian-lapfly) | 5 | 1.0.4 | listed | [view](themes/lapfly/screenshot.png) |
 | [Lareia](themes/lareia) | [ybraz/lareia-theme](https://github.com/ybraz/lareia-theme) | 2 | 1.0.1 | listed | [view](themes/lareia/screenshot.png) |
 | [Lark](themes/lark) | [leon4z/obsidian-lark-theme](https://github.com/leon4z/obsidian-lark-theme) | 9 | 1.0.8 | listed | [view](themes/lark/screenshot.png) |
-| [Latenors UI](themes/latenors-ui) | [latenors/latenors-ui](https://github.com/latenors/latenors-ui) | 2 | 1.4.0 | listed | [view](themes/latenors-ui/screenshot.webp) |
+| [Latenors UI](themes/latenors-ui) | [latenors/latenors-ui](https://github.com/latenors/latenors-ui) | 2 | 1.4.0 | listed | [view](themes/latenors-ui/screenshot.png) |
 | [LaTeX](themes/latex) | [benf2004/Obsidian-LaTeX-Theme](https://github.com/benf2004/Obsidian-LaTeX-Theme) | 7 | 1.1.3 | listed | [view](themes/latex/screenshot.png) |
 | [Lathe](themes/lathe) | [ymolodtsov/obsidian-lathe](https://github.com/ymolodtsov/obsidian-lathe) | 7 | 1.0.19 | listed | [view](themes/lathe/screenshot.jpg) |
 | [Latsidian](themes/latsidian) | [howardzhangdqs/Latsidian](https://github.com/howardzhangdqs/Latsidian) | 2 | 1.0.0.20260401 | listed | [view](themes/latsidian/screenshot.png) |
@@ -1156,7 +1156,7 @@
 | [Red](themes/red) | [hat-im/obsidian-red-theme](https://github.com/hat-im/obsidian-red-theme) | 2 | 1.0.1 | listed | [view](themes/red/screenshot.png) |
 | [Red Graphite](themes/red-graphite) | [seanwcom/Red-Graphite-for-Obsidian](https://github.com/seanwcom/Red-Graphite-for-Obsidian) | 21 | 1.0.5 | listed | [view](themes/red-graphite/screenshot.png) |
 | [Red-Shadow](themes/red-shadow) | [dkliberty/Red-Shadow](https://github.com/dkliberty/Red-Shadow) | 1 | 1.0.0 | delisted | [view](themes/red-shadow/screenshot.png) |
-| [Redacted](themes/redacted) | [erni0k/Redacted](https://github.com/erni0k/Redacted) | 1 | 1.0.0 | listed | [view](themes/redacted/screenshot.webp) |
+| [Redacted](themes/redacted) | [erni0k/Redacted](https://github.com/erni0k/Redacted) | 1 | 1.0.0 | listed | [view](themes/redacted/screenshot.png) |
 | [RedShift - OLED Blue Light Filter](themes/redshift-oled-blue-light-filter) | [norderan/RedShift-obsidian-theme](https://github.com/norderan/RedShift-obsidian-theme) | 2 | 1.0.2 | listed | [view](themes/redshift-oled-blue-light-filter/screenshot.png) |
 | [Refined Default](themes/refined-default) | [faisaltamanojr/Refined-Default](https://github.com/faisaltamanojr/Refined-Default) | 3 | 1.0.2 | listed | [view](themes/refined-default/screenshot.png) |
 | [Reitz LaTeX](themes/reitz-latex) | [kennethreitz/obsidian-reitz-latex](https://github.com/kennethreitz/obsidian-reitz-latex) | 2 | 1.3.3 | listed | [view](themes/reitz-latex/screenshot.png) |
