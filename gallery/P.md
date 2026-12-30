@@ -80,7 +80,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/pixel-blue"><img src="../themes/pixel-blue/screenshot.jpg" alt="pixel-blue" width="100%" loading="lazy"></a><br><a href="../themes/pixel-blue"><b>pixel-blue</b></a></td>
-<td width="33%" valign="top"><a href="../themes/pixelation"><img src="../themes/pixelation/screenshot.webp" alt="Pixelation" width="100%" loading="lazy"></a><br><a href="../themes/pixelation"><b>Pixelation</b></a></td>
+<td width="33%" valign="top"><a href="../themes/pixelation"><img src="../themes/pixelation/screenshot.png" alt="Pixelation" width="100%" loading="lazy"></a><br><a href="../themes/pixelation"><b>Pixelation</b></a></td>
 <td width="33%" valign="top"><a href="../themes/plagx-writer"><img src="../themes/plagx-writer/screenshot.png" alt="Plagx Writer" width="100%" loading="lazy"></a><br><a href="../themes/plagx-writer"><b>Plagx Writer</b></a></td>
 </tr>
 <tr>
