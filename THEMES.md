@@ -341,7 +341,7 @@
 | [Coffee Gold](themes/coffee-gold) | [tutivsoft-com/obsidian-theme-coffee-gold](https://github.com/tutivsoft-com/obsidian-theme-coffee-gold) | 5 | 3.7.2 | listed | [view](themes/coffee-gold/screenshot.png) |
 | [Cognia Noir](themes/cognia-noir) | [randomusername21349/cognia-noir](https://github.com/randomusername21349/cognia-noir) | 30 | 1.10.41 | listed | [view](themes/cognia-noir/screenshot.png) |
 | [Color Notes](themes/color-notes) | [tutivsoft-com/obsidian-theme-color-notes](https://github.com/tutivsoft-com/obsidian-theme-color-notes) | 5 | 3.4.2 | listed | [view](themes/color-notes/screenshot.png) |
-| [ColorChoice](themes/colorchoice) | [denissamoylovla/colorchoice](https://github.com/denissamoylovla/colorchoice) | 1 | 1.3.4 | listed | [view](themes/colorchoice/screenshot.webp) |
+| [ColorChoice](themes/colorchoice) | [denissamoylovla/colorchoice](https://github.com/denissamoylovla/colorchoice) | 1 | 1.3.4 | listed | [view](themes/colorchoice/screenshot.png) |
 | [Colored Candy](themes/colored-candy) | [erallie/colored-candy](https://github.com/erallie/colored-candy) | 2 | 1.1.0 | listed | [view](themes/colored-candy/screenshot.png) |
 | [COLOURS](themes/colours) | [wrongvibe/colours](https://github.com/wrongvibe/colours) | 13 | 1.0.11 | listed | [view](themes/colours/screenshot.png) |
 | [Comfort](themes/comfort) | [carrie999/comfort](https://github.com/carrie999/comfort) | 6 | 1.0.8 | listed | [view](themes/comfort/screenshot.png) |

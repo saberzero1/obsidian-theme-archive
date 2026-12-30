@@ -125,7 +125,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/color-notes"><img src="../themes/color-notes/screenshot.png" alt="Color Notes" width="100%" loading="lazy"></a><br><a href="../themes/color-notes"><b>Color Notes</b></a></td>
-<td width="33%" valign="top"><a href="../themes/colorchoice"><img src="../themes/colorchoice/screenshot.webp" alt="ColorChoice" width="100%" loading="lazy"></a><br><a href="../themes/colorchoice"><b>ColorChoice</b></a></td>
+<td width="33%" valign="top"><a href="../themes/colorchoice"><img src="../themes/colorchoice/screenshot.png" alt="ColorChoice" width="100%" loading="lazy"></a><br><a href="../themes/colorchoice"><b>ColorChoice</b></a></td>
 <td width="33%" valign="top"><a href="../themes/colored-candy"><img src="../themes/colored-candy/screenshot.png" alt="Colored Candy" width="100%" loading="lazy"></a><br><a href="../themes/colored-candy"><b>Colored Candy</b></a></td>
 </tr>
 <tr>
