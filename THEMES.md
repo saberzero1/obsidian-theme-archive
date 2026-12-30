@@ -1087,7 +1087,7 @@
 | [Pixel](themes/pixel) | [coffeecheese/obsidian-pixel-theme](https://github.com/coffeecheese/obsidian-pixel-theme) | 14 | 1.0.2 | listed | [view](themes/pixel/screenshot.png) |
 | [pixel-blue](themes/pixel-blue) | [rinrinsu/pixel-blue-theme](https://github.com/rinrinsu/pixel-blue-theme) | 1 | 1.0.0 | listed | [view](themes/pixel-blue/screenshot.jpg) |
 | [Pixelation](themes/pixelation) | [rockchewer/pixelation-obsidian](https://github.com/rockchewer/pixelation-obsidian) | 1 | 1.0.0 | listed | [view](themes/pixelation/screenshot.png) |
-| [Pizarra](themes/pizarra) | [amokran/Pizarra-Theme-for-Obsidian](https://github.com/amokran/Pizarra-Theme-for-Obsidian) | 5 | 1.2.0 | listed | [view](themes/pizarra/screenshot.webp) |
+| [Pizarra](themes/pizarra) | [amokran/Pizarra-Theme-for-Obsidian](https://github.com/amokran/Pizarra-Theme-for-Obsidian) | 5 | 1.2.0 | listed | [view](themes/pizarra/screenshot.png) |
 | [Plagx Writer](themes/plagx-writer) | [plagiarismcheckerx/plagx-writer-obsidian](https://github.com/plagiarismcheckerx/plagx-writer-obsidian) | 1 | 0.1.0 | listed | [view](themes/plagx-writer/screenshot.png) |
 | [Plainpage](themes/plainpage) | [pgyogesh/obsidian-plainpage-theme](https://github.com/pgyogesh/obsidian-plainpage-theme) | 3 | 1.0.2 | listed | [view](themes/plainpage/screenshot.png) |
 | [Planetary](themes/planetary) | [ninetyfive666/Planetary](https://github.com/ninetyfive666/Planetary) | 11 | 2.1.0 | delisted | [view](themes/planetary/screenshot.jpg) |
