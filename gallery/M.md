@@ -160,22 +160,25 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/moremonocolor"><img src="../themes/moremonocolor/screenshot.png" alt="MoreMonoColor" width="100%" loading="lazy"></a><br><a href="../themes/moremonocolor"><b>MoreMonoColor</b></a></td>
+<td width="33%" valign="top"><a href="../themes/mossrest"><img src="../themes/mossrest/screenshot.webp" alt="MossRest" width="100%" loading="lazy"></a><br><a href="../themes/mossrest"><b>MossRest</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mounty"><img src="../themes/mounty/screenshot.png" alt="Mounty" width="100%" loading="lazy"></a><br><a href="../themes/mounty"><b>Mounty</b></a></td>
-<td width="33%" valign="top"><a href="../themes/moyun"><img src="../themes/moyun/screenshot.png" alt="MoYun" width="100%" loading="lazy"></a><br><a href="../themes/moyun"><b>MoYun</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/moyun"><img src="../themes/moyun/screenshot.png" alt="MoYun" width="100%" loading="lazy"></a><br><a href="../themes/moyun"><b>MoYun</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mulled-wine"><img src="../themes/mulled-wine/screenshot.jpg" alt="Mulled Wine" width="100%" loading="lazy"></a><br><a href="../themes/mulled-wine"><b>Mulled Wine</b></a></td>
 <td width="33%" valign="top"><a href="../themes/multimuse"><img src="../themes/multimuse/screenshot.png" alt="MultiMuse" width="100%" loading="lazy"></a><br><a href="../themes/multimuse"><b>MultiMuse</b></a></td>
-<td width="33%" valign="top"><a href="../themes/muninn"><img src="../themes/muninn/screenshot.png" alt="Muninn" width="100%" loading="lazy"></a><br><a href="../themes/muninn"><b>Muninn</b></a></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/muninn"><img src="../themes/muninn/screenshot.png" alt="Muninn" width="100%" loading="lazy"></a><br><a href="../themes/muninn"><b>Muninn</b></a></td>
 <td width="33%" valign="top"><a href="../themes/museifu-basic"><img src="../themes/museifu-basic/screenshot.png" alt="Museifu Basic" width="100%" loading="lazy"></a><br><a href="../themes/museifu-basic"><b>Museifu Basic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/mushin"><img src="../themes/mushin/screenshot.jpg" alt="Mushin" width="100%" loading="lazy"></a><br><a href="../themes/mushin"><b>Mushin</b></a></td>
-<td width="33%" valign="top"><a href="../themes/musnotes"><img src="../themes/musnotes/screenshot.png" alt="musnotes" width="100%" loading="lazy"></a><br><a href="../themes/musnotes"><b>musnotes</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="../themes/musnotes"><img src="../themes/musnotes/screenshot.png" alt="musnotes" width="100%" loading="lazy"></a><br><a href="../themes/musnotes"><b>musnotes</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/muted-blue"><img src="../themes/muted-blue/screenshot.png" alt="Muted-Blue" width="100%" loading="lazy"></a><br><a href="../themes/muted-blue"><b>Muted-Blue</b></a></td>
 <td width="33%" valign="top"><a href="../themes/muyun"><img src="../themes/muyun/screenshot.png" alt="MuYun" width="100%" loading="lazy"></a><br><a href="../themes/muyun"><b>MuYun</b></a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="../themes/myst"><img src="../themes/myst/screenshot.png" alt="Myst" width="100%" loading="lazy"></a><br><a href="../themes/myst"><b>Myst</b></a></td>
 </tr>
 </table>
