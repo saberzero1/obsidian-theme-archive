@@ -14,7 +14,7 @@
 <td width="33%" valign="top"><a href="../themes/baseline"><img src="../themes/baseline/screenshot.png" alt="Baseline" width="100%" loading="lazy"></a><br><a href="../themes/baseline"><b>Baseline</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/basileous"><img src="../themes/basileous/screenshot.webp" alt="Basileous" width="100%" loading="lazy"></a><br><a href="../themes/basileous"><b>Basileous</b></a></td>
+<td width="33%" valign="top"><a href="../themes/basileous"><img src="../themes/basileous/screenshot.png" alt="Basileous" width="100%" loading="lazy"></a><br><a href="../themes/basileous"><b>Basileous</b></a></td>
 <td width="33%" valign="top"><a href="../themes/bauhaus"><img src="../themes/bauhaus/screenshot.png" alt="Bauhaus" width="100%" loading="lazy"></a><br><a href="../themes/bauhaus"><b>Bauhaus</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/bear-style"><img src="../themes/bear-style/screenshot.png" alt="Bear Style" width="100%" loading="lazy"></a><br><a href="../themes/bear-style"><b>Bear Style</b></a></td>
 </tr>
