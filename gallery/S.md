@@ -180,7 +180,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/still"><img src="../themes/still/screenshot.png" alt="Still" width="100%" loading="lazy"></a><br><a href="../themes/still"><b>Still</b></a></td>
-<td width="33%" valign="top"><a href="../themes/stillglass"><img src="../themes/stillglass/screenshot.webp" alt="Stillglass" width="100%" loading="lazy"></a><br><a href="../themes/stillglass"><b>Stillglass</b></a></td>
+<td width="33%" valign="top"><a href="../themes/stillglass"><img src="../themes/stillglass/screenshot.png" alt="Stillglass" width="100%" loading="lazy"></a><br><a href="../themes/stillglass"><b>Stillglass</b></a></td>
 <td width="33%" valign="top"><a href="../themes/stillhaven"><img src="../themes/stillhaven/screenshot.png" alt="Stillhaven" width="100%" loading="lazy"></a><br><a href="../themes/stillhaven"><b>Stillhaven</b></a></td>
 </tr>
 <tr>

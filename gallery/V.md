@@ -41,7 +41,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/vesper-golden"><img src="../themes/vesper-golden/screenshot.png" alt="Vesper Golden" width="100%" loading="lazy"></a><br><a href="../themes/vesper-golden"><b>Vesper Golden</b></a></td>
 <td width="33%" valign="top"><a href="../themes/vesper-sandstorm"><img src="../themes/vesper-sandstorm/screenshot.png" alt="Vesper-Sandstorm" width="100%" loading="lazy"></a><br><a href="../themes/vesper-sandstorm"><b>Vesper-Sandstorm</b></a></td>
-<td width="33%" valign="top"><a href="../themes/vespertine-84"><img src="../themes/vespertine-84/screenshot.webp" alt="vespertine-84" width="100%" loading="lazy"></a><br><a href="../themes/vespertine-84"><b>vespertine-84</b></a></td>
+<td width="33%" valign="top"><a href="../themes/vespertine-84"><img src="../themes/vespertine-84/screenshot.png" alt="vespertine-84" width="100%" loading="lazy"></a><br><a href="../themes/vespertine-84"><b>vespertine-84</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/vibrant"><img src="../themes/vibrant/screenshot.png" alt="Vibrant" width="100%" loading="lazy"></a><br><a href="../themes/vibrant"><b>Vibrant</b></a></td>
