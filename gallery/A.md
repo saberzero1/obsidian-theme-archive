@@ -140,7 +140,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/asia-neon"><img src="../themes/asia-neon/screenshot.png" alt="Asia Neon" width="100%" loading="lazy"></a><br><a href="../themes/asia-neon"><b>Asia Neon</b></a></td>
-<td width="33%" valign="top"><a href="../themes/astral-oled"><img src="../themes/astral-oled/screenshot.webp" alt="Astral OLED" width="100%" loading="lazy"></a><br><a href="../themes/astral-oled"><b>Astral OLED</b></a></td>
+<td width="33%" valign="top"><a href="../themes/astral-oled"><img src="../themes/astral-oled/screenshot.png" alt="Astral OLED" width="100%" loading="lazy"></a><br><a href="../themes/astral-oled"><b>Astral OLED</b></a></td>
 <td width="33%" valign="top"><a href="../themes/astrum"><img src="../themes/astrum/screenshot.png" alt="Astrum" width="100%" loading="lazy"></a><br><a href="../themes/astrum"><b>Astrum</b></a></td>
 </tr>
 <tr>

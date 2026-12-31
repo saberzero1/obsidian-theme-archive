@@ -90,7 +90,7 @@
 | [Ars Magna](themes/ars-magna) | [mediapathic/obsidian-arsmagna-theme](https://github.com/mediapathic/obsidian-arsmagna-theme) | 10 | legacy-20200922 | listed | [view](themes/ars-magna/screenshot.png) |
 | [Arzaba](themes/arzaba) | [darioarzaba/Obsidian-Theme-Arzaba](https://github.com/darioarzaba/Obsidian-Theme-Arzaba) | 2 | 1.1.0 | listed | [view](themes/arzaba/screenshot.png) |
 | [Asia Neon](themes/asia-neon) | [sspaeti/obsidian_asia_neon](https://github.com/sspaeti/obsidian_asia_neon) | 1 | 1.0.0 | listed | [view](themes/asia-neon/screenshot.png) |
-| [Astral OLED](themes/astral-oled) | [editinghero/Obsidian-Astral-OLED-theme](https://github.com/editinghero/Obsidian-Astral-OLED-theme) | 2 | 1.8.1 | listed | [view](themes/astral-oled/screenshot.webp) |
+| [Astral OLED](themes/astral-oled) | [editinghero/Obsidian-Astral-OLED-theme](https://github.com/editinghero/Obsidian-Astral-OLED-theme) | 2 | 1.8.1 | listed | [view](themes/astral-oled/screenshot.png) |
 | [Astrum](themes/astrum) | [serena-sheng/obsidian-astrum](https://github.com/serena-sheng/obsidian-astrum) | 2 | 1.0.1 | listed | [view](themes/astrum/screenshot.png) |
 | [Astryx](themes/astryx) | [brankoslavkov/astryx-obsidian](https://github.com/brankoslavkov/astryx-obsidian) | 13 | 0.2.7 | listed | [view](themes/astryx/screenshot.png) |
 | [Atelier](themes/atelier) | [bsbbera/atelier-obsidian](https://github.com/bsbbera/atelier-obsidian) | 8 | 2.0.1 | listed | [view](themes/atelier/screenshot.png) |
