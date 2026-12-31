@@ -1339,7 +1339,7 @@
 | [tbdl](themes/tbdl) | [ledokter/obsidian-tbdl-theme](https://github.com/ledokter/obsidian-tbdl-theme) | 12 | 2.3.0 | listed | [view](themes/tbdl/screenshot.png) |
 | [Tea and Coffee](themes/tea-and-coffee) | [richardqnguyen/obsidian-tea-and-coffee](https://github.com/richardqnguyen/obsidian-tea-and-coffee) | 68 | 2.3.3 | listed | [view](themes/tea-and-coffee/screenshot.png) |
 | [Tech001](themes/tech001) | [volodinroman/obsidian-tech001-theme](https://github.com/volodinroman/obsidian-tech001-theme) | 5 | 1.0.4 | delisted | [view](themes/tech001/screenshot.png) |
-| [Techline](themes/techline) | [latenors/techline](https://github.com/latenors/techline) | 2 | 1.7.0 | listed | [view](themes/techline/screenshot.webp) |
+| [Techline](themes/techline) | [latenors/techline](https://github.com/latenors/techline) | 2 | 1.7.0 | listed | [view](themes/techline/screenshot.png) |
 | [Techne](themes/techne) | [vinianonymous/Techne](https://github.com/vinianonymous/Techne) | 5 | 2.3.0 | listed | [view](themes/techne/screenshot.png) |
 | [Techwear](themes/techwear) | [dlsdgj/Techwear](https://github.com/dlsdgj/Techwear) | 3 | 0.2.0 | delisted | [view](themes/techwear/screenshot.png) |
 | [Tela](themes/tela) | [rbartoli/obsidian-tela-theme](https://github.com/rbartoli/obsidian-tela-theme) | 8 | 1.2.3 | listed | [view](themes/tela/screenshot.png) |

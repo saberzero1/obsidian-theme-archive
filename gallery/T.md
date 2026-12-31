@@ -16,7 +16,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/tea-and-coffee"><img src="../themes/tea-and-coffee/screenshot.png" alt="Tea and Coffee" width="100%" loading="lazy"></a><br><a href="../themes/tea-and-coffee"><b>Tea and Coffee</b></a></td>
 <td width="33%" valign="top"><a href="../themes/tech001"><img src="../themes/tech001/screenshot.png" alt="Tech001" width="100%" loading="lazy"></a><br><a href="../themes/tech001"><b>Tech001</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/techline"><img src="../themes/techline/screenshot.webp" alt="Techline" width="100%" loading="lazy"></a><br><a href="../themes/techline"><b>Techline</b></a></td>
+<td width="33%" valign="top"><a href="../themes/techline"><img src="../themes/techline/screenshot.png" alt="Techline" width="100%" loading="lazy"></a><br><a href="../themes/techline"><b>Techline</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/techne"><img src="../themes/techne/screenshot.png" alt="Techne" width="100%" loading="lazy"></a><br><a href="../themes/techne"><b>Techne</b></a></td>
