@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/istari"><img src="../themes/istari/screenshot.png" alt="Istari" width="100%" loading="lazy"></a><br><a href="../themes/istari"><b>Istari</b></a></td>
-<td width="33%" valign="top"><a href="../themes/its-theme"><img src="../themes/its-theme/screenshot.png" alt="ITS Theme" width="100%" loading="lazy"></a><br><a href="../themes/its-theme"><b>ITS Theme</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/its-theme"><img src="../themes/its-theme/screenshot.png" alt="ITS Theme" width="100%" loading="lazy"></a><br><a href="../themes/its-theme"><b>ITS Theme</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ivory-garden"><img src="../themes/ivory-garden/screenshot.png" alt="Ivory Garden" width="100%" loading="lazy"></a><br><a href="../themes/ivory-garden"><b>Ivory Garden</b></a></td>
 </tr>
 </table>
