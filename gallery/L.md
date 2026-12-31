@@ -19,7 +19,7 @@
 <td width="33%" valign="top"><a href="../themes/lark"><img src="../themes/lark/screenshot.png" alt="Lark" width="100%" loading="lazy"></a><br><a href="../themes/lark"><b>Lark</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/latenors-ui"><img src="../themes/latenors-ui/screenshot.png" alt="Latenors UI" width="100%" loading="lazy"></a><br><a href="../themes/latenors-ui"><b>Latenors UI</b></a></td>
+<td width="33%" valign="top"><a href="../themes/latenors-ui"><img src="../themes/latenors-ui/screenshot.png" alt="Latenors UI" width="100%" loading="lazy"></a><br><a href="../themes/latenors-ui"><b>Latenors UI</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/latex"><img src="../themes/latex/screenshot.png" alt="LaTeX" width="100%" loading="lazy"></a><br><a href="../themes/latex"><b>LaTeX</b></a></td>
 <td width="33%" valign="top"><a href="../themes/lathe"><img src="../themes/lathe/screenshot.jpg" alt="Lathe" width="100%" loading="lazy"></a><br><a href="../themes/lathe"><b>Lathe</b></a></td>
 </tr>
