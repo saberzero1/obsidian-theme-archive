@@ -194,7 +194,7 @@
 <td width="33%" valign="top"><a href="../themes/cyberglow"><img src="../themes/cyberglow/screenshot.png" alt="CyberGlow" width="100%" loading="lazy"></a><br><a href="../themes/cyberglow"><b>CyberGlow</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cyberhud"><img src="../themes/cyberhud/screenshot.webp" alt="CyberHUD" width="100%" loading="lazy"></a><br><a href="../themes/cyberhud"><b>CyberHUD</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberhud"><img src="../themes/cyberhud/screenshot.png" alt="CyberHUD" width="100%" loading="lazy"></a><br><a href="../themes/cyberhud"><b>CyberHUD</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk-os"><img src="../themes/cyberpunk-os/screenshot.png" alt="Cyberpunk OS" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk-os"><b>Cyberpunk OS</b></a></td>
 </tr>

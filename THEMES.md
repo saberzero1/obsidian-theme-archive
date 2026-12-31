@@ -384,7 +384,7 @@
 | [Cyber Glow](themes/cyber-glow) | [thepharaohart/Obsidian-CyberGlow](https://github.com/thepharaohart/Obsidian-CyberGlow) | 64 | 8.2.7 | listed | [view](themes/cyber-glow/screenshot.png) |
 | [CyberDynalSynth](themes/cyberdynalsynth) | [nickmilo/CyberDynalSynth](https://github.com/nickmilo/CyberDynalSynth) | 1 | legacy-20200523 | delisted | [view](themes/cyberdynalsynth/screenshot.png) |
 | [CyberGlow](themes/cyberglow) | [devm0nk3y/CyberGlow](https://github.com/devm0nk3y/CyberGlow) | 5 | 2.0.0 | listed | [view](themes/cyberglow/screenshot.png) |
-| [CyberHUD](themes/cyberhud) | [maverick0628/cyberhud](https://github.com/maverick0628/cyberhud) | 1 | 1.0.0 | listed | [view](themes/cyberhud/screenshot.webp) |
+| [CyberHUD](themes/cyberhud) | [maverick0628/cyberhud](https://github.com/maverick0628/cyberhud) | 1 | 1.0.0 | listed | [view](themes/cyberhud/screenshot.png) |
 | [Cyberpunk](themes/cyberpunk) | [nxxxsooo/obsidian-cyberpunk-theme](https://github.com/nxxxsooo/obsidian-cyberpunk-theme) | 3 | 1.1.1 | listed | [view](themes/cyberpunk/screenshot.png) |
 | [Cyberpunk OS](themes/cyberpunk-os) | [white-wolf-dv/Cyberpunk-OS](https://github.com/white-wolf-dv/Cyberpunk-OS) | 2 | 1.1.2 | listed | [view](themes/cyberpunk-os/screenshot.png) |
 | [CyberRust](themes/cyberrust) | [michalspirko/cyberrust-obsidian-theme](https://github.com/michalspirko/cyberrust-obsidian-theme) | 2 | 0.2.0 | listed | [view](themes/cyberrust/screenshot.png) |
