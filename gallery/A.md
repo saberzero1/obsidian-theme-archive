@@ -146,7 +146,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/astryx"><img src="../themes/astryx/screenshot.png" alt="Astryx" width="100%" loading="lazy"></a><br><a href="../themes/astryx"><b>Astryx</b></a></td>
 <td width="33%" valign="top"><a href="../themes/atelier"><img src="../themes/atelier/screenshot.png" alt="Atelier" width="100%" loading="lazy"></a><br><a href="../themes/atelier"><b>Atelier</b></a></td>
-<td width="33%" valign="top"><a href="../themes/atelier-scholar"><img src="../themes/atelier-scholar/screenshot.webp" alt="Atelier Scholar" width="100%" loading="lazy"></a><br><a href="../themes/atelier-scholar"><b>Atelier Scholar</b></a></td>
+<td width="33%" valign="top"><a href="../themes/atelier-scholar"><img src="../themes/atelier-scholar/screenshot.png" alt="Atelier Scholar" width="100%" loading="lazy"></a><br><a href="../themes/atelier-scholar"><b>Atelier Scholar</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/atlas-vtt"><img src="../themes/atlas-vtt/screenshot.png" alt="Atlas VTT" width="100%" loading="lazy"></a><br><a href="../themes/atlas-vtt"><b>Atlas VTT</b></a></td>
