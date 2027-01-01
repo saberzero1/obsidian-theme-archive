@@ -11,6 +11,6 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/yozakura"><img src="../themes/yozakura/screenshot.png" alt="Yozakura" width="100%" loading="lazy"></a><br><a href="../themes/yozakura"><b>Yozakura</b></a></td>
 <td width="33%" valign="top"><a href="../themes/yue"><img src="../themes/yue/screenshot.png" alt="Yue" width="100%" loading="lazy"></a><br><a href="../themes/yue"><b>Yue</b></a></td>
-<td width="33%" valign="top"><a href="../themes/yz-palette"><img src="../themes/yz-palette/screenshot.webp" alt="YZ Palette" width="100%" loading="lazy"></a><br><a href="../themes/yz-palette"><b>YZ Palette</b></a></td>
+<td width="33%" valign="top"><a href="../themes/yz-palette"><img src="../themes/yz-palette/screenshot.png" alt="YZ Palette" width="100%" loading="lazy"></a><br><a href="../themes/yz-palette"><b>YZ Palette</b></a></td>
 </tr>
 </table>

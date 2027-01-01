@@ -1514,7 +1514,7 @@
 | [Yozakura](themes/yozakura) | [hiroyaiizuka/obsidian-theme-yozakura](https://github.com/hiroyaiizuka/obsidian-theme-yozakura) | 1 | 1.0.0 | listed | [view](themes/yozakura/screenshot.png) |
 | [Yue](themes/yue) | [gixoxyz/YueObsidian](https://github.com/gixoxyz/YueObsidian) | 73 | 2.1.9 | listed | [view](themes/yue/screenshot.png) |
 | [Yuki Night](themes/yuki-night) | [tanmaymanojgandhi/yuki-night-theme-obsidian](https://github.com/tanmaymanojgandhi/yuki-night-theme-obsidian) | 1 | 1.0.0 | delisted |  |
-| [YZ Palette](themes/yz-palette) | [yzha5/YZ-Theme-Obsidian](https://github.com/yzha5/YZ-Theme-Obsidian) | 2 | 1.0.1 | listed | [view](themes/yz-palette/screenshot.webp) |
+| [YZ Palette](themes/yz-palette) | [yzha5/YZ-Theme-Obsidian](https://github.com/yzha5/YZ-Theme-Obsidian) | 2 | 1.0.1 | listed | [view](themes/yz-palette/screenshot.png) |
 | [Z-Glass](themes/z-glass) | [eugenezimin/z-glass](https://github.com/eugenezimin/z-glass) | 5 | 1.1.2 | listed | [view](themes/z-glass/screenshot.png) |
 | [Zacess](themes/zacess) | [zacesshq/obsidian-theme](https://github.com/zacesshq/obsidian-theme) | 25 | 1.6.1 | listed | [view](themes/zacess/screenshot.png) |
 | [Zacess Cream](themes/zacess-cream) | [zacesshq/obsidian-theme-cream](https://github.com/zacesshq/obsidian-theme-cream) | 13 | 1.6.1 | listed | [view](themes/zacess-cream/screenshot.png) |
