@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/nier"><img src="../themes/nier/screenshot.png" alt="Nier" width="100%" loading="lazy"></a><br><a href="../themes/nier"><b>Nier</b></a></td>
-<td width="33%" valign="top"><a href="../themes/night-circuit"><img src="../themes/night-circuit/screenshot.webp" alt="Night Circuit" width="100%" loading="lazy"></a><br><a href="../themes/night-circuit"><b>Night Circuit</b></a></td>
+<td width="33%" valign="top"><a href="../themes/night-circuit"><img src="../themes/night-circuit/screenshot.png" alt="Night Circuit" width="100%" loading="lazy"></a><br><a href="../themes/night-circuit"><b>Night Circuit</b></a></td>
 <td width="33%" valign="top"><a href="../themes/night-city-edgerunners"><img src="../themes/night-city-edgerunners/screenshot.png" alt="Night City Edgerunners" width="100%" loading="lazy"></a><br><a href="../themes/night-city-edgerunners"><b>Night City Edgerunners</b></a></td>
 </tr>
 <tr>
