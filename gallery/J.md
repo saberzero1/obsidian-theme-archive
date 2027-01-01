@@ -9,7 +9,7 @@
 <td width="33%" valign="top"><a href="../themes/jetbrains-thinkrail"><img src="../themes/jetbrains-thinkrail/screenshot.png" alt="JetBrains ThinkRail" width="100%" loading="lazy"></a><br><a href="../themes/jetbrains-thinkrail"><b>JetBrains ThinkRail</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/jinbang"><img src="../themes/jinbang/screenshot.webp" alt="Jinbang" width="100%" loading="lazy"></a><br><a href="../themes/jinbang"><b>Jinbang</b></a></td>
+<td width="33%" valign="top"><a href="../themes/jinbang"><img src="../themes/jinbang/screenshot.png" alt="Jinbang" width="100%" loading="lazy"></a><br><a href="../themes/jinbang"><b>Jinbang</b></a></td>
 <td width="33%" valign="top"><a href="../themes/jolly-holly"><img src="../themes/jolly-holly/screenshot.jpg" alt="Jolly Holly" width="100%" loading="lazy"></a><br><a href="../themes/jolly-holly"><b>Jolly Holly</b></a></td>
 <td width="33%" valign="top"><a href="../themes/jotter"><img src="../themes/jotter/screenshot.png" alt="Jotter" width="100%" loading="lazy"></a><br><a href="../themes/jotter"><b>Jotter</b></a> <sub>(no longer listed)</sub></td>
 </tr>

@@ -695,7 +695,7 @@
 | [Jade Horse](themes/jade-horse) | [0xgani/obsidian-jade-horse](https://github.com/0xgani/obsidian-jade-horse) | 3 | 1.0.2 | listed | [view](themes/jade-horse/screenshot.png) |
 | [Japanese Paper (Torinoko)](themes/japanese-paper-torinoko) | [matthew-pot/obsidian-japanese-paper](https://github.com/matthew-pot/obsidian-japanese-paper) | 6 | 1.1.5 | listed | [view](themes/japanese-paper-torinoko/screenshot.png) |
 | [JetBrains ThinkRail](themes/jetbrains-thinkrail) | [khaister/obsidian-jetbrains-thinkrail](https://github.com/khaister/obsidian-jetbrains-thinkrail) | 12 | 2026.1224.2 | listed | [view](themes/jetbrains-thinkrail/screenshot.png) |
-| [Jinbang](themes/jinbang) | [alex3l3t33/obsidian-jinbang](https://github.com/alex3l3t33/obsidian-jinbang) | 1 | 1.0.0 | listed | [view](themes/jinbang/screenshot.webp) |
+| [Jinbang](themes/jinbang) | [alex3l3t33/obsidian-jinbang](https://github.com/alex3l3t33/obsidian-jinbang) | 1 | 1.0.0 | listed | [view](themes/jinbang/screenshot.png) |
 | [Jolly Holly](themes/jolly-holly) | [incantatem2/Obsidian-jolly-holly](https://github.com/incantatem2/Obsidian-jolly-holly) | 1 | 1.0.0 | listed | [view](themes/jolly-holly/screenshot.jpg) |
 | [Jotter](themes/jotter) | [lnbgc/obsidian-jotter](https://github.com/lnbgc/obsidian-jotter) | 12 | 2.1.1 | delisted | [view](themes/jotter/screenshot.png) |
 | [Kage](themes/kage) | [workingyuanyuan/obsidian-kage-theme](https://github.com/workingyuanyuan/obsidian-kage-theme) | 6 | 1.0.4 | listed | [view](themes/kage/screenshot.png) |
@@ -1153,7 +1153,7 @@
 | [RaggioProietto](themes/raggioproietto) | [martinopiaggi/raggioproietto](https://github.com/martinopiaggi/raggioproietto) | 4 | 1.0.4 | listed | [view](themes/raggioproietto/screenshot.png) |
 | [Rail](themes/rail) | [minos-chertsfield/rail-obsidian-theme](https://github.com/minos-chertsfield/rail-obsidian-theme) | 1 | 1.0.0 | listed | [view](themes/rail/screenshot.png) |
 | [Rain-Washed Sky](themes/rain-washed-sky) | [robertttbs/obsidian-rain-washed-sky](https://github.com/robertttbs/obsidian-rain-washed-sky) | 18 | 0.0.18 | listed | [view](themes/rain-washed-sky/screenshot.png) |
-| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 23 | 2.2.2 | delisted | [view](themes/rainbow/screenshot.png) |
+| [Rainbow](themes/rainbow) | [nikowren/obsidian-rainbow-theme](https://github.com/nikowren/obsidian-rainbow-theme) | 23 | 2.2.2 | listed | [view](themes/rainbow/screenshot.png) |
 | [Rainveil](themes/rainveil) | [the-time-forever/rainveil](https://github.com/the-time-forever/rainveil) | 2 | 1.0.1 | listed | [view](themes/rainveil/screenshot.jpg) |
 | [Rationale](themes/rationale) | [davszp/obsidian-rationale](https://github.com/davszp/obsidian-rationale) | 2 | 2.1.0 | delisted | [view](themes/rationale/screenshot.png) |
 | [Raunak Noir](themes/raunak-noir) | [raunak7888/Raunak-Theme](https://github.com/raunak7888/Raunak-Theme) | 6 | 1.2.0 | listed | [view](themes/raunak-noir/screenshot.png) |
