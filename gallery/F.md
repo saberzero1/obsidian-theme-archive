@@ -44,7 +44,7 @@
 <td width="33%" valign="top"><a href="../themes/fluent-islands"><img src="../themes/fluent-islands/screenshot.png" alt="Fluent Islands" width="100%" loading="lazy"></a><br><a href="../themes/fluent-islands"><b>Fluent Islands</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/flynn-os"><img src="../themes/flynn-os/screenshot.webp" alt="Flynn OS" width="100%" loading="lazy"></a><br><a href="../themes/flynn-os"><b>Flynn OS</b></a></td>
+<td width="33%" valign="top"><a href="../themes/flynn-os"><img src="../themes/flynn-os/screenshot.png" alt="Flynn OS" width="100%" loading="lazy"></a><br><a href="../themes/flynn-os"><b>Flynn OS</b></a></td>
 <td width="33%" valign="top"><a href="../themes/flynt"><img src="../themes/flynt/screenshot.png" alt="Flynt" width="100%" loading="lazy"></a><br><a href="../themes/flynt"><b>Flynt</b></a></td>
 <td width="33%" valign="top"><a href="../themes/focus"><img src="../themes/focus/screenshot.png" alt="Focus" width="100%" loading="lazy"></a><br><a href="../themes/focus"><b>Focus</b></a></td>
 </tr>
