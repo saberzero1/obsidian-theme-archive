@@ -1,0 +1,1530 @@
+/* ==========================================================================
+   NEON NIGHT — Crystal Architecture v1.1.0 (Obsidian 1.16.2+ & Catalyst)
+   Author: Sto3IV (https://github.com/Sto3IV)
+   License: MIT
+
+   Design Philosophy:
+   - Deep night obsidian stone (#0c0e14) + soft cognitive neon signaling
+   - Daylit warm paper (#f2efe8) + high-contrast ink spectrum in Light Mode
+   - Zero embedded fonts or font-family overrides (respects Obsidian Appearance)
+   - Zero foreign boilerplate, zero !important, zero :has()
+   ========================================================================== */
+
+/* ==========================================================================
+   1. GEOMETRY, SPACING & MOTION TOKENS
+   ========================================================================== */
+:root {
+  --nn-radius-xs: 5px;
+  --nn-radius-sm: 7px;
+  --nn-radius-md: 11px;
+  --nn-radius-lg: 15px;
+  --nn-radius-pill: 999px;
+  --nn-space-1: 4px;
+  --nn-space-2: 8px;
+  --nn-space-3: 12px;
+  --nn-space-4: 16px;
+  --nn-space-5: 20px;
+  --nn-reading-width: 1000px;
+  --nn-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --nn-fast: 120ms var(--nn-ease);
+  --nn-norm: 170ms var(--nn-ease);
+}
+
+/* ==========================================================================
+   2. DARK PALETTE — DEEP NIGHT STONE & COGNITIVE NEON SPECTRUM
+   ========================================================================== */
+body.theme-dark {
+  /* Stone Surfaces */
+  --nn-bg-canvas: #0c0e14;
+  --nn-bg-dock: #12151c;
+  --nn-bg-inset: #161a22;
+  --nn-surface: #1a1e28;
+  --nn-surface-raised: #222734;
+  --nn-surface-hover: #2a3140;
+  --nn-surface-active: #323a4c;
+
+  /* Hairlines & Borders */
+  --nn-border-subtle: #232936;
+  --nn-border: #2e3545;
+  --nn-border-strong: #414b62;
+
+  /* Text Hierarchy */
+  --nn-fg: #c6cddb;
+  --nn-fg-bright: #edf1f8;
+  --nn-fg-muted: #8792a6;
+  --nn-fg-faint: #646f82;
+  --nn-fg-on-accent: #0c0e14;
+
+  /* Core Neon Spectrum */
+  --nn-blue: #6ec8ff;
+  --nn-blue-hover: #93d7ff;
+  --nn-cobalt: #4699fb;
+  --nn-sky: #80bfff;
+  --nn-cyan: #5ce1e6;
+  --nn-cyan-hover: #8aeef1;
+  --nn-mint: #6ef2a8;
+  --nn-mint-hover: #95f8c0;
+  --nn-lime: #afff14;
+  --nn-yellow: #ffd866;
+  --nn-yellow-hover: #ffe499;
+  --nn-orange: #ffb454;
+  --nn-orange-hover: #ffc87a;
+  --nn-pink: #ff8ec8;
+  --nn-pink-hover: #ffb0d9;
+  --nn-red: #ff7a9a;
+  --nn-red-hover: #ff9db4;
+  --nn-purple: #c9a0ff;
+  --nn-purple-hover: #d9bcff;
+
+  /* Soft Translucent Washes */
+  --nn-wash-blue: rgb(110 200 255 / 14%);
+  --nn-wash-blue-strong: rgb(110 200 255 / 24%);
+  --nn-wash-cyan: rgb(92 225 230 / 12%);
+  --nn-wash-cyan-strong: rgb(92 225 230 / 22%);
+  --nn-wash-mint: rgb(110 242 168 / 11%);
+  --nn-wash-yellow: rgb(255 216 102 / 24%);
+  --nn-wash-orange: rgb(255 180 84 / 14%);
+  --nn-wash-pink: rgb(255 142 200 / 14%);
+  --nn-wash-red: rgb(255 122 154 / 12%);
+  --nn-wash-purple: rgb(201 160 255 / 13%);
+
+  /* Calibrated Elevation & Neon Glows */
+  --nn-shadow-card: 0 8px 26px rgb(0 0 0 / 34%);
+  --nn-shadow-modal: 0 18px 48px rgb(0 0 0 / 56%), 0 0 14px rgb(92 225 230 / 8%);
+  --nn-focus-ring: 0 0 0 2px rgb(92 225 230 / 28%);
+  --nn-ambient-glow: rgb(110 200 255 / 5%);
+
+  /* Multi-Color Highlights (Obsidian 1.15+ / 1.16+) */
+  --nn-hl-bg: rgb(255 216 102 / 24%);
+  --nn-hl-fg: #fff9e6;
+  --nn-hl-border: rgb(255 216 102 / 48%);
+  --nn-hl-glow: 0 0 10px rgb(255 216 102 / 30%);
+  --nn-hl-red-bg: rgb(255 122 154 / 24%);
+  --nn-hl-red-fg: #ffe3ea;
+  --nn-hl-red-border: rgb(255 122 154 / 48%);
+  --nn-hl-orange-bg: rgb(255 180 84 / 24%);
+  --nn-hl-orange-fg: #ffeed6;
+  --nn-hl-orange-border: rgb(255 180 84 / 48%);
+  --nn-hl-yellow-bg: rgb(255 216 102 / 25%);
+  --nn-hl-yellow-fg: #fff9e6;
+  --nn-hl-yellow-border: rgb(255 216 102 / 50%);
+  --nn-hl-green-bg: rgb(110 242 168 / 22%);
+  --nn-hl-green-fg: #e2fff0;
+  --nn-hl-green-border: rgb(110 242 168 / 46%);
+  --nn-hl-blue-bg: rgb(110 200 255 / 24%);
+  --nn-hl-blue-fg: #e3f4ff;
+  --nn-hl-blue-border: rgb(110 200 255 / 48%);
+  --nn-hl-purple-bg: rgb(201 160 255 / 24%);
+  --nn-hl-purple-fg: #f3e8ff;
+  --nn-hl-purple-border: rgb(201 160 255 / 48%);
+
+  /* Pele / Mermaid Diagram Tokens */
+  --mermaid-background: #0c0e14;
+  --mermaid-text-color: #dce3f0;
+  --mermaid-muted-color: #8792a6;
+  --mermaid-line-color: #5ea4d8;
+  --mermaid-surface: #1a1e28;
+  --mermaid-surface-alt: #12151c;
+  --mermaid-border-color: #334057;
+  --mermaid-accent: #5ce1e6;
+  --mermaid-critical: #ff7a9a;
+  --mermaid-error: #ff7a9a;
+  --mermaid-radius: 7px;
+  --mermaid-color-1: #6ec8ff;
+  --mermaid-color-2: #5ce1e6;
+  --mermaid-color-3: #6ef2a8;
+  --mermaid-color-4: #ffd866;
+  --mermaid-color-5: #ffb454;
+  --mermaid-color-6: #c9a0ff;
+  --mermaid-color-7: #ff8ec8;
+  --mermaid-color-8: #ff7a9a;
+  --pele-fg-on-light: #0c0e14;
+  --pele-fg-on-dark: #edf1f8;
+}
+
+/* ==========================================================================
+   3. LIGHT PALETTE — DAYLIT PAPER & INK-STRENGTH SPECTRUM
+   ========================================================================== */
+body.theme-light {
+  /* Warm Stone Paper Surfaces */
+  --nn-bg-canvas: #f2efe8;
+  --nn-bg-dock: #eae6dd;
+  --nn-bg-inset: #e4e0d6;
+  --nn-surface: #f8f5ee;
+  --nn-surface-raised: #eeeae1;
+  --nn-surface-hover: #e5e0d6;
+  --nn-surface-active: #dbd6ca;
+
+  /* Hairlines & Borders */
+  --nn-border-subtle: #dad5ca;
+  --nn-border: #c9c4b8;
+  --nn-border-strong: #afa99c;
+
+  /* Text Hierarchy */
+  --nn-fg: #343946;
+  --nn-fg-bright: #191c24;
+  --nn-fg-muted: #656c7c;
+  --nn-fg-faint: #8a909f;
+  --nn-fg-on-accent: #fff;
+
+  /* Ink-Strength Spectrum */
+  --nn-blue: #2374b3;
+  --nn-blue-hover: #1b5e94;
+  --nn-cobalt: #1f64b0;
+  --nn-sky: #2d7ec2;
+  --nn-cyan: #15858a;
+  --nn-cyan-hover: #106c70;
+  --nn-mint: #238654;
+  --nn-mint-hover: #1a6d43;
+  --nn-lime: #3d8714;
+  --nn-yellow: #a67810;
+  --nn-yellow-hover: #8a630b;
+  --nn-orange: #bd6d1b;
+  --nn-orange-hover: #9c5813;
+  --nn-pink: #b83d7f;
+  --nn-pink-hover: #962f67;
+  --nn-red: #ba3b58;
+  --nn-red-hover: #992d46;
+  --nn-purple: #6e48ad;
+  --nn-purple-hover: #58378f;
+
+  /* Translucent Washes */
+  --nn-wash-blue: rgb(35 116 179 / 11%);
+  --nn-wash-blue-strong: rgb(35 116 179 / 20%);
+  --nn-wash-cyan: rgb(21 133 138 / 11%);
+  --nn-wash-cyan-strong: rgb(21 133 138 / 19%);
+  --nn-wash-mint: rgb(35 134 84 / 10%);
+  --nn-wash-yellow: rgb(184 137 24 / 22%);
+  --nn-wash-orange: rgb(189 109 27 / 13%);
+  --nn-wash-pink: rgb(184 61 127 / 12%);
+  --nn-wash-red: rgb(186 59 88 / 11%);
+  --nn-wash-purple: rgb(110 72 173 / 11%);
+
+  /* Elevation */
+  --nn-shadow-card: 0 6px 20px rgb(45 41 34 / 10%);
+  --nn-shadow-modal: 0 16px 42px rgb(45 41 34 / 18%);
+  --nn-focus-ring: 0 0 0 2px rgb(21 133 138 / 22%);
+  --nn-ambient-glow: rgb(35 116 179 / 3%);
+
+  /* Multi-Color Highlights */
+  --nn-hl-bg: rgb(232 188 72 / 34%);
+  --nn-hl-fg: #362707;
+  --nn-hl-border: rgb(184 137 24 / 45%);
+  --nn-hl-glow: none;
+  --nn-hl-red-bg: rgb(194 75 102 / 22%);
+  --nn-hl-red-fg: #541725;
+  --nn-hl-red-border: rgb(186 59 88 / 40%);
+  --nn-hl-orange-bg: rgb(214 134 54 / 25%);
+  --nn-hl-orange-fg: #4f2808;
+  --nn-hl-orange-border: rgb(189 109 27 / 42%);
+  --nn-hl-yellow-bg: rgb(232 188 72 / 36%);
+  --nn-hl-yellow-fg: #362707;
+  --nn-hl-yellow-border: rgb(184 137 24 / 48%);
+  --nn-hl-green-bg: rgb(56 168 109 / 24%);
+  --nn-hl-green-fg: #113d26;
+  --nn-hl-green-border: rgb(35 134 84 / 40%);
+  --nn-hl-blue-bg: rgb(56 138 204 / 23%);
+  --nn-hl-blue-fg: #11324d;
+  --nn-hl-blue-border: rgb(35 116 179 / 40%);
+  --nn-hl-purple-bg: rgb(132 94 194 / 22%);
+  --nn-hl-purple-fg: #331c59;
+  --nn-hl-purple-border: rgb(110 72 173 / 38%);
+
+  /* Pele / Mermaid Diagram Tokens */
+  --mermaid-background: #f2efe8;
+  --mermaid-text-color: #242833;
+  --mermaid-muted-color: #656c7c;
+  --mermaid-line-color: #4f7296;
+  --mermaid-surface: #f8f5ee;
+  --mermaid-surface-alt: #eae6dd;
+  --mermaid-border-color: #bfb9ac;
+  --mermaid-accent: #15858a;
+  --mermaid-critical: #ba3b58;
+  --mermaid-error: #ba3b58;
+  --mermaid-radius: 7px;
+  --mermaid-color-1: #2374b3;
+  --mermaid-color-2: #15858a;
+  --mermaid-color-3: #238654;
+  --mermaid-color-4: #b88918;
+  --mermaid-color-5: #bd6d1b;
+  --mermaid-color-6: #6e48ad;
+  --mermaid-color-7: #b83d7f;
+  --mermaid-color-8: #ba3b58;
+  --pele-fg-on-light: #191c24;
+  --pele-fg-on-dark: #fff;
+}
+
+/* ==========================================================================
+   4. NATIVE OBSIDIAN TOKEN BRIDGE (Desktop & 1.16 Mobile Native Interface)
+   ========================================================================== */
+body.theme-dark,
+body.theme-light {
+  /* Core Surfaces */
+  --background-primary: var(--nn-bg-canvas);
+  --background-primary-alt: var(--nn-surface);
+  --background-secondary: var(--nn-bg-dock);
+  --background-secondary-alt: var(--nn-bg-inset);
+  --background-modifier-border: var(--nn-border);
+  --background-modifier-border-hover: var(--nn-border-strong);
+  --background-modifier-border-focus: var(--nn-cyan);
+  --background-modifier-hover: var(--nn-wash-blue);
+  --background-modifier-active-hover: var(--nn-wash-blue-strong);
+  --background-modifier-form-field: var(--nn-bg-inset);
+  --background-modifier-form-field-highlighted: var(--nn-surface);
+  --modal-background: var(--nn-bg-dock);
+  --prompt-background: var(--nn-bg-dock);
+
+  /* Text & Interactive */
+  --text-normal: var(--nn-fg);
+  --text-muted: var(--nn-fg-muted);
+  --text-faint: var(--nn-fg-faint);
+  --text-error: var(--nn-red);
+  --text-success: var(--nn-mint);
+  --text-warning: var(--nn-yellow);
+  --text-accent: var(--nn-blue);
+  --text-accent-hover: var(--nn-blue-hover);
+  --text-on-accent: var(--nn-fg-on-accent);
+  --text-selection: var(--nn-wash-blue-strong);
+  --text-highlight-bg: var(--nn-hl-bg);
+  --interactive-normal: var(--nn-surface-raised);
+  --interactive-hover: var(--nn-surface-hover);
+  --interactive-accent: var(--nn-blue);
+  --interactive-accent-hover: var(--nn-blue-hover);
+  --dropdown-background: var(--nn-surface-raised);
+  --dropdown-background-hover: var(--nn-surface-hover);
+
+  /* Named Obsidian Colors & RGB Pairs */
+  --color-blue: var(--nn-blue);
+  --color-cyan: var(--nn-cyan);
+  --color-green: var(--nn-mint);
+  --color-yellow: var(--nn-yellow);
+  --color-orange: var(--nn-orange);
+  --color-red: var(--nn-red);
+  --color-pink: var(--nn-pink);
+  --color-purple: var(--nn-purple);
+
+  /* Cognitive Signaling Typography Tokens (Zero font-family overrides) */
+  --bold-color: var(--nn-pink);
+  --bold-weight: 700;
+  --italic-color: var(--nn-lime);
+  --h1-color: var(--nn-cyan);
+  --h2-color: var(--nn-cobalt);
+  --h3-color: var(--nn-sky);
+  --h4-color: var(--nn-yellow);
+  --h5-color: var(--nn-purple);
+  --h6-color: var(--nn-pink);
+  --inline-title-color: var(--nn-cyan);
+
+  /* Lists, Checkboxes, Links, Code & Tags */
+  --list-bullet-color: var(--nn-cyan);
+  --list-bullet-size: 6px;
+  --list-marker-color: var(--nn-mint);
+  --checkbox-color: var(--nn-blue);
+  --checkbox-color-hover: var(--nn-blue-hover);
+  --checkbox-marker-color: var(--nn-fg-on-accent);
+  --checkbox-border-color: var(--nn-border-strong);
+  --toggle-thumb-color: var(--nn-fg-on-accent);
+  --link-color: var(--nn-cyan);
+  --link-color-hover: var(--nn-cyan-hover);
+  --link-external-color: var(--nn-purple);
+  --link-external-color-hover: var(--nn-purple-hover);
+  --link-unresolved-color: var(--nn-fg-muted);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --code-normal: var(--nn-cyan);
+  --code-background: var(--nn-bg-dock);
+  --tag-color: var(--nn-cyan);
+  --tag-color-hover: var(--nn-pink-hover);
+  --tag-background: var(--nn-wash-cyan);
+  --tag-background-hover: var(--nn-wash-pink);
+  --tag-border-color: rgb(92 225 230 / 34%);
+  --tag-border-color-hover: var(--nn-pink);
+  --tag-border-width: 1px;
+
+  /* Dividers & Radii */
+  --divider-color: var(--nn-border);
+  --divider-color-hover: var(--nn-blue);
+  --radius-s: var(--nn-radius-xs);
+  --radius-m: var(--nn-radius-sm);
+  --radius-l: var(--nn-radius-md);
+  --radius-xl: var(--nn-radius-lg);
+  --input-radius: var(--nn-radius-sm);
+  --button-radius: var(--nn-radius-sm);
+  --callout-radius: var(--nn-radius-md);
+}
+
+body.theme-dark {
+  --color-blue-rgb: 110, 200, 255;
+  --color-cyan-rgb: 92, 225, 230;
+  --color-green-rgb: 110, 242, 168;
+  --color-yellow-rgb: 255, 216, 102;
+  --color-orange-rgb: 255, 180, 84;
+  --color-red-rgb: 255, 122, 154;
+  --color-pink-rgb: 255, 142, 200;
+  --color-purple-rgb: 201, 160, 255;
+}
+
+body.theme-light {
+  --color-blue-rgb: 35, 116, 179;
+  --color-cyan-rgb: 21, 133, 138;
+  --color-green-rgb: 35, 134, 84;
+  --color-yellow-rgb: 166, 120, 16;
+  --color-orange-rgb: 189, 109, 27;
+  --color-red-rgb: 186, 59, 88;
+  --color-pink-rgb: 184, 61, 127;
+  --color-purple-rgb: 110, 72, 173;
+  --tag-border-color: rgb(21 133 138 / 30%);
+}
+
+/* ==========================================================================
+   5. WORKSPACE SHELL, SUBTLE AMBIENT LIGHT, DOCKS, TABS & HEADERS
+   ========================================================================== */
+body {
+  background-color: var(--nn-bg-canvas);
+  color: var(--nn-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.workspace {
+  position: relative;
+  background-color: var(--nn-bg-canvas);
+}
+
+.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 16% 0%, var(--nn-ambient-glow), transparent 40%);
+  z-index: 0;
+}
+
+.workspace-split,
+.workspace-tabs,
+.workspace-tab-container,
+.workspace-leaf-content,
+.workspace-empty {
+  background-color: var(--nn-bg-canvas);
+  color: var(--nn-fg);
+}
+
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.workspace-split.mod-left-split .workspace-leaf-content,
+.workspace-split.mod-right-split .workspace-leaf-content {
+  background-color: var(--nn-bg-dock);
+}
+
+.workspace-split.mod-left-split {
+  border-inline-end: 1px solid var(--nn-border);
+}
+
+.workspace-split.mod-right-split {
+  border-inline-start: 1px solid var(--nn-border);
+}
+
+.workspace-ribbon {
+  background-color: var(--nn-bg-dock);
+  border-inline-end: 1px solid var(--nn-border);
+}
+
+.side-dock-ribbon-action {
+  color: var(--nn-fg-muted);
+  border-radius: var(--nn-radius-sm);
+  transition: color var(--nn-fast), background-color var(--nn-fast);
+}
+
+.side-dock-ribbon-action:hover,
+.side-dock-ribbon-action.is-active {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-blue);
+}
+
+/* Tabs */
+.workspace-tab-header-container {
+  background-color: var(--nn-bg-dock);
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.workspace-tab-header {
+  color: var(--nn-fg-muted);
+  border-radius: var(--nn-radius-sm) var(--nn-radius-sm) 0 0;
+  transition: background-color var(--nn-fast), color var(--nn-fast);
+}
+
+.workspace-tab-header:hover {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--nn-surface);
+  color: var(--nn-fg-bright);
+  box-shadow: inset 0 -2px 0 var(--nn-blue);
+}
+
+.workspace-tab-header-inner-close-button {
+  color: var(--nn-fg-muted);
+  border-radius: var(--nn-radius-xs);
+}
+
+.workspace-tab-header-inner-close-button:hover {
+  background-color: var(--nn-wash-pink);
+  color: var(--nn-pink);
+}
+
+/* View Headers & Non-Overlapping Action Icon Bars */
+.view-header,
+.workspace-leaf-header {
+  background-color: var(--nn-bg-dock);
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.view-header-title,
+.workspace-leaf-header-title {
+  color: var(--nn-fg-bright);
+}
+
+.view-actions,
+.view-header-nav-buttons,
+.nav-buttons-container,
+.workspace-drawer-vault-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-header.mod-no-buttons {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Status Bar & Resize Handles */
+.status-bar {
+  background-color: var(--nn-bg-dock);
+  border-top: 1px solid var(--nn-border);
+  color: var(--nn-fg-muted);
+}
+
+.status-bar-item {
+  color: var(--nn-fg-muted);
+  transition: color var(--nn-fast);
+}
+
+.status-bar-item:hover {
+  color: var(--nn-fg-bright);
+}
+
+.workspace-leaf-resize-handle {
+  background-color: transparent;
+  transition: background-color var(--nn-fast);
+}
+
+.workspace-leaf-resize-handle:hover {
+  background-color: var(--nn-wash-blue-strong);
+}
+
+/* ==========================================================================
+   6. NAVIGATION TREES, FILE EXPLORER, OUTLINE, SEARCH & BOOKMARKS
+   ========================================================================== */
+.nav-files-container {
+  padding: var(--nn-space-2) var(--nn-space-3);
+}
+
+.tree-item-self,
+.nav-folder-title,
+.nav-file-title,
+.tag-pane-tag,
+.bookmark {
+  color: var(--nn-fg);
+  border-radius: var(--nn-radius-sm);
+  transition: background-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+.tree-item-self:hover,
+.nav-folder-title:hover,
+.nav-file-title:hover,
+.tag-pane-tag:hover,
+.bookmark:hover {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+}
+
+.nav-folder-title-content {
+  font-weight: 600;
+}
+
+.tree-item-icon,
+.nav-folder-collapse-indicator {
+  color: var(--nn-fg-muted);
+}
+
+.tree-item-self.is-active,
+.nav-file-title.is-active {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+  box-shadow: inset 2px 0 0 var(--nn-blue);
+}
+
+.nav-file-title.is-active .nav-file-title-content {
+  color: var(--nn-fg-bright);
+  font-weight: 600;
+}
+
+.outline .tree-item-self {
+  color: var(--nn-fg-muted);
+}
+
+.outline .tree-item-self:hover {
+  color: var(--nn-fg-bright);
+}
+
+.outline .tree-item-self.is-active {
+  color: var(--nn-blue);
+  background-color: var(--nn-wash-blue);
+}
+
+.nav-file-title.is-being-dragged,
+.nav-folder-title.is-being-dragged {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+  border: 1px solid var(--nn-blue);
+}
+
+.is-being-dragged {
+  opacity: 0.78;
+}
+
+/* Search & Results */
+.search-input-container {
+  background-color: var(--nn-bg-canvas);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  transition: border-color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+.search-input-container input {
+  background-color: transparent;
+  color: var(--nn-fg-bright);
+  border: none;
+}
+
+.search-input-container:focus-within {
+  border-color: var(--nn-cyan);
+  box-shadow: var(--nn-focus-ring);
+}
+
+.search-result-file-title {
+  color: var(--nn-fg-bright);
+}
+
+.search-result-file-title:hover {
+  color: var(--nn-blue);
+}
+
+.search-result-file-matched-text {
+  color: var(--nn-yellow);
+  background-color: var(--nn-wash-yellow);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   7. EDITOR FOUNDATION & COGNITIVE SIGNALING TYPOGRAPHY
+   ========================================================================== */
+.markdown-preview-view,
+.markdown-source-view,
+.cm-editor {
+  background-color: var(--nn-bg-canvas);
+  color: var(--nn-fg);
+  line-height: 1.72;
+  letter-spacing: 0.004em;
+}
+
+.markdown-preview-view {
+  padding-inline: clamp(20px, 5vw, 70px);
+}
+
+.markdown-preview-view .markdown-preview-section {
+  max-width: var(--nn-reading-width);
+  margin: 0 auto;
+  text-rendering: optimizelegibility;
+}
+
+.markdown-source-view .cm-scroller {
+  padding-inline: clamp(20px, 4vw, 55px);
+}
+
+.cm-content {
+  caret-color: var(--nn-cyan);
+}
+
+.cm-s-obsidian .cm-cursor,
+.cm-s-obsidian [class~="cm-dropCursor"] {
+  border-left-color: var(--nn-cyan);
+}
+
+.cm-s-obsidian [class~="cm-activeLine"],
+.cm-s-obsidian [class~="cm-activeLineGutter"] {
+  background-color: rgb(42 49 64 / 45%);
+}
+
+body.theme-light .cm-s-obsidian [class~="cm-activeLine"],
+body.theme-light .cm-s-obsidian [class~="cm-activeLineGutter"] {
+  background-color: rgb(219 214 202 / 55%);
+}
+
+.cm-s-obsidian .cm-gutters {
+  background-color: var(--nn-bg-canvas);
+  border-inline-end: none;
+  color: var(--nn-fg-faint);
+}
+
+/* Headings Spectrum (Blue Triad H1-H3 + Yellow H4 + Purple H5 + Pink H6) */
+:root body .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+:root body .markdown-preview-view :is(h1, h2, h3, h4, h5, h6),
+:root body .cm-s-obsidian :is(.cm-header-1, .cm-header-2, .cm-header-3, .cm-header-4, .cm-header-5, .cm-header-6) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:root body .inline-title,
+:root body .markdown-rendered h1,
+:root body .cm-s-obsidian .cm-header-1 {
+  color: var(--h1-color);
+}
+
+:root body .markdown-rendered h2,
+:root body .cm-s-obsidian .cm-header-2 {
+  color: var(--h2-color);
+}
+
+:root body .markdown-rendered h3,
+:root body .cm-s-obsidian .cm-header-3 {
+  color: var(--h3-color);
+}
+
+:root body .markdown-rendered h4,
+:root body .cm-s-obsidian .cm-header-4 {
+  color: var(--h4-color);
+}
+
+:root body .markdown-rendered h5,
+:root body .cm-s-obsidian .cm-header-5 {
+  color: var(--h5-color);
+}
+
+:root body .markdown-rendered h6,
+:root body .cm-s-obsidian .cm-header-6 {
+  color: var(--h6-color);
+}
+
+body.theme-dark .inline-title,
+body.theme-dark .markdown-rendered h1,
+body.theme-dark .cm-s-obsidian .cm-header-1 {
+  text-shadow: 0 0 10px rgb(92 225 230 / 38%), 0 0 26px rgb(92 225 230 / 16%);
+}
+
+body.theme-dark .markdown-rendered h2,
+body.theme-dark .cm-s-obsidian .cm-header-2 {
+  text-shadow: 0 0 10px rgb(70 153 251 / 36%), 0 0 24px rgb(70 153 251 / 15%);
+}
+
+body.theme-dark .markdown-rendered h3,
+body.theme-dark .cm-s-obsidian .cm-header-3 {
+  text-shadow: 0 0 10px rgb(128 191 255 / 35%), 0 0 22px rgb(128 191 255 / 14%);
+}
+
+body.theme-dark .markdown-rendered h4,
+body.theme-dark .cm-s-obsidian .cm-header-4 {
+  text-shadow: 0 0 10px rgb(255 216 102 / 32%), 0 0 20px rgb(255 216 102 / 13%);
+}
+
+body.theme-dark .markdown-rendered h5,
+body.theme-dark .cm-s-obsidian .cm-header-5 {
+  text-shadow: 0 0 10px rgb(201 160 255 / 32%), 0 0 20px rgb(201 160 255 / 13%);
+}
+
+body.theme-dark .markdown-rendered h6,
+body.theme-dark .cm-s-obsidian .cm-header-6 {
+  text-shadow: 0 0 10px rgb(255 142 200 / 32%), 0 0 20px rgb(255 142 200 / 13%);
+}
+
+/* Bold (Neon Pink), Italic (Acid Lime), Bold+Italic (Neon Purple) — Zero !important */
+:root body .markdown-rendered strong,
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-strong {
+  color: var(--bold-color);
+  font-weight: var(--bold-weight);
+}
+
+:root body .markdown-rendered em,
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-em {
+  color: var(--italic-color);
+  font-style: italic;
+}
+
+:root body .markdown-rendered :is(strong em, em strong),
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-strong.cm-em {
+  color: var(--nn-purple);
+}
+
+body.theme-dark .markdown-rendered strong,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-strong {
+  text-shadow: 0 0 8px rgb(255 142 200 / 44%), 0 0 18px rgb(255 142 200 / 20%);
+}
+
+body.theme-dark .markdown-rendered em,
+body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-em {
+  text-shadow: 0 0 8px rgb(175 255 20 / 55%), 0 0 16px rgb(175 255 20 / 26%);
+}
+
+body.theme-dark .markdown-rendered :is(strong em, em strong),
+body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-strong.cm-em {
+  text-shadow: 0 0 8px rgb(201 160 255 / 44%), 0 0 18px rgb(201 160 255 / 20%);
+}
+
+/* Links & Pill Tags */
+:root body .markdown-rendered :is(a.internal-link, a.external-link),
+:root body .cm-s-obsidian :is(span.cm-hmd-internal-link, span.cm-link, span.cm-url) {
+  transition: color var(--nn-fast), text-shadow var(--nn-fast);
+}
+
+body.theme-dark .markdown-rendered a.internal-link,
+body.theme-dark .cm-s-obsidian span.cm-hmd-internal-link {
+  text-shadow: 0 0 8px rgb(92 225 230 / 24%);
+}
+
+body.theme-dark .markdown-rendered a.internal-link:hover,
+body.theme-dark .cm-s-obsidian span.cm-hmd-internal-link:hover {
+  text-shadow: 0 0 10px rgb(92 225 230 / 48%), 0 0 22px rgb(92 225 230 / 22%);
+}
+
+:root body a.tag,
+:root body .cm-s-obsidian span.cm-hashtag {
+  color: var(--tag-color);
+  background-color: var(--tag-background);
+  border-color: var(--tag-border-color);
+  transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body a.tag {
+  display: inline-block;
+  border: 1px solid var(--tag-border-color);
+  border-radius: var(--nn-radius-pill);
+  padding: 2px 9px;
+  font-size: 0.88em;
+}
+
+:root body.theme-dark a.tag {
+  text-shadow: 0 0 8px rgb(92 225 230 / 34%);
+  box-shadow: 0 0 12px rgb(92 225 230 / 10%);
+}
+
+:root body a.tag:hover {
+  background-color: var(--tag-background-hover);
+  border-color: var(--tag-border-color-hover);
+  color: var(--tag-color-hover);
+}
+
+/* ==========================================================================
+   8. LISTS (CYAN UNORDERED BULLETS & MINT GREEN ORDERED SEQUENCES)
+   ========================================================================== */
+.markdown-rendered :is(ul, ol) {
+  margin-top: 0.4em;
+  margin-bottom: 1em;
+  padding-inline-start: 1.75em;
+}
+
+.markdown-rendered li {
+  margin-bottom: 0.32em;
+}
+
+:root body .markdown-rendered ul > li::marker {
+  color: var(--nn-cyan);
+}
+
+:root body.theme-dark .markdown-rendered ul > li::marker {
+  text-shadow: 0 0 8px rgb(92 225 230 / 62%), 0 0 16px rgb(92 225 230 / 32%);
+}
+
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ul {
+  color: var(--nn-cyan);
+}
+
+:root body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ul {
+  text-shadow: 0 0 8px rgb(92 225 230 / 62%), 0 0 16px rgb(92 225 230 / 32%);
+}
+
+:root body .markdown-rendered .list-bullet::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--nn-cyan);
+}
+
+:root body.theme-dark .markdown-rendered .list-bullet::after {
+  box-shadow: 0 0 8px rgb(92 225 230 / 65%), 0 0 15px rgb(92 225 230 / 34%);
+}
+
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian .list-bullet::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--nn-cyan);
+}
+
+:root body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian .list-bullet::after {
+  box-shadow: 0 0 8px rgb(92 225 230 / 65%), 0 0 15px rgb(92 225 230 / 34%);
+}
+
+:root body .markdown-rendered ol > li::marker {
+  color: var(--nn-mint);
+  font-weight: 600;
+}
+
+:root body.theme-dark .markdown-rendered ol > li::marker {
+  text-shadow: 0 0 8px rgb(110 242 168 / 62%), 0 0 16px rgb(110 242 168 / 32%);
+}
+
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ol {
+  color: var(--nn-mint);
+  font-weight: 600;
+}
+
+:root body.theme-dark .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-formatting-list-ol {
+  text-shadow: 0 0 8px rgb(110 242 168 / 62%), 0 0 16px rgb(110 242 168 / 32%);
+}
+
+/* ==========================================================================
+   9. MULTI-COLOR NEON HIGHLIGHTS (OBSIDIAN 1.15+ / 1.16+) & INLINE CODE
+   ========================================================================== */
+:root body {
+  --nn-cur-hl-bg: var(--nn-hl-bg);
+  --nn-cur-hl-fg: var(--nn-hl-fg);
+  --nn-cur-hl-border: var(--nn-hl-border);
+  --nn-cur-hl-glow: var(--nn-hl-glow);
+}
+
+:root body :is(mark[data-highlight="red"], .cm-s-obsidian span.cm-highlight-red, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="red"], .cm-s-obsidian span.cm-highlight-red + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-red-bg);
+  --nn-cur-hl-fg: var(--nn-hl-red-fg);
+  --nn-cur-hl-border: var(--nn-hl-red-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(255 122 154 / 26%);
+}
+
+:root body :is(mark[data-highlight="orange"], .cm-s-obsidian span.cm-highlight-orange, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="orange"], .cm-s-obsidian span.cm-highlight-orange + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-orange-bg);
+  --nn-cur-hl-fg: var(--nn-hl-orange-fg);
+  --nn-cur-hl-border: var(--nn-hl-orange-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(255 180 84 / 26%);
+}
+
+:root body :is(mark[data-highlight="yellow"], .cm-s-obsidian span.cm-highlight-yellow, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="yellow"], .cm-s-obsidian span.cm-highlight-yellow + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-yellow-bg);
+  --nn-cur-hl-fg: var(--nn-hl-yellow-fg);
+  --nn-cur-hl-border: var(--nn-hl-yellow-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(255 216 102 / 30%);
+}
+
+:root body :is(mark[data-highlight="green"], .cm-s-obsidian span.cm-highlight-green, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="green"], .cm-s-obsidian span.cm-highlight-green + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-green-bg);
+  --nn-cur-hl-fg: var(--nn-hl-green-fg);
+  --nn-cur-hl-border: var(--nn-hl-green-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(110 242 168 / 24%);
+}
+
+:root body :is(mark[data-highlight="blue"], .cm-s-obsidian span.cm-highlight-blue, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="blue"], .cm-s-obsidian span.cm-highlight-blue + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-blue-bg);
+  --nn-cur-hl-fg: var(--nn-hl-blue-fg);
+  --nn-cur-hl-border: var(--nn-hl-blue-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(110 200 255 / 26%);
+}
+
+:root body :is(mark[data-highlight="purple"], .cm-s-obsidian span.cm-highlight-purple, .cm-s-obsidian .cm-highlight-color-widget[data-highlight="purple"], .cm-s-obsidian span.cm-highlight-purple + span.cm-formatting-highlight) {
+  --nn-cur-hl-bg: var(--nn-hl-purple-bg);
+  --nn-cur-hl-fg: var(--nn-hl-purple-fg);
+  --nn-cur-hl-border: var(--nn-hl-purple-border);
+  --nn-cur-hl-glow: 0 0 10px rgb(201 160 255 / 26%);
+}
+
+:root body.theme-light :is(mark[data-highlight], .cm-s-obsidian span[class*="cm-highlight-"]) {
+  --nn-cur-hl-glow: none;
+}
+
+:root body :is(.markdown-rendered mark, mark) {
+  background-color: var(--nn-cur-hl-bg);
+  color: var(--nn-cur-hl-fg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px 0 var(--nn-cur-hl-border), var(--nn-cur-hl-glow);
+}
+
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian :is(.cm-highlight:not(.obsidian-search-match-highlight), .cm-formatting-highlight) {
+  background-color: var(--nn-cur-hl-bg);
+  color: var(--nn-cur-hl-fg);
+  border-radius: 3px;
+  padding: 1px 0;
+  box-shadow: inset 0 -1px 0 var(--nn-cur-hl-border), var(--nn-cur-hl-glow);
+}
+
+:root body .cm-s-obsidian .cm-highlight-color-widget {
+  background-color: var(--nn-cur-hl-bg);
+  border-start-start-radius: 3px;
+  border-end-start-radius: 3px;
+  padding: 1px 2px 1px 4px;
+  box-shadow: inset 0 -1px 0 var(--nn-cur-hl-border);
+}
+
+:root body .cm-s-obsidian span.cm-highlight.obsidian-search-match-highlight {
+  background-color: rgb(92 225 230 / 34%);
+  color: var(--nn-fg-bright);
+  box-shadow: inset 0 0 0 1px var(--nn-cyan);
+}
+
+/* Inline Code & Code Blocks */
+:root body .markdown-rendered pre {
+  background-color: var(--nn-bg-dock);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+  padding: 16px 20px;
+  overflow: auto;
+}
+
+:root body .cm-s-obsidian [class~="HyperMD-codeblock"] {
+  background-color: var(--nn-bg-dock);
+}
+
+:root body .markdown-rendered :not(pre) > code {
+  color: var(--nn-cyan);
+  background-color: var(--nn-wash-cyan);
+  border: 1px solid rgb(92 225 230 / 22%);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+:root body.theme-light .markdown-rendered :not(pre) > code {
+  border-color: rgb(21 133 138 / 24%);
+}
+
+:root body.theme-dark .markdown-rendered pre > code,
+:root body.theme-light .markdown-rendered pre > code {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: var(--nn-fg);
+}
+
+:root body .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-inline-code {
+  color: var(--nn-cyan);
+  background-color: var(--nn-wash-cyan);
+  border: 1px solid rgb(92 225 230 / 22%);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+:root body.theme-light .markdown-source-view.mod-cm6 .cm-s-obsidian span.cm-inline-code {
+  border-color: rgb(21 133 138 / 24%);
+}
+
+/* ==========================================================================
+   10. BLOCKQUOTES, CALLOUTS, CONTINUOUS STONE TABLES, PROPERTIES & EMBEDS
+   ========================================================================== */
+.markdown-rendered blockquote {
+  margin: 1.35em 0;
+  padding: 0.8em 1.2em;
+  background-color: var(--nn-surface);
+  border-inline-start: 3px solid var(--nn-cyan);
+  border-radius: var(--nn-radius-sm);
+  color: var(--nn-fg-muted);
+}
+
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--nn-border);
+  margin: 2.3em 0;
+}
+
+.markdown-rendered img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--nn-radius-md);
+  border: 1px solid var(--nn-border);
+  transition: border-color var(--nn-fast);
+}
+
+.markdown-rendered img:hover {
+  border-color: var(--nn-border-strong);
+}
+
+/* Callouts */
+.callout {
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+}
+
+.callout-title {
+  color: var(--nn-fg-bright);
+  font-weight: 600;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="info"] {
+  background-color: var(--nn-wash-blue);
+  border-color: rgb(110 200 255 / 28%);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="check"] {
+  background-color: var(--nn-wash-mint);
+  border-color: rgb(110 242 168 / 28%);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"] {
+  background-color: rgb(255 216 102 / 11%);
+  border-color: rgb(255 216 102 / 30%);
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"] {
+  background-color: var(--nn-wash-red);
+  border-color: rgb(255 122 154 / 30%);
+}
+
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="example"] {
+  background-color: var(--nn-wash-purple);
+  border-color: rgb(201 160 255 / 28%);
+}
+
+/* Continuous Stone Tables (No Zebra Striping, Unified Material) */
+:root body :is(.markdown-rendered table, .table-view-table, .dataview.table-view-table) {
+  width: 100%;
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+:root body :is(.markdown-rendered, .table-view-table, .dataview) :is(th, td) {
+  background-color: var(--nn-surface);
+  color: var(--nn-fg);
+  padding: 10px 13px;
+  border-color: var(--nn-border);
+}
+
+:root body :is(.markdown-rendered thead th, .table-view-table thead th, .dataview th) {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-cyan);
+  font-weight: 600;
+  border-bottom: 1px solid var(--nn-border-strong);
+}
+
+:root body :is(.markdown-rendered tbody tr:hover td, .table-view-table tbody tr:hover td, .dataview tbody tr:hover td) {
+  background-color: var(--nn-surface-hover);
+}
+
+/* Metadata / Properties & Internal Embeds */
+.metadata-container,
+.markdown-embed,
+.internal-embed {
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+}
+
+.metadata-property {
+  border-bottom: 1px solid var(--nn-border-subtle);
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+.metadata-property:hover {
+  background-color: var(--nn-surface-hover);
+}
+
+.metadata-property-key {
+  color: var(--nn-fg-muted);
+  font-weight: 500;
+}
+
+/* Pele Diagrams Floating Zoom Pill */
+.mermaid .pele.pele-zoom {
+  background-color: rgb(18 21 28 / 86%);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--nn-shadow-card);
+}
+
+body.theme-light .mermaid .pele.pele-zoom {
+  background-color: rgb(248 245 238 / 88%);
+}
+
+/* ==========================================================================
+   11. BUTTONS, ICON CONTROLS, STEPPERS, INPUTS, TOGGLES & CHECKBOXES
+   ========================================================================== */
+
+/* A. Icon Buttons (.clickable-icon, .view-action, etc.) — Zero Border Collision */
+:root body :is(.clickable-icon, .view-action, .nav-action-button) {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--nn-fg-muted);
+  border-radius: var(--nn-radius-xs);
+  transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body :is(.clickable-icon, .view-action, .nav-action-button):hover {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+  box-shadow: inset 0 0 0 1px rgb(110 200 255 / 26%);
+}
+
+:root body :is(.clickable-icon, .view-action, .nav-action-button).is-active {
+  background-color: var(--nn-wash-blue-strong);
+  color: var(--nn-blue);
+}
+
+/* Dedicated outline strictly for the Reading / Editing View mode toggle button */
+:root body .view-header .view-actions .view-action.mod-view-mode {
+  border: 1px solid var(--nn-border-strong);
+}
+
+:root body .view-header .view-actions .view-action.mod-view-mode:hover {
+  background-color: var(--nn-wash-blue);
+  border-color: var(--nn-cyan);
+  color: var(--nn-fg-bright);
+  box-shadow: 0 0 8px rgb(92 225 230 / 24%);
+}
+
+/* B. Standard Push Buttons (Strictly excluding icon & segmented sub-buttons) */
+:root body button:not(.clickable-icon, .stepper-button, .pele-zoom button, .document-search-button, .document-search-close-button, .calendar-button, .copy-code-button, .mod-cta, .mod-warning, .mod-destructive),
+:root body input[type="button"]:not(.mod-cta),
+:root body input[type="reset"]:not(.mod-cta) {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-fg);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body button:not(.clickable-icon, .stepper-button, .pele-zoom button, .document-search-button, .document-search-close-button, .calendar-button, .copy-code-button, .mod-cta, .mod-warning, .mod-destructive):hover,
+:root body input[type="button"]:not(.mod-cta):hover,
+:root body input[type="reset"]:not(.mod-cta):hover {
+  background-color: var(--nn-surface-hover);
+  border-color: var(--nn-cyan);
+  color: var(--nn-fg-bright);
+  box-shadow: 0 0 10px rgb(92 225 230 / 20%);
+}
+
+/* C. Primary Call-to-Action Buttons */
+:root body :is(button.mod-cta, input[type="submit"].mod-cta) {
+  background-color: rgb(110 200 255 / 16%);
+  color: var(--nn-blue);
+  border: 1px solid rgb(110 200 255 / 48%);
+  border-radius: var(--nn-radius-sm);
+  font-weight: 600;
+  transition: background-color var(--nn-fast), border-color var(--nn-fast), color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body.theme-light :is(button.mod-cta, input[type="submit"].mod-cta) {
+  background-color: var(--nn-blue);
+  color: #fff;
+  border-color: var(--nn-blue);
+}
+
+:root body :is(button.mod-cta, input[type="submit"].mod-cta):hover {
+  background-color: rgb(110 200 255 / 26%);
+  border-color: var(--nn-blue-hover);
+  color: var(--nn-fg-bright);
+  box-shadow: 0 0 14px rgb(110 200 255 / 36%);
+}
+
+:root body.theme-light :is(button.mod-cta, input[type="submit"].mod-cta):hover {
+  background-color: var(--nn-blue-hover);
+  color: #fff;
+}
+
+/* D. Monolithic Segmented Stepper (Obsidian 1.16+ Font Size `-` / `+`) */
+:root body .stepper {
+  overflow: hidden;
+  border-radius: var(--nn-radius-sm);
+  border: 1px solid var(--nn-border);
+  background-color: var(--nn-surface-raised);
+}
+
+:root body .stepper::after {
+  box-shadow: none;
+}
+
+:root body .stepper .stepper-button {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  background-color: transparent;
+  color: var(--nn-fg);
+  transition: background-color var(--nn-fast), color var(--nn-fast);
+}
+
+:root body .stepper .stepper-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+}
+
+:root body .stepper .stepper-button + .stepper-button::before {
+  background-color: var(--nn-border);
+}
+
+/* E. Inputs & Dropdown Selects (Clean 28px arrow clearance without !important) */
+:root body :is(input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], textarea) {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-fg-bright);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  transition: border-color var(--nn-fast), background-color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body :is(input[type="text"], input[type="search"], input[type="password"], input[type="email"], input[type="number"], textarea):focus {
+  background-color: var(--nn-surface-hover);
+  border-color: var(--nn-cyan);
+  box-shadow: var(--nn-focus-ring);
+  outline: none;
+}
+
+:root body :is(select, .dropdown) {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-fg-bright);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-sm);
+  padding-inline-end: 28px;
+  transition: border-color var(--nn-fast), background-color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body :is(select, .dropdown):hover {
+  background-color: var(--nn-surface-hover);
+  border-color: var(--nn-border-strong);
+}
+
+:root body :is(select, .dropdown):focus-visible {
+  border-color: var(--nn-cyan);
+  box-shadow: var(--nn-focus-ring);
+  outline: none;
+}
+
+/* F. Checkboxes [x] & Settings Toggle Switches — Unified Neon Blue */
+:root body :is(input[type="checkbox"]:checked, .task-list-item-checkbox:checked, .checkbox-container.is-enabled) {
+  background-color: var(--nn-blue);
+  border-color: var(--nn-blue);
+}
+
+body.theme-dark :is(input[type="checkbox"]:checked, .task-list-item-checkbox:checked, .checkbox-container.is-enabled) {
+  box-shadow: 0 0 10px rgb(110 200 255 / 42%);
+}
+
+:root body .checkbox-container.is-enabled::after {
+  background-color: var(--nn-fg-on-accent);
+}
+
+.markdown-rendered li.task-list-item.is-checked {
+  color: var(--nn-fg-muted);
+}
+
+/* ==========================================================================
+   12. MODALS, SETTINGS, MENUS, OBSIDIAN 1.16.2+ COMMUNITY PAGES & NOTICES
+   ========================================================================== */
+:root body :is(.modal, .prompt) {
+  background-color: var(--nn-bg-dock);
+  border: 1px solid var(--nn-border-strong);
+  border-radius: var(--nn-radius-lg);
+  box-shadow: var(--nn-shadow-modal);
+}
+
+.modal-button-container {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-close-button {
+  color: var(--nn-fg-muted);
+  transition: color var(--nn-fast);
+}
+
+.modal-close-button:hover {
+  color: var(--nn-pink);
+}
+
+.vertical-tab-header {
+  background-color: var(--nn-bg-inset);
+  border-inline-end: 1px solid var(--nn-border);
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--nn-radius-sm);
+  transition: background-color var(--nn-fast), color var(--nn-fast);
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-blue);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--nn-blue);
+}
+
+.setting-item-heading {
+  color: var(--nn-cyan);
+  font-weight: 600;
+}
+
+.setting-item-name {
+  color: var(--nn-fg-bright);
+  font-weight: 500;
+}
+
+.setting-item-description {
+  color: var(--nn-fg-muted);
+}
+
+/* Obsidian 1.16.2+ Embedded Settings Community Pages (.setting-page.mod-community-page) */
+:root body :is(.setting-page.mod-community-page .community-item, .community-item) {
+  background-color: var(--nn-surface);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+  transition: border-color var(--nn-fast), background-color var(--nn-fast), box-shadow var(--nn-fast);
+}
+
+:root body :is(.setting-page.mod-community-page .community-item, .community-item):hover {
+  background-color: var(--nn-surface-raised);
+  border-color: rgb(92 225 230 / 45%);
+}
+
+:root body :is(.setting-page.mod-community-page .community-item.is-selected, .community-item.is-selected) {
+  background-color: var(--nn-wash-blue);
+  border-color: var(--nn-blue);
+  box-shadow: inset 0 0 0 1px rgb(110 200 255 / 22%), 0 0 14px rgb(110 200 255 / 14%);
+}
+
+.setting-page-titlebar .setting-page-title,
+.setting-screen-title .setting-page-title {
+  color: var(--nn-fg-bright);
+}
+
+/* Menus, Suggestions, Tooltips & Stacked 1.16.2+ Notices */
+:root body :is(.menu, .suggestion-container) {
+  background-color: var(--nn-bg-dock);
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-md);
+  box-shadow: var(--nn-shadow-modal);
+}
+
+.menu-item,
+.suggestion-item {
+  color: var(--nn-fg);
+  border-radius: var(--nn-radius-xs);
+}
+
+.menu-item:hover,
+.suggestion-item.is-selected {
+  background-color: var(--nn-wash-blue);
+  color: var(--nn-fg-bright);
+}
+
+.tooltip {
+  background-color: var(--nn-surface-raised);
+  border: 1px solid var(--nn-border);
+  color: var(--nn-fg-bright);
+  box-shadow: var(--nn-shadow-card);
+}
+
+body.theme-light .tooltip.iconic-search-tooltip {
+  color: var(--nn-fg-muted);
+}
+
+body.theme-light .tooltip.iconic-search-tooltip::first-line {
+  color: var(--nn-fg-bright);
+}
+
+:root body .notice:not(.mod-native) {
+  background-color: var(--nn-surface-raised);
+  color: var(--nn-fg-bright);
+  border: 1px solid rgb(92 225 230 / 32%);
+  border-radius: var(--nn-radius-md);
+  box-shadow: var(--nn-shadow-modal);
+}
+
+/* ==========================================================================
+   13. FOCUS, SELECTION, SCROLLBARS, MOBILE & REDUCED MOTION
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--nn-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--nn-wash-blue-strong);
+  color: var(--nn-fg-bright);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--nn-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--nn-border);
+  border-radius: var(--nn-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--nn-border-strong);
+}
+
+@media (width <= 700px) {
+  .nav-files-container {
+    padding: var(--nn-space-2);
+  }
+
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split,
+  .workspace-ribbon {
+    border: none;
+  }
+
+  .markdown-preview-view {
+    padding-inline: 16px;
+  }
+
+  .markdown-source-view .cm-scroller {
+    padding-inline: 14px;
+  }
+
+  .workspace::before {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
