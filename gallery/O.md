@@ -35,7 +35,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/obuntu"><img src="../themes/obuntu/screenshot.jpg" alt="Obuntu" width="100%" loading="lazy"></a><br><a href="../themes/obuntu"><b>Obuntu</b></a></td>
-<td width="33%" valign="top"><a href="../themes/oceanico"><img src="../themes/oceanico/screenshot.webp" alt="Oceanico" width="100%" loading="lazy"></a><br><a href="../themes/oceanico"><b>Oceanico</b></a></td>
+<td width="33%" valign="top"><a href="../themes/oceanico"><img src="../themes/oceanico/screenshot.png" alt="Oceanico" width="100%" loading="lazy"></a><br><a href="../themes/oceanico"><b>Oceanico</b></a></td>
 <td width="33%" valign="top"><a href="../themes/octavo"><img src="../themes/octavo/screenshot.png" alt="Octavo" width="100%" loading="lazy"></a><br><a href="../themes/octavo"><b>Octavo</b></a></td>
 </tr>
 <tr>

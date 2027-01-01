@@ -69,7 +69,7 @@
 <td width="33%" valign="top"><a href="../themes/foundation"><img src="../themes/foundation/screenshot.png" alt="Foundation" width="100%" loading="lazy"></a><br><a href="../themes/foundation"><b>Foundation</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/fovea"><img src="../themes/fovea/screenshot.webp" alt="Fovea" width="100%" loading="lazy"></a><br><a href="../themes/fovea"><b>Fovea</b></a></td>
+<td width="33%" valign="top"><a href="../themes/fovea"><img src="../themes/fovea/screenshot.png" alt="Fovea" width="100%" loading="lazy"></a><br><a href="../themes/fovea"><b>Fovea</b></a></td>
 <td width="33%" valign="top"><a href="../themes/fox-suite"><img src="../themes/fox-suite/screenshot.png" alt="Fox Suite" width="100%" loading="lazy"></a><br><a href="../themes/fox-suite"><b>Fox Suite</b></a></td>
 <td width="33%" valign="top"><a href="../themes/framer"><img src="../themes/framer/screenshot.png" alt="Framer" width="100%" loading="lazy"></a><br><a href="../themes/framer"><b>Framer</b></a></td>
 </tr>

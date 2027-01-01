@@ -562,7 +562,7 @@
 | [ForestRest](themes/forestrest) | [fengmz/ForestRest](https://github.com/fengmz/ForestRest) | 4 | 1.0.3 | listed | [view](themes/forestrest/screenshot.webp) |
 | [Forgotten Golden Sanctuary](themes/forgotten-golden-sanctuary) | [cosmicseafox/Forgotten-Golden-Sanctuary](https://github.com/cosmicseafox/Forgotten-Golden-Sanctuary) | 3 | 1.0.2 | listed | [view](themes/forgotten-golden-sanctuary/screenshot.png) |
 | [Foundation](themes/foundation) | [cosmicseafox/foundation](https://github.com/cosmicseafox/foundation) | 1 | 1.0.0 | listed | [view](themes/foundation/screenshot.png) |
-| [Fovea](themes/fovea) | [buraksaribas/fovea-obsidian](https://github.com/buraksaribas/fovea-obsidian) | 1 | 0.1.0 | listed | [view](themes/fovea/screenshot.webp) |
+| [Fovea](themes/fovea) | [buraksaribas/fovea-obsidian](https://github.com/buraksaribas/fovea-obsidian) | 1 | 0.1.0 | listed | [view](themes/fovea/screenshot.png) |
 | [Fox Suite](themes/fox-suite) | [bojordan/obsidian-fox-suite](https://github.com/bojordan/obsidian-fox-suite) | 2 | 0.2.0 | listed | [view](themes/fox-suite/screenshot.png) |
 | [Framer](themes/framer) | [theviviana/Obsidian-Theme-Framer](https://github.com/theviviana/Obsidian-Theme-Framer) | 15 | 1.3.4 | listed | [view](themes/framer/screenshot.png) |
 | [FreeColors](themes/freecolors) | [erulmu/freecolors](https://github.com/erulmu/freecolors) | 3 | 1.0.2 | listed | [view](themes/freecolors/screenshot.png) |
@@ -997,7 +997,7 @@
 | [Obsidianite](themes/obsidianite) | [bennyxguo/Obsidian-Obsidianite](https://github.com/bennyxguo/Obsidian-Obsidianite) | 24 | 2.0.2 | delisted | [view](themes/obsidianite/screenshot.png) |
 | [Obsidianotion](themes/obsidianotion) | [diegoeis/obsidianotion](https://github.com/diegoeis/obsidianotion) | 51 | 2.0.4 | listed | [view](themes/obsidianotion/screenshot.png) |
 | [Obuntu](themes/obuntu) | [dmytrodubinin/Obuntu-theme-for-Obsidian](https://github.com/dmytrodubinin/Obuntu-theme-for-Obsidian) | 14 | 0.0.0 | listed | [view](themes/obuntu/screenshot.jpg) |
-| [Oceanico](themes/oceanico) | [amokran/Oceanico-Theme-for-Obsidian](https://github.com/amokran/Oceanico-Theme-for-Obsidian) | 4 | 1.2.0 | listed | [view](themes/oceanico/screenshot.webp) |
+| [Oceanico](themes/oceanico) | [amokran/Oceanico-Theme-for-Obsidian](https://github.com/amokran/Oceanico-Theme-for-Obsidian) | 4 | 1.2.0 | listed | [view](themes/oceanico/screenshot.png) |
 | [Octavo](themes/octavo) | [jiuxianzai/obsidian-theme-octavo](https://github.com/jiuxianzai/obsidian-theme-octavo) | 15 | 9.9.9 | listed | [view](themes/octavo/screenshot.png) |
 | [Odiwaita](themes/odiwaita) | [malvin555/Odiwaita](https://github.com/malvin555/Odiwaita) | 1 | 1.0.2 | unlisted | [view](themes/odiwaita/screenshot.png) |
 | [Oeconomicus](themes/oeconomicus) | [michaldulski/oeconomicus-obsidian](https://github.com/michaldulski/oeconomicus-obsidian) | 0 | — | delisted, repo gone |  |
@@ -1431,7 +1431,7 @@
 | [Velvet-Moon](themes/velvet-moon) | [quinta0/Velvet-Moon](https://github.com/quinta0/Velvet-Moon) | 1 | 1.0.0 | listed | [view](themes/velvet-moon/screenshot.png) |
 | [Venom](themes/venom) | [fatiger92/obsidian_venom_theme](https://github.com/fatiger92/obsidian_venom_theme) | 3 | 0.0.3 | removed, repo gone | [view](themes/venom/screenshot.png) |
 | [Vercel Geist](themes/vercel-geist) | [en3sis/vercel-obsidian](https://github.com/en3sis/vercel-obsidian) | 1 | 1.0.0 | delisted | [view](themes/vercel-geist/screenshot.png) |
-| [Vermilion](themes/vermilion) | [vigor-13/vermilion-theme](https://github.com/vigor-13/vermilion-theme) | 1 | 1.0.0 | delisted | [view](themes/vermilion/screenshot.png) |
+| [Vermilion](themes/vermilion) | [vigor-13/vermilion-theme](https://github.com/vigor-13/vermilion-theme) | 1 | 1.0.0 | delisted, repo gone | [view](themes/vermilion/screenshot.png) |
 | [Vernier](themes/vernier) | [maxchoi528/vernier-theme](https://github.com/maxchoi528/vernier-theme) | 2 | 1.1.0 | listed | [view](themes/vernier/screenshot.png) |
 | [Verso](themes/verso) | [linuz90/obsidian-verso](https://github.com/linuz90/obsidian-verso) | 10 | 1.0.9 | listed | [view](themes/verso/screenshot.png) |
 | [Vesnea Vibe](themes/vesnea-vibe) | [seavalanche/vesnea-obsidian-theme](https://github.com/seavalanche/vesnea-obsidian-theme) | 3 | 1.2.0 | delisted | [view](themes/vesnea-vibe/screenshot.png) |
