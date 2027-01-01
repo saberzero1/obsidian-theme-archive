@@ -30,7 +30,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/inkblade"><img src="../themes/inkblade/screenshot.png" alt="Inkblade" width="100%" loading="lazy"></a><br><a href="../themes/inkblade"><b>Inkblade</b></a></td>
-<td width="33%" valign="top"><a href="../themes/inkline"><img src="../themes/inkline/screenshot.webp" alt="Inkline" width="100%" loading="lazy"></a><br><a href="../themes/inkline"><b>Inkline</b></a></td>
+<td width="33%" valign="top"><a href="../themes/inkline"><img src="../themes/inkline/screenshot.png" alt="Inkline" width="100%" loading="lazy"></a><br><a href="../themes/inkline"><b>Inkline</b></a></td>
 <td width="33%" valign="top"><a href="../themes/inkstone"><img src="../themes/inkstone/screenshot.png" alt="Inkstone" width="100%" loading="lazy"></a><br><a href="../themes/inkstone"><b>Inkstone</b></a></td>
 </tr>
 <tr>

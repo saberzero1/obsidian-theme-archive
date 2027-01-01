@@ -681,7 +681,7 @@
 | [Ink Journal](themes/ink-journal) | [xyndox/obsidian-ink-journal](https://github.com/xyndox/obsidian-ink-journal) | 3 | 1.0.2 | listed | [view](themes/ink-journal/screenshot.png) |
 | [Ink Paper](themes/ink-paper) | [dsvictor/Ink-Paper](https://github.com/dsvictor/Ink-Paper) | 26 | 1.13.7 | listed | [view](themes/ink-paper/screenshot.png) |
 | [Inkblade](themes/inkblade) | [xwtaidev/obsidian-inkblade-theme](https://github.com/xwtaidev/obsidian-inkblade-theme) | 1 | 1.0.0 | listed | [view](themes/inkblade/screenshot.png) |
-| [Inkline](themes/inkline) | [kw0006667/inkline-theme](https://github.com/kw0006667/inkline-theme) | 3 | 1.4.1 | listed | [view](themes/inkline/screenshot.webp) |
+| [Inkline](themes/inkline) | [kw0006667/inkline-theme](https://github.com/kw0006667/inkline-theme) | 3 | 1.4.1 | listed | [view](themes/inkline/screenshot.png) |
 | [Inkstone](themes/inkstone) | [bufan1024/obsidian-inkstone](https://github.com/bufan1024/obsidian-inkstone) | 14 | 1.7.0 | listed | [view](themes/inkstone/screenshot.png) |
 | [Inlay](themes/inlay) | [brightwav3/obsidian-inlay](https://github.com/brightwav3/obsidian-inlay) | 5 | 0.3.2 | listed | [view](themes/inlay/screenshot.png) |
 | [Inscriptum](themes/inscriptum) | [inscriptum/obsidian-theme](https://github.com/inscriptum/obsidian-theme) | 4 | 0.4.0 | listed | [view](themes/inscriptum/screenshot.png) |
