@@ -1,0 +1,671 @@
+/* @settings
+name: Inkline
+id: inkline-reading-width
+settings:
+  - id: inkline-page-width
+    title: 內文最大寬度
+    type: variable-number-slider
+    default: 1040
+    min: 680
+    max: 1440
+    step: 20
+    format: px
+  - id: inkline-tab-min
+    title: 分頁最小寬度
+    type: variable-number-slider
+    default: 144
+    min: 80
+    max: 240
+    step: 4
+    format: px
+  - id: inkline-tab-fade
+    title: 分頁列邊緣漸隱範圍
+    description: 設為 0 可關閉漸隱。
+    type: variable-number-slider
+    default: 24
+    min: 0
+    max: 64
+    step: 2
+    format: px
+*/
+
+/* Inkline · workspace */
+.theme-light {
+  --background-primary: #ffffff;
+  --background-secondary: #f2f5f6;
+  --background-modifier-border: #d1dbe0;
+  --color-accent: #1264a2;
+  --interactive-accent: #1264a2;
+}
+.theme-dark {
+  --background-primary: #182126;
+  --background-secondary: #121b20;
+  --background-modifier-border: #374750;
+  --color-accent: #85c9ff;
+  --interactive-accent: #396f97;
+}
+body { --nav-item-radius: 5px; --tab-curve: 0; }
+.workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; }
+
+/* Inkline · document typography. Adjust the measure and leading here. */
+body {
+  --inkline-measure: 900px;
+  --inkline-leading: 1.5;
+  /* Keep the user's font-size slider proportional to the 14px reading size. */
+  --inkline-size: calc(var(--font-text-size, 16px) * .875);
+  --inkline-sans: var(--font-text-override, ''), -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+}
+.theme-light {
+  --inkline-paper: #fff;
+  --inkline-ink: #25292d;
+  --inkline-muted: #5e6871;
+  --inkline-link: #1769bf;
+  --inkline-line: #d6dade;
+  --inkline-panel: #f6f8f9;
+  --inkline-node: #fcfdfd;
+}
+.theme-dark {
+  --inkline-paper: #182126;
+  --inkline-ink: #e1e8eb;
+  --inkline-muted: #b0bfc8;
+  --inkline-link: #85c9ff;
+  --inkline-line: #475861;
+  --inkline-panel: #202c32;
+  --inkline-node: #27363d;
+}
+.markdown-preview-view, .markdown-source-view.mod-cm6 {
+  --file-line-width: var(--inkline-measure);
+  --line-height-normal: var(--inkline-leading);
+  --font-text: var(--inkline-sans);
+  --text-normal: var(--inkline-ink);
+  --text-muted: var(--inkline-muted);
+  --link-color: var(--inkline-link);
+  --link-external-color: var(--inkline-link);
+  --link-decoration: none;
+  --link-external-decoration: none;
+  --link-decoration-hover: underline;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.4;
+  --h1-size: 2em;
+  --h2-size: 1.5em;
+  --h3-size: 1.25em;
+  --h4-size: 1em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --heading-spacing: 24px;
+  --p-spacing: 16px;
+  --list-spacing: 2.5px;
+  --list-indent: 2.15em;
+  --list-marker-color: var(--inkline-muted);
+  --table-header-background: var(--inkline-panel);
+  --table-header-color: var(--inkline-ink);
+  --table-text-size: calc(var(--inkline-size) * 12 / 14);
+  --table-header-size: var(--table-text-size);
+  --table-border-color: var(--inkline-line);
+  --table-border-width: 1px;
+  --table-cell-padding: 8px;
+  --code-normal: var(--inkline-ink);
+  --code-background: var(--inkline-panel);
+  --code-size: .93em;
+  color: var(--inkline-ink);
+  background-color: var(--inkline-paper);
+  font-family: var(--inkline-sans);
+}
+.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller {
+  font-size: var(--inkline-size);
+  line-height: var(--inkline-leading);
+}
+.markdown-rendered :is(h1, h2), .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2) {
+  padding-bottom: .3em;
+  border-bottom: 1px solid var(--inkline-line);
+}
+.markdown-rendered h1, .markdown-rendered h2 { letter-spacing: -.018em; }
+.markdown-rendered .internal-link:hover, .markdown-rendered .external-link:hover { text-decoration: underline; }
+.markdown-rendered :not(pre) > code, .markdown-source-view.mod-cm6 .cm-inline-code {
+  border-radius: .3em;
+  background: var(--inkline-panel);
+  color: var(--inkline-ink);
+}
+.markdown-rendered :not(pre) > code { padding: .13em .34em; }
+.markdown-rendered pre {
+  font-size: calc(var(--inkline-size) * 12 / 14);
+  padding: 12px 16px 16px;
+  border: 1px solid var(--inkline-line);
+  border-radius: 8px;
+  background: var(--inkline-panel);
+}
+.markdown-rendered pre > code {
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+  font-size: inherit;
+  line-height: 1.6667;
+}
+.markdown-rendered .el-table { overflow-x: auto; }
+.markdown-rendered table { border-collapse: collapse; line-height: 1.5; }
+.markdown-rendered :is(th, td) {
+  padding: var(--table-cell-padding);
+  vertical-align: middle;
+  line-height: 1.5;
+  font-size: var(--table-text-size);
+}
+.markdown-rendered .el-table > table { margin-block: 6px; }
+.markdown-preview-view.markdown-rendered a.internal-link { text-decoration: none; }
+.markdown-preview-view.markdown-rendered a.internal-link:hover { text-decoration: underline; }
+.markdown-rendered blockquote { border-inline-start: 3px solid var(--inkline-link); color: var(--inkline-muted); }
+.markdown-rendered .mermaid {
+  padding: 36px clamp(12px, 5%, 48px);
+  text-align: center;
+  overflow-x: auto;
+  border: 1px solid var(--inkline-line);
+  border-radius: 8px;
+  background-color: var(--inkline-panel);
+  --pele-bg: var(--inkline-panel);
+  --pele-fg: var(--inkline-ink);
+  --pele-line: var(--inkline-muted);
+  --pele-border: var(--inkline-line);
+  --pele-surface: var(--inkline-node);
+  --pele-accent: var(--inkline-link);
+}
+/* Scale the entire SVG so text, paths and measured node geometry stay aligned. */
+.markdown-rendered .mermaid > svg {
+  display: block;
+  margin: 0 auto;
+  zoom: .8125;
+  max-width: 100%;
+  height: auto;
+}
+.markdown-rendered .mermaid .pele-label { font-weight: 500; }
+.markdown-rendered .mermaid .pele-edge-label text { font-weight: 600; }
+.markdown-rendered .mermaid .pele-marker,
+.markdown-rendered .mermaid svg marker path { fill: var(--inkline-link); }
+.markdown-rendered .mermaid:not(.inkline-beautiful) svg :is(.node rect, rect.actor):not([style*="fill"]) {
+  fill: var(--inkline-node) !important;
+  stroke: var(--inkline-line) !important;
+}
+.markdown-rendered .mermaid:not(.inkline-beautiful) svg :is(.nodeLabel, .messageText, text.actor) {
+  color: var(--inkline-ink) !important;
+  fill: var(--inkline-ink) !important;
+}
+
+/* Inkline · Desktop workspace */
+/* Inkline • macOS workspace preview. Enable alongside Inkline. */
+body.theme-light:not(.is-mobile) {
+  --il-shell: #eceff3;
+  --il-sheet: #fffefa;
+  --il-edge: #2337561a;
+  --il-selection: #cfe3fc;
+  --il-selected: #144f91;
+  --il-shadow: 0 2px 6px #1935540c;
+}
+body.theme-dark:not(.is-mobile) {
+  --il-shell: #191c21;
+  --il-sheet: #25292f;
+  --il-edge: #ffffff16;
+  --il-selection: #28496e;
+  --il-selected: #deeeff;
+  --il-shadow: 0 2px 7px #0003;
+}
+body:not(.is-mobile) {
+  --titlebar-background: var(--il-shell);
+  --titlebar-background-focused: var(--il-shell);
+  --titlebar-border-width: 0px;
+  --header-height: 42px;
+  --tab-curve: 0;
+  --tab-outline-width: 0px;
+  --tab-container-background: var(--il-shell);
+  --ribbon-background: var(--il-shell);
+  --ribbon-border-width: 0px;
+  --nav-item-radius: 7px;
+  --nav-item-padding: 6px 10px;
+  --nav-item-background-active: var(--il-selection);
+  --nav-item-color-active: var(--il-selected);
+  --nav-item-weight-active: 600;
+  --status-bar-background: var(--il-shell);
+  --status-bar-border-width: 0px;
+}
+body:not(.is-mobile) .workspace {
+  --background-secondary: var(--il-shell);
+  --divider-color: transparent;
+  --tab-background-active: var(--il-sheet);
+  --tab-radius-active: 8px;
+  --tab-text-color-active: var(--text-normal);
+  background: var(--il-shell);
+}
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  margin: 2px 9px 10px 5px;
+  border-radius: 13px;
+  box-shadow: 0 0 0 1px var(--il-edge), var(--il-shadow);
+  overflow: hidden;
+}
+body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="markdown"] {
+  --background-primary: var(--il-sheet);
+  --inkline-paper: var(--il-sheet);
+  --background-primary-alt: var(--il-sheet);
+}
+body:not(.is-mobile) .mod-root .workspace-tab-header-container-inner {
+  padding-block: 6px;
+  margin-block: 0;
+}
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--il-edge), var(--il-shadow);
+}
+body:not(.is-mobile) .workspace-sidedock-vault-profile {
+  border-top: none;
+}
+body:not(.is-mobile) .workspace .mod-root {
+  background: var(--il-shell);
+}
+body:not(.is-mobile):has(.status-bar:not(:empty)) .workspace > .mod-root {
+  padding-bottom: 20px;
+}
+
+/* Frosted workspace. The backdrop stays inside the vault window. */
+body.theme-light:not(.is-mobile) {
+  --il-wash: radial-gradient(ellipse at 4% 10%,hsl(from #a0ccfa h calc(s * 0.5) l),transparent 41%),
+    radial-gradient(ellipse at 3% 92%,hsl(from #a3e2dc h calc(s * 0.5) l),transparent 37%),
+    linear-gradient(120deg,hsl(from #d4c6f5 h calc(s * 0.5) l),hsl(from #ebeff8 h calc(s * 0.5) l) 55%,hsl(from #c1def8 h calc(s * 0.5) l));
+  --il-glass: #ffffff70;
+  --il-selection: #ffffffb5;
+  --il-folder: #378cdf;
+  --il-guide: #41658933;
+}
+body.theme-dark:not(.is-mobile) {
+  --il-wash: radial-gradient(ellipse at 4% 10%,hsl(from #23598b h calc(s * 0.5) l),transparent 41%),
+    radial-gradient(ellipse at 3% 92%,hsl(from #125a5c h calc(s * 0.5) l),transparent 37%),
+    linear-gradient(120deg,hsl(from #49385e h calc(s * 0.5) l),hsl(from #1c2530 h calc(s * 0.5) l) 55%,hsl(from #293f59 h calc(s * 0.5) l));
+  --il-glass: #11172277;
+  --il-selection: #73affb45;
+  --il-folder: #7ec6ff;
+  --il-guide: #afcfff33;
+}
+body:not(.is-mobile) .workspace {
+  --il-shell: transparent;
+  --background-secondary-alt: transparent;
+  background: linear-gradient(var(--il-glass),var(--il-glass)),var(--il-wash);
+}
+body:not(.is-mobile) .workspace > :is(.workspace-split,.workspace-ribbon) {
+  background-color: #ffffff03;
+  backdrop-filter: blur(28px) saturate(120%);
+}
+body:not(.is-mobile) .workspace-sidedock-vault-profile,
+body:not(.is-mobile) .status-bar {
+  background: transparent;
+}
+body:not(.is-mobile) .nav-files-container {
+  --nav-indentation-width: 17px;
+  --nav-indentation-guide-color: var(--il-guide);
+  --nav-indentation-guide-width: 1px;
+  --nav-item-padding: 6px 10px;
+  --nav-item-size: 13px;
+}
+body:not(.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) {
+  align-items: center;
+  min-height: 28px;
+  margin-block: 1px;
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+body:not(.is-mobile) .nav-folder-title-content::before,
+body:not(.is-mobile) .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  vertical-align: -2px;
+  width: 16px;
+  height: 14px;
+  margin-inline-end: 7px;
+  background: linear-gradient(#83cdff,var(--il-folder) 65%);
+  clip-path: polygon(0 8%,39% 8%,52% 22%,100% 22%,100% 96%,0 96%);
+  border-radius: 3px;
+}
+body:not(.is-mobile) .nav-file-title-content::before {
+  background: currentColor;
+  opacity: .65;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linejoin='round'%3E%3Cpath d='M3 1h6l4 4v10H3zM9 1v4h4M5 8h6M5 11h4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body:not(.is-mobile) .nav-files-container .nav-file-title.is-active {
+  box-shadow: inset 0 0 0 1px #ffffff42, 0 1px 3px #17345412;
+}
+body:not(.is-mobile) .workspace {
+  --tab-container-background: transparent;
+  --ribbon-background: transparent;
+  --titlebar-background: transparent;
+  --titlebar-background-focused: transparent;
+}
+body:not(.is-mobile) .workspace .workspace-tab-header-container,
+body:not(.is-mobile) .workspace .workspace-ribbon::before {
+  background-color: transparent;
+}
+body:not(.is-mobile) .workspace > .workspace-ribbon.mod-primary {
+  background: transparent;
+}
+/* Align root rows when Obsidian omits the disclosure gutter. */
+body:not(.is-mobile) .nav-files-container .tree-item-self[style*="padding-inline-start: 10px"] > :is(.nav-folder-title-content,.nav-file-title-content) {
+  margin-inline-start: 14px;
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title[style*="padding-inline-start: 10px"] .collapse-icon {
+  translate: 14px;
+}
+
+/* Inkline · macOS glass */
+/* Layer over Inkline Glass Soft. Let macOS supply the sidebar material. */
+body.mod-macos.is-translucent:not(.is-fullscreen) {
+  --workspace-background-translucent: transparent;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) :is(.app-container, .titlebar, .workspace, .workspace > .workspace-split, .workspace > .workspace-ribbon.mod-primary) {
+  background: transparent;
+  backdrop-filter: none;
+}
+body.mod-macos.is-translucent:not(.is-fullscreen) .workspace .mod-root .workspace-tab-container {
+  background: var(--il-sheet, var(--background-primary));
+}
+
+/* Keep the translucent workspace composited during sidebar and tree redraws.
+   No tint or opacity change is needed. */
+body.mod-macos.is-translucent:not(.is-fullscreen) > .app-container {
+  will-change: opacity;
+}
+
+/* Inkline · Navigation and settings */
+body:not(.is-mobile) {
+  --inkline-measure: var(--inkline-page-width, 1040px);
+  --inkline-tab-fade: 24px;
+  --nav-item-radius: 9px;
+  --il-header: 58px;
+}
+body:not(.is-mobile) .nav-files-container {
+  --nav-indentation-guide-width: 1px;
+  --nav-item-size: 13.5px;
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-background-active: color-mix(in srgb,var(--text-normal) 9%,transparent);
+  --nav-item-weight-active: 500;
+}
+body:not(.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) {
+  min-height: 31px;
+  margin-block: 0;
+  font-weight: 450;
+  color: var(--text-muted);
+  box-shadow: none;
+}
+body:not(.is-mobile) .nav-files-container .nav-file-title.is-active {
+  color: var(--text-normal);
+  box-shadow: none;
+  background: var(--nav-item-background-active);
+}
+body:not(.is-mobile) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-inline-end: 8px;
+  clip-path: none;
+  border-radius: 0;
+  opacity: .78;
+  background: currentColor;
+  mask: var(--il-glyph) center/contain no-repeat;
+}
+body:not(.is-mobile) .nav-files-container .nav-folder-title {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 7V5Q2 3 4 3H9L12 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18ZM2 10H22'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container .nav-file-title {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 3H14L19 8V21H5ZM14 3V8H19M8 12H16M8 16H14'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".base" i],[data-path$=".csv" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 4H21V20H3ZM3 9H21M3 14H21M10 9V20'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".canvas" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 3H10V10H2ZM14 14H22V21H14ZM6 10V17H14M10 6H18V14'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".pdf" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5 3H14L19 8V21H5ZM14 3V8H19M8 16Q13 5 13 13T8 16L17 14'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".png" i],[data-path$=".jpeg" i],[data-path$=".jpg" i],[data-path$=".webp" i],[data-path$=".gif" i],[data-path$=".svg" i],[data-path$=".avif" i],[data-path$=".heic" i],[data-path$=".bmp" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 4H22V20H2ZM2 17L9 10L15 16L18 13L22 17M16 8H17V9H16Z'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".mp3" i],[data-path$=".wav" i],[data-path$=".m4a" i],[data-path$=".ogg" i],[data-path$=".flac" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M9 17V6L20 3V15M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".mp4" i],[data-path$=".webm" i],[data-path$=".mov" i],[data-path$=".mkv" i]) {
+  --il-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 5H16V19H2ZM16 10L22 6V18L16 14'/%3E%3C/svg%3E");
+}
+body:not(.is-mobile) .nav-files-container :is([data-path$=".canvas" i],[data-path$=".base" i]) .nav-file-tag { display:none; }
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active { border-radius: 14px; }
+body:not(.is-mobile) .workspace:has(> .mod-left-split.is-sidedock-collapsed) {
+  & > .workspace-ribbon { display:none; }
+  & > .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container { margin-inline: 7px; }
+}
+body.show-view-header:not(.is-mobile) .mod-root .workspace-leaf-content {
+  & > .view-header {
+    position: relative;
+    flex: 0 0 var(--il-header);
+    inset: 0 0 auto;
+    height: var(--il-header);
+    z-index: 5;
+    background: color-mix(in srgb,var(--il-sheet) 65%,transparent);
+    backdrop-filter: blur(6px) saturate(125%);
+    border: 0;
+    padding-inline: 13px;
+  }
+  & .view-header-title-container {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    mask-image: none;
+  }
+  & .view-header-title { font-size: 14px; font-weight: 600; }
+  & .view-header-title-parent { font-size: 11px; color: var(--text-muted); max-width:100%; overflow:hidden; }
+  & .view-actions { align-self:center; height:36px; border: 1px solid var(--il-edge); border-radius: 13px; padding: 3px; background: color-mix(in srgb,var(--il-sheet) 80%,transparent); }
+  &:is([data-type="markdown"],[data-type="canvas"],[data-type="graph"],[data-type="localgraph"]) > .view-header {
+    position: absolute;
+  }
+  & :is(.canvas-controls, .graph-controls) { margin-top: var(--il-header); }
+  & :is(.markdown-preview-view,.cm-scroller) { scroll-padding-top: calc(var(--il-header) + 10px); }
+  & .markdown-preview-view { padding-top: calc(var(--il-header) + 32px); }
+  & .markdown-source-view.mod-cm6 .cm-scroller { padding-top: calc(var(--il-header) + 24px); }
+}
+/* Reserve the native traffic lights when the ribbon disappears. */
+body.mod-macos.is-hidden-frameless:not(.is-fullscreen) .workspace:has(> .mod-left-split.is-sidedock-collapsed) .mod-root .mod-top-left-space > .workspace-tab-header-container {
+  padding-inline-start: 82px;
+}
+
+/* Keep hover and selection on the same box in the horizontal tab strip. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container {
+  & .workspace-tab-header-container-inner { align-items: center; padding-block: 0; height: 100%; }
+  --inkline-tab-gutter: 2px;
+  & .workspace-tab-header {
+    height: 30px;
+    align-self: center;
+    padding: 0;
+    margin-block: 0;
+    border-radius: 11px;
+    margin-inline: var(--inkline-tab-gutter);
+  }
+  & .workspace-tab-header-inner {
+    height: 100%;
+    padding-block: 0;
+    margin-block: 0;
+    align-items: center;
+    border-radius: inherit;
+  }
+  & .workspace-tab-header-inner-title { line-height: 18px; padding-block: 0; margin-block: 0; }
+  & .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner { background: var(--background-modifier-hover); }
+}
+
+/* Obsidian indents child rows itself. Reserve the same disclosure gutter at every level. */
+body:not(.is-mobile) .nav-files-container .nav-folder-children {
+  & .nav-folder-title-content, & .nav-file-title-content { margin-inline-start: 14px; }
+  & .nav-folder-title .collapse-icon { translate: 14px; }
+}
+body:not(.is-mobile) .nav-files-container .nav-folder > .nav-folder-children {
+  border-inline-start: 1px solid var(--il-guide);
+}
+
+/* Settings popouts need an opaque title bar even with native translucency. */
+body.is-popout-modal:has(.mod-settings) {
+  background: var(--il-shell);
+  & .titlebar { background: var(--il-shell); color: var(--text-normal); }
+}
+body:not(.is-mobile) .modal.mod-settings {
+  --background-primary: var(--il-sheet);
+  --background-secondary: var(--il-shell);
+  --background-modifier-border: var(--il-edge);
+  --interactive-normal: color-mix(in srgb, var(--text-normal) 7%, var(--il-sheet));
+  background: var(--il-sheet);
+  & .vertical-tab-header { background: var(--il-shell); border: none; }
+  & .vertical-tab-nav-item { border-radius: 8px; min-height: 29px; }
+  & .vertical-tab-nav-item.is-active { background: var(--il-sheet); box-shadow: var(--il-shadow); }
+  & .vertical-tab-content-container { background: var(--il-sheet); }
+  & .setting-item:not(.setting-item-heading) { border-color: var(--il-edge); }
+  & .setting-item:not(.setting-item-heading) :is(.setting-item-name,.setting-item-control,.slider-value,select,button) { font-size: var(--font-ui-small); }
+  & .setting-item-description { font-size: var(--font-ui-smaller); line-height: 1.45; }
+  & .slider-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & button { border-radius: 8px; }
+}
+
+/* Keep the glass above scrolling content, including standalone Bases. */
+body.show-view-header:not(.is-mobile) .mod-root .workspace-leaf-content[data-type] > .view-header {
+  background: color-mix(in srgb, var(--il-sheet) 58%, transparent);
+  backdrop-filter: blur(6px) saturate(125%);
+}
+body.show-view-header:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="bases"] {
+  --il-base-tools: 40px;
+  --il-base-offset: calc(var(--il-header) + var(--il-base-tools));
+  & > .view-header { position: absolute; }
+  & > .view-content { position: relative; }
+  & > .view-content > .bases-header {
+    position: absolute;
+    inset: var(--il-header) 0 auto;
+    height: var(--il-base-tools);
+    z-index: 4;
+    background: color-mix(in srgb, var(--il-sheet) 72%, transparent);
+    backdrop-filter: blur(6px) saturate(125%);
+  }
+  & > .view-content > .bases-view {
+    padding-top: var(--il-base-offset);
+    scroll-padding-top: var(--il-base-offset);
+    isolation: isolate;
+  }
+}
+
+/* Inkline · Collapsed sidebars */
+/* Enter focus mode only when both sidebars are closed. */
+body:not(.is-mobile):has(.workspace > .mod-left-split.is-sidedock-collapsed ~ .mod-right-split.is-sidedock-collapsed) {
+  & .status-bar { display: none; }
+  & .workspace > .mod-root { padding-bottom: 0; }
+  & .workspace > .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+    margin: 2px 7px 7px;
+  }
+  &.mod-macos.is-hidden-frameless:not(.is-fullscreen) .workspace .mod-top-left-space > .workspace-tab-header-container {
+    padding-inline-start: 82px;
+  }
+}
+
+/* Inkline · Scrollable tabs */
+/* Optional horizontal scrolling for standard desktop tabs only. */
+body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  min-width: 0;
+  overscroll-behavior-x: contain;
+  & > .workspace-tab-header { min-width: var(--inkline-tab-min, 144px); }
+
+  /* Bridge adjacent tab margins for native trackpad input. Leave the
+     empty title bar and the space above/below the tabs draggable. */
+  & > .workspace-tab-header + .workspace-tab-header > .workspace-tab-header-inner::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    width: calc(2 * var(--inkline-tab-gutter));
+    -webkit-app-region: no-drag;
+  }
+
+  /* A scroll timeline is inactive when every tab fits. Fade only the strip,
+     leaving the native glass and fixed controls untouched. */
+  @supports (animation-timeline: scroll(self x)) {
+    mask-image: linear-gradient(to right,
+      var(--il-start-edge, black), black min(15%, var(--inkline-tab-fade, 24px)),
+      black max(85%, calc(100% - var(--inkline-tab-fade, 24px))), var(--il-end-edge, black));
+    animation: inkline-tab-edges auto linear;
+    animation-timeline: scroll(self x);
+  }
+}
+
+@keyframes inkline-tab-edges {
+  0%   { --il-start-edge: black; --il-end-edge: transparent; animation-timing-function: step-end; }
+  0.001% { --il-start-edge: transparent; --il-end-edge: transparent; animation-timing-function: step-end; }
+  100% { --il-start-edge: transparent; --il-end-edge: black; }
+}
+
+/* Outline: keep the disclosure centered above its own child guide. */
+body:not(.is-mobile) .mod-right-split [data-type="outline"] {
+  --nav-indentation-width: 17px;
+  --nav-indentation-guide-color: var(--il-guide);
+  --nav-indentation-guide-width: 1px;
+  --nav-item-radius: 8px;
+  & .tree-item-self > .collapse-icon { translate: 14px 0; }
+  & .tree-item-self > .tree-item-inner { margin-inline-start: 14px; }
+  & .tree-item-children { border-inline-start: 1px solid var(--il-guide); }
+}
+
+/* Command palette and standard desktop prompts share Obsidian's prompt shell. */
+body:not(.is-mobile) .modal-container > .prompt {
+  --il-prompt-tint: color-mix(in srgb, var(--il-shell) 60%, var(--il-sheet));
+  width: min(640px, 92vw);
+  max-height: min(64vh, 530px);
+  border-radius: 18px;
+  border: 1px solid var(--il-edge);
+  background: color-mix(in srgb, var(--il-prompt-tint) 84%, transparent);
+  backdrop-filter: blur(28px) saturate(135%);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 18px 60px #0c182833, 0 3px 10px #0c182812;
+  & .prompt-input-container {
+    background: transparent;
+    border-bottom: 1px solid var(--il-edge);
+    box-shadow: none;
+    position: relative;
+  }
+  & .prompt-input-container::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background: var(--text-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+    pointer-events: none;
+  }
+  & input.prompt-input {
+    background: transparent;
+    padding-inline-start: 48px;
+    height: 54px;
+    font-size: var(--font-ui-large);
+  }
+  & .prompt-results { background: transparent; padding: 8px; }
+  & .suggestion-item {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: var(--font-ui-medium);
+    min-height: 36px;
+  }
+  & .suggestion-item.is-selected {
+    background: var(--il-selection);
+    color: var(--il-selected);
+    box-shadow: inset 0 0 0 1px var(--il-edge), var(--il-shadow);
+  }
+  & .suggestion-hotkey {
+    font-size: var(--font-ui-smaller);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--text-normal) 6%, transparent);
+    border: 1px solid var(--il-edge);
+    color: var(--text-muted);
+    padding: 2px 6px;
+  }
+}
