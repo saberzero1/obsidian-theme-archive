@@ -1127,7 +1127,7 @@
 | [Primidian](themes/primidian) | [shivu516/Primidian](https://github.com/shivu516/Primidian) | 2 | 1.1.0 | listed | [view](themes/primidian/screenshot.png) |
 | [Prism](themes/prism) | [damiankorcz/Prism-Theme](https://github.com/damiankorcz/Prism-Theme) | 115 | 3.8.0 | listed | [view](themes/prism/screenshot.png) |
 | [Prism Glass](themes/prism-glass) | [norman-lawyer/prism-glass](https://github.com/norman-lawyer/prism-glass) | 2 | 1.0.1 | listed | [view](themes/prism-glass/screenshot.png) |
-| [Prismatica](themes/prismatica) | [br1ghtburn/prismatica](https://github.com/br1ghtburn/prismatica) | 3 | 2.1.2 | listed | [view](themes/prismatica/screenshot.png) |
+| [Prismatica](themes/prismatica) | [br1ghtburn/prismatica](https://github.com/br1ghtburn/prismatica) | 3 | 2.1.2 | listed, repo gone | [view](themes/prismatica/screenshot.png) |
 | [Programming Mono](themes/programming-mono) | [satosprod/programming-mono](https://github.com/satosprod/programming-mono) | 3 | 1.1.0 | listed | [view](themes/programming-mono/screenshot.png) |
 | [Proper Dark](themes/proper-dark) | [lukasbach/obsidian-proper-dark](https://github.com/lukasbach/obsidian-proper-dark) | 1 | 1.0.0 | listed | [view](themes/proper-dark/screenshot.png) |
 | [Prose](themes/prose) | [zojer-studio/prose-obsidian](https://github.com/zojer-studio/prose-obsidian) | 1 | 0.1.0 | listed | [view](themes/prose/screenshot.png) |
