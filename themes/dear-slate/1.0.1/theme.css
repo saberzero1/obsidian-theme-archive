@@ -1,0 +1,1402 @@
+/* @settings
+
+name: Dear Slate
+id: dear-slate
+settings:
+  - id: ds-heading-layout
+    title: Layout & Typography
+    type: heading
+    level: 2
+    collapsed: false
+  - id: ds-body-mono
+    title: Terminal monospace editor font
+    description: Use monospace for note body text in addition to headings, code, tags, and chrome.
+    type: class-toggle
+    default: false
+  - id: ds-compact-ui
+    title: Extra-compact workspace density
+    description: Tighten sidebar row padding, tab height, and editor block spacing.
+    type: class-toggle
+    default: false
+  - id: ds-corner-radius
+    title: Widget corner radius
+    description: Global corner rounding for panels, tabs, buttons, inputs, and callouts.
+    type: variable-select
+    default: 2px
+    options:
+      - label: 0px (Sharp terminal)
+        value: 0px
+      - label: 2px (CosmicShibe default)
+        value: 2px
+      - label: 4px (Slightly softened)
+        value: 4px
+  - id: ds-heading-visuals
+    title: Colors & Block Structure
+    type: heading
+    level: 2
+    collapsed: false
+  - id: ds-colorful-headings
+    title: Colorful headings
+    description: Use distinct semantic colors on H1-H6 instead of monochrome headings.
+    type: class-toggle
+    default: false
+  - id: ds-hide-heading-rules
+    title: Hide heading divider rules
+    description: Remove the bottom 1px border line under H1 and H2 headings.
+    type: class-toggle
+    default: false
+  - id: ds-no-zebra-tables
+    title: Disable table zebra striping
+    description: Keep all table body rows on a uniform background color.
+    type: class-toggle
+    default: false
+  - id: ds-flat-callouts
+    title: Flat callout headers
+    description: Blend callout title bars into the callout body instead of rendering a header band.
+    type: class-toggle
+    default: false
+
+*/
+
+/* Dear Slate: light/dark slate theme matched to CosmicShibe. No external fonts or assets. */
+
+
+/* Base Tokens (shared geometry, typography, and spacing) */
+
+/* @tw-group typography | Typography & Density | Font stacks, sizing, line rhythm, and spacing */
+body {
+  /* @tw label="Interface Font" type=font desc="UI chrome, sidebars, and labels" */
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  /* @tw label="Editor Font" type=font desc="Note body prose font stack" */
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  /* @tw label="Monospace Font" type=font desc="Headings, code, tags, buttons, properties, and status bar" */
+  --font-monospace-theme: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* @tw label="Editor Font Size" type=length min=8 max=24 step=0.5 unit=px */
+  --font-text-size: 14.5px;
+  --font-ui-smaller: 11px;
+  --font-ui-small: 12.5px;
+  --font-ui-medium: 14px;
+  --font-ui-large: 16px;
+  /* @tw label="Line Height" type=number min=1.1 max=2.2 step=0.05 */
+  --line-height-normal: 1.6;
+  --line-height-tight: 1.3;
+  --p-spacing: 0.85em;
+  --heading-spacing: 1.4em;
+  --list-spacing: 0.2em;
+  --list-indent: 1.55em;
+  /* @tw label="Readable Line Width" type=length min=520 max=1400 step=20 unit=px */
+  --file-line-width: 740px;
+
+  /* @tw-group geometry | Geometry & Chrome | Corner rounding, border widths, and panel density */
+  /* @tw label="Corner Radius" type=select options="0px:0px (Sharp terminal)|2px:2px (CosmicShibe default)|4px:4px (Softened)" */
+  --ds-corner-radius: 2px;
+  --radius-s: var(--ds-corner-radius);
+  --radius-m: var(--ds-corner-radius);
+  --radius-l: calc(var(--ds-corner-radius) + 1px);
+  --radius-xl: calc(var(--ds-corner-radius) + 2px);
+  --toggle-radius: var(--ds-corner-radius);
+  --toggle-thumb-radius: calc(max(var(--ds-corner-radius) - 1px, 0px));
+  --checkbox-radius: var(--ds-corner-radius);
+  --button-radius: var(--ds-corner-radius);
+  --input-radius: var(--ds-corner-radius);
+  --tag-radius: var(--ds-corner-radius);
+  --callout-radius: var(--ds-corner-radius);
+  --code-radius: var(--ds-corner-radius);
+  --tab-radius: var(--ds-corner-radius);
+  --tab-radius-active: var(--ds-corner-radius) var(--ds-corner-radius) 0 0;
+  --tab-curve: 0px;
+  --nav-item-radius: var(--ds-corner-radius);
+  --pill-radius: var(--ds-corner-radius);
+  --modal-radius: calc(var(--ds-corner-radius) + 1px);
+  --prompt-radius: calc(var(--ds-corner-radius) + 1px);
+  --popover-radius: calc(var(--ds-corner-radius) + 1px);
+  --status-bar-radius: 0px;
+  --metadata-border-radius: var(--ds-corner-radius);
+  --metadata-property-radius: 0px;
+
+  --border-width: 1px;
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --input-border-width: 1px;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+  --popover-border-width: 1px;
+  --table-border-width: 1px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.48;
+  --blockquote-border-thickness: 2px;
+  --metadata-border-width: 1px;
+  --tag-border-width: 1px;
+  --tab-outline-width: 1px;
+  --nav-indentation-guide-width: 1px;
+
+  --shadow-s: 0 0 0 1px var(--background-modifier-border);
+  --shadow-l: 0 6px 18px rgba(0, 0, 0, 0.24);
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  --header-height: 36px;
+  --ribbon-width: 40px;
+  --status-bar-font-size: 11px;
+  --status-bar-position: relative;
+  --tab-font-size: 12.5px;
+  --tab-font-weight: 500;
+  --tab-divider-color: var(--background-modifier-border);
+  --tab-max-width: 240px;
+  --nav-item-size: 12.5px;
+  --nav-item-padding: 3px 8px 3px 20px;
+  --nav-item-parent-padding: 3px 8px 3px 20px;
+
+  --metadata-gap: 0px;
+  --metadata-padding: 0;
+  --metadata-property-padding: 1px 6px;
+  --metadata-label-width: 8.5em;
+  --metadata-label-font-size: 12px;
+  --metadata-input-font-size: 12.5px;
+  --metadata-input-height: 22px;
+
+  /* @tw-group headings | Headings | Modular section title colors and sizing */
+  /* @tw label="H1 Size" type=length min=1.1 max=2.4 step=0.05 unit=em */
+  --h1-size: 1.55em;
+  /* @tw label="H2 Size" type=length min=1.0 max=2.0 step=0.05 unit=em */
+  --h2-size: 1.32em;
+  /* @tw label="H3 Size" type=length min=0.95 max=1.7 step=0.05 unit=em */
+  --h3-size: 1.15em;
+  --h4-size: 1.02em;
+  --h5-size: 0.94em;
+  --h6-size: 0.86em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.28;
+  --h3-line-height: 1.32;
+
+  --code-size: 0.88em;
+  --tag-size: 0.82em;
+  --tag-padding-x: 6px;
+  --tag-padding-y: 1px;
+  --table-header-size: 0.86em;
+  --table-header-weight: 700;
+  --table-text-size: 0.92em;
+  --table-row-background-hover: var(--background-modifier-hover);
+  --callout-padding: 0;
+  --callout-title-padding: 7px 12px;
+  --callout-content-padding: 10px 12px;
+  --callout-title-size: 0.92em;
+  --callout-title-weight: 700;
+  --callout-blend-mode: normal;
+  --input-height: 28px;
+  --checkbox-size: 15px;
+  --toggle-width: 34px;
+  --toggle-height: 18px;
+  --toggle-thumb-width: 12px;
+  --toggle-thumb-height: 12px;
+}
+
+
+/* Dark Palette (reusable ramp first; chrome/tables/tags map to it so presets cascade cleanly) */
+
+.theme-dark {
+  color-scheme: dark;
+
+  --accent-h: 209;
+  --accent-s: 55%;
+  --accent-l: 41%;
+
+  /* Neutral Slate Ramp */
+  --color-base-00: #1e1f22;
+  --color-base-05: #212328;
+  --color-base-10: #25272c;
+  --color-base-20: #2b2e35;
+  --color-base-25: #2f333c;
+  --color-base-30: #3e424b;
+  --color-base-35: #5a606d;
+  --color-base-40: #6b7280;
+  --color-base-50: #7f8694;
+  --color-base-60: #9ba2b0;
+  --color-base-70: #d8dce3;
+  --color-base-100: #e4e7ed;
+
+  /* Semantic Status Colors */
+  --color-red: #c76b6b;
+  --color-red-rgb: 199, 107, 107;
+  --color-orange: #c78a5b;
+  --color-orange-rgb: 199, 138, 91;
+  --color-yellow: #b59254;
+  --color-yellow-rgb: 181, 146, 84;
+  --color-green: #5e9c76;
+  --color-green-rgb: 94, 156, 118;
+  --color-cyan: #5a9fb0;
+  --color-cyan-rgb: 90, 159, 176;
+  --color-blue: #6ca8df;
+  --color-blue-rgb: 108, 168, 223;
+  --color-purple: #9a82bd;
+  --color-purple-rgb: 154, 130, 189;
+  --color-pink: #bd7b9e;
+  --color-pink-rgb: 189, 123, 158;
+
+  /* Surfaces & Borders */
+  /* @tw-group surfaces | Surfaces & Chrome | Core panel and canvas backgrounds */
+  /* @tw label="Editor Background" type=color desc="Main writing canvas" */
+  --background-primary: #1e1f22;
+  /* @tw label="Editor Alt Background" type=color desc="Embeds, blockquotes, and gutter rails" */
+  --background-primary-alt: #212328;
+  /* @tw label="Sidebar Background" type=color desc="Left and right docked panels" */
+  --background-secondary: #25272c;
+  /* @tw label="Outer Frame Background" type=color desc="Recessed chrome and window frame" */
+  --background-secondary-alt: #1e1f22;
+  --background-modifier-hover: var(--color-base-25);
+  --background-modifier-active-hover: rgba(47, 108, 163, 0.16);
+  /* @tw label="Border Color" type=color desc="Primary 1px structural divider color" */
+  --background-modifier-border: #3e424b;
+  --background-modifier-border-hover: color-mix(in srgb, var(--background-modifier-border) 72%, var(--text-normal));
+  --background-modifier-border-focus: var(--interactive-accent);
+  --background-modifier-form-field: var(--background-primary);
+  --background-modifier-error: var(--color-red);
+  --background-modifier-error-rgb: var(--color-red-rgb);
+  --background-modifier-success: var(--color-green);
+  --background-modifier-success-rgb: var(--color-green-rgb);
+  --background-modifier-message: var(--background-secondary);
+  --background-modifier-cover: rgba(14, 15, 18, 0.72);
+
+  /* Chrome Mapping */
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--color-base-100);
+  --tab-text-color-focused: var(--text-normal);
+  --tab-text-color-focused-active: var(--color-base-100);
+  --tab-text-color-focused-active-current: var(--color-base-100);
+  --divider-color: var(--background-modifier-border);
+  --divider-color-hover: var(--interactive-accent);
+  --tab-outline-color: var(--background-modifier-border);
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--background-modifier-border);
+  --status-bar-text-color: var(--text-muted);
+
+  /* Text Hierarchy (hex literals keep color pickers in Theme Workbench Advanced tab) */
+  --text-normal: #d8dce3;
+  --text-muted: #9ba2b0;
+  --text-faint: #7f8694;
+  --text-error: #d98282;
+  --text-warning: #d6b67c;
+  --text-success: #8cc9a3;
+  --text-accent: #6ca8df;
+  --text-accent-hover: #e4e7ed;
+  --text-selection: rgba(47, 108, 163, 0.3);
+  --text-highlight-bg: rgba(181, 146, 84, 0.24);
+  --text-on-accent: #ffffff;
+
+  /* Links, Tags, Code */
+  --link-color: var(--color-blue);
+  --link-color-hover: var(--color-base-100);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--color-base-100);
+  --link-unresolved-color: var(--color-purple);
+  --link-unresolved-opacity: 0.85;
+  --tag-color: var(--text-muted);
+  --tag-background: var(--background-primary);
+  --tag-background-hover: var(--background-modifier-active-hover);
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--interactive-accent);
+  --code-background: #16171a;
+  --code-normal: #e4e7ed;
+  --code-comment: #7f8694;
+  --code-function: #6ca8df;
+  --code-important: #d98282;
+  --code-keyword: #9a82bd;
+  --code-operator: #5a9fb0;
+  --code-property: #d6b67c;
+  --code-punctuation: #9ba2b0;
+  --code-string: #8cc9a3;
+  --code-tag: #d98282;
+  --code-value: #c78a5b;
+
+  /* Headings (monochrome by default; toggle ds-colorful-headings for semantic colors) */
+  /* @tw-group headings | Headings | Modular section title colors and sizing */
+  /* @tw label="H1 Color" type=color */
+  --h1-color: #e4e7ed;
+  /* @tw label="H2 Color" type=color */
+  --h2-color: #e4e7ed;
+  /* @tw label="H3 Color" type=color */
+  --h3-color: #e4e7ed;
+  /* @tw label="H4 Color" type=color */
+  --h4-color: #d8dce3;
+  /* @tw label="H5 Color" type=color */
+  --h5-color: #9ba2b0;
+  /* @tw label="H6 Color" type=color */
+  --h6-color: #9ba2b0;
+
+  /* Tables, Properties, Inline */
+  --table-header-background: var(--background-primary-alt);
+  --table-header-background-hover: var(--ds-callout-header-tint);
+  --table-header-color: var(--text-muted);
+  --table-border-color: var(--background-modifier-border);
+  --table-row-alt-background: var(--background-secondary);
+  --table-row-alt-background-hover: var(--background-modifier-hover);
+  --metadata-background: var(--background-primary-alt);
+  --metadata-border-color: var(--background-modifier-border);
+  --metadata-divider-color: var(--ds-border-subtle);
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--color-base-100);
+  --bold-color: var(--color-base-100);
+  --italic-color: var(--text-normal);
+  --blockquote-background-color: var(--background-primary-alt);
+  --blockquote-border-color: var(--interactive-accent);
+
+  /* Controls & Scrollbars (derived so presets tint chrome cleanly) */
+  --interactive-normal: color-mix(in srgb, var(--ds-callout-header-tint) 100%, transparent);
+  --interactive-hover: color-mix(in srgb, var(--background-modifier-hover) 100%, transparent);
+  --interactive-accent: #2f6ca3;
+  --interactive-accent-hover: #3c82c2;
+  --checkbox-border-color: color-mix(in srgb, var(--background-modifier-border) 72%, var(--text-muted));
+  --checkbox-border-color-hover: var(--interactive-accent);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-marker-color: #ffffff;
+  --toggle-border-width: 1px;
+  --toggle-s-width: 34px;
+  --toggle-s-height: 18px;
+  --toggle-thumb-color: var(--color-base-100);
+  --scrollbar-thumb-bg: var(--background-modifier-border);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--background-modifier-border) 72%, var(--text-muted));
+  --scrollbar-bg: transparent;
+
+  /* Graph & Canvas (color-mix keeps pickers in Advanced tab while following presets) */
+  --graph-line: color-mix(in srgb, var(--background-modifier-border) 100%, transparent);
+  --graph-node: #d8dce3;
+  --graph-node-unresolved: #6b7280;
+  --graph-node-focused: #6ca8df;
+  --graph-node-tag: #5e9c76;
+  --graph-node-attachment: #b59254;
+  --canvas-dot-pattern: color-mix(in srgb, var(--background-primary) 55%, var(--background-modifier-border));
+  --canvas-background: var(--background-primary);
+  --canvas-card-label-color: var(--text-muted);
+
+  /* Theme Helper Tokens */
+  --ds-border-subtle: color-mix(in srgb, var(--background-primary) 55%, var(--background-modifier-border));
+  --ds-accent-hover-border: #5a9bd4;
+  --ds-callout-bg: #25272c;
+  --ds-callout-header-tint: #2b2e35;
+  --ds-panel-header-bg: var(--ds-callout-header-tint);
+  --ds-code-header-bg: var(--ds-callout-header-tint);
+  --ds-focus-ring: rgba(47, 108, 163, 0.35);
+  --ds-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+
+/* Light Palette (mirrored key-for-key with .theme-dark) */
+
+.theme-light {
+  color-scheme: light;
+
+  --accent-h: 209;
+  --accent-s: 55%;
+  --accent-l: 41%;
+
+  /* Neutral Slate Ramp */
+  --color-base-00: #f4f5f7;
+  --color-base-05: #eceef2;
+  --color-base-10: #e6e8ec;
+  --color-base-20: #dcdfe6;
+  --color-base-25: #d3d7e0;
+  --color-base-30: #b9bec9;
+  --color-base-35: #9aa1b0;
+  --color-base-40: #7f8694;
+  --color-base-50: #666e7e;
+  --color-base-60: #505766;
+  --color-base-70: #2e323b;
+  --color-base-100: #1e2026;
+
+  /* Semantic Status Colors */
+  --color-red: #a94444;
+  --color-red-rgb: 169, 68, 68;
+  --color-orange: #a8642d;
+  --color-orange-rgb: 168, 100, 45;
+  --color-yellow: #8f6d2e;
+  --color-yellow-rgb: 143, 109, 46;
+  --color-green: #3f7d58;
+  --color-green-rgb: 63, 125, 88;
+  --color-cyan: #2d7382;
+  --color-cyan-rgb: 45, 115, 130;
+  --color-blue: #2f6ca3;
+  --color-blue-rgb: 47, 108, 163;
+  --color-purple: #6f5299;
+  --color-purple-rgb: 111, 82, 153;
+  --color-pink: #994d74;
+  --color-pink-rgb: 153, 77, 116;
+
+  /* Surfaces & Borders */
+  --background-primary: #f4f5f7;
+  --background-primary-alt: #eceef2;
+  --background-secondary: #e6e8ec;
+  --background-secondary-alt: #dcdfe6;
+  --background-modifier-hover: var(--color-base-25);
+  --background-modifier-active-hover: rgba(47, 108, 163, 0.14);
+  --background-modifier-border: #b9bec9;
+  --background-modifier-border-hover: color-mix(in srgb, var(--background-modifier-border) 72%, var(--text-normal));
+  --background-modifier-border-focus: var(--interactive-accent);
+  --background-modifier-form-field: #f8f9fb;
+  --background-modifier-error: var(--color-red);
+  --background-modifier-error-rgb: var(--color-red-rgb);
+  --background-modifier-success: var(--color-green);
+  --background-modifier-success-rgb: var(--color-green-rgb);
+  --background-modifier-message: var(--background-primary-alt);
+  --background-modifier-cover: rgba(30, 32, 38, 0.36);
+
+  /* Chrome Mapping */
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --ribbon-background: var(--background-secondary);
+  --ribbon-background-collapsed: var(--background-secondary);
+  --tab-container-background: var(--background-secondary);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--color-base-100);
+  --tab-text-color-focused: var(--text-normal);
+  --tab-text-color-focused-active: var(--color-base-100);
+  --tab-text-color-focused-active-current: var(--color-base-100);
+  --divider-color: var(--background-modifier-border);
+  --divider-color-hover: var(--interactive-accent);
+  --tab-outline-color: var(--background-modifier-border);
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--background-modifier-border);
+  --status-bar-text-color: var(--text-muted);
+
+  /* Text Hierarchy (hex literals keep color pickers in Theme Workbench Advanced tab) */
+  --text-normal: #2e323b;
+  --text-muted: #505766;
+  --text-faint: #666e7e;
+  --text-error: #a94444;
+  --text-warning: #8f6d2e;
+  --text-success: #3f7d58;
+  --text-accent: #2f6ca3;
+  --text-accent-hover: #1e2026;
+  --text-selection: rgba(47, 108, 163, 0.2);
+  --text-highlight-bg: rgba(181, 146, 84, 0.28);
+  --text-on-accent: #ffffff;
+
+  /* Links, Tags, Code */
+  --link-color: var(--color-blue);
+  --link-color-hover: var(--color-base-100);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--color-base-100);
+  --link-unresolved-color: var(--color-purple);
+  --link-unresolved-opacity: 0.85;
+  --tag-color: var(--text-muted);
+  --tag-background: var(--background-primary);
+  --tag-background-hover: rgba(47, 108, 163, 0.12);
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--interactive-accent);
+  --code-background: #e6e8ec;
+  --code-normal: #1e2026;
+  --code-comment: #666e7e;
+  --code-function: #2f6ca3;
+  --code-important: #a94444;
+  --code-keyword: #6f5299;
+  --code-operator: #2d7382;
+  --code-property: #8f6d2e;
+  --code-punctuation: #505766;
+  --code-string: #3f7d58;
+  --code-tag: #a94444;
+  --code-value: #a8642d;
+
+  /* Headings */
+  /* @tw-group headings | Headings | Modular section title colors and sizing */
+  /* @tw label="H1 Color" type=color */
+  --h1-color: #1e2026;
+  /* @tw label="H2 Color" type=color */
+  --h2-color: #1e2026;
+  /* @tw label="H3 Color" type=color */
+  --h3-color: #1e2026;
+  /* @tw label="H4 Color" type=color */
+  --h4-color: #2e323b;
+  /* @tw label="H5 Color" type=color */
+  --h5-color: #505766;
+  /* @tw label="H6 Color" type=color */
+  --h6-color: #505766;
+
+  /* Tables, Properties, Inline */
+  --table-header-background: var(--background-primary-alt);
+  --table-header-background-hover: var(--ds-callout-header-tint);
+  --table-header-color: var(--text-muted);
+  --table-border-color: var(--background-modifier-border);
+  --table-row-alt-background: #e9ecf1;
+  --table-row-alt-background-hover: var(--background-modifier-hover);
+  --metadata-background: var(--background-primary-alt);
+  --metadata-border-color: var(--background-modifier-border);
+  --metadata-divider-color: var(--ds-border-subtle);
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--color-base-100);
+  --bold-color: var(--color-base-100);
+  --italic-color: var(--text-normal);
+  --blockquote-background-color: var(--background-primary-alt);
+  --blockquote-border-color: var(--interactive-accent);
+
+  /* Controls & Scrollbars (derived so presets tint chrome cleanly) */
+  --interactive-normal: color-mix(in srgb, var(--ds-callout-header-tint) 100%, transparent);
+  --interactive-hover: color-mix(in srgb, var(--background-modifier-hover) 100%, transparent);
+  --interactive-accent: #2f6ca3;
+  --interactive-accent-hover: #255785;
+  --checkbox-border-color: color-mix(in srgb, var(--background-modifier-border) 62%, var(--text-muted));
+  --checkbox-border-color-hover: var(--interactive-accent);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-marker-color: #ffffff;
+  --toggle-border-width: 1px;
+  --toggle-s-width: 34px;
+  --toggle-s-height: 18px;
+  --toggle-thumb-color: #ffffff;
+  --scrollbar-thumb-bg: var(--background-modifier-border);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--background-modifier-border) 72%, var(--text-muted));
+  --scrollbar-bg: transparent;
+
+  /* Graph & Canvas (color-mix keeps pickers in Advanced tab while following presets) */
+  --graph-line: color-mix(in srgb, var(--background-modifier-border) 100%, transparent);
+  --graph-node: #505766;
+  --graph-node-unresolved: #9aa1b0;
+  --graph-node-focused: #2f6ca3;
+  --graph-node-tag: #3f7d58;
+  --graph-node-attachment: #8f6d2e;
+  --canvas-dot-pattern: color-mix(in srgb, var(--background-primary) 42%, var(--background-modifier-border));
+  --canvas-background: var(--background-primary-alt);
+  --canvas-card-label-color: var(--text-muted);
+
+  /* Theme Helper Tokens */
+  --ds-border-subtle: color-mix(in srgb, var(--background-primary) 42%, var(--background-modifier-border));
+  --ds-accent-hover-border: #3c82c2;
+  --ds-callout-bg: #e6e8ec;
+  --ds-callout-header-tint: #dcdfe6;
+  --ds-panel-header-bg: var(--ds-callout-header-tint);
+  --ds-code-header-bg: var(--ds-callout-header-tint);
+  --ds-focus-ring: rgba(47, 108, 163, 0.25);
+  --ds-shadow-float: 0 8px 20px rgba(30, 32, 38, 0.16);
+}
+
+
+/* Shared Primitives (reusable font, radius, border, and hover rules) */
+
+.view-header-title,
+.view-header-breadcrumb,
+.status-bar,
+.nav-file-tag,
+.inline-title,
+.HyperMD-header,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.markdown-rendered code,
+.markdown-rendered pre,
+.markdown-rendered pre button.copy-code-button,
+.markdown-rendered th,
+a.tag,
+.cm-s-obsidian span.cm-hashtag,
+.metadata-properties-heading,
+.metadata-property-key,
+.metadata-property-key .metadata-property-key-input,
+.metadata-property-value .multi-select-pill,
+.metadata-add-button,
+.prompt-input,
+.prompt-instructions,
+kbd,
+.cm-s-obsidian .cm-gutters {
+  font-family: var(--font-monospace-theme);
+}
+
+.workspace-ribbon .clickable-icon,
+.status-bar-item,
+.nav-action-button,
+.nav-folder-title,
+.nav-file-title,
+.tree-item-self,
+.nav-file-tag,
+.markdown-rendered blockquote,
+.markdown-rendered code,
+.markdown-rendered pre,
+.markdown-rendered pre button.copy-code-button,
+.internal-embed.markdown-embed,
+.metadata-property-value .multi-select-pill,
+.suggestion-item,
+.menu-item,
+.notice,
+kbd,
+.canvas-node-container {
+  border-radius: var(--ds-corner-radius);
+}
+
+.nav-file-tag,
+.callout,
+.markdown-rendered pre,
+.markdown-rendered pre button.copy-code-button,
+.internal-embed.markdown-embed,
+kbd {
+  border: 1px solid var(--background-modifier-border);
+}
+
+.workspace-ribbon .clickable-icon:hover,
+.workspace-tab-header:hover,
+.status-bar-item.mod-clickable:hover,
+.nav-action-button:hover,
+.metadata-add-button:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.workspace-ribbon .clickable-icon:hover,
+.workspace-tab-header:hover,
+.status-bar-item.mod-clickable:hover,
+.nav-folder-title:hover {
+  color: var(--text-normal);
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active,
+.suggestion-item.is-selected,
+.menu-item:hover:not(.is-disabled) {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+}
+
+
+/* Workspace Chrome (ribbon, tabs, header, status bar, file tree) */
+
+.workspace-ribbon {
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.workspace-ribbon .clickable-icon {
+  padding: 5px;
+}
+
+.workspace-tab-header-container {
+  background-color: var(--tab-container-background);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 4px 4px 0;
+}
+
+.workspace-tab-header-container-inner {
+  align-items: stretch;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.workspace-tab-header {
+  align-self: stretch;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--ds-corner-radius) var(--ds-corner-radius) 0 0;
+  margin: 0;
+  padding: 0 6px;
+}
+
+.workspace-tab-header-inner {
+  border-radius: var(--ds-corner-radius) var(--ds-corner-radius) 0 0;
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--tab-background-active);
+  border-color: var(--background-modifier-border);
+  border-bottom: none;
+  border-top: 2px solid var(--interactive-accent);
+  box-shadow: 0 1px 0 0 var(--tab-background-active);
+  color: var(--tab-text-color-active);
+  margin-bottom: -1px;
+  z-index: 1;
+}
+
+/* Remove Obsidian's rounded tab ears and right-edge title fade */
+body .workspace-tab-header::before,
+body .workspace-tab-header::after,
+body .workspace-tab-header.is-active::before,
+body .workspace-tab-header.is-active::after {
+  display: none;
+}
+
+.workspace-tab-header-inner::after {
+  display: none;
+}
+
+.workspace-tab-header-inner-title {
+  font-size: var(--tab-font-size);
+  letter-spacing: 0.01em;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container {
+  background-color: var(--ds-panel-header-bg);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header.is-active,
+.workspace-split.mod-right-split .workspace-tab-header.is-active {
+  background-color: var(--background-secondary);
+  border-bottom: none;
+  box-shadow: 0 1px 0 0 var(--background-secondary);
+  margin-bottom: -1px;
+}
+
+.view-header {
+  background-color: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  min-height: 32px;
+}
+
+.view-header-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.view-header-breadcrumb {
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.status-bar {
+  background-color: var(--status-bar-background);
+  border: 0;
+  border-top: 1px solid var(--status-bar-border-color);
+  border-radius: 0;
+  font-size: var(--status-bar-font-size);
+  font-variant-numeric: tabular-nums;
+  gap: 8px;
+  min-height: 22px;
+  padding: 2px 10px;
+}
+
+.status-bar-item {
+  padding: 1px 6px;
+}
+
+.nav-header {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 6px 8px;
+}
+
+.nav-buttons-container {
+  gap: 2px;
+}
+
+.nav-action-button {
+  padding: 3px 5px;
+}
+
+.nav-action-button.is-active {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--interactive-accent);
+}
+
+.workspace-sidedock-vault-profile {
+  background-color: var(--titlebar-background);
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 6px 8px;
+}
+
+.nav-folder-title,
+.nav-file-title,
+.tree-item-self {
+  line-height: 1.4;
+  transition: background-color 80ms ease;
+}
+
+.nav-folder-title {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+
+.nav-file-tag {
+  background-color: var(--background-primary);
+  font-size: 9.5px;
+  padding: 0 4px;
+}
+
+
+/* Markdown Content Blocks */
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.25em;
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2 {
+  border-bottom: 1px solid var(--ds-border-subtle);
+  padding-bottom: 0.18em;
+}
+
+.inline-title {
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--h1-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.55em;
+  padding-bottom: 0.24em;
+}
+
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+  margin: 1.5em 0;
+}
+
+.markdown-rendered blockquote {
+  background-color: var(--blockquote-background-color);
+  border: 1px solid var(--ds-border-subtle);
+  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  margin: 1em 0;
+  padding: 8px 12px;
+}
+
+/* Obsidian 1.13.4+ stores --callout-color as a full CSS color instead of an RGB triplet */
+.callout {
+  background-color: color-mix(in srgb, var(--callout-color, var(--interactive-accent)) 8%, var(--ds-callout-bg));
+  border-left: 3px solid var(--interactive-accent);
+  border-left-color: var(--callout-color, var(--interactive-accent));
+  border-radius: var(--callout-radius);
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.callout-title {
+  align-items: center;
+  background-color: color-mix(in srgb, var(--callout-color, var(--interactive-accent)) 14%, var(--ds-callout-header-tint));
+  border-bottom: 1px solid var(--background-modifier-border);
+  gap: 8px;
+}
+
+.callout.is-collapsed .callout-title {
+  border-bottom: none;
+}
+
+.markdown-rendered code {
+  border: 1px solid var(--ds-border-subtle);
+  font-size: var(--code-size);
+  padding: 1px 4px;
+}
+
+.markdown-rendered pre {
+  background-color: var(--code-background);
+  padding: 12px 14px;
+  position: relative;
+}
+
+.markdown-rendered pre > code {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.markdown-rendered pre button.copy-code-button {
+  background-color: var(--ds-code-header-bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 7px;
+  right: 6px;
+  top: 6px;
+}
+
+.markdown-rendered pre button.copy-code-button:hover {
+  background-color: var(--interactive-hover);
+  border-color: var(--background-modifier-border-hover);
+  color: var(--text-normal);
+}
+
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  border: 1px solid var(--tag-border-color);
+  border-radius: var(--tag-radius);
+  font-size: var(--tag-size);
+  font-weight: 500;
+}
+
+.cm-s-obsidian span.cm-hashtag-begin {
+  border-bottom-right-radius: 0;
+  border-right: none;
+  border-top-right-radius: 0;
+  padding: 0 0 0 5px;
+}
+
+.cm-s-obsidian span.cm-hashtag-end {
+  border-bottom-left-radius: 0;
+  border-left: none;
+  border-top-left-radius: 0;
+  padding: 0 5px 0 0;
+}
+
+.markdown-rendered table {
+  border: 1px solid var(--table-border-color);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin: 1em 0;
+  width: 100%;
+}
+
+.markdown-rendered thead tr {
+  background-color: var(--table-header-background);
+}
+
+.markdown-rendered th {
+  border: 1px solid var(--table-border-color);
+  font-size: var(--table-header-size);
+  font-weight: var(--table-header-weight);
+  letter-spacing: 0.03em;
+  padding: 6px 10px;
+  text-transform: uppercase;
+}
+
+.markdown-rendered td {
+  border: 1px solid var(--table-border-color);
+  padding: 5px 10px;
+}
+
+.markdown-rendered tbody tr,
+.cm-table-widget tbody tr {
+  background-color: var(--background-primary);
+}
+
+.markdown-rendered tbody tr:nth-child(even),
+.cm-table-widget tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover,
+.cm-table-widget tbody tr:hover {
+  background-color: var(--table-row-alt-background-hover);
+}
+
+.internal-embed.markdown-embed {
+  background-color: var(--background-primary-alt);
+  border-left: 3px solid var(--interactive-accent);
+  margin: 1em 0;
+  padding: 10px 14px;
+}
+
+
+/* Properties Panel */
+
+.metadata-container {
+  background-color: var(--metadata-background);
+  border: 1px solid var(--metadata-border-color);
+  border-radius: var(--metadata-border-radius);
+  margin-bottom: 1em;
+  overflow: hidden;
+  padding: 0;
+}
+
+.metadata-properties-heading {
+  align-items: center;
+  background-color: var(--ds-panel-header-bg);
+  border-bottom: 1px solid var(--metadata-border-color);
+  box-sizing: border-box;
+  color: var(--text-muted);
+  display: flex;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.metadata-content {
+  padding: 0;
+}
+
+.metadata-property {
+  align-items: center;
+  border-bottom: 1px solid var(--metadata-divider-color);
+  border-radius: 0;
+  gap: 6px;
+  min-height: 26px;
+  padding: 1px 8px;
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+.metadata-property-key {
+  align-items: center;
+  border-right: 1px solid var(--metadata-divider-color);
+  font-size: 12px;
+  min-height: 22px;
+  padding: 0;
+}
+
+.metadata-property-value {
+  align-items: center;
+  min-height: 22px;
+  padding: 0 4px;
+}
+
+/* Keep property key/value inputs flat until focused */
+.metadata-property-key .metadata-property-key-input,
+.metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"],
+.metadata-property-value input[type="date"],
+.metadata-property-value input[type="datetime-local"],
+.metadata-property-value textarea,
+.metadata-property-value .multi-select-input {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--ds-corner-radius);
+  box-shadow: none;
+  height: 22px;
+  line-height: 22px;
+  min-height: 22px;
+  padding: 0 4px;
+}
+
+.metadata-property-key .metadata-property-key-input {
+  color: var(--metadata-label-text-color);
+  font-size: 12px;
+}
+
+.metadata-property-value input[type="text"],
+.metadata-property-value input[type="number"],
+.metadata-property-value input[type="date"],
+.metadata-property-value input[type="datetime-local"],
+.metadata-property-value textarea,
+.metadata-property-value .multi-select-input {
+  font-size: 12.5px;
+}
+
+.metadata-property-key .metadata-property-key-input:focus,
+.metadata-property-value input[type="text"]:focus,
+.metadata-property-value input[type="number"]:focus,
+.metadata-property-value input[type="date"]:focus,
+.metadata-property-value input[type="datetime-local"]:focus,
+.metadata-property-value textarea:focus,
+.metadata-property-value .multi-select-input:focus {
+  background-color: var(--background-modifier-form-field);
+  border-color: var(--interactive-accent);
+  box-shadow: none;
+}
+
+.metadata-property-key .metadata-property-key-input:focus {
+  color: var(--text-normal);
+}
+
+.metadata-property-value .multi-select-container {
+  gap: 4px;
+  min-height: 22px;
+  padding: 1px 0;
+}
+
+.metadata-property-value .multi-select-pill {
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 1px 6px;
+}
+
+.metadata-add-button {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--metadata-divider-color);
+  font-size: 11px;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 4px 10px;
+  width: 100%;
+}
+
+.metadata-add-button:hover {
+  border-color: var(--metadata-divider-color);
+}
+
+
+/* Controls, Inputs, Tasks, and Overlays */
+
+button:not(.clickable-icon):not(.copy-code-button):not(.workspace-tab-header-inner-close-button):not(.metadata-add-button),
+.setting-item-control button {
+  background-color: var(--interactive-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--button-radius);
+  box-shadow: none;
+  color: var(--text-normal);
+  font-family: var(--font-monospace-theme);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+button:not(.clickable-icon):not(.copy-code-button):not(.workspace-tab-header-inner-close-button):not(.metadata-add-button):hover,
+.setting-item-control button:hover {
+  background-color: var(--interactive-hover);
+  border-color: var(--interactive-accent);
+  color: var(--text-bright, var(--color-base-100));
+}
+
+button.mod-cta {
+  background-color: var(--interactive-accent);
+  border-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
+}
+
+button.mod-cta:hover {
+  background-color: var(--interactive-accent-hover);
+  border-color: var(--ds-accent-hover-border);
+  color: #ffffff;
+}
+
+button.mod-warning {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: #ffffff;
+}
+
+/* Metadata inputs must stay excluded here or property key labels turn into oversized boxes */
+input[type="text"]:not(.metadata-property-key-input):not(.metadata-input-text):not(.multi-select-input),
+input[type="search"],
+input[type="number"]:not(.metadata-input-number),
+input[type="email"],
+input[type="password"],
+textarea:not(.metadata-input-longtext),
+select,
+.dropdown {
+  background-color: var(--background-modifier-form-field);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--input-radius);
+  box-shadow: none;
+}
+
+input[type="text"]:not(.metadata-property-key-input):not(.metadata-input-text):not(.multi-select-input):focus,
+input[type="search"]:focus,
+input[type="number"]:not(.metadata-input-number):focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:not(.metadata-input-longtext):focus,
+select:focus,
+.dropdown:focus {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--ds-focus-ring);
+}
+
+.checkbox-container {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--toggle-radius);
+  box-shadow: none;
+}
+
+.checkbox-container::after {
+  border-radius: var(--toggle-thumb-radius);
+  box-shadow: none;
+}
+
+.checkbox-container.is-enabled {
+  border-color: var(--interactive-accent);
+}
+
+input[type="checkbox"] {
+  border: 1px solid var(--checkbox-border-color);
+  border-radius: var(--checkbox-radius);
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--checkbox-color);
+  border-color: var(--checkbox-color);
+}
+
+li[data-task="-"] > input[type="checkbox"]:checked,
+.HyperMD-task-line[data-task="-"] input[type="checkbox"]:checked {
+  background-color: var(--text-faint);
+  border-color: var(--text-faint);
+}
+
+li[data-task="!"] > input[type="checkbox"]:checked,
+.HyperMD-task-line[data-task="!"] input[type="checkbox"]:checked {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+}
+
+li[data-task="?"] > input[type="checkbox"]:checked,
+.HyperMD-task-line[data-task="?"] input[type="checkbox"]:checked {
+  background-color: var(--color-orange);
+  border-color: var(--color-orange);
+}
+
+li[data-task="/"] > input[type="checkbox"]:checked,
+.HyperMD-task-line[data-task="/"] input[type="checkbox"]:checked {
+  background-color: var(--color-cyan);
+  border-color: var(--color-cyan);
+}
+
+li[data-task="x"] {
+  color: var(--text-muted);
+}
+
+.modal,
+.prompt,
+.menu,
+.suggestion-container,
+.popover {
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--ds-shadow-float);
+}
+
+.prompt-input {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.prompt-instructions {
+  background-color: var(--ds-panel-header-bg);
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: 11px;
+}
+
+.notice {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border-hover);
+  border-left: 3px solid var(--interactive-accent);
+  box-shadow: var(--ds-shadow-float);
+  color: var(--text-normal);
+}
+
+kbd {
+  background-color: var(--background-secondary);
+  border-bottom-width: 2px;
+  font-size: 0.82em;
+  padding: 1px 5px;
+}
+
+.canvas-node-container {
+  border-width: 1px;
+}
+
+.cm-s-obsidian .cm-gutters {
+  background-color: var(--background-primary-alt);
+  border-right: 1px solid var(--background-modifier-border);
+  color: var(--text-faint);
+}
+
+
+/* Optional Toggles (Style Settings + Theme Workbench) */
+
+/* @tw-toggle class=ds-body-mono group=typography label="Terminal monospace editor font" desc="Use monospace for note body prose" */
+/* Only swap the font stack so Obsidian's text size slider keeps working */
+body.ds-body-mono {
+  --font-text-theme: var(--font-monospace-theme);
+}
+
+/* @tw-toggle class=ds-compact-ui group=geometry label="Extra-compact workspace density" desc="Tighten tab height, sidebar rows, and block spacing" */
+body.ds-compact-ui {
+  --header-height: 30px;
+  --ribbon-width: 34px;
+  --nav-item-padding: 2px 6px 2px 18px;
+  --nav-item-parent-padding: 2px 6px 2px 18px;
+  --p-spacing: 0.6em;
+  --heading-spacing: 1.15em;
+  --input-height: 24px;
+  --callout-title-padding: 5px 10px;
+  --callout-content-padding: 7px 10px;
+}
+
+/* @tw-toggle class=ds-colorful-headings group=headings label="Colorful headings" desc="Use distinct semantic colors on H1-H6 instead of monochrome headings" */
+body.theme-dark.ds-colorful-headings {
+  --h1-color: #6ca8df;
+  --h2-color: #5a9fb0;
+  --h3-color: #8cc9a3;
+  --h4-color: #d6b67c;
+  --h5-color: #c78a5b;
+  --h6-color: #9a82bd;
+}
+
+body.theme-light.ds-colorful-headings {
+  --h1-color: #2f6ca3;
+  --h2-color: #2d7382;
+  --h3-color: #3f7d58;
+  --h4-color: #8f6d2e;
+  --h5-color: #a8642d;
+  --h6-color: #6f5299;
+}
+
+body.ds-hide-heading-rules .markdown-rendered h1,
+body.ds-hide-heading-rules .markdown-rendered h2,
+body.ds-hide-heading-rules .HyperMD-header-1,
+body.ds-hide-heading-rules .HyperMD-header-2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Clear both odd/even rows and live-preview table widgets or Obsidian's striping bleeds through */
+body.ds-no-zebra-tables {
+  --table-row-alt-background: transparent;
+}
+
+body.ds-no-zebra-tables .markdown-rendered tbody tr,
+body.ds-no-zebra-tables .markdown-rendered tbody tr:nth-child(even),
+body.ds-no-zebra-tables .markdown-rendered tbody tr:nth-child(odd),
+body.ds-no-zebra-tables .cm-table-widget tbody tr,
+body.ds-no-zebra-tables .cm-table-widget tbody tr:nth-child(even),
+body.ds-no-zebra-tables .cm-table-widget tbody tr:nth-child(odd) {
+  background-color: var(--background-primary);
+}
+
+body.ds-no-zebra-tables .markdown-rendered tbody tr:hover,
+body.ds-no-zebra-tables .cm-table-widget tbody tr:hover {
+  background-color: var(--table-row-alt-background-hover);
+}
+
+body.ds-flat-callouts .callout-title {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+/* Inverted so the UI switch reads "Show right sidebar toggle button" */
+/* @tw-toggle class=ds-hide-right-toggle group=geometry label="Show right sidebar toggle button" invert=true desc="Hide the permanent toggle icon in the top-right corner" */
+body.ds-hide-right-toggle .sidebar-toggle-button.mod-right {
+  display: none;
+}
+
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+  height: 9px;
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: var(--ds-corner-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-active-thumb-bg);
+}
