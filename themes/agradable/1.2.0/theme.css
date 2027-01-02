@@ -1,0 +1,397 @@
+/* 01. General settings -------------------------------- */
+/* ----------------------------------------------------- */
+
+body {
+	/* Reading view and editor */
+	--file-line-width: 1000px;
+	--inline-title-color: var(--text-normal);
+
+	/* Control and tab radii */
+	--radius-s: 12px;
+	--radius-m: 12px;
+	--radius-l: 12px;
+	--input-radius: 16px;
+	--tab-radius-active: 8px;
+	--checkbox-radius: 16px;
+	--toggle-radius: 16px;
+	--toggle-thumb-radius: 16px;
+	--slider-thumb-radius: 16px;
+
+	/* Tags */
+	--tag-decoration: none;
+	--tag-decoration-hover: underline;
+	--tag-padding-x: 0.5em;
+	--tag-padding-y: 0.2em;
+	--tag-radius: 0.5em;
+}
+
+/* Active tab corners */
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after {
+	display: none;
+}
+
+/* SVG strokes and geometry */
+svg * {
+	stroke-linecap: square;
+	stroke-linejoin: miter;
+	rx: 0;
+	ry: 0;
+}
+
+/* Menus */
+.menu {
+	padding: var(--size-2-1);
+}
+
+.menu-separator {
+	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+}
+
+/* Nested ordered lists in Reading view */
+.markdown-preview-view ol ol > li:not(.task-list-item, ul li)::marker {
+	content: counters(list-item, ".") ". ";
+}
+
+/* Editor: omit both the number and its dot for missing ancestor levels. */
+@counter-style agradable-index {
+	system: fixed 0;
+	symbols: "";
+	fallback: decimal;
+}
+
+@counter-style agradable-dot {
+	system: cyclic;
+	symbols: ".";
+	range: 1 infinite;
+	fallback: agradable-index;
+}
+
+/* CodeMirror lines are siblings. Keep the counters on their common parent. */
+.markdown-source-view.mod-cm6 .cm-content {
+	counter-reset: ag1 ag2 ag3 ag4 ag5;
+	--agradable-prefix-1: counter(ag1, agradable-index) counter(ag1, agradable-dot);
+	--agradable-prefix-2: var(--agradable-prefix-1) counter(ag2, agradable-index) counter(ag2, agradable-dot);
+	--agradable-prefix-3: var(--agradable-prefix-2) counter(ag3, agradable-index) counter(ag3, agradable-dot);
+	--agradable-prefix-4: var(--agradable-prefix-3) counter(ag4, agradable-index) counter(ag4, agradable-dot);
+	--agradable-prefix-5: var(--agradable-prefix-4) counter(ag5, agradable-index) counter(ag5, agradable-dot);
+}
+
+/* End the current sequence at a list boundary, bullet or task. */
+.markdown-source-view.mod-cm6 .cm-content > .HyperMD-list-line + .cm-line:not(.HyperMD-list-line),
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1 .cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1.HyperMD-task-line {
+	counter-set: ag1 0 ag2 0 ag3 0 ag4 0 ag5 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2 .cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2.HyperMD-task-line {
+	counter-set: ag2 0 ag3 0 ag4 0 ag5 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3 .cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3.HyperMD-task-line {
+	counter-set: ag3 0 ag4 0 ag5 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-4 .cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-4.HyperMD-task-line {
+	counter-set: ag4 0 ag5 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-5 .cm-formatting-list-ul,
+.markdown-source-view.mod-cm6 .HyperMD-list-line-5.HyperMD-task-line {
+	counter-set: ag5 0;
+}
+
+/* Count ordered markers directly and restart their child levels. */
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	counter-increment: ag1;
+	counter-set: ag2 0 ag3 0 ag4 0 ag5 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-2:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	counter-increment: ag2;
+	counter-set: ag3 0 ag4 0 ag5 0;
+	--agradable-parents: var(--agradable-prefix-1);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-3:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	counter-increment: ag3;
+	counter-set: ag4 0 ag5 0;
+	--agradable-parents: var(--agradable-prefix-2);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-4:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	counter-increment: ag4;
+	counter-set: ag5 0;
+	--agradable-parents: var(--agradable-prefix-3);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-5:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	counter-increment: ag5;
+	--agradable-parents: var(--agradable-prefix-4);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-6:not(.HyperMD-task-line) .cm-formatting-list-ol {
+	--agradable-parents: var(--agradable-prefix-5);
+}
+
+/* Prefix the original, editable Markdown number. */
+.markdown-source-view.mod-cm6 .HyperMD-list-line:not(.HyperMD-task-line) .cm-formatting-list-ol::before {
+	content: var(--agradable-parents, none);
+	pointer-events: none;
+	user-select: none;
+}
+
+/* Default highlights only. Preserve explicit colors and search matches. */
+.markdown-rendered mark:is(:not([data-highlight]), [data-highlight=""]):not(.obsidian-search-match-highlight),
+.cm-s-obsidian span:is(.cm-highlight, .cm-formatting-highlight):not([class*="cm-highlight-"], .obsidian-search-match-highlight) {
+	background-color: var(--agradable-highlight-background);
+	color: var(--agradable-highlight-text);
+}
+
+/* Mix the accent with cream or ink only inside notes. */
+@supports (color: color-mix(in srgb, black, white)) {
+	.theme-dark :is(.markdown-preview-view, .markdown-source-view) {
+		--link-color: color-mix(in srgb, var(--text-accent) 65%, #e8dbc4);
+		--link-external-color: var(--link-color);
+	}
+
+	.theme-light :is(.markdown-preview-view, .markdown-source-view) {
+		--link-color: color-mix(in srgb, var(--text-accent) 65%, var(--text-normal));
+		--link-external-color: var(--link-color);
+	}
+}
+
+/* 02. Dark theme -------------------------------------- */
+/* ----------------------------------------------------- */
+
+.theme-dark {
+	/* Panel backgrounds */
+	--background-primary: #1e1b18;
+	--background-secondary: var(--background-primary);
+
+	/* Text and selection */
+	--text-normal: #a69f95;
+	--text-faint: #776958;
+	--text-muted: #8d8476;
+	--text-selection: #36463f;
+
+	/* Default highlights */
+	--agradable-highlight-background: #624725;
+	--agradable-highlight-text: #e5cfaa;
+
+	/* Headings */
+	--h1-color: #b17a55;
+	--h2-color: #bfa16a;
+	--h3-color: #98a580;
+	--h4-color: #82a09c;
+	--h5-color: #b78b80;
+	--h6-color: #a49485;
+
+	/* Blockquotes and horizontal rules */
+	--blockquote-border-color: #98734e;
+	--blockquote-color: #b9aa96;
+	--hr-color: #514338;
+
+	/* Interactive icons */
+	--icon-color-hover: #ba835d;
+	--icon-color-focused: var(--icon-color-hover);
+
+	/* Inline code */
+	--agradable-code-inline-background: #303b32;
+	--agradable-code-inline-text: #b4bda9;
+
+	/* Defaults for other code elements, including keyboard labels */
+	--code-background: #324536;
+	--code-normal: #c5edd2;
+
+	/* Code blocks */
+	--agradable-block-background: #29362e;
+	--agradable-block-text: #c2c4ae;
+
+	/* Graph connections */
+	--graph-line: #79654e;
+}
+
+/* Title bar */
+.theme-dark .titlebar {
+	--titlebar-background: #3a342e96;
+	--titlebar-background-focused: #1e1b18;
+	--titlebar-text-color: #bda889;
+	--titlebar-text-color-focused: #bda889;
+}
+
+.theme-dark .titlebar-title {
+	color: var(--titlebar-text-color);
+}
+
+/* Tab bar */
+.theme-dark .workspace-tab-header-container {
+	background-color: #462b01bb;
+	border-bottom: 1px solid #936f06;
+}
+
+/* Block syntax in Reading view and the editor */
+.theme-dark .markdown-rendered pre,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+	--code-keyword: #e1a17f;
+	--code-function: #d7bb83;
+	--agradable-code-type: #91c4bf;
+	--code-property: #a4b6b1;
+	--code-value: #c5add4;
+	--code-string: #b3cb8f;
+	--code-operator: #d3a399;
+	--code-punctuation: #a9afa4;
+	--code-comment: #a7a58d;
+}
+
+/* 03. Light theme ------------------------------------- */
+/* ----------------------------------------------------- */
+
+.theme-light {
+	/* Panel backgrounds */
+	--background-primary: #b8ab8e;
+	--background-secondary: var(--background-primary);
+
+	/* Text and selection */
+	--text-normal: #233838;
+	--text-faint: #5a5348;
+	--text-muted: #40483f;
+	--text-selection: #c2d3bb;
+
+	/* Default highlights */
+	--agradable-highlight-background: #e2bd78;
+	--agradable-highlight-text: var(--text-normal);
+
+	/* Headings */
+	--h1-color: #52260b;
+	--h2-color: #521003;
+	--h3-color: #31452e;
+	--h4-color: #21454a;
+	--h5-color: #64303c;
+	--h6-color: #504235;
+
+	/* Blockquotes and horizontal rules */
+	--blockquote-border-color: #795337;
+	--blockquote-color: #493b2d;
+	--hr-color: #918169;
+
+	/* Interactive icons */
+	--icon-color-hover: #6c341e;
+	--icon-color-focused: var(--icon-color-hover);
+
+	/* Inline code */
+	--agradable-code-inline-background: #d2c5a9;
+	--agradable-code-inline-text: #394137;
+
+	/* Defaults for other code elements, including keyboard labels */
+	--code-background: #f5dcac;
+	--code-normal: #282e2a;
+
+	/* Code blocks */
+	--agradable-block-background: #e2d0ad;
+	--agradable-block-text: #394137;
+
+	/* Graph connections */
+	--graph-line: #665648;
+}
+
+/* Title bar */
+.theme-light .titlebar {
+	--titlebar-background: #514336a7;
+	--titlebar-background-focused: #514336;
+	--titlebar-text-color: #f1deba;
+	--titlebar-text-color-focused: #f1deba;
+}
+
+.theme-light .titlebar-title {
+	color: var(--titlebar-text-color);
+}
+
+/* Tab bar */
+.theme-light .workspace-tab-header-container {
+	background-color: #ef950478;
+	border-bottom: 1px solid #d65308;
+}
+
+/* Block syntax in Reading view and the editor */
+.theme-light .markdown-rendered pre,
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+	--code-keyword: #773b24;
+	--code-function: #684913;
+	--agradable-code-type: #245656;
+	--code-property: #354f58;
+	--code-value: #60436a;
+	--code-string: #3e582b;
+	--code-operator: #773c42;
+	--code-punctuation: #5d5445;
+	--code-comment: #665844;
+}
+
+/* 04. Shared code styles ------------------------------ */
+/* ----------------------------------------------------- */
+
+/* Scope both modern and legacy variables to inline code. */
+.markdown-rendered code:where(:not(pre code, kbd code)),
+.cm-s-obsidian .cm-inline-code:where(:not(.cm-hmd-indented-code, .HyperMD-codeblock *, kbd *)) {
+	--code-inline-background: var(--agradable-code-inline-background);
+	--code-inline-radius: 4px;
+	--code-inline-padding-x: 0.30em;
+	--code-inline-padding-y: 0.10em;
+	--code-normal: var(--agradable-code-inline-text);
+	--code-background: var(--code-inline-background);
+	--code-radius: var(--code-inline-radius);
+}
+
+/* Before Obsidian 1.16.1, inline padding was fixed in both views. */
+.markdown-rendered code:where(:not(pre code, kbd code)),
+.cm-s-obsidian .cm-inline-code:not(.cm-formatting):where(:not(.cm-hmd-indented-code, .HyperMD-codeblock *, kbd *)) {
+	padding: var(--code-inline-padding-y) var(--code-inline-padding-x);
+}
+
+/* Keep the editor's zero inner spacing while backticks are visible. */
+.cm-s-obsidian .cm-inline-code.cm-formatting:where(:not(.cm-hmd-indented-code, .HyperMD-codeblock *, kbd *)),
+.cm-s-obsidian .cm-inline-code.cm-formatting ~ .cm-inline-code:not(.cm-formatting):where(:not(.cm-hmd-indented-code, .HyperMD-codeblock *, kbd *)) {
+	padding-block: var(--code-inline-padding-y);
+}
+
+/* CodeMirror draws the block background separately from the text. */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 :is(
+	.HyperMD-codeblock,
+	.HyperMD-codeblock-bg,
+	.HyperMD-codeblock-begin-bg,
+	.HyperMD-codeblock-end-bg,
+	.cm-inline-code.cm-hmd-indented-code
+) {
+	--code-background: var(--agradable-block-background);
+	--code-normal: var(--agradable-block-text);
+	--code-radius: 8px;
+}
+
+/* Use the token classes supplied by each language highlighter. */
+.markdown-rendered pre code .token:is(.class-name, .type),
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-type {
+	color: var(--agradable-code-type);
+}
+
+.markdown-rendered pre code .token.property-access,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-property {
+	color: var(--code-property);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-function, .cm-def) {
+	color: var(--code-function);
+}
+
+.markdown-rendered pre code .token.comment,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-comment {
+	font-style: italic;
+}
+
+.markdown-rendered pre code .token.keyword,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-keyword {
+	font-weight: 600;
+}
