@@ -76,7 +76,7 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/clair-de-lune"><img src="../themes/clair-de-lune/screenshot.png" alt="Clair de Lune" width="100%" loading="lazy"></a><br><a href="../themes/clair-de-lune"><b>Clair de Lune</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/clair-obscur-expedition-33"><img src="../themes/clair-obscur-expedition-33/screenshot.jpg" alt="Clair Obscur Expedition 33" width="100%" loading="lazy"></a><br><a href="../themes/clair-obscur-expedition-33"><b>Clair Obscur Expedition 33</b></a></td>
-<td width="33%" valign="top"><a href="../themes/clarity"><img src="../themes/clarity/screenshot.webp" alt="Clarity" width="100%" loading="lazy"></a><br><a href="../themes/clarity"><b>Clarity</b></a></td>
+<td width="33%" valign="top"><a href="../themes/clarity"><img src="../themes/clarity/screenshot.png" alt="Clarity" width="100%" loading="lazy"></a><br><a href="../themes/clarity"><b>Clarity</b></a></td>
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/classic-web"><img src="../themes/classic-web/screenshot.png" alt="Classic-Web" width="100%" loading="lazy"></a><br><a href="../themes/classic-web"><b>Classic-Web</b></a></td>

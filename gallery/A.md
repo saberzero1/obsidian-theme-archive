@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/agora"><img src="../themes/agora/screenshot.png" alt="Agora" width="100%" loading="lazy"></a><br><a href="../themes/agora"><b>Agora</b></a> <sub>(no longer listed)</sub></td>
-<td width="33%" valign="top"><a href="../themes/agradable"><img src="../themes/agradable/screenshot.webp" alt="Agradable" width="100%" loading="lazy"></a><br><a href="../themes/agradable"><b>Agradable</b></a></td>
+<td width="33%" valign="top"><a href="../themes/agradable"><img src="../themes/agradable/screenshot.png" alt="Agradable" width="100%" loading="lazy"></a><br><a href="../themes/agradable"><b>Agradable</b></a></td>
 <td width="33%" valign="top"><a href="../themes/ags-aurora"><img src="../themes/ags-aurora/screenshot.png" alt="AGS Aurora" width="100%" loading="lazy"></a><br><a href="../themes/ags-aurora"><b>AGS Aurora</b></a></td>
 </tr>
 <tr>
