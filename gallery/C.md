@@ -116,95 +116,94 @@
 <tr>
 <td width="33%" valign="top"><a href="../themes/codeazur"><img src="../themes/codeazur/screenshot.png" alt="CodeAzur" width="100%" loading="lazy"></a><br><a href="../themes/codeazur"><b>CodeAzur</b></a></td>
 <td width="33%" valign="top"><a href="../themes/coding-agent"><img src="../themes/coding-agent/screenshot.png" alt="Coding Agent" width="100%" loading="lazy"></a><br><a href="../themes/coding-agent"><b>Coding Agent</b></a></td>
-<td width="33%" valign="top"><a href="../themes/coffee"><img src="../themes/coffee/screenshot.png" alt="Coffee" width="100%" loading="lazy"></a><br><a href="../themes/coffee"><b>Coffee</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/coffee-folio"><img src="../themes/coffee-folio/screenshot.png" alt="Coffee Folio" width="100%" loading="lazy"></a><br><a href="../themes/coffee-folio"><b>Coffee Folio</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/coffee-folio"><img src="../themes/coffee-folio/screenshot.png" alt="Coffee Folio" width="100%" loading="lazy"></a><br><a href="../themes/coffee-folio"><b>Coffee Folio</b></a></td>
 <td width="33%" valign="top"><a href="../themes/coffee-gold"><img src="../themes/coffee-gold/screenshot.png" alt="Coffee Gold" width="100%" loading="lazy"></a><br><a href="../themes/coffee-gold"><b>Coffee Gold</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cognia-noir"><img src="../themes/cognia-noir/screenshot.png" alt="Cognia Noir" width="100%" loading="lazy"></a><br><a href="../themes/cognia-noir"><b>Cognia Noir</b></a></td>
+<td width="33%" valign="top"><a href="../themes/color-notes"><img src="../themes/color-notes/screenshot.png" alt="Color Notes" width="100%" loading="lazy"></a><br><a href="../themes/color-notes"><b>Color Notes</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/color-notes"><img src="../themes/color-notes/screenshot.png" alt="Color Notes" width="100%" loading="lazy"></a><br><a href="../themes/color-notes"><b>Color Notes</b></a></td>
 <td width="33%" valign="top"><a href="../themes/colorchoice"><img src="../themes/colorchoice/screenshot.png" alt="ColorChoice" width="100%" loading="lazy"></a><br><a href="../themes/colorchoice"><b>ColorChoice</b></a></td>
 <td width="33%" valign="top"><a href="../themes/colored-candy"><img src="../themes/colored-candy/screenshot.png" alt="Colored Candy" width="100%" loading="lazy"></a><br><a href="../themes/colored-candy"><b>Colored Candy</b></a></td>
+<td width="33%" valign="top"><a href="../themes/colours"><img src="../themes/colours/screenshot.png" alt="COLOURS" width="100%" loading="lazy"></a><br><a href="../themes/colours"><b>COLOURS</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/colours"><img src="../themes/colours/screenshot.png" alt="COLOURS" width="100%" loading="lazy"></a><br><a href="../themes/colours"><b>COLOURS</b></a></td>
 <td width="33%" valign="top"><a href="../themes/comfort"><img src="../themes/comfort/screenshot.png" alt="Comfort" width="100%" loading="lazy"></a><br><a href="../themes/comfort"><b>Comfort</b></a></td>
 <td width="33%" valign="top"><a href="../themes/comfort-color-dark"><img src="../themes/comfort-color-dark/screenshot.png" alt="Comfort color dark" width="100%" loading="lazy"></a><br><a href="../themes/comfort-color-dark"><b>Comfort color dark</b></a></td>
+<td width="33%" valign="top"><a href="../themes/comfort-dark"><img src="../themes/comfort-dark/screenshot.png" alt="Comfort Dark" width="100%" loading="lazy"></a><br><a href="../themes/comfort-dark"><b>Comfort Dark</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/comfort-dark"><img src="../themes/comfort-dark/screenshot.png" alt="Comfort Dark" width="100%" loading="lazy"></a><br><a href="../themes/comfort-dark"><b>Comfort Dark</b></a></td>
 <td width="33%" valign="top"><a href="../themes/comfort-smooth"><img src="../themes/comfort-smooth/screenshot.png" alt="Comfort Smooth" width="100%" loading="lazy"></a><br><a href="../themes/comfort-smooth"><b>Comfort Smooth</b></a></td>
 <td width="33%" valign="top"><a href="../themes/compline"><img src="../themes/compline/screenshot.png" alt="Compline" width="100%" loading="lazy"></a><br><a href="../themes/compline"><b>Compline</b></a></td>
+<td width="33%" valign="top"><a href="../themes/composed"><img src="../themes/composed/screenshot.png" alt="Composed" width="100%" loading="lazy"></a><br><a href="../themes/composed"><b>Composed</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/composed"><img src="../themes/composed/screenshot.png" alt="Composed" width="100%" loading="lazy"></a><br><a href="../themes/composed"><b>Composed</b></a></td>
 <td width="33%" valign="top"><a href="../themes/composer"><img src="../themes/composer/screenshot.png" alt="Composer" width="100%" loading="lazy"></a><br><a href="../themes/composer"><b>Composer</b></a></td>
 <td width="33%" valign="top"><a href="../themes/composure"><img src="../themes/composure/screenshot.png" alt="Composure" width="100%" loading="lazy"></a><br><a href="../themes/composure"><b>Composure</b></a></td>
+<td width="33%" valign="top"><a href="../themes/connect-da-dots"><img src="../themes/connect-da-dots/screenshot.png" alt="Connect Da Dots" width="100%" loading="lazy"></a><br><a href="../themes/connect-da-dots"><b>Connect Da Dots</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/connect-da-dots"><img src="../themes/connect-da-dots/screenshot.png" alt="Connect Da Dots" width="100%" loading="lazy"></a><br><a href="../themes/connect-da-dots"><b>Connect Da Dots</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/consolas"><img src="../themes/consolas/screenshot.png" alt="Consolas" width="100%" loading="lazy"></a><br><a href="../themes/consolas"><b>Consolas</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/contemporary"><img src="../themes/contemporary/screenshot.png" alt="Contemporary" width="100%" loading="lazy"></a><br><a href="../themes/contemporary"><b>Contemporary</b></a></td>
+<td width="33%" valign="top"><a href="../themes/copper-rose"><img src="../themes/copper-rose/screenshot.png" alt="Copper Rose" width="100%" loading="lazy"></a><br><a href="../themes/copper-rose"><b>Copper Rose</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/copper-rose"><img src="../themes/copper-rose/screenshot.png" alt="Copper Rose" width="100%" loading="lazy"></a><br><a href="../themes/copper-rose"><b>Copper Rose</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cordyceps"><img src="../themes/cordyceps/screenshot.png" alt="Cordyceps" width="100%" loading="lazy"></a><br><a href="../themes/cordyceps"><b>Cordyceps</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cortex"><img src="../themes/cortex/screenshot.png" alt="Cortex" width="100%" loading="lazy"></a><br><a href="../themes/cortex"><b>Cortex</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cosmic"><img src="../themes/cosmic/screenshot.png" alt="Cosmic" width="100%" loading="lazy"></a><br><a href="../themes/cosmic"><b>Cosmic</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cosmic"><img src="../themes/cosmic/screenshot.png" alt="Cosmic" width="100%" loading="lazy"></a><br><a href="../themes/cosmic"><b>Cosmic</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cosmic-events"><img src="../themes/cosmic-events/screenshot.png" alt="Cosmic Events" width="100%" loading="lazy"></a><br><a href="../themes/cosmic-events"><b>Cosmic Events</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cosmical"><img src="../themes/cosmical/screenshot.png" alt="Cosmical" width="100%" loading="lazy"></a><br><a href="../themes/cosmical"><b>Cosmical</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/cosmos"><img src="../themes/cosmos/screenshot.png" alt="Cosmos" width="100%" loading="lazy"></a><br><a href="../themes/cosmos"><b>Cosmos</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cosmos"><img src="../themes/cosmos/screenshot.png" alt="Cosmos" width="100%" loading="lazy"></a><br><a href="../themes/cosmos"><b>Cosmos</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cotton-and-petals"><img src="../themes/cotton-and-petals/screenshot.png" alt="Cotton and Petals" width="100%" loading="lazy"></a><br><a href="../themes/cotton-and-petals"><b>Cotton and Petals</b></a></td>
 <td width="33%" valign="top"><a href="../themes/countryside-dark-claude"><img src="../themes/countryside-dark-claude/screenshot.png" alt="Countryside-Dark-Claude" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-claude"><b>Countryside-Dark-Claude</b></a></td>
+<td width="33%" valign="top"><a href="../themes/countryside-dark-grok"><img src="../themes/countryside-dark-grok/screenshot.png" alt="Countryside-Dark-Grok" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-grok"><b>Countryside-Dark-Grok</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/countryside-dark-grok"><img src="../themes/countryside-dark-grok/screenshot.png" alt="Countryside-Dark-Grok" width="100%" loading="lazy"></a><br><a href="../themes/countryside-dark-grok"><b>Countryside-Dark-Grok</b></a></td>
 <td width="33%" valign="top"><a href="../themes/covert"><img src="../themes/covert/screenshot.jpg" alt="Covert" width="100%" loading="lazy"></a><br><a href="../themes/covert"><b>Covert</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cozy-journal"><img src="../themes/cozy-journal/screenshot.png" alt="Cozy Journal" width="100%" loading="lazy"></a><br><a href="../themes/cozy-journal"><b>Cozy Journal</b></a></td>
+<td width="33%" valign="top"><a href="../themes/craft-style"><img src="../themes/craft-style/screenshot.png" alt="Craft Style" width="100%" loading="lazy"></a><br><a href="../themes/craft-style"><b>Craft Style</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/craft-style"><img src="../themes/craft-style/screenshot.png" alt="Craft Style" width="100%" loading="lazy"></a><br><a href="../themes/craft-style"><b>Craft Style</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cranky-goblin"><img src="../themes/cranky-goblin/screenshot.jpg" alt="cranky goblin" width="100%" loading="lazy"></a><br><a href="../themes/cranky-goblin"><b>cranky goblin</b></a></td>
 <td width="33%" valign="top"><a href="../themes/creature"><img src="../themes/creature/screenshot.png" alt="Creature" width="100%" loading="lazy"></a><br><a href="../themes/creature"><b>Creature</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/creme-brulee"><img src="../themes/creme-brulee/screenshot.png" alt="Creme brulee" width="100%" loading="lazy"></a><br><a href="../themes/creme-brulee"><b>Creme brulee</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/creme-brulee"><img src="../themes/creme-brulee/screenshot.png" alt="Creme brulee" width="100%" loading="lazy"></a><br><a href="../themes/creme-brulee"><b>Creme brulee</b></a></td>
 <td width="33%" valign="top"><a href="../themes/crestfall"><img src="../themes/crestfall/screenshot.png" alt="Crestfall" width="100%" loading="lazy"></a><br><a href="../themes/crestfall"><b>Crestfall</b></a></td>
 <td width="33%" valign="top"><a href="../themes/crisp"><img src="../themes/crisp/screenshot.png" alt="Crisp" width="100%" loading="lazy"></a><br><a href="../themes/crisp"><b>Crisp</b></a></td>
+<td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/crt-phosphor"><img src="../themes/crt-phosphor/screenshot.png" alt="CRT Phosphor" width="100%" loading="lazy"></a><br><a href="../themes/crt-phosphor"><b>CRT Phosphor</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/crumbs-journal"><img src="../themes/crumbs-journal/screenshot.png" alt="Crumbs Journal" width="100%" loading="lazy"></a><br><a href="../themes/crumbs-journal"><b>Crumbs Journal</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cupertino"><img src="../themes/cupertino/screenshot.png" alt="Cupertino" width="100%" loading="lazy"></a><br><a href="../themes/cupertino"><b>Cupertino</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cupertino-soft"><img src="../themes/cupertino-soft/screenshot.png" alt="Cupertino Soft" width="100%" loading="lazy"></a><br><a href="../themes/cupertino-soft"><b>Cupertino Soft</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cupertino-soft"><img src="../themes/cupertino-soft/screenshot.png" alt="Cupertino Soft" width="100%" loading="lazy"></a><br><a href="../themes/cupertino-soft"><b>Cupertino Soft</b></a></td>
 <td width="33%" valign="top"><a href="../themes/curiosity"><img src="../themes/curiosity/screenshot.png" alt="Curiosity" width="100%" loading="lazy"></a><br><a href="../themes/curiosity"><b>Curiosity</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyber"><img src="../themes/cyber/screenshot.png" alt="Cyber" width="100%" loading="lazy"></a><br><a href="../themes/cyber"><b>Cyber</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyber-glow"><img src="../themes/cyber-glow/screenshot.png" alt="Cyber Glow" width="100%" loading="lazy"></a><br><a href="../themes/cyber-glow"><b>Cyber Glow</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cyber-glow"><img src="../themes/cyber-glow/screenshot.png" alt="Cyber Glow" width="100%" loading="lazy"></a><br><a href="../themes/cyber-glow"><b>Cyber Glow</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberdynalsynth"><img src="../themes/cyberdynalsynth/screenshot.png" alt="CyberDynalSynth" width="100%" loading="lazy"></a><br><a href="../themes/cyberdynalsynth"><b>CyberDynalSynth</b></a> <sub>(no longer listed)</sub></td>
 <td width="33%" valign="top"><a href="../themes/cyberglow"><img src="../themes/cyberglow/screenshot.png" alt="CyberGlow" width="100%" loading="lazy"></a><br><a href="../themes/cyberglow"><b>CyberGlow</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberhud"><img src="../themes/cyberhud/screenshot.png" alt="CyberHUD" width="100%" loading="lazy"></a><br><a href="../themes/cyberhud"><b>CyberHUD</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cyberhud"><img src="../themes/cyberhud/screenshot.png" alt="CyberHUD" width="100%" loading="lazy"></a><br><a href="../themes/cyberhud"><b>CyberHUD</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk"><img src="../themes/cyberpunk/screenshot.png" alt="Cyberpunk" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk"><b>Cyberpunk</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyberpunk-os"><img src="../themes/cyberpunk-os/screenshot.png" alt="Cyberpunk OS" width="100%" loading="lazy"></a><br><a href="../themes/cyberpunk-os"><b>Cyberpunk OS</b></a></td>
+<td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.png" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cyberrust"><img src="../themes/cyberrust/screenshot.png" alt="CyberRust" width="100%" loading="lazy"></a><br><a href="../themes/cyberrust"><b>CyberRust</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cybertron"><img src="../themes/cybertron/screenshot.png" alt="Cybertron" width="100%" loading="lazy"></a><br><a href="../themes/cybertron"><b>Cybertron</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cybertron-3"><img src="../themes/cybertron-3/screenshot.png" alt="Cybertron 3" width="100%" loading="lazy"></a><br><a href="../themes/cybertron-3"><b>Cybertron 3</b></a> <sub>(no longer listed)</sub></td>
+<td width="33%" valign="top"><a href="../themes/cybertron-shifted"><img src="../themes/cybertron-shifted/screenshot.png" alt="Cybertron Shifted" width="100%" loading="lazy"></a><br><a href="../themes/cybertron-shifted"><b>Cybertron Shifted</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/cybertron-shifted"><img src="../themes/cybertron-shifted/screenshot.png" alt="Cybertron Shifted" width="100%" loading="lazy"></a><br><a href="../themes/cybertron-shifted"><b>Cybertron Shifted</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cybrcore"><img src="../themes/cybrcore/screenshot.png" alt="cybrcore" width="100%" loading="lazy"></a><br><a href="../themes/cybrcore"><b>cybrcore</b></a></td>
 <td width="33%" valign="top"><a href="../themes/cyriform"><img src="../themes/cyriform/screenshot.png" alt="Cyriform" width="100%" loading="lazy"></a><br><a href="../themes/cyriform"><b>Cyriform</b></a></td>
 </tr>
