@@ -1,0 +1,909 @@
+/*
+  Peony: a pastel pink theme for Obsidian.
+
+  1. Tokens          shared scale, then light and dark palettes (--pn-*)
+  2. Mapping         Obsidian's own variables, pointed at the tokens
+  3. Components      the few places where variables are not enough
+  4. Motion          everything that moves, behind prefers-reduced-motion
+
+  Fonts are never set here, so your font settings and font plugins keep working.
+*/
+
+/* ------------------------------------------------------------------ 1. Tokens */
+
+.theme-light,
+.theme-dark {
+  /* Radius by role: inner content, control, container, page */
+  --pn-radius-inner: 6px;
+  --pn-radius-control: 8px;
+  --pn-radius-container: 12px;
+  --pn-radius-page: 16px;
+  --pn-radius-full: 999px;
+
+  /* Spacing around the page card */
+  --pn-gap: 8px;
+
+  /* Motion: small things are quicker than big things */
+  --pn-fast: 120ms;
+  --pn-base: 180ms;
+  --pn-ease: cubic-bezier(0.22, 0.9, 0.36, 1);
+  --pn-spring-time: 420ms;
+  /* A damped spring: passes its target by 8%, then settles */
+  --pn-spring: linear(0, 0.109, 0.341, 0.592, 0.803, 0.953, 1.04, 1.078, 1.082, 1.068, 1.048, 1.028, 1.012, 1.001, 0.995, 0.993, 0.995, 0.998, 1);
+
+  /* Glass, used only for layers that float above the page */
+  --pn-glass: color-mix(in srgb, var(--pn-surface) var(--pn-glass-fill), transparent);
+  --pn-glass-filter: blur(18px) saturate(1.5);
+  --pn-glass-shine: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, var(--pn-glass-glow)) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 78%,
+    rgba(255, 255, 255, calc(var(--pn-glass-glow) * 0.4)) 100%
+  );
+  --pn-glass-edge:
+    inset 0 1px 0 var(--pn-glass-rim),
+    inset 0 0 0 1px color-mix(in srgb, var(--pn-glass-rim) 35%, transparent);
+
+  /* Built on #ff95a5 pink, #76c0ec sky, #fff6dc cream and #425b9a indigo */
+  --pn-sky: #76c0ec;
+}
+
+.theme-light {
+  /* Deep rose: the pastel pink is too light to read as text on white */
+  --accent-h: 342;
+  --accent-s: 54%;
+  --accent-l: 45%;
+
+  --pn-page: #fff1f4;
+  --pn-surface: #fffafb;
+  --pn-sunken: #ffe9ee;
+  --pn-chrome: #ffdde4;
+  --pn-line: #f7cfd8;
+  --pn-line-strong: #ebb0bf;
+  --pn-outline: #ad667b;
+  --pn-fill: hsl(var(--accent-h) 60% 56%);
+
+  --pn-text: #3d2935;
+  --pn-muted: #644958;
+  --pn-faint: #765766;
+  --pn-on-accent: #ffffff;
+
+  --pn-soft: hsl(calc(var(--accent-h) + 9) 100% 79.2%);
+  --pn-soft-hover: hsl(calc(var(--accent-h) + 9) 100% 84%);
+  --pn-on-soft: #4a1527;
+  --pn-accent-ink: hsl(var(--accent-h) 62% 34%);
+  --pn-tint: color-mix(in srgb, var(--pn-soft) 16%, transparent);
+  --pn-tint-strong: color-mix(in srgb, var(--pn-soft) 42%, transparent);
+
+  --pn-select: var(--pn-tint-strong);
+  --pn-on-select: var(--pn-accent-ink);
+  --pn-pill: var(--pn-tint-strong);
+  --pn-pill-hover: color-mix(in srgb, var(--pn-soft) 58%, transparent);
+  --pn-pill-line: transparent;
+
+  --pn-button: #ffd9e1;
+  --pn-button-hover: #ffc8d3;
+
+  --pn-link: #425b9a;
+  --pn-link-hover: #2f4379;
+  --pn-link-external: #1a618a;
+  --pn-link-external-hover: #124b6c;
+
+  --pn-h1: #b63462;
+  --pn-h2: #ab4079;
+  --pn-h3: #934787;
+  --pn-h4: #74498c;
+  --pn-h5: #5a5294;
+  --pn-h6: #425b9a;
+
+  --pn-red: #b72a39;
+  --pn-orange: #a14f16;
+  --pn-yellow: #7f5d00;
+  --pn-green: #28734e;
+  --pn-cyan: #1a6e7a;
+  --pn-blue: #2a6796;
+  --pn-purple: #754ba3;
+  --pn-rose: #b02f6b;
+
+  /* Code: a leaf-green block, and a pale mint for code inside a sentence */
+  --pn-code: #1f3d2e;
+  --pn-code-line: #16301f;
+  --pn-code-text: #f3efe6;
+  --pn-code-comment: #9db8a6;
+  --pn-code-keyword: #ffb3c1;
+  --pn-code-function: #9ad4f5;
+  --pn-code-property: #a8e0d0;
+  --pn-code-string: #fff6dc;
+  --pn-code-value: #ffc79a;
+  --pn-code-important: #ffc79a;
+  --pn-code-operator: #ff9fb0;
+  --pn-code-punctuation: #c3d3c8;
+  --pn-code-select: color-mix(in srgb, var(--pn-code-keyword) 30%, transparent);
+  --pn-code-inline: #dcebdd;
+  --pn-code-inline-line: #b5d3ba;
+  --pn-caret: #e0507a;
+
+  --pn-mark: #ffeaa8;
+  --pn-mark-text: var(--pn-text);
+  --pn-wash-l: 0.95;
+  --pn-wash-c: 0.022;
+  /* Things you drag, and switches that are off */
+  --pn-off: #95868d;
+  --pn-thumb: #ffffff;
+  --pn-thumb-ring: var(--pn-fill);
+  --pn-scroll: hsl(calc(var(--accent-h) + 9) 70% 81%);
+  --pn-scroll-active: var(--pn-fill);
+  --pn-drag: var(--pn-soft);
+  --pn-drag-text: var(--pn-on-soft);
+  --pn-select-text: color-mix(in srgb, var(--pn-soft) 46%, transparent);
+
+  --pn-glass-fill: 80%;
+  --pn-glass-muted: #5b4150;
+  --pn-glass-red: #9c1f2d;
+  --pn-glass-glow: 0.45;
+  --pn-glass-rim: rgba(255, 255, 255, 0.85);
+  --pn-glass-line: rgba(214, 128, 150, 0.35);
+  --pn-message: #4a303f;
+  --pn-message-text: #fff4f6;
+  --pn-shadow: 120, 50, 75;
+  --pn-shadow-strength: 1;
+  --pn-cover: rgba(255, 225, 231, 0.55);
+}
+
+.theme-dark {
+  /* Black and pink: surfaces stay neutral, because pink laid thinly over black turns brown.
+     Pink appears as solid colour or as text instead. */
+  --accent-h: 343;
+  --accent-s: 62%;
+  --accent-l: 77%;
+
+  --pn-page: #171517;
+  --pn-surface: #232123;
+  --pn-sunken: #1e1c1e;
+  --pn-chrome: #0d0c0d;
+  --pn-line: #302d30;
+  --pn-line-strong: #494549;
+  --pn-outline: #8f868b;
+  --pn-fill: var(--pn-soft);
+
+  --pn-text: #f6f0f2;
+  --pn-muted: #c6bdc1;
+  --pn-faint: #a0979b;
+  --pn-on-accent: #1a0f13;
+
+  --pn-soft: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --pn-soft-hover: hsl(var(--accent-h) 62% 82%);
+  --pn-on-soft: #1a0f13;
+  --pn-accent-ink: hsl(var(--accent-h) 62% 84%);
+  --pn-tint: #262426;
+  --pn-tint-strong: #2e2b2e;
+  --pn-select: hsl(var(--accent-h) 40% 70%);
+  --pn-on-select: var(--pn-on-soft);
+  --pn-pill: #2a282a;
+  --pn-pill-hover: #383538;
+  --pn-pill-line: color-mix(in srgb, var(--pn-soft) 55%, transparent);
+
+  --pn-button: #343134;
+  --pn-button-hover: #423e42;
+
+  --pn-link: #b4c3ff;
+  --pn-link-hover: #d0daff;
+  --pn-link-external: #76c0ec;
+  --pn-link-external-hover: #a5d8f6;
+
+  --pn-h1: #eba3b9;
+  --pn-h2: #ecb1c3;
+  --pn-h3: #edbfcd;
+  --pn-h4: #eeccd7;
+  --pn-h5: #eed8e0;
+  --pn-h6: #d8c8ce;
+
+  --pn-red: #f29494;
+  --pn-orange: #ffb38a;
+  --pn-yellow: #f5da97;
+  --pn-green: #9bdcb5;
+  --pn-cyan: #8fdce0;
+  --pn-blue: #76c0ec;
+  --pn-purple: #cfb3ff;
+  --pn-rose: #eda6c3;
+
+  --pn-code: #1f1d20;
+  --pn-code-line: #363338;
+  --pn-code-text: var(--pn-text);
+  --pn-code-comment: var(--pn-faint);
+  --pn-code-keyword: var(--pn-rose);
+  --pn-code-function: var(--pn-blue);
+  --pn-code-property: var(--pn-cyan);
+  --pn-code-string: var(--pn-green);
+  --pn-code-value: var(--pn-purple);
+  --pn-code-important: var(--pn-orange);
+  --pn-code-operator: var(--pn-red);
+  --pn-code-punctuation: var(--pn-muted);
+  --pn-code-select: var(--pn-select);
+  --pn-code-inline: #2a282b;
+  --pn-code-inline-line: #3d393e;
+  --pn-caret: var(--color-accent);
+
+  --pn-mark: #e3b9c6;
+  --pn-mark-text: #1a0f13;
+  /* Things you drag, and switches that are off */
+  --pn-off: #857c80;
+  --pn-thumb: var(--pn-soft-hover);
+  --pn-thumb-ring: #1a0f13;
+  --pn-scroll: hsl(var(--accent-h) 18% 56%);
+  --pn-scroll-active: var(--pn-select);
+  --pn-drag: var(--pn-soft);
+  --pn-drag-text: var(--pn-on-soft);
+  --pn-select-text: var(--pn-select);
+
+  --pn-glass-fill: 82%;
+  --pn-glass-muted: #d8d0d4;
+  --pn-glass-red: #ffadad;
+  --pn-glass-glow: 0.06;
+  --pn-glass-rim: rgba(255, 226, 234, 0.22);
+  --pn-glass-line: rgba(235, 163, 185, 0.26);
+  --pn-message: #ebcad4;
+  --pn-message-text: #1a0f13;
+  --pn-shadow: 0, 0, 0;
+  --pn-shadow-strength: 4;
+  --pn-cover: rgba(0, 0, 0, 0.62);
+}
+
+/* ----------------------------------------------------------------- 2. Mapping */
+
+.theme-light,
+.theme-dark {
+  /* Base scale. mono stays close to the text colour so mixes keep a pink cast */
+  --mono-0: var(--pn-surface);
+  --mono-100: var(--pn-text);
+  --color-base-00: var(--pn-page);
+  --color-base-05: var(--pn-sunken);
+  --color-base-10: var(--pn-sunken);
+  --color-base-20: var(--pn-chrome);
+  --color-base-25: var(--pn-chrome);
+  --color-base-30: var(--pn-line);
+  --color-base-35: var(--pn-line-strong);
+  --color-base-40: var(--pn-outline);
+  --color-base-50: var(--pn-faint);
+  --color-base-60: var(--pn-faint);
+  --color-base-70: var(--pn-muted);
+  --color-base-100: var(--pn-text);
+
+  --color-red: var(--pn-red);
+  --color-orange: var(--pn-orange);
+  --color-yellow: var(--pn-yellow);
+  --color-green: var(--pn-green);
+  --color-cyan: var(--pn-cyan);
+  --color-blue: var(--pn-blue);
+  --color-purple: var(--pn-purple);
+  --color-pink: var(--pn-rose);
+
+  --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --color-accent-1: var(--color-accent);
+  --color-accent-2: var(--pn-accent-ink);
+
+  /* Surfaces */
+  --background-primary: var(--pn-page);
+  --background-primary-alt: var(--pn-sunken);
+  --background-secondary: var(--pn-chrome);
+  --background-secondary-alt: var(--pn-chrome);
+  --background-modifier-hover: var(--pn-tint);
+  --background-modifier-active-hover: var(--pn-tint-strong);
+  --background-modifier-border: var(--pn-line);
+  --background-modifier-border-hover: var(--pn-line-strong);
+  --background-modifier-border-focus: var(--pn-fill);
+  --background-modifier-form-field: var(--pn-surface);
+  --background-modifier-message: var(--pn-message);
+  --background-modifier-cover: var(--pn-cover);
+  --background-modifier-box-shadow: rgba(var(--pn-shadow), calc(0.1 * var(--pn-shadow-strength)));
+
+  /* Text */
+  --text-normal: var(--pn-text);
+  --text-muted: var(--pn-muted);
+  --text-faint: var(--pn-faint);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--pn-accent-ink);
+  --text-on-accent: var(--pn-on-accent);
+  --text-on-accent-inverted: var(--pn-on-soft);
+  --text-selection: var(--pn-select-text);
+  --text-highlight-bg: var(--pn-mark);
+  --caret-color: var(--pn-caret);
+
+  --interactive-normal: var(--pn-button);
+  --interactive-hover: var(--pn-button-hover);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--pn-accent-ink);
+
+  /* Shape */
+  --radius-s: var(--pn-radius-inner);
+  --radius-m: var(--pn-radius-control);
+  --radius-l: var(--pn-radius-container);
+  --radius-xl: var(--pn-radius-page);
+  --input-radius: var(--pn-radius-control);
+  --button-radius: var(--pn-radius-control);
+  --clickable-icon-radius: var(--pn-radius-control);
+  --toggle-radius: var(--pn-radius-full);
+  --toggle-thumb-radius: var(--pn-radius-full);
+  --slider-thumb-radius: var(--pn-radius-full);
+  --image-radius: var(--pn-radius-control);
+
+  /* Depth: one tinted shadow at three sizes */
+  --shadow-xs: 0 1px 3px rgba(var(--pn-shadow), calc(0.08 * var(--pn-shadow-strength)));
+  --shadow-s:
+    0 1px 2px rgba(var(--pn-shadow), calc(0.05 * var(--pn-shadow-strength))),
+    0 8px 24px rgba(var(--pn-shadow), calc(0.12 * var(--pn-shadow-strength)));
+  --shadow-l:
+    0 2px 6px rgba(var(--pn-shadow), calc(0.06 * var(--pn-shadow-strength))),
+    0 20px 56px rgba(var(--pn-shadow), calc(0.18 * var(--pn-shadow-strength)));
+
+  /* Window, tabs, sidebars */
+  --titlebar-background: var(--pn-chrome);
+  --titlebar-background-focused: var(--pn-chrome);
+  --ribbon-background: var(--pn-chrome);
+  --ribbon-background-collapsed: var(--pn-chrome);
+  --tab-container-background: var(--pn-chrome);
+  --tab-outline-width: 0px;
+  --tab-curve: 0px;
+  --tab-radius: var(--pn-radius-control);
+  --tab-radius-active: var(--pn-radius-control);
+  --tab-background-active: transparent;
+  --tab-inner-background-hover: var(--pn-tint-strong);
+  --tab-inner-background-active: var(--pn-page);
+  --tab-divider-color: transparent;
+  --tab-text-color: var(--pn-faint);
+  --tab-text-color-active: var(--pn-muted);
+  --tab-text-color-focused: var(--pn-muted);
+  --tab-text-color-focused-active: var(--pn-muted);
+  --tab-text-color-focused-active-current: var(--pn-accent-ink);
+  --tab-switcher-background: var(--pn-chrome);
+  --divider-color-hover: var(--pn-soft);
+
+  --nav-item-background-hover: var(--pn-tint-strong);
+  --nav-item-background-active: var(--pn-select);
+  --nav-item-background-selected: var(--pn-select);
+  --nav-item-color-active: var(--pn-accent-ink);
+  --nav-item-color-selected: var(--pn-accent-ink);
+  --nav-tag-color-active: var(--pn-on-select);
+  --nav-indentation-guide-color: var(--pn-line-strong);
+  --indentation-guide-color: var(--pn-line-strong);
+  --indentation-guide-color-active: var(--pn-outline);
+  --icon-color-hover: var(--pn-accent-ink);
+  --icon-color-active: var(--pn-accent-ink);
+  --icon-color-focused: var(--pn-accent-ink);
+  --collapse-icon-color-collapsed: var(--color-accent);
+
+  --status-bar-background: var(--pn-glass);
+  --status-bar-border-color: var(--pn-glass-line);
+  --status-bar-border-width: 1px;
+  --status-bar-radius: var(--pn-radius-full);
+
+  --scrollbar-thumb-bg: var(--pn-scroll);
+  --scrollbar-active-thumb-bg: var(--pn-scroll-active);
+
+  /* Floating layers */
+  --menu-background: var(--pn-glass);
+  --menu-backdrop-filter: var(--pn-glass-filter);
+  --menu-border-color: var(--pn-glass-line);
+  --menu-radius: var(--pn-radius-container);
+  --modal-background: var(--pn-page);
+  --modal-sidebar-background: var(--pn-chrome);
+  --modal-border-color: var(--pn-line);
+  --modal-radius: var(--pn-radius-page);
+  --prompt-background: var(--pn-glass);
+  --prompt-backdrop-filter: var(--pn-glass-filter);
+  --prompt-border-color: var(--pn-glass-line);
+  --suggestion-background: transparent;
+  --notice-color: var(--pn-message-text);
+  --tooltip-color: var(--pn-message-text);
+  --tooltip-radius: var(--pn-radius-control);
+  --tooltip-padding: var(--size-2-3) var(--size-4-2);
+
+  /* Controls */
+  --checkbox-radius: var(--pn-radius-inner);
+  --checkbox-border-color: var(--pn-outline);
+  --checkbox-border-color-hover: var(--color-accent);
+  --checkbox-color: var(--pn-fill);
+  --checkbox-color-hover: var(--color-accent);
+  --checkbox-marker-color: var(--pn-on-accent);
+  --toggle-background: var(--pn-off);
+  --toggle-background-enabled: var(--pn-fill);
+  --slider-fill-background: var(--pn-fill);
+  --slider-track-background: var(--pn-off);
+  --slider-thumb-background: var(--pn-thumb);
+  --slider-thumb-shadow: 0 0 0 1.5px var(--pn-thumb-ring), var(--shadow-xs);
+  --slider-thumb-shadow-active: 0 0 0 1.5px var(--pn-thumb-ring), 0 0 0 6px color-mix(in srgb, var(--pn-fill) 28%, transparent);
+  --slider-thumb-opacity-active: 1;
+  --drag-ghost-background: var(--pn-drag);
+  --drag-ghost-text-color: var(--pn-drag-text);
+  --setting-items-background: var(--pn-surface);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--pn-line);
+  --setting-group-heading-color: var(--pn-accent-ink);
+  --search-result-background: var(--pn-page);
+
+  /* Headings walk from rose to indigo */
+  --h1-color: var(--pn-h1);
+  --h2-color: var(--pn-h2);
+  --h3-color: var(--pn-h3);
+  --h4-color: var(--pn-h4);
+  --h5-color: var(--pn-h5);
+  --h6-color: var(--pn-h6);
+
+  /* Writing */
+  --link-color: var(--pn-link);
+  --link-color-hover: var(--pn-link-hover);
+  --link-external-color: var(--pn-link-external);
+  --link-external-color-hover: var(--pn-link-external-hover);
+  --link-unresolved-color: var(--pn-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--pn-outline);
+
+  --tag-color: var(--pn-accent-ink);
+  --tag-color-hover: var(--pn-accent-ink);
+  --tag-background: var(--pn-pill);
+  --tag-background-hover: var(--pn-pill-hover);
+  --tag-border-width: 1px;
+  --tag-padding-y: calc(0.25em - 1px);
+  --tag-border-color: var(--pn-pill-line);
+  --tag-border-color-hover: var(--pn-pill-line);
+
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--pn-soft);
+  --blockquote-color: var(--pn-muted);
+  --embed-border-start: 3px solid var(--pn-soft);
+  --hr-color: var(--pn-line-strong);
+  --list-marker-color: var(--color-accent);
+  --list-marker-color-hover: var(--pn-accent-ink);
+  --list-marker-color-collapsed: var(--pn-accent-ink);
+
+  --callout-radius: var(--pn-radius-container);
+  --callout-border-opacity: 0.28;
+  --callout-blend-mode: normal;
+  --callout-quote: var(--pn-faint);
+
+  --table-header-background: var(--pn-tint);
+  --table-header-color: var(--pn-accent-ink);
+  --table-border-color: var(--pn-line);
+  --table-row-alt-background: var(--pn-sunken);
+  --table-row-alt-background-hover: var(--pn-sunken);
+  --table-selection: var(--pn-tint-strong);
+
+  --metadata-label-text-color: var(--pn-muted);
+  --pill-color: var(--pn-accent-ink);
+  --pill-color-hover: var(--pn-accent-ink);
+  --pill-background: var(--pn-pill);
+  --pill-background-hover: var(--pn-pill-hover);
+  --pill-border-color: var(--pn-pill-line);
+  --pill-border-color-hover: var(--pn-pill-line);
+  --pill-color-remove: var(--pn-muted);
+
+  --code-background: var(--pn-code-inline);
+  --code-border-width: 1px;
+  --code-border-color: var(--pn-code-inline-line);
+  --code-inline-border-width: 1px;
+  --code-normal: var(--pn-text);
+  --code-comment: var(--pn-faint);
+  --code-keyword: var(--pn-rose);
+  --code-tag: var(--pn-rose);
+  --code-function: var(--pn-blue);
+  --code-property: var(--pn-cyan);
+  --code-string: var(--pn-green);
+  --code-value: var(--pn-purple);
+  --code-important: var(--pn-orange);
+  --code-operator: var(--pn-red);
+  --code-punctuation: var(--pn-muted);
+
+  --highlight-background-red: color-mix(in srgb, var(--pn-red) 26%, transparent);
+  --highlight-background-yellow: var(--pn-mark);
+
+  /* Graph and canvas */
+  --graph-line: var(--pn-line-strong);
+  --graph-node: var(--pn-soft);
+  --graph-node-unresolved: var(--pn-outline);
+  --graph-node-focused: var(--color-accent);
+  --graph-node-tag: var(--pn-sky);
+  --graph-node-attachment: var(--pn-yellow);
+  --canvas-color-1: var(--color-accent);
+  --canvas-background: var(--pn-page);
+  --canvas-dot-pattern: var(--pn-line-strong);
+  --canvas-card-label-color: var(--pn-faint);
+}
+
+/* rgb() triplets for plugins that still read them */
+.theme-light {
+  --mono-rgb-0: 255, 250, 251;
+  --mono-rgb-100: 61, 41, 53;
+  --color-red-rgb: 183, 42, 57;
+  --color-orange-rgb: 161, 79, 22;
+  --color-yellow-rgb: 127, 93, 0;
+  --color-green-rgb: 40, 115, 78;
+  --color-cyan-rgb: 26, 110, 122;
+  --color-blue-rgb: 42, 103, 150;
+  --color-purple-rgb: 117, 75, 163;
+  --color-pink-rgb: 176, 47, 107;
+}
+
+.theme-dark {
+  --mono-rgb-0: 13, 12, 13;
+  --mono-rgb-100: 246, 240, 242;
+  --color-red-rgb: 242, 148, 148;
+  --color-orange-rgb: 255, 179, 138;
+  --color-yellow-rgb: 245, 218, 151;
+  --color-green-rgb: 155, 220, 181;
+  --color-cyan-rgb: 143, 220, 224;
+  --color-blue-rgb: 118, 192, 236;
+  --color-purple-rgb: 207, 179, 255;
+  --color-pink-rgb: 237, 166, 195;
+}
+
+/* -------------------------------------------------------------- 3. Components */
+
+/* The note sits on the pink window as one rounded page */
+body:not(.is-phone) .workspace-split.mod-root {
+  background-color: var(--pn-chrome);
+}
+
+body:not(.is-phone) .workspace-split.mod-root .workspace-tab-container {
+  margin: 0 var(--pn-gap) var(--pn-gap);
+  border-radius: var(--pn-radius-page);
+  box-shadow: var(--shadow-xs);
+}
+
+.workspace {
+  --divider-color: transparent;
+}
+
+.workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner {
+  box-shadow: var(--shadow-xs);
+}
+
+body:not(.is-phone) .status-bar {
+  margin-block-end: calc(var(--pn-gap) * 2);
+  margin-inline-end: calc(var(--pn-gap) * 2);
+  padding-inline: var(--size-4-3);
+}
+
+/* The main button is the palette pink in both modes */
+button.mod-cta {
+  --text-color: var(--pn-on-soft);
+  background-color: var(--pn-soft);
+}
+
+@media (hover: hover) {
+  button.mod-cta:hover {
+    background-color: var(--pn-soft-hover);
+  }
+}
+
+.checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--pn-on-accent);
+}
+
+/* A little air between a link and its underline */
+.internal-link,
+.external-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link {
+  text-underline-offset: 0.2em;
+}
+
+/* The block palette stays inside blocks. Frontmatter and formulas use the same variables
+   on the page itself, where these light colours would disappear. */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  --code-background: var(--pn-code);
+  --code-border-color: var(--pn-code-line);
+  --code-normal: var(--pn-code-text);
+  --code-comment: var(--pn-code-comment);
+  --code-keyword: var(--pn-code-keyword);
+  --code-tag: var(--pn-code-keyword);
+  --code-function: var(--pn-code-function);
+  --code-property: var(--pn-code-property);
+  --code-string: var(--pn-code-string);
+  --code-value: var(--pn-code-value);
+  --code-important: var(--pn-code-important);
+  --code-operator: var(--pn-code-operator);
+  --code-punctuation: var(--pn-code-punctuation);
+  --text-normal: var(--pn-code-text);
+  --text-muted: var(--pn-code-punctuation);
+  --text-faint: var(--pn-code-comment);
+  --text-error: var(--pn-code-operator);
+  --text-success: var(--pn-code-property);
+  --color-red: var(--pn-code-operator);
+  --color-green: var(--pn-code-property);
+  --text-selection: var(--pn-code-select);
+  --icon-color: var(--pn-code-punctuation);
+  --background-modifier-hover: color-mix(in srgb, var(--pn-code-text) 14%, transparent);
+}
+
+/* Added lines in a diff: green, as in the editor, rather than the colour of a string */
+.markdown-rendered pre .token.inserted {
+  color: var(--pn-code-property);
+}
+
+/* Lines of a block are separate boxes. At some zoom levels a hair of the page shows between
+   them, so each one paints a pixel past its own edge. */
+.cm-s-obsidian div.HyperMD-codeblock-bg:not(.HyperMD-codeblock-end-bg) {
+  box-shadow: 0 1px 0 var(--pn-code);
+}
+
+/* Keep the hue of any callout, custom ones included, at one pastel lightness */
+.theme-dark .callout {
+  background-color: color-mix(in srgb, var(--callout-color) 6%, var(--pn-page));
+}
+
+.theme-light .callout {
+  background-color: oklch(from var(--callout-color) var(--pn-wash-l) min(c, var(--pn-wash-c)) h);
+}
+
+/* Wide tables still scroll sideways. A tag is a pixel taller than its line, which would
+   otherwise add a vertical scrollbar. */
+.callout-content {
+  overflow-y: hidden;
+}
+
+.callout-title {
+  color: color-mix(in srgb, var(--callout-color) 88%, var(--pn-text));
+}
+
+/* Obsidian picks light or dark label text by the group colour, so both must stay true */
+.canvas-group-label {
+  --text-on-accent: #ffffff;
+}
+
+/* Glass: what is behind shows through softly, with a lit rim and a faint sheen.
+   Windows of their own, such as settings, have nothing behind them and stay solid. */
+.menu,
+.prompt,
+.suggestion-container,
+.modal-container .modal,
+.popover.hover-popover,
+.graph-controls:not(.is-close),
+.date-input-popup,
+body:not(.is-phone) .status-bar {
+  /* Small print steps up one tone, since the background is no longer fixed */
+  --text-muted: var(--pn-glass-muted);
+  --text-faint: var(--pn-glass-muted);
+  --text-error: var(--pn-glass-red);
+  --status-bar-text-color: var(--pn-glass-muted);
+  background-image: var(--pn-glass-shine);
+}
+
+.menu,
+.prompt,
+.modal-container .modal {
+  box-shadow: var(--pn-glass-edge), var(--shadow-l);
+}
+
+.suggestion-container,
+.popover.hover-popover,
+.graph-controls:not(.is-close),
+.date-input-popup,
+body:not(.is-phone) .status-bar {
+  box-shadow: var(--pn-glass-edge), var(--shadow-s);
+}
+
+.suggestion-container,
+.suggestion-container.mod-search-suggestion,
+.modal-container .modal,
+.popover.hover-popover {
+  background-color: var(--pn-glass);
+  border-color: var(--pn-glass-line);
+}
+
+.suggestion-container,
+.modal-container .modal,
+.graph-controls:not(.is-close),
+body:not(.is-phone) .status-bar {
+  -webkit-backdrop-filter: var(--pn-glass-filter);
+  backdrop-filter: var(--pn-glass-filter);
+}
+
+/* On its own layer, so editors inside a preview keep placing their popups correctly */
+.popover.hover-popover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-backdrop-filter: var(--pn-glass-filter);
+  backdrop-filter: var(--pn-glass-filter);
+}
+
+.suggestion-container.mod-search-suggestion .suggestion {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .theme-light,
+  .theme-dark {
+    --pn-glass: var(--pn-surface);
+    --pn-glass-filter: none;
+    --pn-glass-shine: none;
+  }
+}
+
+/* Highlighted words carry their own text colour, so they read on either background */
+.markdown-rendered mark,
+.markdown-rendered mark .internal-link,
+.markdown-rendered mark .external-link,
+.markdown-rendered mark .tag,
+.cm-s-obsidian span.cm-highlight,
+.search-result-file-matched-text {
+  color: var(--pn-mark-text);
+}
+
+/* Inline code keeps its own background inside a highlight, so it keeps its own colour too */
+.cm-s-obsidian span.cm-highlight.cm-inline-code:not(.cm-formatting) {
+  color: var(--code-normal);
+}
+
+/* Every selected row looks the same: files, settings, menus and suggestions */
+.tree-item-self.is-active,
+.tree-item-self.is-selected,
+.pdf-outline-view .tree-item-self.mod-active,
+.version-group-item.is-active,
+.metadata-container:focus-within .metadata-property.is-selected,
+.vertical-tab-nav-item.is-active,
+.menu-item.selected:not(.is-warning, .is-disabled, .is-label),
+.suggestion-item.is-selected {
+  --nav-item-color-active: var(--pn-on-select);
+  --nav-item-color-selected: var(--pn-on-select);
+  --text-normal: var(--pn-on-select);
+  --text-muted: var(--pn-on-select);
+  --text-faint: var(--pn-on-select);
+  --text-accent: var(--pn-on-select);
+  --icon-color: var(--pn-on-select);
+  --icon-color-hover: var(--pn-on-select);
+  --collapse-icon-color: var(--pn-on-select);
+  --collapse-icon-color-collapsed: var(--pn-on-select);
+  --nav-collapse-icon-color: var(--pn-on-select);
+  --nav-collapse-icon-color-collapsed: var(--pn-on-select);
+  --hotkey-background: transparent;
+  caret-color: var(--pn-on-select);
+}
+
+/* Dark selections are solid pink, so the selected words turn black, syntax colours included */
+.theme-dark ::selection {
+  color: var(--pn-on-select);
+}
+
+/* A dropdown keeps its last choice unpainted until the pointer or keyboard reaches the list */
+.combobox:not(.has-input-focus, .mod-native-sheet.mod-native-search) .suggestion-item.is-selected {
+  --text-normal: inherit;
+  --text-muted: inherit;
+  --text-faint: inherit;
+  --text-accent: inherit;
+  --icon-color: inherit;
+  color: inherit;
+}
+
+body:not(.is-phone) .vertical-tab-header .vertical-tab-nav-item.is-active,
+.menu .menu-item.selected:not(.is-warning, .is-disabled, .is-label),
+.suggestion-item.is-selected {
+  background-color: var(--pn-select);
+  color: var(--pn-on-select);
+}
+
+/* Exported PDFs start from white paper */
+@media print {
+  .theme-light {
+    --pn-page: #ffffff;
+  }
+}
+
+/* ------------------------------------------------------------------ 4. Motion */
+
+/* Only colour, opacity and transforms move, so nothing reflows.
+   Text being typed is never animated. */
+@media (prefers-reduced-motion: no-preference) {
+  .tree-item-self,
+  .workspace-tab-header-inner,
+  .clickable-icon,
+  .vertical-tab-nav-item,
+  .status-bar-item,
+  .metadata-property,
+  .multi-select-pill,
+  a.tag,
+  .internal-link,
+  .external-link,
+  button:not(.clickable-icon),
+  input[type="checkbox"] {
+    transition:
+      background-color var(--pn-fast) var(--pn-ease),
+      border-color var(--pn-fast) var(--pn-ease),
+      color var(--pn-fast) var(--pn-ease),
+      box-shadow var(--pn-fast) var(--pn-ease),
+      scale var(--pn-spring-time) var(--pn-spring);
+  }
+
+  /* Press: sink quickly, then spring back on release. Bigger things sink less. */
+  button:not(.clickable-icon, [disabled]):active,
+  .clickable-icon:active,
+  .workspace-tab-header-inner:active,
+  .tree-item-self.is-clickable:active,
+  .vertical-tab-nav-item:active,
+  input[type="checkbox"]:active {
+    transition-duration: var(--pn-fast);
+    transition-timing-function: var(--pn-ease);
+  }
+
+  button:not(.clickable-icon, [disabled]):active {
+    scale: 0.94;
+  }
+
+  .clickable-icon:active,
+  input[type="checkbox"]:active {
+    scale: 0.86;
+  }
+
+  .workspace-tab-header-inner:active {
+    scale: 0.97;
+  }
+
+  .tree-item-self.is-clickable:active,
+  .vertical-tab-nav-item:active {
+    scale: 0.98;
+  }
+
+  /* Tied to the pointer, so ticks already on the page stay still while scrolling */
+  input[type="checkbox"]:checked:hover {
+    animation: pn-tick var(--pn-spring-time) var(--pn-spring);
+  }
+
+  .menu,
+  .suggestion-container,
+  .popover.hover-popover,
+  .modal-container .modal,
+  .prompt,
+  .notice {
+    animation:
+      pn-fade var(--pn-fast) var(--pn-ease),
+      pn-pop var(--pn-spring-time) var(--pn-spring);
+  }
+
+  .menu,
+  .suggestion-container {
+    transform-origin: top;
+  }
+
+  .tooltip {
+    animation: pn-fade var(--pn-fast) var(--pn-ease);
+  }
+
+  /* A tab shown again after being hidden restarts this, which gives the tab switch its fade.
+     It stays off .workspace-leaf-content, where Obsidian runs its own node-inserted animation. */
+  .workspace-split.mod-root .workspace-leaf-content > .view-content {
+    animation: pn-fade var(--pn-base) var(--pn-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-light,
+  .theme-dark {
+    --anim-duration-superfast: 0s;
+    --anim-duration-fast: 0s;
+    --anim-duration-moderate: 0s;
+    --anim-duration-slow: 0s;
+  }
+}
+
+@keyframes pn-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pn-pop {
+  from {
+    scale: 0.92;
+    translate: 0 8px;
+  }
+}
+
+@keyframes pn-tick {
+  from {
+    scale: 0.7;
+  }
+}
