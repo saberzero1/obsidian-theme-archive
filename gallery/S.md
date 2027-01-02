@@ -134,7 +134,7 @@
 <td width="33%" valign="top"><a href="../themes/soloing"><img src="../themes/soloing/screenshot.png" alt="Soloing" width="100%" loading="lazy"></a><br><a href="../themes/soloing"><b>Soloing</b></a></td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="../themes/song-vermilion"><img src="../themes/song-vermilion/screenshot.webp" alt="Song Vermilion" width="100%" loading="lazy"></a><br><a href="../themes/song-vermilion"><b>Song Vermilion</b></a></td>
+<td width="33%" valign="top"><a href="../themes/song-vermilion"><img src="../themes/song-vermilion/screenshot.png" alt="Song Vermilion" width="100%" loading="lazy"></a><br><a href="../themes/song-vermilion"><b>Song Vermilion</b></a></td>
 <td width="33%" valign="top"><a href="../themes/songyun-qinghe"><img src="../themes/songyun-qinghe/screenshot.png" alt="Songyun Qinghe" width="100%" loading="lazy"></a><br><a href="../themes/songyun-qinghe"><b>Songyun Qinghe</b></a></td>
 <td width="33%" valign="top"><a href="../themes/soothe"><img src="../themes/soothe/screenshot.png" alt="Soothe" width="100%" loading="lazy"></a><br><a href="../themes/soothe"><b>Soothe</b></a></td>
 </tr>
