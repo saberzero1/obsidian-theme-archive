@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/penumbra"><img src="../themes/penumbra/screenshot.png" alt="Penumbra" width="100%" loading="lazy"></a><br><a href="../themes/penumbra"><b>Penumbra</b></a></td>
-<td width="33%" valign="top"><a href="../themes/peony"><img src="../themes/peony/screenshot.webp" alt="Peony" width="100%" loading="lazy"></a><br><a href="../themes/peony"><b>Peony</b></a></td>
+<td width="33%" valign="top"><a href="../themes/peony"><img src="../themes/peony/screenshot.png" alt="Peony" width="100%" loading="lazy"></a><br><a href="../themes/peony"><b>Peony</b></a></td>
 <td width="33%" valign="top"><a href="../themes/perch"><img src="../themes/perch/screenshot.png" alt="Perch" width="100%" loading="lazy"></a><br><a href="../themes/perch"><b>Perch</b></a></td>
 </tr>
 <tr>
