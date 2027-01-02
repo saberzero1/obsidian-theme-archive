@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td width="33%" valign="top"><a href="../themes/ddlc"><img src="../themes/ddlc/screenshot.png" alt="DDLC" width="100%" loading="lazy"></a><br><a href="../themes/ddlc"><b>DDLC</b></a></td>
-<td width="33%" valign="top"><a href="../themes/dear-slate"><img src="../themes/dear-slate/screenshot.webp" alt="Dear Slate" width="100%" loading="lazy"></a><br><a href="../themes/dear-slate"><b>Dear Slate</b></a></td>
+<td width="33%" valign="top"><a href="../themes/dear-slate"><img src="../themes/dear-slate/screenshot.png" alt="Dear Slate" width="100%" loading="lazy"></a><br><a href="../themes/dear-slate"><b>Dear Slate</b></a></td>
 <td width="33%" valign="top"><a href="../themes/dedication"><img src="../themes/dedication/screenshot.png" alt="Dedication" width="100%" loading="lazy"></a><br><a href="../themes/dedication"><b>Dedication</b></a></td>
 </tr>
 <tr>

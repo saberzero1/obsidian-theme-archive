@@ -417,7 +417,7 @@
 | [Dawn](themes/dawn) | [ds-package/Dawn](https://github.com/ds-package/Dawn) | 16 | 2.0.9 | delisted | [view](themes/dawn/screenshot.png) |
 | [Dayspring](themes/dayspring) | [erykwalder/dayspring-theme](https://github.com/erykwalder/dayspring-theme) | 7 | 1.1.1 | listed | [view](themes/dayspring/screenshot.png) |
 | [DDLC](themes/ddlc) | [rokokol/ddlc-obsidian-theme](https://github.com/rokokol/ddlc-obsidian-theme) | 11 | 1.0.5 | listed | [view](themes/ddlc/screenshot.png) |
-| [Dear Slate](themes/dear-slate) | [cosmicshibe/dear-slate](https://github.com/cosmicshibe/dear-slate) | 3 | 1.0.1 | listed | [view](themes/dear-slate/screenshot.webp) |
+| [Dear Slate](themes/dear-slate) | [cosmicshibe/dear-slate](https://github.com/cosmicshibe/dear-slate) | 3 | 1.0.1 | listed | [view](themes/dear-slate/screenshot.png) |
 | [Dedication](themes/dedication) | [modigaphemelo/Dedication-obsidian-theme](https://github.com/modigaphemelo/Dedication-obsidian-theme) | 2 | 1.0.1 | listed | [view](themes/dedication/screenshot.png) |
 | [Dedication 2](themes/dedication-2) | [modigaphemelo/Dedication-2-Obsidian-Theme](https://github.com/modigaphemelo/Dedication-2-Obsidian-Theme) | 2 | 2.0.0 | listed | [view](themes/dedication-2/screenshot.png) |
 | [Deep](themes/deep) | [cybeerboy/Deep-for-Obsidian](https://github.com/cybeerboy/Deep-for-Obsidian) | 3 | vault-44418700cc70 | delisted, repo gone | [view](themes/deep/screenshot.png) |
